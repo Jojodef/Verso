@@ -1,0 +1,24 @@
+{
+  "name": "punchboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Verso : paroles annotées, notes en vinyles, favoris et profil (React + Vite + Tailwind).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
+  }
+}

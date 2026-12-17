@@ -1,0 +1,768 @@
+/* Verso · src/styles/theme-dark.css
+   Bouton clair/sombre et thème sombre « Vinyle & Film sombre » (tout est limité à data-mode="dark").
+   Ordre de chargement : celui de index.html (la cascade en dépend). */
+
+/* ===== Bouton Clair / Sombre (les deux thèmes) ===== */
+.mdt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: none;
+  padding: 0.2rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--pn);
+  color: var(--mut);
+  transition: border-color 0.15s;
+}
+.mdt:hover {
+  border-color: var(--mut);
+}
+.mdi {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  transition: color 0.3s;
+}
+.mdi svg {
+  width: 15px;
+  height: 15px;
+}
+.mdk {
+  position: absolute;
+  z-index: 0;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: var(--or);
+  transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.mdt .mdi:first-child {
+  color: var(--on);
+}
+
+/* ===== Textures du thème sombre : grain argentique 35 mm (rien n’apparaît en clair) ===== */
+:root {
+  --t-film-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .9 3.6 0 0 0 -1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --t-film-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='331' height='331'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .93 0 0 0 0 .85 3 0 0 0 -1.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+#grain {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background-image: var(--t-film-l), var(--t-film-s);
+  background-size:
+    260px 260px,
+    331px 331px;
+  transition:
+    opacity 0.4s,
+    visibility 0s 0.4s;
+}
+@media print {
+  #grain {
+    display: none;
+  }
+}
+
+/* ondes sonores : cachées en clair, visibles en sombre */
+.wf {
+  display: none;
+}
+
+/* ===== Transition douce entre les deux thèmes (classe posée 0,7 s par le script) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  html.tmx *,
+  html.tmx *::before,
+  html.tmx *::after {
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease,
+      border-color 0.4s ease,
+      fill 0.4s ease,
+      stroke 0.4s ease,
+      box-shadow 0.4s ease,
+      opacity 0.4s ease !important;
+  }
+  html.tmx .mdk {
+    transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1) !important;
+  }
+  html.tmx #grain {
+    transition:
+      opacity 0.4s ease,
+      visibility 0s !important;
+  }
+}
+
+/* ===================================================================== */
+/* ===== Thème sombre « Vinyle & Film sombre » : tout est limité à data-mode="dark" ===== */
+/* ===================================================================== */
+:root[data-mode='dark'],
+:root[data-mode='dark'][data-paper] {
+  color-scheme: dark;
+  /* palette demandée */
+  --bg-primary: #181918;
+  --bg-card: #222422;
+  --border-subtle: #2f322e;
+  --text-primary: #e6e1d6;
+  --text-secondary: #9a968c;
+  --accent-amber: #c47a44;
+  --accent-brick: #b2563f;
+  /* dérivés : fond mousse très sombre, ambre et brique plus clairs pour le petit texte, gris mat des ondes et des contours de champs */
+  --bg-moss: #262c27;
+  --amber-text: #d99560;
+  --brick-text: #da8570;
+  --wave-off: #7b7a72;
+  --ctl: #6f6e67;
+  --ctl-soft: #4a4d46;
+  /* les noms utilisés par tout le reste du site */
+  --paper: var(--bg-primary);
+  --pn: var(--bg-card);
+  --line: var(--border-subtle);
+  --tx: var(--text-primary);
+  --ink: var(--text-primary);
+  --mut: var(--text-secondary);
+  --or: var(--accent-amber);
+  --ot: var(--amber-text);
+  --on: #181918;
+  --shadow: #000000b3;
+  /* feutres : ambre, bleu ardoise, vert sauge, en transparence sur le charbon */
+  --b1: #c47a4440;
+  --u1: #c47a44;
+  --f1: #c47a4466;
+  --b2: #6f93ae3d;
+  --u2: #6f93ae;
+  --f2: #6f93ae66;
+  --b3: #7da2873d;
+  --u3: #7da287;
+  --f3: #7da28766;
+  /* typographies : Inter pour les titres et l’interface */
+  --fd: var(--f-inter);
+  --fu: var(--f-inter);
+  --lab: #c47a44;
+  --err: #e8907a;
+}
+
+:root[data-mode='dark'] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:root[data-mode='dark'] #grain {
+  opacity: 0.05;
+  visibility: visible;
+  transition: opacity 0.4s;
+}
+:root[data-mode='dark'] body::after {
+  opacity: 0;
+}
+:root[data-mode='dark'] ::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+:root[data-mode='dark'] ::selection {
+  background: color-mix(in srgb, var(--accent-amber) 45%, transparent);
+  color: var(--text-primary);
+}
+:root[data-mode='dark'] #fond {
+  display: none;
+}
+:root[data-mode='dark'] .mdk {
+  transform: translateX(1.5rem);
+}
+:root[data-mode='dark'] .mdt .mdi:first-child {
+  color: var(--mut);
+}
+:root[data-mode='dark'] .mdt .mdi:nth-child(2) {
+  color: var(--on);
+}
+
+/* ----- Typographie ----- */
+:root[data-mode='dark'] .dp,
+:root[data-mode='dark'] .sec-t {
+  font-family: var(--f-inter);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+:root[data-mode='dark'] .hd .dp {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+:root[data-mode='dark'] .hero2 h1 {
+  font-size: clamp(2.1rem, 6vw, 3.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+:root[data-mode='dark'] .hero-h {
+  font-size: clamp(2.1rem, 5.8vw, 3.9rem);
+  line-height: 1.08;
+}
+:root[data-mode='dark'] .alh h1 {
+  font-size: clamp(2rem, 5.4vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+:root[data-mode='dark'] .sec-t {
+  font-size: clamp(1.4rem, 3.2vw, 1.8rem);
+}
+:root[data-mode='dark'] .steps b,
+:root[data-mode='dark'] .av {
+  font-family: var(--f-inter);
+  font-weight: 700;
+}
+/* métadonnées, minuteurs, compteurs et notes : JetBrains Mono Regular */
+:root[data-mode='dark'] .meta,
+:root[data-mode='dark'] .num,
+:root[data-mode='dark'] .mpt,
+:root[data-mode='dark'] .trk > .du,
+:root[data-mode='dark'] .upv b,
+:root[data-mode='dark'] .edc .du,
+:root[data-mode='dark'] .vcap,
+:root[data-mode='dark'] .dist,
+:root[data-mode='dark'] .tab .mut,
+:root[data-mode='dark'] .pcm,
+:root[data-mode='dark'] .lkb span,
+:root[data-mode='dark'] #xpn,
+:root[data-mode='dark'] .xpp b,
+:root[data-mode='dark'] .pb2 .n,
+:root[data-mode='dark'] .tpi .n,
+:root[data-mode='dark'] .rkr .n,
+:root[data-mode='dark'] .avd b {
+  font-family: var(--fm);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+:root[data-mode='dark'] .meta {
+  font-size: 0.78rem;
+}
+:root[data-mode='dark'] .num {
+  font-size: 0.9em;
+}
+:root[data-mode='dark'] .num.text-xl {
+  font-size: 1.2rem;
+}
+:root[data-mode='dark'] .xpp b {
+  font-size: 0.85rem;
+}
+:root[data-mode='dark'] .tpi .n,
+:root[data-mode='dark'] .rkr .n {
+  font-size: 1.3rem;
+  color: var(--ot);
+}
+:root[data-mode='dark'] .vcap,
+:root[data-mode='dark'] .dist,
+:root[data-mode='dark'] .tab .mut {
+  font-size: 0.78rem;
+}
+:root[data-mode='dark'] .trk > .du {
+  font-size: 0.82rem;
+}
+/* les cartes Story, les edits et la scène vidéo gardent leur propre typographie dans les deux thèmes */
+:root[data-mode='dark'] .pcd,
+:root[data-mode='dark'] .edc,
+:root[data-mode='dark'] .edst,
+:root[data-mode='dark'] .stg,
+:root[data-mode='dark'] .pcw .rkn {
+  --fd: var(--f-anton);
+  --fu: var(--f-instr);
+}
+:root[data-mode='dark'] .pcd,
+:root[data-mode='dark'] .edc {
+  box-shadow:
+    0 0 0 1px #ffffff14,
+    0 12px 24px -16px #000;
+}
+
+/* ----- En-tête, cartes, champs ----- */
+:root[data-mode='dark'] .hd {
+  background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-mode='dark'] .pn,
+:root[data-mode='dark'] .pd,
+:root[data-mode='dark'] .note {
+  background: var(--bg-card);
+  background-blend-mode: normal;
+  border-color: var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 #ffffff08,
+    0 12px 26px -16px #000;
+}
+:root[data-mode='dark'] .note {
+  transform: none;
+}
+:root[data-mode='dark'] .tape {
+  background: #6b5f47b3;
+  box-shadow: none;
+}
+:root[data-mode='dark'] .pd:hover {
+  transform: translateY(-3px);
+}
+:root[data-mode='dark'] .pch:hover {
+  transform: translateY(-4px);
+}
+:root[data-mode='dark'] .srch,
+:root[data-mode='dark'] .fi {
+  border-width: 1px;
+  border-color: var(--ctl-soft);
+  background: var(--bg-card);
+}
+:root[data-mode='dark'] .hq input {
+  border: 1.5px solid var(--ctl);
+  background: var(--bg-card);
+  box-shadow: none;
+}
+:root[data-mode='dark'] .srch:focus,
+:root[data-mode='dark'] .fi:focus,
+:root[data-mode='dark'] .hq input:focus {
+  border-color: var(--accent-amber);
+}
+:root[data-mode='dark'] .hq input:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-amber) 28%, transparent);
+}
+:root[data-mode='dark'] .cv {
+  box-shadow:
+    0 14px 26px -14px #000,
+    0 2px 5px #0008;
+}
+:root[data-mode='dark'] .cv::after {
+  background: linear-gradient(125deg, #ffffff0f 0, #0000 40%, #0000 68%, #00000038 100%);
+}
+:root[data-mode='dark'] .lift,
+:root[data-mode='dark'] button:hover .lift {
+  transition: transform 0.25s;
+}
+:root[data-mode='dark'] button:hover .lift {
+  transform: translateY(-3px);
+}
+:root[data-mode='dark'] .av {
+  filter: saturate(0.5) brightness(0.86);
+}
+:root[data-mode='dark'] .bar {
+  background: #34372f;
+}
+
+/* ----- Boutons sobres et tactiles ----- */
+:root[data-mode='dark'] .btn {
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 70%, #fff 18%);
+  background: var(--accent-amber);
+  color: #181918;
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    inset 0 -2px 0 #0000002e,
+    0 8px 16px -10px #000;
+}
+:root[data-mode='dark'] .btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+:root[data-mode='dark'] .btn:active {
+  transform: none;
+  filter: brightness(0.95);
+}
+:root[data-mode='dark'] .btn.o {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 1px 0 #ffffff0a;
+}
+:root[data-mode='dark'] .btn.o:hover {
+  border-color: var(--ctl-soft);
+  filter: none;
+}
+:root[data-mode='dark'] .ab,
+:root[data-mode='dark'] .chip,
+:root[data-mode='dark'] .upv,
+:root[data-mode='dark'] .sb,
+:root[data-mode='dark'] .vb,
+:root[data-mode='dark'] .amc button {
+  border-width: 1px;
+  border-color: var(--border-subtle);
+  box-shadow: inset 0 1px 0 #ffffff0a;
+}
+:root[data-mode='dark'] .ab:hover,
+:root[data-mode='dark'] .chip:hover,
+:root[data-mode='dark'] .upv:hover,
+:root[data-mode='dark'] .sb:hover,
+:root[data-mode='dark'] .vc:hover {
+  border-color: var(--ctl-soft);
+}
+:root[data-mode='dark'] .sb.hot,
+:root[data-mode='dark'] .upv[aria-pressed='true'],
+:root[data-mode='dark'] .vb.on {
+  border-color: var(--accent-amber);
+  box-shadow: inset 0 1px 0 #ffffff33;
+}
+:root[data-mode='dark'] .chip.on,
+:root[data-mode='dark'] .amc button[aria-pressed='true'] {
+  border-color: var(--text-primary);
+  box-shadow: none;
+}
+:root[data-mode='dark'] .ab.on {
+  transform: none;
+  border: 1px solid var(--accent-amber);
+  background: color-mix(in srgb, var(--accent-amber) 13%, var(--bg-card));
+  color: var(--amber-text);
+  font: 600 0.95rem/1.5 var(--f-inter);
+  text-transform: none;
+  letter-spacing: 0;
+}
+:root[data-mode='dark'] .ab.on::before {
+  display: none;
+}
+:root[data-mode='dark'] .tab.on {
+  border-bottom-width: 2px;
+}
+:root[data-mode='dark'] .lkb[aria-pressed='true'] {
+  color: var(--brick-text);
+  border-color: var(--accent-brick);
+}
+:root[data-mode='dark'] .hrt.on {
+  color: var(--brick-text);
+}
+:root[data-mode='dark'] .hrt:hover {
+  background: color-mix(in srgb, var(--tx) 8%, transparent);
+}
+
+/* ----- Badges et états secondaires : brique ----- */
+:root[data-mode='dark'] .xpp {
+  border: 1px solid var(--accent-brick);
+  background: color-mix(in srgb, var(--accent-brick) 14%, var(--bg-primary));
+  color: var(--brick-text);
+}
+:root[data-mode='dark'] .kick {
+  border: 1px solid var(--accent-brick);
+  color: var(--brick-text);
+  transform: none;
+  font: 600 0.72rem var(--f-inter);
+  letter-spacing: 0.1em;
+}
+:root[data-mode='dark'] .bdg {
+  border: 1px solid var(--accent-brick);
+  color: var(--brick-text);
+  background: color-mix(in srgb, var(--accent-brick) 14%, transparent);
+}
+:root[data-mode='dark'] .bdg.cert,
+:root[data-mode='dark'] .bt.cr2.ok {
+  background: var(--accent-brick);
+  border-color: var(--accent-brick);
+  color: #fff9f0;
+}
+:root[data-mode='dark'] .bt {
+  border: 1px solid var(--accent-brick);
+  background: color-mix(in srgb, var(--accent-brick) 12%, transparent);
+}
+:root[data-mode='dark'] .bt.lk {
+  border-color: var(--border-subtle);
+  background: transparent;
+}
+:root[data-mode='dark'] .bg2 {
+  border: 1px solid var(--accent-amber);
+  color: var(--amber-text);
+}
+:root[data-mode='dark'] .xpl {
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--accent-amber) 8%, transparent);
+}
+:root[data-mode='dark'] .qr {
+  border: 1px solid var(--border-subtle);
+}
+:root[data-mode='dark'] .sticker {
+  top: 0.5rem;
+  right: 0.5rem;
+  transform: none;
+  padding: 0.1rem 0.55rem;
+  border-radius: 3px;
+  background: var(--accent-brick);
+  color: #fff9f0;
+  font: 700 0.66rem/1.5 var(--f-inter);
+  letter-spacing: 0.09em;
+  box-shadow: 0 2px 6px #0009;
+}
+:root[data-mode='dark'] .sticker::before {
+  display: none;
+}
+:root[data-mode='dark'] .nudge {
+  animation-name: nd-d;
+}
+@keyframes nd-d {
+  0%,
+  60%,
+  100% {
+    box-shadow: 0 0 0 0 #c47a4400;
+  }
+  30% {
+    box-shadow: 0 0 0 6px #c47a4440;
+  }
+}
+
+/* ----- Notes : les vinyles passent à l’ambre, avec un fin liseré pour rester lisibles sur le charbon ----- */
+:root[data-mode='dark'] .vd::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #50524b;
+}
+:root[data-mode='dark'] .vd .off {
+  opacity: 0.5;
+  filter: none;
+}
+:root[data-mode='dark'] .avd {
+  --lab: #c47a44 !important;
+}
+:root[data-mode='dark'] #vn > path:first-child {
+  fill: #090a09;
+}
+:root[data-mode='dark'] .sleeve .disc .avd::before {
+  content: '';
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #4a4d46,
+    0 14px 24px -12px #000;
+}
+:root[data-mode='dark'] .avd b {
+  font-size: calc(var(--z, 5rem) * 0.17);
+}
+:root[data-mode='dark'] .vr.live .vd:hover {
+  transform: scale(1.1);
+}
+
+/* ----- Toast ----- */
+:root[data-mode='dark'] #toast {
+  background: var(--bg-moss);
+  color: var(--text-primary);
+  border: 1px solid #3d413b;
+  box-shadow: 0 16px 32px -14px #000;
+}
+:root[data-mode='dark'] #toast button {
+  color: var(--amber-text);
+}
+
+/* ----- Accueil : un disque noir dépasse un peu à droite de chaque pochette ----- */
+:root[data-mode='dark'] .oth.cur {
+  box-shadow: inset 2px 0 0 var(--accent-amber);
+}
+:root[data-mode='dark'] .oth.cur b {
+  color: var(--ot);
+}
+:root[data-mode='dark'] .tlc {
+  isolation: isolate;
+}
+:root[data-mode='dark'] .tlc::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  left: 20%;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    conic-gradient(from 28deg, #0000 0, #ffffff0f 5%, #0000 11%, #0000 50%, #ffffff0a 56%, #0000 62%),
+    radial-gradient(circle closest-side, #181918 0 3%, #0000 3.4%),
+    radial-gradient(circle closest-side, #0000 0 3.2%, #c47a44 3.6% 32.6%, #7d4c2b 33% 34%, #0000 34.4%),
+    radial-gradient(circle closest-side, #101110 0 43%, #0000 43.4%),
+    repeating-radial-gradient(circle closest-side, #0e0f0e 0 1.5px, #2b2d2a 1.5px 3px);
+  box-shadow:
+    0 0 0 1px #4a4d46,
+    0 10px 18px -10px #000;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-mode='dark'] .tlc:hover::before,
+:root[data-mode='dark'] .tlc:focus-within::before {
+  transform: translateX(0.6rem) rotate(40deg);
+}
+
+/* ----- Fiche album : le disque dépasse légèrement de la pochette ----- */
+:root[data-mode='dark'] .sleeve {
+  margin-right: 2.9rem;
+}
+:root[data-mode='dark'] .sleeve .disc {
+  animation-name: outd;
+}
+@keyframes outd {
+  to {
+    transform: translateX(30%);
+  }
+}
+@keyframes outm {
+  to {
+    transform: translateX(24%);
+  }
+}
+@media (max-width: 767px) {
+  :root[data-mode='dark'] .sleeve {
+    margin-right: 1.7rem;
+  }
+  :root[data-mode='dark'] .sleeve .disc {
+    display: block;
+    width: 8.4rem;
+    animation-name: outm;
+  }
+  :root[data-mode='dark'] .sleeve .disc .avd {
+    --z: 8.4rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-mode='dark'] .sleeve .disc {
+    transform: translateX(30%);
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) {
+  :root[data-mode='dark'] .sleeve .disc {
+    transform: translateX(24%);
+  }
+}
+
+/* ----- Ondes sonores : ambre pour la partie lue, gris mat pour le reste ----- */
+:root[data-mode='dark'] .wf {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  height: var(--wh, 2rem);
+  --wa: var(--accent-amber);
+  --wo: var(--wave-off);
+}
+:root[data-mode='dark'] .wf i {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--h);
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--wa) calc(var(--p, 0%) * var(--n) - var(--i) * 100%), var(--wo) 0);
+}
+:root[data-mode='dark'] .wfm {
+  --wh: 1.05rem;
+  gap: 1.5px;
+  max-width: min(100%, 14rem);
+  margin-top: 0.35rem;
+}
+:root[data-mode='dark'] .wfp {
+  --wh: 2rem;
+}
+:root[data-mode='dark'] .pgs {
+  container-type: inline-size;
+  padding: 0.3rem 0;
+}
+:root[data-mode='dark'] .pgs:hover .wf {
+  --wo: #85847b;
+}
+:root[data-mode='dark'] .pgs .pgb,
+:root[data-mode='dark'] .trk .pgm {
+  display: none;
+}
+@container (max-width:560px) {
+  :root[data-mode='dark'] .wfp i:nth-child(2n) {
+    display: none;
+  }
+}
+@container (max-width:330px) {
+  :root[data-mode='dark'] .wfp i:not(:nth-child(4n + 1)) {
+    display: none;
+  }
+}
+:root[data-mode='dark'] .trk.cur {
+  background: color-mix(in srgb, var(--accent-amber) 7%, transparent);
+}
+
+/* ----- Lecteur : barre fixée en bas de la fiche album ----- */
+:root[data-mode='dark'] #mp {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  margin: 0;
+  gap: 1rem;
+  border-radius: 0;
+  border-width: 1px 0 0;
+  background: var(--bg-moss);
+  box-shadow: 0 -16px 32px -20px #000;
+  padding-top: 0.65rem;
+  padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px), calc((100% - 76rem) / 2 + 16px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px), calc((100% - 76rem) / 2 + 16px));
+}
+:root[data-mode='dark'] #mp .mpb {
+  box-shadow:
+    inset 0 1px 0 #ffffff33,
+    0 6px 14px -6px #000;
+}
+:root[data-mode='dark'] #mp .mpi b {
+  font-weight: 600;
+}
+:root[data-mode='dark'] #mp .mpt {
+  font-size: 0.74rem;
+}
+:root[data-mode='dark'] #mpa::after {
+  content: ' / 0:30';
+}
+:root[data-mode='dark'] #mp .mpe {
+  display: none;
+}
+:root[data-mode='dark'] #mpa {
+  white-space: nowrap;
+}
+:root[data-mode='dark'] body[data-v='al'],
+:root[data-mode='dark'] body[data-v='tr'] {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+:root[data-mode='dark'] body[data-v='al'] #toast,
+:root[data-mode='dark'] body[data-v='tr'] #toast {
+  bottom: calc(7.4rem + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 639px) {
+  :root[data-mode='dark'] #mp {
+    gap: 0.7rem;
+  }
+  :root[data-mode='dark'] #mp .mpb {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+  :root[data-mode='dark'] #mp .mpn .vb {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+  :root[data-mode='dark'] #mp .mpl {
+    display: none;
+  }
+  :root[data-mode='dark'] #mpa::after {
+    content: ' / 0:30 · simulé';
+  }
+  :root[data-mode='dark'] #mp .mpt {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 0.7rem;
+  }
+  :root[data-mode='dark'] .wfp {
+    --wh: 1.6rem;
+  }
+}
+
+/* ----- Retour sobre sur quelques effets « papier » ----- */
+:root[data-mode='dark'] .btn.sdl .fl {
+  background: #ffffff40;
+}
+:root[data-mode='dark'] .rank:hover,
+:root[data-mode='dark'] .dec:hover {
+  background: color-mix(in srgb, var(--tx) 5%, transparent);
+}

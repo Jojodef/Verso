@@ -1,0 +1,35 @@
+/* Verso · src/styles/index.css : point d'entrée des styles (importé par src/main.jsx).
+   L'ordre des imports fait la cascade, comme dans l'ancienne maquette. Nos feuilles restent hors des
+   couches Tailwind : à spécificité égale, elles passent devant les utilitaires. */
+@import 'tailwindcss';
+@import './fonts.css';
+@import './base.css';
+@import './covers-vinyls.css';
+@import './home-badges-drawer.css';
+@import './story-ambiances.css';
+@import './windows-album-reviews.css';
+@import './edits-punchlines.css';
+@import './tracks-profile.css';
+@import './theme-dark.css';
+
+/* `dark:` suit data-mode="dark" (et pas le réglage du système). Préfère quand même les variables. */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+/* Utilitaires Tailwind branchés sur les variables du thème : bg-paper, bg-card, text-tx, text-mut,
+   border-line, text-accent, bg-accent, text-accent-tx, bg-brick, font-display, font-ui, font-lyrics, font-mono… */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--pn);
+  --color-line: var(--line);
+  --color-tx: var(--tx);
+  --color-mut: var(--mut);
+  --color-accent: var(--or);
+  --color-accent-tx: var(--ot);
+  --color-on-accent: var(--on);
+  --color-brick: var(--accent-brick);
+  --color-err: var(--err);
+  --font-display: var(--fd);
+  --font-ui: var(--fu);
+  --font-lyrics: var(--fl);
+  --font-mono: var(--fm);
+}

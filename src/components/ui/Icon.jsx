@@ -1,0 +1,43 @@
+/* Icônes : chemins SVG de l'ancienne maquette (24×24, trait). Les chaînes sont statiques, jamais saisies par l'utilisateur. */
+const PATHS = {
+  h: '<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/>',
+  e: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  b: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  p: '<path d="M7 4l13 8-13 8z"/>',
+  q: '<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>',
+  u: '<path d="M5 15l7-7 7 7"/>',
+  d: '<path d="M5 9l7 7 7-7"/>',
+  c: '<path d="M4 5h16v11H9l-5 4z"/>',
+  l: '<path d="M15 5l-7 7 7 7"/>',
+  r: '<path d="M9 5l7 7-7 7"/>',
+  ck: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  sh: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  ex: '<path d="M9 9a3 3 0 1 1 4.3 2.7c-.8.4-1.3 1-1.3 1.8M12 17.5v.01"/>',
+  lk: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  bo: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  pl: '<path d="M12 5v14M5 12h14"/>',
+  ph: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 18.5h4"/>',
+  sk: '<path d="M18 5v14M16 12L6 5v14z"/>',
+  ch: '<path d="M6 9l6 6 6-6"/>',
+  dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+};
+
+/** <Icon n="h" fill /> : n = nom, fill = plein (cœur, lecture…), size = taille en px. */
+export default function Icon({ n, fill = false, size = 18 }) {
+  return (
+    <svg
+      className="ic"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill={fill ? 'currentColor' : 'none'}
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: PATHS[n] }}
+    />
+  );
+}

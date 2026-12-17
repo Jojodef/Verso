@@ -1,0 +1,4 @@
+# fins de ligne LF dans le dépôt, comme Prettier
+* text=auto eol=lf
+*.woff2 binary
+*.jpg binary

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Verso, paroles annotées, notes et favoris</title>
+    <meta
+      name="description"
+      content="Verso : albums et sons à noter avec des vinyles, punchlines annotées, cartes Story, edits, favoris et profil. Thème clair ou sombre."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Applique tout de suite le thème enregistré, avant React : pas d’éclair clair avant le sombre. -->
+    <script>
+      (function () {
+        try {
+          var r = document.documentElement,
+            m = localStorage.getItem('verso-mode'),
+            p = localStorage.getItem('verso-paper');
+          if (m === 'dark') r.dataset.mode = 'dark';
+          if (p === 'grey') r.dataset.paper = 'grey';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript
+      ><p style="padding: 2rem; font: 16px/1.5 system-ui">Verso a besoin de JavaScript pour s’afficher.</p></noscript
+    >
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

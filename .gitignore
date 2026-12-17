@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.local
+# archive de l'ancienne maquette : sauvegarde locale, pas dans le dépôt
+verso-projet.zip

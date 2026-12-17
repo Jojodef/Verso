@@ -1,0 +1,152 @@
+/* Verso · src/styles/tracks-profile.css   Sons à côté des albums (tuiles, fiche d’un son), onglet Profil, onglets de l’en-tête.
+   Ordre de chargement : celui de index.html (la cascade en dépend). */
+
+/* les sons à côté des albums (tuiles, fiche d’un son) et onglet Profil */
+.kd {
+  position: absolute;
+  z-index: 3;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+  background: #000a;
+  color: #fff;
+  font: 700 0.64rem/1.5 var(--fu);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tpl {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 42%;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin: -1.4rem 0 0 -1.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #0000004d;
+  border: 1.5px solid #fffc;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 14px #0006;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.tpl svg {
+  margin-left: 2px;
+}
+.tpl:hover,
+.tpl:focus-visible {
+  transform: scale(1.12);
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--on);
+}
+.tlk {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.tlk:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* fiche d’un son : le lien vers l’album reste cliquable (le titre Anton déborde de sa ligne) */
+.alh p .lnk {
+  position: relative;
+  z-index: 2;
+}
+
+/* en-tête : cinq onglets, resserrés sur petit écran pour tenir sur une seule ligne */
+@media (min-width: 640px) {
+  #nav .tab {
+    margin-right: 1rem;
+  }
+  #nav .tab:last-child {
+    margin-right: 0;
+  }
+}
+@media (max-width: 639px) {
+  #nav {
+    font-size: clamp(0.78rem, 3.8vw, 0.95rem);
+  }
+  #nav .tab {
+    margin-right: clamp(0.3rem, 3vw, 1.15rem);
+    padding-inline: 0.1rem;
+  }
+  #nav .tab:last-child {
+    margin-right: 0;
+  }
+}
+
+/* fiche d’un son : les autres titres de l’album */
+.oth {
+  border-top: 1px solid var(--line);
+}
+.oth:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.oth > button {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto 3rem;
+  align-items: center;
+  gap: 0.2rem 0.7rem;
+  width: 100%;
+  padding: 0.65rem 0.4rem;
+  text-align: left;
+  border-radius: 4px;
+}
+.oth > button:hover {
+  background: color-mix(in srgb, var(--tx) 4%, transparent);
+}
+.oth .n {
+  color: var(--mut);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.oth b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.oth .du {
+  justify-self: end;
+  color: var(--mut);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.oth.cur {
+  background: color-mix(in srgb, var(--or) 7%, transparent);
+  box-shadow: inset 3px 0 0 var(--or);
+}
+.oth.cur b {
+  color: var(--tx);
+}
+@media (max-width: 479px) {
+  .oth > button {
+    grid-template-columns: 2rem minmax(0, 1fr) 3rem;
+  }
+  .oth .rt {
+    display: none;
+  }
+}
