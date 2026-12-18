@@ -10,8 +10,9 @@ export const getA = (st, k) => {
 export const nm = k => (k[0] === 's' ? S[k.slice(2)].t : AL[k.slice(2)].t);
 /** note moyenne d'un album ou d'un son, avec la note de l'utilisateur */
 export const avg = (st, o, k) => {
-  const r = st.r[k] || 0;
-  return (o.avg * o.n + r) / (o.n + (r ? 1 : 0));
+  const r = st.r[k] || 0,
+    d = o.n + (r ? 1 : 0);
+  return d ? (o.avg * o.n + r) / d : 0; // 0 : pas encore noté (les albums recensés arrivent sans note)
 };
 /** note moyenne d'une punchline */
 export const sc = (st, k) => {
@@ -53,7 +54,6 @@ export const badges = st => {
         p: Math.min(x, 500) + '/500',
         c: 1,
       },
-      { t: 'Vidéaste', ok: s.vid >= 1, h: 'Ajoute une vidéo à une annotation', p: s.vid + '/1' },
       { t: 'Éclaireur', ok: s.ans >= 1, h: 'Réponds à une demande d’explication', p: s.ans + '/1' },
       { t: 'Monteur', ok: s.ed >= 1, h: 'Poste un edit TikTok, Reels ou Shorts', p: s.ed + '/1' },
       { t: 'Critique', ok: s.rv >= 1, h: 'Écris un avis sur un album', p: s.rv + '/1' },

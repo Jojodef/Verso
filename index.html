@@ -14,10 +14,9 @@
       (function () {
         try {
           var r = document.documentElement,
-            m = localStorage.getItem('verso-mode'),
-            p = localStorage.getItem('verso-paper');
+            m = localStorage.getItem('verso-mode');
           if (m === 'dark') r.dataset.mode = 'dark';
-          if (p === 'grey') r.dataset.paper = 'grey';
+          localStorage.removeItem('verso-paper'); // ancien choix de fond, supprimé
         } catch (e) {}
       })();
     </script>

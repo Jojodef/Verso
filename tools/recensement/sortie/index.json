@@ -1,0 +1,12 @@
+{
+  "genere_le": "2026-12-17T22:34:42.678Z",
+  "artistes": [
+    {
+      "id": "iam",
+      "nom": "IAM",
+      "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05",
+      "albums": 8,
+      "titres": 120
+    }
+  ]
+}

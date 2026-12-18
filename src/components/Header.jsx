@@ -3,24 +3,16 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { rk } from '../store/selectors.js';
 import Search from './Search.jsx';
-import { ModeToggle, PaperPicker } from './ThemeControls.jsx';
+import { ModeToggle } from './ThemeControls.jsx';
+import { Avatar } from './ui/Media.jsx';
 
-/* Favoris et Profil ouvrent la même page, sur un onglet différent */
+/* Le profil (avec les favoris) n'est plus un onglet : c'est la bulle d'avatar en haut à droite */
 const NAV = [
   ['home', 'Découvrir', 'home'],
   ['pl', 'Punchlines', 'pl'],
   ['ed', 'Edits', 'ed'],
-  ['fav', 'Favoris', 'prof', 'f'],
-  ['me', 'Profil', 'prof', 'a'],
 ];
-const navOn = (st, n) =>
-  n === 'home'
-    ? ['home', 'al', 'tr'].includes(st.v)
-    : n === 'fav'
-      ? st.v === 'prof' && st.tab === 'f'
-      : n === 'me'
-        ? st.v === 'prof' && st.tab !== 'f'
-        : st.v === n;
+const navOn = (st, n) => (n === 'home' ? ['home', 'al', 'tr', 'ar'].includes(st.v) : st.v === n);
 
 export default function Header({ theme }) {
   const { st } = useApp();
@@ -44,8 +36,12 @@ export default function Header({ theme }) {
 
   return (
     <header className="hd">
-      <div className="wrap flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
-        <button className="dp order-1 text-3xl" onClick={() => nav({ v: 'home' })} aria-label="Verso, accueil">
+      <div className="wrap flex flex-wrap items-center gap-x-2 gap-y-2 py-3 sm:gap-x-4">
+        <button
+          className="dp order-1 text-2xl sm:text-3xl"
+          onClick={() => nav({ v: 'home' })}
+          aria-label="Verso, accueil"
+        >
           Verso<span style={{ color: 'var(--or)' }}>/</span>
         </button>
         <button
@@ -59,15 +55,23 @@ export default function Header({ theme }) {
             <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
           </svg>
           <b id="xpn">{st.xp}</b>
-          <span>XP</span>
+          <span className="max-sm:hidden">XP</span>
           <span id="xpr" className="hidden xl:inline">
             {' · ' + rk(st.xp)[1]}
           </span>
         </button>
-        <div className="order-2 flex items-center gap-3 sm:order-3 lg:order-4">
-          <PaperPicker paper={theme.paper} onChange={theme.setPaper} />
+        <div className="order-2 flex items-center gap-2 sm:order-3 sm:gap-3 lg:order-4">
           <ModeToggle mode={theme.mode} onToggle={theme.toggleMode} />
         </div>
+        <button
+          className={'pfb order-2 sm:order-3 lg:order-4' + (st.v === 'prof' ? ' on' : '')}
+          onClick={() => nav({ v: 'prof', tab: 'a' })}
+          aria-label={'Mon profil, @' + st.me}
+          aria-current={st.v === 'prof' ? 'page' : undefined}
+          title={'@' + st.me}
+        >
+          <Avatar u={st.me} z="1.9rem" />
+        </button>
         <Search key={'search' + st.nav} variant="header" />
         <nav
           ref={tabs}

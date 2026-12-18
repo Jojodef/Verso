@@ -2,6 +2,7 @@ import { AL, S } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import { avg } from '../../store/selectors.js';
+import ArtistLink from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
 import { Mini, Vin } from '../ui/Vinyl.jsx';
@@ -22,7 +23,7 @@ function Heart({ k }) {
 }
 
 /** Pochette d'album à noter d'un clic (accueil). */
-export function AlbumTile({ id }) {
+export function AlbumTile({ id, noArtist = false }) {
   const { st } = useApp();
   const nav = useNav();
   const a = AL[id],
@@ -34,6 +35,7 @@ export function AlbumTile({ id }) {
           <Cover a={id} className="lift" />
         </button>
         {st.f[k] ? <span className="sticker">Favori</span> : null}
+        {a.reel ? <span className="bdg bg-card absolute top-2 left-2">Réel</span> : null}
         <div className="ov">
           <Vin v={st.r[k] || 0} z="1.1rem" k={k} act="rate" />
           <Heart k={k} />
@@ -43,7 +45,9 @@ export function AlbumTile({ id }) {
         {a.t}
       </h3>
       <p className="mut meta truncate text-sm">
-        {a.ar} · {a.y} · {a.kd}
+        {noArtist ? null : <ArtistLink name={a.ar} />}
+        {noArtist ? '' : ' · '}
+        {a.y} · {a.kd}
       </p>
       <p className="mt-1">
         <Mini v={avg(st, a, k)} />
@@ -86,7 +90,7 @@ export function SoundTile({ id }) {
         {s.t}
       </h3>
       <p className="mut meta truncate text-sm">
-        {a.ar} · {a.t}
+        <ArtistLink name={a.ar} /> · {a.t}
       </p>
       <p className="mt-1 flex flex-wrap items-center gap-x-3">
         <Mini v={avg(st, s, k)} />

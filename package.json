@@ -8,7 +8,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "recenser": "node tools/recensement/recenser.mjs",
+    "recenser:spotify": "node tools/recensement/spotify.mjs",
+    "recenser:catalogue": "node tools/recensement/vers-catalogue.mjs && prettier --write src/data/recense.js",
+    "recenser:pochettes": "node tools/recensement/vers-catalogue.mjs --pochettes && prettier --write src/data/recense.js"
   },
   "dependencies": {
     "react": "^19.3.1",

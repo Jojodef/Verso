@@ -2,7 +2,6 @@ import { useCallback, useRef, useState } from 'react';
 
 // Clés localStorage partagées avec le script inline de index.html (appliqué avant React).
 const MODE_KEY = 'verso-mode';
-const PAPER_KEY = 'verso-paper';
 
 const root = () => document.documentElement;
 const save = (k, v) => {
@@ -13,10 +12,9 @@ const save = (k, v) => {
   }
 };
 
-/** Thème clair/sombre et fond papier (crème ou gris), posés en data-attributs sur <html>. */
+/** Thème clair/sombre, posé en data-attribut sur <html> (le fond papier est toujours le crème). */
 export function useTheme() {
   const [mode, setModeState] = useState(() => (root().dataset.mode === 'dark' ? 'dark' : 'light'));
-  const [paper, setPaperState] = useState(() => (root().dataset.paper === 'grey' ? 'grey' : 'cream'));
   const fadeTimer = useRef(0);
 
   const setMode = useCallback(m => {
@@ -31,15 +29,7 @@ export function useTheme() {
     setModeState(m);
   }, []);
 
-  const setPaper = useCallback(p => {
-    const r = root();
-    if (p === 'grey') r.dataset.paper = 'grey';
-    else delete r.dataset.paper;
-    save(PAPER_KEY, p);
-    setPaperState(p);
-  }, []);
-
   const toggleMode = useCallback(() => setMode(mode === 'dark' ? 'light' : 'dark'), [mode, setMode]);
 
-  return { mode, paper, setMode, setPaper, toggleMode };
+  return { mode, setMode, toggleMode };
 }

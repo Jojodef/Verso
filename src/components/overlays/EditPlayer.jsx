@@ -4,6 +4,7 @@ import { AL, S } from '../../data/index.js';
 import { dsec, fk } from '../../lib/format.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
+import ArtistLink from '../ArtistLink.jsx';
 import { EDA, edLk, nu } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Bdg } from '../ui/Media.jsx';
@@ -86,7 +87,7 @@ function PlayerBody({ id }) {
           </button>
         </div>
         <p className="text-sm">
-          {s.t} · <b>{al.t}</b>, {al.ar}
+          {s.t} · <b>{al.t}</b>, <ArtistLink name={al.ar} />
         </p>
         <button
           className="btn s"

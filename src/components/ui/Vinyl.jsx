@@ -1,7 +1,7 @@
 /* Notes en vinyles : disques pleins ou à moitié, jamais d'étoiles. Le symbole #vn est défini dans SvgDefs. */
 import { useState } from 'react';
 import { useApp } from '../../store/AppContext.jsx';
-import { cap, fmt } from '../../lib/format.js';
+import { cap, fmt, note } from '../../lib/format.js';
 
 const clamp01 = x => Math.max(0, Math.min(1, x));
 /** valeur d'un clic ou d'un survol sur le disque i : moitié gauche = demi-point */
@@ -33,7 +33,7 @@ export function Vin({ v, z = '1.2rem', k, act = 'rate', onPreview }) {
       style={{ '--z': z }}
       {...(live
         ? { role: 'group', 'aria-label': 'Note sur 5 vinyles' }
-        : { role: 'img', 'aria-label': fmt(v) + ' sur 5' })}
+        : { role: 'img', 'aria-label': v ? fmt(v) + ' sur 5' : 'Pas encore noté' })}
     >
       {[0, 1, 2, 3, 4].map(i => {
         const disc = (
@@ -86,7 +86,7 @@ export function Avd({ v, z = '5rem', lab }) {
       <svg viewBox="0 0 100 100" aria-hidden="true">
         <use href="#vn" />
       </svg>
-      <b>{fmt(v)}</b>
+      <b>{note(v)}</b>
     </span>
   );
 }
@@ -111,7 +111,7 @@ export function Mini({ v, n }) {
   return (
     <span className="inline-flex items-center gap-2">
       <Vin v={v} z="1rem" />
-      <b className="num">{fmt(v)}</b>
+      <b className="num">{note(v)}</b>
       {n ? <span className="meta mut text-xs">({n.toLocaleString('fr-FR')})</span> : null}
     </span>
   );

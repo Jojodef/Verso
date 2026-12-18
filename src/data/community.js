@@ -77,7 +77,7 @@ export const U = {
   flowdocteur: { x: 340, b: 'Expert Sélim Vaux' },
   okapi_fan: { x: 420, b: 'Expert Dame Okapi' },
   nuit_blanche: { x: 150, b: '' },
-  clip_addict: { x: 260, b: 'Vidéaste' },
+  clip_addict: { x: 260, b: 'Monteur' },
   maman_de_rimeur: { x: 90, b: '' },
 };
 export const C0 = {
@@ -108,4 +108,4 @@ export const RK = [
   [300, 'Archive vivante'],
   [500, 'Certifié'],
 ];
-export const XP = { txt: 20, vid: 40, bty: 10, val: 5, req: 2, me2: 1, ed: 15, rv: 10 };
+export const XP = { txt: 20, bty: 10, val: 5, req: 2, me2: 1, ed: 15, rv: 10 };

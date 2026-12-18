@@ -416,6 +416,13 @@ body.mo {
     justify-self: end;
   }
 }
+/* mobile : « Pas encore de punchline · Proposer » passe à la ligne au lieu de déborder sur les vinyles */
+@media (max-width: 639px) {
+  .trk > .nopl {
+    white-space: normal;
+    max-width: 100%;
+  }
+}
 .pb2 {
   width: 2.2rem;
   height: 2.2rem;

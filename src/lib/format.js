@@ -1,6 +1,8 @@
 import { AL, S, CAP } from '../data/index.js';
 
 export const fmt = n => n.toFixed(1).replace('.', ',');
+/** note moyenne à afficher : « – » tant que personne n'a noté (les albums recensés arrivent sans note) */
+export const note = n => (n ? fmt(n) : '–');
 /** 12400 → « 12,4 k » */
 export const fk = n => (n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + ' k' : String(n));
 /** minuscules sans accents, pour la recherche */

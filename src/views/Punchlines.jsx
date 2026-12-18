@@ -1,6 +1,7 @@
 /* Page Punchlines : les 3 meilleures de chaque morceau, puis le top par votes de la communauté. */
 import { AL, S, O, ks, hasPl } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
+import ArtistLink from '../components/ArtistLink.jsx';
 import { useNav } from '../store/useNav.js';
 import { PK, arOf, avg, getA, tf, top3, vts } from '../store/selectors.js';
 import { Pcw, Upvote } from '../components/cards/StoryCard.jsx';
@@ -27,7 +28,7 @@ function SongHead({ id }) {
           </button>
         </h3>
         <p className="mut meta text-sm">
-          {al.ar} · {al.t} · {s.d}
+          <ArtistLink name={al.ar} /> · {al.t} · {s.d}
         </p>
       </div>
       <div className="hidden shrink-0 sm:block">
@@ -50,7 +51,7 @@ function RankRow({ k, n }) {
           <Hb k={k} />
         </p>
         <p className="mut meta text-xs">
-          {s.t} · {AL[s.al].ar}
+          {s.t} · <ArtistLink name={AL[s.al].ar} />
           {A.vid ? ' · vidéo ' + A.vid.src : ''}
         </p>
       </div>
@@ -68,7 +69,14 @@ function RankRow({ k, n }) {
 export default function Punchlines() {
   const { st, dispatch } = useApp();
   const set = patch => dispatch({ type: 'set', patch });
-  const arts = [...new Set(Object.values(AL).map(a => a.ar))];
+  // seulement les artistes qui ont au moins une punchline (les artistes recensés n'en ont pas encore)
+  const arts = [
+    ...new Set(
+      Object.values(AL)
+        .filter(a => a.tr.some(hasPl))
+        .map(a => a.ar)
+    ),
+  ];
   const ok = k => (st.pa === 'all' || arOf(k) === st.pa) && tf(st, k, st.pt);
   const tv = id => ks(id).reduce((t, k) => t + vts(st, k), 0);
   const songs = Object.keys(S)
@@ -81,9 +89,13 @@ export default function Punchlines() {
   return (
     <>
       <h1 className="dp mb-2 text-5xl">Punchlines</h1>
-      <p className="mut mb-5">
+      <p className="mut mb-3">
         Trois punchlines par morceau, classées par la communauté. Touche une carte pour créer ta Story.
       </p>
+      <button className="btn s mb-5" onClick={() => dispatch({ type: 'pfo' })}>
+        <Icon n="pl" size={14} />
+        Proposer une punchline
+      </button>
       <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Artiste">
           {['all', ...arts].map(a => (

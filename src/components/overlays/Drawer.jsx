@@ -3,15 +3,15 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { AL, S, P, O, U, C0, XP, hc, ks } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
-import { mkVid } from '../../store/reducer.js';
+import ArtistLink from '../ArtistLink.jsx';
 import { ce, getA, nu, sc } from '../../store/selectors.js';
+import { AnnotateButton, MyAnnotations } from '../Proposals.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Bdg, Hb } from '../ui/Media.jsx';
 import { Mini, RateRow, Vin } from '../ui/Vinyl.jsx';
 import { useModalFocus } from './useModalFocus.js';
 
 const ERR = { color: 'var(--err)' };
-const LINK_ERR = 'Ce lien ne marche pas : il doit commencer par https://';
 
 function Head({ k, label }) {
   const { dispatch } = useApp();
@@ -54,7 +54,7 @@ function Source({ id }) {
         {s.t}
       </button>{' '}
       <span className="mut">
-        · {al.ar} · {al.t}
+        · <ArtistLink name={al.ar} /> · {al.t}
       </span>
     </p>
   );
@@ -64,20 +64,13 @@ function Source({ id }) {
 function Undecoded({ k }) {
   const { st, dispatch } = useApp();
   const [text, setText] = useState('');
-  const [link, setLink] = useState('');
   const [err, setErr] = useState('');
   const A = getA(st, k),
     asked = st.rq[k];
   const publish = () => {
     const t = text.trim().slice(0, 400);
     if (t.length < 12) return setErr('Écris une phrase ou deux : au moins 12 caractères.');
-    const vu = link.trim();
-    let video = null;
-    if (vu) {
-      video = mkVid(vu);
-      if (!video) return setErr(LINK_ERR);
-    }
-    dispatch({ type: 'expl', text: t, video });
+    dispatch({ type: 'expl', text: t });
   };
   return (
     <>
@@ -91,6 +84,7 @@ function Undecoded({ k }) {
         </span>
       </blockquote>
       <Source id={O[k]} />
+      <AnnotateButton k={k} />
       <p className="mt-3 font-semibold">
         {A.q} personne{A.q > 1 ? 's veulent' : ' veut'} comprendre cette ligne.
       </p>
@@ -99,7 +93,7 @@ function Undecoded({ k }) {
         {asked ? 'Tu l’as demandé' : 'Moi aussi, je veux comprendre · +' + XP.me2 + ' XP'}
       </button>
       <div className="mt-5 pt-4" style={{ borderTop: '1.5px dashed var(--line)' }}>
-        <p className="font-semibold">Tu as la ref ? Explique-la en deux phrases.</p>
+        <p className="font-semibold">Explique cette ligne en deux phrases.</p>
         <label className="sr-only" htmlFor="ex">
           Ton explication
         </label>
@@ -108,25 +102,12 @@ function Undecoded({ k }) {
           className="fi mt-2"
           rows={3}
           maxLength={400}
-          placeholder="Ex : ça renvoie à… et ça joue sur…"
+          placeholder="Ex : ici, il veut dire que… et il joue sur…"
           value={text}
           onChange={e => setText(e.target.value)}
         />
-        <label className="mut mt-3 block text-sm" htmlFor="ev">
-          Lien vidéo, si tu l’as (YouTube, TikTok, interview)
-        </label>
-        <input
-          id="ev"
-          className="fi mt-1"
-          type="url"
-          inputMode="url"
-          placeholder="https://…"
-          value={link}
-          onChange={e => setLink(e.target.value)}
-        />
         <p className="xpl mt-3">
-          Tu gagnes <b>+{XP.txt + XP.bty} XP</b>, dont {XP.bty} de prime pour avoir répondu à une demande. Avec un lien
-          vidéo, <b>+{XP.vid} XP</b> de plus.
+          Tu gagnes <b>+{XP.txt + XP.bty} XP</b>, dont {XP.bty} de prime pour avoir répondu à une demande.
         </p>
         <button className="btn mt-3" onClick={publish}>
           Publier l’explication
@@ -137,76 +118,28 @@ function Undecoded({ k }) {
           </p>
         ) : null}
       </div>
-      <p className="mut mt-4 text-xs">
-        Pas de vidéo sous la main ? Publie l’explication seule : quelqu’un d’autre pourra y joindre la vidéo, et vous
-        serez crédités tous les deux.
-      </p>
+      <MyAnnotations k={k} />
     </>
   );
 }
 
-/** Vidéo de la ref : carte cliquable, formulaire d'ajout, ou bouton pour l'ajouter. */
-function VideoRef({ k, A, al }) {
-  const { st, dispatch } = useApp();
-  const [link, setLink] = useState('');
-  const [err, setErr] = useState('');
-  const attach = () => {
-    const v = mkVid(link.trim());
-    if (!v) return setErr(LINK_ERR);
-    dispatch({ type: 'vok', video: v });
-  };
-  if (A.vid)
-    return (
-      <a className="vc" href={A.vid.url} target="_blank" rel="noopener noreferrer">
-        <span className="vct">
-          <img src={al.cl[0]} alt="" />
-          <i>
-            <Icon n="p" fill />
-          </i>
-        </span>
-        <span className="min-w-0">
-          <span className="src">{A.vid.src}</span>
-          <span className="mt-1 block text-sm leading-snug font-semibold">{A.vid.t}</span>
-          <span className="mut mt-0.5 block text-xs">ajoutée par @{nu(st, A.vid.u)}</span>
-        </span>
-      </a>
-    );
-  if (st.av === k)
-    return (
-      <div>
-        <label htmlFor="vu" className="text-sm font-semibold">
-          Colle le lien de l’extrait
-        </label>
-        <div className="mt-1 flex gap-2">
-          <input
-            id="vu"
-            className="fi"
-            type="url"
-            inputMode="url"
-            placeholder="https://youtube.com/… ou tiktok.com/…"
-            autoFocus
-            value={link}
-            onChange={e => setLink(e.target.value)}
-          />
-          <button className="btn s shrink-0" onClick={attach}>
-            Attacher
-          </button>
-        </div>
-        <p className="mut mt-1 text-xs">
-          On reconnaît YouTube, TikTok ou une interview. Tu seras crédité sous la punchline.
-        </p>
-        {err ? (
-          <p className="mt-1 text-sm" style={ERR} role="alert">
-            {err}
-          </p>
-        ) : null}
-      </div>
-    );
+/** Vidéo déjà associée à une punchline du catalogue (on n'en ajoute plus) : carte cliquable. */
+function VideoCard({ A, al }) {
+  const { st } = useApp();
   return (
-    <button className="ab w-full justify-center" onClick={() => dispatch({ type: 'avo' })}>
-      <Icon n="lk" />
-      Ajouter la vidéo de la ref · +{XP.vid} XP
-    </button>
+    <a className="vc" href={A.vid.url} target="_blank" rel="noopener noreferrer">
+      <span className="vct">
+        <img src={al.cl[0]} alt="" />
+        <i>
+          <Icon n="p" fill />
+        </i>
+      </span>
+      <span className="min-w-0">
+        <span className="src">{A.vid.src}</span>
+        <span className="mt-1 block text-sm leading-snug font-semibold">{A.vid.t}</span>
+        <span className="mut mt-0.5 block text-xs">ajoutée par @{nu(st, A.vid.u)}</span>
+      </span>
+    </a>
   );
 }
 
@@ -380,21 +313,22 @@ function Decoded({ k }) {
       </blockquote>
       <Source id={id} />
       <p className="mt-3 leading-relaxed">{A.e}</p>
-      <p className="mt-4 mb-2 font-semibold">Vidéo de la ref</p>
-      <VideoRef k={k} A={A} al={al} />
+      <AnnotateButton k={k} />
+      {A.vid ? (
+        <>
+          <p className="mt-4 mb-2 font-semibold">Vidéo</p>
+          <VideoCard A={A} al={al} />
+        </>
+      ) : null}
       <p className="cr mt-3">
         <span>
           Explication <b>@{who}</b>
         </span>
-        <span>
-          {A.vid ? (
-            <>
-              Vidéo <b>@{nu(st, A.vid.u)}</b>
-            </>
-          ) : (
-            'Vidéo : pas encore'
-          )}
-        </span>
+        {A.vid ? (
+          <span>
+            Vidéo <b>@{nu(st, A.vid.u)}</b>
+          </span>
+        ) : null}
         {ok.length ? (
           <span>
             Validée par{' '}
@@ -462,6 +396,7 @@ function Decoded({ k }) {
       </p>
       <RateRow k={k} z="1.7rem" act="prate" />
       <LyricVideo k={k} A={A} al={al} />
+      <MyAnnotations k={k} />
       <Comments k={k} />
     </>
   );

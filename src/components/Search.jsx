@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AL, S, P, O } from '../data/index.js';
 import { nz } from '../lib/format.js';
+import { allArtists } from '../store/artists.js';
 import { useNav } from '../store/useNav.js';
 import { Cover } from './ui/Media.jsx';
 
@@ -18,7 +19,17 @@ function find(q) {
     pl = Object.keys(P)
       .filter(k => nz(P[k]).includes(q))
       .slice(0, 4);
+  const ar = allArtists()
+    .filter(x => nz(x.nom).includes(q))
+    .slice(0, 3);
   return [
+    ...ar.map(x => ({
+      g: 'Artistes',
+      cover: x.albums[x.albums.length - 1],
+      t: x.nom,
+      s: `Artiste · ${x.albums.length} ${x.albums.length > 1 ? 'albums' : 'album'}`,
+      go: { v: 'ar', ar: x.id },
+    })),
     ...so.map(i => ({
       g: 'Sons',
       cover: S[i].al,

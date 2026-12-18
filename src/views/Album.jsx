@@ -1,7 +1,10 @@
 /* Fiche album : note, lecteur 30 s, tracklist avec punchlines, edits de la communauté, avis. */
 import { useState } from 'react';
-import { AL, S, P, RV, XP, ks } from '../data/index.js';
-import { cap, cut, durT, fmt } from '../lib/format.js';
+import { AL, ARTISTES, S, P, RV, XP, ks } from '../data/index.js';
+import { cap, cut, durT, fmt, note } from '../lib/format.js';
+import ArtistLink from '../components/ArtistLink.jsx';
+import { MediaBadges } from '../components/Listen.jsx';
+import SpotifyPlayer from '../components/SpotifyPlayer.jsx';
 import { useApp } from '../store/AppContext.jsx';
 import { usePlayer } from '../store/PlayerContext.jsx';
 import { useNav } from '../store/useNav.js';
@@ -29,7 +32,7 @@ function Tpi({ k, j }) {
             </span>
           </p>
           <p className="e">
-            À décrypter · {A.q} demande{A.q > 1 ? 's' : ''}. Tu as la ref ?
+            À décrypter · {A.q} demande{A.q > 1 ? 's' : ''}. Tu peux l’expliquer ?
           </p>
           <div className="ac">
             <button className="sb hot" onClick={() => dispatch({ type: 'openDr', k })}>
@@ -97,6 +100,7 @@ function TrackRow({ t, i }) {
             <button className="tlk" onClick={() => nav({ v: 'tr', s: t })} title="Ouvrir la fiche du son">
               {s.t}
             </button>
+            <MediaBadges id={t} className="ml-2" />
             <span className="eq" aria-hidden="true">
               <i />
               <i />
@@ -121,7 +125,12 @@ function TrackRow({ t, i }) {
             <Icon n="ch" size={13} />
           </button>
         ) : (
-          <span className="nopl">Pas encore de punchline</span>
+          <span className="nopl">
+            Pas encore de punchline ·{' '}
+            <button className="lnk" onClick={() => dispatch({ type: 'pfo', s: t })}>
+              Proposer
+            </button>
+          </span>
         )}
         <span className="rt">
           <Vin v={st.r[k] || 0} z="1rem" k={k} act="rate" />
@@ -254,6 +263,45 @@ function AlbumReviews({ id }) {
   );
 }
 
+/** Album recensé (vrai artiste) : d'où viennent les infos, résumé de l'artiste avec sa source et sa licence. */
+function ReelNote({ a }) {
+  const ar = ARTISTES[a.reel.artiste];
+  return (
+    <section className="pn rc mt-6" aria-label="Source des informations">
+      <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+        <span className="bdg">Réel · prototype</span>
+        Infos issues de{' '}
+        <a
+          className="lnk"
+          href={'https://musicbrainz.org/release-group/' + a.reel.mbid}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          MusicBrainz
+        </a>
+      </p>
+      {ar?.bio ? (
+        <p className="mt-2 text-sm leading-relaxed">
+          {ar.bio.texte}{' '}
+          <span className="mut text-xs">
+            Source :{' '}
+            <a className="lnk" href={ar.bio.source} target="_blank" rel="noopener noreferrer">
+              Wikipedia
+            </a>
+            , {ar.bio.licence}.
+          </span>
+        </p>
+      ) : null}
+      <p className="mut mt-2 text-xs">
+        {a.reel.vraiePochette
+          ? 'Pochette : Cover Art Archive.'
+          : 'Pochette générée par Verso : la vraie pochette n’est pas affichée (elle peut montrer le visage de l’artiste).'}{' '}
+        Pas encore de note, de punchline ni de clip : propose-en une depuis la fiche d’un son.
+      </p>
+    </section>
+  );
+}
+
 export default function Album() {
   const { st, dispatch } = useApp();
   const nav = useNav();
@@ -291,13 +339,15 @@ export default function Album() {
             {a.kd} · {a.y} · {a.gn}
           </p>
           <h1 className="dp">{a.t}</h1>
-          <p className="text-lg">{a.ar}</p>
+          <p className="text-lg">
+            <ArtistLink name={a.ar} />
+          </p>
           <p className="mut meta text-sm">
             {a.tr.length} titres · {durT(id)}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Vin v={v} z="1.5rem" />
-            <span className="num text-xl font-bold">{fmt(v)}</span>
+            <span className="num text-xl font-bold">{note(v)}</span>
             <span className="mut meta text-sm">sur 5 · {n.toLocaleString('fr-FR')} notes</span>
           </div>
         </div>
@@ -315,6 +365,9 @@ export default function Album() {
           </div>
         </div>
       </section>
+
+      {a.reel ? <ReelNote a={a} /> : null}
+      {a.reel?.spotify ? <SpotifyPlayer sp={a.reel.spotify} title={a.t} artist={a.ar} /> : null}
 
       <MiniPlayer a={id} />
 

@@ -11,7 +11,7 @@ import Icon from '../components/ui/Icon.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
 import { Arrows, Row, TypeChips } from '../components/ui/Row.jsx';
 
-const FL = { all: 'Rap FR', cl: 'Classiques', new: 'Sorties de la semaine' };
+const FL = { all: 'Rap FR', cl: 'Classiques', new: 'Sorties de la semaine', reel: 'Vrais artistes (prototype)' };
 
 /** évite deux sons du même album d'affilée */
 const mix = a => {
@@ -187,7 +187,7 @@ export default function Home() {
       <section className="py-8">
         <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-1">
           <h2 className="sec-t">Punchlines à décrypter</h2>
-          <span className="mut pb-1 text-sm">Tu as la ref ? Explique-la, tu gagnes des XP.</span>
+          <span className="mut pb-1 text-sm">Tu comprends la ligne ? Explique-la, tu gagnes des XP.</span>
         </div>
         {dq.length ? (
           <ul>

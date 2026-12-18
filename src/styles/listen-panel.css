@@ -1,0 +1,123 @@
+/* Verso · src/styles/listen-panel.css   Panneau d'écoute (clip YouTube / exclu SoundCloud) et badges « Clip » / « Exclu SoundCloud ».
+   Tout passe par les variables du thème (--pn, --line, --tx, --mut, --shadow) : clair crème et sombre #181918 suivent tout seuls. */
+
+/* panneau : à droite sur ordinateur et tablette, en bas sur mobile ; pas de fond assombri (la page reste utilisable) */
+.lpn {
+  position: fixed;
+  z-index: 70; /* au-dessus de l'en-tête (50), sous les fenêtres (90) et le grain (99) */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(24rem, 100vw);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  background: var(--pn);
+  color: var(--tx);
+  border-left: 1px solid var(--line);
+  box-shadow: -14px 0 34px -20px var(--shadow);
+  outline: none;
+  animation: lpin 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes lpin {
+  from {
+    transform: translateX(1.5rem);
+    opacity: 0;
+  }
+}
+@keyframes lpup {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+}
+.lpn-h {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.lpn .cv-s {
+  width: 3rem;
+  flex: none;
+}
+.lpn-x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-left: auto;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+}
+.lpn-x:hover {
+  border-color: var(--mut);
+}
+.lpn-yt {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  background: #000;
+}
+.lpn-sc {
+  display: block;
+  width: 100%;
+  height: 166px;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* grand écran : la page se décale pour ne rien cacher sous le panneau */
+@media (min-width: 1024px) {
+  body.has-lp {
+    padding-right: 24rem;
+  }
+}
+@media (max-width: 639px) {
+  .lpn {
+    top: auto;
+    width: 100%;
+    max-height: 85dvh;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -14px 34px -20px var(--shadow);
+    animation-name: lpup;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lpn {
+    animation: none;
+  }
+}
+
+/* badges discrets d'un son */
+.mbd {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  vertical-align: middle;
+}
+.mbd .bdg {
+  font-size: 0.66rem;
+  padding: 0.05rem 0.4rem;
+}
+/* dans une ligne de tracklist : `.tt b span` coupe le texte avec « … », pas pour nos badges ; sur mobile ils passent sous le titre */
+.tt b .mbd,
+.tt b .mbd .bdg {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .tt b {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+  .tt b .mbd {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}

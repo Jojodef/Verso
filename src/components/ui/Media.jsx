@@ -9,7 +9,15 @@ export function Cover({ a, className = '', alt = true }) {
   const al = AL[a];
   return (
     <div className={`cv ${className}`}>
-      <img src={al.img} alt={alt ? `Pochette de ${al.t}, ${al.ar}` : ''} decoding="async" />
+      <img
+        src={al.img}
+        alt={alt ? `Pochette de ${al.t}, ${al.ar}` : ''}
+        decoding="async"
+        // pochette distante introuvable : on montre la pochette générée (champ `fb`, albums recensés)
+        onError={e => {
+          if (al.fb && e.currentTarget.src !== al.fb) e.currentTarget.src = al.fb;
+        }}
+      />
     </div>
   );
 }

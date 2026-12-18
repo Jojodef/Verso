@@ -1,10 +1,11 @@
-/* Profil et favoris : albums et sons ensemble ; onglets Aperçu, Favoris, Écoutés, Ma liste, Punchlines, Edits, Références, Journal. */
+/* Profil et favoris : albums et sons ensemble ; onglets Aperçu, Favoris, Écoutés, Ma liste, Punchlines, Edits, Propositions, Références, Journal. */
 import { useState } from 'react';
 import { AL, S, O, RK, XP } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, badges, keysOf, nm, rk } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
+import { ProposalsTab } from '../components/Proposals.jsx';
 import { Bdg, Cover, Empty, Hb } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { RateRow, Vin } from '../components/ui/Vinyl.jsx';
@@ -109,7 +110,6 @@ function Refs() {
     s = st.sa,
     how = [
       ['Expliquer une punchline', XP.txt],
-      ['Ajouter la vidéo (YouTube, TikTok, interview)', XP.vid],
       ['Poster un edit TikTok, Reels ou Shorts', XP.ed],
       ['Répondre à une demande d’explication', XP.bty],
       ['Écrire un avis sur un album', XP.rv],
@@ -158,9 +158,6 @@ function Refs() {
             </li>
           ))}
         </ul>
-        <p className="mut mt-3 text-xs">
-          Une annotation avec vidéo rapporte ×3 : {XP.txt} XP pour l’explication, {XP.vid} XP de plus pour la vidéo.
-        </p>
       </section>
       <section className="min-w-0">
         <h3 className="mb-3 font-bold">
@@ -182,7 +179,7 @@ function Refs() {
         </div>
         <h3 className="mt-8 mb-2 font-bold">Tes contributions</h3>
         <p className="text-sm">
-          {s.ann} annotation{s.ann > 1 ? 's' : ''} · {s.vid} vidéo{s.vid > 1 ? 's' : ''} · {s.ed} edit
+          {s.ann} annotation{s.ann > 1 ? 's' : ''} · {s.ed} edit
           {s.ed > 1 ? 's' : ''} · {s.rv} avis · {s.req} demande{s.req > 1 ? 's' : ''} d’explication
         </p>
       </section>
@@ -347,6 +344,7 @@ export default function Profile() {
       ['q', 'Ma liste', qs.length],
       ['p', 'Punchlines', pk.length],
       ['e', 'Edits', le.length],
+      ['z', 'Propositions', st.prop.ann.length + st.prop.pl.length],
       ['x', 'Références', st.xp + ' XP'],
       ['j', 'Journal', st.g.length],
     ];
@@ -416,6 +414,7 @@ export default function Profile() {
     ) : (
       <Empty title="Aucun edit">Aime un edit ou poste le tien : il apparaît ici.</Empty>
     );
+  if (st.tab === 'z') body = <ProposalsTab />;
   if (st.tab === 'x') body = <Refs />;
   if (st.tab === 'j')
     body = (

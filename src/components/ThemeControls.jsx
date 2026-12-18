@@ -1,8 +1,3 @@
-const PAPERS = [
-  { id: 'cream', label: 'Papier crème', color: '#f4f1ea' },
-  { id: 'grey', label: 'Papier gris', color: '#e4e3df' },
-];
-
 /** Interrupteur clair/sombre : la pastille .mdk glisse vers la lune en sombre. */
 export function ModeToggle({ mode, onToggle }) {
   const dark = mode === 'dark';
@@ -28,24 +23,5 @@ export function ModeToggle({ mode, onToggle }) {
       </span>
       <i className="mdk" aria-hidden="true" />
     </button>
-  );
-}
-
-/** Choix du fond papier (thème clair seulement : #fond est masqué en sombre). */
-export function PaperPicker({ paper, onChange }) {
-  return (
-    <div id="fond" className="flex items-center gap-2" role="group" aria-label="Fond du site (thème clair)">
-      <span className="mut hidden text-xs xl:inline">Fond</span>
-      {PAPERS.map(p => (
-        <button
-          key={p.id}
-          className="sw"
-          style={{ background: p.color }}
-          onClick={() => onChange(p.id)}
-          aria-label={p.label}
-          aria-pressed={paper === p.id}
-        />
-      ))}
-    </div>
   );
 }

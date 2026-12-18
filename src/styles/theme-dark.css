@@ -105,8 +105,7 @@
 /* ===================================================================== */
 /* ===== Thème sombre « Vinyle & Film sombre » : tout est limité à data-mode="dark" ===== */
 /* ===================================================================== */
-:root[data-mode='dark'],
-:root[data-mode='dark'][data-paper] {
+:root[data-mode='dark'] {
   color-scheme: dark;
   /* palette demandée */
   --bg-primary: #181918;
@@ -170,9 +169,6 @@
 :root[data-mode='dark'] ::selection {
   background: color-mix(in srgb, var(--accent-amber) 45%, transparent);
   color: var(--text-primary);
-}
-:root[data-mode='dark'] #fond {
-  display: none;
 }
 :root[data-mode='dark'] .mdk {
   transform: translateX(1.5rem);

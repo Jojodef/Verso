@@ -33,6 +33,25 @@
 .xpp:hover {
   border-style: solid;
 }
+/* bulle de profil : l'avatar, cerclé d'orange sur la page du profil */
+.pfb {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  line-height: 0;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.pfb:hover {
+  border-color: var(--line);
+  transform: scale(1.06);
+}
+.pfb.on {
+  border-color: var(--or);
+}
 .xpp.bump {
   animation: bp 0.7s;
 }

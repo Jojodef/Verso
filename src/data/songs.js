@@ -1,6 +1,6 @@
 import { AL, TR } from './albums.js';
 
-/* 3 punchlines par morceau, pas de paroles complètes : am = ambiance du fond animé, vid = vidéo de la ref */
+/* 3 punchlines par morceau, pas de paroles complètes : am = ambiance du fond animé, vid = vidéo associée */
 export const S = {
   s1: {
     t: 'Minuit Béton',

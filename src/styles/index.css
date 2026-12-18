@@ -10,6 +10,8 @@
 @import './windows-album-reviews.css';
 @import './edits-punchlines.css';
 @import './tracks-profile.css';
+@import './listen-panel.css';
+@import './artist.css';
 @import './theme-dark.css';
 
 /* `dark:` suit data-mode="dark" (et pas le réglage du système). Préfère quand même les variables. */

@@ -1,7 +1,9 @@
 /* État de l'app : un seul reducer, aucune mutation (l'ancienne maquette modifiait `st` et les données en place). */
 import { AL, S, CAP, XP, P, O, ks } from '../data/index.js';
 import { fmt } from '../lib/format.js';
+import { mediaOf } from '../lib/media.js';
 import { getA, nm, nu, rk, ce, badges } from './selectors.js';
+import { MAX_PROPOSALS, cleanAnn, cleanPl, loadProposals, oneLine, MAX } from './proposals.js';
 
 /** Profil de démonstration : quelques notes, favoris et un peu d'XP. */
 const seed = () => ({
@@ -15,7 +17,7 @@ const seed = () => ({
   cl: {},
   el: { e2: true },
   xp: 460,
-  sa: { ann: 3, vid: 1, ans: 1, req: 2, ed: 0, rv: 0, art: { 'Dame Okapi': 2, 'Sélim Vaux': 1 }, alb: { al2: 2 } },
+  sa: { ann: 3, ans: 1, req: 2, ed: 0, rv: 0, art: { 'Dame Okapi': 2, 'Sélim Vaux': 1 }, alb: { al2: 2 } },
   val: {},
   rq: {},
   g: [
@@ -31,9 +33,10 @@ const seed = () => ({
 });
 
 export const initialState = () => ({
-  // navigation : v = vue (home, pl, ed, prof, al, tr), tab = onglet du profil, tb = onglet de l'album
+  // navigation : v = vue (home, pl, ed, prof, al, tr, ar), tab = onglet du profil, tb = onglet de l'album, ar = artiste affiché
   v: 'home',
   al: 'al1',
+  ar: null,
   tk: 's1',
   tab: 'a',
   tb: 't',
@@ -57,11 +60,14 @@ export const initialState = () => ({
   seq: 0,
   // fenêtres ouvertes
   k: null, // tiroir d'annotation : clé de la punchline
-  av: null, // ajout de vidéo en cours dans le tiroir
   sy: null, // fenêtre Story : { k }
   ed: null, // lecteur d'edit : id
   edl: [], // liste d'edits parcourable dans le lecteur
   nf: null, // fenêtre « Poster mon edit » : { al, s }
+  af: null, // formulaire d'annotation d'une ligne : { k, q } (q = passage sélectionné)
+  pf: null, // formulaire « Proposer une punchline » : { title, artist } (préremplissage)
+  lp: null, // panneau d'écoute (clip YouTube / exclu SoundCloud) : { s: id du son, src: 'yt' | 'sc' } ; reste ouvert quand on navigue
+  prop: loadProposals(), // propositions de l'utilisateur, gardées dans le localStorage : { ann: [], pl: [] }
   // retours visuels
   toast: null,
   tseq: 0,
@@ -108,28 +114,6 @@ const TG_LOG = { f: 'Tu as ajouté aux favoris', l: 'Tu as écouté', q: 'Tu as 
 const TG_TOAST = { f: 'Ajouté à tes favoris', l: 'Marqué comme écouté', q: 'Ajouté à ta liste' };
 const TG_LINK = { f: 'Voir mes favoris', l: 'Voir mes écoutes', q: 'Voir ma liste' };
 
-const mkVid = u => {
-  try {
-    const x = new URL(u);
-    if (!/^https?:$/.test(x.protocol)) return null;
-    const h = x.hostname.replace(/^www\./, ''),
-      src = /(^|\.)(youtu\.be|youtube\.com)$/.test(h)
-        ? 'YouTube'
-        : /(^|\.)tiktok\.com$/.test(h)
-          ? 'TikTok'
-          : 'Interview';
-    return {
-      u: '*',
-      src,
-      t: (src === 'Interview' ? 'Extrait d’interview' : 'Extrait ' + src) + ' · ' + h,
-      url: x.href,
-    };
-  } catch {
-    return null;
-  }
-};
-export { mkVid };
-
 export function reducer(st, a) {
   switch (a.type) {
     case 'go': {
@@ -139,15 +123,17 @@ export function reducer(st, a) {
         ...st,
         v,
         k: k || null,
-        av: null,
         sy: null,
         ed: null,
         nf: null,
+        af: null,
+        pf: null,
         nav: st.nav + 1,
         target: null,
         fx: null,
       };
       if (al) n.al = al;
+      if (v === 'ar') n.ar = a.ar; // page d'un artiste : identifiant (voir lib/slug.js)
       if (tab) n.tab = tab;
       if (v === 'tr') {
         n.tk = s;
@@ -198,9 +184,9 @@ export function reducer(st, a) {
       return n;
     }
     case 'openDr':
-      return P[a.k] ? { ...st, k: a.k, av: null, sy: null } : st;
+      return P[a.k] ? { ...st, k: a.k, sy: null } : st;
     case 'closeDr':
-      return { ...st, k: null, av: null };
+      return { ...st, k: null };
     case 'vote': {
       const k = a.k || st.k;
       return { ...st, vt: { ...st.vt, [k]: st.vt[k] === a.n ? 0 : a.n } };
@@ -218,8 +204,6 @@ export function reducer(st, a) {
         'Tu as commenté « ' + short(a.text, 40) + ' »'
       );
     }
-    case 'avo':
-      return { ...st, av: st.k };
     case 'me2': {
       const k = st.k,
         A = getA(st, k);
@@ -234,7 +218,6 @@ export function reducer(st, a) {
         s = S[id],
         al = AL[s.al],
         b = A.q > 0 ? XP.bty : 0,
-        v = a.video,
         Z = st.sa;
       const n = {
         ...st,
@@ -246,7 +229,6 @@ export function reducer(st, a) {
             u: '*',
             r: st.r['s:' + id] || 0,
             cl: 'du morceau « ' + s.t + ' »',
-            vid: v,
             k: 0,
             ok: [],
           },
@@ -255,27 +237,11 @@ export function reducer(st, a) {
           ...Z,
           ann: Z.ann + 1,
           ans: Z.ans + (b ? 1 : 0),
-          vid: Z.vid + (v ? 1 : 0),
           art: { ...Z.art, [al.ar]: (Z.art[al.ar] || 0) + 1 },
           alb: { ...Z.alb, [s.al]: (Z.alb[s.al] || 0) + 1 },
         },
       };
-      return gain(
-        st,
-        n,
-        XP.txt + b + (v ? XP.vid : 0),
-        'Tu as expliqué « ' + short(P[k], 30) + ' »' + (v ? ' avec la vidéo' : '')
-      );
-    }
-    case 'vok': {
-      const k = st.k,
-        n = {
-          ...st,
-          av: null,
-          ann: { ...st.ann, [k]: { ...st.ann[k], vid: a.video } },
-          sa: { ...st.sa, vid: st.sa.vid + 1 },
-        };
-      return gain(st, n, XP.vid, 'Tu as ajouté la vidéo de « ' + short(P[k], 30) + ' »');
+      return gain(st, n, XP.txt + b, 'Tu as expliqué « ' + short(P[k], 30) + ' »');
     }
     case 'val': {
       const k = st.k;
@@ -317,6 +283,53 @@ export function reducer(st, a) {
       return { ...st, nf: { al: a.al || (st.v === 'al' ? st.al : 'al1'), s: a.s || null } };
     case 'npx':
       return { ...st, nf: null };
+    // annotation d'une ligne et proposition de punchline (localStorage, voir proposals.js)
+    case 'afo':
+      return P[a.k] ? { ...st, af: { k: a.k, q: oneLine(a.q || '').slice(0, MAX.quote) } } : st;
+    case 'afx':
+      return { ...st, af: null };
+    case 'pfo':
+      return { ...st, pf: { title: a.title || '', artist: a.artist || '', s: a.s || null } };
+    case 'pfx':
+      return { ...st, pf: null };
+    case 'lpo': {
+      // ouvre (ou change) le panneau d'écoute ; ignoré si le son n'a aucun média valide
+      const m = mediaOf(S[a.s]);
+      const src = a.src === 'sc' && m.sc ? 'sc' : a.src === 'yt' && m.yt ? 'yt' : m.yt ? 'yt' : m.sc ? 'sc' : null;
+      return src ? { ...st, lp: { s: a.s, src } } : st;
+    }
+    case 'lpx':
+      return { ...st, lp: null };
+    case 'propAdd': {
+      const list = a.kind === 'ann' ? st.prop.ann : st.prop.pl;
+      const item = a.kind === 'ann' ? cleanAnn(a.item) : cleanPl(a.item);
+      if (!item) return toast(st, 'Proposition invalide : elle n’a pas été enregistrée');
+      if (list.length >= MAX_PROPOSALS)
+        return toast(
+          st,
+          'Tu as atteint la limite de ' + MAX_PROPOSALS + ' propositions : supprime-en une d’abord',
+          'Voir mes propositions',
+          'z'
+        );
+      const prop = a.kind === 'ann' ? { ...st.prop, ann: [item, ...list] } : { ...st.prop, pl: [item, ...list] };
+      const s0 = a.kind === 'ann' ? { ...st, af: null } : { ...st, pf: null };
+      return toast(
+        lg(
+          { ...s0, prop },
+          a.kind === 'ann' ? 'Tu as proposé une annotation' : 'Tu as proposé la punchline « ' + item.line + ' »'
+        ),
+        a.kind === 'ann' ? 'Annotation enregistrée sur cet appareil' : 'Punchline enregistrée sur cet appareil',
+        'Voir mes propositions',
+        'z'
+      );
+    }
+    case 'propDel': {
+      const prop =
+        a.kind === 'ann'
+          ? { ...st.prop, ann: st.prop.ann.filter(x => x.id !== a.id) }
+          : { ...st.prop, pl: st.prop.pl.filter(x => x.id !== a.id) };
+      return toast({ ...st, prop }, 'Proposition supprimée');
+    }
     case 'postEdit': {
       const { f, p, d, h } = a,
         k0 = ks(f.s)[0],
@@ -377,7 +390,7 @@ export function reducer(st, a) {
           g: [],
           demoP: false,
           xp: 0,
-          sa: { ann: 0, vid: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} },
+          sa: { ann: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} },
           val: {},
           rq: {},
         },

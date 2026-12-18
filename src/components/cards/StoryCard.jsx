@@ -3,6 +3,7 @@ import { AL, S, P, O } from '../../data/index.js';
 import { fk } from '../../lib/format.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { getA, vts } from '../../store/selectors.js';
+import ArtistLink from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 
 export const AMBS = [
@@ -115,7 +116,7 @@ export function Pcw({ k, n }) {
         </button>
       </div>
       <p className="pcm">
-        {s.t} · {al.ar}
+        {s.t} · <ArtistLink name={al.ar} />
       </p>
     </article>
   );

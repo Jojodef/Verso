@@ -1,0 +1,25 @@
+{
+  "source": "MusicBrainz (liens streaming)",
+  "recupere_le": "2026-12-17T23:30:57.696Z",
+  "artistes": {
+    "iam": {
+      "nom": "IAM",
+      "artiste": "56Q6weEROZ1RsVrTak8Bm7",
+      "albums": {}
+    },
+    "kery-james": {
+      "nom": "Kery James",
+      "artiste": "5ydAcIK2KdpBIbL0yGFJle",
+      "albums": {
+        "d99f5c15-2d14-4005-8db1-8226232638da": "0uaXk1ppyArThnxUIZhhsO"
+      }
+    },
+    "oxmo-puccino": {
+      "nom": "Oxmo Puccino",
+      "artiste": "44bvfFf9VeGwVjK0QDqQ7O",
+      "albums": {
+        "f12c21c5-fa1a-4930-91b4-f0481237cacb": "3g7d5muDFgakOSpKdkSKC8"
+      }
+    }
+  }
+}

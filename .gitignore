@@ -1,5 +1,7 @@
 node_modules/
 dist/
 *.local
+# cache des réponses des API du prototype de recensement
+tools/recensement/.cache/
 # archive de l'ancienne maquette : sauvegarde locale, pas dans le dépôt
 verso-projet.zip

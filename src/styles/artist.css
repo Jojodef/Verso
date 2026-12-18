@@ -1,0 +1,326 @@
+/* Verso · src/styles/artist.css   Pages d'artistes : lien d'un nom, en-tête avec pile de pochettes, chiffres, thèmes, frise.
+   Couleurs : uniquement les variables du thème (--pn, --line, --tx, --mut, --or, --ot, --b1…, --u1…), donc clair et sombre suivent. */
+
+/* nom d'artiste cliquable, discret : souligné en orange au survol */
+.alk {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.alk:hover,
+.alk:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--or);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* en-tête : pile de pochettes + nom */
+.ar-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+.ar-nom {
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  line-height: 1;
+}
+.ar-stk {
+  position: relative;
+  flex: none;
+  width: 12.5rem;
+  height: 11.5rem;
+}
+.ar-stk-i {
+  position: absolute;
+  width: 8.5rem;
+  filter: drop-shadow(0 10px 14px var(--shadow));
+}
+.ar-stk-i.i0 {
+  left: 3.5rem;
+  top: 1.5rem;
+  z-index: 3;
+  transform: rotate(2deg);
+}
+.ar-stk-i.i1 {
+  left: 1.2rem;
+  top: 0.6rem;
+  z-index: 2;
+  transform: rotate(-5deg);
+}
+.ar-stk-i.i2 {
+  left: 0;
+  top: 0;
+  z-index: 1;
+  transform: rotate(-11deg);
+}
+
+/* chiffres */
+.ar-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .ar-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .ar-stats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.ar-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+}
+.ar-stat b {
+  font: 400 2.2rem/1 var(--fd);
+  color: var(--ot);
+}
+/* sombre : la règle des nombres en mono (.num) réduirait ces chiffres, on garde leur taille */
+:root[data-mode='dark'] .ar-stat b {
+  font: 700 1.9rem/1 var(--fm);
+}
+.ar-stat span {
+  font-size: 0.8rem;
+  color: var(--mut);
+}
+.ar-stat .vr {
+  margin-top: 0.2rem;
+}
+
+/* thèmes : barres « feutre » (les couleurs .pe .sk .mi posent --b et --u) */
+.ar-th {
+  display: grid;
+  gap: 0.8rem;
+}
+.ar-th-l {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+}
+.ar-th-b {
+  height: 0.7rem;
+  margin-top: 0.3rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+}
+.ar-th-b i {
+  display: block;
+  height: 100%;
+  background: var(--b);
+  border-bottom: 2px solid var(--u);
+  border-radius: 2px;
+}
+.ar-mots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  font-size: 1.3rem;
+}
+.ar-g {
+  font-size: 0.95rem;
+  padding: 0.1rem 0.4rem;
+}
+
+/* single : pochette typographique (même gabarit carré que les pochettes d'album) ; .pe .sk .mi posent --b */
+.ar-sg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  aspect-ratio: 1;
+  padding: 0.8rem;
+  border-radius: 4px;
+  background: var(--b);
+  border-bottom: 3px solid var(--u);
+  color: var(--tx);
+  box-shadow: 0 8px 16px -10px var(--shadow);
+}
+.ar-sg .bdg {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  background: var(--pn);
+}
+.ar-sg b {
+  font-size: 1.5rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.ar-sg small {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+/* ===== frise HORIZONTALE (voir components/ArtistTimeline.jsx) =====
+   --hz-h : hauteur de la bande ; un rail double traverse la piste, les repères (disques / ronds) sont posés dessus,
+   les cartes alternent au-dessus et au-dessous. En mode « collé » (.pin), la page est allongée par le script et
+   le bloc reste sous l'en-tête pendant que la piste avance. Sinon : bande à défilement horizontal normal. */
+.hz {
+  --hz-h: 30rem;
+  --hz-iw: 13rem; /* écart entre deux repères */
+  --hz-cw: 18rem; /* largeur d'une carte */
+  position: relative;
+}
+.hz-s {
+  padding-bottom: 0.5rem;
+}
+.hz.pin .hz-s {
+  position: sticky;
+  z-index: 2;
+  background: var(--paper); /* le contenu de la page passe sous le bloc collé sans transparaître */
+}
+.hz-h {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.7rem;
+}
+.hz-prog {
+  display: none;
+  flex-basis: 100%;
+  height: 3px;
+  margin-top: 0.5rem;
+  background: color-mix(in srgb, var(--line) 70%, transparent);
+  overflow: hidden;
+}
+.hz.pin .hz-prog {
+  display: block;
+}
+.hz-prog i {
+  display: block;
+  height: 100%;
+  background: var(--or);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.hz-stage {
+  position: relative;
+  height: var(--hz-h);
+  overflow: hidden;
+  /* bords qui s'estompent : on voit que la frise continue */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1.5rem, #000 calc(100% - 1.5rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 1.5rem, #000 calc(100% - 1.5rem), transparent 100%);
+}
+.hz:not(.pin) .hz-stage {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.hz-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding: 0 calc(var(--hz-cw) - var(--hz-iw) + 2rem) 0 1.6rem;
+  list-style: none;
+  will-change: transform;
+}
+.hz-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 4px double var(--line);
+  transform: translateY(-50%);
+}
+.hz-i {
+  position: relative;
+  flex: none;
+  width: var(--hz-iw);
+  height: 100%;
+}
+.hz-n {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.hz-n svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hz-i.projet .hz-n::after,
+.hz-i.debut .hz-n::after {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 2px solid var(--or);
+  background: var(--paper);
+}
+.hz-i.debut .hz-n::after {
+  background: var(--or);
+}
+/* trait qui relie le repère à sa carte */
+.hz-i::after {
+  content: '';
+  position: absolute;
+  left: 0.95rem;
+  width: 0;
+  height: 1.7rem;
+  border-left: 2px solid var(--line);
+}
+.hz-i.up::after {
+  bottom: 50%;
+}
+.hz-i.dn::after {
+  top: 50%;
+}
+.hz-c {
+  position: absolute;
+  left: 0;
+  width: var(--hz-cw);
+  padding: 0.8rem 0.9rem 0.9rem;
+}
+.hz-i.up .hz-c {
+  bottom: calc(50% + 1.6rem);
+}
+.hz-i.dn .hz-c {
+  top: calc(50% + 1.6rem);
+}
+.hz-i.album .hz-c {
+  border-color: color-mix(in srgb, var(--or) 45%, var(--line));
+}
+.hz-y {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.hz-y b {
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ot);
+}
+.hz-t {
+  margin-top: 0.4rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+@media (max-width: 639px) {
+  .hz {
+    --hz-iw: 11rem;
+    --hz-cw: 15.5rem;
+  }
+}

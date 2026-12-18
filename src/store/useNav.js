@@ -4,7 +4,7 @@ import { usePlayer } from './PlayerContext.jsx';
 
 /**
  * Navigation : nav({ v: 'al', al: 'al1' }), nav({ v: 'tr', s: 's1', pl: true, k: 'a1' }).
- * v = home | pl | ed | prof | al | tr ; pl = lancer l'extrait ; k = ouvrir l'annotation de cette punchline.
+ * v = home | pl | ed | prof | al | tr | ar (nav({ v: 'ar', ar: 'selim-vaux' })) ; pl = lancer l'extrait ; k = ouvrir l'annotation de cette punchline.
  */
 export function useNav() {
   const { dispatch } = useApp();

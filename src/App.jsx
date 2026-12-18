@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import Header from './components/Header.jsx';
+import AnnotateForm from './components/overlays/AnnotateForm.jsx';
 import Drawer from './components/overlays/Drawer.jsx';
 import EditPlayer from './components/overlays/EditPlayer.jsx';
 import PostEdit from './components/overlays/PostEdit.jsx';
+import ListenPanel from './components/overlays/ListenPanel.jsx';
+import ProposePunchline from './components/overlays/ProposePunchline.jsx';
 import StoryModal from './components/overlays/StoryModal.jsx';
 import Toast from './components/overlays/Toast.jsx';
 import SvgDefs from './components/SvgDefs.jsx';
@@ -10,24 +13,30 @@ import { AppProvider, useApp } from './store/AppContext.jsx';
 import { PlayerProvider } from './store/PlayerContext.jsx';
 import { useTheme } from './theme/useTheme.js';
 import Album from './views/Album.jsx';
+import Artist from './views/Artist.jsx';
 import Edits from './views/Edits.jsx';
 import Home from './views/Home.jsx';
 import Profile from './views/Profile.jsx';
 import Punchlines from './views/Punchlines.jsx';
 import Track from './views/Track.jsx';
 
-const VIEWS = { home: Home, pl: Punchlines, ed: Edits, prof: Profile, al: Album, tr: Track };
+const VIEWS = { home: Home, pl: Punchlines, ed: Edits, prof: Profile, al: Album, tr: Track, ar: Artist };
 const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */
 function useBodyState(st) {
-  const modal = !!(st.sy || st.ed || st.nf);
+  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf);
   useEffect(() => {
     document.body.dataset.v = st.v;
   }, [st.v]);
   useEffect(() => {
     document.body.classList.toggle('mo', modal);
   }, [modal]);
+  // panneau d'écoute ouvert : sur grand écran, la page lui laisse sa place (voir listen-panel.css)
+  const listening = !!st.lp;
+  useEffect(() => {
+    document.body.classList.toggle('has-lp', listening);
+  }, [listening]);
   useEffect(() => {
     if (st.v !== 'home' || !window.IntersectionObserver) return;
     const hero = document.getElementById('hq');
@@ -58,10 +67,13 @@ function useGlobalKeys(st, dispatch) {
   useEffect(() => {
     const onKey = e => {
       if (e.key === 'Escape') {
-        if (st.sy) dispatch({ type: 'stx' });
+        if (st.af) dispatch({ type: 'afx' });
+        else if (st.pf) dispatch({ type: 'pfx' });
+        else if (st.sy) dispatch({ type: 'stx' });
         else if (st.ed) dispatch({ type: 'edx' });
         else if (st.nf) dispatch({ type: 'npx' });
         else if (st.k) dispatch({ type: 'closeDr' });
+        else if (st.lp) dispatch({ type: 'lpx' });
         return;
       }
       if (st.ed && !typing(e.target) && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
@@ -71,7 +83,7 @@ function useGlobalKeys(st, dispatch) {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [st.sy, st.ed, st.nf, st.k, dispatch]);
+  }, [st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
 }
 
 function Shell({ theme }) {
@@ -95,6 +107,9 @@ function Shell({ theme }) {
       <StoryModal />
       <EditPlayer />
       <PostEdit />
+      <AnnotateForm />
+      <ProposePunchline />
+      <ListenPanel />
       {/* grain argentique 35 mm : visible seulement en sombre */}
       <div id="grain" aria-hidden="true" />
       <Toast />

@@ -1,12 +1,15 @@
 /* Fiche d'un son : note, extrait de 30 s, 3 meilleures punchlines, edits, autres titres de l'album. */
 import { AL, S } from '../data/index.js';
-import { fmt } from '../lib/format.js';
+import { note } from '../lib/format.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, avg, top3 } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Pcw } from '../components/cards/StoryCard.jsx';
+import ArtistLink from '../components/ArtistLink.jsx';
+import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
+import { SongProposals } from '../components/Proposals.jsx';
 import Acts from '../components/ui/Acts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
@@ -51,14 +54,20 @@ export default function Track() {
             · {al.y}
           </p>
           <h1 className="dp">{s.t}</h1>
-          <p className="text-lg">{al.ar}</p>
+          <p className="text-lg">
+            <ArtistLink name={al.ar} />
+          </p>
+          <MediaBadges id={id} className="mt-1" />
           <p className="mut meta text-sm">
             Piste {i + 1} sur {al.tr.length} · {s.d}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Vin v={v} z="1.5rem" />
-            <span className="num text-xl font-bold">{fmt(v)}</span>
+            <span className="num text-xl font-bold">{note(v)}</span>
             <span className="mut meta text-sm">sur 5 · {n.toLocaleString('fr-FR')} notes</span>
+          </div>
+          <div className="mt-3">
+            <ListenButton id={id} />
           </div>
         </div>
       </section>
@@ -83,7 +92,15 @@ export default function Track() {
           <h2 className="sec-t">Les 3 meilleures punchlines</h2>
           <span className="mut pb-1 text-sm">Classées par la communauté</span>
         </div>
-        <p className="mut text-sm">Touche une carte pour créer ta Story, ou « Explication » pour lire la ref.</p>
+        <p className="mut text-sm">Touche une carte pour créer ta Story, ou « Explication » pour lire l’explication.</p>
+        <button
+          className="btn s mt-3"
+          onClick={() => dispatch({ type: 'pfo', s: id })}
+          aria-label={'Proposer une punchline de ' + s.t}
+        >
+          <Icon n="pl" size={14} />
+          Proposer une punchline
+        </button>
         {kk.length ? (
           <div className="row">
             {kk.map((x, j) => (
@@ -92,9 +109,11 @@ export default function Track() {
           </div>
         ) : (
           <Empty title="Pas encore de punchline">
-            Les 3 meilleures de ce son apparaîtront ici dès qu’elles seront annotées par la communauté.
+            Les 3 meilleures de ce son apparaîtront ici dès qu’elles seront annotées par la communauté. Tu connais une
+            phrase de ce son ? Propose-la avec le bouton ci-dessus.
           </Empty>
         )}
+        <SongProposals id={id} />
       </section>
 
       <section className="mt-8">

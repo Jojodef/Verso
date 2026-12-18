@@ -1,0 +1,316 @@
+#!/usr/bin/env node
+/*
+ * Prototype de recensement d'artistes et d'albums. N'écrit RIEN dans src/ : le catalogue fictif de l'app n'est pas touché.
+ *
+ *   npm run recenser                          # les artistes de artistes.json
+ *   npm run recenser -- --artiste "IAM"       # un seul artiste (répétable)
+ *   npm run recenser -- --max-albums 4        # 8 albums par artiste par défaut
+ *   npm run recenser -- --refresh             # ignore le cache et réinterroge les API
+ *
+ * Sources (toutes gratuites, sans clé) :
+ *   - MusicBrainz           : artistes, albums, pistes, genres (données libres, 1 requête / seconde)
+ *   - Cover Art Archive     : adresses des pochettes (on ne les télécharge pas)
+ *   - Wikidata + Wikipedia  : court résumé de l'artiste (texte CC BY-SA : on garde la source et la licence)
+ * Aucune IA ici : tout vient des sources. Les punchlines ne se recensent pas (jamais de paroles).
+ * Résultat : tools/recensement/sortie/<artiste>.json + index.json, à relire avant tout usage.
+ */
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SORTIE = join(HERE, 'sortie');
+const CACHE = join(HERE, '.cache');
+// MusicBrainz demande une identification du client. MB_CONTACT (ton e-mail ou ton site) est facultatif : rien n'est
+// envoyé que tu n'aies toi-même mis dans cette variable.
+const UA = `Punchboard-prototype/0.1 ( ${process.env.MB_CONTACT || 'prototype local'} )`;
+const MB = 'https://musicbrainz.org/ws/2';
+// types secondaires qu'on écarte d'une discographie « studio » (on garde Mixtape/Street : c'est du rap)
+const EXCLUS = new Set([
+  'Live',
+  'Compilation',
+  'Remix',
+  'DJ-mix',
+  'Soundtrack',
+  'Demo',
+  'Spokenword',
+  'Interview',
+  'Audiobook',
+  'Audio drama',
+  'Field recording',
+]);
+
+/* ---------- arguments ---------- */
+const args = process.argv.slice(2);
+const opt = (nom, def) => {
+  const i = args.indexOf(nom);
+  return i >= 0 ? args[i + 1] : def;
+};
+const MAX_ALBUMS = Math.max(1, parseInt(opt('--max-albums', '8'), 10) || 8);
+const REFRESH = args.includes('--refresh');
+const artistesCli = args.flatMap((a, i) => (a === '--artiste' && args[i + 1] ? [{ nom: args[i + 1] }] : []));
+
+/* ---------- réseau : cache disque, cadence, nouvelles tentatives ---------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let dernierMb = 0;
+
+async function cadence(url) {
+  if (!url.startsWith(MB)) return sleep(150);
+  const attente = dernierMb + 1100 - Date.now(); // MusicBrainz : 1 requête par seconde au plus
+  if (attente > 0) await sleep(attente);
+  dernierMb = Date.now();
+}
+
+/** GET avec cache. `texte` : renvoie le JSON déjà décodé. Réessaie si le serveur est occupé (503) ou limite (429). */
+async function get(url) {
+  const fichier = join(CACHE, createHash('sha1').update(url).digest('hex') + '.json');
+  if (!REFRESH) {
+    try {
+      return JSON.parse(await readFile(fichier, 'utf8'));
+    } catch {
+      /* pas en cache */
+    }
+  }
+  const attentes = [3000, 8000, 20000, 45000];
+  for (let essai = 0; ; essai++) {
+    await cadence(url);
+    let res;
+    try {
+      res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+    } catch (e) {
+      if (essai >= attentes.length) throw new Error(`réseau : ${e.message} (${url})`);
+      await sleep(attentes[essai]);
+      continue;
+    }
+    if (res.ok) {
+      const json = await res.json();
+      await mkdir(CACHE, { recursive: true });
+      await writeFile(fichier, JSON.stringify(json));
+      return json;
+    }
+    if ((res.status === 503 || res.status === 429) && essai < attentes.length) {
+      console.log(`  … serveur occupé (${res.status}), nouvel essai dans ${attentes[essai] / 1000} s`);
+      await sleep(attentes[essai]);
+      continue;
+    }
+    throw new Error(`HTTP ${res.status} (${url})`);
+  }
+}
+
+const mb = (chemin, params) => get(`${MB}/${chemin}?${new URLSearchParams({ fmt: 'json', ...params })}`);
+
+/** La pochette existe-t-elle ? (requête HEAD, mise en cache) */
+async function pochetteExiste(url) {
+  const fichier = join(
+    CACHE,
+    createHash('sha1')
+      .update('HEAD ' + url)
+      .digest('hex') + '.json'
+  );
+  if (!REFRESH) {
+    try {
+      return JSON.parse(await readFile(fichier, 'utf8')).ok;
+    } catch {
+      /* pas en cache */
+    }
+  }
+  await sleep(150);
+  try {
+    const res = await fetch(url, { method: 'HEAD', headers: { 'User-Agent': UA }, redirect: 'follow' });
+    await mkdir(CACHE, { recursive: true });
+    await writeFile(fichier, JSON.stringify({ ok: res.ok }));
+    return res.ok;
+  } catch {
+    return null; // inconnu : réseau en échec, on ne le met pas en cache
+  }
+}
+
+/* ---------- nettoyage (règles simples, sans IA) ---------- */
+/** Clé de comparaison : sans accents, casse, ponctuation. */
+const cle = s =>
+  String(s)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+/** Texte propre : apostrophes typographiques, espaces simples. */
+const propre = s =>
+  String(s || '')
+    .replace(/['`´]/g, '’')
+    .replace(/\s+/g, ' ')
+    .trim();
+const slug = s => cle(s).replace(/ /g, '-');
+const duree = ms =>
+  ms ? Math.floor(ms / 60000) + ':' + String(Math.round((ms % 60000) / 1000) % 60).padStart(2, '0') : null;
+const annee = d => (d && /^\d{4}/.test(d) ? parseInt(d.slice(0, 4), 10) : null);
+
+/* ---------- une étape par source ---------- */
+async function trouverArtiste({ nom, mbid }) {
+  if (mbid) return { id: mbid, alternatives: [] };
+  const rep = await mb('artist', { query: `artist:"${nom.replace(/"/g, '')}"`, limit: 6 });
+  const exacts = (rep.artists || []).filter(a => cle(a.name) === cle(nom) && a.score >= 90);
+  if (!exacts.length) {
+    const proches = (rep.artists || []).map(
+      a => `${a.name} (${a.country || '?'}, ${a.disambiguation || 'sans précision'})`
+    );
+    throw new Error(`aucun artiste au nom exact « ${nom} ». Proches : ${proches.join(' ; ') || 'aucun'}`);
+  }
+  const alternatives = exacts
+    .slice(1)
+    .map(a => ({ mbid: a.id, pays: a.country || null, precision: a.disambiguation || null }));
+  return { id: exacts[0].id, alternatives };
+}
+
+async function resume(relations) {
+  const q = (relations || [])
+    .find(r => r.type === 'wikidata')
+    ?.url?.resource?.split('/')
+    .pop();
+  if (!q) return null;
+  const wd = await get(`https://www.wikidata.org/wiki/Special:EntityData/${q}.json`);
+  const liens = wd.entities?.[q]?.sitelinks || {};
+  for (const [wiki, lang] of [
+    ['frwiki', 'fr'],
+    ['enwiki', 'en'],
+  ]) {
+    const titre = liens[wiki]?.title;
+    if (!titre) continue;
+    const page = await get(
+      `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titre.replace(/ /g, '_'))}`
+    );
+    if (page.type !== 'standard' || !page.extract) continue; // homonymie ou page vide : on n'invente rien
+    return {
+      texte: propre(page.extract),
+      langue: lang,
+      source: page.content_urls?.desktop?.page || null,
+      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+    };
+  }
+  return null;
+}
+
+async function albumsDe(mbid) {
+  const rep = await mb('release-group', { artist: mbid, type: 'album|ep', limit: 100 });
+  const gardes = (rep['release-groups'] || []).filter(
+    g => ['Album', 'EP'].includes(g['primary-type']) && !(g['secondary-types'] || []).some(t => EXCLUS.has(t))
+  );
+  const parTitre = new Map(); // doublons de titre : on garde la première sortie
+  for (const g of gardes.sort((a, b) =>
+    (a['first-release-date'] || '9999').localeCompare(b['first-release-date'] || '9999')
+  )) {
+    if (!parTitre.has(cle(g.title))) parTitre.set(cle(g.title), g);
+  }
+  return [...parTitre.values()];
+}
+
+async function detailAlbum(g) {
+  const rel = await mb('release', { 'release-group': g.id, status: 'official', limit: 100 });
+  const releases = (rel.releases || []).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+  const choix = releases[0]; // l'édition la plus ancienne = l'originale (pas la deluxe)
+  let titres = [];
+  if (choix) {
+    const det = await mb(`release/${choix.id}`, { inc: 'recordings' });
+    titres = (det.media || []).flatMap(m =>
+      (m.tracks || []).map(t => ({
+        disque: (det.media || []).length > 1 ? m.position : undefined,
+        n: parseInt(t.number, 10) || t.position,
+        titre: propre(t.title),
+        duree: duree(t.length),
+        duree_ms: t.length || null,
+        mbid: t.recording?.id || null,
+      }))
+    );
+  }
+  const base = `https://coverartarchive.org/release-group/${g.id}`;
+  return {
+    titre: propre(g.title),
+    mbid: g.id,
+    type: (g['secondary-types'] || []).includes('Mixtape/Street') ? 'Mixtape' : g['primary-type'],
+    date: g['first-release-date'] || null,
+    annee: annee(g['first-release-date']),
+    edition_utilisee: choix ? { mbid: choix.id, date: choix.date || null, pays: choix.country || null } : null,
+    pochette: {
+      url_250: `${base}/front-250`,
+      url_500: `${base}/front-500`,
+      existe: await pochetteExiste(`${base}/front-250`),
+    },
+    titres,
+  };
+}
+
+async function recenser(entree) {
+  const { id, alternatives } = await trouverArtiste(entree);
+  const a = await mb(`artist/${id}`, { inc: 'url-rels+genres' });
+  const tous = await albumsDe(id);
+  const albums = [];
+  for (const g of tous.slice(0, MAX_ALBUMS)) albums.push(await detailAlbum(g));
+  return {
+    id: slug(a.name),
+    nom: propre(a.name),
+    mbid: id,
+    type: a.type || null,
+    pays: a.country || null,
+    zone: a.area?.name || null,
+    debut: a['life-span']?.begin || null,
+    fin: a['life-span']?.ended ? a['life-span'].end || 'oui' : null,
+    genres: (a.genres || [])
+      .sort((x, y) => y.count - x.count)
+      .slice(0, 5)
+      .map(g => g.name),
+    bio: await resume(a.relations),
+    albums,
+    albums_au_total: tous.length,
+    alternatives_homonymes: alternatives,
+    sources: ['MusicBrainz', 'Cover Art Archive', 'Wikidata', 'Wikipedia'],
+    recupere_le: new Date().toISOString(),
+  };
+}
+
+/* ---------- lancement ---------- */
+const liste = artistesCli.length ? artistesCli : JSON.parse(await readFile(join(HERE, 'artistes.json'), 'utf8'));
+await mkdir(SORTIE, { recursive: true });
+const index = [];
+for (const entree of liste) {
+  console.log(`\n● ${entree.nom}`);
+  try {
+    const r = await recenser(entree);
+    await writeFile(join(SORTIE, r.id + '.json'), JSON.stringify(r, null, 2) + '\n');
+    index.push({
+      id: r.id,
+      nom: r.nom,
+      mbid: r.mbid,
+      albums: r.albums.length,
+      titres: r.albums.reduce((n, x) => n + x.titres.length, 0),
+    });
+    console.log(`  ${r.type || '?'} · ${r.pays || '?'} · ${r.genres.join(', ') || 'genres inconnus'}`);
+    console.log(`  bio : ${r.bio ? r.bio.texte.slice(0, 140) + '…' : 'aucune (rien trouvé, rien inventé)'}`);
+    if (r.alternatives_homonymes.length)
+      console.log(
+        `  ⚠ ${r.alternatives_homonymes.length} homonyme(s) : vérifie le choix (mbid à fixer dans artistes.json)`
+      );
+    console.log(`  albums : ${r.albums.length} sur ${r.albums_au_total}`);
+    for (const al of r.albums) {
+      console.log(
+        `   ${al.annee || '????'} · ${al.titre} (${al.type}) · ${al.titres.length} titres · pochette ${al.pochette.existe === null ? '?' : al.pochette.existe ? 'oui' : 'non'}`
+      );
+    }
+  } catch (e) {
+    console.log(`  ✗ ${e.message}`);
+    index.push({ nom: entree.nom, erreur: e.message });
+  }
+}
+// l'index résume tous les artistes déjà recensés : un lancement sur un seul artiste ne doit pas effacer les autres
+let ancien = [];
+try {
+  ancien = JSON.parse(await readFile(join(SORTIE, 'index.json'), 'utf8')).artistes.filter(a => a.id);
+} catch {
+  /* premier lancement */
+}
+const fusion = [...ancien.filter(a => !index.some(n => n.id === a.id)), ...index.filter(n => n.id)];
+await writeFile(
+  join(SORTIE, 'index.json'),
+  JSON.stringify({ genere_le: new Date().toISOString(), artistes: fusion }, null, 2) + '\n'
+);
+console.log(`\nFichiers écrits dans ${SORTIE}`);
