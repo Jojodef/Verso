@@ -5,6 +5,7 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, badges, keysOf, nm, rk } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
+import { PrestigePanel } from '../components/Prestige.jsx';
 import { ProposalsTab } from '../components/Proposals.jsx';
 import { Bdg, Cover, Empty, Hb } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -113,7 +114,7 @@ function Refs() {
       ['Poster un edit TikTok, Reels ou Shorts', XP.ed],
       ['Répondre à une demande d’explication', XP.bty],
       ['Écrire un avis sur un album', XP.rv],
-      ['Demander une explication', XP.req],
+      ['Demander une explication', XP.me2],
     ];
   return (
     <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
@@ -467,6 +468,7 @@ export default function Profile() {
           </p>
         </div>
       </section>
+      <PrestigePanel />
       <div className="my-6 grid grid-cols-3 gap-4 py-5 sm:grid-cols-6" style={{ borderBlock: '1px solid var(--line)' }}>
         {stats.map(([n, s, p]) => (
           <div key={s}>

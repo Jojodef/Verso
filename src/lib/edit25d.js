@@ -8,12 +8,12 @@ const MARGE = 180; // débord des couches : la caméra bouge sans montrer leur b
 const LW = W + 2 * MARGE;
 const LH = H + 2 * MARGE;
 
-const INK = '#181918',
+export const INK = '#181918',
   CREAM = '#E6E1D6',
   AMBER = '#C47A44';
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 /** mélange de deux couleurs de la palette : p = part de b */
-const mix = (a, b, p) => {
+export const mix = (a, b, p) => {
   const x = rgb(a),
     y = rgb(b);
   return (
@@ -27,7 +27,7 @@ const mix = (a, b, p) => {
       .join('')
   );
 };
-const alpha = (h, a) => `rgba(${rgb(h).join(',')},${a})`;
+export const alpha = (h, a) => `rgba(${rgb(h).join(',')},${a})`;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOut = x => 1 - (1 - clamp(x)) ** 3;
@@ -451,7 +451,7 @@ const objectOf = (da, name, alt, s) =>
     return c;
   });
 
-const grainOf = s =>
+export const grainOf = s =>
   cached(`grain@${s}`, () => {
     const c = canvas(256, 256),
       g = c.getContext('2d'),
@@ -466,7 +466,7 @@ const grainOf = s =>
   });
 
 /* ───────── texte ───────── */
-const font = fs => `400 ${fs}px Anton, Impact, sans-serif`;
+export const font = fs => `400 ${fs}px Anton, Impact, sans-serif`;
 const wide = (fs, da) => fs * (da === 'iso' ? 0.24 : 0.32); // espace entre deux mots (marges des étiquettes comprises)
 
 /** Met les mots en lignes au plus grand corps qui tient dans la zone sûre. Mémorisé sur la scène, par direction. */

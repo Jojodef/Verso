@@ -12,6 +12,7 @@ import { useNav } from '../store/useNav.js';
 import { EDA, avg, getA, myReview, top3 } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Upvote } from '../components/cards/StoryCard.jsx';
+import { SpecBadge } from '../components/Prestige.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -276,6 +277,7 @@ function ReviewList({ id }) {
             <div className="min-w-0">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <b>@{who}</b> <Bdg u={u} />
+                {u === '*' ? <SpecBadge u="*" ar={AL[id].ar} /> : null}
                 {n ? <Vin v={n} z=".85rem" /> : null}
                 <span className="mut meta text-xs">{d}</span>
               </p>

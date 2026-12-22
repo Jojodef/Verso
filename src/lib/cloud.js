@@ -146,8 +146,15 @@ export async function syncRatings(uid, prevR, nextR, prevX, nextX) {
       });
   }
   try {
-    if (up.length) {
-      const { error } = await supabase.from('ratings').upsert(up, { onConflict: 'user_id,item_type,item_id' });
+    for (const { user_id, item_type, item_id, ...values } of up) {
+      // pas d'upsert : il réécrit aussi user_id, item_type et item_id, que la base n'autorise pas à modifier (refus 42501)
+      const id = { user_id, item_type, item_id };
+      const update = () => supabase.from('ratings').update(values).match(id).select('id');
+      let { data, error } = await update();
+      if (!error && !data.length) {
+        ({ error } = await supabase.from('ratings').insert({ ...id, ...values }));
+        if (error?.code === '23505') ({ error } = await update()); // créée entre-temps par un autre onglet
+      }
       if (error) return error.message;
     }
     for (const [t, id] of del) {
@@ -199,22 +206,33 @@ async function fetchVotes(uid) {
 
 /**
  * Explications publiques et compteurs de votes (visiteurs compris) : { co: { d2: [{ id, uid, u, text, v }] },
- * cv: { a1: votes de l'explication du catalogue }, ux: { pseudo: xp } }, la plus ancienne d'abord. Les votes de `uid`
+ * cv: { a1: votes de l'explication du catalogue }, pc: punchlines proposées (pour le prestige), ux: { pseudo: xp } }, la plus ancienne d'abord. Les votes de `uid`
  * sont retirés des compteurs : l'app ajoute elle-même le vote en cours (st.ev). Lance une erreur si la lecture échoue.
  */
 export async function fetchCommunity(uid) {
-  const [rows, cat, own] = await Promise.all([
+  const [rows, cat, own, prop] = await Promise.all([
     readAll(() =>
       supabase
         .from('explanations')
         // la clé étrangère est nommée : la table des votes relie aussi explications et profils
-        .select('id, punchline_id, user_id, text, votes_count, profiles!explanations_user_id_fkey(username, xp)')
+        .select(
+          'id, punchline_id, user_id, text, votes_count, created_at, profiles!explanations_user_id_fkey(username, xp)'
+        )
         .eq('kind', 'reponse')
         .order('created_at')
         .order('id')
     ),
     readAll(() => supabase.from('catalog_punchlines').select('id, votes_count').gt('votes_count', 0).order('id')),
     uid ? fetchVotes(uid) : {},
+    // seulement qui, où et quand : le texte des punchlines proposées n'est pas montré aux autres
+    readAll(() =>
+      supabase
+        .from('punchlines')
+        .select('id, user_id, item_id, likes_count, created_at, profiles!punchlines_user_id_fkey(username)')
+        .not('item_id', 'is', null)
+        .order('created_at')
+        .order('id')
+    ),
   ]);
   const others = (n, id) => Math.max(0, n - (own[id] ? 1 : 0));
   const co = {},
@@ -227,10 +245,21 @@ export async function fetchCommunity(uid) {
       u: x.profiles.username,
       text: x.text,
       v: others(x.votes_count, x.id),
+      d: x.created_at,
     });
     ux[x.profiles.username] = x.profiles.xp;
   }
-  return { co, cv: Object.fromEntries(cat.map(x => [x.id, others(x.votes_count, 'cat:' + x.id)])), ux };
+  const pc = prop
+    .filter(x => x.profiles && Object.hasOwn(S, x.item_id))
+    .map(x => ({
+      id: x.id,
+      uid: x.user_id,
+      u: x.profiles.username,
+      s: x.item_id,
+      v: x.likes_count,
+      d: x.created_at,
+    }));
+  return { co, pc, cv: Object.fromEntries(cat.map(x => [x.id, others(x.votes_count, 'cat:' + x.id)])), ux };
 }
 
 /** Enregistre les votes ajoutés ou retirés entre deux états { id: true }. */

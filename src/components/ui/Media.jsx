@@ -57,12 +57,13 @@ export function Hb({ k, className = '' }) {
   return <span className={`mk ${hc(k)} ${className}`}>{P[k]}</span>;
 }
 
-/** Bloc « rien ici » en pointillés. */
-export function Empty({ title, children }) {
+/** Bloc « rien ici » en pointillés. `action` : bouton facultatif sous le texte. */
+export function Empty({ title, action, children }) {
   return (
     <div className="mx-auto max-w-md rounded-sm px-6 py-10 text-center" style={{ border: '2px dashed var(--line)' }}>
       <p className="dp text-2xl">{title}</p>
       <p className="mut mt-2 text-sm">{children}</p>
+      {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );
 }

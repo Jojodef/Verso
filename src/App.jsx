@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Header from './components/Header.jsx';
+import CollectorCard from './components/overlays/CollectorCard.jsx';
 import AuthModal from './components/overlays/AuthModal.jsx';
 import RateModal from './components/overlays/RateModal.jsx';
 import AnnotateForm from './components/overlays/AnnotateForm.jsx';
@@ -28,7 +29,7 @@ const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */
 function useBodyState(st) {
-  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm);
+  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc);
   useEffect(() => {
     document.body.dataset.v = st.v;
   }, [st.v]);
@@ -88,7 +89,8 @@ function useGlobalKeys(st, dispatch) {
   useEffect(() => {
     const onKey = e => {
       if (e.key === 'Escape') {
-        if (st.rm) dispatch({ type: 'rvx' });
+        if (st.cc) dispatch({ type: 'ccx' });
+        else if (st.rm) dispatch({ type: 'rvx' });
         else if (st.au) dispatch({ type: 'aux' });
         else if (st.af) dispatch({ type: 'afx' });
         else if (st.pf) dispatch({ type: 'pfx' });
@@ -106,7 +108,7 @@ function useGlobalKeys(st, dispatch) {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [st.rm, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
+  }, [st.cc, st.rm, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
 }
 
 function Shell({ theme }) {
@@ -135,6 +137,7 @@ function Shell({ theme }) {
       <ProposePunchline />
       <AuthModal />
       <RateModal />
+      <CollectorCard />
       <ListenPanel />
       {/* grain argentique 35 mm : visible seulement en sombre */}
       <div id="grain" aria-hidden="true" />

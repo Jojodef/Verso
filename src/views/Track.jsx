@@ -1,5 +1,5 @@
 /* Fiche d'un son : note, extrait de 30 s, 3 meilleures punchlines, edits, autres titres de l'album. */
-import { AL, S, ks } from '../data/index.js';
+import { AL, S, XP, ks } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, avg, top3 } from '../store/selectors.js';
@@ -27,7 +27,10 @@ export default function Track() {
     n = s.n + (r ? 1 : 0),
     i = al.tr.indexOf(id),
     kk = top3(st, id),
-    es = EDA(st).filter(e => e.s === id);
+    es = EDA(st).filter(e => e.s === id),
+    mine = st.prop.pl.some(p => p.s === id), // punchline déjà proposée par l'utilisateur
+    addPl = () => dispatch({ type: 'pfo', s: id }),
+    addEd = () => dispatch({ type: 'npo', al: s.al, s: id });
   return (
     <div className="alb" style={albumAccent(al)}>
       <nav className="pcrumb mb-5" aria-label="Fil d’Ariane">
@@ -42,9 +45,10 @@ export default function Track() {
           <DetailStats
             v={v}
             n={n}
+            first="Sois le premier"
             items={[
-              ['Punchlines', ks(id).length],
-              ['Edits', es.length],
+              ['Punchlines', ks(id).length, ['+ Proposer', addPl]],
+              ['Edits', es.length, ['+ Poster', addEd]],
             ]}
           />
         }
@@ -75,31 +79,38 @@ export default function Track() {
       <MiniPlayer a={s.al} />
 
       <section className="mt-10">
-        <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-1">
+        <div className={(kk.length ? 'mb-1' : 'mb-4') + ' flex flex-wrap items-end gap-x-4 gap-y-1'}>
           <h2 className="sec-t">Les 3 meilleures punchlines</h2>
-          <span className="mut pb-1 text-sm">Classées par la communauté</span>
+          {kk.length ? <span className="mut pb-1 text-sm">Classées par la communauté</span> : null}
         </div>
-        <p className="mut text-sm">
-          Touche une carte pour monter ton edit 2.5D, ou « Explication » pour lire l’explication.
-        </p>
-        <button
-          className="btn s mt-3"
-          onClick={() => dispatch({ type: 'pfo', s: id })}
-          aria-label={'Proposer une punchline de ' + s.t}
-        >
-          <Icon n="pl" size={14} />
-          Proposer une punchline
-        </button>
+        {kk.length ? (
+          <p className="mut text-sm">
+            Touche une carte pour monter ton edit 2.5D, ou « Explication » pour lire l’explication.
+          </p>
+        ) : null}
+        {kk.length || mine ? (
+          <button className="btn s mt-3" onClick={addPl} aria-label={'Proposer une punchline de ' + s.t}>
+            <Icon n="pl" size={14} />
+            Proposer une punchline
+          </button>
+        ) : null}
         {kk.length ? (
           <div className="row">
             {kk.map((x, j) => (
               <Pcw key={x} k={x} n={j + 1} />
             ))}
           </div>
-        ) : (
-          <Empty title="Pas encore de punchline">
-            Les 3 meilleures de ce son apparaîtront ici dès qu’elles seront annotées par la communauté. Tu connais une
-            phrase de ce son ? Propose-la avec le bouton ci-dessus.
+        ) : mine ? null : (
+          <Empty
+            title="Sois le premier à proposer une punchline sur ce son"
+            action={
+              <button className="btn" onClick={addPl}>
+                <Icon n="pl" size={16} />
+                Punchline
+              </button>
+            }
+          >
+            Une phrase t’est restée en tête ? Partage-la, la communauté l’expliquera.
           </Empty>
         )}
         <SongProposals id={id} />
@@ -108,15 +119,27 @@ export default function Track() {
       <section className="mt-8">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <h2 className="sec-t">Edits sur ce son</h2>
-          <button className="btn s ml-auto" onClick={() => dispatch({ type: 'npo', al: s.al, s: id })}>
-            <Icon n="pl" size={14} />
-            Poster mon edit
-          </button>
+          {es.length ? (
+            <button className="btn s ml-auto" onClick={addEd}>
+              <Icon n="pl" size={14} />
+              Poster mon edit
+            </button>
+          ) : null}
         </div>
         {es.length ? (
           <EdGrid edits={es} />
         ) : (
-          <Empty title="Aucun edit pour l’instant">Sois le premier à poster un edit sur ce son.</Empty>
+          <Empty
+            title="Sois le premier à poster un edit sur ce son"
+            action={
+              <button className="btn" onClick={addEd}>
+                <Icon n="pl" size={16} />
+                Edit{st.xe['ed:' + id] ? '' : ` · +${XP.ed} XP`}
+              </button>
+            }
+          >
+            TikTok, Reels ou Shorts : montre ta version du morceau.
+          </Empty>
         )}
       </section>
 

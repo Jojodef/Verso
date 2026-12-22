@@ -1,0 +1,77 @@
+/* Verso · src/styles/prestige.css   Vinyle de collection, spécialités et défricheur (profil), carte Collector. */
+.prs {
+  margin-top: 1.5rem;
+}
+.prs-a {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.pdisc {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 7rem;
+  aspect-ratio: 1;
+}
+.pdisc .cdisc {
+  inset: 0;
+  width: 100%;
+}
+.prs .lad {
+  padding: 0;
+  list-style: none;
+}
+.lad li {
+  padding: 0.45rem 0.5rem;
+  border-top: 4px solid var(--line);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--mut);
+}
+.prs-d {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* spécialité d'artiste : étiquette discrète, aussi posée à côté des pseudos */
+.spb {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--or) 55%, transparent);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--or) 10%, transparent);
+  color: var(--ot);
+  font: 600 0.72rem/1.6 var(--fu);
+  overflow-wrap: anywhere;
+}
+.ccv {
+  width: min(100%, 17rem, calc((100vh - 15rem) * 0.5625));
+  min-width: 11rem;
+  margin: 0.9rem auto 0;
+}
+.ccv canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 639px) {
+  .prs .lad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prs-d {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prs-a {
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+  .pdisc {
+    width: 4.6rem;
+  }
+}

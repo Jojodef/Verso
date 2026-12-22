@@ -25,6 +25,7 @@ const seed = () => ({
   sa: { ann: 3, ans: 1, req: 2, ed: 0, rv: 0, art: { 'Dame Okapi': 2, 'Sélim Vaux': 1 }, alb: { al2: 2 } },
   val: {},
   rq: {},
+  dp: { art: { 'Dame Okapi': 22, 'Sélim Vaux': 9 }, ok: 3, best: 1 }, // votes reçus fictifs de la démonstration (voir prestige.js)
   g: [
     ['15 déc., 19:08', 'Tu as noté une punchline de « Mille Miroirs » 5,0 sur 5'],
     ['15 déc., 18:52', 'Tu as écouté « Cendres d’été »'],
@@ -52,6 +53,7 @@ const blank = () => ({
   ned: [],
   my: {},
   ev: {},
+  dp: null,
   xe: {},
   g: [],
   demoP: false,
@@ -87,10 +89,12 @@ export const initialState = () => ({
   ann: {}, // demandes d'explication ajoutées par l'utilisateur : { d2: { q } }
   co: {}, // explications de la communauté (publiques) : { d2: [{ id, uid, u: pseudo, text, v: votes des autres }] }, la plus ancienne d'abord
   cv: {}, // votes des autres pour l'explication du catalogue : { a1: 3 }
+  pc: [], // punchlines proposées par tous (ordre de contribution, votes) : [{ id, uid, u, s, v, d }]
   ux: {}, // XP des auteurs de ces explications, par pseudo
   me: 'toi',
   user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = profil de démonstration
   au: false, // fenêtre de connexion / inscription ouverte
+  cc: false, // carte « Profil Collector » ouverte
   rm: null, // fenêtre « Noter / Donner mon avis » d'un son : { s }
   demoP: true,
   seq: 0,
@@ -119,7 +123,8 @@ const lg = (st, text) => ({
     ...st.g,
   ],
 });
-const toast = (st, m, l, tab) => ({ ...st, tseq: st.tseq + 1, toast: { id: st.tseq + 1, m, l, tab } });
+/** m : message ; l : lien facultatif, vers l'onglet `tab` du profil ou, si `act` est donné, qui lance cette action */
+const toast = (st, m, l, tab, act) => ({ ...st, tseq: st.tseq + 1, toast: { id: st.tseq + 1, m, l, tab, act } });
 /** remet la clé en dernier : l'ordre d'insertion donne « les plus récents » */
 const bump = (o, key, val) => {
   const { [key]: _old, ...rest } = o;
@@ -131,12 +136,12 @@ const short = (t, n) => t.slice(0, n);
 /**
  * Ajoute de l'XP, journalise et annonce rang ou badge gagné. `before` : l'état avant les statistiques modifiées.
  * `events` : [[action du barème XP, cible], …]. Une action ne rapporte qu'une fois par cible, comme sur le serveur
- * (fonction award_xp, supabase-schema.sql), qui applique son propre barème.
+ * (fonction award_xp, supabase-schema.sql), qui applique son propre barème. `done` : début du toast (« Avis publié »).
  */
-const gain = (before, st, events, why) => {
+const gain = (before, st, events, why, done) => {
   const fresh = events.filter(([k, ref]) => !before.xe[k + ':' + ref]),
     n = fresh.reduce((t, [k]) => t + XP[k], 0);
-  if (!n) return toast(lg(st, why), 'C’est fait (XP déjà gagnés)');
+  if (!n) return toast(lg(st, why), done + ' · XP déjà gagnés');
   const ok0 = badges(before)
       .filter(b => b.ok)
       .map(b => b.t),
@@ -150,9 +155,10 @@ const gain = (before, st, events, why) => {
   const r1 = rk(s.xp)[1],
     nb = badges(s).filter(b => b.ok && !ok0.includes(b.t));
   s = lg(s, '+' + n + ' XP · ' + why);
-  let m = '+' + n + ' XP';
+  let m = done + ' · +' + n + ' XP';
   if (r1 !== r0) m += r1 === 'Certifié' ? ' · Tu es Certifié, le plus haut rang' : ' · Nouveau rang : ' + r1;
   else if (nb.length) m += ' · Badge : ' + nb[0].t;
+  else if (s.xp < 500) m += ' · encore ' + (500 - s.xp) + ' avant Certifié';
   return toast(s, m, 'Voir mes références', 'x');
 };
 
@@ -175,6 +181,7 @@ export function reducer(st, a) {
         af: null,
         pf: null,
         rm: null,
+        cc: false,
         nav: st.nav + 1,
         target: null,
         fx: null,
@@ -204,6 +211,7 @@ export function reducer(st, a) {
         af: null,
         pf: null,
         rm: null,
+        cc: false,
         au: false,
         nav: st.nav + 1,
         target: null,
@@ -222,7 +230,14 @@ export function reducer(st, a) {
         n.l = bump(st.l, key, true);
         n = lg(n, 'Tu as noté « ' + nm(key) + ' » ' + fmt(nv) + ' sur 5');
         n = fx(n, key);
-        n = toast(n, 'Noté ' + fmt(nv) + ' sur 5 · ' + CAP[nv], 'Voir mon profil', 'l');
+        // un son : la note est enregistrée tout de suite, l'avis reste à un clic
+        n =
+          key[0] === 's'
+            ? toast(n, 'Note enregistrée', st.sr[key]?.text ? 'Modifier mon avis' : 'Ajouter un avis ?', null, {
+                type: 'rvo',
+                s: key.slice(2),
+              })
+            : toast(n, 'Noté ' + fmt(nv) + ' sur 5 · ' + CAP[nv], 'Voir mon profil', 'l');
       }
       return n;
     }
@@ -278,7 +293,7 @@ export function reducer(st, a) {
         ann: { ...st.ann, [k]: { ...st.ann[k], q: A.q + 1 } },
         sa: { ...st.sa, req: st.sa.req + 1 },
       };
-      return gain(st, n, [['me2', k]], 'Tu veux comprendre « ' + short(P[k], 30) + ' »');
+      return gain(st, n, [['me2', k]], 'Tu veux comprendre « ' + short(P[k], 30) + ' »', 'Demande envoyée');
     }
     case 'expl': {
       const k = st.k,
@@ -323,7 +338,8 @@ export function reducer(st, a) {
               ['bty', k],
             ]
           : [['txt', k]],
-        'Tu as expliqué « ' + short(P[k], 30) + ' »'
+        'Tu as expliqué « ' + short(P[k], 30) + ' »',
+        'Explication publiée'
       );
     }
     case 'explUp': {
@@ -362,13 +378,16 @@ export function reducer(st, a) {
       const { [a.id]: had, ...rest } = st.ev;
       return had
         ? { ...st, ev: rest }
-        : lg(
-            { ...st, ev: { ...rest, [a.id]: true } },
-            'Tu as voté pour une explication de « ' + short(P[a.k], 30) + ' »'
+        : toast(
+            lg(
+              { ...st, ev: { ...rest, [a.id]: true } },
+              'Tu as voté pour une explication de « ' + short(P[a.k], 30) + ' »'
+            ),
+            'Vote enregistré'
           );
     }
     case 'community': // explications publiques et leurs votes, lus sur le serveur
-      return { ...st, co: a.co, cv: a.cv, ux: a.ux };
+      return { ...st, co: a.co, cv: a.cv, pc: a.pc, ux: a.ux };
     case 'val': {
       const k = st.k;
       if (st.val[k] || !ce(st, '*') || !canValidate(st, k)) return st;
@@ -376,7 +395,8 @@ export function reducer(st, a) {
         st,
         { ...st, val: { ...st.val, [k]: 1 } },
         [['val', k]],
-        'Tu as validé l’annotation de @' + nu(st, getA(st, k).u)
+        'Tu as validé l’annotation de @' + nu(st, getA(st, k).u),
+        'Annotation validée'
       );
     }
     case 'sty':
@@ -488,7 +508,7 @@ export function reducer(st, a) {
         nav: st.nav + 1,
         target: null,
       };
-      return gain(st, n, [['ed', f.s]], 'Tu as posté un edit sur « ' + S[f.s].t + ' »');
+      return gain(st, n, [['ed', f.s]], 'Tu as posté un edit sur « ' + S[f.s].t + ' »', 'Edit posté');
     }
     case 'postReview': {
       // un seul avis par album (le nouveau remplace l'ancien), gardé avec la note de l'album
@@ -499,7 +519,7 @@ export function reducer(st, a) {
           sa: st.xe['rv:' + st.al] ? st.sa : { ...st.sa, rv: st.sa.rv + 1 },
           tb: 'a',
         };
-      return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »');
+      return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »', 'Avis publié');
     }
     case 'reset':
       return toast({ ...st, ...blank() }, 'Profil remis à zéro. À toi de jouer.');
@@ -539,7 +559,13 @@ export function reducer(st, a) {
         n.f = bump(st.f, key, !!a.fav);
         if (a.fav) n = lg(n, TG_LOG.f + ' « ' + S[s].t + ' »');
       }
-      return toast(n, v ? 'Enregistré · ' + fmt(v) + ' sur 5 · ' + CAP[v] : 'Enregistré', 'Voir mon profil', 'l');
+      return toast(
+        n,
+        (text && text !== prev?.text ? 'Avis enregistré' : 'Enregistré') +
+          (v ? ' · ' + fmt(v) + ' sur 5 · ' + CAP[v] : ''),
+        'Voir mon profil',
+        'l'
+      );
     }
     case 'rdel': {
       // retire la note, l'avis et la date d'écoute d'un son (le coup de cœur reste : il se retire à part)
@@ -548,6 +574,10 @@ export function reducer(st, a) {
       delete sr[key];
       return toast({ ...st, rm: null, r: bump(st.r, key, 0), sr }, 'Note et avis supprimés');
     }
+    case 'cco':
+      return { ...st, cc: true };
+    case 'ccx':
+      return { ...st, cc: false };
     case 'auo':
       return { ...st, au: true };
     case 'aux':

@@ -3,7 +3,9 @@
 import { note } from '../lib/format.js';
 import { CERTIFS, CERT_HUE, certOf } from '../lib/certif.js';
 import { CertBadge, CertDisc } from './Certification.jsx';
+import { useApp } from '../store/AppContext.jsx';
 import Acts from './ui/Acts.jsx';
+import Icon from './ui/Icon.jsx';
 import { Cover } from './ui/Media.jsx';
 import { RateRow, Vin } from './ui/Vinyl.jsx';
 
@@ -43,8 +45,9 @@ export function CertTag({ c }) {
   ) : null;
 }
 
-/** Mini-cartes de statistiques : la note moyenne en grand, le nombre de notes, puis `items` = [[libellé, valeur], …]. */
-export function DetailStats({ v, n, items }) {
+/** Mini-cartes de statistiques : la note moyenne en grand, le nombre de notes, puis `items` = [[libellé, valeur, invite], …].
+ * À zéro, une invitation remplace le chiffre : `invite` = [texte du bouton, action], `first` pour le nombre de notes. */
+export function DetailStats({ v, n, first, items }) {
   const fr = x => Number(x).toLocaleString('fr-FR');
   // une pastille de couleur par carte (teintes des feutres du site)
   const TONES = ['sk', 'mi', 'pe', 'sk'];
@@ -61,14 +64,22 @@ export function DetailStats({ v, n, items }) {
           <Vin v={v} z="1.15rem" />
         </dd>
       </div>
-      {[['Notes', n], ...items].map(([label, value], i) => (
+      {[['Notes', n], ...items].map(([label, value, invite], i) => (
         <div className={'dst t-' + TONES[i % TONES.length]} key={label}>
           <dt>
             <i className="dot" aria-hidden="true" />
             {label}
           </dt>
           <dd>
-            <b className="num">{fr(value)}</b>
+            {value || !(invite || (first && !i)) ? (
+              <b className="num">{fr(value)}</b>
+            ) : invite ? (
+              <button className="lnk text-sm" onClick={invite[1]}>
+                {invite[0]}
+              </button>
+            ) : (
+              <span className="mut text-sm">{first}</span>
+            )}
           </dd>
         </div>
       ))}
@@ -76,13 +87,23 @@ export function DetailStats({ v, n, items }) {
   );
 }
 
-/** Barre « Ta note » en verre fumé, posée à cheval sur la limite entre l'en-tête et le contenu. */
+/** Barre « Ta note » en verre fumé. Pour un son, « + Avis » ouvre la fenêtre de notation (celle de la tracklist). */
 export function RateBar({ k, m }) {
+  const { st, dispatch } = useApp();
+  const song = k[0] === 's',
+    review = !!st.sr[k]?.text;
   return (
     <section className="rbar" aria-label="Ta note">
       <div>
         <p className="mb-1 font-semibold">Ta note</p>
-        <RateRow k={k} z="2.6rem" />
+        <RateRow k={k} z="2.6rem">
+          {song ? (
+            <button className="sb" onClick={() => dispatch({ type: 'rvo', s: k.slice(2) })} aria-haspopup="dialog">
+              <Icon n={review ? 'c' : 'pl'} size={13} />
+              {review ? 'Modifier mon avis' : 'Avis'}
+            </button>
+          ) : null}
+        </RateRow>
         <p className="mut mt-1 text-xs">Touche la moitié gauche d’un vinyle pour un demi-point.</p>
       </div>
       <div className="rbar-a">

@@ -92,8 +92,8 @@ export function Avd({ v, z = '5rem', lab }) {
   );
 }
 
-/** Vinyles cliquables + légende (« 4,5 · Banger »), qui suit le survol. */
-export function RateRow({ k, z, act = 'rate' }) {
+/** Vinyles cliquables + légende (« 4,5 · Banger »), qui suit le survol. `children` : à côté de la légende. */
+export function RateRow({ k, z, act = 'rate', children }) {
   const { st } = useApp();
   const [pv, setPv] = useState(null);
   const v = (act === 'prate' ? st.pr : st.r)[k] || 0;
@@ -103,6 +103,7 @@ export function RateRow({ k, z, act = 'rate' }) {
       <span className="vcap text-sm font-semibold" style={{ color: v ? 'var(--ot)' : 'var(--mut)' }}>
         {cap(pv ?? v)}
       </span>
+      {children}
     </div>
   );
 }

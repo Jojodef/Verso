@@ -7,6 +7,7 @@ import { newId } from '../../store/proposals.js';
 import { useNav } from '../../store/useNav.js';
 import ArtistLink from '../ArtistLink.jsx';
 import { explList, getA, hasBest, nu, sc } from '../../store/selectors.js';
+import { SpecBadge } from '../Prestige.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Bdg, Hb } from '../ui/Media.jsx';
 import { Mini, RateRow, Vin } from '../ui/Vinyl.jsx';
@@ -316,8 +317,9 @@ function OtherExplanations({ k, list }) {
           <ul className="space-y-3">
             {list.map(x => (
               <li key={x.id} className="pn rc">
-                <div className="flex items-center gap-2 text-sm">
+                <div className="flex flex-wrap items-center gap-2 text-sm">
                   <b className="min-w-0 truncate">@{nu(st, x.u)}</b> <Bdg u={x.u} />
+                  {x.cat ? null : <SpecBadge u={x.u} ar={AL[S[O[k]].al].ar} />}
                   <span className="ml-auto shrink-0">
                     <ExplVote k={k} x={x} />
                   </span>
@@ -379,6 +381,7 @@ function Decoded({ k }) {
             ) : (
               'n’a pas noté le son'
             )}
+            {top.cat ? null : <SpecBadge u={au} ar={al.ar} />}
             {fb ? (
               <span className="bdg" style={{ borderStyle: 'solid' }}>
                 {fb}
