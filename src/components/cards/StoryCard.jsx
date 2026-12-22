@@ -1,5 +1,6 @@
 /* Carte punchline 9:16 (image fixe de l'edit 2.5D) et sa version cliquable avec vote et explication. */
 import { AL, S, P, O } from '../../data/index.js';
+import { defaultLook } from '../../lib/edit-looks.js';
 import { fk } from '../../lib/format.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { getA, vts } from '../../store/selectors.js';
@@ -12,7 +13,7 @@ export function Pcd({ k }) {
   const { board, meta } = useEdit(k);
   return (
     <span className="pcd">
-      <EditStill board={board} meta={meta} da={board.da} />
+      <EditStill board={board} meta={meta} look={defaultLook(board.da)} />
     </span>
   );
 }
@@ -44,11 +45,7 @@ export function Pcw({ k, n }) {
         </span>
       ) : null}
       {n ? <span className="rkn">{n}</span> : null}
-      <button
-        className="pch"
-        onClick={() => dispatch({ type: 'sty', k })}
-        aria-label={`Créer la vidéo de « ${P[k]} »`}
-      >
+      <button className="pch" onClick={() => dispatch({ type: 'sty', k })} aria-label={`Créer la vidéo de « ${P[k]} »`}>
         <Pcd k={k} />
       </button>
       <div className="pca">

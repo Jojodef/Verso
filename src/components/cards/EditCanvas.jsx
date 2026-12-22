@@ -23,7 +23,7 @@ export function useEdit(k) {
 }
 
 /** Image fixe, dessinée une seule fois, quand elle approche de l'écran. */
-export function EditStill({ board, meta, da, width = 360 }) {
+export function EditStill({ board, meta, look, width = 360 }) {
   const ref = useRef(null);
   useEffect(() => {
     let off = false;
@@ -32,7 +32,7 @@ export function EditStill({ board, meta, da, width = 360 }) {
         if (!e.isIntersecting) return;
         io.disconnect();
         editFonts().then(
-          () => !off && ref.current && drawEdit(ref.current.getContext('2d'), board, da, meta, posterTime(board))
+          () => !off && ref.current && drawEdit(ref.current.getContext('2d'), board, look, meta, posterTime(board))
         );
       },
       { rootMargin: '300px' }
@@ -42,29 +42,32 @@ export function EditStill({ board, meta, da, width = 360 }) {
       off = true;
       io.disconnect();
     };
-  }, [board, meta, da]);
+  }, [board, meta, look]);
   return <canvas ref={ref} width={width} height={(width * 16) / 9} aria-hidden="true" />;
 }
 
 /**
- * Aperçu animé en boucle. `clock` (ref, en secondes) garde la position quand on change de direction artistique ;
- * `onTick(t)` est appelé à chaque image, sans rendu React.
+ * Aperçu animé en boucle. `clock` (ref, en secondes) garde la position quand on change un réglage (`look`, voir lib/edit-looks.js) ;
+ * `onTick(t)` est appelé à chaque image, sans rendu React. `track` (facultatif, lib/local-audio.js) : son joué avec l'aperçu, qui donne
+ * alors l'heure. `warp(t)` (calage au rythme) : instant de l'edit à montrer à la seconde t ; l'aperçu ne boucle plus.
  */
-export function EditPreview({ board, meta, da, on, clock, onTick }) {
+export function EditPreview({ board, meta, look, on, clock, onTick, track, warp }) {
   const ref = useRef(null);
   useEffect(() => {
     let id = 0,
       off = false,
       prev = 0;
     const paint = () => {
-      drawEdit(ref.current.getContext('2d'), board, da, meta, clock.current);
-      onTick(clock.current);
+      const t = warp ? warp(clock.current) : clock.current;
+      drawEdit(ref.current.getContext('2d'), board, look, meta, t);
+      onTick(t);
     };
     const step = now => {
       if (off) return;
       // écart plafonné : au retour sur l'onglet, l'edit reprend où il en était
-      if (prev) clock.current = (clock.current + Math.min(0.1, (now - prev) / 1000)) % board.dur;
-      prev = now;
+      const t = track?.sync(clock.current) ?? clock.current + (prev ? Math.min(0.1, (now - prev) / 1000) : 0);
+      clock.current = warp ? t : t % board.dur;
+      clock.seen = prev = now;
       paint();
       id = requestAnimationFrame(step);
     };
@@ -76,7 +79,8 @@ export function EditPreview({ board, meta, da, on, clock, onTick }) {
     return () => {
       off = true;
       cancelAnimationFrame(id);
+      track?.stop();
     };
-  }, [board, meta, da, on, clock, onTick]);
+  }, [board, meta, look, on, clock, onTick, track, warp]);
   return <canvas ref={ref} width={540} height={960} aria-hidden="true" />;
 }

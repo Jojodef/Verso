@@ -2,29 +2,8 @@
    métaphore, montée en tension), sa chute et ses images, puis on la coupe en plans courts :
    hook visuel → métaphore → chute → signature. Règles de langue écrites à la main : aucun appel à une IA, aucun réseau.
    Fonctions pures, sans navigateur ; le dessin est dans edit25d.js. */
+import { ENTREES, PALETTES, daOf } from './edit-looks.js';
 import { nz } from './format.js';
-
-/** Directions artistiques : [identifiant, nom, description courte, consigne visuelle du prompt]. */
-export const DAS = [
-  [
-    'papier',
-    'Diorama papier',
-    'Papier découpé, couches en relief',
-    'Diorama en papier découpé 2.5D : couches de papier épais superposées, bords nets coupés au cutter, ombres portées douces entre les couches, objets suspendus à un fil.',
-  ],
-  [
-    'iso',
-    'Isométrique brutaliste',
-    'Blocs de béton, vue isométrique',
-    'Isométrique brutaliste 2.5D : blocs de béton massifs en projection isométrique, arêtes franches, fentes de fenêtres, lumière rasante, objets extrudés posés sur un socle.',
-  ],
-  [
-    'noir',
-    'Roman graphique noir',
-    'Encre, trame et contre-jour',
-    'Roman graphique noir 2.5D : aplats d’encre, trame de points, contre-jour, pluie en diagonale, cadre de case de bande dessinée, texte en cartouches.',
-  ],
-];
 
 export const TOURS = {
   opposition: ['Opposition', 'Deux idées se répondent : l’image se coupe en deux avant la chute.', 'noir'],
@@ -233,18 +212,96 @@ const FX = {
 };
 const sec = x => x.toFixed(1).replace('.', ',') + ' s';
 
-/** Prompt plan par plan, à coller dans un générateur de vidéo. Ne cite aucun artiste et interdit les visages. `theme` : facultatif. */
-export function buildPrompt(board, da, theme = '') {
-  const d = DAS.find(x => x[0] === da) || DAS[0],
+/**
+ * Le même storyboard sur une durée totale imposée (secondes) : plans et mots sont recalés ensemble. Quand les plans de texte
+ * deviendraient trop courts pour être lus, les deux voisins les plus légers sont réunis.
+ */
+export function retime(board, total) {
+  let list = board.scenes.map(x => ({ ...x }));
+  const last = list.pop(),
+    sum = l => l.reduce((t, x) => t + x.dur, 0);
+  // la phrase entière reste lisible : au moins 30 % du temps
+  const end = Math.max(total * 0.3, (last.dur / board.dur) * total);
+  while ((total - end) / list.length < 0.62) {
+    let best = -1,
+      min = 9;
+    list.forEach((x, i) => {
+      const y = list[i + 1];
+      if (!y || !x.words.length || !y.words.length || x.role !== y.role) return;
+      const n = x.words.length + y.words.length;
+      if (n < min) [best, min] = [i, n];
+    });
+    if (best < 0) break;
+    const [x, y] = list.slice(best, best + 2);
+    list.splice(best, 2, {
+      ...x,
+      dur: x.dur + y.dur,
+      words: [...x.words, ...y.words.map(w => ({ ...w, at: w.at + x.dur - 0.3 }))],
+    });
+  }
+  // durées à l'échelle, avec un plancher de 0,5 s pris sur les plans les plus longs
+  const k = (total - end) / sum(list),
+    floor = Math.min(0.5, (total - end) / list.length),
+    spare = list.map(x => Math.max(0, x.dur * k - floor)),
+    lack = list.reduce((t, x) => t + Math.max(0, floor - x.dur * k), 0),
+    keep = 1 - lack / (spare.reduce((t, x) => t + x, 0) || 1);
+  const durs = [...spare.map(x => floor + x * keep), end];
+  let start = 0;
+  const scenes = [...list, last].map((x, i) => {
+    const f = durs[i] / x.dur,
+      stop = i === list.length ? total : round(start + durs[i]);
+    const o = {
+      ...x,
+      start,
+      dur: round(stop - start),
+      cam: x === last ? x.cam : CAMS[i % CAMS.length],
+      words: x.words.map(w => ({ ...w, at: round(w.at * f) })),
+    };
+    start = stop;
+    return o;
+  });
+  return { ...board, scenes, dur: total };
+}
+
+/** Limites d'un calage à la main, en secondes : un plan, l'edit entier. */
+export const MIN_PLAN = 0.2;
+export const MAX_EDIT = 60;
+/** Le même storyboard avec une durée imposée à chaque plan (`durs`, secondes) ; les mots suivent leur plan. */
+export function setDurs(board, durs) {
+  let start = 0;
+  const scenes = board.scenes.map((x, i) => {
+    const o = { ...x, start, dur: durs[i], words: x.words.map(w => ({ ...w, at: round((w.at * durs[i]) / x.dur) })) };
+    start = round(start + durs[i]);
+    return o;
+  });
+  return { ...board, scenes, dur: start };
+}
+/** Durées avec celle du plan `i` changée, dans les limites. */
+export function changeDur(board, i, d) {
+  const durs = board.scenes.map(x => x.dur);
+  durs[i] = round(Math.min(MAX_EDIT - board.dur + durs[i], Math.max(MIN_PLAN, d)));
+  return durs;
+}
+
+/**
+ * Prompt plan par plan, à coller dans un générateur de vidéo : il décrit le style, la palette, l'ambiance et l'entrée du texte
+ * choisis (`look`). Ne cite aucun artiste et interdit les visages. `theme` : facultatif.
+ */
+export function buildPrompt(board, look, theme = '') {
+  const d = daOf(look.da),
+    [pal, ink, paper, a, b, c] = PALETTES[look.pal],
+    entry = ENTREES.find(x => x[0] === look.entry) || ENTREES[0],
+    // les trois premiers styles n'emploient que trois couleurs
+    extra = ['papier', 'iso', 'noir'].includes(d.id) ? '' : `, couleurs d’appui ${b} et ${c}`,
     [name, why] = TOURS[board.tour];
   return [
     `Edit vertical 9:16, 1080 × 1920, ${sec(board.dur)}, ${board.scenes.length} plans courts, pour TikTok, Reels et YouTube Shorts.`,
-    `Direction artistique : ${d[3]}`,
-    'Palette stricte : charbon #181918, crème #E6E1D6, ambre #C47A44 (accents seulement).',
+    `Direction artistique : ${d.prompt}`,
+    `Palette stricte « ${pal} » : foncé ${ink}, clair ${paper}, accent ${a} (mots forts)${extra}. Aucune autre couleur.`,
+    `Ambiance surréaliste et artistique : ${d.mood}.${theme ? ` Thème de la phrase : ${theme}.` : ''}`,
     `Phrase : « ${board.text} »`,
-    ...(theme ? [`Thème, pour l’ambiance : ${theme}.`] : []),
     `Tournure : ${name}. ${why}`,
-    'Mouvement : parallaxe entre les couches (fond, décor, objet, premier plan), zoom lent type Ken Burns, coupes franches, texte qui apparaît mot par mot au rythme de la phrase.',
+    `Mouvement : parallaxe entre les couches (fond, décor, objet, premier plan), ${d.id === 'pixel' ? 'défilement par pas d’un pixel, sans zoom' : 'zoom lent type Ken Burns'}, coupes franches ; ${entry[2]}.`,
     '',
     ...board.scenes.map((s, i) => {
       const objets = [s.img, s.img2].filter(Boolean).map(imageLabel).join(' et ');
@@ -252,6 +309,6 @@ export function buildPrompt(board, da, theme = '') {
       return `Plan ${i + 1} · ${ROLES[s.role]} · ${sec(s.start)} → ${sec(s.start + s.dur)} : ${objets}, ${CAM_LABEL[s.cam]}. ${texte}`;
     }),
     '',
-    'À éviter : visage, personne réelle, logo, néons, dégradés violets, rendu 3D lisse, texte déformé ou ajouté.',
+    'À éviter : visage, personne réelle, logo, dégradés violets, rendu 3D lisse, texte déformé ou ajouté.',
   ].join('\n');
 }

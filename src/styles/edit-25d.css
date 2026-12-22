@@ -43,16 +43,25 @@
   border-radius: 2px;
   background: linear-gradient(var(--or), var(--or)) 0 0 / calc(var(--p) * 100%) 100% no-repeat var(--line);
 }
-/* direction artistique : une vignette de l'edit par style */
+/* la rangée de styles défile dans la fenêtre au lieu de l'élargir */
+#sty {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* styles : une rangée de vignettes qui défile, la suivante dépasse toujours un peu */
 .das {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-bottom: 0.4rem;
 }
 .das button {
+  flex: 0 0 5.9rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  scroll-snap-align: start;
   border: 2px solid var(--line);
   border-radius: 8px;
   background: var(--paper);
@@ -68,62 +77,171 @@
   height: auto;
   aspect-ratio: 4/5;
   object-fit: cover;
-  object-position: 50% 30%;
-}
-.das span {
-  display: block;
-  padding: 0.4rem 0.45rem 0.5rem;
+  object-position: 50% 45%;
 }
 .das b {
-  display: block;
-  font-size: 0.78rem;
+  padding: 0.35rem 0.4rem 0.45rem;
+  font-size: 0.74rem;
   line-height: 1.2;
-  overflow-wrap: anywhere;
 }
-.das small {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: 0.7rem;
-  line-height: 1.3;
+/* réglages : une ligne chacun, libellé à gauche */
+.opts {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.opt {
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr);
+  align-items: baseline;
+  font-size: 0.8rem;
+}
+.opt > span {
   color: var(--mut);
 }
-/* découpage : un plan par ligne, un clic y va */
+.opt > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.opt button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.9rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.opt button:hover {
+  border-color: var(--mut);
+}
+.opt button[aria-pressed='true'] {
+  border-color: var(--or);
+  background: color-mix(in srgb, var(--or) 14%, transparent);
+  color: var(--ot);
+  font-weight: 600;
+}
+.sw {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.sw i {
+  width: 0.55rem;
+  height: 0.8rem;
+}
+/* son local : nom, muet, retirer ; puis le début et la case sur leur propre ligne */
+.fn {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.deb,
+.inc {
+  order: 4;
+  flex-basis: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.9rem;
+}
+.deb input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+.deb input,
+.inc input {
+  accent-color: var(--or);
+}
+/* calage au rythme : la zone d'appui sous l'image */
+.cal {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+.cal .btn {
+  min-height: 3.6rem;
+  justify-content: center;
+}
+.cal .sb {
+  justify-self: start;
+}
+.tap {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* découpage : un plan par ligne, un clic y va ; sa durée se règle à droite */
 .plans {
-  margin: 0.7rem 0 0;
+  margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line);
 }
-.plans button {
-  display: grid;
-  grid-template-columns: 5.6rem minmax(0, 1fr) auto;
-  gap: 0.6rem;
-  align-items: baseline;
-  width: 100%;
-  padding: 0.35rem 0.4rem;
+.plans li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   border-bottom: 1px solid var(--line);
   font-size: 0.8rem;
+}
+.plans li[aria-current] {
+  background: color-mix(in srgb, var(--or) 14%, transparent);
+}
+.go {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0 0.6rem;
+  padding: 0.35rem 0.4rem;
   text-align: left;
 }
-.plans b {
+.go b {
   font-size: 0.74rem;
   color: var(--mut);
 }
-.plans button:hover {
+.go:hover:enabled {
   background: color-mix(in srgb, var(--or) 7%, transparent);
 }
-.plans button[aria-current] {
-  background: color-mix(in srgb, var(--or) 14%, transparent);
-}
-.plans button[aria-current] b {
+.plans li[aria-current] b {
   color: var(--ot);
 }
-.plans small {
+.dur {
+  display: flex;
+  align-items: center;
+}
+.dur button {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.05rem;
   color: var(--mut);
 }
-@media (max-width: 26rem) {
-  .das b {
-    font-size: 0.66rem;
+.dur button:hover:enabled {
+  color: var(--tx);
+}
+.dur button:disabled {
+  opacity: 0.4;
+}
+.dur input {
+  width: 2.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  text-align: center;
+}
+@media (min-width: 30rem) {
+  .go {
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    align-items: baseline;
   }
 }
 @media (min-width: 46rem) {

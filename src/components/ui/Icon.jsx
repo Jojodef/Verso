@@ -21,6 +21,8 @@ const PATHS = {
   pl: '<path d="M12 5v14M5 12h14"/>',
   ph: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10 18.5h4"/>',
   sk: '<path d="M18 5v14M16 12L6 5v14z"/>',
+  vo: '<path d="M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
+  mu: '<path d="M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5"/>',
   ch: '<path d="M6 9l6 6 6-6"/>',
   dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
 };
