@@ -1,0 +1,417 @@
+{
+  "id": "jul",
+  "nom": "Jul",
+  "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1990-01-14",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "pop rap"
+  ],
+  "bio": {
+    "texte": "Julien Mari, dit Jul stylisé en JuL ou JUL, né le 14 janvier 1990 dans le 5e arrondissement de Marseille (Bouches-du-Rhône), est un rappeur et chanteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Jul_(rappeur)",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "My World",
+      "mbid": "38cae64d-1b43-4350-9737-a932731277ae",
+      "type": "Album",
+      "date": "2015-12-04",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "883159b7-f147-4464-a4a7-3a31857a7820",
+        "date": "2015-12-04",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-12-04",
+          "pays": "FR",
+          "titres": 21
+        },
+        {
+          "date": "2015-12-04",
+          "pays": "FR",
+          "titres": 21
+        },
+        {
+          "date": "2016-03-04",
+          "pays": "FR",
+          "titres": 29,
+          "precision": "collector reissue"
+        },
+        {
+          "date": "2016-03-04",
+          "pays": "XW",
+          "titres": 8
+        },
+        {
+          "date": "2016-03-04",
+          "pays": "XW",
+          "titres": 29
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/38cae64d-1b43-4350-9737-a932731277ae/front-250",
+        "url_500": "https://coverartarchive.org/release-group/38cae64d-1b43-4350-9737-a932731277ae/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Amnésia",
+          "duree": "2:12",
+          "duree_ms": 132031,
+          "mbid": "4d8dc32c-4172-4803-9473-3f2a04ef1355"
+        },
+        {
+          "n": 2,
+          "titre": "Dans la légende",
+          "duree": "3:31",
+          "duree_ms": 210939,
+          "mbid": "f636dd20-28dc-4e34-af9b-f471104821f9"
+        },
+        {
+          "n": 3,
+          "titre": "Encore des paroles",
+          "duree": "3:16",
+          "duree_ms": 195658,
+          "mbid": "fb3b6b64-9e52-460b-8b9b-879b3842dc82"
+        },
+        {
+          "n": 4,
+          "titre": "Il me faut des billets",
+          "duree": "3:23",
+          "duree_ms": 202649,
+          "mbid": "e750763d-3665-47a3-acbc-f5113cadccc7"
+        },
+        {
+          "n": 5,
+          "titre": "Comme d’hab",
+          "duree": "3:23",
+          "duree_ms": 203275,
+          "mbid": "c32f056c-394a-46f4-938d-38d20f4596ab"
+        },
+        {
+          "n": 6,
+          "titre": "En Y",
+          "duree": "3:53",
+          "duree_ms": 233260,
+          "mbid": "392b8c3f-9e50-435e-8e50-6e8787f3eab8"
+        },
+        {
+          "n": 7,
+          "titre": "Dans l’appart",
+          "duree": "3:33",
+          "duree_ms": 213116,
+          "mbid": "4f47ca53-a732-4732-9011-97846e7abc12"
+        },
+        {
+          "n": 8,
+          "titre": "Pour les taulards",
+          "duree": "3:25",
+          "duree_ms": 204833,
+          "mbid": "584cb11f-c289-41e5-9cbf-563c55ad48b6"
+        },
+        {
+          "n": 9,
+          "titre": "Mamasita",
+          "duree": "2:33",
+          "duree_ms": 153419,
+          "mbid": "9b47594d-77c4-40da-affc-f554627b0ff5"
+        },
+        {
+          "n": 10,
+          "titre": "Ghost Rider",
+          "duree": "2:29",
+          "duree_ms": 149156,
+          "mbid": "81a4fdf7-d758-4f6f-9122-27fd3f18e4f6"
+        },
+        {
+          "n": 11,
+          "titre": "Dans le futur",
+          "duree": "2:56",
+          "duree_ms": 175635,
+          "mbid": "9b881429-dc74-4947-a721-9f8fd1fca043"
+        },
+        {
+          "n": 12,
+          "titre": "C’est réel",
+          "duree": "6:09",
+          "duree_ms": 369135,
+          "mbid": "25c8286d-39e8-47d4-a7b3-060b97c1d543"
+        },
+        {
+          "n": 13,
+          "titre": "La Gâchette",
+          "duree": "3:39",
+          "duree_ms": 218757,
+          "mbid": "77bd8e35-9659-4d79-9ef1-9021aaa92432"
+        },
+        {
+          "n": 14,
+          "titre": "Lova",
+          "duree": "3:34",
+          "duree_ms": 213771,
+          "mbid": "f7cd277b-6b76-404f-8324-da959055e194"
+        },
+        {
+          "n": 15,
+          "titre": "Mama",
+          "duree": "3:39",
+          "duree_ms": 219095,
+          "mbid": "d97ce694-3b51-4b32-8c8c-360c1f71cd76"
+        },
+        {
+          "n": 16,
+          "titre": "Ne m’en voulez pas",
+          "duree": "2:41",
+          "duree_ms": 161176,
+          "mbid": "9c1a9321-2f1a-4546-8702-d47491456b48"
+        },
+        {
+          "n": 17,
+          "titre": "Wesh alors",
+          "duree": "3:16",
+          "duree_ms": 196008,
+          "mbid": "b3eeb132-848d-4d2c-a7b4-63f166d854ce"
+        },
+        {
+          "n": 18,
+          "titre": "Ils m’ignorent",
+          "duree": "2:59",
+          "duree_ms": 179186,
+          "mbid": "20cffb27-b754-4669-84be-3235f3e54ae1"
+        },
+        {
+          "n": 19,
+          "titre": "Pour les vaillants",
+          "duree": "3:23",
+          "duree_ms": 203266,
+          "mbid": "b6d477c1-8063-4ae3-b73f-1cca40a8cfb6"
+        },
+        {
+          "n": 20,
+          "titre": "En place",
+          "duree": "2:35",
+          "duree_ms": 155431,
+          "mbid": "b516ebfb-f73e-4712-b243-d46c1781c536"
+        },
+        {
+          "n": 21,
+          "titre": "Mercé",
+          "duree": "4:15",
+          "duree_ms": 255217,
+          "mbid": "f8d782d7-7a04-4296-8a99-68e2517f2601"
+        }
+      ]
+    },
+    {
+      "titre": "L’ovni",
+      "mbid": "3bc752fe-eaf7-4af3-83e7-da15969b3240",
+      "type": "Album",
+      "date": "2016-12-02",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "6721d75c-0284-41f7-8bfd-22bb083d0e5e",
+        "date": "2016-12-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2016-12-02",
+          "pays": "FR",
+          "titres": 23
+        },
+        {
+          "date": "2016-12-02",
+          "pays": "FR",
+          "titres": 23
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3bc752fe-eaf7-4af3-83e7-da15969b3240/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3bc752fe-eaf7-4af3-83e7-da15969b3240/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "On m’appelle l’ovni",
+          "duree": "2:56",
+          "duree_ms": 175747,
+          "mbid": "758459d0-3267-4985-b73e-1c725be38f18"
+        },
+        {
+          "n": 2,
+          "titre": "C’est le son de la gratte",
+          "duree": "2:57",
+          "duree_ms": 177336,
+          "mbid": "9fbba817-c7b4-4ed6-a1fb-353994835a8b"
+        },
+        {
+          "n": 3,
+          "titre": "C’est ça",
+          "duree": "2:46",
+          "duree_ms": 166087,
+          "mbid": "597f3364-712e-459c-93f9-acfe9e6822b2"
+        },
+        {
+          "n": 4,
+          "titre": "Je m’en fous de ta nana",
+          "duree": "2:25",
+          "duree_ms": 145136,
+          "mbid": "fc6d320c-40a9-4503-8fb1-7daacf69c5f6"
+        },
+        {
+          "n": 5,
+          "titre": "Qui a dit ?",
+          "duree": "3:34",
+          "duree_ms": 214353,
+          "mbid": "3a4000df-dd22-4074-9600-73832b1f813c"
+        },
+        {
+          "n": 6,
+          "titre": "Je dis rien, je vois tout, j’entends",
+          "duree": "3:53",
+          "duree_ms": 232801,
+          "mbid": "0d805d0c-e5b4-4d99-b404-b879a78e8dd9"
+        },
+        {
+          "n": 7,
+          "titre": "E.T.",
+          "duree": "2:58",
+          "duree_ms": 177987,
+          "mbid": "aa2bb37c-31ed-492c-b498-555aacae6694"
+        },
+        {
+          "n": 8,
+          "titre": "Je fais le sourd",
+          "duree": "3:05",
+          "duree_ms": 184984,
+          "mbid": "9fc53afa-bddb-4492-80e1-dea92b76c867"
+        },
+        {
+          "n": 9,
+          "titre": "Elle et l’autre",
+          "duree": "3:40",
+          "duree_ms": 219526,
+          "mbid": "edc706bf-215b-4e84-9510-6c2df4f74b7e"
+        },
+        {
+          "n": 10,
+          "titre": "Y’a pas de stress",
+          "duree": "2:51",
+          "duree_ms": 171350,
+          "mbid": "547cf07e-5071-445f-89ec-d4163f2f177b"
+        },
+        {
+          "n": 11,
+          "titre": "J’ai dit…",
+          "duree": "2:51",
+          "duree_ms": 171486,
+          "mbid": "b25f776c-c6b2-4497-a196-697b1831fe49"
+        },
+        {
+          "n": 12,
+          "titre": "Ah c’est comme ça !",
+          "duree": "4:02",
+          "duree_ms": 241684,
+          "mbid": "b10c64d6-ad9e-47bf-9f1b-02b5c72455a4"
+        },
+        {
+          "n": 13,
+          "titre": "Jusqu’ici tout va bien",
+          "duree": "3:43",
+          "duree_ms": 222771,
+          "mbid": "c2a12bc5-4aff-4892-8103-abc18ef9f4a8"
+        },
+        {
+          "n": 14,
+          "titre": "J’ai fumé ma ganja",
+          "duree": "3:35",
+          "duree_ms": 215263,
+          "mbid": "5f8a0da1-a625-4b2e-b4e1-1533180d5409"
+        },
+        {
+          "n": 15,
+          "titre": "Je te voyais comme…",
+          "duree": "2:46",
+          "duree_ms": 165637,
+          "mbid": "c44f19ec-4df0-4411-931e-9a6594a2bdb6"
+        },
+        {
+          "n": 16,
+          "titre": "Je sais ce que je vaux",
+          "duree": "3:35",
+          "duree_ms": 215094,
+          "mbid": "79ed398a-9cc9-4599-9127-e5684f82849f"
+        },
+        {
+          "n": 17,
+          "titre": "Peu m’importe",
+          "duree": "2:42",
+          "duree_ms": 161642,
+          "mbid": "f971c1f1-e058-449c-acb4-2d818fcce1c1"
+        },
+        {
+          "n": 18,
+          "titre": "¿Qué Pasa?",
+          "duree": "4:26",
+          "duree_ms": 265536,
+          "mbid": "ef84d8af-6ac6-4616-acef-c4d8289e6e05"
+        },
+        {
+          "n": 19,
+          "titre": "¿Cómo te llamas?",
+          "duree": "4:09",
+          "duree_ms": 249001,
+          "mbid": "ce31401f-1332-4198-8e7c-bcfe8c3ce79c"
+        },
+        {
+          "n": 20,
+          "titre": "Je suis pas fou",
+          "duree": "3:27",
+          "duree_ms": 207296,
+          "mbid": "6699e608-aab0-4f45-bb2b-9c863e1a7525"
+        },
+        {
+          "n": 21,
+          "titre": "Carnalito",
+          "duree": "3:17",
+          "duree_ms": 197039,
+          "mbid": "5a3ec345-8c9b-4f77-93d2-98d93b884219"
+        },
+        {
+          "n": 22,
+          "titre": "Mais qu’est-ce qu’on s’en bat les couilles !",
+          "duree": "3:19",
+          "duree_ms": 198824,
+          "mbid": "d6c3e59b-d559-42ff-9db3-5c39eb7c1c7d"
+        },
+        {
+          "n": 23,
+          "titre": "Tchikita",
+          "duree": "3:15",
+          "duree_ms": 194868,
+          "mbid": "9ff22a5b-7800-4c63-afdb-a2b438272fea"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 28,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:40:37.865Z"
+}

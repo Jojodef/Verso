@@ -1,0 +1,590 @@
+{
+  "id": "rohff",
+  "nom": "Rohff",
+  "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1977-12-15",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "hardcore hip hop"
+  ],
+  "bio": {
+    "texte": "Rohff, de son vrai nom Housni Mkouboi, né le 15 décembre 1977 à Antananarivo à Madagascar, est un rappeur, producteur, acteur et réalisateur franco-comorien. Il est l’un des fondateurs du collectif Mafia K’1 Fry, regroupant initialement des rappeurs issus du Val-de-Marne, tels que Kery James, Karlito, Manu Key, Rim’K, Mokobé, AP, et le groupe Intouchable.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Rohff",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "La Vie avant la mort",
+      "mbid": "961908c1-6e99-3322-8c99-57759cfeae59",
+      "type": "Album",
+      "date": "2001-09-11",
+      "annee": 2001,
+      "edition_utilisee": {
+        "mbid": "50f62d32-8352-46f1-a8ba-45addd55ae37",
+        "date": "2001-09-11",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2001-09-11",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2001-09-25",
+          "pays": null,
+          "titres": 17
+        },
+        {
+          "date": "2001-11-27",
+          "pays": "XW",
+          "titres": 16
+        },
+        {
+          "date": "2002-02-04",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2002-08",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/961908c1-6e99-3322-8c99-57759cfeae59/front-250",
+        "url_500": "https://coverartarchive.org/release-group/961908c1-6e99-3322-8c99-57759cfeae59/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "L’Introhff",
+          "duree": "1:18",
+          "duree_ms": 77853,
+          "mbid": "3d430bcf-9e3d-40c3-8498-a550fa06b6c9"
+        },
+        {
+          "n": 2,
+          "titre": "R.O.H.F.F.",
+          "duree": "4:07",
+          "duree_ms": 247173,
+          "mbid": "2b1da318-c95e-495f-88b3-8a3749e2da28"
+        },
+        {
+          "n": 3,
+          "titre": "TDSI",
+          "duree": "3:47",
+          "duree_ms": 226600,
+          "mbid": "08759c89-cf4b-4147-9cca-539fd4610638"
+        },
+        {
+          "n": 4,
+          "titre": "Sensation brave",
+          "duree": "4:08",
+          "duree_ms": 247760,
+          "mbid": "26f7985b-ea4e-4c34-a7f6-f7c5a4c17103"
+        },
+        {
+          "n": 5,
+          "titre": "Miroir, miroir",
+          "duree": "4:33",
+          "duree_ms": 272946,
+          "mbid": "c3ec8da0-737d-412f-b0a2-0632d7cdecc9"
+        },
+        {
+          "n": 6,
+          "titre": "Rap info",
+          "duree": "4:56",
+          "duree_ms": 295733,
+          "mbid": "825606f2-0aa5-4a96-b0d3-67c7021040cc"
+        },
+        {
+          "n": 7,
+          "titre": "Qui est l’exemple ?",
+          "duree": "4:05",
+          "duree_ms": 244706,
+          "mbid": "38630ee4-e4e1-4543-904d-f8883b918698"
+        },
+        {
+          "n": 8,
+          "titre": "Creuset 2 voyous",
+          "duree": "5:28",
+          "duree_ms": 327653,
+          "mbid": "5b178560-78f2-49c6-bdf3-781684697b07"
+        },
+        {
+          "n": 9,
+          "titre": "Parfois… Des fois…",
+          "duree": "4:39",
+          "duree_ms": 278506,
+          "mbid": "b73ee4a7-ae9d-49fa-a989-15afe5d60432"
+        },
+        {
+          "n": 10,
+          "titre": "V",
+          "duree": "4:55",
+          "duree_ms": 295386,
+          "mbid": "8c04293f-996a-42a4-a707-a9d64c3aa13a"
+        },
+        {
+          "n": 11,
+          "titre": "Le même quartier",
+          "duree": "5:32",
+          "duree_ms": 332040,
+          "mbid": "f9a14d37-ca19-43c7-8824-d9df2c98aa15"
+        },
+        {
+          "n": 12,
+          "titre": "5.9.1",
+          "duree": "4:21",
+          "duree_ms": 260933,
+          "mbid": "c95ad465-c9a3-4eef-aecb-d64dda368963"
+        },
+        {
+          "n": 13,
+          "titre": "SSEM",
+          "duree": "4:22",
+          "duree_ms": 261893,
+          "mbid": "08b60a26-0b51-482e-b5c4-07d8f91d218b"
+        },
+        {
+          "n": 14,
+          "titre": "Jeu 2 la mort",
+          "duree": "4:40",
+          "duree_ms": 280106,
+          "mbid": "45cc12f4-5df4-4123-bdce-9717d8005793"
+        },
+        {
+          "n": 15,
+          "titre": "Le bitume chante",
+          "duree": "6:30",
+          "duree_ms": 389986,
+          "mbid": "0c06b392-3897-4f64-b990-45106a057d7d"
+        },
+        {
+          "n": 16,
+          "titre": "Darwah",
+          "duree": "8:49",
+          "duree_ms": 528720,
+          "mbid": "d4c1b9d9-b1cb-48f1-9c9f-69415c6b38ed"
+        }
+      ]
+    },
+    {
+      "titre": "La Fierté des nôtres",
+      "mbid": "d1849b65-bf41-30a1-926f-22a7b303f610",
+      "type": "Album",
+      "date": "2004-06-18",
+      "annee": 2004,
+      "edition_utilisee": {
+        "mbid": "3d619fcf-1f6f-4fc7-b0e2-9aa06ca31be5",
+        "date": "2004-06-18",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2004-06-18",
+          "pays": "XW",
+          "titres": 30
+        },
+        {
+          "date": "2004-06-21",
+          "pays": "FR",
+          "titres": 30
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d1849b65-bf41-30a1-926f-22a7b303f610/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d1849b65-bf41-30a1-926f-22a7b303f610/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro : La fierté des nôtres",
+          "duree": "3:29",
+          "duree_ms": 209187,
+          "mbid": "961e8132-b23e-4a14-88ba-e7d47d657e0d"
+        },
+        {
+          "n": 2,
+          "titre": "Nouveau rap",
+          "duree": "3:50",
+          "duree_ms": 230267,
+          "mbid": "3beebd23-8d73-43f9-a3f3-72f27aef1882"
+        },
+        {
+          "n": 3,
+          "titre": "Le milieu",
+          "duree": "4:10",
+          "duree_ms": 249973,
+          "mbid": "aaa8982a-6265-40a0-baf5-0b6de28474e9"
+        },
+        {
+          "n": 4,
+          "titre": "La vie continue",
+          "duree": "5:07",
+          "duree_ms": 306760,
+          "mbid": "93ada9b1-aefe-4949-897a-1621b681b999"
+        },
+        {
+          "n": 5,
+          "titre": "Ça fait plaisir",
+          "duree": "4:20",
+          "duree_ms": 259960,
+          "mbid": "c1f88ca6-b4af-48bf-a224-78cb7320e5ba"
+        },
+        {
+          "n": 6,
+          "titre": "Dur d’être peace",
+          "duree": "3:51",
+          "duree_ms": 231160,
+          "mbid": "25f48835-6452-41ef-b988-956ebaa23255"
+        },
+        {
+          "n": 7,
+          "titre": "Pleure pas",
+          "duree": "5:15",
+          "duree_ms": 315160,
+          "mbid": "8c2d6f18-120e-44a4-84ca-b005bda1567f"
+        },
+        {
+          "n": 8,
+          "titre": "Pétrole",
+          "duree": "4:29",
+          "duree_ms": 268907,
+          "mbid": "801fbe2b-dbff-4146-b49e-8cc3703f8acc"
+        },
+        {
+          "n": 9,
+          "titre": "Trop d’énergie",
+          "duree": "4:08",
+          "duree_ms": 248480,
+          "mbid": "bfa99f85-1f7d-4347-a1bb-0cea608d8a9c"
+        },
+        {
+          "n": 10,
+          "titre": "Message à la racaille",
+          "duree": "7:24",
+          "duree_ms": 443627,
+          "mbid": "8cd148da-9a50-4fe3-a0a5-05bfe88d4598"
+        },
+        {
+          "n": 11,
+          "titre": "Le coeur d’un homme",
+          "duree": "4:10",
+          "duree_ms": 249680,
+          "mbid": "c941e6b8-c86f-4206-b777-8ae83d41fe70"
+        },
+        {
+          "n": 12,
+          "titre": "Souvenirs",
+          "duree": "6:10",
+          "duree_ms": 370013,
+          "mbid": "1c29f3de-eab9-4175-8dec-7a302919464b"
+        },
+        {
+          "n": 13,
+          "titre": "Charisme",
+          "duree": "4:14",
+          "duree_ms": 253947,
+          "mbid": "f573e83d-a9e3-4b35-b704-900133207cec"
+        },
+        {
+          "n": 14,
+          "titre": "Le son qui tue",
+          "duree": "3:43",
+          "duree_ms": 223347,
+          "mbid": "28cdb4bc-43d8-4b1b-9b28-1cd429875efe"
+        },
+        {
+          "n": 15,
+          "titre": "Le son de la Hagra",
+          "duree": "5:49",
+          "duree_ms": 348573,
+          "mbid": "2a8251fa-f9bb-40bd-9d96-00fa759e62fe"
+        },
+        {
+          "n": 16,
+          "titre": "Mal aimé",
+          "duree": "4:35",
+          "duree_ms": 275080,
+          "mbid": "8d4b487d-679f-40fd-9d5c-ee551db0dd76"
+        },
+        {
+          "n": 17,
+          "titre": "Fils à pap",
+          "duree": "4:25",
+          "duree_ms": 264560,
+          "mbid": "92bbf8fb-74ca-4388-bb06-c6079e6a2214"
+        },
+        {
+          "n": 18,
+          "titre": "T’es pas comme moi",
+          "duree": "4:01",
+          "duree_ms": 241147,
+          "mbid": "7cb9d9ca-0e53-474a-82ed-1492e97f1c5f"
+        },
+        {
+          "n": 19,
+          "titre": "Bling bling",
+          "duree": "3:56",
+          "duree_ms": 235680,
+          "mbid": "72da936d-301e-485b-b900-5a6be20f83cc"
+        },
+        {
+          "n": 20,
+          "titre": "Apparences trompeuses",
+          "duree": "4:09",
+          "duree_ms": 249093,
+          "mbid": "5076baa7-bf21-4636-b51d-e2cf34a2f5a4"
+        },
+        {
+          "n": 21,
+          "titre": "Sincère",
+          "duree": "4:25",
+          "duree_ms": 265347,
+          "mbid": "778cd639-84ac-4f48-8652-148054709d5d"
+        },
+        {
+          "n": 22,
+          "titre": "Toujours ton enfant",
+          "duree": "4:55",
+          "duree_ms": 294653,
+          "mbid": "48f849ff-9b01-4b45-a83f-e991f1fe2b8d"
+        },
+        {
+          "n": 23,
+          "titre": "Fiston",
+          "duree": "4:35",
+          "duree_ms": 275493,
+          "mbid": "1073b53d-0090-4fae-a745-b7857be34643"
+        },
+        {
+          "n": 24,
+          "titre": "Pervertie",
+          "duree": "5:08",
+          "duree_ms": 307600,
+          "mbid": "869c24b7-cbb4-4115-a206-a8f051c247b6"
+        },
+        {
+          "n": 25,
+          "titre": "Bollywood Style",
+          "duree": "4:12",
+          "duree_ms": 251973,
+          "mbid": "64e7d882-874f-42f4-819f-b2e375710de1"
+        },
+        {
+          "n": 26,
+          "titre": "Zone internationale",
+          "duree": "5:14",
+          "duree_ms": 314333,
+          "mbid": "6393f50d-ded3-46ad-b20b-4c5ab7ac5d5a"
+        },
+        {
+          "n": 27,
+          "titre": "94",
+          "duree": "5:57",
+          "duree_ms": 356573,
+          "mbid": "e81004bd-72ef-46d1-aa21-7d2d8b54cf2d"
+        },
+        {
+          "n": 28,
+          "titre": "Le mot d’ordre",
+          "duree": "5:35",
+          "duree_ms": 334547,
+          "mbid": "c60a080b-c84e-465b-b865-4145e366925a"
+        },
+        {
+          "n": 29,
+          "titre": "Code 187",
+          "duree": "6:13",
+          "duree_ms": 372707,
+          "mbid": "c469111a-f0ae-48c6-92d3-17922acc3485"
+        },
+        {
+          "n": 30,
+          "titre": "Outro : J’rappe mieux que toi",
+          "duree": "5:59",
+          "duree_ms": 359467,
+          "mbid": "501bf3fa-7143-4222-b079-f81b4cc780a8"
+        }
+      ]
+    },
+    {
+      "titre": "Le Code de l’horreur",
+      "mbid": "285233ba-e984-3770-b947-9d7d58b8bc80",
+      "type": "Album",
+      "date": "2008-12-12",
+      "annee": 2008,
+      "edition_utilisee": {
+        "mbid": "eb25cab2-0221-4c5e-900c-cd76269a1787",
+        "date": "2008-12-15",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2008-12-12",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2008-12-15",
+          "pays": "FR",
+          "titres": 21
+        },
+        {
+          "date": "2008-12-15",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2009-11-16",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/285233ba-e984-3770-b947-9d7d58b8bc80/front-250",
+        "url_500": "https://coverartarchive.org/release-group/285233ba-e984-3770-b947-9d7d58b8bc80/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Rap Game",
+          "duree": "4:26",
+          "duree_ms": 266000,
+          "mbid": "2ed84e6f-5753-4280-978d-6c35b6f48e5f"
+        },
+        {
+          "n": 2,
+          "titre": "J’arrive",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "03ddc9a3-822b-423e-9489-d37be8d25011"
+        },
+        {
+          "n": 3,
+          "titre": "L’Expression du malaise",
+          "duree": "4:11",
+          "duree_ms": 251000,
+          "mbid": "0d8b77bc-434c-4731-85eb-d2cfe574eb6d"
+        },
+        {
+          "n": 4,
+          "titre": "K-Sos for Life",
+          "duree": "4:48",
+          "duree_ms": 288000,
+          "mbid": "55b31998-265c-4456-b0d9-8b8af3075efd"
+        },
+        {
+          "n": 5,
+          "titre": "Repris de justesse",
+          "duree": "4:39",
+          "duree_ms": 279000,
+          "mbid": "5f420a19-1f2c-42e6-ba92-0075f8ce201c"
+        },
+        {
+          "n": 6,
+          "titre": "Sans amour (feat. Speedy)",
+          "duree": "4:35",
+          "duree_ms": 275000,
+          "mbid": "2cd5d868-bfcd-4fa9-9397-760695c77f6a"
+        },
+        {
+          "n": 7,
+          "titre": "Si seul",
+          "duree": "5:03",
+          "duree_ms": 303000,
+          "mbid": "2db06d14-fbcf-4802-b35c-cd4238878c2a"
+        },
+        {
+          "n": 8,
+          "titre": "Hysteric Love",
+          "duree": "4:47",
+          "duree_ms": 287000,
+          "mbid": "ba344ae4-781b-4469-bc02-dd5a17122988"
+        },
+        {
+          "n": 9,
+          "titre": "La Grande Classe",
+          "duree": "4:36",
+          "duree_ms": 276000,
+          "mbid": "e42bdca2-44a5-44a6-a9c4-c2168017361f"
+        },
+        {
+          "n": 10,
+          "titre": "Que pour les vrais",
+          "duree": "4:29",
+          "duree_ms": 269000,
+          "mbid": "ffcc94c9-5b2f-49df-b7e7-f4e5a6dae339"
+        },
+        {
+          "n": 11,
+          "titre": "Paris",
+          "duree": "4:26",
+          "duree_ms": 266000,
+          "mbid": "d2fb1a5a-a320-44c1-8fe0-a980ca879a7a"
+        },
+        {
+          "n": 12,
+          "titre": "Sévères",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "753c84d0-b1d0-491c-9185-e073d489a228"
+        },
+        {
+          "n": 13,
+          "titre": "Rien de spécial",
+          "duree": "4:42",
+          "duree_ms": 282000,
+          "mbid": "61ce0b6b-3a22-4ccb-b1bf-84c73b250f74"
+        },
+        {
+          "n": 14,
+          "titre": "Progress",
+          "duree": "4:42",
+          "duree_ms": 282000,
+          "mbid": "965655d7-0dcb-4d7b-88fd-4d2395143aaa"
+        },
+        {
+          "n": 15,
+          "titre": "Pyromane",
+          "duree": "4:38",
+          "duree_ms": 278000,
+          "mbid": "75e097eb-134c-44fa-8275-08497f28f874"
+        },
+        {
+          "n": 16,
+          "titre": "Le Virus",
+          "duree": "4:25",
+          "duree_ms": 265000,
+          "mbid": "46332aff-220f-4636-86f8-c90ab3671963"
+        },
+        {
+          "n": 17,
+          "titre": "Testament",
+          "duree": "8:05",
+          "duree_ms": 485000,
+          "mbid": "a7fa8d3e-763a-43cc-bde5-81022248b398"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 11,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:39:59.941Z"
+}

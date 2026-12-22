@@ -1,0 +1,627 @@
+{
+  "id": "orelsan",
+  "nom": "Orelsan",
+  "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1982-08-01",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "hardcore hip hop",
+    "conscious hip hop",
+    "dance",
+    "dubstep"
+  ],
+  "bio": {
+    "texte": "Aurélien Cotentin, dit Orelsan, est un rappeur, chanteur, compositeur, acteur, réalisateur et scénariste français, né le 1er août 1982 à Alençon (Orne).",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Orelsan",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Perdu d’avance",
+      "mbid": "5546f504-66cc-3249-b78c-8bb6ddac9e4a",
+      "type": "Album",
+      "date": "2009-02-16",
+      "annee": 2009,
+      "edition_utilisee": {
+        "mbid": "ac49aeaf-8c24-4a4c-85ca-85ceae6b1708",
+        "date": "2009-02-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2009-02-16",
+          "pays": "XW",
+          "titres": 15,
+          "precision": "bonus version"
+        },
+        {
+          "date": "2009-02-16",
+          "pays": "XW",
+          "titres": 14
+        },
+        {
+          "date": "2009-02-16",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2009-02-20",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2009",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": null,
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5546f504-66cc-3249-b78c-8bb6ddac9e4a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5546f504-66cc-3249-b78c-8bb6ddac9e4a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Étoiles invisibles",
+          "duree": "4:34",
+          "duree_ms": 274000,
+          "mbid": "612c3c9c-233c-4a43-8392-762c23db258b"
+        },
+        {
+          "n": 2,
+          "titre": "Changement",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "b6ff5e0b-9f60-4e64-b122-bd763ae60e31"
+        },
+        {
+          "n": 3,
+          "titre": "Soirée ratée",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "43d76e8f-aaca-44d2-8346-e121f68039b1"
+        },
+        {
+          "n": 4,
+          "titre": "Différent",
+          "duree": "3:44",
+          "duree_ms": 224000,
+          "mbid": "51c551ce-961a-4c36-a842-8af1f24335d3"
+        },
+        {
+          "n": 5,
+          "titre": "No Life",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "c93ca559-3b84-4a28-b85e-e7a35852925f"
+        },
+        {
+          "n": 6,
+          "titre": "Pour le pire",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "b12c2d9c-06b9-43f3-ac25-c5d11f3fd626"
+        },
+        {
+          "n": 7,
+          "titre": "Perdu d’avance",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "09ad8da2-d329-4c7f-9520-c161d6e4968a"
+        },
+        {
+          "n": 8,
+          "titre": "Gros poissons dans une petite mare",
+          "duree": "4:33",
+          "duree_ms": 273000,
+          "mbid": "45c0e216-e875-48a4-be73-20d438fc811d"
+        },
+        {
+          "n": 9,
+          "titre": "Logo dans le ciel",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "ddd9d120-b3b2-42ef-8e45-7c526772ffef"
+        },
+        {
+          "n": 10,
+          "titre": "50 pourcents",
+          "duree": "4:40",
+          "duree_ms": 280000,
+          "mbid": "fcee01a7-8f6d-4b1b-b4b5-fd73b055e384"
+        },
+        {
+          "n": 11,
+          "titre": "Jimmy Punchline",
+          "duree": "4:06",
+          "duree_ms": 246000,
+          "mbid": "843bef24-218a-4224-857b-0e62e050ebe9"
+        },
+        {
+          "n": 12,
+          "titre": "Entre bien et mal",
+          "duree": "4:41",
+          "duree_ms": 281000,
+          "mbid": "f06492a2-0e1a-46b6-bbfc-0cf2334fc47c"
+        },
+        {
+          "n": 13,
+          "titre": "Courez courez",
+          "duree": "4:03",
+          "duree_ms": 243000,
+          "mbid": "e9016cf1-52d6-4328-8174-dd489fcaa536"
+        },
+        {
+          "n": 14,
+          "titre": "La Peur de l’échec",
+          "duree": "5:14",
+          "duree_ms": 314000,
+          "mbid": "919bbc5f-3ec1-466e-964f-071f1c569492"
+        }
+      ]
+    },
+    {
+      "titre": "Le Chant des sirènes",
+      "mbid": "8324a2f1-c9b9-492f-9941-835625d34641",
+      "type": "Album",
+      "date": "2011-09-26",
+      "annee": 2011,
+      "edition_utilisee": {
+        "mbid": "8a8bd62a-af9a-4661-ba10-95bb3f2c1393",
+        "date": "2011-09-26",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2011-09-26",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2011-09-26",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2012",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2017",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8324a2f1-c9b9-492f-9941-835625d34641/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8324a2f1-c9b9-492f-9941-835625d34641/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Raelsan",
+          "duree": "4:16",
+          "duree_ms": 255626,
+          "mbid": "c7ac1861-5712-4fd3-a730-208008cf3173"
+        },
+        {
+          "n": 2,
+          "titre": "Le Chant des sirènes",
+          "duree": "5:47",
+          "duree_ms": 347466,
+          "mbid": "d7845574-8758-4af9-86dc-524fa8f5cf14"
+        },
+        {
+          "n": 3,
+          "titre": "Plus rien ne m’étonne",
+          "duree": "3:39",
+          "duree_ms": 218706,
+          "mbid": "6d165403-44b5-4266-805e-5783fb95119f"
+        },
+        {
+          "n": 4,
+          "titre": "Mauvaise idée",
+          "duree": "3:20",
+          "duree_ms": 200480,
+          "mbid": "a92240e7-75f4-4a11-8986-467e45ff00f3"
+        },
+        {
+          "n": 5,
+          "titre": "Double vie",
+          "duree": "3:59",
+          "duree_ms": 238600,
+          "mbid": "2f2b6e89-e63f-4c00-b15b-6c52aa3c5034"
+        },
+        {
+          "n": 6,
+          "titre": "Finir mal",
+          "duree": "4:48",
+          "duree_ms": 288306,
+          "mbid": "0dac059d-c8fb-4080-bc94-08373bb0421f"
+        },
+        {
+          "n": 7,
+          "titre": "Si seul",
+          "duree": "4:07",
+          "duree_ms": 247426,
+          "mbid": "47b1f0f9-f538-4259-8530-941543e0c60d"
+        },
+        {
+          "n": 8,
+          "titre": "Des trous dans la tête",
+          "duree": "4:01",
+          "duree_ms": 241080,
+          "mbid": "6910bb83-fe5a-45a2-a765-9d7d2ac6fbeb"
+        },
+        {
+          "n": 9,
+          "titre": "La Petite marchande de porte-clefs",
+          "duree": "4:16",
+          "duree_ms": 256399,
+          "mbid": "4fc96a6b-fc00-4382-899d-61267148a1b2"
+        },
+        {
+          "n": 10,
+          "titre": "La Terre est ronde",
+          "duree": "3:40",
+          "duree_ms": 219826,
+          "mbid": "d5081ed2-6d32-42ad-b238-29052389ff35"
+        },
+        {
+          "n": 11,
+          "titre": "1990",
+          "duree": "1:38",
+          "duree_ms": 98360,
+          "mbid": "dad46311-f25a-4a78-bc6c-d6b163485e80"
+        },
+        {
+          "n": 12,
+          "titre": "2010",
+          "duree": "2:45",
+          "duree_ms": 164906,
+          "mbid": "da8765ef-5caa-4564-a34e-95cc49faf026"
+        },
+        {
+          "n": 13,
+          "titre": "La Morale",
+          "duree": "4:04",
+          "duree_ms": 243560,
+          "mbid": "7cd18ba8-b9dd-4b0b-9ed1-23564c648ce7"
+        },
+        {
+          "n": 14,
+          "titre": "Ils sont cools",
+          "duree": "3:37",
+          "duree_ms": 217053,
+          "mbid": "e692336d-a76c-48fc-a92f-d641aa121710"
+        },
+        {
+          "n": 15,
+          "titre": "Suicide social",
+          "duree": "5:42",
+          "duree_ms": 341826,
+          "mbid": "962f1cd3-7cf4-4fc0-be9f-941f13cbb1cc"
+        },
+        {
+          "n": 16,
+          "titre": "Elle viendra quand même",
+          "duree": "3:23",
+          "duree_ms": 202906,
+          "mbid": "ab16f9f4-dc17-4026-9d40-079a13acb214"
+        }
+      ]
+    },
+    {
+      "titre": "La fête est finie",
+      "mbid": "393bb42a-a98f-41f5-9886-3ca323712503",
+      "type": "Album",
+      "date": "2017-10-20",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "1f667540-ebe6-4ff5-b092-586a8606d78a",
+        "date": "2017-10-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-10-20",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2017-10-20",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2018-11-16",
+          "pays": "FR",
+          "titres": 25
+        },
+        {
+          "date": "2018-11-23",
+          "pays": "FR",
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/393bb42a-a98f-41f5-9886-3ca323712503/front-250",
+        "url_500": "https://coverartarchive.org/release-group/393bb42a-a98f-41f5-9886-3ca323712503/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "San",
+          "duree": "4:03",
+          "duree_ms": 243173,
+          "mbid": "6fb7cf02-482e-44bb-82ee-a1b456269ab3"
+        },
+        {
+          "n": 2,
+          "titre": "La fête est finie",
+          "duree": "3:04",
+          "duree_ms": 183893,
+          "mbid": "008bbb72-ec2e-43b2-8ee8-543f9a8bbc67"
+        },
+        {
+          "n": 3,
+          "titre": "Basique",
+          "duree": "2:44",
+          "duree_ms": 163986,
+          "mbid": "1291cf5a-0d0f-45b7-a82f-c3cc895cb16e"
+        },
+        {
+          "n": 4,
+          "titre": "Tout va bien",
+          "duree": "2:29",
+          "duree_ms": 149053,
+          "mbid": "760b443f-9e87-4077-bf58-512b9fec7a6c"
+        },
+        {
+          "n": 5,
+          "titre": "Défaite de famille",
+          "duree": "3:43",
+          "duree_ms": 223146,
+          "mbid": "1a04c82e-4159-46bd-a635-c37ff0c9a136"
+        },
+        {
+          "n": 6,
+          "titre": "La lumière",
+          "duree": "3:14",
+          "duree_ms": 193906,
+          "mbid": "5d01c92e-0ef8-4c0b-829b-11ab800f8b1e"
+        },
+        {
+          "n": 7,
+          "titre": "Bonne meuf",
+          "duree": "2:03",
+          "duree_ms": 123386,
+          "mbid": "785ee32b-e701-4aca-b587-7a2e950d77b4"
+        },
+        {
+          "n": 8,
+          "titre": "Quand est-ce que ça s’arrête",
+          "duree": "2:57",
+          "duree_ms": 177200,
+          "mbid": "ee28b3c8-52e8-4609-ae9a-2fb5f26c0591"
+        },
+        {
+          "n": 9,
+          "titre": "Christophe",
+          "duree": "2:46",
+          "duree_ms": 166493,
+          "mbid": "dfa27076-2085-4204-8f4a-58906fd394b1"
+        },
+        {
+          "n": 10,
+          "titre": "Zone",
+          "duree": "4:46",
+          "duree_ms": 286386,
+          "mbid": "f3b1487b-93c3-43f2-83b5-b84c567f3be5"
+        },
+        {
+          "n": 11,
+          "titre": "Dans ma ville, on traîne",
+          "duree": "4:00",
+          "duree_ms": 240240,
+          "mbid": "9839b732-4887-4f73-8875-293c6beac4c5"
+        },
+        {
+          "n": 12,
+          "titre": "La Pluie",
+          "duree": "2:55",
+          "duree_ms": 175346,
+          "mbid": "17353d4c-3014-43e6-a029-08709b1125b6"
+        },
+        {
+          "n": 13,
+          "titre": "Paradis",
+          "duree": "3:50",
+          "duree_ms": 229626,
+          "mbid": "c97c785b-93e7-44f5-97c1-455806a5b5e1"
+        },
+        {
+          "n": 14,
+          "titre": "Notes pour trop tard",
+          "duree": "7:37",
+          "duree_ms": 456693,
+          "mbid": "4c1e5990-56c4-4c73-8382-3c45c1b7d857"
+        }
+      ]
+    },
+    {
+      "titre": "Civilisation",
+      "mbid": "8ffdc8ed-b649-4cf8-9a9c-7412508753d9",
+      "type": "Album",
+      "date": "2021-11-19",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "273b1df0-1d99-4ad1-b18c-d214524786fb",
+        "date": "2021-11-19",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-11-19",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2021-11-19",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2021-11-21",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2022-10-28",
+          "pays": "FR",
+          "titres": 25
+        },
+        {
+          "date": "2022-10-28",
+          "pays": "XW",
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8ffdc8ed-b649-4cf8-9a9c-7412508753d9/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8ffdc8ed-b649-4cf8-9a9c-7412508753d9/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Shonen",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "dad3c323-f3ee-46ac-af48-09eb42a4369e"
+        },
+        {
+          "n": 2,
+          "titre": "La Quête",
+          "duree": "4:04",
+          "duree_ms": 244000,
+          "mbid": "10ae4100-c73f-4b71-831f-e4f24f11e8eb"
+        },
+        {
+          "n": 3,
+          "titre": "Du propre",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "544ca617-75a3-46fb-be0c-2ec7b5bae889"
+        },
+        {
+          "n": 4,
+          "titre": "Bébéboa",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "b8516023-8e96-4f79-a66c-bf35376f7386"
+        },
+        {
+          "n": 5,
+          "titre": "Rêve mieux",
+          "duree": "3:44",
+          "duree_ms": 224000,
+          "mbid": "d6fa1b77-6c97-4c9f-a375-8d4b96dd92e9"
+        },
+        {
+          "n": 6,
+          "titre": "Seul avec du monde autour",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "df50b1dd-70a7-401f-a595-26e78d06d29c"
+        },
+        {
+          "n": 7,
+          "titre": "Manifeste",
+          "duree": "7:22",
+          "duree_ms": 442000,
+          "mbid": "afea91c6-645a-4fd1-aa97-a1868c3aa256"
+        },
+        {
+          "n": 8,
+          "titre": "L’Odeur de l’essence",
+          "duree": "4:42",
+          "duree_ms": 282000,
+          "mbid": "91705d1b-4b6f-4fff-ac4c-e1ec6236eb1b"
+        },
+        {
+          "n": 9,
+          "titre": "Jour meilleur",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "7c1b0271-0a1b-4f10-a5f6-403407c012a3"
+        },
+        {
+          "n": 10,
+          "titre": "Baise le monde",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "e5f3981d-4164-42fe-8870-80b2a783899d"
+        },
+        {
+          "n": 11,
+          "titre": "Casseurs Flowters Infinity",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "827370ce-91ce-4095-a5be-d5665121ef10"
+        },
+        {
+          "n": 12,
+          "titre": "Dernier verre",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "4b195559-820d-4cef-bc9d-f4e07cf10f0e"
+        },
+        {
+          "n": 13,
+          "titre": "Ensemble",
+          "duree": "4:43",
+          "duree_ms": 283000,
+          "mbid": "6b4767bf-c684-4b21-8171-038493addec7"
+        },
+        {
+          "n": 14,
+          "titre": "Athéna",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "ba65ebbb-95c1-4ab4-93df-dd973c7a0422"
+        },
+        {
+          "n": 15,
+          "titre": "Civilisation",
+          "duree": "4:05",
+          "duree_ms": 245000,
+          "mbid": "11f771c2-35fe-4c4c-8c81-731b5fbcb8ec"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:39:51.638Z"
+}

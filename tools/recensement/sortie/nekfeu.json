@@ -1,0 +1,527 @@
+{
+  "id": "nekfeu",
+  "nom": "Nekfeu",
+  "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1990-04-03",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Nekfeu, de son vrai nom Ken Samaras, né le 3 avril 1990 à La Trinité (Alpes-Maritimes), est un rappeur (auteur-interprète), chanteur et acteur français d’origine gréco-écossaise. Il est aussi, dans une moindre mesure, réalisateur et directeur de la photographie.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Nekfeu",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Feu",
+      "mbid": "3448c75c-f59e-41c3-9aee-03f851f80031",
+      "type": "Album",
+      "date": "2015-06-08",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "50d6403e-daa0-4b33-beb2-ab817da229b2",
+        "date": "2015-06-08",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-06-08",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2015-06-08",
+          "pays": "FR",
+          "titres": 19
+        },
+        {
+          "date": "2015-06-08",
+          "pays": "FR",
+          "titres": 19,
+          "precision": "édition spéciale"
+        },
+        {
+          "date": "2015-12-04",
+          "pays": "FR",
+          "titres": 34
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3448c75c-f59e-41c3-9aee-03f851f80031/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3448c75c-f59e-41c3-9aee-03f851f80031/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Martin Eden",
+          "duree": "4:55",
+          "duree_ms": 295213,
+          "mbid": "8b203fe1-5eb7-45de-8f93-1ed02b06ecde"
+        },
+        {
+          "n": 2,
+          "titre": "Mon âme",
+          "duree": "4:26",
+          "duree_ms": 266386,
+          "mbid": "7b22f029-784c-4e41-87ea-e97f1553de24"
+        },
+        {
+          "n": 3,
+          "titre": "Le Horla",
+          "duree": "3:40",
+          "duree_ms": 219746,
+          "mbid": "fa1f87c0-5f1f-4d8c-a30e-e1a0bd5227aa"
+        },
+        {
+          "n": 4,
+          "titre": "Nique les clones, Part II",
+          "duree": "3:44",
+          "duree_ms": 224253,
+          "mbid": "4537ce15-1fdb-4c6a-8c00-fb5b28b89f92"
+        },
+        {
+          "n": 5,
+          "titre": "Rêve d’avoir des rêves",
+          "duree": "4:57",
+          "duree_ms": 296560,
+          "mbid": "50116dae-a46d-4d81-8fa7-ddd101b4fa77"
+        },
+        {
+          "n": 6,
+          "titre": "Tempête",
+          "duree": "3:18",
+          "duree_ms": 197853,
+          "mbid": "8cf389e9-26c3-4a32-ae24-e877072d1723"
+        },
+        {
+          "n": 7,
+          "titre": "Égérie",
+          "duree": "3:30",
+          "duree_ms": 210453,
+          "mbid": "16d9a2bf-303e-4def-b67a-17e0f2732f2d"
+        },
+        {
+          "n": 8,
+          "titre": "Reuf",
+          "duree": "5:27",
+          "duree_ms": 327280,
+          "mbid": "e795ae23-ffb4-4df0-9b25-a39a8112d86c"
+        },
+        {
+          "n": 9,
+          "titre": "La Moue des morts",
+          "duree": "4:32",
+          "duree_ms": 272253,
+          "mbid": "68c139f5-13ca-477c-b854-09f7e630eb47"
+        },
+        {
+          "n": 10,
+          "titre": "Laisse aller",
+          "duree": "4:34",
+          "duree_ms": 273746,
+          "mbid": "c7c34977-761e-43e1-83f7-1a1a1cfa4f39"
+        },
+        {
+          "n": 11,
+          "titre": "On verra",
+          "duree": "3:31",
+          "duree_ms": 211413,
+          "mbid": "b732e86a-9a38-4148-ba8a-fe0782bc6a97"
+        },
+        {
+          "n": 12,
+          "titre": "Ma dope",
+          "duree": "3:47",
+          "duree_ms": 227400,
+          "mbid": "f7354e52-43cc-42b3-9a73-4c1ad9e9cd83"
+        },
+        {
+          "n": 13,
+          "titre": "Jeux d’ombres",
+          "duree": "3:49",
+          "duree_ms": 228946,
+          "mbid": "13e8b34a-cc52-42db-8c89-01e17386f945"
+        },
+        {
+          "n": 14,
+          "titre": "Elle en avait envie",
+          "duree": "3:27",
+          "duree_ms": 207160,
+          "mbid": "19dda80b-a46f-4a09-8b88-8786811ba46b"
+        },
+        {
+          "n": 15,
+          "titre": "Princesse",
+          "duree": "4:26",
+          "duree_ms": 265706,
+          "mbid": "eecd6f10-a3e6-40cb-8549-9e98ebb27038"
+        },
+        {
+          "n": 16,
+          "titre": "Risibles Amours",
+          "duree": "8:46",
+          "duree_ms": 526000,
+          "mbid": "352a95db-7c63-4499-9994-e0833dd669bb"
+        },
+        {
+          "n": 17,
+          "titre": "Point d’interrogation",
+          "duree": "3:39",
+          "duree_ms": 219120,
+          "mbid": "5f9c2b5d-66e0-4d27-ba62-f0695ac6fc80"
+        },
+        {
+          "n": 18,
+          "titre": "Être humain",
+          "duree": "4:50",
+          "duree_ms": 290186,
+          "mbid": "ed9c268d-7f60-4147-b01c-19da03e24590"
+        }
+      ]
+    },
+    {
+      "titre": "Cyborg",
+      "mbid": "79b3ede6-ebf7-4144-aeb8-4ca9b839f7f9",
+      "type": "Album",
+      "date": "2016-12-02",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "16dcd629-149e-49d4-8602-d343d4847b6e",
+        "date": "2016-12-02",
+        "pays": "AL"
+      },
+      "editions": [
+        {
+          "date": "2016-12-02",
+          "pays": "AL",
+          "titres": 14
+        },
+        {
+          "date": "2016-12-02",
+          "pays": "FR",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/79b3ede6-ebf7-4144-aeb8-4ca9b839f7f9/front-250",
+        "url_500": "https://coverartarchive.org/release-group/79b3ede6-ebf7-4144-aeb8-4ca9b839f7f9/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Humanoïde",
+          "duree": "6:26",
+          "duree_ms": 386226,
+          "mbid": "aabb2fa0-1cbf-46d5-9053-31ff92227308"
+        },
+        {
+          "n": 2,
+          "titre": "Mauvaise graine",
+          "duree": "3:58",
+          "duree_ms": 238053,
+          "mbid": "bcd60eaf-e02e-4511-8dbb-d278c93b5637"
+        },
+        {
+          "n": 3,
+          "titre": "Squa",
+          "duree": "4:01",
+          "duree_ms": 241013,
+          "mbid": "6819a1bd-048d-436a-bafe-5cd38601ccab"
+        },
+        {
+          "n": 4,
+          "titre": "Réalité augmentée",
+          "duree": "4:10",
+          "duree_ms": 250040,
+          "mbid": "1d71bb5a-b054-46cd-9deb-54baf98901e5"
+        },
+        {
+          "n": 5,
+          "titre": "Avant tu riais",
+          "duree": "5:06",
+          "duree_ms": 306320,
+          "mbid": "f256ce21-40a2-41a7-8fd5-57cf20a4b9e4"
+        },
+        {
+          "n": 6,
+          "titre": "Esquimaux",
+          "duree": "3:25",
+          "duree_ms": 204893,
+          "mbid": "b666f4c3-946f-4faf-bb3e-30d182a7dd90"
+        },
+        {
+          "n": 7,
+          "titre": "O.D.",
+          "duree": "4:02",
+          "duree_ms": 242106,
+          "mbid": "9e725f56-c819-4b21-9025-c559bcf26702"
+        },
+        {
+          "n": 8,
+          "titre": "Vinyle",
+          "duree": "4:52",
+          "duree_ms": 292480,
+          "mbid": "80cd0f7a-bb3c-4891-8dd4-c0db44d317b3"
+        },
+        {
+          "n": 9,
+          "titre": "Saturne",
+          "duree": "6:03",
+          "duree_ms": 363213,
+          "mbid": "d34619b1-5266-40a7-aa99-d6f1284a5917"
+        },
+        {
+          "n": 10,
+          "titre": "Galatée",
+          "duree": "3:54",
+          "duree_ms": 234200,
+          "mbid": "cbfbb9e8-d1d1-42d6-8b14-53e901a6c324"
+        },
+        {
+          "n": 11,
+          "titre": "Le Regard des gens",
+          "duree": "3:29",
+          "duree_ms": 208946,
+          "mbid": "63e0a667-f36d-416d-b6b5-e2aa82290aac"
+        },
+        {
+          "n": 12,
+          "titre": "Programmé",
+          "duree": "3:36",
+          "duree_ms": 216146,
+          "mbid": "af739064-4be3-401a-927d-389b00a806ff"
+        },
+        {
+          "n": 13,
+          "titre": "Besoin de sens",
+          "duree": "3:50",
+          "duree_ms": 229760,
+          "mbid": "ba85be07-db44-4391-93a0-694d416f372e"
+        },
+        {
+          "n": 14,
+          "titre": "Nekketsu",
+          "duree": "3:35",
+          "duree_ms": 214746,
+          "mbid": "16cecfb5-ae99-491f-9f3d-3fca847e608a"
+        }
+      ]
+    },
+    {
+      "titre": "Les Étoiles vagabondes",
+      "mbid": "6f0b2fb5-0bb1-4114-b99a-83ab05e5d22b",
+      "type": "Album",
+      "date": "2019-06-06",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "88a6a103-3024-4142-8e5e-d0db4780546a",
+        "date": "2019-06-06",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-06-06",
+          "pays": "FR",
+          "titres": 18,
+          "precision": "explicit"
+        },
+        {
+          "date": "2019-06-14",
+          "pays": "FR",
+          "titres": 18,
+          "precision": "explicit"
+        },
+        {
+          "date": "2019-06-21",
+          "pays": "XW",
+          "titres": 16,
+          "precision": "24‐bit 44.1kHz, explicit"
+        },
+        {
+          "date": "2019-06-21",
+          "pays": "XW",
+          "titres": 34,
+          "precision": "explicit"
+        },
+        {
+          "date": "2019-06-21",
+          "pays": "FR",
+          "titres": 16,
+          "precision": "explicit"
+        },
+        {
+          "date": "2019-06-21",
+          "pays": "FR",
+          "titres": 34
+        },
+        {
+          "date": "2019-06-21",
+          "pays": "FR",
+          "titres": 34,
+          "precision": "masterisé pour Apple, explicit"
+        },
+        {
+          "date": "2019-06-21",
+          "pays": "XW",
+          "titres": 34,
+          "precision": "24‐bit 44.1kHz, explicit"
+        },
+        {
+          "date": "2019-06-28",
+          "pays": "FR",
+          "titres": 16,
+          "precision": "explicit"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/6f0b2fb5-0bb1-4114-b99a-83ab05e5d22b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/6f0b2fb5-0bb1-4114-b99a-83ab05e5d22b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Les Étoiles vagabondes",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "bef818b4-0577-4022-beb5-cf707b889748"
+        },
+        {
+          "n": 2,
+          "titre": "Alunissons",
+          "duree": "4:38",
+          "duree_ms": 278000,
+          "mbid": "56a59bd5-3049-4089-a0da-d2dd235d8857"
+        },
+        {
+          "n": 3,
+          "titre": "Cheum",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "42e4ec5c-0ff1-4ab3-a89d-95b3ca2b3b58"
+        },
+        {
+          "n": 4,
+          "titre": "Takotsubo",
+          "duree": "4:45",
+          "duree_ms": 285000,
+          "mbid": "10a9cd3f-5f17-46cd-a19d-fda3a6942669"
+        },
+        {
+          "n": 5,
+          "titre": "Menteur menteur",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "d9f193dd-e070-44b8-a46e-381ff6fd6f38"
+        },
+        {
+          "n": 6,
+          "titre": "Ciel noir",
+          "duree": "4:13",
+          "duree_ms": 253000,
+          "mbid": "4c39b558-2f2a-49a1-90b2-56e6310c45f8"
+        },
+        {
+          "n": 7,
+          "titre": "De mon mieux",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "f36a5d90-4473-4414-8676-77a489bdce43"
+        },
+        {
+          "n": 8,
+          "titre": "Le Bruit qui court",
+          "duree": "4:01",
+          "duree_ms": 241000,
+          "mbid": "b6d87117-b264-428a-870d-2bbac21e8ee8"
+        },
+        {
+          "n": 9,
+          "titre": "Elle pleut",
+          "duree": "4:47",
+          "duree_ms": 287000,
+          "mbid": "c1bee759-606a-4ef7-b9e4-fe4a3e514377"
+        },
+        {
+          "n": 10,
+          "titre": "Dans l’univers",
+          "duree": "4:04",
+          "duree_ms": 244000,
+          "mbid": "00e5ad5e-3d10-420a-92ec-01da00525690"
+        },
+        {
+          "n": 11,
+          "titre": "Premier Pas",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "ed55e903-296b-4898-9bea-f4017d3b2052"
+        },
+        {
+          "n": 12,
+          "titre": "Tricheur",
+          "duree": "4:08",
+          "duree_ms": 248000,
+          "mbid": "4b6227ff-9d1c-4b9c-870e-6c19b8af014e"
+        },
+        {
+          "n": 13,
+          "titre": "Voyage léger",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "7e835ee0-e633-493a-ac9d-03b67ec79c20"
+        },
+        {
+          "n": 14,
+          "titre": "Compte les hommes",
+          "duree": "4:11",
+          "duree_ms": 251000,
+          "mbid": "74c606bd-8e4e-4e29-955f-84cd2e78465a"
+        },
+        {
+          "n": 15,
+          "titre": "Koala mouillé",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "e13b2976-1b38-4884-b51d-8a5d04a19f6f"
+        },
+        {
+          "n": 16,
+          "titre": "Όλά καλά",
+          "duree": "5:03",
+          "duree_ms": 303000,
+          "mbid": "549ace66-b86d-4f9b-805d-846171c69ec0"
+        },
+        {
+          "n": 17,
+          "titre": "Pixels",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "071917b8-ceb0-489a-8412-44b85d654bfc"
+        },
+        {
+          "n": 18,
+          "titre": "1er Rôle",
+          "duree": "4:27",
+          "duree_ms": 267000,
+          "mbid": "17d8a16a-5152-48f4-9fe4-e0bd0b4d3bf6"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 5,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:34:50.522Z"
+}

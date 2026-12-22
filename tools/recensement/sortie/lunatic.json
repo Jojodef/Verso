@@ -1,0 +1,169 @@
+{
+  "id": "lunatic",
+  "nom": "Lunatic",
+  "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1994",
+  "fin": "2003",
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Lunatic est un groupe de hip-hop français, originaire des Hauts-de-Seine. Le groupe se forme en 1994 et se dissout en 2003 par Booba (Boulogne-Billancourt) et Ali (Issy-les-Moulineaux) y débute avec Coup d’État Phonique. À la suite de problèmes internes, Lunatic rejoint le collectif Beat de Boul et affinent leur style lors des freestyles en compagnie du collectif. Il quitte le collectif pour se joindre à celui de Time Bomb en compagnie des X-Men, d’Oxmo Puccino, Pit Baccardi et des Ghetto Diplomats.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Lunatic",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Mauvais Œil",
+      "mbid": "1d23a921-c604-3964-b942-69434fd0ac25",
+      "type": "Album",
+      "date": "2000-10-25",
+      "annee": 2000,
+      "edition_utilisee": {
+        "mbid": "5b3cd277-de45-4bc6-9b2c-dca3295e7c03",
+        "date": "2000-10-25",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2000-10-25",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2001",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2010-12-27",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2022",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/1d23a921-c604-3964-b942-69434fd0ac25/front-250",
+        "url_500": "https://coverartarchive.org/release-group/1d23a921-c604-3964-b942-69434fd0ac25/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:00",
+          "duree_ms": 120400,
+          "mbid": "6136b14d-5484-4edd-86a0-56744f36eed5"
+        },
+        {
+          "n": 2,
+          "titre": "Pas l’temps pour les regrets",
+          "duree": "4:41",
+          "duree_ms": 281000,
+          "mbid": "1551a2d5-fb66-46b9-8aee-d2c438ad88e2"
+        },
+        {
+          "n": 3,
+          "titre": "Groupe sanguin",
+          "duree": "3:33",
+          "duree_ms": 213200,
+          "mbid": "0f9b3256-95ba-4163-a2fb-d7b15ebe0298"
+        },
+        {
+          "n": 4,
+          "titre": "L’Effort de paix",
+          "duree": "4:33",
+          "duree_ms": 273466,
+          "mbid": "d8e0fdbb-762b-40e1-841e-8fa10c24dfdd"
+        },
+        {
+          "n": 5,
+          "titre": "La Lettre",
+          "duree": "4:50",
+          "duree_ms": 290093,
+          "mbid": "1fac41e7-b7ba-49ce-9b37-45030860b1a1"
+        },
+        {
+          "n": 6,
+          "titre": "Si tu kiffes pas…",
+          "duree": "4:30",
+          "duree_ms": 270306,
+          "mbid": "7c0adbff-42ca-40ad-b2d5-ef5f364a41a9"
+        },
+        {
+          "n": 7,
+          "titre": "Têtes brûlées",
+          "duree": "4:18",
+          "duree_ms": 258293,
+          "mbid": "0b3387d6-3b99-40ec-a75d-65e5954479d0"
+        },
+        {
+          "n": 8,
+          "titre": "92 I",
+          "duree": "5:48",
+          "duree_ms": 347800,
+          "mbid": "e07970c6-744d-407d-88eb-df8dab7325ab"
+        },
+        {
+          "n": 9,
+          "titre": "HLM 3",
+          "duree": "5:19",
+          "duree_ms": 319266,
+          "mbid": "bc50eb98-92eb-412f-9924-a5bf4b82adb6"
+        },
+        {
+          "n": 10,
+          "titre": "Le Son qui met la pression",
+          "duree": "4:20",
+          "duree_ms": 260000,
+          "mbid": "1ee48df4-af45-44d8-9cdf-a70751538339"
+        },
+        {
+          "n": 11,
+          "titre": "Avertisseurs",
+          "duree": "4:31",
+          "duree_ms": 270666,
+          "mbid": "22698415-d08b-4784-8e6e-0c775ea41863"
+        },
+        {
+          "n": 12,
+          "titre": "Le silence n’est pas un oubli",
+          "duree": "4:58",
+          "duree_ms": 297573,
+          "mbid": "d303b32d-9a22-4149-bed3-4e365c314ae0"
+        },
+        {
+          "n": 13,
+          "titre": "Mauvais Œil",
+          "duree": "3:26",
+          "duree_ms": 206400,
+          "mbid": "7f38b8d9-a950-4842-b087-a28bf97eeb47"
+        },
+        {
+          "n": 14,
+          "titre": "Civilisé",
+          "duree": "4:34",
+          "duree_ms": 274200,
+          "mbid": "0e22537e-0d6c-473c-b9db-cbe4687e477a"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 5,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:38:15.769Z"
+}

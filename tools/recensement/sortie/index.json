@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-17T22:34:42.678Z",
+  "genere_le": "2026-12-22T17:40:37.870Z",
   "artistes": [
     {
       "id": "iam",
@@ -7,6 +7,118 @@
       "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05",
       "albums": 8,
       "titres": 120
+    },
+    {
+      "id": "pnl",
+      "nom": "PNL",
+      "mbid": "da04991d-8e8a-43be-9892-1e6342a77410",
+      "albums": 4,
+      "titres": 62
+    },
+    {
+      "id": "supreme-ntm",
+      "nom": "Suprême NTM",
+      "mbid": "0135e5ec-4ffd-46e5-9c3c-566b3df46a8d",
+      "albums": 4,
+      "titres": 61
+    },
+    {
+      "id": "nekfeu",
+      "nom": "Nekfeu",
+      "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a",
+      "albums": 3,
+      "titres": 50
+    },
+    {
+      "id": "mc-solaar",
+      "nom": "MC Solaar",
+      "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b",
+      "albums": 2,
+      "titres": 31
+    },
+    {
+      "id": "fonky-family",
+      "nom": "Fonky Family",
+      "mbid": "dfbc2d9e-d1c0-442b-970f-af28bb597537",
+      "albums": 2,
+      "titres": 37
+    },
+    {
+      "id": "vald",
+      "nom": "Vald",
+      "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
+      "albums": 2,
+      "titres": 34
+    },
+    {
+      "id": "lunatic",
+      "nom": "Lunatic",
+      "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9",
+      "albums": 1,
+      "titres": 14
+    },
+    {
+      "id": "kaaris",
+      "nom": "Kaaris",
+      "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
+      "albums": 1,
+      "titres": 17
+    },
+    {
+      "id": "booba",
+      "nom": "Booba",
+      "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62",
+      "albums": 7,
+      "titres": 105
+    },
+    {
+      "id": "ninho",
+      "nom": "Ninho",
+      "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
+      "albums": 6,
+      "titres": 91
+    },
+    {
+      "id": "damso",
+      "nom": "Damso",
+      "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
+      "albums": 4,
+      "titres": 58
+    },
+    {
+      "id": "orelsan",
+      "nom": "Orelsan",
+      "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
+      "albums": 4,
+      "titres": 59
+    },
+    {
+      "id": "sch",
+      "nom": "SCH",
+      "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8",
+      "albums": 3,
+      "titres": 50
+    },
+    {
+      "id": "rohff",
+      "nom": "Rohff",
+      "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823",
+      "albums": 3,
+      "titres": 63
+    },
+    {
+      "id": "lacrim",
+      "nom": "Lacrim",
+      "mbid": "10df38da-1292-4881-bd96-c6dfead3934b",
+      "albums": 4,
+      "titres": 69
+    },
+    {
+      "id": "jul",
+      "nom": "Jul",
+      "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
+      "albums": 2,
+      "titres": 44
     }
   ]
 }

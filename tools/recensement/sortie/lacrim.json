@@ -1,0 +1,660 @@
+{
+  "id": "lacrim",
+  "nom": "Lacrim",
+  "mbid": "10df38da-1292-4881-bd96-c6dfead3934b",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1985-04-29",
+  "fin": null,
+  "genres": [],
+  "bio": {
+    "texte": "Lacrim, de son vrai nom Karim Zenoud, est un rappeur, acteur et entrepreneur franco-algérien, né le 19 avril 1985 dans le 20e arrondissement de Paris. Son nom de scène est une contraction de la brigade de police criminelle, surnommée « la Crim’ » par apocope.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Lacrim",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Corleone",
+      "mbid": "bbc296e7-015a-448c-99ee-ef4fad8c1dd7",
+      "type": "Album",
+      "date": "2014-09-01",
+      "annee": 2014,
+      "edition_utilisee": {
+        "mbid": "5282f2bf-dd32-413e-a710-819bdd3b38a3",
+        "date": "2014-09-01",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2014-09-01",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2014-09-01",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/bbc296e7-015a-448c-99ee-ef4fad8c1dd7/front-250",
+        "url_500": "https://coverartarchive.org/release-group/bbc296e7-015a-448c-99ee-ef4fad8c1dd7/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Corleone",
+          "duree": "3:06",
+          "duree_ms": 185961,
+          "mbid": "0f22c301-f67a-4eef-a2ae-ea9d5e576e8a"
+        },
+        {
+          "n": 2,
+          "titre": "Mon glock te mettra à genoux",
+          "duree": "4:04",
+          "duree_ms": 244450,
+          "mbid": "2d93e036-1dbb-4c89-a159-7a1d445e8ef5"
+        },
+        {
+          "n": 3,
+          "titre": "Oz",
+          "duree": "3:30",
+          "duree_ms": 209971,
+          "mbid": "a941faf5-f5b6-4f03-8e4a-2dfb029ccb8a"
+        },
+        {
+          "n": 4,
+          "titre": "Tout le monde veut des lovés",
+          "duree": "3:09",
+          "duree_ms": 189455,
+          "mbid": "a9a852ed-f159-4cfe-902c-bf8713b99738"
+        },
+        {
+          "n": 5,
+          "titre": "Pronto",
+          "duree": "4:30",
+          "duree_ms": 269558,
+          "mbid": "a92efa8c-1ab7-4fb1-b81c-b57da0326795"
+        },
+        {
+          "n": 6,
+          "titre": "Barbade",
+          "duree": "3:28",
+          "duree_ms": 208460,
+          "mbid": "edd5ed9d-2fc7-47ee-95c0-8a2d37f7c2c0"
+        },
+        {
+          "n": 7,
+          "titre": "On fait pas ça",
+          "duree": "4:06",
+          "duree_ms": 246181,
+          "mbid": "249d2ae8-be5a-46fd-9220-29d8390e46ba"
+        },
+        {
+          "n": 8,
+          "titre": "La Rue",
+          "duree": "3:41",
+          "duree_ms": 220757,
+          "mbid": "ab91e928-8d68-4e3f-9c1b-38bae0ff6232"
+        },
+        {
+          "n": 9,
+          "titre": "Pour de vrai",
+          "duree": "3:59",
+          "duree_ms": 238711,
+          "mbid": "8f200ce6-1d88-4638-8478-c2443f0bd00f"
+        },
+        {
+          "n": 10,
+          "titre": "Bracelet",
+          "duree": "3:25",
+          "duree_ms": 205096,
+          "mbid": "d004451f-f40e-4a3a-ad93-94229a8bbfc5"
+        },
+        {
+          "n": 11,
+          "titre": "Le Loup d’la street",
+          "duree": "2:55",
+          "duree_ms": 174735,
+          "mbid": "32170581-d75b-40a7-87d2-e5aea3e62d2d"
+        },
+        {
+          "n": 12,
+          "titre": "A.W.A",
+          "duree": "2:43",
+          "duree_ms": 162713,
+          "mbid": "4a288f71-954f-4bbe-a6b7-54a1fb0f7355"
+        },
+        {
+          "n": 13,
+          "titre": "Pocket Coffee",
+          "duree": "3:32",
+          "duree_ms": 211918,
+          "mbid": "f6c1b488-5abf-411a-8454-5e4a3161f83c"
+        },
+        {
+          "n": 14,
+          "titre": "J’suis qu’un thug",
+          "duree": "3:16",
+          "duree_ms": 195794,
+          "mbid": "43d30459-b783-4d07-8c3d-1eafaad9027f"
+        },
+        {
+          "n": 15,
+          "titre": "Mon frère",
+          "duree": "4:49",
+          "duree_ms": 288790,
+          "mbid": "808d201c-8b66-48ea-8f84-9c9866fa1db8"
+        }
+      ]
+    },
+    {
+      "titre": "R.I.P.R.O, Volume 1",
+      "mbid": "cfbdb627-c0e9-446a-93c1-95f0acdb0615",
+      "type": "Mixtape",
+      "date": "2015-06-01",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "d2be2d3a-1b6c-4e1d-a89f-5eb7756e5165",
+        "date": "2015-06-01",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-06-01",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2015-06-01",
+          "pays": "FR",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/cfbdb627-c0e9-446a-93c1-95f0acdb0615/front-250",
+        "url_500": "https://coverartarchive.org/release-group/cfbdb627-c0e9-446a-93c1-95f0acdb0615/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Sale époque, part 2",
+          "duree": "4:19",
+          "duree_ms": 259470,
+          "mbid": "1122568b-902d-4e98-b572-91dc60c4d2ca"
+        },
+        {
+          "n": 2,
+          "titre": "Corleone",
+          "duree": "6:21",
+          "duree_ms": 380649,
+          "mbid": "83e9d6cc-7f8c-44d3-8f9f-352baf24369d"
+        },
+        {
+          "n": 3,
+          "titre": "Carte de la vieillesse",
+          "duree": "5:09",
+          "duree_ms": 308954,
+          "mbid": "0e2f38a6-0d3c-43ae-93ad-00d9e56f3172"
+        },
+        {
+          "n": 4,
+          "titre": "Money",
+          "duree": "3:31",
+          "duree_ms": 210524,
+          "mbid": "5aae40fc-952f-49f3-9197-65d4ad07d836"
+        },
+        {
+          "n": 5,
+          "titre": "Sablier",
+          "duree": "3:49",
+          "duree_ms": 229324,
+          "mbid": "53d8daac-9bca-4e65-b8b5-2cd1d1631d0f"
+        },
+        {
+          "n": 6,
+          "titre": "Mon fils",
+          "duree": "4:39",
+          "duree_ms": 279349,
+          "mbid": "3553cee3-1aef-4c1e-ad9d-24fd659f7e21"
+        },
+        {
+          "n": 7,
+          "titre": "Voyous",
+          "duree": "3:44",
+          "duree_ms": 223773,
+          "mbid": "2d858646-ad03-439c-b715-a4a79dcad011"
+        },
+        {
+          "n": 8,
+          "titre": "Red Zone",
+          "duree": "4:07",
+          "duree_ms": 247180,
+          "mbid": "919d2704-1067-4308-9851-e2c313cfe3f9"
+        },
+        {
+          "n": 9,
+          "titre": "Ça débite",
+          "duree": "3:14",
+          "duree_ms": 194144,
+          "mbid": "85b0bf2f-1aa1-4d87-a680-8719562bbba0"
+        },
+        {
+          "n": 10,
+          "titre": "Y a R",
+          "duree": "3:42",
+          "duree_ms": 222076,
+          "mbid": "a1eaf745-13ac-4217-bf6a-f9005062ec75"
+        },
+        {
+          "n": 11,
+          "titre": "A.W.A 2",
+          "duree": "3:55",
+          "duree_ms": 235050,
+          "mbid": "f9257c6f-8a7f-4b37-bca8-6b4cc8aa14c8"
+        },
+        {
+          "n": 12,
+          "titre": "6.35",
+          "duree": "4:03",
+          "duree_ms": 242987,
+          "mbid": "79071fb2-1574-46f9-952f-614b5ea7a0fa"
+        },
+        {
+          "n": 13,
+          "titre": "Billets en l’air",
+          "duree": "3:12",
+          "duree_ms": 192011,
+          "mbid": "c784fa46-52fc-441c-8ea1-4756862900f9"
+        },
+        {
+          "n": 14,
+          "titre": "Millions",
+          "duree": "3:14",
+          "duree_ms": 194337,
+          "mbid": "808bb9cc-4481-4b00-8fbc-3e3ac5e798c4"
+        }
+      ]
+    },
+    {
+      "titre": "Force & Honneur",
+      "mbid": "8f6cf2c2-9e8c-4068-aa9c-858fb45a72e2",
+      "type": "Album",
+      "date": "2017-03-31",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "402b1b52-94c0-4190-a1a5-4cdcdad9a965",
+        "date": "2017-03-31",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-03-31",
+          "pays": "FR",
+          "titres": 20
+        },
+        {
+          "date": "2017-03-31",
+          "pays": "FR",
+          "titres": 20
+        },
+        {
+          "date": "2017-03-31",
+          "pays": "AF",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8f6cf2c2-9e8c-4068-aa9c-858fb45a72e2/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8f6cf2c2-9e8c-4068-aa9c-858fb45a72e2/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Colonel Carrillo",
+          "duree": "2:30",
+          "duree_ms": 149653,
+          "mbid": "447aaa87-42d6-4e80-83ce-697dd307bc54"
+        },
+        {
+          "n": 2,
+          "titre": "Ça paie pas",
+          "duree": "3:17",
+          "duree_ms": 196533,
+          "mbid": "6bd41276-0c23-4c49-9bf3-adcaec2bf8d6"
+        },
+        {
+          "n": 3,
+          "titre": "La dolce vita",
+          "duree": "3:22",
+          "duree_ms": 202240,
+          "mbid": "a99100e8-cea5-4882-8577-698ccc9dfec8"
+        },
+        {
+          "n": 4,
+          "titre": "Grande armée",
+          "duree": "3:53",
+          "duree_ms": 232707,
+          "mbid": "b1ab8314-ed30-4958-a76e-eeae5d494e3f"
+        },
+        {
+          "n": 5,
+          "titre": "Kim Jong Un",
+          "duree": "3:18",
+          "duree_ms": 198400,
+          "mbid": "5d3b32c7-5dab-47e8-bd66-6cab3da7a82a"
+        },
+        {
+          "n": 6,
+          "titre": "Nuit blanche",
+          "duree": "4:32",
+          "duree_ms": 271680,
+          "mbid": "5db97c04-3ae9-4783-af6c-f8885245f294"
+        },
+        {
+          "n": 7,
+          "titre": "Oh bah oui",
+          "duree": "3:18",
+          "duree_ms": 198333,
+          "mbid": "06cc2aed-4fd9-4ed7-91f8-44141518bcc1"
+        },
+        {
+          "n": 8,
+          "titre": "2 Pac",
+          "duree": "3:31",
+          "duree_ms": 211400,
+          "mbid": "65a7ae6f-5d9a-47b7-8adc-4c2b69a4e9b9"
+        },
+        {
+          "n": 9,
+          "titre": "La cour des grands",
+          "duree": "3:08",
+          "duree_ms": 187533,
+          "mbid": "06d0439c-459b-4cf2-bc62-4d14776bcb5f"
+        },
+        {
+          "n": 10,
+          "titre": "Cohiba",
+          "duree": "3:17",
+          "duree_ms": 196507,
+          "mbid": "23ef4551-1b24-4f7a-97ed-84ac3c564d1e"
+        },
+        {
+          "n": 11,
+          "titre": "Tristi",
+          "duree": "3:32",
+          "duree_ms": 212093,
+          "mbid": "085ef235-e329-4c74-8e80-858546133d8a"
+        },
+        {
+          "n": 12,
+          "titre": "20 bouteilles",
+          "duree": "3:09",
+          "duree_ms": 188547,
+          "mbid": "18b68feb-70b7-4c92-bb62-21afed3a5906"
+        },
+        {
+          "n": 13,
+          "titre": "Laisse-les",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "e2cc1486-7ecd-4e41-83a1-5f6391320282"
+        },
+        {
+          "n": 14,
+          "titre": "Pardon...",
+          "duree": "3:44",
+          "duree_ms": 224013,
+          "mbid": "1d34349c-dfad-4087-9c75-92f5b4050dc3"
+        },
+        {
+          "n": 15,
+          "titre": "Mythone pas",
+          "duree": "3:09",
+          "duree_ms": 188613,
+          "mbid": "5755383a-9ee8-4863-8211-dd313440b4ec"
+        },
+        {
+          "n": 16,
+          "titre": "Solitaire",
+          "duree": "3:53",
+          "duree_ms": 233387,
+          "mbid": "97a79ee3-0b7a-4268-b0dd-e641e30a537b"
+        },
+        {
+          "n": 17,
+          "titre": "Rockefeller",
+          "duree": "3:41",
+          "duree_ms": 220587,
+          "mbid": "51625fcd-58ce-49f5-999e-6e86a6a96461"
+        },
+        {
+          "n": 18,
+          "titre": "Traîtres",
+          "duree": "3:13",
+          "duree_ms": 192800,
+          "mbid": "3c8f97fb-35bb-4dd3-89f0-61603a66c9b4"
+        },
+        {
+          "n": 19,
+          "titre": "Histoire de",
+          "duree": "3:12",
+          "duree_ms": 192093,
+          "mbid": "a19bcde3-7f4f-44a1-ab13-5f8e29b5ded6"
+        },
+        {
+          "n": 20,
+          "titre": "Papa Trabaja",
+          "duree": "3:32",
+          "duree_ms": 211933,
+          "mbid": "42c2db00-3d3f-4462-a255-15dfad87e81a"
+        }
+      ]
+    },
+    {
+      "titre": "Lacrim",
+      "mbid": "d22f9bab-13a9-438c-9557-7cbb8155a4cc",
+      "type": "Album",
+      "date": "2019-02-08",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "232e5ce7-a8d7-4e49-a8a2-186ae463f5cd",
+        "date": "2019-02-08",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-02-08",
+          "pays": "FR",
+          "titres": 20
+        },
+        {
+          "date": "2019-02-08",
+          "pays": "FR",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d22f9bab-13a9-438c-9557-7cbb8155a4cc/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d22f9bab-13a9-438c-9557-7cbb8155a4cc/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "RS6",
+          "duree": "3:37",
+          "duree_ms": 216773,
+          "mbid": "dc298878-7130-4f11-bedb-e1b096b8ddf8"
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "Bloody",
+          "duree": "2:59",
+          "duree_ms": 178827,
+          "mbid": "8ad23f04-1a74-4070-991c-1d39a9e1554f"
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "Patrizia",
+          "duree": "3:32",
+          "duree_ms": 212027,
+          "mbid": "40503767-f3cb-4bee-b473-5554a93428c4"
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "Pardon mama",
+          "duree": "3:13",
+          "duree_ms": 193267,
+          "mbid": "b0172516-b7c3-4459-beb4-c8b603bba6b1"
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "Granada",
+          "duree": "4:13",
+          "duree_ms": 253427,
+          "mbid": "8dd0cf1e-eca5-40ae-9bd0-f0c05922b539"
+        },
+        {
+          "disque": 1,
+          "n": 6,
+          "titre": "Maladie",
+          "duree": "2:13",
+          "duree_ms": 133147,
+          "mbid": "3e07ecf5-0bc5-4864-9b03-9262f36f1e64"
+        },
+        {
+          "disque": 1,
+          "n": 7,
+          "titre": "Puerto Rico",
+          "duree": "3:09",
+          "duree_ms": 189067,
+          "mbid": "8d86d825-bc0a-451c-906b-86475a2f5b71"
+        },
+        {
+          "disque": 1,
+          "n": 8,
+          "titre": "Miami",
+          "duree": "3:14",
+          "duree_ms": 194213,
+          "mbid": "0738117e-aa13-40c7-9e89-87a11b886837"
+        },
+        {
+          "disque": 1,
+          "n": 9,
+          "titre": "Eprouvé",
+          "duree": "4:40",
+          "duree_ms": 279920,
+          "mbid": "5ab11509-9344-4c0a-99cf-430f24b552f4"
+        },
+        {
+          "disque": 1,
+          "n": 10,
+          "titre": "Adjida",
+          "duree": "3:09",
+          "duree_ms": 188627,
+          "mbid": "38c257b3-2c6a-4d69-a628-f28459e6abd9"
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "Jon Snow",
+          "duree": "3:19",
+          "duree_ms": 198747,
+          "mbid": "042f02a8-d031-4ea1-9846-ae85e59df78d"
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "Jvlius",
+          "duree": "3:28",
+          "duree_ms": 208253,
+          "mbid": "5a0fc08f-d79b-414c-9952-2d714001de8c"
+        },
+        {
+          "disque": 2,
+          "n": 3,
+          "titre": "Solo",
+          "duree": "2:53",
+          "duree_ms": 173027,
+          "mbid": "810dbb0c-d63e-4e24-8a91-2d9a030665fd"
+        },
+        {
+          "disque": 2,
+          "n": 4,
+          "titre": "West Coast",
+          "duree": "2:39",
+          "duree_ms": 159053,
+          "mbid": "b9e3e72c-439a-4d65-9689-3555ee8a23b3"
+        },
+        {
+          "disque": 2,
+          "n": 5,
+          "titre": "Never Personal",
+          "duree": "2:50",
+          "duree_ms": 169947,
+          "mbid": "19c8faaf-03c0-4227-80ef-20cadcc9b42c"
+        },
+        {
+          "disque": 2,
+          "n": 6,
+          "titre": "Trabaja",
+          "duree": "3:36",
+          "duree_ms": 215840,
+          "mbid": "304ebb29-1ee3-44cb-9faf-480eb7158d9e"
+        },
+        {
+          "disque": 2,
+          "n": 7,
+          "titre": "Fugazi",
+          "duree": "3:42",
+          "duree_ms": 222027,
+          "mbid": "a4a4ccb6-7cb8-4a14-a7fa-c7173104257c"
+        },
+        {
+          "disque": 2,
+          "n": 8,
+          "titre": "26 décembre 1999",
+          "duree": "3:26",
+          "duree_ms": 205533,
+          "mbid": "2c6e9c7b-a6de-4238-b0f1-cb34509516bc"
+        },
+        {
+          "disque": 2,
+          "n": 9,
+          "titre": "Kounti",
+          "duree": "3:39",
+          "duree_ms": 218853,
+          "mbid": "4b6d8b62-f308-4f3f-ac10-5529339d821d"
+        },
+        {
+          "disque": 2,
+          "n": 10,
+          "titre": "Tootsie’s",
+          "duree": "3:52",
+          "duree_ms": 231987,
+          "mbid": "a4d42b6a-5aeb-4489-8d75-49c47a06229b"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 16,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:40:10.326Z"
+}

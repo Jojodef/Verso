@@ -1,0 +1,193 @@
+{
+  "id": "kaaris",
+  "nom": "Kaaris",
+  "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1980-01-30",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "trap",
+    "hardcore hip hop"
+  ],
+  "bio": {
+    "texte": "Kaaris, né Armand-Gnakouri Okou le 30 janvier 1980 à Abidjan, est un rappeur, parolier, producteur et acteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Kaaris",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Or noir",
+      "mbid": "0aff7021-1cf1-4028-8696-34fe5da9f1e5",
+      "type": "Album",
+      "date": "2013-10-21",
+      "annee": 2013,
+      "edition_utilisee": {
+        "mbid": "adde0267-2842-43d2-b200-90c724e78955",
+        "date": "2013-10-21",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2013-10-21",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2013-10-21",
+          "pays": null,
+          "titres": 18
+        },
+        {
+          "date": "2014-03-03",
+          "pays": "FR",
+          "titres": 28
+        },
+        {
+          "date": "2018-09-15",
+          "pays": null,
+          "titres": 28,
+          "precision": "Deluxe / 2018 Digital Platforms Rerelease"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0aff7021-1cf1-4028-8696-34fe5da9f1e5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0aff7021-1cf1-4028-8696-34fe5da9f1e5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bizon",
+          "duree": "3:15",
+          "duree_ms": 195347,
+          "mbid": "7e5352cf-f592-4d80-80c2-bfb254aa5b28"
+        },
+        {
+          "n": 2,
+          "titre": "Zoo",
+          "duree": "4:49",
+          "duree_ms": 288933,
+          "mbid": "0c9bbef3-a7ae-4d19-aeff-9121a616e43e"
+        },
+        {
+          "n": 3,
+          "titre": "Ciroc",
+          "duree": "4:22",
+          "duree_ms": 261600,
+          "mbid": "b99c2f08-78ae-4f9c-bca1-035b91bcb256"
+        },
+        {
+          "n": 4,
+          "titre": "Mbm",
+          "duree": "3:17",
+          "duree_ms": 196800,
+          "mbid": "d98cb2fe-719a-4fe5-bf36-f53f94c411da"
+        },
+        {
+          "n": 5,
+          "titre": "Binks",
+          "duree": "4:15",
+          "duree_ms": 255173,
+          "mbid": "a645cab5-7935-478d-af6d-e682709846e4"
+        },
+        {
+          "n": 6,
+          "titre": "Je bibi",
+          "duree": "5:19",
+          "duree_ms": 318533,
+          "mbid": "cfcf2d86-1676-4ec2-8066-fe031e1c7207"
+        },
+        {
+          "n": 7,
+          "titre": "Bouchon de Liège",
+          "duree": "4:25",
+          "duree_ms": 264760,
+          "mbid": "5ce007d4-0c48-4376-8ffe-96591d85927b"
+        },
+        {
+          "n": 8,
+          "titre": "Paradis ou enfer",
+          "duree": "4:53",
+          "duree_ms": 293413,
+          "mbid": "6dc85352-2f2f-48d1-8543-2f37538d9de9"
+        },
+        {
+          "n": 9,
+          "titre": "L.E.F",
+          "duree": "3:47",
+          "duree_ms": 227200,
+          "mbid": "c1f8ae43-06ce-4fbc-960c-b996c1d65b88"
+        },
+        {
+          "n": 10,
+          "titre": "Dès le départ",
+          "duree": "4:07",
+          "duree_ms": 246880,
+          "mbid": "b9a58c11-c5b5-4ed5-92dc-c71f1b6bc54b"
+        },
+        {
+          "n": 11,
+          "titre": "Pas de remède",
+          "duree": "3:38",
+          "duree_ms": 218320,
+          "mbid": "4e572404-723d-4a4e-b5af-3aae9a6c11bc"
+        },
+        {
+          "n": 12,
+          "titre": "63",
+          "duree": "4:12",
+          "duree_ms": 251893,
+          "mbid": "8fe50aae-f2ea-4b6c-9606-d8889aa285dc"
+        },
+        {
+          "n": 13,
+          "titre": "Bébé",
+          "duree": "3:27",
+          "duree_ms": 206733,
+          "mbid": "cf62ca23-103f-4898-b208-deeb5ec8df26"
+        },
+        {
+          "n": 14,
+          "titre": "Plus rien",
+          "duree": "3:50",
+          "duree_ms": 230227,
+          "mbid": "fcc0f9c6-7cfe-46c4-9230-7c0aadf20dd9"
+        },
+        {
+          "n": 15,
+          "titre": "Or noir",
+          "duree": "3:11",
+          "duree_ms": 191480,
+          "mbid": "af80fbc4-7e9a-4e73-8152-e3ce7ad46e9a"
+        },
+        {
+          "n": 16,
+          "titre": "Tu me connais",
+          "duree": "4:06",
+          "duree_ms": 245600,
+          "mbid": "962180f0-3154-4139-95b4-6ab7d59cfea5"
+        },
+        {
+          "n": 17,
+          "titre": "2 et demi",
+          "duree": "4:51",
+          "duree_ms": 290813,
+          "mbid": "6db1dab6-1cb5-4236-81a5-d217e0d2c41c"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 13,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:38:27.788Z"
+}

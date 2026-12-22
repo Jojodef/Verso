@@ -1,0 +1,368 @@
+{
+  "id": "fonky-family",
+  "nom": "Fonky Family",
+  "mbid": "dfbc2d9e-d1c0-442b-970f-af28bb597537",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1994",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "hardcore hip hop",
+    "pop rap"
+  ],
+  "bio": {
+    "texte": "La Fonky Family est un groupe de hip-hop français, originaire de Marseille, qui a marqué les débuts du rap français dans les années 1990 et 2000.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Fonky_Family",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Si Dieu veut…",
+      "mbid": "a7fcbe99-3ad6-30e5-8ff3-fe5ce82b0a82",
+      "type": "Album",
+      "date": "1998-01-13",
+      "annee": 1998,
+      "edition_utilisee": {
+        "mbid": "fc3df054-1d5d-43a2-8ca2-66cedc3785bb",
+        "date": "1998-01-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "1998-01-13",
+          "pays": "FR",
+          "titres": 20
+        },
+        {
+          "date": "1998-04",
+          "pays": "FR",
+          "titres": 20
+        },
+        {
+          "date": "1998-06-02",
+          "pays": "CA",
+          "titres": 20
+        },
+        {
+          "date": "1998-06-02",
+          "pays": "CA",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a7fcbe99-3ad6-30e5-8ff3-fe5ce82b0a82/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a7fcbe99-3ad6-30e5-8ff3-fe5ce82b0a82/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Verset I",
+          "duree": "1:07",
+          "duree_ms": 67173,
+          "mbid": "12c98ad9-6cec-402d-9034-056799f807a6"
+        },
+        {
+          "n": 2,
+          "titre": "Cherche pas à comprendre",
+          "duree": "5:26",
+          "duree_ms": 325533,
+          "mbid": "a42c9265-a6b9-419f-9cd4-236a0ebfaa7c"
+        },
+        {
+          "n": 3,
+          "titre": "Sans rémission",
+          "duree": "5:23",
+          "duree_ms": 323160,
+          "mbid": "6a659f23-bf05-435c-9e06-a7ab53b1ed17"
+        },
+        {
+          "n": 4,
+          "titre": "Une seule fois",
+          "duree": "3:46",
+          "duree_ms": 225933,
+          "mbid": "c29a60e9-3caa-4946-8ab6-96882ba68845"
+        },
+        {
+          "n": 5,
+          "titre": "Verset II",
+          "duree": "0:46",
+          "duree_ms": 46373,
+          "mbid": "a934ab87-3c08-4080-853e-e08b456bca44"
+        },
+        {
+          "n": 6,
+          "titre": "La Résistance",
+          "duree": "4:54",
+          "duree_ms": 293866,
+          "mbid": "5396f144-a1d3-4bd7-9207-1ab29e828848"
+        },
+        {
+          "n": 7,
+          "titre": "Les Mains sales",
+          "duree": "4:42",
+          "duree_ms": 282160,
+          "mbid": "2fb17749-b844-4497-8f25-bc755526ce27"
+        },
+        {
+          "n": 8,
+          "titre": "La Furie et la Foi",
+          "duree": "3:35",
+          "duree_ms": 214533,
+          "mbid": "fb111a76-f94a-4519-8afa-eca805607079"
+        },
+        {
+          "n": 9,
+          "titre": "Verset III",
+          "duree": "1:30",
+          "duree_ms": 89933,
+          "mbid": "2a03435d-350b-428c-a35c-934a80907d61"
+        },
+        {
+          "n": 10,
+          "titre": "Tu nous connais",
+          "duree": "4:39",
+          "duree_ms": 279000,
+          "mbid": "39ada21a-4533-47c6-9441-1bb0b7fb48f9"
+        },
+        {
+          "n": 11,
+          "titre": "Le Sum",
+          "duree": "4:26",
+          "duree_ms": 266333,
+          "mbid": "26646fbd-14b8-4662-8a4f-de088504bd76"
+        },
+        {
+          "n": 12,
+          "titre": "Verset IV",
+          "duree": "0:55",
+          "duree_ms": 54506,
+          "mbid": "5b13fc0b-90c6-4980-ad2f-6b353e9e1400"
+        },
+        {
+          "n": 13,
+          "titre": "Aux absents",
+          "duree": "4:05",
+          "duree_ms": 245133,
+          "mbid": "674c2761-f172-4edf-a930-fed07f34518c"
+        },
+        {
+          "n": 14,
+          "titre": "Maintenant ou jamais",
+          "duree": "5:44",
+          "duree_ms": 343600,
+          "mbid": "fad4b545-31d0-474b-9a32-ad4dfad29a1d"
+        },
+        {
+          "n": 15,
+          "titre": "Verset V",
+          "duree": "2:24",
+          "duree_ms": 143866,
+          "mbid": "f7e5884d-da08-4c1f-a2ec-887d49bc98af"
+        },
+        {
+          "n": 16,
+          "titre": "Le respect se perd",
+          "duree": "4:05",
+          "duree_ms": 245333,
+          "mbid": "52daeedd-f667-4d48-aaf8-b1baefac4449"
+        },
+        {
+          "n": 17,
+          "titre": "Sans faire couler le sang",
+          "duree": "6:27",
+          "duree_ms": 387133,
+          "mbid": "1233135d-f9e1-47fe-9439-c922000c33c8"
+        },
+        {
+          "n": 18,
+          "titre": "Verset VI",
+          "duree": "0:54",
+          "duree_ms": 54093,
+          "mbid": "fff28ac0-09ca-4085-a949-fdae983c3637"
+        },
+        {
+          "n": 19,
+          "titre": "Marseille envahit",
+          "duree": "6:44",
+          "duree_ms": 404066,
+          "mbid": "5931594d-a056-460b-a620-482435db53c6"
+        },
+        {
+          "n": 20,
+          "titre": "Verset VII",
+          "duree": "0:24",
+          "duree_ms": 23640,
+          "mbid": "189cba63-548d-4350-9fdc-428b00f295e0"
+        }
+      ]
+    },
+    {
+      "titre": "Art de rue",
+      "mbid": "232142b9-e42a-3160-bf9d-10cb00a772a5",
+      "type": "Album",
+      "date": "2001-03-27",
+      "annee": 2001,
+      "edition_utilisee": {
+        "mbid": "dab7f97b-f539-4dae-ada5-945bc1758469",
+        "date": "2001-03-27",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2001-03-27",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2001-05-29",
+          "pays": "CA",
+          "titres": 17
+        },
+        {
+          "date": "2014-04-21",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/232142b9-e42a-3160-bf9d-10cb00a772a5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/232142b9-e42a-3160-bf9d-10cb00a772a5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Art de rue",
+          "duree": "5:14",
+          "duree_ms": 313800,
+          "mbid": "636083b3-0907-4c89-b3f1-34e4e0acedc8"
+        },
+        {
+          "n": 2,
+          "titre": "Les miens m’ont dit",
+          "duree": "2:28",
+          "duree_ms": 148400,
+          "mbid": "cb669ffd-5281-4ff8-80e2-863ea76a3d55"
+        },
+        {
+          "n": 3,
+          "titre": "Imagine",
+          "duree": "4:11",
+          "duree_ms": 251093,
+          "mbid": "87c6f36a-2d6c-48b4-9b4c-41efeb25837c"
+        },
+        {
+          "n": 4,
+          "titre": "Mystère et suspense",
+          "duree": "5:31",
+          "duree_ms": 331066,
+          "mbid": "c61e3b29-dfd9-4525-ab63-7a3dcd51c3f7"
+        },
+        {
+          "n": 5,
+          "titre": "Nique tout",
+          "duree": "5:05",
+          "duree_ms": 304800,
+          "mbid": "af086967-3d4a-4a6d-8aba-ce28ed62964f"
+        },
+        {
+          "n": 6,
+          "titre": "Petit bordel",
+          "duree": "2:46",
+          "duree_ms": 165933,
+          "mbid": "5fe727d1-62c6-46d3-b70a-f65aad82b070"
+        },
+        {
+          "n": 7,
+          "titre": "Entre deux feux",
+          "duree": "3:55",
+          "duree_ms": 235066,
+          "mbid": "00020316-d32d-49c2-8ea3-2177c62de66b"
+        },
+        {
+          "n": 8,
+          "titre": "Djel & Pone",
+          "duree": "1:53",
+          "duree_ms": 113106,
+          "mbid": "55bd4a41-ccea-4ec8-b0ee-f9eb3c2dbc70"
+        },
+        {
+          "n": 9,
+          "titre": "Filles, flics, de$centes",
+          "duree": "4:01",
+          "duree_ms": 240933,
+          "mbid": "c5d041ef-deaf-4429-a4bd-d72c21ee200b"
+        },
+        {
+          "n": 10,
+          "titre": "Tonight",
+          "duree": "4:34",
+          "duree_ms": 273760,
+          "mbid": "2067417d-4ace-4fc7-8f36-de79959c70d2"
+        },
+        {
+          "n": 11,
+          "titre": "Histoire sans fin",
+          "duree": "4:54",
+          "duree_ms": 293800,
+          "mbid": "52e5dfd8-e23c-4834-9640-62ff303329e2"
+        },
+        {
+          "n": 12,
+          "titre": "On s’adapte",
+          "duree": "3:28",
+          "duree_ms": 207693,
+          "mbid": "b2ace884-eb4c-4e72-a240-5e5a688c50ff"
+        },
+        {
+          "n": 13,
+          "titre": "Haute tension",
+          "duree": "4:47",
+          "duree_ms": 286613,
+          "mbid": "432923e4-71ce-4028-83a7-dd06342761a4"
+        },
+        {
+          "n": 14,
+          "titre": "Dans la légende",
+          "duree": "4:10",
+          "duree_ms": 250093,
+          "mbid": "7c897794-964f-46c8-9110-483899c13436"
+        },
+        {
+          "n": 15,
+          "titre": "On respecte ça",
+          "duree": "4:13",
+          "duree_ms": 252666,
+          "mbid": "3f9f10d8-43d1-4e3f-b218-7a64aa8edff7"
+        },
+        {
+          "n": 16,
+          "titre": "Check 1, 1, 1",
+          "duree": "2:21",
+          "duree_ms": 141400,
+          "mbid": "e31ff56e-1722-4c66-85c5-b823735094a7"
+        },
+        {
+          "n": 17,
+          "titre": "Esprit de clan",
+          "duree": "6:31",
+          "duree_ms": 391240,
+          "mbid": "a4462d07-f74b-45b4-8fc2-5860cd4d8277"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 5,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:36:46.838Z"
+}

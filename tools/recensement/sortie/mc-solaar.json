@@ -1,0 +1,363 @@
+{
+  "id": "mc-solaar",
+  "nom": "MC Solaar",
+  "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1969-03-05",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "boom bap"
+  ],
+  "bio": {
+    "texte": "Claude M’Barali, dit MC Solaar, parfois surnommé « Claude MC », est un rappeur, chanteur, acteur et poète franco-tchadien, né le 5 mars 1969 à Dakar au Sénégal.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/MC_Solaar",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Qui sème le vent récolte le tempo",
+      "mbid": "424d0675-f87c-3937-bc38-6b29810d1152",
+      "type": "Album",
+      "date": "1991-10-15",
+      "annee": 1991,
+      "edition_utilisee": {
+        "mbid": "9d0ce4db-41e1-403b-b19e-03e424b521c9",
+        "date": "1991-10-15",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "1991-10-15",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "1992-07-10",
+          "pays": "CA",
+          "titres": 16
+        },
+        {
+          "date": "1992-07-10",
+          "pays": "CA",
+          "titres": 15
+        },
+        {
+          "date": "1997",
+          "pays": "FR",
+          "titres": 16,
+          "precision": "digipak"
+        },
+        {
+          "date": "2021-07-09",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2021-07-09",
+          "pays": "XW",
+          "titres": 16
+        },
+        {
+          "date": "2021-07-09",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2021-11-26",
+          "pays": "FR",
+          "titres": 20,
+          "precision": "deluxe video album"
+        },
+        {
+          "date": null,
+          "pays": null,
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/424d0675-f87c-3937-bc38-6b29810d1152/front-250",
+        "url_500": "https://coverartarchive.org/release-group/424d0675-f87c-3937-bc38-6b29810d1152/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:01",
+          "duree_ms": 61000,
+          "mbid": "2772e448-856c-43bd-a48b-cbfefa2eed5c"
+        },
+        {
+          "n": 2,
+          "titre": "Qui sème le vent récolte le tempo",
+          "duree": "4:14",
+          "duree_ms": 253893,
+          "mbid": "2ecf51af-289e-4640-a704-a2bc012d84cc"
+        },
+        {
+          "n": 3,
+          "titre": "Matière grasse contre matière grise",
+          "duree": "3:30",
+          "duree_ms": 210306,
+          "mbid": "fc591f17-e4ed-473d-b71d-979817111f79"
+        },
+        {
+          "n": 4,
+          "titre": "Victime de la mode",
+          "duree": "3:03",
+          "duree_ms": 183133,
+          "mbid": "62b1ea99-fd52-482f-ac7e-eadbfde1c866"
+        },
+        {
+          "n": 5,
+          "titre": "L’Histoire de l’art",
+          "duree": "3:31",
+          "duree_ms": 211160,
+          "mbid": "845220d1-b6c3-4090-83df-a215b752b355"
+        },
+        {
+          "n": 6,
+          "titre": "Armand est mort",
+          "duree": "3:12",
+          "duree_ms": 191800,
+          "mbid": "c59193cb-adea-4c94-9ae4-8c083e282881"
+        },
+        {
+          "n": 7,
+          "titre": "Quartier Nord",
+          "duree": "3:13",
+          "duree_ms": 192533,
+          "mbid": "a3d2d18d-943c-412d-bb1a-71702231ed5a"
+        },
+        {
+          "n": 8,
+          "titre": "Interlude",
+          "duree": "0:30",
+          "duree_ms": 29573,
+          "mbid": "b8d217f0-162b-41b2-b2d6-1d02cf05163c"
+        },
+        {
+          "n": 9,
+          "titre": "À temps partiel",
+          "duree": "3:46",
+          "duree_ms": 226266,
+          "mbid": "50ab5970-0405-4d86-9639-845d44e90601"
+        },
+        {
+          "n": 10,
+          "titre": "Caroline",
+          "duree": "4:44",
+          "duree_ms": 283626,
+          "mbid": "1620f6f9-3677-4c76-b0b3-3eb4078e0c5e"
+        },
+        {
+          "n": 11,
+          "titre": "La musique adoucit les mœurs",
+          "duree": "5:02",
+          "duree_ms": 302200,
+          "mbid": "7269b1e6-5da7-4283-8070-db0d4d8e0988"
+        },
+        {
+          "n": 12,
+          "titre": "Bouge de là, Part 1",
+          "duree": "3:12",
+          "duree_ms": 191506,
+          "mbid": "fab192ec-3e19-4862-8062-d819b2eeae23"
+        },
+        {
+          "n": 13,
+          "titre": "Bouge de là, Part 2",
+          "duree": "3:06",
+          "duree_ms": 185733,
+          "mbid": "961d844e-b2e0-4b16-9f00-7b010dde7002"
+        },
+        {
+          "n": 14,
+          "titre": "Ragga Jam",
+          "duree": "5:14",
+          "duree_ms": 313533,
+          "mbid": "d2732306-536f-4af6-9a3a-71e30ffc541f"
+        },
+        {
+          "n": 15,
+          "titre": "La Devise",
+          "duree": "3:43",
+          "duree_ms": 223360,
+          "mbid": "2430e609-7340-4367-9f32-b75a46f733dd"
+        },
+        {
+          "n": 16,
+          "titre": "Funky Dreamer",
+          "duree": "1:15",
+          "duree_ms": 75374,
+          "mbid": "59676a97-c582-477e-8ae7-56e6e269277a"
+        }
+      ]
+    },
+    {
+      "titre": "Prose Combat",
+      "mbid": "b199910b-0f90-3c88-b523-d6852b7612d3",
+      "type": "Album",
+      "date": "1994-02-09",
+      "annee": 1994,
+      "edition_utilisee": {
+        "mbid": "69e5cf67-7cea-4fe8-9129-9779f0a93d69",
+        "date": "1994-02-09",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "1994-02-09",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "1994-03",
+          "pays": "GB",
+          "titres": 15,
+          "precision": "Different tracklist"
+        },
+        {
+          "date": "1994",
+          "pays": "US",
+          "titres": 15
+        },
+        {
+          "date": "2021-09-24",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2021",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b199910b-0f90-3c88-b523-d6852b7612d3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b199910b-0f90-3c88-b523-d6852b7612d3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Aubade",
+          "duree": "0:35",
+          "duree_ms": 35400,
+          "mbid": "e8bfc580-ec8b-4ca7-9b19-4cf7c412de09"
+        },
+        {
+          "n": 2,
+          "titre": "Obsolète",
+          "duree": "3:04",
+          "duree_ms": 184106,
+          "mbid": "09416e45-86c3-49a1-838a-90ccaa1f73f9"
+        },
+        {
+          "n": 3,
+          "titre": "Nouveau western",
+          "duree": "4:34",
+          "duree_ms": 274333,
+          "mbid": "cdc63eef-a12f-44ea-b62a-77ba10efa2d0"
+        },
+        {
+          "n": 4,
+          "titre": "À la claire fontaine",
+          "duree": "2:58",
+          "duree_ms": 178333,
+          "mbid": "73b69e73-97bd-4324-9446-39bc95464622"
+        },
+        {
+          "n": 5,
+          "titre": "Superstarr",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "0e19579f-f58a-4acf-b66a-90b7b5d20902"
+        },
+        {
+          "n": 6,
+          "titre": "La Concubine de l’hémoglobine",
+          "duree": "4:50",
+          "duree_ms": 289533,
+          "mbid": "6e521022-9185-41a0-b894-870edeefd983"
+        },
+        {
+          "n": 7,
+          "titre": "Dévotion",
+          "duree": "4:26",
+          "duree_ms": 266066,
+          "mbid": "948a7ea4-4f53-408a-a52e-ed8674d2310b"
+        },
+        {
+          "n": 8,
+          "titre": "Temps mort",
+          "duree": "3:42",
+          "duree_ms": 221533,
+          "mbid": "42fbba90-bb02-48d1-8b59-951d593b110d"
+        },
+        {
+          "n": 9,
+          "titre": "L’NMIACCd’HTCK72KPDP",
+          "duree": "5:05",
+          "duree_ms": 304733,
+          "mbid": "21edfc80-4f72-4f14-8f03-2c9ef9c337cf"
+        },
+        {
+          "n": 10,
+          "titre": "Séquelles",
+          "duree": "3:37",
+          "duree_ms": 217333,
+          "mbid": "09fa61ba-f739-4207-9868-18076e6f04bc"
+        },
+        {
+          "n": 11,
+          "titre": "Dieu ait son âme",
+          "duree": "4:46",
+          "duree_ms": 286133,
+          "mbid": "176e928e-94e0-4c4b-8c04-d9eef8259e22"
+        },
+        {
+          "n": 12,
+          "titre": "À dix de mes disciples",
+          "duree": "3:45",
+          "duree_ms": 225093,
+          "mbid": "bc99caa3-0434-4488-aaa1-73761fc9822a"
+        },
+        {
+          "n": 13,
+          "titre": "La fin justifie les moyens",
+          "duree": "4:57",
+          "duree_ms": 297240,
+          "mbid": "402a4da1-7478-4efc-a658-e40a16bc7efe"
+        },
+        {
+          "n": 14,
+          "titre": "Relations humaines",
+          "duree": "3:29",
+          "duree_ms": 208733,
+          "mbid": "87233976-26f0-4cdc-9a0a-2fa12617e08a"
+        },
+        {
+          "n": 15,
+          "titre": "Prose combat",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "29564823-5eb1-41e6-b2f0-8ae8460db0aa"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 13,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:36:22.129Z"
+}

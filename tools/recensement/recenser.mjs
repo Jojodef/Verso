@@ -4,8 +4,14 @@
  *
  *   npm run recenser                          # les artistes de artistes.json
  *   npm run recenser -- --artiste "IAM"       # un seul artiste (répétable)
+ *   npm run recenser -- --nouveaux            # seulement ceux qui n'ont pas encore de fichier dans sortie/ (reprise après une panne)
  *   npm run recenser -- --max-albums 4        # 8 albums par artiste par défaut
  *   npm run recenser -- --refresh             # ignore le cache et réinterroge les API
+ *
+ * artistes.json : { nom, mbid (conseillé : évite les homonymes), albums: [titres choisis] }.
+ * Un album peut s'écrire { titre, edition } : identifiant MusicBrainz de l'édition à prendre quand la plus ancienne a des titres
+ * bonus ou pas de durées. Sans `albums`, on prend les plus
+ * anciens. Un titre demandé et absent de MusicBrainz est signalé (`albums_introuvables`), jamais inventé ni remplacé.
  *
  * Sources (toutes gratuites, sans clé) :
  *   - MusicBrainz           : artistes, albums, pistes, genres (données libres, 1 requête / seconde)
@@ -15,7 +21,7 @@
  * Résultat : tools/recensement/sortie/<artiste>.json + index.json, à relire avant tout usage.
  */
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -49,6 +55,7 @@ const opt = (nom, def) => {
 };
 const MAX_ALBUMS = Math.max(1, parseInt(opt('--max-albums', '8'), 10) || 8);
 const REFRESH = args.includes('--refresh');
+const NOUVEAUX = args.includes('--nouveaux');
 const artistesCli = args.flatMap((a, i) => (a === '--artiste' && args[i + 1] ? [{ nom: args[i + 1] }] : []));
 
 /* ---------- réseau : cache disque, cadence, nouvelles tentatives ---------- */
@@ -150,7 +157,11 @@ const annee = d => (d && /^\d{4}/.test(d) ? parseInt(d.slice(0, 4), 10) : null);
 async function trouverArtiste({ nom, mbid }) {
   if (mbid) return { id: mbid, alternatives: [] };
   const rep = await mb('artist', { query: `artist:"${nom.replace(/"/g, '')}"`, limit: 6 });
-  const exacts = (rep.artists || []).filter(a => cle(a.name) === cle(nom) && a.score >= 90);
+  // à nom égal, un artiste français ou belge d'abord
+  const local = a => (['FR', 'BE'].includes(a.country) ? 0 : 1);
+  const exacts = (rep.artists || [])
+    .filter(a => cle(a.name) === cle(nom) && a.score >= 90)
+    .sort((a, b) => local(a) - local(b));
   if (!exacts.length) {
     const proches = (rep.artists || []).map(
       a => `${a.name} (${a.country || '?'}, ${a.disambiguation || 'sans précision'})`
@@ -182,7 +193,7 @@ async function resume(relations) {
     );
     if (page.type !== 'standard' || !page.extract) continue; // homonymie ou page vide : on n'invente rien
     return {
-      texte: propre(page.extract),
+      texte: propre(page.extract).replace(/,(\s*,)+/g, ','), // virgules laissées par un passage retiré du résumé
       langue: lang,
       source: page.content_urls?.desktop?.page || null,
       licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
@@ -205,16 +216,37 @@ async function albumsDe(mbid) {
   return [...parTitre.values()];
 }
 
+/** Albums demandés par leur titre : { gardes, manquants: [{ titre, proches }] }. */
+function choisir(tous, titres) {
+  const gardes = [],
+    manquants = [];
+  for (const x of titres) {
+    const { titre: t, edition } = typeof x === 'string' ? { titre: x } : x;
+    const g = tous.find(y => cle(y.title) === cle(t));
+    if (g) gardes.push({ ...g, edition });
+    else manquants.push({ titre: t, proches: tous.map(x => `${x.title} (${annee(x['first-release-date']) || '?'})`) });
+  }
+  return { gardes, manquants };
+}
+
+/** Date complète pour trier : « 2017 » passe après « 2017-03-03 ». */
+const tri = d => (d ? (d + '-99-99').slice(0, 10) : '9999');
+/** Support vidéo (DVD bonus) : ses pistes ne font pas partie de l'album. */
+const video = m => /dvd|blu-?ray|video|vhs/i.test(m.format || '');
+
 async function detailAlbum(g) {
-  const rel = await mb('release', { 'release-group': g.id, status: 'official', limit: 100 });
-  const releases = (rel.releases || []).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
-  const choix = releases[0]; // l'édition la plus ancienne = l'originale (pas la deluxe)
+  const rel = await mb('release', { 'release-group': g.id, status: 'official', inc: 'media', limit: 100 });
+  const releases = (rel.releases || []).sort((a, b) => tri(a.date).localeCompare(tri(b.date)));
+  // l'édition la plus ancienne = l'originale (pas la deluxe), sauf choix explicite dans artistes.json
+  const choix = g.edition ? releases.find(x => x.id === g.edition) : releases[0];
+  if (g.edition && !choix) throw new Error(`« ${g.title} » : édition ${g.edition} introuvable`);
   let titres = [];
   if (choix) {
     const det = await mb(`release/${choix.id}`, { inc: 'recordings' });
-    titres = (det.media || []).flatMap(m =>
+    const disques = (det.media || []).filter(m => !video(m));
+    titres = disques.flatMap(m =>
       (m.tracks || []).map(t => ({
-        disque: (det.media || []).length > 1 ? m.position : undefined,
+        disque: disques.length > 1 ? m.position : undefined,
         n: parseInt(t.number, 10) || t.position,
         titre: propre(t.title),
         duree: duree(t.length),
@@ -231,6 +263,13 @@ async function detailAlbum(g) {
     date: g['first-release-date'] || null,
     annee: annee(g['first-release-date']),
     edition_utilisee: choix ? { mbid: choix.id, date: choix.date || null, pays: choix.country || null } : null,
+    // nombre de titres de chaque édition officielle, pour repérer une édition choisie incomplète ou augmentée
+    editions: releases.map(x => ({
+      date: x.date || null,
+      pays: x.country || null,
+      titres: (x.media || []).filter(m => !video(m)).reduce((n, m) => n + (m['track-count'] || 0), 0),
+      precision: x.disambiguation || undefined,
+    })),
     pochette: {
       url_250: `${base}/front-250`,
       url_500: `${base}/front-500`,
@@ -244,8 +283,11 @@ async function recenser(entree) {
   const { id, alternatives } = await trouverArtiste(entree);
   const a = await mb(`artist/${id}`, { inc: 'url-rels+genres' });
   const tous = await albumsDe(id);
+  const { gardes, manquants } = entree.albums
+    ? choisir(tous, entree.albums)
+    : { gardes: tous.slice(0, MAX_ALBUMS), manquants: [] };
   const albums = [];
-  for (const g of tous.slice(0, MAX_ALBUMS)) albums.push(await detailAlbum(g));
+  for (const g of gardes) albums.push(await detailAlbum(g));
   return {
     id: slug(a.name),
     nom: propre(a.name),
@@ -262,6 +304,7 @@ async function recenser(entree) {
     bio: await resume(a.relations),
     albums,
     albums_au_total: tous.length,
+    ...(manquants.length ? { albums_introuvables: manquants } : {}),
     alternatives_homonymes: alternatives,
     sources: ['MusicBrainz', 'Cover Art Archive', 'Wikidata', 'Wikipedia'],
     recupere_le: new Date().toISOString(),
@@ -269,10 +312,16 @@ async function recenser(entree) {
 }
 
 /* ---------- lancement ---------- */
-const liste = artistesCli.length ? artistesCli : JSON.parse(await readFile(join(HERE, 'artistes.json'), 'utf8'));
+const tousArtistes = JSON.parse(await readFile(join(HERE, 'artistes.json'), 'utf8'));
+// --artiste reprend l'entrée d'artistes.json si elle existe (identifiant et albums choisis)
+const liste = artistesCli.length
+  ? artistesCli.map(a => tousArtistes.find(x => cle(x.nom) === cle(a.nom)) || a)
+  : tousArtistes;
 await mkdir(SORTIE, { recursive: true });
 const index = [];
+const deja = new Set((await readdir(SORTIE)).map(f => f.replace(/\.json$/, '')));
 for (const entree of liste) {
+  if (NOUVEAUX && deja.has(slug(entree.nom))) continue;
   console.log(`\n● ${entree.nom}`);
   try {
     const r = await recenser(entree);
@@ -291,6 +340,8 @@ for (const entree of liste) {
         `  ⚠ ${r.alternatives_homonymes.length} homonyme(s) : vérifie le choix (mbid à fixer dans artistes.json)`
       );
     console.log(`  albums : ${r.albums.length} sur ${r.albums_au_total}`);
+    for (const x of r.albums_introuvables || [])
+      console.log(`  ✗ introuvable : « ${x.titre} ». Sur MusicBrainz : ${x.proches.join(' ; ')}`);
     for (const al of r.albums) {
       console.log(
         `   ${al.annee || '????'} · ${al.titre} (${al.type}) · ${al.titres.length} titres · pochette ${al.pochette.existe === null ? '?' : al.pochette.existe ? 'oui' : 'non'}`

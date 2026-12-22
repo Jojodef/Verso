@@ -1,0 +1,614 @@
+{
+  "id": "damso",
+  "nom": "Damso",
+  "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
+  "type": "Person",
+  "pays": "BE",
+  "zone": "Belgium",
+  "debut": "1992-05-10",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "pop rap",
+    "trap"
+  ],
+  "bio": {
+    "texte": "Damso est un rappeur, chanteur, acteur et réalisateur congolais naturalisé belge, né le 10 mai 1992 à Kinshasa.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Damso",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Batterie Faible",
+      "mbid": "1fd02a81-aff7-4403-9eb4-d43c5e06639b",
+      "type": "Album",
+      "date": "2016-07-08",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "f8f8cd56-3836-470b-b711-d05d837a629e",
+        "date": "2016-07-08",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2016-07-08",
+          "pays": "XW",
+          "titres": 14,
+          "precision": "Preorder Édition Spéciale Fnac (inclus 2 titres bonus)"
+        },
+        {
+          "date": "2016-07-08",
+          "pays": "FR",
+          "titres": 12
+        },
+        {
+          "date": "2017-05-26",
+          "pays": "CA",
+          "titres": 11
+        },
+        {
+          "date": "2018-07-20",
+          "pays": "XW",
+          "titres": 11,
+          "precision": "2018 07 20 Digital Album Rerelease / 11 Tracks Minus Amnésie"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/1fd02a81-aff7-4403-9eb4-d43c5e06639b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/1fd02a81-aff7-4403-9eb4-d43c5e06639b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Périscope",
+          "duree": "2:31",
+          "duree_ms": 150666,
+          "mbid": "8eafe58f-b9f6-42ca-b7d4-30d5616cb7f9"
+        },
+        {
+          "n": 2,
+          "titre": "Débrouillard",
+          "duree": "4:03",
+          "duree_ms": 243413,
+          "mbid": "e8932eff-5947-4c78-9286-6f68671b4e5a"
+        },
+        {
+          "n": 3,
+          "titre": "Exutoire",
+          "duree": "3:24",
+          "duree_ms": 203600,
+          "mbid": "3551958f-5826-41b7-9f3d-4f3f29cb2d9b"
+        },
+        {
+          "n": 4,
+          "titre": "Quotidien de baisé",
+          "duree": "3:11",
+          "duree_ms": 190946,
+          "mbid": "92d14d44-c19e-47d3-aeff-03ee1909ff71"
+        },
+        {
+          "n": 5,
+          "titre": "Sombre",
+          "duree": "2:57",
+          "duree_ms": 176973,
+          "mbid": "f3a6deb8-78e0-48bf-804c-4a088564a739"
+        },
+        {
+          "n": 6,
+          "titre": "QuedelaVie",
+          "duree": "3:31",
+          "duree_ms": 210800,
+          "mbid": "1509ab32-9373-4df1-98e2-32b46a8e2107"
+        },
+        {
+          "n": 7,
+          "titre": "Amnésie",
+          "duree": "3:34",
+          "duree_ms": 213653,
+          "mbid": "43ea4792-416f-48f2-920b-1acef2b6913d"
+        },
+        {
+          "n": 8,
+          "titre": "Graine de sablier",
+          "duree": "3:18",
+          "duree_ms": 197613,
+          "mbid": "82055deb-8b6f-40ce-be77-b965f03c37d8"
+        },
+        {
+          "n": 9,
+          "titre": "Beautiful",
+          "duree": "3:42",
+          "duree_ms": 221613,
+          "mbid": "363dbebc-e7f4-4c10-89be-d403b4203900"
+        },
+        {
+          "n": 10,
+          "titre": "BruxellesVie",
+          "duree": "3:22",
+          "duree_ms": 202240,
+          "mbid": "10898c93-cd2a-4234-8007-641d7425ffe7"
+        },
+        {
+          "n": 11,
+          "titre": "Autotune",
+          "duree": "4:54",
+          "duree_ms": 293640,
+          "mbid": "df0f99cc-ebf0-4afb-97a5-5a7d29416e90"
+        },
+        {
+          "n": 12,
+          "titre": "Monde",
+          "duree": "3:39",
+          "duree_ms": 218933,
+          "mbid": "da93cc79-7397-4e75-ae36-8bef7c992e64"
+        }
+      ]
+    },
+    {
+      "titre": "Ipséité",
+      "mbid": "b61b58cb-2bf3-4363-bdb1-e2afb19f5287",
+      "type": "Album",
+      "date": "2017-04-28",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "da9f5cce-bb69-4cd6-8edf-f2f8607dca30",
+        "date": "2017-04-28",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-04-28",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2017",
+          "pays": "XE",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b61b58cb-2bf3-4363-bdb1-e2afb19f5287/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b61b58cb-2bf3-4363-bdb1-e2afb19f5287/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Α. Nwaar Is The New Black",
+          "duree": "2:04",
+          "duree_ms": 123547,
+          "mbid": "8aa3a982-1408-4794-856d-28dfddea3fee"
+        },
+        {
+          "n": 2,
+          "titre": "B. #QuedusaalVie",
+          "duree": "4:05",
+          "duree_ms": 244573,
+          "mbid": "7d520930-8c30-4c1f-a87d-f83979e39762"
+        },
+        {
+          "n": 3,
+          "titre": "Γ. Mosaïque solitaire",
+          "duree": "5:06",
+          "duree_ms": 305507,
+          "mbid": "0b857fdf-866b-4fb9-9de0-4a8b9cacdd97"
+        },
+        {
+          "n": 4,
+          "titre": "Δ. Dieu ne ment jamais",
+          "duree": "3:19",
+          "duree_ms": 199347,
+          "mbid": "273af42e-6735-4e20-b827-6be986344248"
+        },
+        {
+          "n": 5,
+          "titre": "Ε. Signaler",
+          "duree": "3:22",
+          "duree_ms": 201893,
+          "mbid": "a1cb377d-f11b-45b3-a9b9-260bf42823d6"
+        },
+        {
+          "n": 6,
+          "titre": "Ζ. Kietu",
+          "duree": "3:52",
+          "duree_ms": 232200,
+          "mbid": "f6d2986b-3494-4e4d-a787-1e478e723adc"
+        },
+        {
+          "n": 7,
+          "titre": "Η. Gova",
+          "duree": "3:17",
+          "duree_ms": 197240,
+          "mbid": "2b64f8f5-541c-488c-938b-9678a3170754"
+        },
+        {
+          "n": 8,
+          "titre": "Θ. Macarena",
+          "duree": "3:27",
+          "duree_ms": 206840,
+          "mbid": "f850c77a-add0-4a46-ace6-1e3380051337"
+        },
+        {
+          "n": 9,
+          "titre": "Ι. Peur d’être père",
+          "duree": "3:25",
+          "duree_ms": 204907,
+          "mbid": "e3805f49-8609-43df-a232-883db677afd6"
+        },
+        {
+          "n": 10,
+          "titre": "Κ. Kin la belle",
+          "duree": "3:21",
+          "duree_ms": 200867,
+          "mbid": "367adc56-2ab3-4343-b2ba-49eed90ff8cc"
+        },
+        {
+          "n": 11,
+          "titre": "Λ. Lové",
+          "duree": "3:30",
+          "duree_ms": 209560,
+          "mbid": "49f4a549-ee06-4de6-bfe4-777a441848aa"
+        },
+        {
+          "n": 12,
+          "titre": "Μ. Noob Saibot",
+          "duree": "3:22",
+          "duree_ms": 202187,
+          "mbid": "c764d9ac-ed48-475f-90b2-ef3d68b6f657"
+        },
+        {
+          "n": 13,
+          "titre": "N. J Respect R",
+          "duree": "3:37",
+          "duree_ms": 217320,
+          "mbid": "0e40e57b-192b-43d3-a573-eaa1aa580386"
+        },
+        {
+          "n": 14,
+          "titre": "Ξ. Une âme pour deux",
+          "duree": "3:00",
+          "duree_ms": 239653,
+          "mbid": "ab381411-fd08-4e64-af04-f3a7e47e2273"
+        }
+      ]
+    },
+    {
+      "titre": "Lithopédion",
+      "mbid": "c8aea4a2-4d94-41be-968c-2dd3e4affcbf",
+      "type": "Album",
+      "date": "2018-06-15",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "023095ff-12fa-495a-b3e7-2d97a182e6bb",
+        "date": "2018-06-15",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2018-06-15",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2018-06-15",
+          "pays": null,
+          "titres": 18
+        },
+        {
+          "date": "2018-06-15",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c8aea4a2-4d94-41be-968c-2dd3e4affcbf/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c8aea4a2-4d94-41be-968c-2dd3e4affcbf/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Introduction (Damso / Lithopédion)",
+          "duree": "1:51",
+          "duree_ms": 110506,
+          "mbid": "822fdce8-5e2b-4003-ba19-eb5eb4e522b5"
+        },
+        {
+          "n": 2,
+          "titre": "Festival de rêves",
+          "duree": "3:26",
+          "duree_ms": 205640,
+          "mbid": "0377c464-655e-488a-a6cb-7a82ed0981bf"
+        },
+        {
+          "n": 3,
+          "titre": "Baltringue",
+          "duree": "4:48",
+          "duree_ms": 288160,
+          "mbid": "b7bd05e5-55d3-488f-991e-2f4037661da6"
+        },
+        {
+          "n": 4,
+          "titre": "Julien",
+          "duree": "3:22",
+          "duree_ms": 202387,
+          "mbid": "57f6575c-5783-49b4-8a43-8026a8cbf723"
+        },
+        {
+          "n": 5,
+          "titre": "Silence",
+          "duree": "2:08",
+          "duree_ms": 127653,
+          "mbid": "c9fdcf05-d606-42ce-a202-32d98c828d45"
+        },
+        {
+          "n": 6,
+          "titre": "Feu de bois",
+          "duree": "3:03",
+          "duree_ms": 183307,
+          "mbid": "7855dcd7-345f-4f04-9ab4-22b2757e5c33"
+        },
+        {
+          "n": 7,
+          "titre": "Même Issue",
+          "duree": "3:16",
+          "duree_ms": 196173,
+          "mbid": "36aac0ec-4a95-4733-97a7-00b1f91e2412"
+        },
+        {
+          "n": 8,
+          "titre": "Smog",
+          "duree": "2:48",
+          "duree_ms": 168093,
+          "mbid": "48f0d889-cf43-4f3e-b043-194a2bd6f546"
+        },
+        {
+          "n": 9,
+          "titre": "60 Années",
+          "duree": "2:59",
+          "duree_ms": 178880,
+          "mbid": "d720c2d0-b2c3-43c0-913b-a27c992b3ed1"
+        },
+        {
+          "n": 10,
+          "titre": "Aux paradis",
+          "duree": "2:49",
+          "duree_ms": 168987,
+          "mbid": "28390b60-8f0d-4cfd-944e-024d141f4e78"
+        },
+        {
+          "n": 11,
+          "titre": "Dix Leurres",
+          "duree": "3:25",
+          "duree_ms": 205360,
+          "mbid": "019cecce-2897-465d-b9d6-8a4f47565424"
+        },
+        {
+          "n": 12,
+          "titre": "Nmi",
+          "duree": "2:38",
+          "duree_ms": 157880,
+          "mbid": "9a5764bf-294f-48a8-a72b-cfca8ab5d4e4"
+        },
+        {
+          "n": 13,
+          "titre": "Perplexe",
+          "duree": "3:41",
+          "duree_ms": 220827,
+          "mbid": "e1ecef00-fc41-4c6e-a81d-cc28fabf5f65"
+        },
+        {
+          "n": 14,
+          "titre": "Tard la Night",
+          "duree": "2:36",
+          "duree_ms": 156467,
+          "mbid": "5ecd62f6-ff98-4763-b269-2b9736721615"
+        },
+        {
+          "n": 15,
+          "titre": "Noir meilleur",
+          "duree": "3:25",
+          "duree_ms": 204827,
+          "mbid": "ed58d0ce-1092-4c68-9508-9d3ecb704b70"
+        },
+        {
+          "n": 16,
+          "titre": "William",
+          "duree": "1:35",
+          "duree_ms": 95160,
+          "mbid": "49c20708-ca5d-4670-8036-e56c8457bf5f"
+        },
+        {
+          "n": 17,
+          "titre": "Ipséité",
+          "duree": "3:28",
+          "duree_ms": 208358,
+          "mbid": "62e43dca-38f1-4c75-a302-1ae589598d83"
+        },
+        {
+          "n": 18,
+          "titre": "Humain",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "3f012a50-fd40-4e54-ab2b-3170c6db08e6"
+        }
+      ]
+    },
+    {
+      "titre": "QALF",
+      "mbid": "78589cd8-f8c5-4364-943b-00258f7a54f4",
+      "type": "Album",
+      "date": "2020-09-17",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "03034051-86eb-430b-8316-60f8f4cf276b",
+        "date": "2020-09-17",
+        "pays": "AL"
+      },
+      "editions": [
+        {
+          "date": "2020-09-17",
+          "pays": "AL",
+          "titres": 14
+        },
+        {
+          "date": "2020-09-17",
+          "pays": "XW",
+          "titres": 14
+        },
+        {
+          "date": "2020-09-18",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2020",
+          "pays": "XE",
+          "titres": 16
+        },
+        {
+          "date": "2021-04-28",
+          "pays": "XW",
+          "titres": 25
+        },
+        {
+          "date": "2021-12-01",
+          "pays": "FR",
+          "titres": 27
+        },
+        {
+          "date": "2023-11-05",
+          "pays": "XW",
+          "titres": 30
+        },
+        {
+          "date": "2023-11-06",
+          "pays": "XW",
+          "titres": 30
+        },
+        {
+          "date": "2023-11-06",
+          "pays": "XW",
+          "titres": 30
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/78589cd8-f8c5-4364-943b-00258f7a54f4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/78589cd8-f8c5-4364-943b-00258f7a54f4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "MEVTR",
+          "duree": "2:45",
+          "duree_ms": 165293,
+          "mbid": "febf704c-4edc-4886-a087-205830c218d2"
+        },
+        {
+          "n": 2,
+          "titre": "LIFE LIFE",
+          "duree": "2:41",
+          "duree_ms": 160666,
+          "mbid": "e5adce11-de9c-4ed3-8c6a-eef7d2eacc6c"
+        },
+        {
+          "n": 3,
+          "titre": "DEUX TOILES DE MER",
+          "duree": "5:16",
+          "duree_ms": 315640,
+          "mbid": "d129c4ed-9aef-4c7a-9e38-1a92078e8d54"
+        },
+        {
+          "n": 4,
+          "titre": "SENTIMENTAL",
+          "duree": "3:27",
+          "duree_ms": 206720,
+          "mbid": "f63a5a5b-3124-44ba-a011-53a51108a279"
+        },
+        {
+          "n": 5,
+          "titre": "THEVIE RADIO (Interlude)",
+          "duree": "1:01",
+          "duree_ms": 60693,
+          "mbid": "619acf07-c1e2-4f37-8c45-b59af809cc4d"
+        },
+        {
+          "n": 6,
+          "titre": "BXL ZOO",
+          "duree": "3:21",
+          "duree_ms": 201333,
+          "mbid": "f0b291de-0508-49fc-91f2-91c41c8acd08"
+        },
+        {
+          "n": 7,
+          "titre": "CŒUR EN MIETTES",
+          "duree": "3:28",
+          "duree_ms": 208040,
+          "mbid": "cd4bb1b5-cfc2-4383-a63f-da8116b00c27"
+        },
+        {
+          "n": 8,
+          "titre": "POUR L’ARGENT",
+          "duree": "2:19",
+          "duree_ms": 138813,
+          "mbid": "155e6522-5d9d-408b-8d8e-6e285d76e542"
+        },
+        {
+          "n": 9,
+          "titre": "BPM",
+          "duree": "3:03",
+          "duree_ms": 182533,
+          "mbid": "8742e8d0-c801-417d-af25-ac24fc1bcf14"
+        },
+        {
+          "n": 10,
+          "titre": "D’JA ROULÉ",
+          "duree": "3:03",
+          "duree_ms": 183266,
+          "mbid": "c0e93f7a-2c01-40b7-9506-2d1a65a0ccb8"
+        },
+        {
+          "n": 11,
+          "titre": "911",
+          "duree": "2:52",
+          "duree_ms": 172293,
+          "mbid": "792b54ff-a231-41fe-92c3-add0aad83e4b"
+        },
+        {
+          "n": 12,
+          "titre": "FAIS ÇA BIEN",
+          "duree": "3:22",
+          "duree_ms": 202360,
+          "mbid": "918f8ae7-d8f1-4953-94b3-f85b3bea8981"
+        },
+        {
+          "n": 13,
+          "titre": "ROSE MARTHE’S LOVE",
+          "duree": "3:11",
+          "duree_ms": 191426,
+          "mbid": "e9100f1c-ca12-44e6-95fe-2d97289b9c35"
+        },
+        {
+          "n": 14,
+          "titre": "INTRO",
+          "duree": "5:16",
+          "duree_ms": 316440,
+          "mbid": "a28a304b-3d31-488b-ac0e-47f93460899a"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:39:47.477Z"
+}

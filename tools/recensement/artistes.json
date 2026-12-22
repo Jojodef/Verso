@@ -1,1 +1,145 @@
-[{ "nom": "Oxmo Puccino" }, { "nom": "IAM" }, { "nom": "Kery James" }]
+[
+  {
+    "nom": "Oxmo Puccino"
+  },
+  {
+    "nom": "IAM"
+  },
+  {
+    "nom": "Kery James"
+  },
+  {
+    "nom": "Booba",
+    "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62",
+    "albums": [
+      "Temps mort",
+      "Panthéon",
+      "Ouest Side",
+      {
+        "titre": "Lunatic",
+        "edition": "e866e1b5-dfed-3ceb-acac-e263ef82cb27"
+      },
+      "Futur",
+      "Nero Nemesis",
+      "Trône"
+    ]
+  },
+  {
+    "nom": "Ninho",
+    "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
+    "albums": [
+      {
+        "titre": "M.I.L.S.",
+        "edition": "1db69779-ecdb-4465-9f20-1195ac1bf635"
+      },
+      "Comme prévu",
+      "M.I.L.S 2.0",
+      "Destin",
+      "Jefe",
+      {
+        "titre": "NI",
+        "edition": "e6495e9b-6f56-4d6e-901f-434c34a00712"
+      }
+    ]
+  },
+  {
+    "nom": "Damso",
+    "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
+    "albums": [
+      {
+        "titre": "Batterie faible",
+        "edition": "f8f8cd56-3836-470b-b711-d05d837a629e"
+      },
+      "Ipséité",
+      "Lithopédion",
+      "QALF"
+    ]
+  },
+  {
+    "nom": "PNL",
+    "mbid": "da04991d-8e8a-43be-9892-1e6342a77410",
+    "albums": ["Que la famille", "Le Monde Chico", "Dans la légende", "Deux frères"]
+  },
+  {
+    "nom": "Orelsan",
+    "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
+    "albums": [
+      {
+        "titre": "Perdu d’avance",
+        "edition": "ac49aeaf-8c24-4a4c-85ca-85ceae6b1708"
+      },
+      "Le Chant des sirènes",
+      "La fête est finie",
+      "Civilisation"
+    ]
+  },
+  {
+    "nom": "Suprême NTM",
+    "mbid": "0135e5ec-4ffd-46e5-9c3c-566b3df46a8d",
+    "albums": ["Authentik", "1993… J’appuie sur la gâchette", "Paris sous les bombes", "Suprême NTM"]
+  },
+  {
+    "nom": "Lacrim",
+    "mbid": "10df38da-1292-4881-bd96-c6dfead3934b",
+    "albums": ["Corleone", "R.I.P.R.O, Volume 1", "Force & Honneur", "Lacrim"]
+  },
+  {
+    "nom": "Nekfeu",
+    "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a",
+    "albums": ["Feu", "Cyborg", "Les Étoiles vagabondes"]
+  },
+  {
+    "nom": "Rohff",
+    "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823",
+    "albums": [
+      "La Vie avant la mort",
+      "La Fierté des nôtres",
+      {
+        "titre": "Le Code de l’horreur",
+        "edition": "eb25cab2-0221-4c5e-900c-cd76269a1787"
+      }
+    ]
+  },
+  {
+    "nom": "SCH",
+    "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8",
+    "albums": [
+      "A7",
+      "JVLIVS",
+      {
+        "titre": "JVLIVS II",
+        "edition": "8539f6c5-df46-49f0-aba5-417f34a23c34"
+      }
+    ]
+  },
+  {
+    "nom": "MC Solaar",
+    "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b",
+    "albums": ["Qui sème le vent récolte le tempo", "Prose combat"]
+  },
+  {
+    "nom": "Fonky Family",
+    "mbid": "dfbc2d9e-d1c0-442b-970f-af28bb597537",
+    "albums": ["Si Dieu veut…", "Art de rue"]
+  },
+  {
+    "nom": "Vald",
+    "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
+    "albums": ["Agartha", "Xeu"]
+  },
+  {
+    "nom": "Jul",
+    "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
+    "albums": ["My World", "L’Ovni"]
+  },
+  {
+    "nom": "Lunatic",
+    "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9",
+    "albums": ["Mauvais Œil"]
+  },
+  {
+    "nom": "Kaaris",
+    "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
+    "albums": ["Or noir"]
+  }
+]

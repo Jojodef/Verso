@@ -1,0 +1,328 @@
+{
+  "id": "vald",
+  "nom": "Vald",
+  "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1992-07-15",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "comedy hip hop",
+    "experimental hip hop",
+    "frapcore"
+  ],
+  "bio": {
+    "texte": "Vald, de son vrai nom Valentin Le Du, né le 15 juillet 1992 à Aulnay-sous-Bois, en Seine-Saint-Denis, est un rappeur et chanteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Vald",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Agartha",
+      "mbid": "95939f17-344f-4377-a978-e0218063caa5",
+      "type": "Album",
+      "date": "2017-01-20",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "3bea859c-2e03-419f-a3c2-35322ca2c341",
+        "date": "2017-01-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-01-20",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2017-01-20",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/95939f17-344f-4377-a978-e0218063caa5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/95939f17-344f-4377-a978-e0218063caa5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Acacia",
+          "duree": "4:17",
+          "duree_ms": 256760,
+          "mbid": "f056d724-b45c-4c7a-a529-59f34f269b13"
+        },
+        {
+          "n": 2,
+          "titre": "Megadose",
+          "duree": "3:46",
+          "duree_ms": 226413,
+          "mbid": "bf47feea-1967-410b-b909-b530841e2523"
+        },
+        {
+          "n": 3,
+          "titre": "Si j’arrêtais",
+          "duree": "3:58",
+          "duree_ms": 238080,
+          "mbid": "0a8f4418-b4ad-4814-8939-fc66440a0e50"
+        },
+        {
+          "n": 4,
+          "titre": "Je t’aime",
+          "duree": "4:29",
+          "duree_ms": 268707,
+          "mbid": "ee5aa7db-80f4-4115-a7cc-16c656905b0a"
+        },
+        {
+          "n": 5,
+          "titre": "Totem",
+          "duree": "2:34",
+          "duree_ms": 154440,
+          "mbid": "bebf9ff2-09f5-4d24-93a2-479b78242354"
+        },
+        {
+          "n": 6,
+          "titre": "L.D.S",
+          "duree": "3:52",
+          "duree_ms": 232200,
+          "mbid": "3660a107-1398-4d24-bfed-e9becf83dc9f"
+        },
+        {
+          "n": 7,
+          "titre": "Ma meilleure amie",
+          "duree": "3:21",
+          "duree_ms": 200787,
+          "mbid": "198ed7cc-5fdc-48ef-87d3-b5bacd3a3945"
+        },
+        {
+          "n": 8,
+          "titre": "Neo",
+          "duree": "3:49",
+          "duree_ms": 228867,
+          "mbid": "e995f881-a7a0-4c71-8091-f1348a34bcbc"
+        },
+        {
+          "n": 9,
+          "titre": "Lezarman",
+          "duree": "3:16",
+          "duree_ms": 196453,
+          "mbid": "269e5968-f77c-4be3-b304-34726fef6f7a"
+        },
+        {
+          "n": 10,
+          "titre": "Blanc",
+          "duree": "3:26",
+          "duree_ms": 206080,
+          "mbid": "cee993f3-f10d-4552-a19a-9cbce8006669"
+        },
+        {
+          "n": 11,
+          "titre": "Eurotrap",
+          "duree": "4:55",
+          "duree_ms": 294747,
+          "mbid": "d0e8240a-6a35-4d8e-85a3-37d7502f9a56"
+        },
+        {
+          "n": 12,
+          "titre": "Petite chatte",
+          "duree": "4:31",
+          "duree_ms": 270653,
+          "mbid": "8fc4995b-b7a1-495a-986e-ad3dc45b2882"
+        },
+        {
+          "n": 13,
+          "titre": "Vitrine",
+          "duree": "4:31",
+          "duree_ms": 270840,
+          "mbid": "6f2247d8-73cb-4a40-a896-606109c346bb"
+        },
+        {
+          "n": 14,
+          "titre": "Strip",
+          "duree": "3:49",
+          "duree_ms": 228533,
+          "mbid": "bb6d59c9-65ac-4de3-bcc6-d686c5af96b0"
+        },
+        {
+          "n": 15,
+          "titre": "Kid Cudi",
+          "duree": "4:31",
+          "duree_ms": 271280,
+          "mbid": "1ee135cf-3380-4d66-ba33-38f2ae29bbd9"
+        },
+        {
+          "n": 16,
+          "titre": "Libellule",
+          "duree": "4:20",
+          "duree_ms": 260253,
+          "mbid": "d657c364-f085-4b1f-8821-566cd6a7cc07"
+        },
+        {
+          "n": 17,
+          "titre": "Dernier verre",
+          "duree": "4:04",
+          "duree_ms": 243680,
+          "mbid": "26d6940a-5d1d-4c39-b6e0-4f0ee7bf5168"
+        }
+      ]
+    },
+    {
+      "titre": "XEU",
+      "mbid": "8dc57f90-a904-4dfd-8069-8cd51669f19e",
+      "type": "Album",
+      "date": "2018-02-02",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "a5a8a173-ebd3-4fff-987a-eac0c81978e8",
+        "date": "2018-02-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-02-02",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8dc57f90-a904-4dfd-8069-8cd51669f19e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8dc57f90-a904-4dfd-8069-8cd51669f19e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Primitif",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "367c1674-9e88-4f83-8401-401886c04066"
+        },
+        {
+          "n": 2,
+          "titre": "Seum",
+          "duree": "3:55",
+          "duree_ms": 235000,
+          "mbid": "7fd549a5-5491-4cd8-a790-f0a0682af76c"
+        },
+        {
+          "n": 3,
+          "titre": "DQTP",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "85051583-10c7-42e1-91cc-66a438df2bab"
+        },
+        {
+          "n": 4,
+          "titre": "Possédé",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "c8674abd-991e-4fdc-ab8e-e55b04606e87"
+        },
+        {
+          "n": 5,
+          "titre": "Chépakichui",
+          "duree": "4:03",
+          "duree_ms": 243000,
+          "mbid": "513a5fab-5ddd-43e1-8806-2495d3366df1"
+        },
+        {
+          "n": 6,
+          "titre": "Résidus",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "341e5ac3-92c2-441f-89d7-e9dd333a9344"
+        },
+        {
+          "n": 7,
+          "titre": "J’entertain",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "7b081201-0fea-41ed-a5f2-65fa9fcee34e"
+        },
+        {
+          "n": 8,
+          "titre": "Rituel",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "17b60061-e7c1-451c-98ec-dd07dda7dab4"
+        },
+        {
+          "n": 9,
+          "titre": "Désaccordé",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "7c4130fa-b0bf-4201-b245-20afc0701b9a"
+        },
+        {
+          "n": 10,
+          "titre": "Gris",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "f18c81ac-926c-4aad-866c-ef0183ea1ed2"
+        },
+        {
+          "n": 11,
+          "titre": "Réflexions basses",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "f199a53d-22d6-4157-8a4c-78a5a52e49de"
+        },
+        {
+          "n": 12,
+          "titre": "Offshore",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "41346744-9eeb-44b2-b872-b2a10ac0f243"
+        },
+        {
+          "n": 13,
+          "titre": "Ne me déteste pas",
+          "duree": "0:58",
+          "duree_ms": 58000,
+          "mbid": "4927eda8-3e7e-46d3-8193-d396efcdb889"
+        },
+        {
+          "n": 14,
+          "titre": "Rockin Chair",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "6fd80de5-1f7b-421a-873f-784fe42c8a7a"
+        },
+        {
+          "n": 15,
+          "titre": "Dragon",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "2b59c3b9-472f-4322-9b8b-8eb69bb847e2"
+        },
+        {
+          "n": 16,
+          "titre": "Deviens génial",
+          "duree": "4:20",
+          "duree_ms": 260000,
+          "mbid": "52655513-9c90-4241-b26d-6be45023359d"
+        },
+        {
+          "n": 17,
+          "titre": "Trophée",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "374a1502-c491-4d14-ab06-f9900f81ab7c"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 13,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:37:40.208Z"
+}

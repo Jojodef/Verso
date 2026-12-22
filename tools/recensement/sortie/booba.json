@@ -1,0 +1,999 @@
+{
+  "id": "booba",
+  "nom": "Booba",
+  "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1976-12-09",
+  "fin": null,
+  "genres": [
+    "gangsta rap",
+    "hip hop",
+    "pop rap"
+  ],
+  "bio": {
+    "texte": "Booba, nom d’artiste d’Élie Yaffa, né le 9 décembre 1976 à Sèvres (Hauts-de-Seine), est un rappeur, chanteur, entrepreneur et acteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Booba",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Temps mort",
+      "mbid": "1bd0767d-756b-3023-bf84-ca475fea487a",
+      "type": "Album",
+      "date": "2002-01-22",
+      "annee": 2002,
+      "edition_utilisee": {
+        "mbid": "415f1400-f830-4a08-a03a-2f8cf2418371",
+        "date": "2002-01-22",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2002-01-22",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2002-11-15",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/1bd0767d-756b-3023-bf84-ca475fea487a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/1bd0767d-756b-3023-bf84-ca475fea487a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Temps mort",
+          "duree": "2:26",
+          "duree_ms": 145626,
+          "mbid": "42cf52ee-73f7-481a-9d9e-623bb05da129"
+        },
+        {
+          "n": 2,
+          "titre": "Independants",
+          "duree": "3:55",
+          "duree_ms": 234813,
+          "mbid": "e1eeaef4-77b5-4fba-8b04-6ec18f7ba5aa"
+        },
+        {
+          "n": 3,
+          "titre": "Écoute bien",
+          "duree": "4:35",
+          "duree_ms": 274640,
+          "mbid": "6b154fa7-6149-4522-a93a-bbdddac571a8"
+        },
+        {
+          "n": 4,
+          "titre": "Ma définition",
+          "duree": "3:38",
+          "duree_ms": 218293,
+          "mbid": "95cdfa56-9fca-4ebf-98c3-a709c1594dc3"
+        },
+        {
+          "n": 5,
+          "titre": "Jusqu’ici tout va bien",
+          "duree": "4:50",
+          "duree_ms": 289573,
+          "mbid": "e18056ed-c305-4088-bdab-f76da084edf5"
+        },
+        {
+          "n": 6,
+          "titre": "Repose en paix",
+          "duree": "2:54",
+          "duree_ms": 173760,
+          "mbid": "fc6ea586-6f66-4961-ab8a-cc97ffe6329b"
+        },
+        {
+          "n": 7,
+          "titre": "Le Bitume avec une plume",
+          "duree": "4:44",
+          "duree_ms": 284213,
+          "mbid": "b589c112-eec7-4193-a018-5d974e65bef3"
+        },
+        {
+          "n": 8,
+          "titre": "Animals",
+          "duree": "4:33",
+          "duree_ms": 273320,
+          "mbid": "48cda195-d472-4e72-a6f6-bae165d6ddf0"
+        },
+        {
+          "n": 9,
+          "titre": "Sans ratures",
+          "duree": "6:41",
+          "duree_ms": 401293,
+          "mbid": "83ffa615-de52-436e-a86e-f9611f8b48ce"
+        },
+        {
+          "n": 10,
+          "titre": "100-8 zoo",
+          "duree": "4:35",
+          "duree_ms": 275466,
+          "mbid": "2ed8ab87-5ad5-4755-8326-3f6e51eeacd9"
+        },
+        {
+          "n": 11,
+          "titre": "On m’a dit",
+          "duree": "4:17",
+          "duree_ms": 256933,
+          "mbid": "b1d3d15d-abf2-42e5-8ea8-cdc1ef660ab2"
+        },
+        {
+          "n": 12,
+          "titre": "Nouvelle école",
+          "duree": "4:17",
+          "duree_ms": 256800,
+          "mbid": "42de0808-b7e4-45cc-9347-84aa3a787f5b"
+        },
+        {
+          "n": 13,
+          "titre": "De mauvaise augure",
+          "duree": "3:37",
+          "duree_ms": 216746,
+          "mbid": "b24541f7-1e5f-4d89-bbd4-e10affb077a3"
+        },
+        {
+          "n": 14,
+          "titre": "Strass et paillettes",
+          "duree": "4:49",
+          "duree_ms": 288520,
+          "mbid": "32caf16e-af2c-4b72-a4d1-77b8b6783c16"
+        }
+      ]
+    },
+    {
+      "titre": "Panthéon",
+      "mbid": "a47efde0-ca84-34ee-8ac8-65b475166ade",
+      "type": "Album",
+      "date": "2004",
+      "annee": 2004,
+      "edition_utilisee": {
+        "mbid": "067d878d-5f25-4cce-8979-428fceed196b",
+        "date": "2004",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2004",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2004",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2004",
+          "pays": "FR",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a47efde0-ca84-34ee-8ac8-65b475166ade/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a47efde0-ca84-34ee-8ac8-65b475166ade/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Tallac",
+          "duree": "4:05",
+          "duree_ms": 244600,
+          "mbid": "321b6345-fefd-4f62-8e85-054ed80aa49f"
+        },
+        {
+          "n": 2,
+          "titre": "Le mal par le mal",
+          "duree": "2:09",
+          "duree_ms": 129306,
+          "mbid": "aa24b0ce-b789-4e2e-9c34-20654c5e9803"
+        },
+        {
+          "n": 3,
+          "titre": "Commis d’office",
+          "duree": "5:09",
+          "duree_ms": 309106,
+          "mbid": "743d3d6c-95bd-4fb9-8083-7d69ea6ba8f7"
+        },
+        {
+          "n": 4,
+          "titre": "N°10",
+          "duree": "4:39",
+          "duree_ms": 278920,
+          "mbid": "6f5fad9d-6af8-4d57-8f3a-6adc8827fe83"
+        },
+        {
+          "n": 5,
+          "titre": "Hors-saison",
+          "duree": "4:43",
+          "duree_ms": 283133,
+          "mbid": "8e86c20e-2280-4bda-87a2-07653cdf4992"
+        },
+        {
+          "n": 6,
+          "titre": "R.A.P.",
+          "duree": "3:56",
+          "duree_ms": 236160,
+          "mbid": "1cef270c-5b48-4de6-8511-5718fa37e1cf"
+        },
+        {
+          "n": 7,
+          "titre": "Baby",
+          "duree": "4:31",
+          "duree_ms": 271453,
+          "mbid": "7498055c-d5de-4167-a628-e94af2d28877"
+        },
+        {
+          "n": 8,
+          "titre": "La Faucheuse",
+          "duree": "4:43",
+          "duree_ms": 282800,
+          "mbid": "028d28cb-59bf-4ced-8f10-01f154fbe1a9"
+        },
+        {
+          "n": 9,
+          "titre": "Mon son",
+          "duree": "2:50",
+          "duree_ms": 169853,
+          "mbid": "519b596f-69e6-4085-80a6-ab4ae2f4f844"
+        },
+        {
+          "n": 10,
+          "titre": "Alter ego",
+          "duree": "4:15",
+          "duree_ms": 254933,
+          "mbid": "1e32135b-5cfd-43ab-910d-64ca2c0e4a67"
+        },
+        {
+          "n": 11,
+          "titre": "Pazalaza pour sazamuser",
+          "duree": "2:45",
+          "duree_ms": 165333,
+          "mbid": "61fcb521-6c9a-44ee-b056-851deb5a1cfc"
+        },
+        {
+          "n": 12,
+          "titre": "Bâtiment C",
+          "duree": "3:43",
+          "duree_ms": 223400,
+          "mbid": "c8af1ce1-e738-429c-8b5d-8358b8bbc63a"
+        },
+        {
+          "n": 13,
+          "titre": "Avant de partir",
+          "duree": "5:24",
+          "duree_ms": 324000,
+          "mbid": "709268d6-0003-4e12-9fe7-789e3f45cc0c"
+        }
+      ]
+    },
+    {
+      "titre": "Ouest Side",
+      "mbid": "ae4cb316-65dd-3115-92ac-22a34af33bfe",
+      "type": "Album",
+      "date": "2006-02-13",
+      "annee": 2006,
+      "edition_utilisee": {
+        "mbid": "aeb7265f-a55a-4b28-8ff4-372f9ac6f6dc",
+        "date": "2006-02-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2006-02-13",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ae4cb316-65dd-3115-92ac-22a34af33bfe/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ae4cb316-65dd-3115-92ac-22a34af33bfe/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mauvais garçon",
+          "duree": "1:29",
+          "duree_ms": 89360,
+          "mbid": "b78747d2-0abd-4c3f-9271-debd5173fc13"
+        },
+        {
+          "n": 2,
+          "titre": "Garde la pêche",
+          "duree": "2:54",
+          "duree_ms": 173786,
+          "mbid": "3294bb9e-ef34-4dae-877f-e8f9c7244f14"
+        },
+        {
+          "n": 3,
+          "titre": "Le Duc de Boulogne",
+          "duree": "3:41",
+          "duree_ms": 220706,
+          "mbid": "da6e8e16-77cc-4a0a-bf46-65e217686860"
+        },
+        {
+          "n": 4,
+          "titre": "Boîte vocale",
+          "duree": "3:32",
+          "duree_ms": 211800,
+          "mbid": "9577bdc7-a6f5-482d-9d97-4ba4810659f7"
+        },
+        {
+          "n": 5,
+          "titre": "Boulbi",
+          "duree": "4:05",
+          "duree_ms": 245080,
+          "mbid": "7c83fd35-cef6-4dd7-bfc1-3f166c3cbf4d"
+        },
+        {
+          "n": 6,
+          "titre": "Ouest Side",
+          "duree": "3:42",
+          "duree_ms": 222120,
+          "mbid": "69453b1b-7a10-44e3-8a6e-874cf850e530"
+        },
+        {
+          "n": 7,
+          "titre": "92 Izi",
+          "duree": "5:05",
+          "duree_ms": 304746,
+          "mbid": "da720a2f-b457-484a-ac89-c4986bec57c2"
+        },
+        {
+          "n": 8,
+          "titre": "Ouais ouais",
+          "duree": "4:37",
+          "duree_ms": 276533,
+          "mbid": "091193c2-09f2-4fed-b1d7-b83a385c21b8"
+        },
+        {
+          "n": 9,
+          "titre": "Pittbull",
+          "duree": "3:52",
+          "duree_ms": 231760,
+          "mbid": "29d6a311-87c6-45c1-83db-255ef90e04c7"
+        },
+        {
+          "n": 10,
+          "titre": "Je me souviens",
+          "duree": "3:32",
+          "duree_ms": 212400,
+          "mbid": "dfe03e01-d8f0-43fe-8ce2-82f87022a55e"
+        },
+        {
+          "n": 11,
+          "titre": "Le Météore",
+          "duree": "3:46",
+          "duree_ms": 226133,
+          "mbid": "1bb84a3c-8b76-4504-95f7-c5bb53c7d8d3"
+        },
+        {
+          "n": 12,
+          "titre": "Au bout des rêves",
+          "duree": "4:27",
+          "duree_ms": 266893,
+          "mbid": "babb7fcf-6cf9-4f92-93e1-6f0a0670dec4"
+        },
+        {
+          "n": 13,
+          "titre": "Gun in Hand",
+          "duree": "4:44",
+          "duree_ms": 284466,
+          "mbid": "a9550a7a-55cb-4277-9b10-6dab3b8dc245"
+        },
+        {
+          "n": 14,
+          "titre": "Au fond d’la classe",
+          "duree": "3:58",
+          "duree_ms": 237946,
+          "mbid": "c81f8aff-f66f-4b11-9808-427eb165f46e"
+        },
+        {
+          "n": 15,
+          "titre": "Couleur ébène",
+          "duree": "3:42",
+          "duree_ms": 222266,
+          "mbid": "69256011-4e8d-4f3e-93a1-7676267cfa35"
+        },
+        {
+          "n": 16,
+          "titre": "Outro",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "252ab02f-640c-4670-911d-6e09788dface"
+        }
+      ]
+    },
+    {
+      "titre": "Lunatic",
+      "mbid": "1f422be0-4b9a-4984-adc5-3bef0ee8c100",
+      "type": "Album",
+      "date": "2010-11-22",
+      "annee": 2010,
+      "edition_utilisee": {
+        "mbid": "e866e1b5-dfed-3ceb-acac-e263ef82cb27",
+        "date": "2010-11-22",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2010-11-22",
+          "pays": "FR",
+          "titres": 19
+        },
+        {
+          "date": "2010-11-22",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2010-11-22",
+          "pays": "FR",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/1f422be0-4b9a-4984-adc5-3bef0ee8c100/front-250",
+        "url_500": "https://coverartarchive.org/release-group/1f422be0-4b9a-4984-adc5-3bef0ee8c100/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Les derniers seront les premiers",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "fc35b700-f076-499d-a3de-22b8669640b2"
+        },
+        {
+          "n": 2,
+          "titre": "Caesar Palace",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "6a5b48d9-aaa7-46fb-9c94-01d71a4cd694"
+        },
+        {
+          "n": 3,
+          "titre": "Jimmy deux fois",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "ee4649ae-fc1b-40ab-8a66-b064e3286ea8"
+        },
+        {
+          "n": 4,
+          "titre": "Ma couleur",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "4b04739d-2d94-4b16-836a-e3ac6130d0de"
+        },
+        {
+          "n": 5,
+          "titre": "Abracadabra",
+          "duree": "3:44",
+          "duree_ms": 224000,
+          "mbid": "cc8174c3-2dde-4dfb-a92e-18221c81c4d2"
+        },
+        {
+          "n": 6,
+          "titre": "Boss du Rap Game",
+          "duree": "4:45",
+          "duree_ms": 285000,
+          "mbid": "ade80631-b513-46f7-b4f3-84e3a3aabdf8"
+        },
+        {
+          "n": 7,
+          "titre": "Killer",
+          "duree": "4:57",
+          "duree_ms": 297000,
+          "mbid": "f78864ef-90c7-4e2e-82b1-92fa595dacf9"
+        },
+        {
+          "n": 8,
+          "titre": "Lunatic",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "c371c083-ea22-403c-81c5-0ac77bb01cf0"
+        },
+        {
+          "n": 9,
+          "titre": "Jour de paye",
+          "duree": "4:48",
+          "duree_ms": 288000,
+          "mbid": "98e9a63d-0eff-4736-a727-7ee8619ef056"
+        },
+        {
+          "n": 10,
+          "titre": "Si tu savais",
+          "duree": "4:18",
+          "duree_ms": 258000,
+          "mbid": "054faaa6-3609-465e-9878-93548f5c8a6a"
+        },
+        {
+          "n": 11,
+          "titre": "Comme une étoile",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "ef5975fe-2ef2-4a9e-acd4-c922687e9090"
+        },
+        {
+          "n": 12,
+          "titre": "Paradis",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "dedb44aa-f7a6-4788-a8fd-47d741ac2108"
+        },
+        {
+          "n": 13,
+          "titre": "45 Scientific",
+          "duree": "4:21",
+          "duree_ms": 261000,
+          "mbid": "65a5bba2-a84a-4dc1-9b65-47285aca266c"
+        },
+        {
+          "n": 14,
+          "titre": "Top niveau",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "a64f7d91-4042-4543-8e8d-d9144d1fc654"
+        },
+        {
+          "n": 15,
+          "titre": "Réel",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "094af7db-fdab-48cd-be30-52b40530844d"
+        },
+        {
+          "n": 16,
+          "titre": "Me-ca",
+          "duree": "4:35",
+          "duree_ms": 275000,
+          "mbid": "d657711d-ef1e-4fe7-89e2-d8dce2c1c6e4"
+        },
+        {
+          "n": 17,
+          "titre": "Saddam Hauts-de-Seine",
+          "duree": "4:24",
+          "duree_ms": 264000,
+          "mbid": "7f448c63-cd43-40c9-b8e3-a9ccd77d36d8"
+        },
+        {
+          "n": 18,
+          "titre": "Fast Life",
+          "duree": "4:54",
+          "duree_ms": 294000,
+          "mbid": "22314c78-b44d-4592-8a34-9c99080048e0"
+        }
+      ]
+    },
+    {
+      "titre": "Futur",
+      "mbid": "aafdf79f-6955-4d93-a989-76627d8adbfb",
+      "type": "Album",
+      "date": "2012-11-26",
+      "annee": 2012,
+      "edition_utilisee": {
+        "mbid": "e12dd44c-c2ae-479a-84d7-fe308491c33e",
+        "date": "2012-11-26",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2012-11-26",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2013-11-25",
+          "pays": null,
+          "titres": 9
+        },
+        {
+          "date": "2013-11-25",
+          "pays": "FR",
+          "titres": 25
+        },
+        {
+          "date": "2013-11-25",
+          "pays": "XW",
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/aafdf79f-6955-4d93-a989-76627d8adbfb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/aafdf79f-6955-4d93-a989-76627d8adbfb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "G5 (Intro)",
+          "duree": "1:34",
+          "duree_ms": 94000,
+          "mbid": "d1c685bf-0991-4b4d-8550-5dd197562782"
+        },
+        {
+          "n": 2,
+          "titre": "Maki Sall Music",
+          "duree": "4:55",
+          "duree_ms": 295000,
+          "mbid": "05c0b06c-608f-4991-bf5b-ef2907e9036f"
+        },
+        {
+          "n": 3,
+          "titre": "Wesh Morray",
+          "duree": "4:15",
+          "duree_ms": 255000,
+          "mbid": "94bcefeb-ccef-4b11-8121-cd7ab87143c9"
+        },
+        {
+          "n": 4,
+          "titre": "Tombé pour elle",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "ccae946a-206f-4d55-8961-1335f8eb858c"
+        },
+        {
+          "n": 5,
+          "titre": "C’est la vie",
+          "duree": "4:27",
+          "duree_ms": 267000,
+          "mbid": "8f924ced-0812-4949-a6e9-defeff0de887"
+        },
+        {
+          "n": 6,
+          "titre": "Pirates",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "9a478cbb-8f0d-468c-929c-eb62c166c578"
+        },
+        {
+          "n": 7,
+          "titre": "Caramel",
+          "duree": "4:20",
+          "duree_ms": 260000,
+          "mbid": "ca4efd90-ecc4-438f-a68f-756b4b989943"
+        },
+        {
+          "n": 8,
+          "titre": "Kalash",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "933140cd-3efb-4bae-8d50-b7e0edb0ebbb"
+        },
+        {
+          "n": 9,
+          "titre": "1.8.7",
+          "duree": "4:30",
+          "duree_ms": 270000,
+          "mbid": "706f5f05-0769-4d71-b640-86a8d9802006"
+        },
+        {
+          "n": 10,
+          "titre": "O.G.",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "911114e4-3717-4e44-a5c6-a721b8a3c006"
+        },
+        {
+          "n": 11,
+          "titre": "Jimmy",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "94acb622-c0a6-41e5-9c5b-26e01b611e97"
+        },
+        {
+          "n": 12,
+          "titre": "Maître Yoda",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "9754a977-e734-407c-b7e1-c8f25e8048a2"
+        },
+        {
+          "n": 13,
+          "titre": "Rolex",
+          "duree": "4:19",
+          "duree_ms": 259000,
+          "mbid": "6b6fcddf-7796-4333-9061-9a65cc54463e"
+        },
+        {
+          "n": 14,
+          "titre": "Tout c’que j’ai",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "0afd9d88-202b-4ee4-988a-56de7c0169c2"
+        },
+        {
+          "n": 15,
+          "titre": "2PAC",
+          "duree": "4:01",
+          "duree_ms": 241000,
+          "mbid": "2fa1a7be-249f-4168-990d-fd75b6b4f7b8"
+        },
+        {
+          "n": 16,
+          "titre": "Futur",
+          "duree": "4:33",
+          "duree_ms": 273000,
+          "mbid": "61f1fb02-b766-4169-9a60-2810b93f1512"
+        }
+      ]
+    },
+    {
+      "titre": "Nero Nemesis",
+      "mbid": "00e2061c-4f59-4e1a-8243-c57f81809629",
+      "type": "Album",
+      "date": "2015-12-04",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "1e339939-1ed6-4b26-a436-13a61be5a007",
+        "date": "2015-12-04",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-12-04",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2015-12-05",
+          "pays": "FR",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/00e2061c-4f59-4e1a-8243-c57f81809629/front-250",
+        "url_500": "https://coverartarchive.org/release-group/00e2061c-4f59-4e1a-8243-c57f81809629/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Walabok",
+          "duree": "3:06",
+          "duree_ms": 185987,
+          "mbid": "183a3704-d49e-4ba4-8b43-35ed574532ce"
+        },
+        {
+          "n": 2,
+          "titre": "Talion",
+          "duree": "4:02",
+          "duree_ms": 242440,
+          "mbid": "40f41de3-7133-47fa-862d-366cf79827ac"
+        },
+        {
+          "n": 3,
+          "titre": "Zer",
+          "duree": "4:40",
+          "duree_ms": 280000,
+          "mbid": "d8739413-612f-4d41-89aa-14aff89689f4"
+        },
+        {
+          "n": 4,
+          "titre": "92i Veyron",
+          "duree": "3:38",
+          "duree_ms": 217893,
+          "mbid": "7b4c5ddc-07d5-48c9-8d0a-2ab626352cac"
+        },
+        {
+          "n": 5,
+          "titre": "Validée",
+          "duree": "3:26",
+          "duree_ms": 205893,
+          "mbid": "39919017-cb82-49e6-9005-e60e37509f3e"
+        },
+        {
+          "n": 6,
+          "titre": "Attila",
+          "duree": "2:49",
+          "duree_ms": 168520,
+          "mbid": "33cf073a-300a-4bb5-8569-7e3448e901be"
+        },
+        {
+          "n": 7,
+          "titre": "Charbon",
+          "duree": "3:39",
+          "duree_ms": 218960,
+          "mbid": "1e5c472f-6974-4372-93d0-f5e9586733a5"
+        },
+        {
+          "n": 8,
+          "titre": "U2K",
+          "duree": "4:06",
+          "duree_ms": 246133,
+          "mbid": "cc6187fa-345d-4731-afcb-ee752ff3c127"
+        },
+        {
+          "n": 9,
+          "titre": "Génération Assassin",
+          "duree": "2:23",
+          "duree_ms": 143080,
+          "mbid": "367bf4d3-7c50-4c36-95a8-76d9eb14b040"
+        },
+        {
+          "n": 10,
+          "titre": "Pinocchio",
+          "duree": "4:21",
+          "duree_ms": 260907,
+          "mbid": "f6e2028e-e727-4298-8f2a-e8e6347460c8"
+        },
+        {
+          "n": 11,
+          "titre": "Comme les autres",
+          "duree": "4:38",
+          "duree_ms": 278080,
+          "mbid": "f7462633-42dc-4b05-b5a1-fa658f97699d"
+        },
+        {
+          "n": 12,
+          "titre": "Habibi",
+          "duree": "4:05",
+          "duree_ms": 245147,
+          "mbid": "6f20d1cc-7bb5-4a8c-bc15-e434fd9bbaf4"
+        },
+        {
+          "n": 13,
+          "titre": "4G",
+          "duree": "3:55",
+          "duree_ms": 235373,
+          "mbid": "1014a667-ba1d-4883-b1a7-518685b2438d"
+        }
+      ]
+    },
+    {
+      "titre": "Trône",
+      "mbid": "3e472e7e-a706-478a-a8dd-25dbec5186d3",
+      "type": "Album",
+      "date": "2017-12-01",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "7ba83c34-aa77-4417-8296-c90129aa70ff",
+        "date": "2017-12-01",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-12-01",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2017-12-15",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3e472e7e-a706-478a-a8dd-25dbec5186d3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3e472e7e-a706-478a-a8dd-25dbec5186d3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Centurion",
+          "duree": "1:39",
+          "duree_ms": 99000,
+          "mbid": "851d76f6-fdb6-450e-8986-a25f75b0fa1a"
+        },
+        {
+          "n": 2,
+          "titre": "Friday",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "fe734ba8-bf25-4408-b95b-9023d2b7b514"
+        },
+        {
+          "n": 3,
+          "titre": "Drapeau noir",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "afaa94e3-a024-4014-91c9-76d2ae8582a5"
+        },
+        {
+          "n": 4,
+          "titre": "Trône",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "3c386c90-cce6-48a3-9114-d1fed83c561e"
+        },
+        {
+          "n": 5,
+          "titre": "Bouyon",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "fa92b68c-185f-48cd-9652-68b7f80e3ef3"
+        },
+        {
+          "n": 6,
+          "titre": "Magnifique",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "caf181bf-94bf-4774-bd2f-cc9305088709"
+        },
+        {
+          "n": 7,
+          "titre": "Ça va aller",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "684502d3-d5c6-47be-8352-f221a239ed21"
+        },
+        {
+          "n": 8,
+          "titre": "Nougat",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "b98cf932-430f-426c-80ee-80c3d79b5a4b"
+        },
+        {
+          "n": 9,
+          "titre": "Terrain",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "684da542-b80e-44fe-88f1-1ab9d67efe9d"
+        },
+        {
+          "n": 10,
+          "titre": "À la folie",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "49dce1b4-5475-4252-9cf3-9b79ac133e1f"
+        },
+        {
+          "n": 11,
+          "titre": "113",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "b3e4b24e-af56-4b22-9eca-e5fb0e2d42cc"
+        },
+        {
+          "n": 12,
+          "titre": "Ridin’",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "65d161ad-6068-4dd3-96f2-e3f9d78ada7d"
+        },
+        {
+          "n": 13,
+          "titre": "Petite fille",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "c4af2b61-e5cc-4aa0-aa3f-661e9345de6e"
+        },
+        {
+          "n": 14,
+          "titre": "DKR",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "94336c62-fe8c-4e54-a786-60c71021dc0c"
+        },
+        {
+          "n": 15,
+          "titre": "E.L.E.P.H.A.N.T",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "b956944f-4ed4-46b8-a370-ced47cc101af"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 14,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:39:38.312Z"
+}

@@ -1,0 +1,498 @@
+{
+  "id": "sch",
+  "nom": "SCH",
+  "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1993-04-06",
+  "fin": null,
+  "genres": [
+    "gangsta rap",
+    "trap",
+    "hip hop",
+    "pop rap"
+  ],
+  "bio": {
+    "texte": "SCH, de son vrai nom Julien Schwarzer, est un rappeur et chanteur français, né le 6 avril 1993 dans le 12e arrondissement de Marseille (Bouches-du-Rhône).",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/SCH_(rappeur)",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "A7",
+      "mbid": "72371166-eafb-48e8-81a3-251be8f8183b",
+      "type": "Mixtape",
+      "date": "2015-11-13",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "05daf5c1-2feb-4482-9eb7-be8a6de50a09",
+        "date": "2015-11-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-11-13",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2015-11-13",
+          "pays": "FR",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/72371166-eafb-48e8-81a3-251be8f8183b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/72371166-eafb-48e8-81a3-251be8f8183b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "John Lennon",
+          "duree": "2:10",
+          "duree_ms": 129800,
+          "mbid": "6f1124be-15b4-49bd-894b-f87dcf6cfbe3"
+        },
+        {
+          "n": 2,
+          "titre": "A7",
+          "duree": "4:44",
+          "duree_ms": 284440,
+          "mbid": "d6d4edf0-0c5a-4111-ac50-700e2462ebb0"
+        },
+        {
+          "n": 3,
+          "titre": "Solides",
+          "duree": "4:08",
+          "duree_ms": 247787,
+          "mbid": "1a0f4f91-f219-4395-838d-93d25b439f34"
+        },
+        {
+          "n": 4,
+          "titre": "Gedeon",
+          "duree": "3:20",
+          "duree_ms": 199893,
+          "mbid": "092bbc39-5ef7-4259-9284-d72eae02b3e7"
+        },
+        {
+          "n": 5,
+          "titre": "Rêves de gosse",
+          "duree": "3:47",
+          "duree_ms": 227267,
+          "mbid": "ccc34bed-23de-4193-9937-6614a06ca9f5"
+        },
+        {
+          "n": 6,
+          "titre": "Genny & Ciiro",
+          "duree": "1:20",
+          "duree_ms": 80347,
+          "mbid": "120145fc-3411-4d26-bdab-b79947140f97"
+        },
+        {
+          "n": 7,
+          "titre": "Gomorra",
+          "duree": "3:43",
+          "duree_ms": 222960,
+          "mbid": "3664298c-8fcc-4558-83c4-e28e33837702"
+        },
+        {
+          "n": 8,
+          "titre": "Mauvaises idées",
+          "duree": "2:22",
+          "duree_ms": 141867,
+          "mbid": "d4833f1d-ff7b-4326-af66-b8ff7b97e647"
+        },
+        {
+          "n": 9,
+          "titre": "Liquide",
+          "duree": "4:44",
+          "duree_ms": 283707,
+          "mbid": "5d538090-c220-4ab2-8ba7-a4752c518f63"
+        },
+        {
+          "n": 10,
+          "titre": "Pas de manières",
+          "duree": "3:52",
+          "duree_ms": 232000,
+          "mbid": "303a991f-9b79-40a6-821c-5f88bb8b2c42"
+        },
+        {
+          "n": 11,
+          "titre": "Drogue prohibée",
+          "duree": "3:23",
+          "duree_ms": 202653,
+          "mbid": "93a7c647-1c98-4368-8a0b-bad56e70b882"
+        },
+        {
+          "n": 12,
+          "titre": "Champs-Élysées",
+          "duree": "3:46",
+          "duree_ms": 225920,
+          "mbid": "d932ff9e-810a-4ebe-9532-8bf51bc0d1fa"
+        },
+        {
+          "n": 13,
+          "titre": "J’reviens de loin",
+          "duree": "4:19",
+          "duree_ms": 258773,
+          "mbid": "e1058605-d703-401f-b1e3-5649e89d0b08"
+        },
+        {
+          "n": 14,
+          "titre": "Fusil",
+          "duree": "4:12",
+          "duree_ms": 252067,
+          "mbid": "c8d1a9fc-ce18-4179-9ab4-ddc4bcdde12f"
+        }
+      ]
+    },
+    {
+      "titre": "JVLIVS",
+      "mbid": "9bffed76-3f7a-447a-8391-84f583abb1cb",
+      "type": "Album",
+      "date": "2018-10-19",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "16d812bf-1928-47c8-a3c9-d86c57f35c47",
+        "date": "2018-10-19",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-10-19",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2018-10-19",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/9bffed76-3f7a-447a-8391-84f583abb1cb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/9bffed76-3f7a-447a-8391-84f583abb1cb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro - Le déluge",
+          "duree": "1:48",
+          "duree_ms": 107973,
+          "mbid": "7ecdecab-3f34-4c0f-bda1-b9e9f1c08135"
+        },
+        {
+          "n": 2,
+          "titre": "VNTM",
+          "duree": "4:01",
+          "duree_ms": 240813,
+          "mbid": "6aae1418-f26b-420e-a99d-6d79dc8b033f"
+        },
+        {
+          "n": 3,
+          "titre": "Pharmacie",
+          "duree": "3:38",
+          "duree_ms": 218213,
+          "mbid": "ef4bb73f-3960-4d66-a8fd-c873bfdf12ca"
+        },
+        {
+          "n": 4,
+          "titre": "Tokarev",
+          "duree": "2:52",
+          "duree_ms": 171506,
+          "mbid": "ae0022ce-8568-4672-957f-7591609be4e7"
+        },
+        {
+          "n": 5,
+          "titre": "Interlude - 420 mètres",
+          "duree": "1:11",
+          "duree_ms": 71373,
+          "mbid": "7039de0c-daae-4bde-afc3-2ee15837e85d"
+        },
+        {
+          "n": 6,
+          "titre": "Otto",
+          "duree": "4:50",
+          "duree_ms": 289960,
+          "mbid": "0755c939-81df-4894-86d6-c4f398cafa7c"
+        },
+        {
+          "n": 7,
+          "titre": "Skydweller",
+          "duree": "4:03",
+          "duree_ms": 243426,
+          "mbid": "bf7929df-1ea9-4098-b4cc-e7b78bda2ff6"
+        },
+        {
+          "n": 8,
+          "titre": "Facile",
+          "duree": "3:47",
+          "duree_ms": 226600,
+          "mbid": "1bf25d11-dfb7-4d94-950f-501a3a3a5c7a"
+        },
+        {
+          "n": 9,
+          "titre": "Prêt à partir",
+          "duree": "4:34",
+          "duree_ms": 274133,
+          "mbid": "f556f4d7-ecec-42de-b2ad-44031adc707c"
+        },
+        {
+          "n": 10,
+          "titre": "Mort de rire",
+          "duree": "5:09",
+          "duree_ms": 309360,
+          "mbid": "f0575ef5-de3c-40af-9b37-6488356ef971"
+        },
+        {
+          "n": 11,
+          "titre": "Ivresse & Hennessy",
+          "duree": "5:17",
+          "duree_ms": 317360,
+          "mbid": "a12d0572-94dc-42e8-8409-d7a92ddca46e"
+        },
+        {
+          "n": 12,
+          "titre": "J’t’en prie",
+          "duree": "3:32",
+          "duree_ms": 211693,
+          "mbid": "94a185a2-6284-4ea4-8d31-533c0020a670"
+        },
+        {
+          "n": 13,
+          "titre": "Interlude - Beretta 92FS",
+          "duree": "0:41",
+          "duree_ms": 40640,
+          "mbid": "9550ed1d-20de-478f-9552-c09a467b8517"
+        },
+        {
+          "n": 14,
+          "titre": "Le code",
+          "duree": "3:03",
+          "duree_ms": 182853,
+          "mbid": "3b99c5b7-0f9c-4877-9651-59ec0ad1133e"
+        },
+        {
+          "n": 15,
+          "titre": "Incompris",
+          "duree": "3:49",
+          "duree_ms": 228693,
+          "mbid": "7df02fcc-5da9-4047-add5-501710fdb7c3"
+        },
+        {
+          "n": 16,
+          "titre": "Ciel rouge",
+          "duree": "3:10",
+          "duree_ms": 189800,
+          "mbid": "376dcb97-35eb-43e1-9eb8-836bafa7a800"
+        },
+        {
+          "n": 17,
+          "titre": "Bénéfice",
+          "duree": "6:41",
+          "duree_ms": 401160,
+          "mbid": "98534bf8-e877-467c-81d0-3b72e118d541"
+        }
+      ]
+    },
+    {
+      "titre": "JVLIVS II",
+      "mbid": "15d92bb8-5c62-4644-9b73-dfc414277c0d",
+      "type": "Album",
+      "date": "2021-03-19",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "8539f6c5-df46-49f0-aba5-417f34a23c34",
+        "date": "2021-03-19",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-03-19",
+          "pays": "FR",
+          "titres": 20,
+          "precision": "Édition Gibraltar"
+        },
+        {
+          "date": "2021-03-19",
+          "pays": "XW",
+          "titres": 19
+        },
+        {
+          "date": "2021-03-19",
+          "pays": "FR",
+          "titres": 20,
+          "precision": "Édition Marseille"
+        },
+        {
+          "date": "2021-03-19",
+          "pays": "FR",
+          "titres": 19
+        },
+        {
+          "date": "2021-04-23",
+          "pays": "XW",
+          "titres": 21
+        },
+        {
+          "date": "2021",
+          "pays": "FR",
+          "titres": 21
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/15d92bb8-5c62-4644-9b73-dfc414277c0d/front-250",
+        "url_500": "https://coverartarchive.org/release-group/15d92bb8-5c62-4644-9b73-dfc414277c0d/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Gibraltar",
+          "duree": "2:16",
+          "duree_ms": 136000,
+          "mbid": "55018b8f-33bb-42fe-9ad0-543add9f1457"
+        },
+        {
+          "n": 2,
+          "titre": "Marché noir",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "359bb941-845d-42e2-b0ab-84aaadef30bc"
+        },
+        {
+          "n": 3,
+          "titre": "Fournaise",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "c91e1d7b-3887-4660-85e7-1b99f388e262"
+        },
+        {
+          "n": 4,
+          "titre": "Aluminium",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "37600fca-6cdc-4572-a4a9-0e495e1508a0"
+        },
+        {
+          "n": 5,
+          "titre": "Mannschaft",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "ae9aa14a-3092-4fdd-8361-e06babf4d4fa"
+        },
+        {
+          "n": 6,
+          "titre": "Grand bain",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "28020b10-4a3b-4fbf-ab78-f68c1780f0fd"
+        },
+        {
+          "n": 7,
+          "titre": "Crack",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "3b8572da-2798-4d94-bcd7-fe4c8f7f3678"
+        },
+        {
+          "n": 8,
+          "titre": "La Battue",
+          "duree": "1:58",
+          "duree_ms": 118000,
+          "mbid": "6e53b23b-02cf-4fa1-b2ef-d494118de64f"
+        },
+        {
+          "n": 9,
+          "titre": "Zone à danger",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "638750dd-e5b7-4b42-b000-f7c91d793e86"
+        },
+        {
+          "n": 10,
+          "titre": "Euro",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "c5be3550-c5ac-40e5-9902-b6b69d23a962"
+        },
+        {
+          "n": 11,
+          "titre": "Assoces",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "91663ae3-5551-4067-9fb4-b936f818656d"
+        },
+        {
+          "n": 12,
+          "titre": "Parano",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "03453539-96f9-45d2-afdc-615d58679f27"
+        },
+        {
+          "n": 13,
+          "titre": "Corrida",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "f489ead7-2a81-4b65-9078-3bdfd7306977"
+        },
+        {
+          "n": 14,
+          "titre": "Le Coup d’avance",
+          "duree": "1:17",
+          "duree_ms": 77000,
+          "mbid": "ca2165ba-bc7f-4749-9194-1acfeaa48097"
+        },
+        {
+          "n": 15,
+          "titre": "Raisons",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "1f70389e-88ea-41cf-aab9-fe062e432636"
+        },
+        {
+          "n": 16,
+          "titre": "Plus rien à se dire",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "31e7aaa1-8231-48ea-8477-c5eb06b8e48f"
+        },
+        {
+          "n": 17,
+          "titre": "Mode Akimbo",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "b1127abc-fa7a-4c8f-9c14-a446892327ad"
+        },
+        {
+          "n": 18,
+          "titre": "Mafia",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "6787ee90-2255-4628-9fcc-08b3652afbaa"
+        },
+        {
+          "n": 19,
+          "titre": "Loup noir",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "ec013cf2-c88c-4bd5-8f9e-1ea6764a09f6"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 9,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-22T17:39:55.868Z"
+}
