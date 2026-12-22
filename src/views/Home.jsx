@@ -1,4 +1,5 @@
 /* Accueil : recherche, albums à noter, sons à noter, top punchlines, edits, punchlines à décrypter. */
+import { useMemo } from 'react';
 import { AL, S, P, O, XP, hasPl } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
@@ -23,6 +24,42 @@ const mix = a => {
     o.push(r.splice(i, 1)[0]);
   }
   return o;
+};
+
+/**
+ * Alterne les artistes : un album de chacun, puis un deuxième de chacun… L'ordre des vrais albums vient de leur identifiant
+ * MusicBrainz, donc du hasard, mais il ne change jamais. Les albums fictifs restent devant, dans l'ordre du catalogue.
+ */
+const alternate = ids => {
+  const by = {};
+  ids
+    .filter(i => AL[i].reel)
+    .sort()
+    .forEach(i => (by[AL[i].ar] ||= []).push(i));
+  const out = ids.filter(i => !AL[i].reel),
+    groups = Object.values(by);
+  for (let n = 0; groups.some(g => n < g.length); n++) out.push(...groups.filter(g => n < g.length).map(g => g[n]));
+  return out;
+};
+
+const SOUNDS = 24; // tuiles de « Sons à noter »
+const secs = d => d.split(':').reduce((t, x) => t * 60 + +x, 0);
+/** Un titre sans punchline à proposer pour un album : une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
+const pickSong = al => {
+  const l = AL[al].tr.filter(t => !hasPl(t)).sort();
+  const real = t =>
+    secs(S[t].d) >= 120 && secs(S[t].d) <= 360 && !/\b(intro|outro|interlude|skit|instrumental)\b/i.test(S[t].t);
+  return l.find(real) || l[0];
+};
+/** Sons à noter : d'abord ceux qui ont des punchlines, puis un titre par album (`ids`, déjà alternés) pour compléter. */
+const songsOf = ids => {
+  const inside = new Set(ids);
+  const known = mix(
+    Object.keys(S)
+      .filter(i => hasPl(i) && inside.has(S[i].al))
+      .sort((a, b) => S[b].n - S[a].n)
+  );
+  return [...known, ...ids.map(pickSong).filter(Boolean)].slice(0, Math.max(SOUNDS, known.length));
 };
 
 function Decode({ k }) {
@@ -55,13 +92,11 @@ export default function Home() {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const f = st.hf;
-  const ids = Object.keys(AL).filter(i => f === 'all' || AL[i].tg === f),
-    sons = mix(
-      Object.keys(S)
-        .filter(i => hasPl(i) && (f === 'all' || AL[S[i].al].tg === f))
-        .sort((a, b) => S[b].n - S[a].n)
-    ),
-    tops = PK(st)
+  const [ids, sons] = useMemo(() => {
+    const l = alternate(Object.keys(AL).filter(i => f === 'all' || AL[i].tg === f));
+    return [l, songsOf(l)];
+  }, [f]);
+  const tops = PK(st)
       .filter(k => tf(st, k, st.ht))
       .sort((a, b) => vts(st, b) - vts(st, a))
       .slice(0, 8),
@@ -128,7 +163,7 @@ export default function Home() {
           </div>
         </div>
         <p className="mut text-sm">
-          Note un son d’un clic, ou ouvre sa fiche pour écouter l’extrait de 30 secondes et lire ses 3 meilleures
+          Note un son d’un clic, ou ouvre sa fiche pour écouter l’extrait de 30 secondes et lire ou proposer des
           punchlines.
         </p>
         <Row key={f} id="sons" list>

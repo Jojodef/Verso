@@ -78,7 +78,7 @@ Thème sombre « Vinyle & Film sombre » :
 - Esprit Genius : on explique simplement la ligne et on donne son sens. On ne demande **jamais** de référence ni de lien vidéo : ni dans les formulaires d’annotation et de proposition de punchline, ni dans le tiroir (pas de « Tu as la ref ? », pas de champ « lien vidéo », pas de bouton « Ajouter la vidéo de la ref », pas d’XP ni de badge pour une vidéo). Le tiroir affiche seulement la vidéo déjà associée à une punchline du catalogue (`vid`, donnée statique). Les rangs « Références » (XP du profil) restent un autre système.
 
 - Tiroir d’une punchline, volontairement court et dans cet ordre : punchline, explication (votes, autres versions, « Proposer une autre explication »), vidéo associée si elle existe, « Note cette punchline », bouton « Créer la vidéo ». Pas de commentaires, d’annotation de ligne, de « Bien vu » (il reste sur les cartes) ni de validation : le formulaire `AnnotateForm` et les actions du reducer (`afo`, `send`, `val`, `vote`…) existent encore mais n’ont plus de bouton.
-- Accueil : recherche géante avec raccourcis (Rap FR, Classiques, Sorties de la semaine), « Albums à la une », « Sons à noter », top des punchlines, edits.
+- Accueil : recherche géante avec raccourcis (Rap FR, Classiques, Sorties de la semaine), « Albums à la une » (artistes alternés, ordre stable), « Sons à noter » (les sons avec punchlines, puis un titre par album, 24 au plus), top des punchlines, edits.
 - Albums et sons sont au même rang : note, favori, écouté, liste.
 - 3 punchlines au maximum par morceau (droits d’auteur), jamais de paroles complètes. Page Punchlines : les 3 meilleures de chaque morceau, puis le top par votes.
 - Carte Story 9:16 à partager : edit 2.5D animé, 9 styles au choix, chacun avec 4 palettes.
