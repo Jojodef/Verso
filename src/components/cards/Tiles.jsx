@@ -5,6 +5,7 @@ import { avg } from '../../store/selectors.js';
 import ArtistLink from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
+import { CertBadge, CertDisc } from '../Certification.jsx';
 import { Mini, Vin } from '../ui/Vinyl.jsx';
 
 function Heart({ k }) {
@@ -29,11 +30,13 @@ export function AlbumTile({ id, noArtist = false }) {
   const a = AL[id],
     k = 'a:' + id;
   return (
-    <article className="tl" role="listitem">
+    <article className="tl has-disc" role="listitem">
       <div className="tlc">
+        <CertDisc c={a.certification} />
         <button className="block w-full" onClick={() => nav({ v: 'al', al: id })} aria-label={`Ouvrir ${a.t}`}>
           <Cover a={id} className="lift" />
         </button>
+        <CertBadge c={a.certification} />
         {st.f[k] ? <span className="sticker">Favori</span> : null}
         {a.reel ? <span className="bdg bg-card absolute top-2 left-2">Réel</span> : null}
         <div className="ov">

@@ -6,6 +6,8 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { artistInfo } from '../store/artists.js';
 import { avg, vts } from '../store/selectors.js';
+import { CertBadge, CertDisc } from '../components/Certification.jsx';
+import { certOf } from '../lib/certif.js';
 import ArtistTimeline from '../components/ArtistTimeline.jsx';
 import { Pcw } from '../components/cards/StoryCard.jsx';
 import { AlbumTile } from '../components/cards/Tiles.jsx';
@@ -31,11 +33,15 @@ function Stack({ albums }) {
 /** Single hors catalogue Verso : pochette typographique (pas de fiche à ouvrir, ni de note). */
 function SingleTile({ s, nom, i }) {
   return (
-    <article className="tl" role="listitem">
-      <div className={'ar-sg ' + FELT[i % 3]}>
-        <span className="bdg">Single</span>
-        <b className="dp">{s.t}</b>
-        <small>{nom}</small>
+    <article className="tl has-disc" role="listitem">
+      <div className="tlc">
+        <CertDisc c={s.certification} />
+        <div className={'ar-sg ' + FELT[i % 3] + (certOf(s.certification) ? ' has-cert' : '')}>
+          <CertBadge c={s.certification} />
+          <span className="bdg">Single</span>
+          <b className="dp">{s.t}</b>
+          <small>{nom}</small>
+        </div>
       </div>
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {s.t}

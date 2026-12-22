@@ -47,11 +47,7 @@
   color: var(--on);
 }
 
-/* ===== Textures du thème sombre : grain argentique 35 mm (rien n’apparaît en clair) ===== */
-:root {
-  --t-film-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' seed='23' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .9 3.6 0 0 0 -1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --t-film-s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='331' height='331'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .93 0 0 0 0 .85 3 0 0 0 -1.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-}
+/* ===== Grain argentique 35 mm (rien n’apparaît en clair) : une tuile PNG répétée, sans filtre ni fusion ===== */
 #grain {
   position: fixed;
   inset: 0;
@@ -59,10 +55,8 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  background-image: var(--t-film-l), var(--t-film-s);
-  background-size:
-    260px 260px,
-    331px 331px;
+  background: url('../assets/grain-film.png') repeat;
+  will-change: transform; /* calque à part : il reste fixe sans être redessiné au défilement */
   transition:
     opacity 0.4s,
     visibility 0s 0.4s;
@@ -265,11 +259,10 @@
 :root[data-mode='dark'] .trk > .du {
   font-size: 0.82rem;
 }
-/* les cartes Story, les edits et la scène vidéo gardent leur propre typographie dans les deux thèmes */
+/* les cartes Story, et les edits gardent leur propre typographie dans les deux thèmes */
 :root[data-mode='dark'] .pcd,
 :root[data-mode='dark'] .edc,
 :root[data-mode='dark'] .edst,
-:root[data-mode='dark'] .stg,
 :root[data-mode='dark'] .pcw .rkn {
   --fd: var(--f-anton);
   --fu: var(--f-instr);
@@ -709,7 +702,7 @@
   font-size: 0.74rem;
 }
 :root[data-mode='dark'] #mpa::after {
-  content: ' / 0:30';
+  content: none;
 }
 :root[data-mode='dark'] #mp .mpe {
   display: none;
@@ -741,7 +734,7 @@
     display: none;
   }
   :root[data-mode='dark'] #mpa::after {
-    content: ' / 0:30 · simulé';
+    content: none;
   }
   :root[data-mode='dark'] #mp .mpt {
     overflow: hidden;

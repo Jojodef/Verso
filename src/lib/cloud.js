@@ -1,0 +1,365 @@
+/* Lecture et écriture des données d'un compte (profil, notes, avis, favoris, liste, écoutes, explications, XP, punchlines) dans Supabase.
+   Chaque fonction d'écriture renvoie null si tout va bien, sinon un message d'erreur. */
+import { AL, P, S } from '../data/index.js';
+import { cleanAnn, cleanPl } from '../store/proposals.js';
+import { supabase } from './supabase.js';
+
+const TYPE = { a: 'album', s: 'single' };
+const PREFIX = { album: 'a:', single: 's:' };
+
+/** Clé de note de l'app ('a:al2', 's:s6') → [item_type, item_id]. */
+const split = k => [TYPE[k[0]], k.slice(2)];
+
+/** L'album ou le son existe-t-il encore dans le catalogue ? (sinon on ignore la ligne, sans la supprimer du compte) */
+const known = x => Object.hasOwn(x.item_type === 'album' ? AL : S, x.item_id);
+const keyOf = x => PREFIX[x.item_type] + x.item_id;
+
+/** Marques d'un titre : champ de l'état de l'app → `kind` de la table saves. */
+const SAVES = { f: 'fav', q: 'list', l: 'heard' };
+
+const PAGE = 1000; // Supabase renvoie 1000 lignes au plus par requête : au-delà, on lit page par page
+async function readAll(query) {
+  const rows = [];
+  for (;;) {
+    const { data, error } = await query().range(rows.length, rows.length + PAGE - 1);
+    if (error) throw error;
+    rows.push(...data);
+    if (data.length < PAGE) return rows;
+  }
+}
+
+/** Profil, notes et punchlines du compte, au format de l'état de l'app. Lance une erreur si la lecture échoue. */
+export async function fetchAccount(uid) {
+  const [p, ratings, l, saves, events, expl, ev] = await Promise.all([
+    supabase.from('profiles').select('username, xp').eq('id', uid).single(),
+    readAll(() =>
+      supabase
+        .from('ratings')
+        .select('item_type, item_id, score, review, reviewed_at, listened_on')
+        .eq('user_id', uid)
+        .order('created_at')
+        .order('id')
+    ),
+    supabase
+      .from('punchlines')
+      .select('id, item_id, title, artist, tag, context, text, created_at')
+      .eq('user_id', uid)
+      .order('created_at', { ascending: false }),
+    readAll(() =>
+      supabase
+        .from('saves')
+        .select('kind, item_type, item_id')
+        .eq('user_id', uid)
+        .order('created_at')
+        .order('kind')
+        .order('item_type')
+        .order('item_id')
+    ),
+    readAll(() =>
+      supabase.from('xp_events').select('kind, ref').eq('user_id', uid).order('created_at').order('kind').order('ref')
+    ),
+    readAll(() =>
+      supabase
+        .from('explanations')
+        .select('id, punchline_id, kind, text, quote, created_at')
+        .eq('user_id', uid)
+        .order('created_at', { ascending: false })
+        .order('id')
+    ),
+    fetchVotes(uid).catch(() => ({})), // table absente (schéma pas encore relancé) : le compte s'ouvre quand même
+  ]);
+  const err = p.error || l.error;
+  if (err) throw err;
+  const r = ratings.filter(known);
+  const marks = kind => Object.fromEntries(saves.filter(x => x.kind === kind && known(x)).map(x => [keyOf(x), true]));
+  return {
+    username: p.data.username,
+    xp: p.data.xp,
+    // l'ordre d'insertion donne « les plus récentes en dernier » (voir `bump` dans le reducer)
+    r: Object.fromEntries(r.filter(x => x.score != null).map(x => [keyOf(x), Number(x.score)])),
+    // avis écrit (at = sa date de publication) et date d'écoute d'un titre : { 's:s6': { text, date, at } }
+    sr: Object.fromEntries(
+      r
+        .filter(x => x.review || x.listened_on)
+        .map(x => [keyOf(x), { text: x.review || '', date: x.listened_on || '', at: x.reviewed_at || '' }])
+    ),
+    f: marks(SAVES.f),
+    q: marks(SAVES.q),
+    l: marks(SAVES.l),
+    ev,
+    // explications de punchlines (une par punchline) et annotations de lignes
+    my: Object.fromEntries(
+      expl
+        .filter(x => x.kind === 'reponse' && Object.hasOwn(P, x.punchline_id))
+        .map(x => [x.punchline_id, { id: x.id, text: x.text }])
+    ),
+    an: expl
+      .filter(x => x.kind !== 'reponse')
+      .map(x => cleanAnn({ id: x.id, k: x.punchline_id, kind: x.kind, text: x.text, q: x.quote, d: x.created_at }))
+      .filter(Boolean),
+    xe: Object.fromEntries(events.map(x => [x.kind + ':' + x.ref, 1])),
+    pl: l.data
+      .map(x =>
+        cleanPl({
+          id: x.id,
+          title: x.title,
+          artist: x.artist,
+          line: x.text,
+          tag: x.tag,
+          context: x.context,
+          s: x.item_id,
+          d: x.created_at,
+        })
+      )
+      .filter(Boolean),
+  };
+}
+
+/**
+ * Enregistre la différence entre deux états de notes { 'a:al2': 4.5 } (une note à 0 ou absente = pas de note) et d'avis
+ * { 's:s6': { text, date } }. Une ligne de la table `ratings` porte la note, l'avis et la date d'un titre ; elle est supprimée
+ * quand les trois sont vides.
+ */
+export async function syncRatings(uid, prevR, nextR, prevX, nextX) {
+  const up = [],
+    del = [];
+  const same = (a, b) => (a?.text || '') === (b?.text || '') && (a?.date || '') === (b?.date || '');
+  for (const k of new Set([
+    ...Object.keys(prevR),
+    ...Object.keys(nextR),
+    ...Object.keys(prevX),
+    ...Object.keys(nextX),
+  ])) {
+    const v = nextR[k] || 0,
+      x = nextX[k];
+    if ((prevR[k] || 0) === v && same(prevX[k], x)) continue; // rien n'a changé pour ce titre
+    const [item_type, item_id] = split(k);
+    if (!v && !x?.text && !x?.date) del.push([item_type, item_id]);
+    else
+      up.push({
+        user_id: uid,
+        item_type,
+        item_id,
+        score: v || null,
+        review: x?.text || null,
+        listened_on: x?.date || null,
+      });
+  }
+  try {
+    if (up.length) {
+      const { error } = await supabase.from('ratings').upsert(up, { onConflict: 'user_id,item_type,item_id' });
+      if (error) return error.message;
+    }
+    for (const [t, id] of del) {
+      const { error } = await supabase.from('ratings').delete().eq('user_id', uid).eq('item_type', t).eq('item_id', id);
+      if (error) return error.message;
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/** Enregistre les favoris (f), la liste (q) et les écoutes (l) ajoutés ou retirés entre deux états { f, q, l }. */
+export async function syncSaves(uid, prev, next) {
+  const add = [],
+    del = [];
+  for (const [m, kind] of Object.entries(SAVES)) {
+    if (prev[m] === next[m]) continue;
+    for (const k of new Set([...Object.keys(prev[m]), ...Object.keys(next[m])])) {
+      if (!!prev[m][k] === !!next[m][k]) continue;
+      const [item_type, item_id] = split(k);
+      (next[m][k] ? add : del).push({ user_id: uid, kind, item_type, item_id });
+    }
+  }
+  try {
+    if (add.length) {
+      const { error } = await supabase
+        .from('saves')
+        .upsert(add, { onConflict: 'user_id,kind,item_type,item_id', ignoreDuplicates: true });
+      if (error) return error.message;
+    }
+    for (const x of del) {
+      const { error } = await supabase.from('saves').delete().match(x);
+      if (error) return error.message;
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/** Votes de l'utilisateur : { 'cat:a1': true, <id d'explication>: true }. */
+async function fetchVotes(uid) {
+  const rows = await readAll(() =>
+    supabase.from('explanation_votes').select('explanation_id, catalog_id').eq('user_id', uid).order('id')
+  );
+  return Object.fromEntries(rows.map(x => [x.explanation_id || 'cat:' + x.catalog_id, true]));
+}
+
+/**
+ * Explications publiques et compteurs de votes (visiteurs compris) : { co: { d2: [{ id, uid, u, text, v }] },
+ * cv: { a1: votes de l'explication du catalogue }, ux: { pseudo: xp } }, la plus ancienne d'abord. Les votes de `uid`
+ * sont retirés des compteurs : l'app ajoute elle-même le vote en cours (st.ev). Lance une erreur si la lecture échoue.
+ */
+export async function fetchCommunity(uid) {
+  const [rows, cat, own] = await Promise.all([
+    readAll(() =>
+      supabase
+        .from('explanations')
+        // la clé étrangère est nommée : la table des votes relie aussi explications et profils
+        .select('id, punchline_id, user_id, text, votes_count, profiles!explanations_user_id_fkey(username, xp)')
+        .eq('kind', 'reponse')
+        .order('created_at')
+        .order('id')
+    ),
+    readAll(() => supabase.from('catalog_punchlines').select('id, votes_count').gt('votes_count', 0).order('id')),
+    uid ? fetchVotes(uid) : {},
+  ]);
+  const others = (n, id) => Math.max(0, n - (own[id] ? 1 : 0));
+  const co = {},
+    ux = {};
+  for (const x of rows) {
+    if (!x.profiles || !Object.hasOwn(P, x.punchline_id)) continue;
+    (co[x.punchline_id] ||= []).push({
+      id: x.id,
+      uid: x.user_id,
+      u: x.profiles.username,
+      text: x.text,
+      v: others(x.votes_count, x.id),
+    });
+    ux[x.profiles.username] = x.profiles.xp;
+  }
+  return { co, cv: Object.fromEntries(cat.map(x => [x.id, others(x.votes_count, 'cat:' + x.id)])), ux };
+}
+
+/** Enregistre les votes ajoutés ou retirés entre deux états { id: true }. */
+export async function syncVotes(uid, prev, next) {
+  const row = id => ({
+    user_id: uid,
+    ...(id.startsWith('cat:') ? { catalog_id: id.slice(4) } : { explanation_id: id }),
+  });
+  try {
+    for (const id of new Set([...Object.keys(prev), ...Object.keys(next)])) {
+      if (!!prev[id] === !!next[id]) continue;
+      const t = supabase.from('explanation_votes');
+      const { error } = next[id] ? await t.insert(row(id)) : await t.delete().match(row(id));
+      if (error && error.code !== '23505') return error.message; // 23505 : déjà voté, c'est bien ce qu'on voulait
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/** Enregistre les explications { d2: { id, text } } ajoutées, modifiées ou supprimées entre deux états. */
+export async function syncExplanations(uid, prev, next) {
+  const table = () => supabase.from('explanations');
+  try {
+    for (const k of new Set([...Object.keys(prev), ...Object.keys(next)])) {
+      const a = prev[k],
+        b = next[k];
+      if (a === b) continue;
+      if (a && b && a.id === b.id) {
+        // `select` : une ligne absente ou protégée ne renvoie pas d'erreur, seulement zéro ligne
+        const { data, error } = await table().update({ text: b.text }).eq('id', b.id).eq('user_id', uid).select('id');
+        if (error) return error.message;
+        if (!data.length) return 'cette explication n’existe plus';
+        continue;
+      }
+      if (a) {
+        const { error } = await table().delete().eq('id', a.id).eq('user_id', uid);
+        if (error) return error.message;
+      }
+      if (b) {
+        const { error } = await table().insert({
+          id: b.id,
+          user_id: uid,
+          punchline_id: k,
+          kind: 'reponse',
+          text: b.text,
+          quote: '',
+        });
+        if (error) return error.code === '23505' ? 'tu as déjà expliqué cette punchline' : error.message;
+      }
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/** Enregistre les annotations de lignes ajoutées ou supprimées entre deux listes. */
+export async function syncAnnotations(uid, prev, next) {
+  const had = new Set(prev.map(x => x.id)),
+    has = new Set(next.map(x => x.id));
+  const add = next
+    .filter(x => !had.has(x.id))
+    .map(x => ({ id: x.id, user_id: uid, punchline_id: x.k, kind: x.kind, text: x.text, quote: x.q }));
+  const del = prev.filter(x => !has.has(x.id)).map(x => x.id);
+  try {
+    if (add.length) {
+      const { error } = await supabase.from('explanations').insert(add);
+      if (error) return error.message;
+    }
+    if (del.length) {
+      const { error } = await supabase.from('explanations').delete().eq('user_id', uid).in('id', del);
+      if (error) return error.message;
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/**
+ * Déclare au serveur les actions qui rapportent de l'XP ({ 'txt:a1': 1 … }) apparues entre deux états. Le navigateur
+ * n'envoie jamais de montant : le barème, les doublons et les limites sont gérés par award_xp (supabase-schema.sql).
+ * Renvoie { xp } (le total du compte) ou { err }.
+ */
+export async function syncXp(prev, next) {
+  let xp = null;
+  try {
+    for (const x of Object.keys(next).filter(k => !prev[k])) {
+      const i = x.indexOf(':');
+      const { data, error } = await supabase.rpc('award_xp', { p_kind: x.slice(0, i), p_ref: x.slice(i + 1) });
+      if (error) return { err: error.message };
+      xp = data;
+    }
+  } catch (e) {
+    return { err: String(e.message || e) };
+  }
+  return { xp };
+}
+
+/** Enregistre les punchlines ajoutées ou supprimées entre deux listes de propositions. */
+export async function syncPunchlines(uid, prev, next) {
+  const had = new Set(prev.map(x => x.id)),
+    has = new Set(next.map(x => x.id));
+  const add = next
+    .filter(x => !had.has(x.id))
+    .map(x => ({
+      id: x.id,
+      user_id: uid,
+      item_id: x.s,
+      title: x.title,
+      artist: x.artist,
+      tag: x.tag,
+      context: x.context.trim(),
+      text: x.line,
+    }));
+  const del = prev.filter(x => !has.has(x.id)).map(x => x.id);
+  try {
+    if (add.length) {
+      const { error } = await supabase.from('punchlines').insert(add);
+      if (error) return error.message;
+    }
+    if (del.length) {
+      const { error } = await supabase.from('punchlines').delete().eq('user_id', uid).in('id', del);
+      if (error) return error.message;
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}

@@ -1,4 +1,16 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef } from 'react';
+import {
+  fetchAccount,
+  fetchCommunity,
+  syncAnnotations,
+  syncExplanations,
+  syncPunchlines,
+  syncRatings,
+  syncSaves,
+  syncVotes,
+  syncXp,
+} from '../lib/cloud.js';
+import { supabase } from '../lib/supabase.js';
 import { saveProposals } from './proposals.js';
 import { initialState, reducer } from './reducer.js';
 
@@ -8,17 +20,162 @@ export function AppProvider({ children }) {
   const [st, dispatch] = useReducer(reducer, undefined, initialState);
   const value = useMemo(() => ({ st, dispatch }), [st]);
 
-  // les propositions de l'utilisateur sont écrites dans le localStorage dès qu'elles changent
+  // Compte connecté : `user` (ref, pour les effets) et `last`, la dernière version connue côté serveur de chaque donnée.
+  const user = useRef(null);
+  const last = useRef({ r: {}, sr: {}, f: {}, q: {}, l: {}, my: {}, ev: {}, an: [], xe: {}, pl: [] });
+
+  /** Lit le compte dans Supabase et remplace le profil affiché. */
+  const load = useCallback(async u => {
+    try {
+      const d = await fetchAccount(u.id);
+      user.current = u;
+      const { username, xp, ...data } = d;
+      last.current = data;
+      dispatch({ type: 'session', user: { id: u.id, email: u.email || '' }, username, xp, ...data });
+    } catch (e) {
+      // table, colonne ou fonction absente : la base n'a pas reçu la dernière version de supabase-schema.sql
+      const old = ['PGRST205', 'PGRST204', 'PGRST200', '42P01', '42703'].includes(e?.code);
+      dispatch({
+        type: 'toast',
+        m: old
+          ? 'Base de données à mettre à jour : relance supabase-schema.sql dans Supabase.'
+          : 'Impossible de lire ton compte pour le moment. Réessaie dans un instant.',
+      });
+    }
+  }, []);
+
+  // explications de la communauté : au démarrage, puis à chaque connexion ou déconnexion (lecture publique, facultative)
+  const uid = st.user?.id;
+  useEffect(() => {
+    if (!supabase) return;
+    let off = false;
+    fetchCommunity(uid)
+      .then(d => !off && dispatch({ type: 'community', ...d }))
+      .catch(() => {}); // sans elles, l'app montre le catalogue seul
+    return () => {
+      off = true;
+    };
+  }, [uid]);
+
+  // connexion / déconnexion : INITIAL_SESSION arrive aussi au chargement de la page si une session est déjà là
+  useEffect(() => {
+    if (!supabase) return;
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const u = session?.user || null;
+      // pas d'appel Supabase directement dans ce rappel (verrou interne) : on sort du rappel d'abord
+      setTimeout(() => {
+        if (u && user.current?.id !== u.id) load(u);
+        else if (!u && user.current) {
+          user.current = null;
+          dispatch({ type: 'session', user: null });
+        }
+      }, 0);
+    });
+    return () => data.subscription.unsubscribe();
+  }, [load]);
+
+  // Écritures l'une après l'autre : deux clics rapides arrivent dans l'ordre, et un avis est enregistré avant son XP.
+  const queue = useRef({ tail: Promise.resolve(), n: 0, bad: false });
+  /** Ajoute une écriture ; `job(uid)` renvoie un message d'erreur ou null. */
+  const enqueue = useCallback(
+    job => {
+      const q = queue.current,
+        uid = user.current.id;
+      q.n++;
+      q.tail = q.tail.then(async () => {
+        const mine = () => user.current?.id === uid; // toujours le même compte ?
+        const err = mine() ? await job(uid) : null;
+        q.n--;
+        if (err && mine()) {
+          q.bad = true;
+          dispatch({ type: 'toast', m: 'Enregistrement impossible sur ton compte : ' + err });
+        }
+        // après un échec, une fois la file vide, on relit le compte pour que l'écran dise la vérité
+        if (q.bad && !q.n) {
+          q.bad = false;
+          if (mine()) await load(user.current);
+        }
+      });
+    },
+    [load]
+  );
+
+  // notes, avis et dates d'écoute : toute différence avec la dernière version connue est envoyée
+  useEffect(() => {
+    const p = last.current;
+    if (!user.current || (st.r === p.r && st.sr === p.sr)) return;
+    last.current = { ...p, r: st.r, sr: st.sr };
+    enqueue(uid => syncRatings(uid, p.r, st.r, p.sr, st.sr));
+  }, [st.r, st.sr, enqueue]);
+
+  // favoris, liste, écoutes
+  useEffect(() => {
+    const p = last.current;
+    if (!user.current || (st.f === p.f && st.q === p.q && st.l === p.l)) return;
+    const next = { f: st.f, q: st.q, l: st.l };
+    last.current = { ...p, ...next };
+    enqueue(uid => syncSaves(uid, p, next));
+  }, [st.f, st.q, st.l, enqueue]);
+
+  // explications (réponses aux punchlines à décrypter), puis annotations de lignes
+  useEffect(() => {
+    const p = last.current,
+      my = st.my;
+    if (!user.current || my === p.my) return;
+    last.current = { ...p, my };
+    enqueue(uid => syncExplanations(uid, p.my, my));
+  }, [st.my, enqueue]);
+  // votes pour des explications
+  useEffect(() => {
+    const p = last.current,
+      ev = st.ev;
+    if (!user.current || ev === p.ev) return;
+    last.current = { ...p, ev };
+    enqueue(uid => syncVotes(uid, p.ev, ev));
+  }, [st.ev, enqueue]);
+  useEffect(() => {
+    const p = last.current,
+      an = st.prop.ann;
+    if (!user.current || an === p.an) return;
+    last.current = { ...p, an };
+    enqueue(uid => syncAnnotations(uid, p.an, an));
+  }, [st.prop.ann, enqueue]);
+
+  // XP : après les avis et explications (l'ordre de ces effets compte : le serveur vérifie qu'ils existent)
+  useEffect(() => {
+    const p = last.current,
+      xe = st.xe;
+    if (!user.current || xe === p.xe) return;
+    last.current = { ...p, xe };
+    enqueue(async () => {
+      const { xp, err } = await syncXp(p.xe, xe);
+      if (xp != null && last.current.xe === xe) dispatch({ type: 'xpSet', xp });
+      return err;
+    });
+  }, [st.xe, enqueue]);
+
+  // punchlines proposées : ajouts et suppressions
+  useEffect(() => {
+    const p = last.current,
+      pl = st.prop.pl;
+    if (!user.current || pl === p.pl) return;
+    last.current = { ...p, pl };
+    enqueue(uid => syncPunchlines(uid, p.pl, pl));
+  }, [st.prop.pl, enqueue]);
+
+  // sans compte, les propositions sont écrites dans le localStorage dès qu'elles changent ;
+  // avec un compte, elles vont dans Supabase et le localStorage reste celui du visiteur
   const loaded = useRef(st.prop);
   useEffect(() => {
     if (st.prop === loaded.current) return;
     loaded.current = st.prop;
+    if (st.user) return;
     if (!saveProposals(st.prop))
       dispatch({
         type: 'toast',
         m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Tes propositions restent visibles jusqu’à la fermeture de la page.',
       });
-  }, [st.prop]);
+  }, [st.prop, st.user]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

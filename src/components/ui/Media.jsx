@@ -12,6 +12,7 @@ export function Cover({ a, className = '', alt = true }) {
       <img
         src={al.img}
         alt={alt ? `Pochette de ${al.t}, ${al.ar}` : ''}
+        loading="lazy" // les pochettes hors écran (rangées de l'accueil) attendent leur tour
         decoding="async"
         // pochette distante introuvable : on montre la pochette générée (champ `fb`, albums recensés)
         onError={e => {

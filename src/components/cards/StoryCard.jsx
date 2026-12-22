@@ -1,75 +1,18 @@
-/* Carte punchline 9:16 (ambiances en CSS pur) et sa version cliquable avec vote et explication. */
+/* Carte punchline 9:16 (image fixe de l'edit 2.5D) et sa version cliquable avec vote et explication. */
 import { AL, S, P, O } from '../../data/index.js';
 import { fk } from '../../lib/format.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { getA, vts } from '../../store/selectors.js';
 import ArtistLink from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
+import { EditStill, useEdit } from './EditCanvas.jsx';
 
-export const AMBS = [
-  ['rain', 'Nuit pluvieuse'],
-  ['gold', 'Luxe / Or'],
-  ['vhs', 'Rétro VHS'],
-  ['dark', 'Sombre & Tension'],
-  ['neon', 'Néon Tokyo'],
-];
-
-function Amb({ a }) {
+/** La carte : dernier plan de l'edit, dans la direction conseillée pour la tournure de la phrase. */
+export function Pcd({ k }) {
+  const { board, meta } = useEdit(k);
   return (
-    <span className={`amb ${a}`} aria-hidden="true">
-      <i className="a" />
-      <i className="b" />
-      <i className="c" />
-      {a === 'vhs' ? (
-        <i className="d">
-          <b>PLAY ▶</b>
-          <span>SP 0:00:17</span>
-        </i>
-      ) : (
-        <i className="d" />
-      )}
-    </span>
-  );
-}
-
-/** taille du texte (en cqw) selon la longueur de la punchline */
-const fsz = t => (t.length <= 55 ? 15 : t.length <= 75 ? 13 : t.length <= 95 ? 11.5 : t.length <= 115 ? 10.2 : 9);
-/** les derniers mots sont mis en valeur (<mark>) */
-function Keywords({ t }) {
-  const w = t.split(' ');
-  if (w.length < 5) return t;
-  const n = Math.min(3, Math.floor(w.length / 3));
-  return (
-    <>
-      {w.slice(0, -n).join(' ')} <mark>{w.slice(-n).join(' ')}</mark>
-    </>
-  );
-}
-
-/** La carte elle-même. am = ambiance forcée (sinon celle de l'annotation). */
-export function Pcd({ k, am }) {
-  const { st } = useApp();
-  const s = S[O[k]],
-    al = AL[s.al],
-    a = am || getA(st, k).am || 'rain',
-    t = P[k];
-  return (
-    <span className={`pcd ${a}`}>
-      <Amb a={a} />
-      <span className="pq">
-        <span style={{ '--fs': fsz(t) + 'cqw' }}>
-          <Keywords t={t} />
-        </span>
-      </span>
-      <span className="pf">
-        <span>
-          <b>{al.ar}</b>
-          <small>{s.t}</small>
-        </span>
-        <em>
-          VERSO<i>/</i>
-        </em>
-      </span>
+    <span className="pcd">
+      <EditStill board={board} meta={meta} da={board.da} />
     </span>
   );
 }
@@ -104,7 +47,7 @@ export function Pcw({ k, n }) {
       <button
         className="pch"
         onClick={() => dispatch({ type: 'sty', k })}
-        aria-label={`Créer la Story avec « ${P[k]} »`}
+        aria-label={`Créer la vidéo de « ${P[k]} »`}
       >
         <Pcd k={k} />
       </button>

@@ -82,7 +82,7 @@ export default function Home() {
     <>
       <section className="hero2">
         <h1 className="dp">
-          Note un album ou un son. <span className="mk pe">Partage</span> la punchline.
+          Note un album ou un son. Partage la <span className="hero-hl">punchline.</span>
         </h1>
         <Search variant="hero" />
         <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Raccourcis">
@@ -149,7 +149,7 @@ export default function Home() {
             <Arrows target="top" />
           </div>
         </div>
-        <p className="mut text-sm">Touche une carte pour créer ta Story et choisir son ambiance.</p>
+        <p className="mut text-sm">Touche une carte pour monter ton edit 2.5D et choisir sa direction artistique.</p>
         <Row key={st.ht} id="top">
           {tops.length ? (
             tops.map((k, i) => <Pcw key={k} k={k} n={i + 1} />)

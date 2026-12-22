@@ -1,11 +1,12 @@
 /* Tiroir d'annotation : explication d'une punchline, ou demande à décrypter. */
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { AL, S, P, O, U, C0, XP, hc, ks } from '../../data/index.js';
+import { useEffect, useRef, useState } from 'react';
+import { AL, S, P, O, U, XP, hc, ks } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
+import { supabase } from '../../lib/supabase.js';
+import { newId } from '../../store/proposals.js';
 import { useNav } from '../../store/useNav.js';
 import ArtistLink from '../ArtistLink.jsx';
-import { ce, getA, nu, sc } from '../../store/selectors.js';
-import { AnnotateButton, MyAnnotations } from '../Proposals.jsx';
+import { explList, getA, hasBest, nu, sc } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Bdg, Hb } from '../ui/Media.jsx';
 import { Mini, RateRow, Vin } from '../ui/Vinyl.jsx';
@@ -70,7 +71,7 @@ function Undecoded({ k }) {
   const publish = () => {
     const t = text.trim().slice(0, 400);
     if (t.length < 12) return setErr('Écris une phrase ou deux : au moins 12 caractères.');
-    dispatch({ type: 'expl', text: t });
+    dispatch({ type: 'expl', text: t, id: newId() });
   };
   return (
     <>
@@ -84,7 +85,6 @@ function Undecoded({ k }) {
         </span>
       </blockquote>
       <Source id={O[k]} />
-      <AnnotateButton k={k} />
       <p className="mt-3 font-semibold">
         {A.q} personne{A.q > 1 ? 's veulent' : ' veut'} comprendre cette ligne.
       </p>
@@ -109,6 +109,9 @@ function Undecoded({ k }) {
         <p className="xpl mt-3">
           Tu gagnes <b>+{XP.txt + XP.bty} XP</b>, dont {XP.bty} de prime pour avoir répondu à une demande.
         </p>
+        {supabase && !st.user ? (
+          <p className="mut mt-2 text-xs">Sans compte, ton explication disparaît quand tu recharges la page.</p>
+        ) : null}
         <button className="btn mt-3" onClick={publish}>
           Publier l’explication
         </button>
@@ -118,7 +121,6 @@ function Undecoded({ k }) {
           </p>
         ) : null}
       </div>
-      <MyAnnotations k={k} />
     </>
   );
 }
@@ -143,117 +145,191 @@ function VideoCard({ A, al }) {
   );
 }
 
-/** Paroles animées (simulées) sur des images du clip. */
-function LyricVideo({ k, A, al }) {
-  const words = P[k].split(' '),
-    n = words.length;
-  const [w, setW] = useState(0);
-  const [pl, setPl] = useState(false);
-  useEffect(() => {
-    if (!pl) return;
-    const id = setInterval(() => setW(x => x + 1), 450);
-    return () => clearInterval(id);
-  }, [pl]);
-  useEffect(() => {
-    if (pl && w >= n) setPl(false);
-  }, [pl, w, n]);
-  const toggle = () => {
-    if (pl) return setPl(false);
-    if (w >= n) setW(0);
-    setPl(true);
-  };
-  const idle = !pl && w === 0,
-    z = Math.floor(w / 3) % 2;
+/** Texte d'une explication ; son auteur peut la modifier ou la supprimer. */
+function Explanation({ k, text, mine }) {
+  const { st, dispatch } = useApp();
+  const [mode, setMode] = useState(''); // '' lecture, 'edit' modification, 'del' confirmation
+  const [draft, setDraft] = useState(text);
+  const [err, setErr] = useState('');
+  const lost = (st.xe['txt:' + k] ? XP.txt : 0) + (st.xe['bty:' + k] ? XP.bty : 0);
+  if (mode === 'edit') {
+    const save = () => {
+      if (draft.trim().length < 12) return setErr('Écris une phrase ou deux : au moins 12 caractères.');
+      dispatch({ type: 'explUp', k, text: draft });
+      setMode('');
+    };
+    return (
+      <div className="mt-3">
+        <label className="sr-only" htmlFor="exu">
+          Modifier ton explication
+        </label>
+        <textarea
+          id="exu"
+          className="fi"
+          rows={4}
+          maxLength={400}
+          autoFocus
+          value={draft}
+          onChange={e => {
+            setDraft(e.target.value);
+            setErr('');
+          }}
+        />
+        {err ? (
+          <p className="mt-2 text-sm" style={ERR} role="alert">
+            {err}
+          </p>
+        ) : null}
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button className="btn s" onClick={save}>
+            Enregistrer
+          </button>
+          <button className="ab" onClick={() => setMode('')}>
+            Annuler
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <>
-      <p className="mt-5 mb-2 font-semibold">Paroles animées par IA</p>
-      <div
-        id="stg"
-        className="stg"
-        role="button"
-        tabIndex={0}
-        aria-label="Lire ou mettre en pause la vidéo"
-        onClick={toggle}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggle();
-          }
-        }}
-      >
-        {al.cl.map((u, j) => (
-          <img key={u + j} className={'fx' + (j === z ? ' on' : '')} src={u} alt="" />
-        ))}
-        <span className="ia">IA</span>
-        <p className="wd" id="wd">
-          {words.map((x, i) => (
-            <Fragment key={i}>
-              {i ? ' ' : null}
-              <span className={(idle || i < w ? 'on' : '') + (i === w - 1 && pl ? ' pop' : '')}>{x}</span>
-            </Fragment>
-          ))}
+      <p className="mt-3 leading-relaxed">{text}</p>
+      {!mine ? null : mode === 'del' ? (
+        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <button className="lnk" style={ERR} onClick={() => dispatch({ type: 'explDel', k })}>
+            Oui, supprimer{lost ? ` (−${lost} XP)` : ''}
+          </button>
+          <button className="lnk mut" onClick={() => setMode('')}>
+            Annuler
+          </button>
         </p>
-        <span className="pb" id="pb">
-          <Icon n={pl ? 'q' : 'p'} fill />
-        </span>
-        <i className="pr">
-          <b id="pg" style={{ width: Math.min(100, (w / n) * 100) + '%' }} />
-        </i>
-      </div>
-      <p className="mut mt-1 text-xs">Paroles animées sur des images {A.cl}.</p>
+      ) : (
+        <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <button
+            className="lnk"
+            onClick={() => {
+              setDraft(text);
+              setErr('');
+              setMode('edit');
+            }}
+          >
+            Modifier mon explication
+          </button>
+          <button className="lnk mut" onClick={() => setMode('del')}>
+            Supprimer
+          </button>
+        </p>
+      )}
     </>
   );
 }
 
-function Comments({ k }) {
+/** ▲ + compteur : voter pour une explication (un clic de plus retire le vote). On ne vote pas pour la sienne. */
+function ExplVote({ k, x }) {
   const { st, dispatch } = useApp();
+  const on = !!st.ev[x.id],
+    n = x.v + ' vote' + (x.v > 1 ? 's' : '');
+  return (
+    <button
+      className="upv"
+      onClick={() => dispatch({ type: 'evote', k, id: x.id })}
+      disabled={!!x.mine}
+      aria-pressed={on}
+      aria-label={x.mine ? `Ton explication : ${n}` : `Voter pour l’explication de @${nu(st, x.u)} (${n})`}
+      title={x.mine ? 'Tu ne peux pas voter pour ta propre explication' : undefined}
+    >
+      <Icon n="u" />
+      <b>{x.v}</b>
+    </button>
+  );
+}
+
+/** « Proposer une autre explication » : une version par personne, publiée tout de suite et soumise au vote. */
+function ProposeOther({ k }) {
+  const { st, dispatch } = useApp();
+  const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
-  const cm = [...(C0[k] || []), ...(st.c[k] || [])];
-  const send = () => {
-    const t = text.trim().slice(0, 280);
-    if (!t) return;
-    setText('');
-    dispatch({ type: 'send', text: t });
+  const [err, setErr] = useState('');
+  if (st.my[k])
+    return <p className="mut mt-4 text-xs">Tu as déjà proposé ta version : tu peux la modifier ou la supprimer.</p>;
+  if (!open)
+    return (
+      <button className="btn s o mt-4" onClick={() => setOpen(true)}>
+        <Icon n="pl" size={14} />
+        Proposer une autre explication
+      </button>
+    );
+  const publish = () => {
+    const t = text.trim().slice(0, 400);
+    if (t.length < 12) return setErr('Écris une phrase ou deux : au moins 12 caractères.');
+    dispatch({ type: 'expl', text: t, id: newId() });
   };
   return (
-    <>
-      <p className="mt-5 mb-2 font-semibold">Commentaires ({cm.length})</p>
-      <ul className="space-y-3">
-        {cm.map((m, i) => (
-          <li key={i}>
-            <p className="text-sm font-bold" style={m[3] ? { color: 'var(--ot)' } : undefined}>
-              @{nu(st, m[0])} <Bdg u={m[0]} />
-            </p>
-            <p>{m[1]}</p>
-            <button
-              className="mut flex items-center gap-1 text-sm"
-              onClick={() => dispatch({ type: 'cl', i })}
-              aria-label="Aimer ce commentaire"
-            >
-              <Icon n="h" fill={!!st.cl[k + i]} />
-              {m[2] + (st.cl[k + i] ? 1 : 0)}
-            </button>
-          </li>
-        ))}
-        {cm.length ? null : <li className="mut text-sm">Pas encore de commentaire. Lance la discussion.</li>}
-      </ul>
-      <div className="mt-4 flex gap-2">
-        <input
-          id="cm"
-          aria-label="Ajouter un commentaire"
-          placeholder="Ajouter un commentaire…"
-          className="min-w-0 flex-1 rounded-sm px-3 py-2 text-sm outline-none"
-          style={{ background: 'var(--paper)', border: '1px solid var(--line)', color: 'var(--tx)' }}
-          value={text}
-          onChange={e => setText(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && send()}
-        />
-        <button className="ab" onClick={send}>
-          <Icon n="c" />
-          Publier
+    <div className="mt-4 pt-4" style={{ borderTop: '1.5px dashed var(--line)' }}>
+      <label className="font-semibold" htmlFor="exo">
+        Ta version de l’explication
+      </label>
+      <p className="mut text-xs">La plus votée par la communauté passe en premier.</p>
+      <textarea
+        id="exo"
+        className="fi mt-2"
+        rows={3}
+        maxLength={400}
+        autoFocus
+        placeholder="Ex : pour moi, il veut plutôt dire que…"
+        value={text}
+        onChange={e => {
+          setText(e.target.value);
+          setErr('');
+        }}
+      />
+      {supabase && !st.user ? (
+        <p className="mut mt-2 text-xs">
+          Sans compte, ton explication et tes votes disparaissent quand tu recharges la page.
+        </p>
+      ) : null}
+      {err ? (
+        <p className="mt-2 text-sm" style={ERR} role="alert">
+          {err}
+        </p>
+      ) : null}
+      <div className="mt-2 flex flex-wrap gap-2">
+        <button className="btn s" onClick={publish}>
+          Publier ma version
+        </button>
+        <button className="ab" onClick={() => setOpen(false)}>
+          Annuler
         </button>
       </div>
-    </>
+    </div>
+  );
+}
+
+/** Les autres explications, par votes décroissants, puis le bouton pour proposer la sienne. */
+function OtherExplanations({ k, list }) {
+  const { st } = useApp();
+  return (
+    <section aria-label="Autres explications">
+      {list.length ? (
+        <>
+          <p className="mt-5 mb-2 font-semibold">Autres explications ({list.length})</p>
+          <ul className="space-y-3">
+            {list.map(x => (
+              <li key={x.id} className="pn rc">
+                <div className="flex items-center gap-2 text-sm">
+                  <b className="min-w-0 truncate">@{nu(st, x.u)}</b> <Bdg u={x.u} />
+                  <span className="ml-auto shrink-0">
+                    <ExplVote k={k} x={x} />
+                  </span>
+                </div>
+                <Explanation k={k} text={x.text} mine={x.mine} />
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <ProposeOther k={k} />
+    </section>
   );
 }
 
@@ -264,12 +340,11 @@ function Decoded({ k }) {
     id = O[k],
     s = S[id],
     al = AL[s.al];
-  const au = A.u,
+  const list = explList(st, k),
+    top = list[0],
+    au = A.u,
     mine = au === '*',
     who = nu(st, au),
-    sv = st.val[k],
-    ok = [...(A.ok || []), ...(sv ? ['*'] : [])],
-    v = st.vt[k] || 0,
     nr = A.n + (st.pr[k] ? 1 : 0),
     rr = mine ? st.r['s:' + id] || 0 : A.r,
     fb = !mine && U[au] && U[au].b;
@@ -283,14 +358,21 @@ function Decoded({ k }) {
           </span>
         }
       />
-      <div className="au">
+      <blockquote
+        className={`lyr ${hc(k)} my-3 pl-3`}
+        style={{ fontSize: '1.2rem', lineHeight: 1.7, borderLeft: '4px solid var(--u)' }}
+      >
+        <Hb k={k} />
+      </blockquote>
+      <Source id={id} />
+      <div className="au mt-4">
         <Avatar u={who} z="2.6rem" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold">
             @{who} <Bdg u={au} />
           </p>
           <p className="mut flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-            {rr ? (
+            {rr == null ? null : rr ? (
               <>
                 a noté le son <Vin v={rr} z=".8rem" />
               </>
@@ -304,86 +386,23 @@ function Decoded({ k }) {
             ) : null}
           </p>
         </div>
+        <ExplVote k={k} x={top} />
       </div>
-      <blockquote
-        className={`lyr ${hc(k)} my-3 pl-3`}
-        style={{ fontSize: '1.2rem', lineHeight: 1.7, borderLeft: '4px solid var(--u)' }}
-      >
-        <Hb k={k} />
-      </blockquote>
-      <Source id={id} />
-      <p className="mt-3 leading-relaxed">{A.e}</p>
-      <AnnotateButton k={k} />
+      {hasBest(list) ? (
+        <p className="mt-3">
+          <span className="bdg cert">
+            <Icon n="ck" size={12} /> Meilleure explication
+          </span>
+        </p>
+      ) : null}
+      <Explanation key={top.id} k={k} text={A.e} mine={mine} />
+      <OtherExplanations k={k} list={list.slice(1)} />
       {A.vid ? (
         <>
           <p className="mt-4 mb-2 font-semibold">Vidéo</p>
           <VideoCard A={A} al={al} />
         </>
       ) : null}
-      <p className="cr mt-3">
-        <span>
-          Explication <b>@{who}</b>
-        </span>
-        {A.vid ? (
-          <span>
-            Vidéo <b>@{nu(st, A.vid.u)}</b>
-          </span>
-        ) : null}
-        {ok.length ? (
-          <span>
-            Validée par{' '}
-            {ok.map((u, i) => (
-              <Fragment key={u}>
-                {i ? ', ' : null}
-                <b>@{nu(st, u)}</b>
-              </Fragment>
-            ))}{' '}
-            <Icon n="ck" />
-          </span>
-        ) : null}
-      </p>
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button
-          className={'vb' + (v > 0 ? ' on' : '')}
-          onClick={() => dispatch({ type: 'vote', n: 1 })}
-          aria-label="Bien vu"
-          aria-pressed={v > 0}
-        >
-          <Icon n="u" />
-        </button>
-        <b className="num">{A.k + v}</b>
-        <span className="mut text-sm">Bien vu</span>
-        <button
-          className={'vb ml-1' + (v < 0 ? ' on' : '')}
-          onClick={() => dispatch({ type: 'vote', n: -1 })}
-          aria-label="Pas convaincu"
-          aria-pressed={v < 0}
-        >
-          <Icon n="d" />
-        </button>
-        <button className="ab ml-auto" onClick={() => dispatch({ type: 'sty', k })}>
-          <Icon n="ph" />
-          Créer la Story
-        </button>
-      </div>
-      {mine ? null : ce(st, '*') ? (
-        <button
-          className={'ab mt-3' + (sv ? ' on' : '')}
-          onClick={() => dispatch({ type: 'val' })}
-          disabled={!!sv}
-          aria-pressed={!!sv}
-        >
-          <Icon n="ck" />
-          {sv ? 'Validée par toi' : 'Valider cette annotation · +' + XP.val + ' XP'}
-        </button>
-      ) : (
-        <p className="mut mt-3 flex items-start gap-1.5 text-xs">
-          <Icon n="ck" />
-          <span>
-            Validation réservée aux <b>Certifiés</b>. Encore {500 - st.xp} XP pour en être un.
-          </span>
-        </p>
-      )}
       <p className="mt-5 font-semibold">Note cette punchline</p>
       <p className="mut mb-2 text-xs">
         {nr ? (
@@ -395,9 +414,10 @@ function Decoded({ k }) {
         )}
       </p>
       <RateRow k={k} z="1.7rem" act="prate" />
-      <LyricVideo k={k} A={A} al={al} />
-      <MyAnnotations k={k} />
-      <Comments k={k} />
+      <button className="btn mt-6 w-full justify-center" onClick={() => dispatch({ type: 'sty', k })}>
+        <Icon n="p" fill size={16} />
+        Créer la vidéo
+      </button>
     </>
   );
 }

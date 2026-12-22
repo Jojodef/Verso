@@ -14,18 +14,19 @@ const valueAt = (i, e, el) => {
  * <Vin v={4.5} z="1.2rem" />            : affichage seul
  * <Vin v={r} k="a:al1" act="rate" />   : cliquable (act = 'rate' pour un album ou un son, 'prate' pour une punchline)
  * onPreview(valeur | null) : valeur survolée, pour mettre à jour une légende
+ * onPick(valeur) : disques cliquables qui rendent la valeur choisie à l'appelant (formulaire) au lieu de noter tout de suite
  */
-export function Vin({ v, z = '1.2rem', k, act = 'rate', onPreview }) {
+export function Vin({ v, z = '1.2rem', k, act = 'rate', onPreview, onPick }) {
   const { st, dispatch } = useApp();
   const [pv, setPv] = useState(null);
-  const live = !!k;
+  const live = !!k || !!onPick;
   const x = pv ?? v;
   const fxN = live && st.fx && st.fx.key === k ? st.fx.n : 0;
   const preview = val => {
     setPv(val);
     if (onPreview) onPreview(val);
   };
-  const rate = val => dispatch({ type: act, key: k, v: val });
+  const rate = val => (onPick ? onPick(val) : dispatch({ type: act, key: k, v: val }));
 
   return (
     <span

@@ -6,7 +6,7 @@
    - bio : 2 à 3 phrases
    - themes : [libellé, poids en %] (la somme fait ~100) ; mots : mots-clés qui reviennent dans ses textes
    - jalons : projets et moments clés HORS albums du catalogue : { y: année, k: genre du jalon, t: titre, d: texte }
-     (k : Débuts, Mixtape, EP, Single, Album, Scène, Collab, Livre). Les albums de Verso (AL) s'ajoutent tout seuls à la frise.
+     (certification facultative sur un single : none, or, platine, double-platine, diamant, double-diamant, triple-diamant, quadruple-diamant ; k : Débuts, Mixtape, EP, Single, Album, Scène, Collab, Livre). Les albums de Verso (AL) s'ajoutent tout seuls à la frise.
    - albums : petit texte sur chaque album du catalogue, affiché dans la frise (clé = id de l'album) */
 export const ART = {
   'selim-vaux': {
@@ -73,6 +73,7 @@ export const ART = {
       {
         y: 2019,
         k: 'Single',
+        certification: 'triple-diamant',
         t: 'Sillage',
         d: 'Son premier titre à dépasser les 100 000 écoutes, sans aucun relais radio.',
       },
@@ -122,6 +123,7 @@ export const ART = {
       {
         y: 2025,
         k: 'Single',
+        certification: 'diamant',
         t: 'Dernier métro',
         d: 'Le titre qui annonce l’EP. Il passe en boucle dans les playlists de nuit.',
       },
@@ -218,6 +220,7 @@ export const ART = {
       {
         y: 2023,
         k: 'Single',
+        certification: 'or',
         t: 'Balcon',
         d: 'Un titre court qui se répand sur les réseaux : plus de 500 000 vues en un mois.',
       },

@@ -32,11 +32,14 @@ function Del({ kind, id }) {
 /** Une annotation proposée. `line` : affiche aussi la ligne annotée (page du profil). */
 export function AnnItem({ a, line }) {
   const nav = useNav();
+  const { st } = useApp();
   return (
     <li className="pn rc">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="bdg">{kindLabel(a.kind)}</span>
-        <span className="mut text-xs">{day(a.d)} · sur cet appareil</span>
+        <span className="mut text-xs">
+          {day(a.d)} · sur {st.user ? 'ton compte' : 'cet appareil'}
+        </span>
       </p>
       {line ? (
         <blockquote
@@ -67,11 +70,14 @@ export function AnnItem({ a, line }) {
 /** Une punchline proposée. */
 export function PlItem({ p, link }) {
   const nav = useNav();
+  const { st } = useApp();
   return (
     <li className="pn rc">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="bdg">{p.tag}</span>
-        <span className="mut text-xs">{day(p.d)} · sur cet appareil</span>
+        <span className="mut text-xs">
+          {day(p.d)} · sur {st.user ? 'ton compte' : 'cet appareil'}
+        </span>
       </p>
       <blockquote
         className="lyr my-2 pl-3"
@@ -117,44 +123,6 @@ export function SongProposals({ id }) {
   );
 }
 
-/** Dans le tiroir, sous la citation : bouton qui ouvre le formulaire d'annotation de la ligne. */
-export function AnnotateButton({ k }) {
-  const { dispatch } = useApp();
-  const open = () => {
-    // passage sélectionné dans la citation du tiroir, s'il y en a un
-    const sel = window.getSelection();
-    const quote = document.querySelector('#panel blockquote');
-    const q = sel && !sel.isCollapsed && quote && quote.contains(sel.anchorNode) ? sel.toString() : '';
-    dispatch({ type: 'afo', k, q });
-  };
-  return (
-    <div className="mt-3">
-      <button className="ab" onClick={open}>
-        <Icon n="c" />
-        Annoter cette ligne
-      </button>
-      <p className="mut mt-1 text-xs">Sélectionne d’abord un passage de la citation pour le viser.</p>
-    </div>
-  );
-}
-
-/** Dans le tiroir : tes annotations sur cette ligne (rien si tu n'en as pas encore écrit). */
-export function MyAnnotations({ k }) {
-  const { st } = useApp();
-  const mine = st.prop.ann.filter(a => a.k === k);
-  if (!mine.length) return null;
-  return (
-    <section className="mt-6 pt-4" style={{ borderTop: '1.5px dashed var(--line)' }} aria-label="Tes annotations">
-      <p className="mb-2 text-sm font-semibold">Tes annotations sur cette ligne ({mine.length})</p>
-      <ul className="space-y-3">
-        {mine.map(a => (
-          <AnnItem key={a.id} a={a} />
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 /** Onglet « Propositions » du profil. */
 export function ProposalsTab() {
   const { st, dispatch } = useApp();
@@ -162,8 +130,16 @@ export function ProposalsTab() {
   return (
     <div className="max-w-2xl">
       <p className="xpl mb-5">
-        Tes propositions sont gardées dans <b>ce navigateur</b> : elles ne sont pas encore envoyées à la communauté, et
-        disparaissent si tu vides les données du site.
+        {st.user ? (
+          <>
+            Tes propositions sont enregistrées sur <b>ton compte</b>.
+          </>
+        ) : (
+          <>
+            Tes propositions sont gardées dans <b>ce navigateur</b> : elles ne sont pas encore envoyées à la communauté,
+            et disparaissent si tu vides les données du site.
+          </>
+        )}
       </p>
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <h2 className="sec-t">Punchlines proposées</h2>
@@ -183,18 +159,17 @@ export function ProposalsTab() {
           Une phrase qui claque et qui n’est pas encore sur Verso ? Propose-la avec le titre, l’artiste et un thème.
         </Empty>
       )}
-      <h2 className="sec-t mt-10 mb-3">Annotations de lignes</h2>
+      {/* on n’annote plus depuis le tiroir : la section ne montre que les annotations déjà écrites */}
       {ann.length ? (
-        <ul className="space-y-4">
-          {ann.map(a => (
-            <AnnItem key={a.id} a={a} line />
-          ))}
-        </ul>
-      ) : (
-        <Empty title="Aucune annotation">
-          Ouvre une punchline, puis « Annoter cette ligne » pour expliquer une ligne et donner son sens.
-        </Empty>
-      )}
+        <>
+          <h2 className="sec-t mt-10 mb-3">Annotations de lignes</h2>
+          <ul className="space-y-4">
+            {ann.map(a => (
+              <AnnItem key={a.id} a={a} line />
+            ))}
+          </ul>
+        </>
+      ) : null}
     </div>
   );
 }

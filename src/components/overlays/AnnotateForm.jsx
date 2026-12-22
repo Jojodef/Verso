@@ -68,7 +68,9 @@ function Body({ init }) {
           <p className="leading-relaxed whitespace-pre-line">{f.text.trim()}</p>
         </div>
         <p className="mut mt-3 text-xs">
-          Pour l’instant, ton annotation est gardée sur cet appareil, dans ton navigateur.
+          {st.user
+            ? 'Ton annotation sera enregistrée sur ton compte.'
+            : 'Pour l’instant, ton annotation est gardée sur cet appareil, dans ton navigateur.'}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button className="btn grow justify-center" onClick={send}>

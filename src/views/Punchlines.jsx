@@ -57,9 +57,9 @@ function RankRow({ k, n }) {
       </div>
       <div className="flex items-center gap-2">
         <Upvote k={k} />
-        <button className="sb hot" onClick={() => dispatch({ type: 'sty', k })} aria-label="Créer la Story">
+        <button className="sb hot" onClick={() => dispatch({ type: 'sty', k })} aria-label="Créer la vidéo">
           <Icon n="ph" size={15} />
-          <span className="hidden sm:inline">Story</span>
+          <span className="hidden sm:inline">Créer la vidéo</span>
         </button>
       </div>
     </li>
@@ -90,7 +90,7 @@ export default function Punchlines() {
     <>
       <h1 className="dp mb-2 text-5xl">Punchlines</h1>
       <p className="mut mb-3">
-        Trois punchlines par morceau, classées par la communauté. Touche une carte pour créer ta Story.
+        Trois punchlines par morceau, classées par la communauté. Touche une carte pour monter ton edit 2.5D.
       </p>
       <button className="btn s mb-5" onClick={() => dispatch({ type: 'pfo' })}>
         <Icon n="pl" size={14} />

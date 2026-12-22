@@ -1,19 +1,19 @@
 /* Fiche d'un son : note, extrait de 30 s, 3 meilleures punchlines, edits, autres titres de l'album. */
-import { AL, S } from '../data/index.js';
-import { note } from '../lib/format.js';
+import { AL, S, ks } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, avg, top3 } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Pcw } from '../components/cards/StoryCard.jsx';
+import { albumAccent } from '../lib/accent.js';
 import ArtistLink from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { SongProposals } from '../components/Proposals.jsx';
-import Acts from '../components/ui/Acts.jsx';
+import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
-import { Cover, Empty } from '../components/ui/Media.jsx';
-import { Avd, RateRow, Vin } from '../components/ui/Vinyl.jsx';
+import { Empty } from '../components/ui/Media.jsx';
+import { Vin } from '../components/ui/Vinyl.jsx';
 
 export default function Track() {
   const { st, dispatch } = useApp();
@@ -29,61 +29,48 @@ export default function Track() {
     kk = top3(st, id),
     es = EDA(st).filter(e => e.s === id);
   return (
-    <>
+    <div className="alb" style={albumAccent(al)}>
       <nav className="pcrumb mb-5" aria-label="Fil d’Ariane">
         <button onClick={() => nav({ v: 'home' })}>Découvrir</button> ›{' '}
         <button onClick={() => nav({ v: 'al', al: s.al })}>{al.t}</button> › <span>{s.t}</span>
       </nav>
-      <section className="alh">
-        <div className="halo" style={{ '--halo': al.dom }} />
-        <div className="sleeve">
-          <div className="disc">
-            <Avd v={v} z="11.3rem" lab={al.lab} />
-          </div>
-          <div className="relative">
-            <Cover a={s.al} />
-            {st.f[k] ? <span className="sticker">Favori</span> : null}
-          </div>
+      <DetailHero
+        cover={s.al}
+        cert={s.certification}
+        fav={!!st.f[k]}
+        footer={
+          <DetailStats
+            v={v}
+            n={n}
+            items={[
+              ['Punchlines', ks(id).length],
+              ['Edits', es.length],
+            ]}
+          />
+        }
+      >
+        <p className="mut meta text-sm">
+          Son {al.kd === 'EP' ? 'de l’EP' : 'de l’album'}{' '}
+          <button className="lnk" onClick={() => nav({ v: 'al', al: s.al, s: id })}>
+            {al.t}
+          </button>{' '}
+          · {al.y}
+          <CertTag c={s.certification} />
+        </p>
+        <h1 className="dp">{s.t}</h1>
+        <p className="text-lg">
+          <ArtistLink name={al.ar} />
+        </p>
+        <MediaBadges id={id} className="mt-1" />
+        <p className="mut meta text-sm">
+          Piste {i + 1} sur {al.tr.length} · {s.d}
+        </p>
+        <div className="mt-3">
+          <ListenButton id={id} />
         </div>
-        <div className="min-w-0 flex-1" style={{ minWidth: 'min(100%,16rem)' }}>
-          <p className="mut meta text-sm">
-            Son {al.kd === 'EP' ? 'de l’EP' : 'de l’album'}{' '}
-            <button className="lnk" onClick={() => nav({ v: 'al', al: s.al, s: id })}>
-              {al.t}
-            </button>{' '}
-            · {al.y}
-          </p>
-          <h1 className="dp">{s.t}</h1>
-          <p className="text-lg">
-            <ArtistLink name={al.ar} />
-          </p>
-          <MediaBadges id={id} className="mt-1" />
-          <p className="mut meta text-sm">
-            Piste {i + 1} sur {al.tr.length} · {s.d}
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Vin v={v} z="1.5rem" />
-            <span className="num text-xl font-bold">{note(v)}</span>
-            <span className="mut meta text-sm">sur 5 · {n.toLocaleString('fr-FR')} notes</span>
-          </div>
-          <div className="mt-3">
-            <ListenButton id={id} />
-          </div>
-        </div>
-      </section>
+      </DetailHero>
 
-      <section className="pn rc mt-6">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          <div>
-            <p className="mb-1 font-semibold">Ta note</p>
-            <RateRow k={k} z="2.6rem" />
-            <p className="mut mt-1 text-xs">Touche la moitié gauche d’un vinyle pour un demi-point.</p>
-          </div>
-          <div className="md:ml-auto">
-            <Acts k={k} m="flq" />
-          </div>
-        </div>
-      </section>
+      <RateBar k={k} m="flq" />
 
       <MiniPlayer a={s.al} />
 
@@ -92,7 +79,9 @@ export default function Track() {
           <h2 className="sec-t">Les 3 meilleures punchlines</h2>
           <span className="mut pb-1 text-sm">Classées par la communauté</span>
         </div>
-        <p className="mut text-sm">Touche une carte pour créer ta Story, ou « Explication » pour lire l’explication.</p>
+        <p className="mut text-sm">
+          Touche une carte pour monter ton edit 2.5D, ou « Explication » pour lire l’explication.
+        </p>
         <button
           className="btn s mt-3"
           onClick={() => dispatch({ type: 'pfo', s: id })}
@@ -157,6 +146,6 @@ export default function Track() {
           })}
         </ol>
       </section>
-    </>
+    </div>
   );
 }

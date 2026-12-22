@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import Header from './components/Header.jsx';
+import AuthModal from './components/overlays/AuthModal.jsx';
+import RateModal from './components/overlays/RateModal.jsx';
 import AnnotateForm from './components/overlays/AnnotateForm.jsx';
 import Drawer from './components/overlays/Drawer.jsx';
 import EditPlayer from './components/overlays/EditPlayer.jsx';
@@ -9,6 +11,7 @@ import ProposePunchline from './components/overlays/ProposePunchline.jsx';
 import StoryModal from './components/overlays/StoryModal.jsx';
 import Toast from './components/overlays/Toast.jsx';
 import SvgDefs from './components/SvgDefs.jsx';
+import { fromPath, toPath, toTitle } from './lib/route.js';
 import { AppProvider, useApp } from './store/AppContext.jsx';
 import { PlayerProvider } from './store/PlayerContext.jsx';
 import { useTheme } from './theme/useTheme.js';
@@ -25,7 +28,7 @@ const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */
 function useBodyState(st) {
-  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf);
+  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm);
   useEffect(() => {
     document.body.dataset.v = st.v;
   }, [st.v]);
@@ -62,12 +65,32 @@ function useScrollOnNav(st) {
   }, [st.nav, st.target]);
 }
 
+/** Historique du navigateur : chaque changement de page ajoute une entrée (pushState) ; Retour / Suivant (popstate) la restaurent. */
+function useHistorySync(st, dispatch) {
+  useEffect(() => {
+    const onPop = () => dispatch({ type: 'route', patch: fromPath(window.location.pathname) || { v: 'home' } });
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [dispatch]);
+  useEffect(() => {
+    const path = toPath(st);
+    // après un Retour, l'adresse est déjà la bonne : rien à ajouter ; une adresse inconnue est corrigée sans nouvelle entrée
+    if (window.location.pathname.replace(/\/+$/, '') !== path.replace(/\/+$/, '')) {
+      if (fromPath(window.location.pathname)) window.history.pushState(null, '', path);
+      else window.history.replaceState(null, '', path);
+    }
+    document.title = toTitle(st);
+  }, [st.v, st.al, st.tk, st.ar, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 /** Échap ferme la fenêtre du dessus ; ← → changent d'edit dans le lecteur. */
 function useGlobalKeys(st, dispatch) {
   useEffect(() => {
     const onKey = e => {
       if (e.key === 'Escape') {
-        if (st.af) dispatch({ type: 'afx' });
+        if (st.rm) dispatch({ type: 'rvx' });
+        else if (st.au) dispatch({ type: 'aux' });
+        else if (st.af) dispatch({ type: 'afx' });
         else if (st.pf) dispatch({ type: 'pfx' });
         else if (st.sy) dispatch({ type: 'stx' });
         else if (st.ed) dispatch({ type: 'edx' });
@@ -83,7 +106,7 @@ function useGlobalKeys(st, dispatch) {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
+  }, [st.rm, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
 }
 
 function Shell({ theme }) {
@@ -91,6 +114,7 @@ function Shell({ theme }) {
   useBodyState(st);
   useScrollOnNav(st);
   useGlobalKeys(st, dispatch);
+  useHistorySync(st, dispatch);
   const View = VIEWS[st.v];
   return (
     <>
@@ -109,6 +133,8 @@ function Shell({ theme }) {
       <PostEdit />
       <AnnotateForm />
       <ProposePunchline />
+      <AuthModal />
+      <RateModal />
       <ListenPanel />
       {/* grain argentique 35 mm : visible seulement en sombre */}
       <div id="grain" aria-hidden="true" />

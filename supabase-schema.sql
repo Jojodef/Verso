@@ -1,0 +1,468 @@
+-- Verso : comptes, notes, favoris, explications, XP et punchlines (à coller dans l'éditeur SQL de Supabase, puis « Run »).
+-- Sûr à relancer : tout est créé avec « if not exists » / « create or replace » ou supprimé avant d'être recréé.
+--
+-- Principe de sécurité : la RLS est activée sur chaque table. Tout le monde peut LIRE les profils, notes,
+-- punchlines et explications ; les favoris, listes, écoutes (saves) et le détail des XP (xp_events) ne sont lisibles que par leur
+-- propriétaire. Seul le propriétaire peut créer, modifier ou supprimer ses lignes. Les droits sont aussi limités colonne par colonne :
+-- un utilisateur ne peut pas s'attribuer de l'XP ni des likes depuis le navigateur.
+
+-- ───────────────────────── profiles ─────────────────────────
+create table if not exists public.profiles (
+  id          uuid primary key references auth.users (id) on delete cascade,
+  username    text not null unique check (username ~ '^[a-z0-9_]{3,20}$'),
+  avatar_url  text check (avatar_url is null or (avatar_url ~ '^https://' and char_length(avatar_url) <= 500)),
+  bio         text check (char_length(bio) <= 280),
+  xp          integer not null default 0 check (xp >= 0),
+  created_at  timestamptz not null default now()
+);
+
+-- ───────────────────────── ratings ─────────────────────────
+-- item_id : identifiant d'un album ou d'un son du catalogue (ex. 'al2', 's6'). item_type : 'album' ou 'single' (un son).
+-- Une ligne = la note (score), l'avis écrit (review) et la date d'écoute (listened_on) d'un utilisateur sur un titre : tous facultatifs.
+create table if not exists public.ratings (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  item_id     text not null check (char_length(item_id) between 1 and 60),
+  item_type   text not null check (item_type in ('album', 'single')),
+  score       numeric(2, 1) check (score between 0.5 and 5 and score * 2 = floor(score * 2)),
+  review      text check (review is null or char_length(btrim(review)) between 1 and 600),
+  listened_on date check (listened_on is null or (listened_on >= date '2000-01-01' and listened_on <= current_date + 1)),
+  reviewed_at timestamptz, -- date de l'avis, posée par le serveur (déclencheur ci-dessous)
+  created_at  timestamptz not null default now(),
+  unique (user_id, item_type, item_id),
+  constraint ratings_has_content check (score is not null or review is not null or listened_on is not null)
+);
+-- mise à jour d'une base créée avant l'avis et la date d'écoute (sans effet sinon)
+alter table public.ratings alter column score drop not null;
+alter table public.ratings add column if not exists review text
+  check (review is null or char_length(btrim(review)) between 1 and 600);
+alter table public.ratings add column if not exists listened_on date
+  check (listened_on is null or (listened_on >= date '2000-01-01' and listened_on <= current_date + 1));
+alter table public.ratings drop constraint if exists ratings_has_content;
+alter table public.ratings add constraint ratings_has_content
+  check (score is not null or review is not null or listened_on is not null);
+alter table public.ratings add column if not exists reviewed_at timestamptz;
+create index if not exists ratings_user_idx on public.ratings (user_id);
+
+create or replace function public.ratings_review_date()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if new.review is null then
+    new.reviewed_at := null;
+  elsif tg_op = 'INSERT' or new.review is distinct from old.review then
+    new.reviewed_at := now();
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists ratings_review_date on public.ratings;
+create trigger ratings_review_date before insert or update on public.ratings
+  for each row execute function public.ratings_review_date();
+
+-- ───────────────────────── saves ─────────────────────────
+-- Une ligne = un favori (fav), un titre de « Ma liste » (list) ou un titre écouté (heard). Retirer = supprimer la ligne.
+create table if not exists public.saves (
+  user_id     uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  kind        text not null check (kind in ('fav', 'list', 'heard')),
+  item_type   text not null check (item_type in ('album', 'single')),
+  item_id     text not null check (char_length(item_id) between 1 and 60),
+  created_at  timestamptz not null default now(),
+  primary key (user_id, kind, item_type, item_id)
+);
+
+-- ───────────────────────── catalogue des punchlines ─────────────────────────
+-- Identifiants des punchlines du site (src/data/songs.js) ; is_open = « à décrypter » (sans explication dans le catalogue).
+-- Sert à refuser une explication sur une punchline inventée. `npm run verifier` compare cette liste au catalogue :
+-- après un ajout de punchlines, complète-la ici puis relance ce fichier.
+create table if not exists public.catalog_punchlines (
+  id       text primary key check (id ~ '^[A-Za-z0-9-]{1,60}$'),
+  is_open  boolean not null,
+  votes_count integer not null default 0 check (votes_count >= 0) -- votes pour l'explication du catalogue
+);
+alter table public.catalog_punchlines add column if not exists votes_count integer not null default 0 check (votes_count >= 0);
+insert into public.catalog_punchlines (id, is_open) values
+  -- début liste
+  ('a1', false), ('a2', false), ('a3', false), ('b1', false), ('b2', false), ('b3', false), ('c1', false),
+  ('c2', false), ('c3', false), ('d1', false), ('d2', true), ('d3', false), ('e1', false), ('e2', true),
+  ('e3', false), ('f1', false), ('f2', true), ('f3', false), ('g1', false), ('g2', true), ('g3', false),
+  ('h1', false), ('h2', false), ('h3', false), ('i1', false), ('i2', false), ('i3', false)
+  -- fin liste
+  on conflict (id) do update set is_open = excluded.is_open;
+
+-- ───────────────────────── explanations ─────────────────────────
+-- kind : 'reponse' = explication d'une punchline (une par personne et par punchline), soumise au vote ; elle rapporte de l'XP
+-- si la punchline est à décrypter (is_open), pas si c'est une autre version de l'explication du catalogue ;
+-- 'explication' / 'analyse' = annotation d'une ligne (« Annoter cette ligne », sans XP). quote : passage visé.
+create table if not exists public.explanations (
+  id            text primary key check (id ~ '^[A-Za-z0-9-]{1,40}$'),
+  user_id       uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  punchline_id  text not null references public.catalog_punchlines (id),
+  kind          text not null check (kind in ('reponse', 'explication', 'analyse')),
+  text          text not null check (char_length(btrim(text)) >= 12 and char_length(text) <= case kind when 'reponse' then 400 else 600 end),
+  quote         text not null default '' check (char_length(quote) <= 160),
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  votes_count   integer not null default 0 check (votes_count >= 0) -- tenu à jour par explanation_votes_count
+);
+alter table public.explanations add column if not exists votes_count integer not null default 0 check (votes_count >= 0);
+create unique index if not exists explanations_one_answer on public.explanations (user_id, punchline_id) where kind = 'reponse';
+create index if not exists explanations_punchline_idx on public.explanations (punchline_id, created_at);
+
+create or replace function public.explanations_guard()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if tg_op = 'UPDATE' then
+    if new.text is distinct from old.text then
+      new.updated_at := now(); -- pas quand seul le compteur de votes bouge
+    end if;
+    return new;
+  end if;
+  if (select count(*) from public.explanations where user_id = new.user_id) >= 500 then
+    raise exception 'Limite de 500 explications atteinte';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists explanations_guard on public.explanations;
+create trigger explanations_guard before insert or update on public.explanations
+  for each row execute function public.explanations_guard();
+
+-- ───────────────────────── explanation_votes ─────────────────────────
+-- Une ligne = un vote ▲. La cible est soit l'explication d'un utilisateur (explanation_id), soit celle du catalogue
+-- (catalog_id). Un vote par personne et par explication, imposé par les deux index uniques. Retirer = supprimer la ligne.
+create table if not exists public.explanation_votes (
+  id              bigint generated always as identity primary key,
+  user_id         uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  explanation_id  text references public.explanations (id) on delete cascade,
+  catalog_id      text references public.catalog_punchlines (id) on delete cascade,
+  created_at      timestamptz not null default now(),
+  constraint explanation_votes_one_target check (num_nonnulls(explanation_id, catalog_id) = 1)
+);
+create unique index if not exists explanation_votes_once on public.explanation_votes (user_id, explanation_id)
+  where explanation_id is not null;
+create unique index if not exists explanation_votes_catalog_once on public.explanation_votes (user_id, catalog_id)
+  where catalog_id is not null;
+create index if not exists explanation_votes_target_idx on public.explanation_votes (explanation_id);
+create index if not exists explanation_votes_catalog_idx on public.explanation_votes (catalog_id);
+
+-- Compteurs votes_count : le navigateur ne peut pas les écrire, seul ce déclencheur le fait.
+create or replace function public.explanation_votes_count()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'INSERT' then
+    update public.explanations set votes_count = votes_count + 1 where id = new.explanation_id;
+    update public.catalog_punchlines set votes_count = votes_count + 1 where id = new.catalog_id;
+  else
+    update public.explanations set votes_count = greatest(0, votes_count - 1) where id = old.explanation_id;
+    update public.catalog_punchlines set votes_count = greatest(0, votes_count - 1) where id = old.catalog_id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.explanation_votes_count() from public, anon, authenticated;
+drop trigger if exists explanation_votes_count on public.explanation_votes;
+create trigger explanation_votes_count after insert or delete on public.explanation_votes
+  for each row execute function public.explanation_votes_count();
+
+-- ───────────────────────── xp_events ─────────────────────────
+-- Une ligne = une action qui a rapporté de l'XP, une seule fois par cible (la clé primaire l'impose).
+-- Personne n'écrit ici directement : tout passe par award_xp, qui met aussi profiles.xp à jour.
+create table if not exists public.xp_events (
+  user_id     uuid not null references public.profiles (id) on delete cascade,
+  kind        text not null check (kind in ('txt', 'bty', 'val', 'me2', 'ed', 'rv')),
+  ref         text not null check (ref ~ '^[A-Za-z0-9-]{1,60}$'),
+  amount      integer not null check (amount > 0),
+  created_at  timestamptz not null default now(),
+  primary key (user_id, kind, ref)
+);
+
+-- Le navigateur dit QUOI (l'action et sa cible), jamais COMBIEN. Barème : garder identique à XP (src/data/community.js).
+-- Renvoie le total d'XP du compte. Une action déjà récompensée ou au-delà de 100 par jour ne rapporte rien.
+-- Vérifiés sur le serveur : l'avis d'album (rv), l'explication (txt) et sa prime (bty, pour la première réponse seulement).
+-- Demande (me2) et validation (val) : la punchline doit exister au catalogue. Edits (ed) : pas encore stockés, donc pas
+-- vérifiables ; seuls les doublons et la limite par jour s'appliquent.
+create or replace function public.award_xp(p_kind text, p_ref text)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid   uuid := auth.uid();
+  pts   integer;
+  total integer;
+begin
+  if uid is null then
+    raise exception 'Connexion requise';
+  end if;
+  pts := case p_kind
+    when 'txt' then 20 when 'bty' then 10 when 'val' then 5
+    when 'me2' then 1 when 'ed' then 15 when 'rv' then 10 end;
+  if pts is null or p_ref is null or p_ref !~ '^[A-Za-z0-9-]{1,60}$' then
+    raise exception 'Action inconnue';
+  end if;
+  -- verrou sur le profil : deux appels simultanés passent l'un après l'autre
+  select xp into total from public.profiles where id = uid for update;
+  if not found then
+    raise exception 'Profil introuvable';
+  end if;
+  if (p_kind = 'rv' and not exists (
+        select 1 from public.ratings
+        where user_id = uid and item_type = 'album' and item_id = p_ref and review is not null))
+     or (p_kind in ('txt', 'bty') and not exists (
+        select 1 from public.explanations where user_id = uid and punchline_id = p_ref and kind = 'reponse'))
+     or (p_kind in ('txt', 'bty') and not exists ( -- une autre version d'une explication existante ne rapporte rien
+        select 1 from public.catalog_punchlines where id = p_ref and is_open))
+     or (p_kind = 'bty' and uid is distinct from (
+        select user_id from public.explanations where punchline_id = p_ref and kind = 'reponse'
+        order by created_at, id limit 1))
+     or (p_kind = 'me2' and not exists (select 1 from public.catalog_punchlines where id = p_ref and is_open))
+     or (p_kind = 'val' and not exists (select 1 from public.catalog_punchlines where id = p_ref))
+     or (p_kind = 'val' and total < 500)
+     or (select count(*) from public.xp_events
+         where user_id = uid and created_at > now() - interval '1 day') >= 100 then
+    return total;
+  end if;
+  insert into public.xp_events (user_id, kind, ref, amount) values (uid, p_kind, p_ref, pts)
+    on conflict do nothing;
+  if found then
+    update public.profiles set xp = xp + pts where id = uid returning xp into total;
+  end if;
+  return total;
+end;
+$$;
+revoke execute on function public.award_xp(text, text) from public, anon;
+grant execute on function public.award_xp(text, text) to authenticated;
+
+-- Supprimer son explication reprend l'XP qu'elle a rapportée : pas d'XP pour un texte qui n'existe plus.
+create or replace function public.explanations_take_back_xp()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  lost integer;
+begin
+  -- même verrou que award_xp ; aucun profil = compte en cours de suppression, rien à faire
+  perform 1 from public.profiles where id = old.user_id for update;
+  if not found then
+    return null;
+  end if;
+  with gone as (
+    delete from public.xp_events
+    where user_id = old.user_id and ref = old.punchline_id and kind in ('txt', 'bty')
+    returning amount
+  ) select coalesce(sum(amount), 0) into lost from gone;
+  if lost > 0 then
+    update public.profiles set xp = greatest(0, xp - lost) where id = old.user_id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.explanations_take_back_xp() from public, anon, authenticated;
+drop trigger if exists explanations_take_back_xp on public.explanations;
+create trigger explanations_take_back_xp after delete on public.explanations
+  for each row when (old.kind = 'reponse') execute function public.explanations_take_back_xp();
+
+-- ───────────────────────── punchlines ─────────────────────────
+-- Punchlines proposées par les utilisateurs : une phrase courte, jamais un couplet (droits d'auteur).
+-- item_id : le son du catalogue visé, s'il existe. title / artist / tag / context : ce que le formulaire demande.
+create table if not exists public.punchlines (
+  id           text primary key default gen_random_uuid()::text check (char_length(id) <= 40),
+  user_id      uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  item_id      text check (item_id is null or char_length(item_id) between 1 and 60),
+  title        text not null check (char_length(title) between 1 and 80),
+  artist       text not null check (char_length(artist) between 1 and 60),
+  tag          text not null check (char_length(tag) between 1 and 24),
+  context      text not null default '' check (char_length(context) <= 280),
+  text         text not null check (char_length(btrim(text)) between 12 and 140),
+  likes_count  integer not null default 0 check (likes_count >= 0),
+  created_at   timestamptz not null default now()
+);
+create index if not exists punchlines_user_idx on public.punchlines (user_id);
+create index if not exists punchlines_item_idx on public.punchlines (item_id);
+
+-- Limites : 3 punchlines par son et par utilisateur, 200 au total (comme dans l'app).
+create or replace function public.punchlines_limits()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if new.item_id is not null
+     and (select count(*) from public.punchlines
+          where user_id = new.user_id and item_id = new.item_id) >= 3 then
+    raise exception 'Au plus 3 punchlines par son';
+  end if;
+  if (select count(*) from public.punchlines where user_id = new.user_id) >= 200 then
+    raise exception 'Limite de 200 punchlines atteinte';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists punchlines_limits on public.punchlines;
+create trigger punchlines_limits before insert on public.punchlines
+  for each row execute function public.punchlines_limits();
+
+-- ───────────────────────── création automatique du profil ─────────────────────────
+-- À l'inscription, le pseudo vient des métadonnées (champ « username » du formulaire). Un pseudo invalide ou déjà pris
+-- est remplacé par « user_xxxxxxxx » : l'inscription n'échoue jamais pour ça. Le pseudo n'a aucun rôle de sécurité.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  wanted text := lower(coalesce(new.raw_user_meta_data ->> 'username', ''));
+begin
+  if wanted !~ '^[a-z0-9_]{3,20}$' or exists (select 1 from public.profiles where username = wanted) then
+    wanted := 'user_' || substr(replace(new.id::text, '-', ''), 1, 8);
+  end if;
+  insert into public.profiles (id, username) values (new.id, wanted);
+  return new;
+end;
+$$;
+-- fonction réservée au déclencheur : pas appelable depuis l'API
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ───────────────────────── RLS ─────────────────────────
+alter table public.profiles   enable row level security;
+alter table public.ratings    enable row level security;
+alter table public.punchlines enable row level security;
+alter table public.saves      enable row level security;
+alter table public.xp_events  enable row level security;
+alter table public.explanations enable row level security;
+alter table public.explanation_votes enable row level security;
+alter table public.catalog_punchlines enable row level security;
+
+-- lecture : tout le monde (visiteurs compris)
+drop policy if exists "profiles_read" on public.profiles;
+create policy "profiles_read" on public.profiles for select to anon, authenticated using (true);
+drop policy if exists "ratings_read" on public.ratings;
+create policy "ratings_read" on public.ratings for select to anon, authenticated using (true);
+drop policy if exists "punchlines_read" on public.punchlines;
+create policy "punchlines_read" on public.punchlines for select to anon, authenticated using (true);
+
+-- profils : modification par le propriétaire ; pas d'insertion ni de suppression depuis l'API (déclencheur / cascade)
+drop policy if exists "profiles_update_own" on public.profiles;
+create policy "profiles_update_own" on public.profiles for update to authenticated
+  using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
+
+-- notes : le propriétaire crée, modifie, supprime
+drop policy if exists "ratings_insert_own" on public.ratings;
+create policy "ratings_insert_own" on public.ratings for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "ratings_update_own" on public.ratings;
+create policy "ratings_update_own" on public.ratings for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "ratings_delete_own" on public.ratings;
+create policy "ratings_delete_own" on public.ratings for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- punchlines : idem
+drop policy if exists "punchlines_insert_own" on public.punchlines;
+create policy "punchlines_insert_own" on public.punchlines for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "punchlines_update_own" on public.punchlines;
+create policy "punchlines_update_own" on public.punchlines for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "punchlines_delete_own" on public.punchlines;
+create policy "punchlines_delete_own" on public.punchlines for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- favoris, liste, écoutes : privés, le propriétaire lit, ajoute et retire
+drop policy if exists "saves_read_own" on public.saves;
+create policy "saves_read_own" on public.saves for select to authenticated
+  using ((select auth.uid()) = user_id);
+drop policy if exists "saves_insert_own" on public.saves;
+create policy "saves_insert_own" on public.saves for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "saves_delete_own" on public.saves;
+create policy "saves_delete_own" on public.saves for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- explications : lecture publique, l'auteur crée, modifie, supprime
+drop policy if exists "explanations_read" on public.explanations;
+create policy "explanations_read" on public.explanations for select to anon, authenticated using (true);
+drop policy if exists "explanations_insert_own" on public.explanations;
+create policy "explanations_insert_own" on public.explanations for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "explanations_update_own" on public.explanations;
+create policy "explanations_update_own" on public.explanations for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "explanations_delete_own" on public.explanations;
+create policy "explanations_delete_own" on public.explanations for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- votes : lecture publique ; un utilisateur connecté ajoute et retire les siens, jamais sur sa propre explication
+drop policy if exists "explanation_votes_read" on public.explanation_votes;
+create policy "explanation_votes_read" on public.explanation_votes for select to anon, authenticated using (true);
+drop policy if exists "explanation_votes_insert_own" on public.explanation_votes;
+create policy "explanation_votes_insert_own" on public.explanation_votes for insert to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and (
+      exists (select 1 from public.explanations e
+              where e.id = explanation_id and e.kind = 'reponse' and e.user_id <> (select auth.uid()))
+      or exists (select 1 from public.catalog_punchlines c where c.id = catalog_id and not c.is_open)
+    )
+  );
+drop policy if exists "explanation_votes_delete_own" on public.explanation_votes;
+create policy "explanation_votes_delete_own" on public.explanation_votes for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- catalogue : lecture publique, aucune écriture depuis l'API
+drop policy if exists "catalog_punchlines_read" on public.catalog_punchlines;
+create policy "catalog_punchlines_read" on public.catalog_punchlines for select to anon, authenticated using (true);
+
+-- XP : le propriétaire lit seulement (écriture par award_xp)
+drop policy if exists "xp_events_read_own" on public.xp_events;
+create policy "xp_events_read_own" on public.xp_events for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- ───────────────────────── droits par colonne ─────────────────────────
+-- La RLS filtre les lignes ; ces droits filtrent les colonnes (xp et likes_count ne sont pas modifiables côté client).
+revoke all on public.profiles, public.ratings, public.punchlines, public.saves, public.xp_events,
+  public.explanations, public.explanation_votes, public.catalog_punchlines from anon, authenticated;
+grant select on public.profiles, public.ratings, public.punchlines to anon, authenticated;
+
+grant update (username, avatar_url, bio) on public.profiles to authenticated;
+
+grant insert (user_id, item_id, item_type, score, review, listened_on) on public.ratings to authenticated;
+grant update (score, review, listened_on) on public.ratings to authenticated;
+grant delete on public.ratings to authenticated;
+
+grant insert (id, user_id, item_id, title, artist, tag, context, text) on public.punchlines to authenticated;
+grant update (title, artist, tag, context, text) on public.punchlines to authenticated;
+grant delete on public.punchlines to authenticated;
+
+grant select, delete on public.saves to authenticated;
+grant insert (user_id, kind, item_type, item_id) on public.saves to authenticated;
+
+grant select on public.xp_events to authenticated;
+
+grant select on public.explanations, public.explanation_votes, public.catalog_punchlines to anon, authenticated;
+grant insert (id, user_id, punchline_id, kind, text, quote) on public.explanations to authenticated;
+grant update (text) on public.explanations to authenticated;
+grant delete on public.explanations to authenticated;
+
+grant insert (user_id, explanation_id, catalog_id) on public.explanation_votes to authenticated;
+grant delete on public.explanation_votes to authenticated;

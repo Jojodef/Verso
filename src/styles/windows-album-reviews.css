@@ -89,12 +89,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.pcw .vhs .d b {
-  top: 21cqw;
-}
-.pcw .vhs .d span {
-  top: 21.6cqw;
-}
 .sb {
   display: inline-flex;
   align-items: center;
@@ -140,7 +134,7 @@ body.mo {
 }
 .sbx {
   position: relative;
-  width: min(25rem, 100%);
+  width: min(48rem, 100%);
   margin: auto;
   padding: 1rem 1rem 1.1rem;
 }
@@ -150,64 +144,19 @@ body.mo {
   right: 0.7rem;
 }
 .sprev {
-  width: min(100%, calc((100vh - 22rem) * 0.5625));
-  min-width: 13.5rem;
-  margin: 0.9rem auto 0;
+  width: min(100%, 15rem);
+  margin: 0.9rem auto 1rem;
+}
+@media (min-width: 46rem) {
+  .sprev {
+    width: 100%;
+    margin: 0;
+  }
 }
 .sprev .pcd {
   box-shadow:
     0 24px 40px -18px #000c,
     0 0 0 1px #0003;
-}
-.amc {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-top: 1rem;
-}
-.amc button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
-  border: 1.5px solid var(--line);
-  border-radius: 99px;
-  background: var(--pn);
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: transform 0.15s;
-}
-.amc button:hover {
-  transform: translateY(-1px);
-}
-.amc button[aria-pressed='true'] {
-  border-color: var(--tx);
-  background: var(--tx);
-  color: var(--paper);
-}
-.sp {
-  display: block;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  flex: none;
-  box-shadow: inset 0 0 0 1px #0004;
-}
-.sp.rain {
-  background: linear-gradient(135deg, #12304c, #6fd0ff);
-}
-.sp.gold {
-  background: linear-gradient(135deg, #6b4e12, #f0cf6e);
-}
-.sp.vhs {
-  background: linear-gradient(135deg, #1c2a72, #ff2d6f 60%, #25f4ee);
-}
-.sp.dark {
-  background: linear-gradient(135deg, #060304, #d1121f);
-}
-.sp.neon {
-  background: linear-gradient(135deg, #25093f, #ff2d9a 55%, #19e6ff);
 }
 .btn.sdl {
   position: relative;
@@ -231,10 +180,6 @@ body.mo {
   transform-origin: 0 50%;
   transform: scaleX(0);
   background: #ffffff59;
-}
-.sdl.go .fl {
-  transform: scaleX(1);
-  transition: transform 1.2s linear;
 }
 
 /* fiche album */

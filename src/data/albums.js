@@ -2,6 +2,7 @@
 /* albums : dom = couleur dominante de la pochette (halo), gn = genre */
 export const AL = {
   al1: {
+    certification: 'quadruple-diamant',
     t: 'Asphalte & Or',
     ar: 'Sélim Vaux',
     y: 2024,
@@ -16,6 +17,7 @@ export const AL = {
     tg: 'fr',
   },
   al2: {
+    certification: 'double-diamant',
     t: 'Néon Mélancolie',
     ar: 'Dame Okapi',
     y: 2023,
@@ -30,6 +32,7 @@ export const AL = {
     tg: 'cl',
   },
   al3: {
+    certification: 'platine',
     t: 'Dernier RER',
     ar: 'Kenzo Marée',
     y: 2026,
@@ -44,6 +47,7 @@ export const AL = {
     tg: 'new',
   },
   al4: {
+    certification: 'or',
     t: 'Soleil de Plomb',
     ar: 'Inès Carbone',
     y: 2021,
@@ -58,6 +62,7 @@ export const AL = {
     tg: 'cl',
   },
   al5: {
+    certification: 'double-platine',
     t: 'Zone Grise',
     ar: 'Yaya Brume',
     y: 2019,
@@ -72,6 +77,7 @@ export const AL = {
     tg: 'cl',
   },
   al6: {
+    certification: 'none',
     t: 'Cité Verte',
     ar: 'Soraya Bleu',
     y: 2026,

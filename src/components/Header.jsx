@@ -15,7 +15,7 @@ const NAV = [
 const navOn = (st, n) => (n === 'home' ? ['home', 'al', 'tr', 'ar'].includes(st.v) : st.v === n);
 
 export default function Header({ theme }) {
-  const { st } = useApp();
+  const { st, dispatch } = useApp();
   const nav = useNav();
   const tabs = useRef(null);
 
@@ -65,10 +65,11 @@ export default function Header({ theme }) {
         </div>
         <button
           className={'pfb order-2 sm:order-3 lg:order-4' + (st.v === 'prof' ? ' on' : '')}
-          onClick={() => nav({ v: 'prof', tab: 'a' })}
-          aria-label={'Mon profil, @' + st.me}
+          onClick={() => dispatch({ type: 'auo' })}
+          aria-haspopup="dialog"
+          aria-label={st.user ? 'Mon compte, @' + st.me : 'Se connecter ou créer un compte'}
           aria-current={st.v === 'prof' ? 'page' : undefined}
-          title={'@' + st.me}
+          title={st.user ? '@' + st.me : 'Se connecter'}
         >
           <Avatar u={st.me} z="1.9rem" />
         </button>

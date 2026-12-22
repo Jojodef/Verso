@@ -1,21 +1,22 @@
 /* Fiche album : note, lecteur 30 s, tracklist avec punchlines, edits de la communauté, avis. */
 import { useState } from 'react';
 import { AL, ARTISTES, S, P, RV, XP, ks } from '../data/index.js';
-import { cap, cut, durT, fmt, note } from '../lib/format.js';
+import { cap, cut, durT, fmt } from '../lib/format.js';
 import ArtistLink from '../components/ArtistLink.jsx';
 import { MediaBadges } from '../components/Listen.jsx';
-import SpotifyPlayer from '../components/SpotifyPlayer.jsx';
+import { mediaOf } from '../lib/media.js';
+import { albumAccent } from '../lib/accent.js';
 import { useApp } from '../store/AppContext.jsx';
-import { usePlayer } from '../store/PlayerContext.jsx';
+import { usePlayer, useTime } from '../store/PlayerContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { EDA, avg, getA, top3 } from '../store/selectors.js';
+import { EDA, avg, getA, myReview, top3 } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Upvote } from '../components/cards/StoryCard.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
-import Acts from '../components/ui/Acts.jsx';
+import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
-import { Avatar, Bdg, Cover, Empty, Hb, Wf } from '../components/ui/Media.jsx';
-import { Avd, RateRow, Vin } from '../components/ui/Vinyl.jsx';
+import { Avatar, Bdg, Empty, Hb, Wf } from '../components/ui/Media.jsx';
+import { Vin } from '../components/ui/Vinyl.jsx';
 
 /** Aperçu d'une punchline dans la tracklist. */
 function Tpi({ k, j }) {
@@ -40,7 +41,7 @@ function Tpi({ k, j }) {
             </button>
             <button className="sb" onClick={() => dispatch({ type: 'sty', k })}>
               <Icon n="ph" size={15} />
-              Créer la Story
+              Créer la vidéo
             </button>
           </div>
         </div>
@@ -63,13 +64,40 @@ function Tpi({ k, j }) {
           </button>
           <button className="sb hot" onClick={() => dispatch({ type: 'sty', k })}>
             <Icon n="ph" size={15} />
-            Créer la Story
+            Créer la vidéo
           </button>
         </div>
       </div>
     </div>
   );
 }
+
+/** Barre de progression de la ligne en cours : seule elle se redessine quand la position change (voir useTime). */
+function RowProgress({ cur, d }) {
+  const t = useTime(cur);
+  return (
+    <span className="pgm" style={cur ? { '--p': Math.min(100, (t / d) * 100) + '%' } : undefined}>
+      <span className="pgb">
+        <i />
+      </span>
+    </span>
+  );
+}
+/** Forme d'onde de la ligne (colorée au fil de la lecture quand elle est en cours). */
+function RowWave({ id, cur, d }) {
+  const t = useTime(cur);
+  return (
+    <span className="wfc" aria-hidden="true" style={cur ? { '--p': Math.min(100, (t / d) * 100) + '%' } : undefined}>
+      <Wf id={id} n={24} cls="wfr" />
+    </span>
+  );
+}
+
+/** « Titre (feat. X) » → ['Titre', '(feat. X)'] : la mention entre parenthèses passe sous le titre, en gris plus doux. */
+const splitTitle = t => {
+  const m = /^(.*?)\s*([([][^()[\]]*[)\]])$/.exec(t);
+  return m && m[1] ? [m[1], m[2]] : [t, ''];
+};
 
 function TrackRow({ t, i }) {
   const { st, dispatch } = useApp();
@@ -79,15 +107,29 @@ function TrackRow({ t, i }) {
     k = 's:' + t,
     cur = p.s === t,
     n = ks(t).length,
+    media = mediaOf(s),
+    r = st.r[k] || 0,
+    review = !!st.sr[k]?.text,
+    [main, sub] = splitTitle(s.t),
     open = !!st.ex[t] && n > 0;
   return (
     <li className="tli" id={`t-${t}`}>
       <div
-        className={'trk' + (cur ? ' cur' : '') + (cur && p.on ? ' run' : '')}
-        style={cur ? { '--p': (p.t / 30) * 100 + '%' } : undefined}
+        className={'trk' + (cur ? ' cur' : '') + (cur && p.on ? ' run' : '') + (cur && p.st === 'load' ? ' ld' : '')}
+        // clic sur la ligne (hors boutons) : ouvre la fiche du son
+        onClick={e => {
+          if (!e.target.closest('button, a, [role="button"], [data-no-nav]')) nav({ v: 'tr', s: t });
+        }}
       >
-        <button className="pb2" onClick={() => toggle(t)} aria-label={`${s.t} : écouter l’extrait de 30 secondes`}>
-          <span className="n">{i + 1}</span>
+        <span className="tn" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <button
+          className="pb2"
+          onClick={() => toggle(t)}
+          aria-label={cur && p.on ? `${s.t} : mettre en pause` : `${s.t} : écouter l’extrait officiel de 30 secondes`}
+          aria-busy={cur && p.st === 'load'}
+        >
           <span className="ip">
             <Icon n="p" fill size={16} />
           </span>
@@ -97,8 +139,13 @@ function TrackRow({ t, i }) {
         </button>
         <div className="tt">
           <b>
-            <button className="tlk" onClick={() => nav({ v: 'tr', s: t })} title="Ouvrir la fiche du son">
-              {s.t}
+            <button
+              className="tlk"
+              onClick={() => nav({ v: 'tr', s: t })}
+              title="Ouvrir la fiche du son"
+              aria-label={s.t}
+            >
+              {main}
             </button>
             <MediaBadges id={t} className="ml-2" />
             <span className="eq" aria-hidden="true">
@@ -107,35 +154,81 @@ function TrackRow({ t, i }) {
               <i />
             </span>
           </b>
-          <span className="pgm">
-            <span className="pgb">
-              <i />
+          {sub ? <span className="tsub">{sub}</span> : null}
+          <RowProgress cur={cur} d={p.d || 30} />
+          {cur && (p.st === 'none' || p.st === 'err') ? (
+            <span className="tna" role="status">
+              {p.st === 'none' ? 'Extrait indisponible' : 'Extrait injoignable · réessaie'}
+              {p.st === 'none' && (media.yt || media.sc) ? (
+                <>
+                  {' · '}
+                  <button
+                    className="lnk"
+                    onClick={() => dispatch({ type: 'lpo', s: t, src: media.yt ? 'yt' : 'sc' })}
+                    aria-controls="lpn"
+                  >
+                    {media.yt ? 'Voir le clip' : 'Écouter l’exclu'}
+                  </button>
+                </>
+              ) : null}
             </span>
-          </span>
-          <Wf id={t} n={36} cls="wfm" />
+          ) : null}
         </div>
-        {n ? (
+        <div className="acts">
+          {/* pastille de notation : un clic ouvre « Noter · Donner mon avis » (note, date, avis, coup de cœur) */}
           <button
-            className="bg2"
-            onClick={() => dispatch({ type: 'set', patch: { ex: { ...st.ex, [t]: !st.ex[t] } } })}
-            aria-expanded={open}
-            aria-controls={`x-${t}`}
+            className={'rpill' + (r ? ' on' : '')}
+            onClick={e => {
+              e.stopPropagation();
+              dispatch({ type: 'rvo', s: t });
+            }}
+            aria-haspopup="dialog"
+            aria-label={
+              (r ? `${s.t} : ta note est ${fmt(r)} sur 5` : `Noter ${s.t}`) +
+              (review ? ', avec ton avis' : '') +
+              ' · ouvrir la fenêtre de notation'
+            }
           >
-            {n} punchline{n > 1 ? 's' : ''}
-            <Icon n="ch" size={13} />
+            <Vin v={r} z="1rem" />
+            {r ? <b className="rl num">{fmt(r)}</b> : <span className="rl">Noter</span>}
+            {review ? (
+              <span className="rv" title="Tu as écrit un avis" aria-hidden="true">
+                <Icon n="c" size={14} fill />
+              </span>
+            ) : null}
           </button>
-        ) : (
-          <span className="nopl">
-            Pas encore de punchline ·{' '}
-            <button className="lnk" onClick={() => dispatch({ type: 'pfo', s: t })}>
-              Proposer
+          {n ? (
+            <button
+              className="plb"
+              onClick={e => {
+                e.stopPropagation();
+                dispatch({ type: 'set', patch: { ex: { ...st.ex, [t]: !st.ex[t] } } });
+              }}
+              aria-expanded={open}
+              aria-controls={`x-${t}`}
+            >
+              {n} punchline{n > 1 ? 's' : ''}
+              <Icon n="ch" size={13} />
             </button>
-          </span>
-        )}
-        <span className="rt">
-          <Vin v={st.r[k] || 0} z="1rem" k={k} act="rate" />
-        </span>
+          ) : (
+            <button
+              className="plb add"
+              onClick={e => {
+                e.stopPropagation();
+                dispatch({ type: 'pfo', s: t });
+              }}
+              aria-label={`Proposer une punchline pour ${s.t}`}
+            >
+              <Icon n="pl" size={13} />
+              Punchline
+            </button>
+          )}
+        </div>
+        <RowWave id={t} cur={cur} d={p.d || 30} />
         <span className="du">{S[t].d}</span>
+        <span className="chev" aria-hidden="true">
+          <Icon n="r" size={16} />
+        </span>
       </div>
       {open ? (
         <div className="tx" id={`x-${t}`}>
@@ -171,7 +264,8 @@ function AlbumEdits({ id }) {
 
 function ReviewList({ id }) {
   const { st } = useApp();
-  const all = [...st.rv.filter(r => r.al === id).map(r => ['*', r.n, r.t, 0, r.d]), ...(RV[id] || [])];
+  const me = myReview(st, id),
+    all = [...(me ? [['*', me.n, me.t, 0, me.d]] : []), ...(RV[id] || [])];
   return (
     <ul className="mt-4 list-none p-0">
       {all.map(([u, n, t, l, d], i) => {
@@ -202,7 +296,8 @@ function AlbumReviews({ id }) {
   const [text, setText] = useState('');
   const [err, setErr] = useState('');
   const k = 'a:' + id;
-  const all = [...st.rv.filter(r => r.al === id).map(r => r.n), ...(RV[id] || []).map(r => r[1])],
+  const me = myReview(st, id),
+    all = [...(me ? [me.n] : []), ...(RV[id] || []).map(r => r[1])],
     cnt = n => all.filter(x => Math.ceil(x) === n).length,
     mx = Math.max(1, ...[1, 2, 3, 4, 5].map(cnt));
   const publish = () => {
@@ -234,7 +329,8 @@ function AlbumReviews({ id }) {
           />
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <button className="btn s" onClick={publish}>
-              Publier l’avis · +{XP.rv} XP
+              {me ? 'Remplacer mon avis' : 'Publier l’avis'}
+              {st.xe['rv:' + id] ? '' : ' · +' + XP.rv + ' XP'}
             </button>
             {err ? (
               <p className="text-sm" style={{ color: 'var(--err)' }} role="alert">
@@ -312,62 +408,47 @@ export default function Album() {
     v = avg(st, a, k),
     n = a.n + (r ? 1 : 0),
     nE = EDA(st).filter(e => e.al === id).length,
-    nR = (RV[id] || []).length + st.rv.filter(x => x.al === id).length,
+    nR = (RV[id] || []).length + (myReview(st, id) ? 1 : 0),
+    nP = a.tr.reduce((t, x) => t + ks(x).length, 0),
     tabs = [
       ['t', 'Tracklist & Punchlines'],
       ['e', 'Edits (communauté)', nE],
       ['a', 'Avis', nR],
     ];
   return (
-    <>
+    <div className="alb" style={albumAccent(a)}>
       <nav className="pcrumb mb-5" aria-label="Fil d’Ariane">
         <button onClick={() => nav({ v: 'home' })}>Découvrir</button> › <span>{a.t}</span>
       </nav>
-      <section className="alh">
-        <div className="halo" style={{ '--halo': a.dom }} />
-        <div className="sleeve">
-          <div className="disc">
-            <Avd v={v} z="11.3rem" lab={a.lab} />
-          </div>
-          <div className="relative">
-            <Cover a={id} />
-            {st.f[k] ? <span className="sticker">Favori</span> : null}
-          </div>
-        </div>
-        <div className="min-w-0 flex-1" style={{ minWidth: 'min(100%,16rem)' }}>
-          <p className="mut meta text-sm">
-            {a.kd} · {a.y} · {a.gn}
-          </p>
-          <h1 className="dp">{a.t}</h1>
-          <p className="text-lg">
-            <ArtistLink name={a.ar} />
-          </p>
-          <p className="mut meta text-sm">
-            {a.tr.length} titres · {durT(id)}
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Vin v={v} z="1.5rem" />
-            <span className="num text-xl font-bold">{note(v)}</span>
-            <span className="mut meta text-sm">sur 5 · {n.toLocaleString('fr-FR')} notes</span>
-          </div>
-        </div>
-      </section>
+      <DetailHero
+        cover={id}
+        cert={a.certification}
+        fav={!!st.f[k]}
+        footer={
+          <DetailStats
+            v={v}
+            n={n}
+            items={[
+              ['Avis', nR],
+              ['Punchlines', nP],
+            ]}
+          />
+        }
+      >
+        <p className="mut meta text-sm">
+          {a.kd} · {a.y} · {a.gn}
+          <CertTag c={a.certification} />
+        </p>
+        <h1 className="dp">{a.t}</h1>
+        <p className="text-lg">
+          <ArtistLink name={a.ar} />
+        </p>
+        <p className="mut meta text-sm">
+          {a.tr.length} titres · {durT(id)}
+        </p>
+      </DetailHero>
 
-      <section className="pn rc mt-6">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          <div>
-            <p className="mb-1 font-semibold">Ta note</p>
-            <RateRow k={k} z="2.6rem" />
-            <p className="mut mt-1 text-xs">Touche la moitié gauche d’un vinyle pour un demi-point.</p>
-          </div>
-          <div className="md:ml-auto">
-            <Acts k={k} m="fq" />
-          </div>
-        </div>
-      </section>
-
-      {a.reel ? <ReelNote a={a} /> : null}
-      {a.reel?.spotify ? <SpotifyPlayer sp={a.reel.spotify} title={a.t} artist={a.ar} /> : null}
+      <RateBar k={k} m="fq" />
 
       <MiniPlayer a={id} />
 
@@ -410,6 +491,9 @@ export default function Album() {
       ) : (
         <AlbumReviews id={id} />
       )}
-    </>
+
+      {/* sources et bio après le contenu : la tracklist remonte juste sous le lecteur */}
+      {a.reel ? <ReelNote a={a} /> : null}
+    </div>
   );
 }

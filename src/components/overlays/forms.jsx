@@ -5,12 +5,23 @@ import { useModalFocus } from './useModalFocus.js';
 
 /**
  * Cadre d'une fenêtre à formulaire. Un clic à côté ne la ferme pas (on perdrait le texte saisi) :
- * on ferme avec la croix, Échap ou « Annuler ».
+ * on ferme avec la croix, Échap ou « Annuler ». `onBackdrop` : fermeture au clic à côté, pour les formulaires courts.
  */
-export function FormModal({ id, open, label, children }) {
+export function FormModal({ id, open, label, children, onBackdrop }) {
   const ref = useModalFocus(open);
+  const down = useRef(false); // le clic doit commencer ET finir hors de la boîte (pas une sélection de texte qui déborde)
   return (
-    <div id={id} ref={ref} className="mdl" role="dialog" aria-modal="true" aria-label={label} hidden={!open}>
+    <div
+      id={id}
+      ref={ref}
+      className="mdl"
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      hidden={!open}
+      onMouseDown={onBackdrop ? e => (down.current = e.target === e.currentTarget) : undefined}
+      onClick={onBackdrop ? e => down.current && e.target === e.currentTarget && onBackdrop() : undefined}
+    >
       {open ? children : null}
     </div>
   );

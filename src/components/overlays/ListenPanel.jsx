@@ -25,7 +25,7 @@ export default function ListenPanel() {
   const s = lp && S[lp.s];
   const m = mediaOf(s);
 
-  // un seul son à la fois : à l'ouverture, on met en pause l'extrait de 30 s simulé
+  // un seul son à la fois : à l'ouverture, on met en pause l'extrait officiel de 30 s
   useEffect(() => {
     if (lp && p.on) toggle(p.s);
     // eslint-disable-next-line react-hooks/exhaustive-deps

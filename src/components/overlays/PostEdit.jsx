@@ -121,7 +121,8 @@ function PostBody({ init }) {
         onChange={e => set({ h: e.target.value })}
       />
       <p className="xpl mt-3">
-        Tu gagnes <b>+{XP.ed} XP</b> et le badge <b>Monteur</b>. Dans la maquette, le lien n’est pas vérifié en ligne.
+        Tu gagnes <b>+{XP.ed} XP</b> (une fois par son) et le badge <b>Monteur</b>. Dans la maquette, le lien n’est pas
+        vérifié en ligne.
       </p>
       <button className="btn mt-3 w-full justify-center" onClick={submit}>
         Publier l’edit

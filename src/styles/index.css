@@ -6,13 +6,16 @@
 @import './base.css';
 @import './covers-vinyls.css';
 @import './home-badges-drawer.css';
-@import './story-ambiances.css';
+@import './edit-25d.css';
 @import './windows-album-reviews.css';
 @import './edits-punchlines.css';
 @import './tracks-profile.css';
 @import './listen-panel.css';
 @import './artist.css';
+@import './certification.css';
 @import './theme-dark.css';
+@import './glass.css';
+@import './detail.css';
 
 /* `dark:` suit data-mode="dark" (et pas le réglage du système). Préfère quand même les variables. */
 @custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));

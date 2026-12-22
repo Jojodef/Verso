@@ -100,8 +100,12 @@ for (const f of fichiers) {
     const placeholder = pochette(al.titre, a.nom, al.annee, couleurs);
     const vraie = VRAIES_POCHETTES && al.pochette.existe === true;
     const img = vraie ? al.pochette.url_500 : placeholder;
-    const tr = al.titres.map((t, i) => {
-      const sid = id + 't' + (i + 1);
+    const tr = al.titres.map(t => {
+      // identifiant stable : album + enregistrement MusicBrainz, jamais le numéro de piste. Si la tracklist change
+      // (titre ajouté, ordre corrigé), les notes, favoris et avis restent sur le bon morceau.
+      if (!t.mbid) throw new Error(`${a.nom}, « ${al.titre} » : « ${t.titre} » n'a pas d'identifiant MusicBrainz`);
+      const sid = id + '-' + t.mbid.slice(0, 8);
+      if (S[sid]) throw new Error(`${a.nom}, « ${al.titre} » : identifiant ${sid} en double (« ${t.titre} »)`);
       if (!t.duree) sansDuree++;
       S[sid] = { t: t.titre, al: id, d: t.duree || '0:00', avg: 0, n: 0, l: '', a: {}, reel: true };
       return sid;

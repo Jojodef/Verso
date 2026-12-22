@@ -3,6 +3,7 @@ import { AL } from './albums.js';
 import { S } from './songs.js';
 import { ALR, SR } from './recense.js';
 import { MEDIAS } from './medias.js';
+import { SNEP } from './certifications.js';
 
 /* Prototype de recensement : les vrais artistes (src/data/recense.js, généré par tools/recensement) s'ajoutent
    au catalogue fictif, après lui. Pour les retirer : vider recense.js (ou supprimer ces deux lignes). */
@@ -14,6 +15,14 @@ Object.entries(MEDIAS).forEach(([id, m]) => {
   if (!S[id]) return;
   if (m.youtubeUrl) S[id].youtubeUrl = m.youtubeUrl;
   if (m.soundcloudUrl) S[id].soundcloudUrl = m.soundcloudUrl;
+  if (m.audioQuery) S[id].audioQuery = m.audioQuery; // orthographe iTunes d'un titre (voir medias.js et lib/preview.js)
+});
+
+/* Certifications SNEP des vrais albums et sons (voir certifications.js) : ajoutées ici pour survivre à une régénération
+   de recense.js. Une valeur inconnue est ignorée à l'affichage (lib/certif.js). */
+Object.entries(SNEP).forEach(([id, c]) => {
+  const o = AL[id] || S[id];
+  if (o) o.certification = c.certification;
 });
 
 export { AL, TR } from './albums.js';

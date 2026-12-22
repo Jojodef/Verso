@@ -4,7 +4,7 @@ import Icon from './Icon.jsx';
 const AB = {
   f: ['h', 'Ajouter aux favoris', 'Dans mes favoris'],
   l: ['e', 'Marquer écouté', 'Écouté'],
-  q: ['pl', 'Liste', 'Dans ma liste'],
+  q: ['pl', 'Ajouter à ma liste', 'Dans ma liste'],
 };
 
 /** Boutons favori / écouté / liste d'un album ou d'un son. m = lettres voulues, ex. « fq » ou « flq ». */
@@ -17,6 +17,7 @@ export default function Acts({ k, m }) {
         return (
           <button
             key={a}
+            data-a={a}
             className={'ab' + (on ? ' on' : '')}
             onClick={() => dispatch({ type: 'tg', m: a, key: k })}
             aria-pressed={on}

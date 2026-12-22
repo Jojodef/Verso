@@ -1,11 +1,54 @@
 /* Sélecteurs : tout ce qui se calcule à partir de l'état (st) et du catalogue statique. */
 import { AL, S, ED, RK, U, P, O, ks } from '../data/index.js';
 
-/** Annotation d'une punchline : donnée de base + modifications faites par l'utilisateur (st.ann). */
+/** Identifiant de vote de l'explication du catalogue (celles des utilisateurs ont leur propre id). */
+export const catId = k => 'cat:' + k;
+
+/**
+ * Toutes les explications d'une punchline, la plus votée d'abord : [{ id, u, uid, text, v, mine, cat }]. À égalité :
+ * catalogue, puis la plus ancienne. st.co : communauté (v = votes des autres), st.my : la tienne, st.ev : tes votes.
+ */
+export const explList = (st, k) => {
+  const base = S[O[k]].a[k],
+    my = st.my[k],
+    me = st.user?.id,
+    out = [];
+  if (base.e) out.push({ id: catId(k), u: base.u, text: base.e, v: st.cv[k] || 0, cat: true });
+  for (const c of st.co[k] || []) {
+    if (!me || c.uid !== me) out.push({ id: c.id, u: c.u, uid: c.uid, text: c.text, v: c.v });
+    else if (my?.id === c.id) out.push({ id: c.id, u: '*', text: my.text, v: c.v, mine: true });
+  }
+  if (my && !out.some(x => x.mine)) out.push({ id: my.id, u: '*', text: my.text, v: 0, mine: true });
+  return out.map(x => (st.ev[x.id] && !x.mine ? { ...x, v: x.v + 1 } : x)).sort((a, b) => b.v - a.v);
+};
+/** La première explication est-elle « la meilleure » ? Il faut au moins un vote, et plus que la suivante. */
+export const hasBest = list => !!list[0]?.v && list[0].v > (list[1]?.v || 0);
+
+/**
+ * Annotation d'une punchline : donnée de base + demandes de l'utilisateur (st.ann), avec l'explication principale
+ * (la plus votée, voir explList).
+ */
 export const getA = (st, k) => {
   const base = S[O[k]].a[k];
-  const o = st.ann[k];
-  return o ? { ...base, ...o } : base;
+  const A = st.ann[k] ? { ...base, ...st.ann[k] } : base;
+  const x = explList(st, k)[0];
+  if (!x || x.cat) return A;
+  // r : note du son par l'auteur (null = inconnue)
+  const r = x.mine ? st.r['s:' + O[k]] || 0 : null;
+  return {
+    ...A,
+    e: x.text,
+    u: x.u,
+    r,
+    cl: base.cl || 'du morceau « ' + S[O[k]].t + ' »',
+    k: base.e ? base.k : 0,
+    ok: [],
+  };
+};
+/** Valider l'annotation : seulement celle du catalogue s'il y en a une, sinon la réponse principale d'un autre. */
+export const canValidate = (st, k) => {
+  const x = explList(st, k)[0];
+  return !!x && !x.mine && (x.cat || !S[O[k]].a[k].e);
 };
 export const nm = k => (k[0] === 's' ? S[k.slice(2)].t : AL[k.slice(2)].t);
 /** note moyenne d'un album ou d'un son, avec la note de l'utilisateur */
@@ -37,9 +80,41 @@ export const edFilt = (st, f) => EDA(st).filter(e => f === 'all' || (f === 'tr' 
 
 /* pseudos, XP, rangs */
 export const nu = (st, u) => (u === '*' ? st.me : u);
-export const xo = (st, u) => (u === '*' || u === st.me ? st.xp : U[u] ? U[u].x : 50);
+export const xo = (st, u) => (u === '*' || u === st.me ? st.xp : (st.ux[u] ?? (U[u] ? U[u].x : 50)));
 export const rk = x => RK.filter(r => x >= r[0]).pop();
 export const ce = (st, u) => xo(st, u) >= 500;
+
+/** Statistiques des badges, recalculées à partir des XP gagnés ({ 'txt:a1': 1, 'rv:al2': 1 … }). */
+export const statsOf = xe => {
+  const sa = { ann: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} };
+  const field = { bty: 'ans', me2: 'req', ed: 'ed', rv: 'rv' };
+  for (const x of Object.keys(xe)) {
+    const i = x.indexOf(':'),
+      kind = x.slice(0, i),
+      ref = x.slice(i + 1);
+    if (field[kind]) sa[field[kind]]++;
+    if (kind !== 'txt') continue;
+    sa.ann++;
+    if (!O[ref]) continue; // punchline retirée du catalogue
+    const al = S[O[ref]].al,
+      ar = AL[al].ar;
+    sa.art[ar] = (sa.art[ar] || 0) + 1;
+    sa.alb[al] = (sa.alb[al] || 0) + 1;
+  }
+  return sa;
+};
+/** Avis de l'utilisateur sur un album : { n: sa note, t: texte, d: date affichée }, ou null. */
+export const myReview = (st, al) => {
+  const x = st.sr['a:' + al];
+  if (!x?.text) return null;
+  const at = Date.parse(x.at);
+  const d = Number.isNaN(at)
+    ? ''
+    : Date.now() - at < 60000
+      ? 'À l’instant'
+      : new Date(at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+  return { n: st.r['a:' + al] || 0, t: x.text, d };
+};
 
 export const badges = st => {
   const s = st.sa,
@@ -50,7 +125,7 @@ export const badges = st => {
       {
         t: 'Certifié',
         ok: x >= 500,
-        h: 'Atteins 500 XP pour valider les annotations des autres',
+        h: 'Atteins 500 XP',
         p: Math.min(x, 500) + '/500',
         c: 1,
       },

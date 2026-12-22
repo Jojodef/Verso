@@ -1,8 +1,9 @@
 /* État de l'app : un seul reducer, aucune mutation (l'ancienne maquette modifiait `st` et les données en place). */
 import { AL, S, CAP, XP, P, O, ks } from '../data/index.js';
 import { fmt } from '../lib/format.js';
+import { fromPath } from '../lib/route.js';
 import { mediaOf } from '../lib/media.js';
-import { getA, nm, nu, rk, ce, badges } from './selectors.js';
+import { canValidate, explList, getA, nm, nu, rk, ce, badges, statsOf } from './selectors.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, loadProposals, oneLine, MAX } from './proposals.js';
 
 /** Profil de démonstration : quelques notes, favoris et un peu d'XP. */
@@ -12,6 +13,10 @@ const seed = () => ({
   f: { 'a:al2': true, 's:s6': true, 's:s3': true },
   q: { 'a:al1': true, 's:s8': true },
   pr: { c2: 5 },
+  sr: {}, // avis écrits et dates d'écoute, sons et albums : { 's:s6': { text, date, at } } (at = date de publication)
+  my: {}, // explications de l'utilisateur, une par punchline : { d2: { id, text } }
+  ev: {}, // votes pour des explications : { 'cat:a1': true, <id de l'explication>: true } (voir explList)
+  xe: {}, // XP déjà gagnés, une fois par action et par cible : { 'txt:a1': 1 } (voir gain)
   vt: {},
   c: {},
   cl: {},
@@ -32,6 +37,30 @@ const seed = () => ({
   ],
 });
 
+/** Profil vide : ce que voit un compte tout neuf (et ce que remet « reset »). */
+const blank = () => ({
+  r: {},
+  sr: {},
+  l: {},
+  f: {},
+  q: {},
+  pr: {},
+  vt: {},
+  c: {},
+  cl: {},
+  el: {},
+  ned: [],
+  my: {},
+  ev: {},
+  xe: {},
+  g: [],
+  demoP: false,
+  xp: 0,
+  sa: { ann: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} },
+  val: {},
+  rq: {},
+});
+
 export const initialState = () => ({
   // navigation : v = vue (home, pl, ed, prof, al, tr, ar), tab = onglet du profil, tb = onglet de l'album, ar = artiste affiché
   v: 'home',
@@ -50,12 +79,19 @@ export const initialState = () => ({
   pt: 'all',
   ef: 'all',
   pk: 'all',
+  // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil
+  ...(typeof window !== 'undefined' ? fromPath(window.location.pathname) : null),
   // données de l'utilisateur
   ...seed(),
   ned: [], // edits postés
-  rv: [], // avis écrits
-  ann: {}, // annotations modifiées ou ajoutées par l'utilisateur
+  ann: {}, // demandes d'explication ajoutées par l'utilisateur : { d2: { q } }
+  co: {}, // explications de la communauté (publiques) : { d2: [{ id, uid, u: pseudo, text, v: votes des autres }] }, la plus ancienne d'abord
+  cv: {}, // votes des autres pour l'explication du catalogue : { a1: 3 }
+  ux: {}, // XP des auteurs de ces explications, par pseudo
   me: 'toi',
+  user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = profil de démonstration
+  au: false, // fenêtre de connexion / inscription ouverte
+  rm: null, // fenêtre « Noter / Donner mon avis » d'un son : { s }
   demoP: true,
   seq: 0,
   // fenêtres ouvertes
@@ -92,20 +128,30 @@ const bump = (o, key, val) => {
 const fx = (st, key) => ({ ...st, fx: { key, n: st.fxn + 1 }, fxn: st.fxn + 1 });
 const short = (t, n) => t.slice(0, n);
 
-/** Ajoute de l'XP, journalise et annonce rang ou badge gagné. `before` : l'état avant les statistiques modifiées. */
-const gain = (before, st, n, why) => {
+/**
+ * Ajoute de l'XP, journalise et annonce rang ou badge gagné. `before` : l'état avant les statistiques modifiées.
+ * `events` : [[action du barème XP, cible], …]. Une action ne rapporte qu'une fois par cible, comme sur le serveur
+ * (fonction award_xp, supabase-schema.sql), qui applique son propre barème.
+ */
+const gain = (before, st, events, why) => {
+  const fresh = events.filter(([k, ref]) => !before.xe[k + ':' + ref]),
+    n = fresh.reduce((t, [k]) => t + XP[k], 0);
+  if (!n) return toast(lg(st, why), 'C’est fait (XP déjà gagnés)');
   const ok0 = badges(before)
       .filter(b => b.ok)
       .map(b => b.t),
     r0 = rk(before.xp)[1];
-  let s = { ...st, xp: st.xp + n, xpBump: st.xpBump + 1 };
+  let s = {
+    ...st,
+    xp: st.xp + n,
+    xpBump: st.xpBump + 1,
+    xe: { ...st.xe, ...Object.fromEntries(fresh.map(([k, ref]) => [k + ':' + ref, 1])) },
+  };
   const r1 = rk(s.xp)[1],
     nb = badges(s).filter(b => b.ok && !ok0.includes(b.t));
   s = lg(s, '+' + n + ' XP · ' + why);
   let m = '+' + n + ' XP';
-  if (r1 !== r0)
-    m +=
-      r1 === 'Certifié' ? ' · Tu es Certifié : tu peux valider les annotations des autres' : ' · Nouveau rang : ' + r1;
+  if (r1 !== r0) m += r1 === 'Certifié' ? ' · Tu es Certifié, le plus haut rang' : ' · Nouveau rang : ' + r1;
   else if (nb.length) m += ' · Badge : ' + nb[0].t;
   return toast(s, m, 'Voir mes références', 'x');
 };
@@ -128,6 +174,7 @@ export function reducer(st, a) {
         nf: null,
         af: null,
         pf: null,
+        rm: null,
         nav: st.nav + 1,
         target: null,
         fx: null,
@@ -146,6 +193,23 @@ export function reducer(st, a) {
       }
       return n;
     }
+    case 'route': // Retour / Suivant du navigateur : on restaure la page de l'adresse, fenêtres fermées
+      return {
+        ...st,
+        ...a.patch,
+        k: null,
+        sy: null,
+        ed: null,
+        nf: null,
+        af: null,
+        pf: null,
+        rm: null,
+        au: false,
+        nav: st.nav + 1,
+        target: null,
+        fx: null,
+        ...(a.patch.v === 'al' && a.patch.al !== st.al ? { tb: 't', ex: {} } : null),
+      };
     case 'setTrack': // précédent / suivant sur la fiche d'un son
       return { ...st, tk: a.tk };
     case 'set': // filtres et onglets
@@ -208,8 +272,13 @@ export function reducer(st, a) {
       const k = st.k,
         A = getA(st, k);
       if (st.rq[k] || A.e) return st;
-      const n = { ...st, rq: { ...st.rq, [k]: 1 }, ann: { ...st.ann, [k]: { ...st.ann[k], q: A.q + 1 } } };
-      return gain(st, n, XP.me2, 'Tu veux comprendre « ' + short(P[k], 30) + ' »');
+      const n = {
+        ...st,
+        rq: { ...st.rq, [k]: 1 },
+        ann: { ...st.ann, [k]: { ...st.ann[k], q: A.q + 1 } },
+        sa: { ...st.sa, req: st.sa.req + 1 },
+      };
+      return gain(st, n, [['me2', k]], 'Tu veux comprendre « ' + short(P[k], 30) + ' »');
     }
     case 'expl': {
       const k = st.k,
@@ -217,39 +286,96 @@ export function reducer(st, a) {
         id = O[k],
         s = S[id],
         al = AL[s.al],
-        b = A.q > 0 ? XP.bty : 0,
-        Z = st.sa;
+        open = !S[id].a[k].e, // à décrypter : rapporte de l'XP ; sinon c'est une autre version, sans XP
+        b = A.q > 0 && !explList(st, k).length, // prime : première réponse seulement
+        first = open && !st.xe['txt:' + k],
+        Z = st.sa,
+        text = String(a.text || '')
+          .trim()
+          .slice(0, 400);
+      if (st.my[k] || text.length < 12 || !a.id) return st;
       const n = {
         ...st,
-        ann: {
-          ...st.ann,
-          [k]: {
-            ...st.ann[k],
-            e: a.text,
-            u: '*',
-            r: st.r['s:' + id] || 0,
-            cl: 'du morceau « ' + s.t + ' »',
-            k: 0,
-            ok: [],
-          },
-        },
-        sa: {
-          ...Z,
-          ann: Z.ann + 1,
-          ans: Z.ans + (b ? 1 : 0),
-          art: { ...Z.art, [al.ar]: (Z.art[al.ar] || 0) + 1 },
-          alb: { ...Z.alb, [s.al]: (Z.alb[s.al] || 0) + 1 },
-        },
+        my: { ...st.my, [k]: { id: a.id, text } },
+        sa: first
+          ? {
+              ...Z,
+              ann: Z.ann + 1,
+              ans: Z.ans + (b ? 1 : 0),
+              art: { ...Z.art, [al.ar]: (Z.art[al.ar] || 0) + 1 },
+              alb: { ...Z.alb, [s.al]: (Z.alb[s.al] || 0) + 1 },
+            }
+          : Z,
       };
-      return gain(st, n, XP.txt + b, 'Tu as expliqué « ' + short(P[k], 30) + ' »');
+      if (!open)
+        return toast(
+          lg(n, 'Tu as proposé une autre explication de « ' + short(P[k], 30) + ' »'),
+          st.user
+            ? 'Ta version est publiée : la communauté peut voter'
+            : 'Ta version est ajoutée. Sans compte, elle disparaît au rechargement'
+        );
+      return gain(
+        st,
+        n,
+        b
+          ? [
+              ['txt', k],
+              ['bty', k],
+            ]
+          : [['txt', k]],
+        'Tu as expliqué « ' + short(P[k], 30) + ' »'
+      );
     }
+    case 'explUp': {
+      // l'auteur corrige son explication (pas d'XP)
+      const o = st.my[a.k],
+        text = String(a.text || '')
+          .trim()
+          .slice(0, 400);
+      if (!o || text.length < 12) return st;
+      if (o.text === text) return st;
+      return toast({ ...st, my: { ...st.my, [a.k]: { ...o, text } } }, 'Explication modifiée');
+    }
+    case 'explDel': {
+      // l'auteur supprime son explication : l'XP gagnée avec elle est reprise (le serveur fait pareil)
+      const k = a.k;
+      if (!st.my[k]) return st;
+      const { [k]: _gone, ...my } = st.my,
+        { ['txt:' + k]: txt, ['bty:' + k]: bty, ...xe } = st.xe,
+        n = (txt ? XP.txt : 0) + (bty ? XP.bty : 0),
+        al = S[O[k]].al,
+        ar = AL[al].ar,
+        Z = st.sa,
+        less = (o, key) => ({ ...o, [key]: Math.max(0, (o[key] || 0) - 1) });
+      const sa = txt
+        ? { ...Z, ann: Z.ann - 1, ans: Z.ans - (bty ? 1 : 0), art: less(Z.art, ar), alb: less(Z.alb, al) }
+        : Z;
+      return toast(
+        lg({ ...st, my, xe, sa, xp: Math.max(0, st.xp - n) }, 'Tu as supprimé une explication'),
+        'Explication supprimée' + (n ? ' · −' + n + ' XP' : '')
+      );
+    }
+    case 'evote': {
+      // vote pour une explication (▲), ou retrait du vote ; jamais pour la sienne
+      const x = explList(st, a.k).find(e => e.id === a.id);
+      if (!x || x.mine) return st;
+      const { [a.id]: had, ...rest } = st.ev;
+      return had
+        ? { ...st, ev: rest }
+        : lg(
+            { ...st, ev: { ...rest, [a.id]: true } },
+            'Tu as voté pour une explication de « ' + short(P[a.k], 30) + ' »'
+          );
+    }
+    case 'community': // explications publiques et leurs votes, lus sur le serveur
+      return { ...st, co: a.co, cv: a.cv, ux: a.ux };
     case 'val': {
       const k = st.k;
-      if (st.val[k] || !ce(st, '*') || getA(st, k).u === '*') return st;
+      if (st.val[k] || !ce(st, '*') || !canValidate(st, k)) return st;
       return gain(
         st,
         { ...st, val: { ...st.val, [k]: 1 } },
-        XP.val,
+        [['val', k]],
         'Tu as validé l’annotation de @' + nu(st, getA(st, k).u)
       );
     }
@@ -259,8 +385,8 @@ export function reducer(st, a) {
       return { ...st, sy: null };
     case 'styLog':
       return toast(
-        lg(st, 'Tu as créé une Story avec « ' + short(P[st.sy.k], 36) + ' »'),
-        'Carte prête (simulée) : la vraie version exporte une vidéo 9:16 pour Instagram, TikTok et Reels'
+        lg(st, 'Tu as exporté un edit 2.5D de « ' + short(P[a.k], 36) + ' »'),
+        'Edit exporté : la vidéo est dans tes téléchargements'
       );
     case 'toast':
       return toast(st, a.m);
@@ -318,7 +444,8 @@ export function reducer(st, a) {
           { ...s0, prop },
           a.kind === 'ann' ? 'Tu as proposé une annotation' : 'Tu as proposé la punchline « ' + item.line + ' »'
         ),
-        a.kind === 'ann' ? 'Annotation enregistrée sur cet appareil' : 'Punchline enregistrée sur cet appareil',
+        (a.kind === 'ann' ? 'Annotation enregistrée sur ' : 'Punchline enregistrée sur ') +
+          (st.user ? 'ton compte' : 'cet appareil'),
         'Voir mes propositions',
         'z'
       );
@@ -354,48 +481,124 @@ export function reducer(st, a) {
         ...st,
         seq: st.seq + 1,
         ned: [e, ...st.ned],
-        sa: { ...st.sa, ed: st.sa.ed + 1 },
+        sa: st.xe['ed:' + f.s] ? st.sa : { ...st.sa, ed: st.sa.ed + 1 },
         ef: 'all',
         nf: null,
         v: 'ed',
         nav: st.nav + 1,
         target: null,
       };
-      return gain(st, n, XP.ed, 'Tu as posté un edit sur « ' + S[f.s].t + ' »');
+      return gain(st, n, [['ed', f.s]], 'Tu as posté un edit sur « ' + S[f.s].t + ' »');
     }
     case 'postReview': {
-      const n = {
-        ...st,
-        rv: [{ al: st.al, n: st.r['a:' + st.al] || 0, t: a.text, d: 'À l’instant' }, ...st.rv],
-        sa: { ...st.sa, rv: st.sa.rv + 1 },
-        tb: 'a',
-      };
-      return gain(st, n, XP.rv, 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »');
+      // un seul avis par album (le nouveau remplace l'ancien), gardé avec la note de l'album
+      const key = 'a:' + st.al,
+        n = {
+          ...st,
+          sr: { ...st.sr, [key]: { date: '', ...st.sr[key], text: a.text, at: new Date().toISOString() } },
+          sa: st.xe['rv:' + st.al] ? st.sa : { ...st.sa, rv: st.sa.rv + 1 },
+          tb: 'a',
+        };
+      return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »');
     }
     case 'reset':
-      return toast(
-        {
+      return toast({ ...st, ...blank() }, 'Profil remis à zéro. À toi de jouer.');
+    case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
+      return S[a.s] ? { ...st, rm: { s: a.s } } : st;
+    case 'rvx':
+      return { ...st, rm: null };
+    case 'rsave': {
+      // note (0 = aucune), date d'écoute, avis et coup de cœur d'un son, d'un seul coup ; tout est refait ici : le formulaire n'est pas fiable
+      const { s } = a,
+        key = 's:' + s;
+      if (!S[s]) return st;
+      const v = Math.max(0, Math.min(5, Math.round((Number(a.v) || 0) * 2) / 2));
+      const text = String(a.text || '')
+        .trim()
+        .slice(0, 600);
+      const iso = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(a.date || '') && a.date >= '2000-01-01' && a.date <= iso ? a.date : '';
+      let n = { ...st, rm: null };
+      if ((st.r[key] || 0) !== v) {
+        n.r = bump(st.r, key, v);
+        if (v) {
+          n.l = bump(st.l, key, true);
+          n = lg(n, 'Tu as noté « ' + S[s].t + ' » ' + fmt(v) + ' sur 5');
+          n = fx(n, key);
+        }
+      }
+      const prev = st.sr[key];
+      if ((prev?.text || '') !== text || (prev?.date || '') !== date) {
+        const sr = { ...st.sr };
+        if (text || date) sr[key] = { text, date };
+        else delete sr[key];
+        n.sr = sr;
+        if (text && text !== prev?.text) n = lg(n, 'Tu as donné ton avis sur « ' + S[s].t + ' »');
+      }
+      if (!!st.f[key] !== !!a.fav) {
+        n.f = bump(st.f, key, !!a.fav);
+        if (a.fav) n = lg(n, TG_LOG.f + ' « ' + S[s].t + ' »');
+      }
+      return toast(n, v ? 'Enregistré · ' + fmt(v) + ' sur 5 · ' + CAP[v] : 'Enregistré', 'Voir mon profil', 'l');
+    }
+    case 'rdel': {
+      // retire la note, l'avis et la date d'écoute d'un son (le coup de cœur reste : il se retire à part)
+      const key = 's:' + a.s;
+      const sr = { ...st.sr };
+      delete sr[key];
+      return toast({ ...st, rm: null, r: bump(st.r, key, 0), sr }, 'Note et avis supprimés');
+    }
+    case 'auo':
+      return { ...st, au: true };
+    case 'aux':
+      return { ...st, au: false };
+    case 'session': {
+      // connexion : le profil devient celui du compte (voir fetchAccount) ; ce qui n'est pas enregistré repart de zéro
+      if (a.user)
+        return {
           ...st,
-          r: {},
-          f: {},
-          l: {},
-          q: {},
-          pr: {},
-          vt: {},
-          c: {},
-          cl: {},
-          el: {},
-          ned: [],
-          rv: [],
-          g: [],
-          demoP: false,
-          xp: 0,
-          sa: { ann: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} },
-          val: {},
-          rq: {},
-        },
-        'Profil remis à zéro. À toi de jouer.'
-      );
+          ...blank(),
+          ann: {},
+          user: a.user,
+          me: a.username,
+          xp: a.xp,
+          r: a.r,
+          sr: a.sr,
+          f: a.f,
+          q: a.q,
+          l: a.l,
+          my: a.my,
+          ev: a.ev,
+          xe: a.xe,
+          sa: statsOf(a.xe),
+          rq: Object.fromEntries(
+            Object.keys(a.xe)
+              .filter(x => x.startsWith('me2:'))
+              .map(x => [x.slice(4), 1])
+          ),
+          val: Object.fromEntries(
+            Object.keys(a.xe)
+              .filter(x => x.startsWith('val:'))
+              .map(x => [x.slice(4), 1])
+          ),
+          prop: { ann: a.an, pl: a.pl },
+          fx: null,
+        };
+      // déconnexion : retour au profil de démonstration et aux propositions gardées dans ce navigateur
+      return {
+        ...st,
+        ...seed(),
+        ann: {},
+        ned: [],
+        demoP: true,
+        user: null,
+        me: 'toi',
+        prop: loadProposals(),
+        fx: null,
+      };
+    }
+    case 'xpSet': // total renvoyé par le serveur : c'est lui qui fait foi
+      return a.xp === st.xp ? st : { ...st, xp: a.xp };
     case 'setMe':
       return { ...st, me: a.name };
     default:

@@ -89,7 +89,8 @@ export const cleanPl = x => {
     line: oneLine(str(x.line, MAX.line)),
     tag: oneLine(str(x.tag, MAX.tag)),
     context: str(x.context, MAX.context),
-    s: typeof x.s === 'string' && S[x.s] ? x.s : null, // le son du catalogue visé, s'il existe
+    // le son du catalogue visé, s'il existe ; un ancien identifiant (numéro de piste) est retrouvé par titre + artiste
+    s: typeof x.s !== 'string' ? null : S[x.s] ? x.s : matchSong(x.title, x.artist),
     d: date(x.d),
   };
   return o.title && o.artist && o.line && o.tag ? o : null;

@@ -113,7 +113,6 @@ function Refs() {
       ['Poster un edit TikTok, Reels ou Shorts', XP.ed],
       ['Répondre à une demande d’explication', XP.bty],
       ['Écrire un avis sur un album', XP.rv],
-      ['Valider une annotation (Certifiés)', XP.val],
       ['Demander une explication', XP.req],
     ];
   return (
@@ -132,11 +131,10 @@ function Refs() {
         <p className="mt-2 text-sm">
           {nx ? (
             <>
-              Encore <b>{nx[0] - x} XP</b> pour devenir <b>{nx[1]}</b>
-              {nx[1] === 'Certifié' ? ' : tu pourras valider les annotations des autres.' : '.'}
+              Encore <b>{nx[0] - x} XP</b> pour devenir <b>{nx[1]}</b>.
             </>
           ) : (
-            'Tu es Certifié : tu peux valider les annotations des autres.'
+            'Tu es Certifié, le plus haut rang.'
           )}
         </p>
         <div className="lad">
