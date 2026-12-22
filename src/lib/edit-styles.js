@@ -19,10 +19,12 @@ import {
   linear,
   mix,
   on,
+  outline,
   poly,
   random,
   shadow,
 } from './edit-kit.js';
+import { pixelPic } from './edit-pics.js';
 
 const TAU = Math.PI * 2;
 const X0 = -MARGE,
@@ -45,15 +47,6 @@ const star = (x, y, n, r0, r1, a0 = 0) =>
       r = i % 2 ? r1 : r0;
     return [x + Math.cos(a) * r, y + Math.sin(a) * r];
   });
-const outline = (g, pts, color, w, join = 'miter') => {
-  g.beginPath();
-  pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-  g.closePath();
-  g.lineJoin = join;
-  g.lineWidth = w;
-  g.strokeStyle = color;
-  g.stroke();
-};
 /** trame de points en quinconce ; size(x, y) donne le rayon */
 const dots = (g, color, step, y0, y1, size) => {
   g.fillStyle = color;
@@ -260,10 +253,10 @@ const pop = {
     g.fillStyle = o.hit ? C.a : C.paper;
     g.fillText(o.t, x, ty);
   },
-  over(g) {
+  over(g, s, h) {
     g.strokeStyle = C.ink;
     g.lineWidth = 36;
-    g.strokeRect(0, 0, W, H);
+    g.strokeRect(0, 0, W, h);
   },
 };
 
@@ -377,10 +370,13 @@ const pixel = {
   },
   grain: 0,
   move: (g, cam, d) => g.translate(-snap(cam.x * d), -snap(cam.y * d)),
-  sprite(g, pal, name, alt, x, y, size, t, p, turn) {
-    const n = Math.round((size * 0.86) / Q),
-      img = spriteOf(pal, name, alt, n),
-      w = (n + 4) * Q,
+  sprite(g, pal, name, alt, x, y, size, t, p, turn, pic) {
+    // une image a besoin de détails : cases deux fois plus fines que celles des objets
+    const n = Math.round((size * 0.86) / Q) * (pic ? 2 : 1),
+      img = pic
+        ? cached(`px:${pal}:pic:${pic.key}:${alt ? 1 : 0}:${n}@px`, () => pixelPic(pic, n, alt))
+        : spriteOf(pal, name, alt, n),
+      w = pic ? (n + 8) * (Q / 2) : (n + 4) * Q,
       k = Math.max(0.25, Math.round(turn * 4) / 4), // demi-tour en quatre images, comme un vieux jeu
       up = snap((1 - easeOut(p)) * 120) + (Math.floor(t * 2.5) % 2) * Q;
     g.save();

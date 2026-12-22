@@ -285,9 +285,10 @@ export function changeDur(board, i, d) {
 
 /**
  * Prompt plan par plan, à coller dans un générateur de vidéo : il décrit le style, la palette, l'ambiance et l'entrée du texte
- * choisis (`look`). Ne cite aucun artiste et interdit les visages. `theme` : facultatif.
+ * choisis (`look`). Ne cite aucun artiste et interdit les visages. `theme` : facultatif. `visual` : 'cover' (pochette à joindre au
+ * prompt) ou 'none' (typographie seule) ; tout autre visuel garde les objets, on ne fait pas animer la photo d'une personne.
  */
-export function buildPrompt(board, look, theme = '') {
+export function buildPrompt(board, look, theme = '', visual = 'icon') {
   const d = daOf(look.da),
     [pal, ink, paper, a, b, c] = PALETTES[look.pal],
     entry = ENTREES.find(x => x[0] === look.entry) || ENTREES[0],
@@ -301,11 +302,25 @@ export function buildPrompt(board, look, theme = '') {
     `Ambiance surréaliste et artistique : ${d.mood}.${theme ? ` Thème de la phrase : ${theme}.` : ''}`,
     `Phrase : « ${board.text} »`,
     `Tournure : ${name}. ${why}`,
+    ...({
+      cover: [
+        'Visuel : la pochette de l’album (image de référence à joindre) remplace l’objet, comme une image imprimée fixe, dans la matière du style. Ne pas la redessiner ni animer ce qu’elle montre.',
+      ],
+      none: ['Visuel : aucun objet, composition centrée 100 % typographique.'],
+    }[visual] || []),
     `Mouvement : parallaxe entre les couches (fond, décor, objet, premier plan), ${d.id === 'pixel' ? 'défilement par pas d’un pixel, sans zoom' : 'zoom lent type Ken Burns'}, coupes franches ; ${entry[2]}.`,
     '',
     ...board.scenes.map((s, i) => {
-      const objets = [s.img, s.img2].filter(Boolean).map(imageLabel).join(' et ');
-      const texte = s.words.length ? `Texte : « ${s.words.map(x => x.t).join(' ')} ».` : `Sans texte : ${FX[s.fx]}.`;
+      const objets =
+        { cover: 'la pochette', none: 'typographie seule' }[visual] ||
+        [s.img, s.img2].filter(Boolean).map(imageLabel).join(' et ');
+      const texte = s.words.length
+        ? `Texte : « ${s.words.map(x => x.t).join(' ')} ».`
+        : visual === 'none'
+          ? `Texte : « ${board.scenes[0].words[0].t} », en géant.`
+          : visual === 'cover'
+            ? 'Sans texte.'
+            : `Sans texte : ${FX[s.fx]}.`;
       return `Plan ${i + 1} · ${ROLES[s.role]} · ${sec(s.start)} → ${sec(s.start + s.dur)} : ${objets}, ${CAM_LABEL[s.cam]}. ${texte}`;
     }),
     '',

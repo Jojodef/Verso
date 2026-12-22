@@ -96,7 +96,7 @@ export function PropCard({ k, n }) {
       <button
         className="pch"
         onClick={() => dispatch({ type: 'sty', k })}
-        aria-label={`Créer la vidéo de « ${p.line} »`}
+        aria-label={`Créer un visuel de « ${p.line} »`}
       >
         <Pcd k={k} />
       </button>
@@ -210,8 +210,8 @@ export function PlItem({ p, link }) {
           </button>
         ) : null}
         <button className="btn s" onClick={() => dispatch({ type: 'sty', k })}>
-          <Icon n="p" fill size={14} />
-          Créer la vidéo
+          <Icon n="im" size={15} />
+          Créer un visuel
         </button>
         {p.u ? <Report id={p.id} /> : <Del kind="pl" id={p.id} />}
       </div>

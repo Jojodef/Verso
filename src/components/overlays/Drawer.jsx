@@ -418,8 +418,8 @@ function Decoded({ k }) {
       </p>
       <RateRow k={k} z="1.7rem" act="prate" />
       <button className="btn mt-6 w-full justify-center" onClick={() => dispatch({ type: 'sty', k })}>
-        <Icon n="p" fill size={16} />
-        Créer la vidéo
+        <Icon n="im" size={17} />
+        Créer un visuel
       </button>
     </>
   );

@@ -57,9 +57,9 @@ function RankRow({ k, n }) {
       </div>
       <div className="flex items-center gap-2">
         <Upvote k={k} />
-        <button className="sb hot" onClick={() => dispatch({ type: 'sty', k })} aria-label="Créer la vidéo">
-          <Icon n="ph" size={15} />
-          <span className="hidden sm:inline">Créer la vidéo</span>
+        <button className="sb hot" onClick={() => dispatch({ type: 'sty', k })} aria-label="Créer un visuel">
+          <Icon n="im" size={15} />
+          <span className="hidden sm:inline">Créer un visuel</span>
         </button>
       </div>
     </li>

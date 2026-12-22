@@ -3,6 +3,7 @@
    À lancer après chaque import. Code de sortie 1 s'il y a une erreur ; les « à compléter » ne bloquent pas. */
 import { readFileSync } from 'node:fs';
 import { AL, O, P, S } from '../src/data/index.js';
+import { PHOTOS } from '../src/data/photos.js';
 import { MEDIAS } from '../src/data/medias.js';
 import { SNEP } from '../src/data/certifications.js';
 import { CERTIFS } from '../src/lib/certif.js';
@@ -52,6 +53,15 @@ for (const [id, m] of Object.entries(MEDIAS)) {
   if (!S[id]) err(id, 'médias d’un identifiant inconnu (medias.js)');
   else if ((m.youtubeUrl && !mediaOf(S[id]).yt) || (m.soundcloudUrl && !mediaOf(S[id]).sc))
     err(id, 'adresse YouTube ou SoundCloud invalide');
+}
+
+const artistesReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [a.reel.artiste] : [])));
+for (const [id, p] of Object.entries(PHOTOS)) {
+  if (!artistesReels.has(id)) err(id, 'photo d’un artiste inconnu (photos.js)');
+  if (!/^https:\/\/[a-z]+\.wikimedia\.org\//.test(p.img) || !/^https:\/\/commons\.wikimedia\.org\//.test(p.page))
+    err(id, 'photo hors de Wikimedia Commons');
+  if (!texte(p.by) || !/^(cc by(-sa)? \d|cc0|public domain)/i.test(p.lic))
+    err(id, 'photo sans auteur ou sans licence libre');
 }
 
 // la base doit connaître les mêmes punchlines que le site (elle refuse les explications sur les autres)

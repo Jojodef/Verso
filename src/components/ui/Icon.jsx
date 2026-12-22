@@ -6,6 +6,7 @@ const PATHS = {
   ca: '<path fill="none" d="M3 15v-3a9 9 0 0 1 18 0v3"/><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/>',
   b: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   p: '<path d="M7 4l13 8-13 8z"/>',
+  im: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 18l5.5-5.5 3.5 3.5 3-3 4.5 4.5"/>',
   q: '<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>',
   u: '<path d="M5 15l7-7 7 7"/>',
   d: '<path d="M5 9l7 7 7-7"/>',

@@ -45,7 +45,11 @@ export function Pcw({ k, n }) {
         </span>
       ) : null}
       {n ? <span className="rkn">{n}</span> : null}
-      <button className="pch" onClick={() => dispatch({ type: 'sty', k })} aria-label={`Créer la vidéo de « ${P[k]} »`}>
+      <button
+        className="pch"
+        onClick={() => dispatch({ type: 'sty', k })}
+        aria-label={`Créer un visuel de « ${P[k]} »`}
+      >
         <Pcd k={k} />
       </button>
       <div className="pca">

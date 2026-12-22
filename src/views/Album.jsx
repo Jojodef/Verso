@@ -41,8 +41,8 @@ function Tpi({ k, j }) {
               Expliquer · +{XP.txt + XP.bty} XP
             </button>
             <button className="sb" onClick={() => dispatch({ type: 'sty', k })}>
-              <Icon n="ph" size={15} />
-              Créer la vidéo
+              <Icon n="im" size={15} />
+              Créer un visuel
             </button>
           </div>
         </div>
@@ -64,8 +64,8 @@ function Tpi({ k, j }) {
             Lire l’explication
           </button>
           <button className="sb hot" onClick={() => dispatch({ type: 'sty', k })}>
-            <Icon n="ph" size={15} />
-            Créer la vidéo
+            <Icon n="im" size={15} />
+            Créer un visuel
           </button>
         </div>
       </div>

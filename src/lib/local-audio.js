@@ -1,4 +1,4 @@
-/* Audio de calage des edits (fenêtre « Créer la vidéo ») : un fichier choisi sur l'appareil, décodé et joué dans le navigateur.
+/* Audio de calage des edits (fenêtre « Créer un visuel ») : un fichier choisi sur l'appareil, décodé et joué dans le navigateur.
    Rien n'est envoyé ni enregistré : tout disparaît à la fermeture de la fenêtre. Web Audio plutôt qu'une balise <audio> : le
    départ est exact à l'échantillon près et le même son peut partir dans l'export. */
 

@@ -1,15 +1,17 @@
-/* Fenêtre « Créer la vidéo » : edit 2.5D animé, style, palette, rythme et entrée du texte, son local pour se caler,
-   découpage (durées réglables à la main ou en tapant le rythme), export vidéo 9:16. */
+/* Fenêtre « Créer un visuel », deux onglets qui partagent style, palette et visuel (pochette, artiste, icône, aucun).
+   Vidéo : edit 2.5D animé, rythme et entrée du texte, son local pour se caler, découpage (durées réglables à la main ou en
+   tapant le rythme), export vidéo 9:16. Image : la phrase entière, fixe, en 9:16, 4:5 ou 1:1, export PNG. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DAS, ENTREES, PALETTES, RYTHMES, daOf, defaultLook } from '../../lib/edit-looks.js';
-import { exportEdit, videoType } from '../../lib/edit25d.js';
+import { DAS, ENTREES, FORMATS, PALETTES, RYTHMES, VISUELS, daOf, defaultLook } from '../../lib/edit-looks.js';
+import { exportEdit, exportPoster, videoType } from '../../lib/edit25d.js';
 import { AUDIO_ACCEPT, openAudio } from '../../lib/local-audio.js';
 import { slug } from '../../lib/slug.js';
+import { sourcesOf, useVisual } from '../../lib/visuals.js';
 import { MAX_EDIT, MIN_PLAN, ROLES, TOURS, buildPrompt, changeDur, retime, setDurs } from '../../lib/storyboard.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
-import { explList } from '../../store/selectors.js';
-import { EditPreview, EditStill, useEdit } from '../cards/EditCanvas.jsx';
+import { explList, propOf } from '../../store/selectors.js';
+import { EditPreview, EditStill, PosterStill, useEdit } from '../cards/EditCanvas.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Arrows } from '../ui/Row.jsx';
 import { useModalFocus } from './useModalFocus.js';
@@ -30,6 +32,15 @@ const fr = x => String(Math.round(x * 100) / 100).replace('.', ',');
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')},${Math.floor((x * 10) % 10)}`;
 const planText = s =>
   s.role === 'signature' ? 'La phrase entière' : s.words.map(x => x.t).join(' ') || 'Plan visuel, sans texte';
+const TABS = [
+  ['video', 'Vidéo'],
+  ['image', 'Image'],
+];
+const download = (blob, name) => {
+  const url = URL.createObjectURL(blob);
+  Object.assign(document.createElement('a'), { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+};
 
 /** Durée d'un plan : − / + de 0,1 s, ou saisie directe (Entrée ou sortie du champ pour valider). */
 function Dur({ value, n, onChange, disabled }) {
@@ -84,7 +95,21 @@ function Choice({ label, value, options, onChange, disabled }) {
 
 function StoryBody({ k }) {
   const { st, dispatch } = useApp();
-  const { board: base, meta, theme } = useEdit(k);
+  const { board: base, meta: credits, theme } = useEdit(k);
+  const [tab, setTab] = useState('video');
+  const image = tab === 'image';
+  const [format, setFormat] = useState('story');
+  const ratio = FORMATS.find(x => x[0] === format)[2] / 1080;
+  const prop = propOf(st, k),
+    isProp = !!prop,
+    sound = prop?.s;
+  const src = useMemo(
+    () => sourcesOf(k, isProp ? { s: sound } : null, credits.artist),
+    [k, isProp, sound, credits.artist]
+  );
+  const [visual, setVisual] = useState(src.real ? 'cover' : 'icon');
+  const { pic, loading: picLoading, note } = useVisual(src, visual);
+  const meta = useMemo(() => ({ ...credits, pic, bare: visual === 'none' }), [credits, pic, visual]);
   const [da, setDa] = useState(base.da);
   const [pal, setPal] = useState(null); // null = la palette du style
   const [pace, setPace] = useState('standard');
@@ -270,6 +295,29 @@ function StoryBody({ k }) {
     return () => window.removeEventListener('click', f, true);
   }, [keep]);
 
+  const show = v => {
+    if (v === tab) return;
+    setTab(v);
+    setOn(v === 'video' && !still()); // l'aperçu et son audio s'arrêtent dans l'onglet Image
+  };
+  const saveImage = async () => {
+    if (phase !== 'idle') return;
+    setPhase('render');
+    try {
+      await new Promise(ok => setTimeout(ok, 60)); // laisse le bouton changer avant le calcul
+      const { blob } = await exportPoster(board, look, meta, format);
+      if (gone.current) return;
+      download(blob, `verso-${slug(meta.title)}-${da}-${format}.png`);
+      setPhase('done');
+      dispatch({ type: 'styLog', k, image: true });
+      timer.current = setTimeout(() => setPhase('idle'), 2500);
+    } catch {
+      if (gone.current) return;
+      setPhase('idle');
+      dispatch({ type: 'toast', m: 'L’export a échoué. Réessaie dans un instant.' });
+    }
+  };
+
   const seek = i => {
     clock.current = board.scenes[i].start + (on ? 0 : board.scenes[i].dur - 0.05);
     setScene(i);
@@ -289,12 +337,7 @@ function StoryBody({ k }) {
         sound,
         onProgress: p => fill.current && (fill.current.style.transform = `scaleX(${p})`),
       });
-      const url = URL.createObjectURL(blob);
-      Object.assign(document.createElement('a'), {
-        href: url,
-        download: `verso-${slug(meta.title)}-${da}.${ext}`,
-      }).click();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      download(blob, `verso-${slug(meta.title)}-${da}.${ext}`);
       setPhase('done');
       dispatch({ type: 'styLog', k });
       timer.current = setTimeout(() => setPhase('idle'), 2500);
@@ -325,252 +368,351 @@ function StoryBody({ k }) {
       <button className="vb x" data-close onClick={() => dispatch({ type: 'stx' })} aria-label="Fermer">
         <Icon n="x" />
       </button>
-      <h2 className="dp pr-10 text-2xl">Créer la vidéo</h2>
-      <p className="mut text-sm">Choisis un style, règle-le si tu veux, puis exporte ton edit en 9:16.</p>
-
-      <div className="sbg">
-        <div className="sprev" ref={box}>
+      <h2 className="dp pr-10 text-2xl">Créer un visuel</h2>
+      <div className="stabs" role="tablist" aria-label="Type de visuel">
+        {TABS.map(([v, t]) => (
           <button
-            className={tapping ? 'pcd tap' : 'pcd'}
-            onClick={() => tapping || setOn(!on)}
-            onPointerDown={e => tapping && e.button === 0 && tap(e)}
-            disabled={busy}
-            aria-label={tapping ? 'Plan suivant' : (on ? 'Mettre en pause' : 'Lire') + ` l’edit : « ${board.text} »`}
+            key={v}
+            id={'stab-' + v}
+            className={'tab' + (tab === v ? ' on' : '')}
+            role="tab"
+            aria-selected={tab === v}
+            aria-controls="stab-body"
+            tabIndex={tab === v ? 0 : -1}
+            disabled={lock}
+            onClick={() => show(v)}
+            onKeyDown={e => {
+              if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+              const next = image ? 'video' : 'image';
+              show(next);
+              document.getElementById('stab-' + next).focus();
+            }}
           >
-            <EditPreview
-              key={tick}
-              board={board}
-              meta={meta}
-              look={look}
-              on={on}
-              clock={clock}
-              onTick={onTick}
-              track={track}
-              warp={tapping ? warp : null}
-            />
-            {on || busy ? null : (
-              <span className="ppb">
-                <Icon n="p" fill size={26} />
-              </span>
-            )}
+            {t}
           </button>
-          <div className="sbars" ref={bars} aria-hidden="true">
-            {board.scenes.map((s, i) => (
-              <i key={i} style={{ flexGrow: s.dur }} />
-            ))}
-          </div>
-          {tapping ? (
-            <div className="cal">
-              <button
-                className="btn tap"
-                ref={pad}
-                onPointerDown={e => e.button === 0 && tap(e)}
-                onClick={e => e.detail === 0 && tap(e)}
-              >
-                {scene < board.scenes.length - 1 ? 'Plan suivant' : 'Terminer'}
-              </button>
-              <p className="text-sm">
-                <b>
-                  Plan {scene + 1} sur {board.scenes.length}
-                </b>
-                {board.scenes[scene + 1] ? `, puis « ${planText(board.scenes[scene + 1])} »` : ', le dernier'}
-              </p>
-              <p className="mut text-xs">Appuie ici, sur l’image ou sur Espace quand le plan doit changer.</p>
-              <button className="sb" onClick={cancelTap}>
-                Annuler
-              </button>
-            </div>
-          ) : null}
-        </div>
+        ))}
+      </div>
+      <div id="stab-body" role="tabpanel" aria-labelledby={'stab-' + tab}>
+        <p className="mut mt-3 text-sm">
+          {image
+            ? 'Choisis un style et un format, puis exporte la punchline entière en image.'
+            : 'Choisis un style, règle-le si tu veux, puis exporte ton edit en 9:16.'}
+        </p>
 
-        <div className="min-w-0">
-          <div className="mb-2 flex items-center gap-2">
-            <p className="text-sm font-semibold">Style</p>
-            <span className="ml-auto">
-              <Arrows target="das" />
-            </span>
-          </div>
-          <div className="das" id="das" role="group" aria-label="Style">
-            {DAS.map(d => (
-              <button
-                key={d.id}
-                onClick={e => {
-                  setDa(d.id);
-                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-                }}
-                aria-pressed={d.id === da}
-                disabled={lock}
+        <div className="sbg">
+          <div className="sprev" ref={box}>
+            {image ? (
+              <div
+                className="pcd still"
+                role="img"
+                aria-label={`Aperçu de l’image : « ${board.text} », ${meta.artist}, ${meta.title}`}
+                style={{ aspectRatio: 1 / ratio }}
               >
-                <EditStill board={base} meta={meta} look={d.id === da ? look : defaultLook(d.id)} width={180} />
-                <b>{d.name}</b>
-              </button>
-            ))}
-          </div>
-          <p className="mut mt-2 text-sm">
-            {style.desc}
-            {da === base.da ? '. Conseillé pour cette phrase.' : '.'}
-          </p>
-          <div className="opts">
-            <Choice
-              label="Palette"
-              value={look.pal}
-              onChange={setPal}
-              disabled={lock}
-              options={style.pals.map(p => [
-                p,
-                <>
-                  <i className="sw" aria-hidden="true">
-                    {[1, 2, 3].map(n => (
-                      <i key={n} style={{ background: PALETTES[p][n] }} />
-                    ))}
-                  </i>
-                  {PALETTES[p][0]}
-                </>,
-              ])}
-            />
-            <Choice
-              label="Rythme"
-              value={durs ? null : pace}
-              onChange={setSpeed}
-              disabled={lock}
-              options={RYTHMES.map(([v, t, s]) => [v, `${t} · ${s} s`])}
-            />
-            <Choice label="Texte" value={entry} onChange={setEntry} disabled={lock} options={ENTREES} />
-            <div className="opt" role="group" aria-label="Audio">
-              <span>Audio</span>
-              <div>
-                <input ref={file} type="file" accept={AUDIO_ACCEPT} onChange={load} hidden />
-                {track ? (
-                  <>
-                    <button
-                      onClick={() => {
-                        setInc(false);
-                        setTrack(null);
-                      }}
-                      disabled={lock}
-                      aria-label="Retirer l’audio"
-                      className="order-3"
-                    >
-                      <Icon n="x" size={14} />
-                    </button>
-                    <button
-                      onClick={() => {
-                        track.mute(!muted);
-                        setMuted(!muted);
-                      }}
-                      disabled={busy}
-                      aria-label={muted ? 'Remettre le son' : 'Couper le son'}
-                      className="order-2"
-                    >
-                      <Icon n={muted ? 'mu' : 'vo'} size={16} />
-                    </button>
-                    <span className="fn" title={track.name}>
-                      {track.name}
-                    </span>
-                    {track.dur > 15 ? (
-                      <label className="deb">
-                        Début
-                        <input
-                          type="range"
-                          min="0"
-                          max={Math.floor((track.dur - 2) * 10) / 10}
-                          step="0.1"
-                          value={offset}
-                          disabled={lock}
-                          aria-valuetext={mmss(offset)}
-                          onChange={e => moveStart(+e.target.value)}
-                        />
-                        <span className="num">{mmss(offset)}</span>
-                      </label>
-                    ) : null}
-                    <label className="inc">
-                      <input type="checkbox" checked={inc} disabled={lock} onChange={e => setInc(e.target.checked)} />
-                      Inclure l’audio dans l’export
-                    </label>
-                  </>
-                ) : (
-                  <>
-                    <button onClick={() => file.current.click()} disabled={lock || loading} aria-busy={loading}>
-                      <Icon n="pl" size={14} />
-                      {loading ? 'Lecture du fichier…' : 'Importer un audio'}
-                    </button>
-                    <small className="mut self-center">Il reste sur ton appareil.</small>
-                  </>
-                )}
+                <PosterStill board={board} meta={meta} look={look} format={format} ratio={ratio} />
               </div>
-            </div>
-          </div>
-
-          <p className="mt-4 text-sm">
-            <span className="bdg">{tour}</span> {theme ? <span className="bdg">Thème : {theme}</span> : null}{' '}
-            <span className="mut">{why}</span>
-          </p>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-semibold">
-              {board.scenes.length} plans, <span className="num">{fr(board.dur)} s</span>
-            </p>
-            <button className="sb" ref={tapBtn} onClick={startTap} disabled={lock}>
-              <Icon n="bo" size={15} />
-              Caler au rythme
-            </button>
-          </div>
-          <ol className="plans" aria-label={`Découpage en ${board.scenes.length} plans`}>
-            {board.scenes.map((s, i) => (
-              <li key={i} aria-current={i === scene ? 'true' : undefined}>
-                <button className="go" onClick={() => seek(i)} disabled={lock}>
-                  <b>{ROLES[s.role]}</b>
-                  <span>{planText(s)}</span>
+            ) : (
+              <>
+                <button
+                  className={tapping ? 'pcd tap' : 'pcd'}
+                  onClick={() => tapping || setOn(!on)}
+                  onPointerDown={e => tapping && e.button === 0 && tap(e)}
+                  disabled={busy}
+                  aria-label={
+                    tapping ? 'Plan suivant' : (on ? 'Mettre en pause' : 'Lire') + ` l’edit : « ${board.text} »`
+                  }
+                >
+                  <EditPreview
+                    key={tick}
+                    board={board}
+                    meta={meta}
+                    look={look}
+                    on={on}
+                    clock={clock}
+                    onTick={onTick}
+                    track={track}
+                    warp={tapping ? warp : null}
+                  />
+                  {on || busy ? null : (
+                    <span className="ppb">
+                      <Icon n="p" fill size={26} />
+                    </span>
+                  )}
                 </button>
-                <Dur value={s.dur} n={i + 1} onChange={d => setDur(i, d)} disabled={lock} />
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+                <div className="sbars" ref={bars} aria-hidden="true">
+                  {board.scenes.map((s, i) => (
+                    <i key={i} style={{ flexGrow: s.dur }} />
+                  ))}
+                </div>
+                {tapping ? (
+                  <div className="cal">
+                    <button
+                      className="btn tap"
+                      ref={pad}
+                      onPointerDown={e => e.button === 0 && tap(e)}
+                      onClick={e => e.detail === 0 && tap(e)}
+                    >
+                      {scene < board.scenes.length - 1 ? 'Plan suivant' : 'Terminer'}
+                    </button>
+                    <p className="text-sm">
+                      <b>
+                        Plan {scene + 1} sur {board.scenes.length}
+                      </b>
+                      {board.scenes[scene + 1] ? `, puis « ${planText(board.scenes[scene + 1])} »` : ', le dernier'}
+                    </p>
+                    <p className="mut text-xs">Appuie ici, sur l’image ou sur Espace quand le plan doit changer.</p>
+                    <button className="sb" onClick={cancelTap}>
+                      Annuler
+                    </button>
+                  </div>
+                ) : null}
+              </>
+            )}
+          </div>
 
-      <button className="btn sdl" onClick={save} aria-busy={busy} disabled={tapping}>
-        <span className="fl" ref={fill} />
-        <span className="lb" role="status">
-          {busy ? (
-            'Enregistrement… garde cet onglet affiché'
-          ) : phase === 'done' ? (
-            <>
-              <Icon n="ck" />
-              Vidéo téléchargée
-            </>
-          ) : (
-            <>
-              <Icon n="dl" />
-              Exporter la vidéo · {fr(board.dur)} s
-            </>
-          )}
-        </span>
-      </button>
-      <div className="mt-3 flex flex-wrap justify-center gap-2">
-        <button className="sb" onClick={() => copy(buildPrompt(board, look, theme), 'Prompt copié, plan par plan')}>
-          <Icon n="lk" size={15} />
-          Copier le prompt vidéo
-        </button>
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center gap-2">
+              <p className="text-sm font-semibold">Style</p>
+              <span className="ml-auto">
+                <Arrows target="das" />
+              </span>
+            </div>
+            <div className="das" id="das" role="group" aria-label="Style">
+              {DAS.map(d => (
+                <button
+                  key={d.id}
+                  onClick={e => {
+                    setDa(d.id);
+                    e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                  }}
+                  aria-pressed={d.id === da}
+                  disabled={lock}
+                >
+                  <EditStill board={base} meta={meta} look={d.id === da ? look : defaultLook(d.id)} width={180} />
+                  <b>{d.name}</b>
+                </button>
+              ))}
+            </div>
+            <p className="mut mt-2 text-sm">
+              {style.desc}
+              {da === base.da ? '. Conseillé pour cette phrase.' : '.'}
+            </p>
+            <div className="opts">
+              <Choice
+                label="Palette"
+                value={look.pal}
+                onChange={setPal}
+                disabled={lock}
+                options={style.pals.map(p => [
+                  p,
+                  <>
+                    <i className="sw" aria-hidden="true">
+                      {[1, 2, 3].map(n => (
+                        <i key={n} style={{ background: PALETTES[p][n] }} />
+                      ))}
+                    </i>
+                    {PALETTES[p][0]}
+                  </>,
+                ])}
+              />
+              <Choice label="Visuel" value={visual} onChange={setVisual} disabled={lock} options={VISUELS} />
+              {picLoading || note || pic?.credit ? (
+                <p className="vnote mut" role="status">
+                  {picLoading ? (
+                    'Chargement de l’image…'
+                  ) : pic?.credit ? (
+                    <a href={pic.page} target="_blank" rel="noreferrer">
+                      {pic.credit}
+                    </a>
+                  ) : (
+                    note
+                  )}
+                </p>
+              ) : null}
+              {image ? (
+                <Choice label="Format" value={format} onChange={setFormat} disabled={lock} options={FORMATS} />
+              ) : (
+                <>
+                  <Choice
+                    label="Rythme"
+                    value={durs ? null : pace}
+                    onChange={setSpeed}
+                    disabled={lock}
+                    options={RYTHMES.map(([v, t, s]) => [v, `${t} · ${s} s`])}
+                  />
+                  <Choice label="Texte" value={entry} onChange={setEntry} disabled={lock} options={ENTREES} />
+                  <div className="opt" role="group" aria-label="Audio">
+                    <span>Audio</span>
+                    <div>
+                      <input ref={file} type="file" accept={AUDIO_ACCEPT} onChange={load} hidden />
+                      {track ? (
+                        <>
+                          <button
+                            onClick={() => {
+                              setInc(false);
+                              setTrack(null);
+                            }}
+                            disabled={lock}
+                            aria-label="Retirer l’audio"
+                            className="order-3"
+                          >
+                            <Icon n="x" size={14} />
+                          </button>
+                          <button
+                            onClick={() => {
+                              track.mute(!muted);
+                              setMuted(!muted);
+                            }}
+                            disabled={busy}
+                            aria-label={muted ? 'Remettre le son' : 'Couper le son'}
+                            className="order-2"
+                          >
+                            <Icon n={muted ? 'mu' : 'vo'} size={16} />
+                          </button>
+                          <span className="fn" title={track.name}>
+                            {track.name}
+                          </span>
+                          {track.dur > 15 ? (
+                            <label className="deb">
+                              Début
+                              <input
+                                type="range"
+                                min="0"
+                                max={Math.floor((track.dur - 2) * 10) / 10}
+                                step="0.1"
+                                value={offset}
+                                disabled={lock}
+                                aria-valuetext={mmss(offset)}
+                                onChange={e => moveStart(+e.target.value)}
+                              />
+                              <span className="num">{mmss(offset)}</span>
+                            </label>
+                          ) : null}
+                          <label className="inc">
+                            <input
+                              type="checkbox"
+                              checked={inc}
+                              disabled={lock}
+                              onChange={e => setInc(e.target.checked)}
+                            />
+                            Inclure l’audio dans l’export
+                          </label>
+                        </>
+                      ) : (
+                        <>
+                          <button onClick={() => file.current.click()} disabled={lock || loading} aria-busy={loading}>
+                            <Icon n="pl" size={14} />
+                            {loading ? 'Lecture du fichier…' : 'Importer un audio'}
+                          </button>
+                          <small className="mut self-center">Il reste sur ton appareil.</small>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            {image ? null : (
+              <>
+                <p className="mt-4 text-sm">
+                  <span className="bdg">{tour}</span> {theme ? <span className="bdg">Thème : {theme}</span> : null}{' '}
+                  <span className="mut">{why}</span>
+                </p>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-semibold">
+                    {board.scenes.length} plans, <span className="num">{fr(board.dur)} s</span>
+                  </p>
+                  <button className="sb" ref={tapBtn} onClick={startTap} disabled={lock}>
+                    <Icon n="bo" size={15} />
+                    Caler au rythme
+                  </button>
+                </div>
+                <ol className="plans" aria-label={`Découpage en ${board.scenes.length} plans`}>
+                  {board.scenes.map((s, i) => (
+                    <li key={i} aria-current={i === scene ? 'true' : undefined}>
+                      <button className="go" onClick={() => seek(i)} disabled={lock}>
+                        <b>{ROLES[s.role]}</b>
+                        <span>{planText(s)}</span>
+                      </button>
+                      <Dur value={s.dur} n={i + 1} onChange={d => setDur(i, d)} disabled={lock} />
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
+        </div>
+
         <button
-          className="sb"
-          onClick={() => copy(`« ${board.text} »\n${meta.artist}, « ${meta.title} »\nVerso/`, 'Texte copié')}
+          className="btn sdl"
+          onClick={image ? saveImage : save}
+          aria-busy={busy}
+          disabled={tapping || picLoading}
         >
-          <Icon n="lk" size={15} />
-          Copier le texte
+          <span className="fl" ref={fill} />
+          <span className="lb" role="status">
+            {busy ? (
+              image ? (
+                'Création de l’image…'
+              ) : (
+                'Enregistrement… garde cet onglet affiché'
+              )
+            ) : phase === 'done' ? (
+              <>
+                <Icon n="ck" />
+                {image ? 'Image téléchargée' : 'Vidéo téléchargée'}
+              </>
+            ) : (
+              <>
+                <Icon n="dl" />
+                {image ? 'Exporter l’image (PNG)' : `Exporter la vidéo · ${fr(board.dur)} s`}
+              </>
+            )}
+          </span>
         </button>
-        <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
-          <Icon n="e" size={15} />
-          {explList(st, k).length ? 'Lire l’explication' : 'Expliquer la punchline'}
-        </button>
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          {image ? null : (
+            <button
+              className="sb"
+              onClick={() =>
+                copy(
+                  buildPrompt(
+                    board,
+                    look,
+                    theme,
+                    pic && visual === 'cover' ? 'cover' : visual === 'none' ? 'none' : 'icon'
+                  ),
+                  'Prompt copié, plan par plan'
+                )
+              }
+            >
+              <Icon n="lk" size={15} />
+              Copier le prompt vidéo
+            </button>
+          )}
+          <button
+            className="sb"
+            onClick={() => copy(`« ${board.text} »\n${meta.artist}, « ${meta.title} »\nVerso/`, 'Texte copié')}
+          >
+            <Icon n="lk" size={15} />
+            Copier le texte
+          </button>
+          <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
+            <Icon n="e" size={15} />
+            {explList(st, k).length ? 'Lire l’explication' : 'Expliquer la punchline'}
+          </button>
+        </div>
+        <p className="mut mt-3 text-center text-xs">
+          {image
+            ? `2160 × ${2160 * ratio}, PNG.`
+            : track && inc
+              ? '1080 × 1920, avec ton audio.'
+              : '1080 × 1920, sans son : ajoute la musique dans TikTok, Reels ou Shorts.'}
+          {!image && (videoType(track && inc) || '').includes('webm')
+            ? ' Ton navigateur enregistre en WebM : passe par Chrome, Edge ou Safari à jour pour un MP4.'
+            : ''}
+        </p>
       </div>
-      <p className="mut mt-3 text-center text-xs">
-        {track && inc
-          ? '1080 × 1920, avec ton audio.'
-          : '1080 × 1920, sans son : ajoute la musique dans TikTok, Reels ou Shorts.'}
-        {(videoType(track && inc) || '').includes('webm')
-          ? ' Ton navigateur enregistre en WebM : passe par Chrome, Edge ou Safari à jour pour un MP4.'
-          : ''}
-      </p>
     </div>
   );
 }
@@ -585,7 +727,7 @@ export default function StoryModal() {
       className="mdl"
       role="dialog"
       aria-modal="true"
-      aria-label="Créer la vidéo"
+      aria-label="Créer un visuel"
       hidden={!st.sy}
       onClick={e => e.target === e.currentTarget && dispatch({ type: 'stx' })}
     >

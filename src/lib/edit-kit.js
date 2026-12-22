@@ -87,6 +87,15 @@ export const poly = (g, pts, fill) => {
   g.fillStyle = fill;
   g.fill();
 };
+export const outline = (g, pts, color, w, join = 'miter') => {
+  g.beginPath();
+  pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.closePath();
+  g.lineJoin = join;
+  g.lineWidth = w;
+  g.strokeStyle = color;
+  g.stroke();
+};
 export const linear = (g, y0, y1, ...stops) => {
   const l = g.createLinearGradient(0, y0, 0, y1);
   stops.forEach(([p, c]) => l.addColorStop(p, c));

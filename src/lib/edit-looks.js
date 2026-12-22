@@ -1,5 +1,5 @@
 /* Réglages d'un edit : direction artistique, palette, rythme et entrée du texte. Données pures, sans navigateur : lues par la
-   fenêtre « Créer la vidéo », par le dessin (edit25d.js) et par le prompt (storyboard.js), qui disent donc la même chose. */
+   fenêtre « Créer un visuel », par le dessin (edit25d.js) et par le prompt (storyboard.js), qui disent donc la même chose. */
 
 /**
  * Palettes : [nom, encre (foncé), papier (clair), accent, 2e accent, 3e accent]. L'encre doit rester lisible sur l'accent :
@@ -118,6 +118,20 @@ export const ENTREES = [
   ['mot', 'Mot par mot', 'le texte apparaît mot par mot, au rythme de la phrase'],
   ['bloc', 'Bloc par bloc', 'le texte arrive ligne par ligne, chaque ligne d’un seul bloc'],
   ['net', 'Apparition nette', 'le texte est là dès la première image de chaque plan, sans animation'],
+];
+
+/** Visuel au centre : [identifiant, nom]. L'icône est l'objet dessiné tiré de la phrase. */
+export const VISUELS = [
+  ['cover', 'Pochette'],
+  ['artist', 'Artiste'],
+  ['icon', 'Icône'],
+  ['none', 'Aucun'],
+];
+/** Formats de l'image fixe : [identifiant, nom, hauteur pour 1080 de large]. */
+export const FORMATS = [
+  ['story', 'Story 9:16', 1920],
+  ['post', 'Post 4:5', 1350],
+  ['carre', 'Carré 1:1', 1080],
 ];
 
 /** Réglage de départ d'un style : { da, pal, entry }. Toujours le même objet, pour ne pas redessiner sans raison. */

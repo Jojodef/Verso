@@ -1,4 +1,4 @@
-/* Verso · src/styles/edit-25d.css   Carte punchline 9:16 et fenêtre « Créer la Story » (edit 2.5D).
+/* Verso · src/styles/edit-25d.css   Carte punchline 9:16 et fenêtre « Créer un visuel » (edit 2.5D animé, image fixe).
    L'image elle-même est dessinée sur <canvas> par lib/edit25d.js. */
 
 .pcd {
@@ -21,6 +21,28 @@
   width: 100%;
   padding: 0;
   cursor: pointer;
+}
+/* onglets Vidéo / Image */
+.stabs {
+  display: flex;
+  margin-top: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.stabs .tab {
+  margin-bottom: -1px;
+  padding: 0.6rem 0.25rem;
+}
+.sprev .pcd.still {
+  cursor: default;
+}
+/* chargement, repli ou crédit photo, aligné sous les choix du visuel */
+.vnote {
+  margin-left: 3.8rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+.vnote a {
+  text-decoration: underline;
 }
 .ppb {
   position: absolute;

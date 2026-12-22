@@ -1,7 +1,7 @@
 /* Edit 2.5D d'une punchline : carte fixe (dernier plan, phrase entière) et aperçu animé. Dessin : lib/edit25d.js. */
 import { useEffect, useMemo, useRef } from 'react';
 import { AL, O, S } from '../../data/index.js';
-import { drawEdit, editFonts, posterTime } from '../../lib/edit25d.js';
+import { drawEdit, drawPoster, editFonts, posterTime } from '../../lib/edit25d.js';
 import { storyboard } from '../../lib/storyboard.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { explList, lineOf, propOf } from '../../store/selectors.js';
@@ -44,6 +44,19 @@ export function EditStill({ board, meta, look, width = 360 }) {
     };
   }, [board, meta, look]);
   return <canvas ref={ref} width={width} height={(width * 16) / 9} aria-hidden="true" />;
+}
+
+/** Aperçu de l'image fixe (onglet Image), au format choisi ; ratio = hauteur / largeur. */
+export function PosterStill({ board, meta, look, format, ratio }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    let off = false;
+    editFonts().then(() => !off && drawPoster(ref.current.getContext('2d'), board, look, meta, format));
+    return () => {
+      off = true;
+    };
+  }, [board, meta, look, format, ratio]);
+  return <canvas ref={ref} width={720} height={Math.round(720 * ratio)} aria-hidden="true" />;
 }
 
 /**

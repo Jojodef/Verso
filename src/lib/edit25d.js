@@ -1,6 +1,6 @@
 /* Rendu des edits 2.5D sur <canvas> : `drawEdit` dessine une image du storyboard (storyboard.js) à un instant donné.
-   Le même dessin sert à la carte fixe, à l'aperçu animé et à la vidéo exportée. Tout est tracé ici (aucune image chargée,
-   aucun visage), avec les couleurs de la palette choisie (C, voir edit-kit.js). Les autres styles sont dans edit-styles.js. Les décors sont des couches préparées une fois, puis seulement déplacées. */
+   Le même dessin sert à la carte fixe, à l'aperçu animé et à la vidéo exportée. Tout est tracé ici, avec les couleurs de la palette choisie (C, voir
+   edit-kit.js) ; seule image possible : la pochette ou la photo choisie comme visuel (edit-pics.js). `drawPoster` compose l'image fixe. Les autres styles sont dans edit-styles.js. Les décors sont des couches préparées une fois, puis seulement déplacées. */
 import {
   AMBER,
   C,
@@ -28,6 +28,8 @@ import {
   setPalette,
   shadow,
 } from './edit-kit.js';
+import { FORMATS } from './edit-looks.js';
+import { drawPic } from './edit-pics.js';
 import { STYLES, drawPixels } from './edit-styles.js';
 
 export { AMBER, CREAM, H, INK, W, alpha, font, mix };
@@ -301,9 +303,10 @@ function noir(seed) {
 }
 const DECORS = { papier, iso, noir };
 
+const decorOf = (da, seed, word) => (DECORS[da] || STYLES[da].decor)(seed, word);
 const layersOf = (da, pal, seed, word, s) =>
   cached(`${da}|${pal}|${seed}|${STYLES[da]?.words ? word : ''}@${s}`, () =>
-    (DECORS[da] || STYLES[da].decor)(seed, word).map(({ d, front, noflip, draw }) => {
+    decorOf(da, seed, word).map(({ d, front, noflip, draw }) => {
       const c = canvas(LW * s, LH * s),
         g = c.getContext('2d');
       g.scale(s, s);
@@ -314,10 +317,10 @@ const layersOf = (da, pal, seed, word, s) =>
   );
 
 const OBJ = 900; // côté de l'image d'un objet (dessin de 700 + marge pour l'ombre et l'épaisseur)
-/** Un objet dans la matière de la direction choisie. alt = seconde couleur (reflet, camp opposé). */
-const objectOf = (da, pal, name, alt, s) =>
-  cached(`${da}:${pal}:${name}:${alt ? 1 : 0}@${s}`, () => {
-    const p = new Path2D(SHAPES[name]),
+/** Un objet, ou l'image `pic`, dans la matière de la direction choisie. alt = seconde couleur (reflet, camp opposé). */
+const objectOf = (da, pal, name, alt, s, pic) =>
+  cached(`${da}:${pal}:${pic ? 'pic:' + pic.key : name}:${alt ? 1 : 0}@${s}`, () => {
+    const p = pic ? null : new Path2D(SHAPES[name]),
       c = canvas(OBJ * s, OBJ * s),
       g = c.getContext('2d'),
       fill = (color, dx = 0, dy = 0) => {
@@ -333,6 +336,10 @@ const objectOf = (da, pal, name, alt, s) =>
       // panneau dressé, vu de biais, avec son épaisseur
       g.translate(130, 235);
       g.transform(6.3, -1.9, 0, 6.3, 0, 0);
+      if (pic) {
+        drawPic(g, s, da, pic, alt, 630 * s);
+        return c;
+      }
       for (let i = 14; i > 0; i--) fill(mix(alt ? C.paper : C.a, C.ink, i > 12 ? 0.75 : 0.58), i, i * 0.6);
       fill(alt ? C.paper : C.a);
       g.strokeStyle = alpha(C.paper, 0.45);
@@ -342,6 +349,10 @@ const objectOf = (da, pal, name, alt, s) =>
     }
     g.translate(100, 100);
     g.scale(7, 7);
+    if (pic) {
+      drawPic(g, s, da, pic, alt, 700 * s);
+      return c;
+    }
     if (STYLES[da]) {
       STYLES[da].object(g, s, p, alt, fill);
       return c;
@@ -411,14 +422,16 @@ const TEXT = {
 };
 const textOf = da => ({ ...TEXT, ...(da === 'iso' ? { gap: 0.24 } : STYLES[da]?.text) });
 
-/** Met les mots en lignes au plus grand corps qui tient dans la zone sûre. Mémorisé sur la scène, par direction. */
-function layout(g, sc, da) {
-  const memo = (sc.lay ||= {});
-  if (memo[da]) return memo[da];
+/** Met les mots en lignes au plus grand corps qui tient dans la zone. Mémorisé sur la scène, par direction et par zone. */
+function layout(g, sc, da, zone) {
+  const memo = (sc.lay ||= {}),
+    key = da + (zone ? zone.maxH : '');
+  if (memo[key]) return memo[key];
   const T = textOf(da),
     { maxW } = T,
-    maxH = sc.role === 'signature' ? 880 : T.maxH;
-  for (let fs = T.size[sc.role] || T.body; ; fs -= T.step) {
+    // une boîte de dialogue déborde du texte : on lui garde sa place
+    maxH = zone ? zone.maxH - (T.box ? 144 : 0) : sc.role === 'signature' ? 880 : T.maxH;
+  for (let fs = (!zone?.big && T.size[sc.role]) || T.body; ; fs -= T.step) {
     const lines = [];
     let line = { w: 0, words: [] },
       over = false;
@@ -440,16 +453,17 @@ function layout(g, sc, da) {
       line.w = x + w;
     });
     lines.push(line);
-    if ((!over && lines.length * fs * T.pitch <= maxH) || fs <= 50) return (memo[da] = { fs, lines, T });
+    if ((!over && lines.length * fs * T.pitch <= maxH) || fs <= (zone ? 36 : 50)) return (memo[key] = { fs, lines, T });
   }
 }
 
-/** entry : 'mot' (au rythme de la phrase), 'bloc' (ligne par ligne) ou 'net' (tout de suite, sans animation). */
-function drawText(g, sc, da, entry, t, bg) {
+/** entry : 'mot' (au rythme de la phrase), 'bloc' (ligne par ligne) ou 'net' (tout de suite, sans animation).
+ * zone : { y: milieu, maxH, big: corps libre } quand le texte n'est pas à sa place habituelle. */
+function drawText(g, sc, da, entry, t, bg, zone) {
   if (!sc.words.length) return;
-  const { fs, lines, T } = layout(g, sc, da),
+  const { fs, lines, T } = layout(g, sc, da, zone),
     pitch = fs * T.pitch,
-    cy = sc.role === 'signature' ? 1000 : T.y,
+    cy = zone ? zone.y : sc.role === 'signature' ? 1000 : T.y,
     style = STYLES[da];
   g.textBaseline = 'middle';
   g.textAlign = 'left';
@@ -503,33 +517,41 @@ function drawText(g, sc, da, entry, t, bg) {
   });
 }
 
-/** Artiste, titre et marque : seulement sur le dernier plan. */
-function drawCredits(g, da, meta, t) {
+/** Artiste, titre et marque (haut du bandeau à y) : sur le dernier plan et sur l'image fixe. Une photo libre est créditée dessous. */
+function drawCredits(g, da, meta, t, y = 1492) {
   const p = easeOut((t - 0.35) / 0.4);
   if (p <= 0) return;
   g.save();
   g.globalAlpha = p;
+  g.translate(0, y - 1492);
+  const credit = meta.pic?.credit;
   g.fillStyle = C.ink;
-  g.fillRect(80, 1492, W - 160, 148);
+  g.fillRect(80, 1492, W - 160, credit ? 184 : 148);
   g.fillStyle = C.a;
-  g.fillRect(80, 1492, 10, 148);
+  g.fillRect(80, 1492, 10, credit ? 184 : 148);
   if (da === 'pixel') {
     drawPixels(g, meta.artist, 116, 1552, 6, C.paper, 620);
     drawPixels(g, meta.title, 116, 1612, 5, C.c, 620);
     drawPixels(g, 'VERSO', W - 306, 1582, 6, C.paper);
     drawPixels(g, '/', W - 126, 1582, 6, C.a);
+    if (credit) drawPixels(g, credit, 116, 1654, 3, C.paper, 840);
     return g.restore();
   }
   g.textBaseline = 'middle';
   g.textAlign = 'left';
-  const fit = (text, size, weight, y) => {
+  const fit = (text, size, weight, y, max = 610) => {
     do g.font = `${weight} ${size}px "Instrument Sans", system-ui, sans-serif`;
-    while (g.measureText(text).width > 610 && --size > 20);
+    while (g.measureText(text).width > max && --size > 16);
     g.fillText(text, 124, y);
   };
   g.fillStyle = C.paper;
   fit(meta.artist, 42, 700, 1542);
   fit(meta.title, 36, 500, 1594);
+  if (credit) {
+    g.globalAlpha = p * 0.8;
+    fit(credit, 22, 500, 1648, 820);
+    g.globalAlpha = p;
+  }
   g.font = font(58);
   g.textAlign = 'right';
   g.fillText('VERSO', W - 146, 1570);
@@ -563,11 +585,11 @@ const move = (g, cam, d) => {
   g.translate(-W / 2, -H / 2);
 };
 
-function drawObject(g, look, s, name, alt, x, y, size, t, turn = 1, delay = 0) {
+function drawObject(g, look, s, name, alt, x, y, size, t, turn = 1, delay = 0, pic = look.pic) {
   const { da, pal } = look,
     p = (t - delay) / 0.38;
   if (p <= 0) return;
-  if (STYLES[da]?.sprite) return STYLES[da].sprite(g, pal, name, alt, x, y, size, t, p, turn);
+  if (STYLES[da]?.sprite) return STYLES[da].sprite(g, pal, name, alt, x, y, size, t, p, turn, pic);
   g.save();
   g.translate(x, y + (1 - easeOut(p)) * 90);
   g.rotate(Math.sin(t * 1.7 + x) * (da === 'papier' ? 0.03 : (STYLES[da]?.sway ?? 0.008)));
@@ -583,7 +605,7 @@ function drawObject(g, look, s, name, alt, x, y, size, t, turn = 1, delay = 0) {
   const k = (size / 700) * (0.72 + 0.28 * back(p));
   g.globalAlpha = clamp(p * 2.5);
   g.scale(k * turn, k);
-  g.drawImage(objectOf(da, pal, name, alt, s), -OBJ / 2, -OBJ / 2, OBJ, OBJ);
+  g.drawImage(objectOf(da, pal, name, alt, s, pic), -OBJ / 2, -OBJ / 2, OBJ, OBJ);
   g.restore();
 }
 
@@ -670,7 +692,8 @@ export const posterTime = board => board.dur - 0.05;
 
 /**
  * Dessine l'edit à l'instant t (secondes) sur un canvas de n'importe quelle taille en 9:16. meta = { artist, title } ;
- * look = { da, pal, entry } (edit-looks.js).
+ * look = { da, pal, entry } (edit-looks.js). Visuel (facultatif) : meta.pic = { key, img, at, credit } remplace l'objet, meta.bare = ni objet
+ * ni image, que du texte.
  */
 export function drawEdit(ctx, board, look, meta, t) {
   const { da, pal, entry } = look;
@@ -684,6 +707,13 @@ export function drawEdit(ctx, board, look, meta, t) {
     layers = layersOf(da, pal, board.seed, board.scenes[0].words[0].t.toUpperCase(), s),
     bg = style?.bg ? style.bg(sc.role === 'signature' ? 0 : n) : null,
     place = style?.move || move,
+    // sans visuel, le texte se place au centre ; un plan sans texte montre le mot du hook
+    say = meta.bare && !sc.words.length ? board.scenes[0] : sc,
+    zone = meta.bare
+      ? { y: sc.role === 'signature' ? 880 : 930, maxH: 1000 }
+      : meta.pic && sc.role === 'signature'
+        ? { y: 1040, maxH: 800 } // une image est plus pleine qu'une icône : le texte lui laisse la place
+        : null,
     // un plan sur deux est retourné : le même décor donne un autre cadre
     flip = n % 2 ? -1 : 1;
   const layer = ({ c, d, noflip }) => {
@@ -702,34 +732,122 @@ export function drawEdit(ctx, board, look, meta, t) {
   if (sc.fx === 'opposition') drawSplit(ctx, lt);
   ctx.save();
   place(ctx, cam, 0.85);
-  drawSubject(ctx, sc, look, s, lt);
+  if (!meta.bare) drawSubject(ctx, sc, meta.pic ? { ...look, pic: meta.pic } : look, s, lt);
   ctx.restore();
   if (da === 'noir') drawRain(ctx, t);
   layers.filter(l => l.front).forEach(layer);
-  drawText(ctx, sc, da, entry, lt, bg);
+  drawText(ctx, say, da, entry, lt, bg, zone);
   if (sc.role === 'signature') drawCredits(ctx, da, meta, lt);
+  finish(ctx, da, s, H, Math.floor(t * 12));
+  ctx.restore();
+}
+
+/** Par-dessus tout : cadre, effet du style, grain (déplacé 12 fois par seconde ; plusieurs passes = plus marqué). h = hauteur. */
+function finish(ctx, da, s, h, f) {
+  const style = STYLES[da];
   if (da === 'noir') {
     // case de bande dessinée
     ctx.strokeStyle = C.paper;
     ctx.lineWidth = 52;
-    ctx.strokeRect(0, 0, W, H);
+    ctx.strokeRect(0, 0, W, h);
     ctx.strokeStyle = C.ink;
     ctx.lineWidth = 8;
-    ctx.strokeRect(30, 30, W - 60, H - 60);
+    ctx.strokeRect(30, 30, W - 60, h - 60);
   }
-  style?.over?.(ctx, s);
-  // grain, déplacé 12 fois par seconde ; plusieurs passes = grain plus marqué
-  const f = Math.floor(t * 12);
+  style?.over?.(ctx, s, h);
   for (let i = style?.grain ?? 1; i > 0; i--) {
     const gx = (f * 97 + (i - 1) * 41) % 256,
       gy = (f * 61 + (i - 1) * 73) % 256;
     ctx.save();
     ctx.translate(-gx, -gy);
     ctx.fillStyle = ctx.createPattern(grainOf(1), 'repeat');
-    ctx.fillRect(gx, gy, W, H);
+    ctx.fillRect(gx, gy, W, h);
     ctx.restore();
   }
+}
+
+/* ───────── image fixe ───────── */
+/** Mise en page par format : milieu et côté du visuel, haut du bandeau de crédits. Le texte prend la place entre les deux. */
+const POSTER = { story: [520, 600, 1530], post: [300, 460, 1122], carre: [212, 320, 858] };
+/**
+ * Décor d'un format plus court que 9:16. Le fond est centré sur le visuel ; pour le premier plan : 'scale' = resserré en hauteur,
+ * 'low' = calé en bas, sinon le haut reste en haut et le bas en bas.
+ */
+const FRONT = { papier: 'scale', iso: 'low', pixel: 'low' };
+
+/**
+ * Image fixe : toute la phrase, le visuel, les crédits. Le canvas a le rapport du format (voir FORMATS), à n'importe quelle taille.
+ * Le décor est dessiné directement, sans couche intermédiaire : l'export en grand ne sature pas la mémoire d'un téléphone.
+ */
+export function drawPoster(ctx, board, look, meta, format) {
+  const { da, pal } = look;
+  setPalette(pal);
+  const h = FORMATS.find(x => x[0] === format)[2],
+    s = Math.round((ctx.canvas.width / W) * 1000) / 1000,
+    [py, size, foot] = POSTER[format],
+    style = STYLES[da],
+    bg = style?.bg ? style.bg(0) : null,
+    last = board.scenes.at(-1),
+    top = meta.bare ? 90 : py + size / 2 + 40,
+    low = foot - (meta.pic?.credit ? 76 : 40),
+    zone = { y: (top + low) / 2, maxH: low - top, big: true },
+    decor = () => decorOf(da, board.seed, board.scenes[0].words[0].t.toUpperCase()),
+    layers = decor();
+  const part = (l, y, y0, y1, k = 1) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, y0, W, y1 - y0);
+    ctx.clip();
+    ctx.translate(0, y);
+    ctx.scale(1, k);
+    l.draw(ctx, s);
+    ctx.restore();
+  };
+  ctx.save();
+  ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.height / h, 0, 0);
+  ctx.fillStyle = bg || C.ink;
+  ctx.fillRect(0, 0, W, h);
+  // le décor déborde de MARGE : on ne le décale jamais plus
+  const dy = Math.min(MARGE, Math.max(h - H - MARGE, (meta.bare ? zone.y : py) - 690));
+  layers.filter(l => !l.front).forEach(l => part(l, dy, 0, h));
+  const subject = () => meta.bare || drawObject(ctx, { ...look, pic: meta.pic }, s, last.img, false, 540, py, size, 1);
+  if (da !== 'noir') subject();
+  layers
+    .filter(l => l.front)
+    .forEach(l => {
+      if (h === H) return part(l, 0, 0, h);
+      if (FRONT[da] === 'scale') return part(l, 0, 0, h, h / H);
+      if (FRONT[da] === 'low') return part(l, h - H, 0, h);
+      // deux décors neufs : le même hasard, donc les deux moitiés d'un même dessin
+      const i = layers.indexOf(l);
+      part(decor()[i], -50, 0, h / 2); // un peu remonté : le visuel est plus haut que dans l'edit
+      part(decor()[i], h - H, h / 2, h);
+    });
+  if (da === 'noir') subject(); // devant les câbles et le lampadaire, qui le barreraient
+  drawText(ctx, last, da, 'net', 9, bg, zone);
+  drawCredits(ctx, da, meta, 9, foot);
+  finish(ctx, da, s, h, 0);
   ctx.restore();
+}
+
+/** Image PNG en 2160 de large (1080 si l'appareil manque de mémoire). Renvoie { blob, w, h }. */
+export async function exportPoster(board, look, meta, format) {
+  await editFonts();
+  const h = FORMATS.find(x => x[0] === format)[2];
+  for (const k of [2, 1]) {
+    const c = canvas(W * k, h * k);
+    try {
+      drawPoster(c.getContext('2d', { alpha: false }), board, look, meta, format);
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+      if (blob) return { blob, w: W * k, h: h * k };
+    } catch (e) {
+      if (k === 1) throw e;
+    } finally {
+      c.width = c.height = 0; // rend la mémoire tout de suite
+      freeScale(k);
+    }
+  }
+  throw new Error('image');
 }
 
 /** Les polices du site doivent être prêtes avant de mesurer le texte (sinon repli sur Impact). */
