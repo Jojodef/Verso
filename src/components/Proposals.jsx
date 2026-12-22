@@ -1,10 +1,12 @@
-/* Propositions de l'utilisateur gardées sur l'appareil : annotations de lignes et punchlines proposées. */
+/* Propositions : annotations de lignes et punchlines proposées, les siennes et celles de la communauté (fiche d'un son). */
 import { useState } from 'react';
 import { O, P, hc } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { PER_SONG, kindLabel } from '../store/proposals.js';
+import { PER_SONG, kindLabel, propKey } from '../store/proposals.js';
+import { explList, songOthers } from '../store/selectors.js';
 import Icon from './ui/Icon.jsx';
+import { SpecBadge } from './Prestige.jsx';
 import { Empty } from './ui/Media.jsx';
 
 const day = iso => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -25,6 +27,27 @@ function Del({ kind, id }) {
   ) : (
     <button className="lnk mut text-sm" onClick={() => setSure(true)}>
       Supprimer
+    </button>
+  );
+}
+
+/** « Signaler » la punchline d'un autre, en deux temps comme « Supprimer ». */
+function Report({ id }) {
+  const { dispatch } = useApp();
+  const [sure, setSure] = useState(false);
+  return sure ? (
+    <span className="flex flex-wrap items-center gap-x-2 text-xs">
+      Contenu choquant, faux ou hors sujet ?
+      <button className="lnk" style={{ color: 'var(--err)' }} onClick={() => dispatch({ type: 'report', id })}>
+        Oui, signaler
+      </button>
+      <button className="lnk mut" onClick={() => setSure(false)}>
+        Annuler
+      </button>
+    </span>
+  ) : (
+    <button className="mut text-xs hover:underline" onClick={() => setSure(true)}>
+      Signaler
     </button>
   );
 }
@@ -67,17 +90,26 @@ export function AnnItem({ a, line }) {
   );
 }
 
-/** Une punchline proposée. */
+/** Une punchline proposée : la sienne, ou celle d'un autre (`p.u`, son pseudo) avec « Signaler » au lieu de « Supprimer ». */
 export function PlItem({ p, link }) {
   const nav = useNav();
-  const { st } = useApp();
+  const { st, dispatch } = useApp();
+  const k = propKey(p.id),
+    top = explList(st, k)[0];
   return (
     <li className="pn rc">
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="bdg">{p.tag}</span>
         <span className="mut text-xs">
-          {day(p.d)} · sur {st.user ? 'ton compte' : 'cet appareil'}
+          {p.u ? (
+            <>
+              par <b>@{p.u}</b> · {day(p.d)}
+            </>
+          ) : (
+            `${day(p.d)} · sur ${st.user ? 'ton compte' : 'cet appareil'}`
+          )}
         </span>
+        {p.u ? <SpecBadge u={p.u} ar={p.artist} /> : null}
       </p>
       <blockquote
         className="lyr my-2 pl-3"
@@ -85,27 +117,56 @@ export function PlItem({ p, link }) {
       >
         {p.line}
       </blockquote>
-      <p className="text-sm">
-        <b>{p.title}</b> <span className="mut">· {p.artist}</span>
-      </p>
+      {p.u ? null : (
+        <p className="text-sm">
+          <b>{p.title}</b> <span className="mut">· {p.artist}</span>
+        </p>
+      )}
       {p.context ? <p className="mut mt-1 text-sm whitespace-pre-line">{p.context}</p> : null}
+      {top ? null : <p className="mut mt-2 text-sm">Pas encore d’explication : dis ce que la ligne veut dire.</p>}
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
+          <Icon n={top ? 'e' : 'pl'} size={15} />
+          {top ? 'Lire l’explication' + (top.v ? ' · ▲ ' + top.v : '') : 'Expliquer cette punchline'}
+        </button>
         {link && p.s ? (
           <button className="lnk text-sm" onClick={() => nav({ v: 'tr', s: p.s })}>
             Voir le son
           </button>
         ) : null}
-        <Del kind="pl" id={p.id} />
+        <button className="btn s" onClick={() => dispatch({ type: 'sty', k })}>
+          <Icon n="p" fill size={14} />
+          Créer la vidéo
+        </button>
+        {p.u ? <Report id={p.id} /> : <Del kind="pl" id={p.id} />}
       </div>
     </li>
   );
 }
 
-/** Fiche d'un son : les punchlines que tu as proposées pour ce son (rien si tu n'en as pas). */
+/** Fiche d'un son : les punchlines que tu as proposées, puis celles des autres (rien s'il n'y en a pas). */
 export function SongProposals({ id }) {
   const { st } = useApp();
-  const mine = st.prop.pl.filter(p => p.s === id);
-  if (!mine.length) return null;
+  const mine = st.prop.pl.filter(p => p.s === id),
+    com = songOthers(st, id);
+  return (
+    <>
+      {mine.length ? <MyProposals mine={mine} /> : null}
+      {com.length ? (
+        <div className="mt-6">
+          <h3 className="mb-2 font-semibold">Proposées par la communauté</h3>
+          <ul className="max-w-2xl space-y-3">
+            {com.map(p => (
+              <PlItem key={p.id} p={p} />
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+function MyProposals({ mine }) {
   return (
     <div className="mt-6">
       <h3 className="mb-2 font-semibold">
@@ -132,7 +193,8 @@ export function ProposalsTab() {
       <p className="xpl mb-5">
         {st.user ? (
           <>
-            Tes propositions sont enregistrées sur <b>ton compte</b>.
+            Tes propositions sont enregistrées sur <b>ton compte</b>. Une punchline d’un son du catalogue est visible
+            par tous sur la fiche du son.
           </>
         ) : (
           <>

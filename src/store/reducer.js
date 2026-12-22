@@ -3,8 +3,8 @@ import { AL, S, CAP, XP, P, O, ks } from '../data/index.js';
 import { fmt } from '../lib/format.js';
 import { fromPath } from '../lib/route.js';
 import { mediaOf } from '../lib/media.js';
-import { canValidate, explList, getA, nm, nu, rk, ce, badges, statsOf } from './selectors.js';
-import { MAX_PROPOSALS, cleanAnn, cleanPl, loadProposals, oneLine, MAX } from './proposals.js';
+import { canValidate, explList, getA, lineOf, nm, nu, propOf, rk, ce, badges, statsOf } from './selectors.js';
+import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
 /** Profil de démonstration : quelques notes, favoris et un peu d'XP. */
 const seed = () => ({
@@ -16,6 +16,7 @@ const seed = () => ({
   sr: {}, // avis écrits et dates d'écoute, sons et albums : { 's:s6': { text, date, at } } (at = date de publication)
   my: {}, // explications de l'utilisateur, une par punchline : { d2: { id, text } }
   ev: {}, // votes pour des explications : { 'cat:a1': true, <id de l'explication>: true } (voir explList)
+  rep: {}, // punchlines d'autres personnes signalées par l'utilisateur, masquées pour lui : { <id>: true }
   xe: {}, // XP déjà gagnés, une fois par action et par cible : { 'txt:a1': 1 } (voir gain)
   vt: {},
   c: {},
@@ -53,6 +54,7 @@ const blank = () => ({
   ned: [],
   my: {},
   ev: {},
+  rep: {},
   dp: null,
   xe: {},
   g: [],
@@ -89,7 +91,7 @@ export const initialState = () => ({
   ann: {}, // demandes d'explication ajoutées par l'utilisateur : { d2: { q } }
   co: {}, // explications de la communauté (publiques) : { d2: [{ id, uid, u: pseudo, text, v: votes des autres }] }, la plus ancienne d'abord
   cv: {}, // votes des autres pour l'explication du catalogue : { a1: 3 }
-  pc: [], // punchlines proposées par tous (ordre de contribution, votes) : [{ id, uid, u, s, v, d }]
+  pc: [], // punchlines proposées par tous (ordre de contribution) : [{ id, uid, u: pseudo, s, title, artist, line, tag, v, d }]
   ux: {}, // XP des auteurs de ces explications, par pseudo
   me: 'toi',
   user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = profil de démonstration
@@ -107,7 +109,8 @@ export const initialState = () => ({
   af: null, // formulaire d'annotation d'une ligne : { k, q } (q = passage sélectionné)
   pf: null, // formulaire « Proposer une punchline » : { title, artist } (préremplissage)
   lp: null, // panneau d'écoute (clip YouTube / exclu SoundCloud) : { s: id du son, src: 'yt' | 'sc' } ; reste ouvert quand on navigue
-  prop: loadProposals(), // propositions de l'utilisateur, gardées dans le localStorage : { ann: [], pl: [] }
+  ...loadLocal(), // prop + my (explications des punchlines proposées), gardés dans ce navigateur
+  // prop : propositions de l'utilisateur, gardées dans le localStorage : { ann: [], pl: [] }
   // retours visuels
   toast: null,
   tseq: 0,
@@ -263,7 +266,7 @@ export function reducer(st, a) {
       return n;
     }
     case 'openDr':
-      return P[a.k] ? { ...st, k: a.k, sy: null } : st;
+      return P[a.k] || propOf(st, a.k) ? { ...st, k: a.k, sy: null } : st;
     case 'closeDr':
       return { ...st, k: null };
     case 'vote': {
@@ -296,6 +299,24 @@ export function reducer(st, a) {
       return gain(st, n, [['me2', k]], 'Tu veux comprendre « ' + short(P[k], 30) + ' »', 'Demande envoyée');
     }
     case 'expl': {
+      if (isPropKey(st.k)) {
+        // punchline proposée : pas d'XP (elle n'est pas au catalogue)
+        const text = String(a.text || '')
+          .trim()
+          .slice(0, MAX.why);
+        if (!propOf(st, st.k) || st.my[st.k] || text.length < 12 || !a.id) return st;
+        return toast(
+          lg(
+            { ...st, my: { ...st.my, [st.k]: { id: a.id, text } } },
+            'Tu as expliqué « ' + short(lineOf(st, st.k), 30) + ' »'
+          ),
+          propOf(st, st.k).u
+            ? st.user
+              ? 'Ta version est publiée : la communauté peut voter'
+              : 'Ta version est ajoutée. Sans compte, elle disparaît au rechargement'
+            : 'Explication enregistrée sur ' + (st.user ? 'ton compte' : 'cet appareil')
+        );
+      }
       const k = st.k,
         A = getA(st, k),
         id = O[k],
@@ -356,6 +377,10 @@ export function reducer(st, a) {
       // l'auteur supprime son explication : l'XP gagnée avec elle est reprise (le serveur fait pareil)
       const k = a.k;
       if (!st.my[k]) return st;
+      if (isPropKey(k)) {
+        const { [k]: _old, ...rest } = st.my;
+        return toast(lg({ ...st, my: rest }, 'Tu as supprimé une explication'), 'Explication supprimée');
+      }
       const { [k]: _gone, ...my } = st.my,
         { ['txt:' + k]: txt, ['bty:' + k]: bty, ...xe } = st.xe,
         n = (txt ? XP.txt : 0) + (bty ? XP.bty : 0),
@@ -381,10 +406,17 @@ export function reducer(st, a) {
         : toast(
             lg(
               { ...st, ev: { ...rest, [a.id]: true } },
-              'Tu as voté pour une explication de « ' + short(P[a.k], 30) + ' »'
+              'Tu as voté pour une explication de « ' + short(lineOf(st, a.k), 30) + ' »'
             ),
             'Vote enregistré'
           );
+    }
+    case 'report': {
+      // signaler la punchline d'un autre : elle disparaît tout de suite pour l'utilisateur, le serveur compte
+      const p = propOf(st, propKey(a.id));
+      if (!p?.u) return st;
+      if (!st.user) return toast(st, 'Il faut un compte pour signaler', 'Se connecter', null, { type: 'auo' });
+      return toast({ ...st, rep: { ...st.rep, [a.id]: true } }, 'Punchline signalée : tu ne la verras plus');
     }
     case 'community': // explications publiques et leurs votes, lus sur le serveur
       return { ...st, co: a.co, cv: a.cv, pc: a.pc, ux: a.ux };
@@ -400,12 +432,12 @@ export function reducer(st, a) {
       );
     }
     case 'sty':
-      return P[a.k] ? { ...st, sy: { k: a.k } } : st;
+      return P[a.k] || propOf(st, a.k) ? { ...st, sy: { k: a.k } } : st;
     case 'stx':
       return { ...st, sy: null };
     case 'styLog':
       return toast(
-        lg(st, 'Tu as exporté un edit 2.5D de « ' + short(P[a.k], 36) + ' »'),
+        lg(st, 'Tu as exporté un edit 2.5D de « ' + short(lineOf(st, a.k), 36) + ' »'),
         'Edit exporté : la vidéo est dans tes téléchargements'
       );
     case 'toast':
@@ -459,6 +491,25 @@ export function reducer(st, a) {
         );
       const prop = a.kind === 'ann' ? { ...st.prop, ann: [item, ...list] } : { ...st.prop, pl: [item, ...list] };
       const s0 = a.kind === 'ann' ? { ...st, af: null } : { ...st, pf: null };
+      // explication écrite dans le même formulaire : la première de cette punchline, signée par l'utilisateur
+      const why =
+          a.kind === 'pl'
+            ? String(a.why?.text || '')
+                .trim()
+                .slice(0, MAX.why)
+            : '',
+        k = propKey(item.id);
+      if (why.length >= 12 && a.why.id)
+        return toast(
+          lg(
+            { ...s0, prop, my: { ...st.my, [k]: { id: a.why.id, text: why } } },
+            'Tu as proposé et expliqué la punchline « ' + item.line + ' »'
+          ),
+          'Punchline et explication enregistrées sur ' + (st.user ? 'ton compte' : 'cet appareil'),
+          'Voir l’explication',
+          null,
+          { type: 'openDr', k }
+        );
       return toast(
         lg(
           { ...s0, prop },
@@ -475,7 +526,8 @@ export function reducer(st, a) {
         a.kind === 'ann'
           ? { ...st.prop, ann: st.prop.ann.filter(x => x.id !== a.id) }
           : { ...st.prop, pl: st.prop.pl.filter(x => x.id !== a.id) };
-      return toast({ ...st, prop }, 'Proposition supprimée');
+      const { [propKey(a.id)]: _why, ...my } = st.my; // son explication part avec elle
+      return toast({ ...st, prop, my: a.kind === 'pl' ? my : st.my }, 'Proposition supprimée');
     }
     case 'postEdit': {
       const { f, p, d, h } = a,
@@ -522,7 +574,11 @@ export function reducer(st, a) {
       return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »', 'Avis publié');
     }
     case 'reset':
-      return toast({ ...st, ...blank() }, 'Profil remis à zéro. À toi de jouer.');
+      // les propositions restent, avec leurs explications
+      return toast(
+        { ...st, ...blank(), my: Object.fromEntries(Object.entries(st.my).filter(([k]) => isPropKey(k))) },
+        'Profil remis à zéro. À toi de jouer.'
+      );
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
       return S[a.s] ? { ...st, rm: { s: a.s } } : st;
     case 'rvx':
@@ -599,6 +655,7 @@ export function reducer(st, a) {
           l: a.l,
           my: a.my,
           ev: a.ev,
+          rep: a.rep,
           xe: a.xe,
           sa: statsOf(a.xe),
           rq: Object.fromEntries(
@@ -623,7 +680,7 @@ export function reducer(st, a) {
         demoP: true,
         user: null,
         me: 'toi',
-        prop: loadProposals(),
+        ...loadLocal(),
         fx: null,
       };
     }

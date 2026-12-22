@@ -6,12 +6,13 @@ import {
   syncExplanations,
   syncPunchlines,
   syncRatings,
+  syncReports,
   syncSaves,
   syncVotes,
   syncXp,
 } from '../lib/cloud.js';
 import { supabase } from '../lib/supabase.js';
-import { saveProposals } from './proposals.js';
+import { saveLocal } from './proposals.js';
 import { initialState, reducer } from './reducer.js';
 
 const AppContext = createContext(null);
@@ -22,7 +23,7 @@ export function AppProvider({ children }) {
 
   // Compte connecté : `user` (ref, pour les effets) et `last`, la dernière version connue côté serveur de chaque donnée.
   const user = useRef(null);
-  const last = useRef({ r: {}, sr: {}, f: {}, q: {}, l: {}, my: {}, ev: {}, an: [], xe: {}, pl: [] });
+  const last = useRef({ r: {}, sr: {}, f: {}, q: {}, l: {}, my: {}, ev: {}, rep: {}, an: [], xe: {}, pl: [] });
 
   /** Lit le compte dans Supabase et remplace le profil affiché. */
   const load = useCallback(async u => {
@@ -117,7 +118,16 @@ export function AppProvider({ children }) {
     enqueue(uid => syncSaves(uid, p, next));
   }, [st.f, st.q, st.l, enqueue]);
 
-  // explications (réponses aux punchlines à décrypter), puis annotations de lignes
+  // punchlines proposées : ajouts et suppressions ; avant les explications, qui peuvent porter sur l'une d'elles
+  useEffect(() => {
+    const p = last.current,
+      pl = st.prop.pl;
+    if (!user.current || pl === p.pl) return;
+    last.current = { ...p, pl };
+    enqueue(uid => syncPunchlines(uid, p.pl, pl));
+  }, [st.prop.pl, enqueue]);
+
+  // explications (punchlines du catalogue ou proposées), puis annotations de lignes
   useEffect(() => {
     const p = last.current,
       my = st.my;
@@ -133,6 +143,14 @@ export function AppProvider({ children }) {
     last.current = { ...p, ev };
     enqueue(uid => syncVotes(uid, p.ev, ev));
   }, [st.ev, enqueue]);
+  // signalements de punchlines
+  useEffect(() => {
+    const p = last.current,
+      rep = st.rep;
+    if (!user.current || rep === p.rep) return;
+    last.current = { ...p, rep };
+    enqueue(uid => syncReports(uid, p.rep, rep));
+  }, [st.rep, enqueue]);
   useEffect(() => {
     const p = last.current,
       an = st.prop.ann;
@@ -154,28 +172,20 @@ export function AppProvider({ children }) {
     });
   }, [st.xe, enqueue]);
 
-  // punchlines proposées : ajouts et suppressions
-  useEffect(() => {
-    const p = last.current,
-      pl = st.prop.pl;
-    if (!user.current || pl === p.pl) return;
-    last.current = { ...p, pl };
-    enqueue(uid => syncPunchlines(uid, p.pl, pl));
-  }, [st.prop.pl, enqueue]);
-
   // sans compte, les propositions sont écrites dans le localStorage dès qu'elles changent ;
   // avec un compte, elles vont dans Supabase et le localStorage reste celui du visiteur
-  const loaded = useRef(st.prop);
+  const loaded = useRef(st); // seulement pour comparer prop et my
   useEffect(() => {
-    if (st.prop === loaded.current) return;
-    loaded.current = st.prop;
+    const { prop, my } = loaded.current;
+    if (st.prop === prop && st.my === my) return;
+    loaded.current = { prop: st.prop, my: st.my };
     if (st.user) return;
-    if (!saveProposals(st.prop))
+    if (!saveLocal(st.prop, st.my))
       dispatch({
         type: 'toast',
         m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Tes propositions restent visibles jusqu’à la fermeture de la page.',
       });
-  }, [st.prop, st.user]);
+  }, [st.prop, st.my, st.user]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

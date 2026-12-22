@@ -279,7 +279,8 @@ create trigger explanations_take_back_xp after delete on public.explanations
 
 -- ───────────────────────── punchlines ─────────────────────────
 -- Punchlines proposées par les utilisateurs : une phrase courte, jamais un couplet (droits d'auteur).
--- item_id : le son du catalogue visé, s'il existe. title / artist / tag / context : ce que le formulaire demande.
+-- item_id : le son du catalogue visé, s'il existe. title / artist / tag : ce que le formulaire demande. context : anciennes
+-- propositions seulement ; l'explication saisie avec la punchline est une ligne de `explanations` (proposal_id).
 create table if not exists public.punchlines (
   id           text primary key default gen_random_uuid()::text check (char_length(id) <= 40),
   user_id      uuid not null default auth.uid() references public.profiles (id) on delete cascade,
@@ -294,6 +295,69 @@ create table if not exists public.punchlines (
 );
 create index if not exists punchlines_user_idx on public.punchlines (user_id);
 create index if not exists punchlines_item_idx on public.punchlines (item_id);
+
+-- Une explication vise soit une punchline du catalogue (punchline_id), soit une punchline proposée (proposal_id), jamais
+-- les deux ; elle est supprimée avec la punchline proposée. Pas d'XP dans ce cas : award_xp ne regarde que punchline_id.
+alter table public.explanations alter column punchline_id drop not null;
+alter table public.explanations add column if not exists proposal_id text references public.punchlines (id) on delete cascade;
+alter table public.explanations drop constraint if exists explanations_one_target;
+alter table public.explanations add constraint explanations_one_target
+  check (num_nonnulls(punchline_id, proposal_id) = 1 and (proposal_id is null or kind = 'reponse'));
+create unique index if not exists explanations_one_per_proposal on public.explanations (user_id, proposal_id)
+  where proposal_id is not null;
+create index if not exists explanations_proposal_idx on public.explanations (proposal_id);
+
+-- ───────────────────────── punchline_reports ─────────────────────────
+-- « Signaler » une punchline proposée par quelqu'un d'autre : une fois par personne. À 3 signalements elle n'est plus visible
+-- que par son auteur (règle punchlines_read). Pour modérer : table punchlines, colonne reports_count, dans Supabase.
+-- La retirer : supprimer la ligne. La rétablir : supprimer ses lignes de punchline_reports (le compteur suit).
+create table if not exists public.punchline_reports (
+  user_id       uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  punchline_id  text not null references public.punchlines (id) on delete cascade,
+  created_at    timestamptz not null default now(),
+  primary key (user_id, punchline_id)
+);
+create index if not exists punchline_reports_target_idx on public.punchline_reports (punchline_id);
+alter table public.punchlines add column if not exists reports_count integer not null default 0 check (reports_count >= 0);
+
+-- Limite : 30 signalements par jour et par personne. Compteur tenu ici seulement, le navigateur ne peut pas l'écrire.
+create or replace function public.punchline_reports_limit()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.punchline_reports
+      where user_id = new.user_id and created_at > now() - interval '1 day') >= 30 then
+    raise exception 'Limite de 30 signalements par jour atteinte';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists punchline_reports_limit on public.punchline_reports;
+create trigger punchline_reports_limit before insert on public.punchline_reports
+  for each row execute function public.punchline_reports_limit();
+
+create or replace function public.punchline_reports_count()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'INSERT' then
+    update public.punchlines set reports_count = reports_count + 1 where id = new.punchline_id;
+  else
+    update public.punchlines set reports_count = greatest(0, reports_count - 1) where id = old.punchline_id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.punchline_reports_count() from public, anon, authenticated;
+drop trigger if exists punchline_reports_count on public.punchline_reports;
+create trigger punchline_reports_count after insert or delete on public.punchline_reports
+  for each row execute function public.punchline_reports_count();
 
 -- Limites : 3 punchlines par son et par utilisateur, 200 au total (comme dans l'app).
 create or replace function public.punchlines_limits()
@@ -350,6 +414,7 @@ alter table public.punchlines enable row level security;
 alter table public.saves      enable row level security;
 alter table public.xp_events  enable row level security;
 alter table public.explanations enable row level security;
+alter table public.punchline_reports enable row level security;
 alter table public.explanation_votes enable row level security;
 alter table public.catalog_punchlines enable row level security;
 
@@ -359,7 +424,8 @@ create policy "profiles_read" on public.profiles for select to anon, authenticat
 drop policy if exists "ratings_read" on public.ratings;
 create policy "ratings_read" on public.ratings for select to anon, authenticated using (true);
 drop policy if exists "punchlines_read" on public.punchlines;
-create policy "punchlines_read" on public.punchlines for select to anon, authenticated using (true);
+create policy "punchlines_read" on public.punchlines for select to anon, authenticated
+  using (reports_count < 3 or (select auth.uid()) = user_id);
 
 -- profils : modification par le propriétaire ; pas d'insertion ni de suppression depuis l'API (déclencheur / cascade)
 drop policy if exists "profiles_update_own" on public.profiles;
@@ -429,6 +495,17 @@ drop policy if exists "explanation_votes_delete_own" on public.explanation_votes
 create policy "explanation_votes_delete_own" on public.explanation_votes for delete to authenticated
   using ((select auth.uid()) = user_id);
 
+-- signalements : chacun ajoute les siens (jamais sur sa propre punchline) et ne lit que les siens ; aucune suppression
+drop policy if exists "punchline_reports_read_own" on public.punchline_reports;
+create policy "punchline_reports_read_own" on public.punchline_reports for select to authenticated
+  using ((select auth.uid()) = user_id);
+drop policy if exists "punchline_reports_insert_own" on public.punchline_reports;
+create policy "punchline_reports_insert_own" on public.punchline_reports for insert to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and exists (select 1 from public.punchlines p where p.id = punchline_id and p.user_id <> (select auth.uid()))
+  );
+
 -- catalogue : lecture publique, aucune écriture depuis l'API
 drop policy if exists "catalog_punchlines_read" on public.catalog_punchlines;
 create policy "catalog_punchlines_read" on public.catalog_punchlines for select to anon, authenticated using (true);
@@ -441,7 +518,7 @@ create policy "xp_events_read_own" on public.xp_events for select to authenticat
 -- ───────────────────────── droits par colonne ─────────────────────────
 -- La RLS filtre les lignes ; ces droits filtrent les colonnes (xp et likes_count ne sont pas modifiables côté client).
 revoke all on public.profiles, public.ratings, public.punchlines, public.saves, public.xp_events,
-  public.explanations, public.explanation_votes, public.catalog_punchlines from anon, authenticated;
+  public.explanations, public.explanation_votes, public.catalog_punchlines, public.punchline_reports from anon, authenticated;
 grant select on public.profiles, public.ratings, public.punchlines to anon, authenticated;
 
 grant update (username, avatar_url, bio) on public.profiles to authenticated;
@@ -460,9 +537,12 @@ grant insert (user_id, kind, item_type, item_id) on public.saves to authenticate
 grant select on public.xp_events to authenticated;
 
 grant select on public.explanations, public.explanation_votes, public.catalog_punchlines to anon, authenticated;
-grant insert (id, user_id, punchline_id, kind, text, quote) on public.explanations to authenticated;
+grant insert (id, user_id, punchline_id, proposal_id, kind, text, quote) on public.explanations to authenticated;
 grant update (text) on public.explanations to authenticated;
 grant delete on public.explanations to authenticated;
 
 grant insert (user_id, explanation_id, catalog_id) on public.explanation_votes to authenticated;
 grant delete on public.explanation_votes to authenticated;
+
+grant select on public.punchline_reports to authenticated;
+grant insert (user_id, punchline_id) on public.punchline_reports to authenticated;

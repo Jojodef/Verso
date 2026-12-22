@@ -1,10 +1,10 @@
 /* Fenêtre « Créer la vidéo » : edit 2.5D animé, choix de la direction artistique, découpage, export vidéo 9:16. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { P, O, S, AL } from '../../data/index.js';
 import { exportEdit, videoType } from '../../lib/edit25d.js';
 import { slug } from '../../lib/slug.js';
 import { DAS, ROLES, TOURS, buildPrompt } from '../../lib/storyboard.js';
 import { useApp } from '../../store/AppContext.jsx';
+import { explList } from '../../store/selectors.js';
 import { EditPreview, EditStill, useEdit } from '../cards/EditCanvas.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useModalFocus } from './useModalFocus.js';
@@ -16,8 +16,8 @@ const FAIL = {
 };
 
 function StoryBody({ k }) {
-  const { dispatch } = useApp();
-  const { board, meta } = useEdit(k);
+  const { st, dispatch } = useApp();
+  const { board, meta, theme } = useEdit(k);
   const [da, setDa] = useState(board.da);
   const [on, setOn] = useState(() => !still());
   const [phase, setPhase] = useState('idle'); // idle → render → done → idle
@@ -109,7 +109,7 @@ function StoryBody({ k }) {
             className="pcd"
             onClick={() => setOn(!on)}
             disabled={busy}
-            aria-label={(on ? 'Mettre en pause' : 'Lire') + ` l’edit : « ${P[k]} »`}
+            aria-label={(on ? 'Mettre en pause' : 'Lire') + ` l’edit : « ${board.text} »`}
           >
             <EditPreview key={tick} board={board} meta={meta} da={da} on={on} clock={clock} onTick={onTick} />
             {on || busy ? null : (
@@ -142,7 +142,8 @@ function StoryBody({ k }) {
           </div>
 
           <p className="mt-4 text-sm">
-            <span className="bdg">{tour}</span> <span className="mut">{why}</span>
+            <span className="bdg">{tour}</span> {theme ? <span className="bdg">Thème : {theme}</span> : null}{' '}
+            <span className="mut">{why}</span>
           </p>
           <ol className="plans" aria-label={`Découpage en ${board.scenes.length} plans`}>
             {board.scenes.map((s, i) => (
@@ -181,20 +182,20 @@ function StoryBody({ k }) {
         </span>
       </button>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
-        <button className="sb" onClick={() => copy(buildPrompt(board, da), 'Prompt copié, plan par plan')}>
+        <button className="sb" onClick={() => copy(buildPrompt(board, da, theme), 'Prompt copié, plan par plan')}>
           <Icon n="lk" size={15} />
           Copier le prompt vidéo
         </button>
         <button
           className="sb"
-          onClick={() => copy(`« ${P[k]} »\n${AL[S[O[k]].al].ar}, « ${S[O[k]].t} »\nVerso/`, 'Texte copié')}
+          onClick={() => copy(`« ${board.text} »\n${meta.artist}, « ${meta.title} »\nVerso/`, 'Texte copié')}
         >
           <Icon n="lk" size={15} />
           Copier le texte
         </button>
         <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
           <Icon n="e" size={15} />
-          Lire l’explication
+          {explList(st, k).length ? 'Lire l’explication' : 'Expliquer la punchline'}
         </button>
       </div>
       <p className="mut mt-3 text-center text-xs">

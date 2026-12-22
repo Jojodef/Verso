@@ -342,6 +342,11 @@
   display: none; /* pas de tampon rugueux sur ces boutons : le trait ambre suffit */
 }
 
+/* casque « Écouté » : ambre franc (#C47A44 en sombre), le texte garde l'ambre clair lisible */
+.ab.on[data-a='l'] .ic {
+  color: var(--or);
+}
+
 /* ═════ Lecteur d'extraits officiels ═════ */
 /* recherche de l'extrait : le bouton lecture pulse */
 .trk.ld .pb2,

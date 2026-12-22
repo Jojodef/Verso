@@ -233,8 +233,8 @@ const FX = {
 };
 const sec = x => x.toFixed(1).replace('.', ',') + ' s';
 
-/** Prompt plan par plan, à coller dans un générateur de vidéo. Ne cite aucun artiste et interdit les visages. */
-export function buildPrompt(board, da) {
+/** Prompt plan par plan, à coller dans un générateur de vidéo. Ne cite aucun artiste et interdit les visages. `theme` : facultatif. */
+export function buildPrompt(board, da, theme = '') {
   const d = DAS.find(x => x[0] === da) || DAS[0],
     [name, why] = TOURS[board.tour];
   return [
@@ -242,6 +242,7 @@ export function buildPrompt(board, da) {
     `Direction artistique : ${d[3]}`,
     'Palette stricte : charbon #181918, crème #E6E1D6, ambre #C47A44 (accents seulement).',
     `Phrase : « ${board.text} »`,
+    ...(theme ? [`Thème, pour l’ambiance : ${theme}.`] : []),
     `Tournure : ${name}. ${why}`,
     'Mouvement : parallaxe entre les couches (fond, décor, objet, premier plan), zoom lent type Ken Burns, coupes franches, texte qui apparaît mot par mot au rythme de la phrase.',
     '',

@@ -2,7 +2,8 @@
    Tout vient de la validation des autres : votes reçus et explications élues, jamais du volume publié. Rien n'est envoyé ni
    stocké : on recalcule à partir de tables publiques que l'utilisateur ne peut pas falsifier (votes_count tenu par
    déclencheur, vote pour soi refusé, created_at posé par le serveur ; voir supabase-schema.sql). */
-import { AL, O, P, S } from '../data/index.js';
+import { AL, O, S } from '../data/index.js';
+import { propKey } from './proposals.js';
 import { explList, hasBest } from './selectors.js';
 
 /** Points de réputation : 1 par vote reçu, plus un bonus par explication élue « Meilleure explication ». */
@@ -47,18 +48,22 @@ function community(st) {
   Object.values(st.co)
     .flat()
     .forEach(c => (dates[c.id] = c.d));
-  for (const k of Object.keys(P)) {
+  const mine = new Set(st.prop.pl.map(p => p.id));
+  // son de chaque punchline : catalogue, puis punchlines proposées pour un son du catalogue
+  const song = { ...O };
+  for (const p of st.pc) if (!me || p.uid !== me || mine.has(p.id)) song[propKey(p.id)] = p.s;
+  for (const p of st.prop.pl) if (p.s) song[propKey(p.id)] = p.s;
+  for (const k of Object.keys(song)) {
     const list = explList(st, k),
       best = hasBest(list);
     list.forEach((x, i) => {
       if (x.cat) return; // auteur fictif du catalogue : pas de réputation
-      const a = credit(x.u, O[k], x.v);
+      const a = credit(x.u, song[k], x.v);
       if (best && !i) a.best++;
-      contributions.push([S[O[k]].al, x.u, dates[x.id] || '9']); // pas encore relue du serveur : la dernière
+      contributions.push([S[song[k]].al, x.u, dates[x.id] || '9']); // pas encore relue du serveur : la dernière
     });
   }
-  const mine = new Set(st.prop.pl.map(p => p.id)),
-    seen = new Set();
+  const seen = new Set();
   for (const p of st.pc) {
     const own = me && p.uid === me;
     if (own && !mine.has(p.id)) continue; // supprimée depuis

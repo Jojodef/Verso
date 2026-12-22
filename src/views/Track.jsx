@@ -2,7 +2,7 @@
 import { AL, S, XP, ks } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { EDA, avg, top3 } from '../store/selectors.js';
+import { EDA, avg, songOthers, top3 } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Pcw } from '../components/cards/StoryCard.jsx';
 import { albumAccent } from '../lib/accent.js';
@@ -28,7 +28,7 @@ export default function Track() {
     i = al.tr.indexOf(id),
     kk = top3(st, id),
     es = EDA(st).filter(e => e.s === id),
-    mine = st.prop.pl.some(p => p.s === id), // punchline déjà proposée par l'utilisateur
+    nProp = st.prop.pl.filter(p => p.s === id).length + songOthers(st, id).length, // punchlines proposées affichées
     addPl = () => dispatch({ type: 'pfo', s: id }),
     addEd = () => dispatch({ type: 'npo', al: s.al, s: id });
   return (
@@ -47,7 +47,7 @@ export default function Track() {
             n={n}
             first="Sois le premier"
             items={[
-              ['Punchlines', ks(id).length, ['+ Proposer', addPl]],
+              ['Punchlines', ks(id).length + nProp, ['+ Proposer', addPl]],
               ['Edits', es.length, ['+ Poster', addEd]],
             ]}
           />
@@ -88,7 +88,7 @@ export default function Track() {
             Touche une carte pour monter ton edit 2.5D, ou « Explication » pour lire l’explication.
           </p>
         ) : null}
-        {kk.length || mine ? (
+        {kk.length || nProp ? (
           <button className="btn s mt-3" onClick={addPl} aria-label={'Proposer une punchline de ' + s.t}>
             <Icon n="pl" size={14} />
             Proposer une punchline
@@ -100,7 +100,7 @@ export default function Track() {
               <Pcw key={x} k={x} n={j + 1} />
             ))}
           </div>
-        ) : mine ? null : (
+        ) : nProp ? null : (
           <Empty
             title="Sois le premier à proposer une punchline sur ce son"
             action={

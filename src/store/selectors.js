@@ -1,5 +1,28 @@
 /* Sélecteurs : tout ce qui se calcule à partir de l'état (st) et du catalogue statique. */
 import { AL, S, ED, RK, U, P, O, ks } from '../data/index.js';
+import { PER_SONG, isPropKey, propKey, same } from './proposals.js';
+
+/** Punchlines proposées par les autres et pas signalées par l'utilisateur. */
+const others = st => st.pc.filter(p => p.uid !== st.user?.id && !st.rep[p.id]);
+/** Punchline proposée (la sienne, ou celle d'un autre : champ `u`), à partir de sa clé « p:… » ; undefined sinon. */
+export const propOf = (st, k) =>
+  isPropKey(k) ? [...st.prop.pl, ...others(st)].find(p => propKey(p.id) === k) : undefined;
+/**
+ * Punchlines proposées par les autres à montrer sur la fiche d'un son : PER_SONG au plus (droits d'auteur), sans doublon.
+ * D'abord celles dont l'explication a le plus de votes, puis les plus anciennes.
+ */
+export const songOthers = (st, s) => {
+  const seen = new Set(st.prop.pl.filter(p => p.s === s).map(p => same(p.line))),
+    top = p => explList(st, propKey(p.id))[0]?.v || 0;
+  return others(st)
+    .filter(p => p.s === s && !seen.has(same(p.line)) && seen.add(same(p.line)))
+    .map(p => [top(p), p])
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, PER_SONG)
+    .map(x => x[1]);
+};
+/** Texte d'une punchline du catalogue ou proposée. */
+export const lineOf = (st, k) => P[k] || propOf(st, k)?.line || '';
 
 /** Identifiant de vote de l'explication du catalogue (celles des utilisateurs ont leur propre id). */
 export const catId = k => 'cat:' + k;
@@ -9,7 +32,7 @@ export const catId = k => 'cat:' + k;
  * catalogue, puis la plus ancienne. st.co : communauté (v = votes des autres), st.my : la tienne, st.ev : tes votes.
  */
 export const explList = (st, k) => {
-  const base = S[O[k]].a[k],
+  const base = isPropKey(k) ? {} : S[O[k]].a[k], // une punchline proposée n'a pas d'explication de catalogue
     my = st.my[k],
     me = st.user?.id,
     out = [];

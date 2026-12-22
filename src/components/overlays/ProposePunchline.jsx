@@ -1,4 +1,4 @@
-/* Formulaire « Proposer une punchline » : morceau, artiste, phrase, thème, contexte, avec aperçu avant envoi. */
+/* Formulaire « Proposer une punchline » : morceau, artiste, phrase, thème, explication facultative, avec aperçu avant envoi. */
 import { useState } from 'react';
 import { AL, S } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
@@ -19,7 +19,7 @@ function Body({ init }) {
     artist: son ? AL[S[son].al].ar : init.artist,
     line: '',
     tag: '',
-    context: '',
+    why: '',
   });
   const [step, setStep] = useState('edit');
   const [err, setErr] = useState('');
@@ -43,10 +43,11 @@ function Body({ init }) {
         artist: oneLine(f.artist),
         line: oneLine(f.line),
         tag: oneLine(f.tag),
-        context: f.context.trim(),
+        context: '',
         s: f.s || matchSong(f.title, f.artist), // rattachée à la fiche du son quand il est dans le catalogue
         d: new Date().toISOString(),
       },
+      why: f.why.trim() ? { id: newId(), text: f.why.trim() } : null, // devient sa première explication
     });
 
   if (step === 'preview')
@@ -64,10 +65,19 @@ function Body({ init }) {
           <p className="text-sm">
             <b>{oneLine(f.title)}</b> <span className="mut">· {oneLine(f.artist)}</span>
           </p>
-          {f.context.trim() ? <p className="mut mt-2 text-sm whitespace-pre-line">{f.context.trim()}</p> : null}
+          {f.why.trim() ? (
+            <>
+              <p className="mt-3 text-sm font-semibold">Ton explication</p>
+              <p className="mt-1 text-sm whitespace-pre-line">{f.why.trim()}</p>
+            </>
+          ) : (
+            <p className="mut mt-2 text-sm">Sans explication pour l’instant : tu pourras l’ajouter plus tard.</p>
+          )}
         </div>
         <p className="mut mt-3 text-xs">
-          Pour l’instant, ta proposition est gardée sur cet appareil, dans ton navigateur.
+          {st.user
+            ? 'Ta proposition est enregistrée sur ton compte. Si le son est au catalogue, tout le monde peut la voir, avec ton pseudo.'
+            : 'Pour l’instant, ta proposition est gardée sur cet appareil, dans ton navigateur.'}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <button className="btn grow justify-center" onClick={send}>
@@ -168,20 +178,20 @@ function Body({ init }) {
         />
       </Field>
       <Field
-        id="pf-ctx"
-        label="Contexte (facultatif)"
-        count={f.context.length}
-        max={MAX.context}
-        hint="Où elle tombe dans le morceau, ce qui la rend marquante."
+        id="pf-why"
+        label="Explication (facultatif)"
+        count={f.why.length}
+        max={MAX.why}
+        hint="Une référence, un double sens, un jeu de mots ? Explique-la si besoin (facultatif)."
       >
         <textarea
-          id="pf-ctx"
+          id="pf-why"
           className="fi"
-          rows={3}
-          maxLength={MAX.context}
-          value={f.context}
-          onChange={e => set({ context: e.target.value })}
-          aria-describedby="pf-ctx-h"
+          rows={4}
+          maxLength={MAX.why}
+          value={f.why}
+          onChange={e => set({ why: e.target.value })}
+          aria-describedby="pf-why-h"
         />
       </Field>
       <Err>{err}</Err>

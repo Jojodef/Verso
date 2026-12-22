@@ -1,19 +1,25 @@
 /* Edit 2.5D d'une punchline : carte fixe (dernier plan, phrase entière) et aperçu animé. Dessin : lib/edit25d.js. */
 import { useEffect, useMemo, useRef } from 'react';
-import { AL, O, P, S } from '../../data/index.js';
+import { AL, O, S } from '../../data/index.js';
 import { drawEdit, editFonts, posterTime } from '../../lib/edit25d.js';
 import { storyboard } from '../../lib/storyboard.js';
 import { useApp } from '../../store/AppContext.jsx';
-import { getA } from '../../store/selectors.js';
+import { explList, lineOf, propOf } from '../../store/selectors.js';
 
-/** Storyboard et crédits d'une punchline (l'explication principale aide à reconnaître la tournure). */
+/** Storyboard, crédits et thème d'une punchline du catalogue ou proposée (l'explication principale aide à reconnaître la
+ * tournure). `theme` : seulement pour une punchline proposée. */
 export function useEdit(k) {
   const { st } = useApp();
-  const why = getA(st, k).e || '';
-  return useMemo(() => {
-    const s = S[O[k]];
-    return { board: storyboard(P[k], why), meta: { artist: AL[s.al].ar, title: s.t } };
-  }, [k, why]);
+  const p = propOf(st, k),
+    line = lineOf(st, k),
+    why = explList(st, k)[0]?.text || '',
+    title = p ? p.title : S[O[k]].t,
+    artist = p ? p.artist : AL[S[O[k]].al].ar,
+    theme = p?.tag || '';
+  return useMemo(
+    () => ({ board: storyboard(line, why), meta: { artist, title }, theme }),
+    [line, why, artist, title, theme]
+  );
 }
 
 /** Image fixe, dessinée une seule fois, quand elle approche de l'écran. */

@@ -340,6 +340,7 @@ button:hover .lift {
   transform: translate(-50%, calc(100% + 3rem + env(safe-area-inset-bottom, 0px)));
   visibility: hidden;
   z-index: 95;
+  width: max-content; /* sinon left: 50% limite la largeur à la moitié de l'écran */
   max-width: calc(100vw - 2rem);
   padding: 0.7rem 1rem;
   border-radius: 6px;

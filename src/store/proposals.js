@@ -16,8 +16,8 @@ export const kindLabel = k => (ANN_KINDS.find(x => x[0] === k) || ANN_KINDS[0])[
 /** Thèmes proposés pour une nouvelle punchline (on peut aussi en écrire un). */
 export const TAGS = ['Egotrip', 'Mélancolie', 'Société', 'Amour', 'Rue', 'Réussite', 'Humour', 'Ville'];
 
-/** Longueurs maximales (caractères). Les minimums sont dans les fonctions de validation. */
-export const MAX = { text: 600, quote: 160, title: 80, artist: 60, line: 140, tag: 24, context: 280 };
+/** Longueurs maximales (caractères). `why` : explication d'une punchline ; `context` : anciennes propositions seulement. Les minimums sont dans les fonctions de validation. */
+export const MAX = { text: 600, quote: 160, title: 80, artist: 60, line: 140, tag: 24, context: 280, why: 400 };
 const MIN_TEXT = 12;
 
 /** Une seule espace entre les mots, pas de saut de ligne : pour les champs d'une ligne. */
@@ -26,7 +26,7 @@ export const oneLine = t => String(t).replace(/\s+/g, ' ').trim();
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 /** Clé de comparaison de deux phrases : lettres et chiffres seulement, sans casse, accents ni ponctuation. */
-const same = t => nz(String(t)).replace(/[^a-z0-9]+/g, '');
+export const same = t => nz(String(t)).replace(/[^a-z0-9]+/g, '');
 
 /** Au plus 3 punchlines proposées par son (comme les 3 du catalogue : droits d'auteur, pas de couplets). */
 export const PER_SONG = 3;
@@ -46,13 +46,15 @@ export function checkAnnotation({ text }) {
 }
 
 /** Message d'erreur pour une punchline proposée, ou '' si elle est correcte. `existing` : propositions déjà enregistrées. */
-export function checkPunchline({ title, artist, line, tag, s }, existing) {
+export function checkPunchline({ title, artist, line, tag, s, why = '' }, existing) {
   const l = oneLine(line);
   if (!oneLine(title)) return 'Indique le titre du morceau.';
   if (!oneLine(artist)) return 'Indique l’artiste.';
   if (l.length < MIN_TEXT) return 'La phrase est trop courte : 12 caractères minimum.';
   if (l.length > MAX.line) return 'Une seule phrase, pas un couplet : 140 caractères maximum.';
   if (!oneLine(tag)) return 'Choisis un thème ou écris le tien.';
+  if (why.trim() && why.trim().length < MIN_TEXT)
+    return 'Ton explication est trop courte : 12 caractères minimum, ou laisse le champ vide.';
   const n = same(l);
   if (Object.values(P).some(p => same(p) === n)) return 'Cette punchline est déjà sur Verso.';
   if (existing.some(p => same(p.line) === n)) return 'Tu as déjà proposé cette phrase.';
@@ -96,25 +98,42 @@ export const cleanPl = x => {
   return o.title && o.artist && o.line && o.tag ? o : null;
 };
 
-export const emptyProposals = () => ({ ann: [], pl: [] });
+/** Clé d'une punchline proposée (tiroir, st.my, st.co) : « p: » + son id, jamais confondue avec une clé du catalogue. */
+export const propKey = id => 'p:' + id;
+export const isPropKey = k => typeof k === 'string' && k.startsWith('p:');
 
-export function loadProposals() {
+/** Explications { 'p:<id>': { id, text } } relues du stockage : seulement celles des punchlines proposées `pl`. */
+const cleanWhy = (o, pl) => {
+  const out = {};
+  for (const { id } of pl) {
+    const x = o && typeof o === 'object' && Object.hasOwn(o, propKey(id)) ? o[propKey(id)] : null;
+    const text = str(x?.text, MAX.why).trim();
+    if (text.length >= MIN_TEXT && typeof x.id === 'string') out[propKey(id)] = { id: str(x.id, 40), text };
+  }
+  return out;
+};
+
+const empty = () => ({ prop: { ann: [], pl: [] }, my: {} });
+
+/** Ce que ce navigateur garde sans compte : propositions (`prop`) et explications des punchlines proposées (`my`). */
+export function loadLocal() {
   try {
     const raw = localStorage.getItem(PROP_KEY);
-    if (!raw) return emptyProposals();
+    if (!raw) return empty();
     const d = JSON.parse(raw);
-    if (!d || d.v !== VERSION) return emptyProposals();
+    if (!d || d.v !== VERSION) return empty();
     const list = (a, clean) => (Array.isArray(a) ? a.map(clean).filter(Boolean).slice(0, MAX_ITEMS) : []);
-    return { ann: list(d.ann, cleanAnn), pl: list(d.pl, cleanPl) };
+    const pl = list(d.pl, cleanPl);
+    return { prop: { ann: list(d.ann, cleanAnn), pl }, my: cleanWhy(d.why, pl) };
   } catch {
-    return emptyProposals();
+    return empty();
   }
 }
 
 /** true si l'écriture a réussi (faux : stockage plein ou bloqué par le navigateur). */
-export function saveProposals(p) {
+export function saveLocal(p, my) {
   try {
-    localStorage.setItem(PROP_KEY, JSON.stringify({ v: VERSION, ann: p.ann, pl: p.pl }));
+    localStorage.setItem(PROP_KEY, JSON.stringify({ v: VERSION, ann: p.ann, pl: p.pl, why: cleanWhy(my, p.pl) }));
     return true;
   } catch {
     return false;

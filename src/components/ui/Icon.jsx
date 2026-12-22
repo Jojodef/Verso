@@ -2,6 +2,8 @@
 const PATHS = {
   h: '<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/>',
   e: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  // casque audio (« Écouté ») : l'arceau n'est jamais rempli, seuls les écouteurs le sont
+  ca: '<path fill="none" d="M3 15v-3a9 9 0 0 1 18 0v3"/><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/>',
   b: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   p: '<path d="M7 4l13 8-13 8z"/>',
   q: '<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>',

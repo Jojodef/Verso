@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { AL, S, P, O, U, XP, hc, ks } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { supabase } from '../../lib/supabase.js';
-import { newId } from '../../store/proposals.js';
+import { isPropKey, matchSong, newId } from '../../store/proposals.js';
 import { useNav } from '../../store/useNav.js';
 import ArtistLink from '../ArtistLink.jsx';
-import { explList, getA, hasBest, nu, sc } from '../../store/selectors.js';
+import { explList, getA, hasBest, nu, propOf, sc } from '../../store/selectors.js';
 import { SpecBadge } from '../Prestige.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Bdg, Hb } from '../ui/Media.jsx';
@@ -307,7 +307,7 @@ function ProposeOther({ k }) {
 }
 
 /** Les autres explications, par votes décroissants, puis le bouton pour proposer la sienne. */
-function OtherExplanations({ k, list }) {
+function OtherExplanations({ k, list, ar }) {
   const { st } = useApp();
   return (
     <section aria-label="Autres explications">
@@ -319,7 +319,7 @@ function OtherExplanations({ k, list }) {
               <li key={x.id} className="pn rc">
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <b className="min-w-0 truncate">@{nu(st, x.u)}</b> <Bdg u={x.u} />
-                  {x.cat ? null : <SpecBadge u={x.u} ar={AL[S[O[k]].al].ar} />}
+                  {x.cat ? null : <SpecBadge u={x.u} ar={ar} />}
                   <span className="ml-auto shrink-0">
                     <ExplVote k={k} x={x} />
                   </span>
@@ -399,7 +399,7 @@ function Decoded({ k }) {
         </p>
       ) : null}
       <Explanation key={top.id} k={k} text={A.e} mine={mine} />
-      <OtherExplanations k={k} list={list.slice(1)} />
+      <OtherExplanations k={k} list={list.slice(1)} ar={al.ar} />
       {A.vid ? (
         <>
           <p className="mt-4 mb-2 font-semibold">Vidéo</p>
@@ -425,6 +425,98 @@ function Decoded({ k }) {
   );
 }
 
+/** Punchline proposée (par l'utilisateur ou un autre) : ses explications et leurs votes, ou une invitation à l'expliquer. */
+function Proposed({ k }) {
+  const { st, dispatch } = useApp();
+  const [text, setText] = useState('');
+  const [err, setErr] = useState('');
+  const p = propOf(st, k);
+  if (!p) return null; // supprimée ou signalée
+  const list = explList(st, k),
+    top = list[0],
+    s = p.s || matchSong(p.title, p.artist);
+  const publish = () => {
+    if (text.trim().length < 12) return setErr('Écris une phrase ou deux : au moins 12 caractères.');
+    dispatch({ type: 'expl', text, id: newId() });
+  };
+  return (
+    <>
+      <div className="mb-2 flex items-center gap-2">
+        <span className="bdg">{top ? 'Punchline proposée' : 'À décrypter'}</span>
+        <button
+          className="vb ml-auto"
+          data-close
+          onClick={() => dispatch({ type: 'closeDr' })}
+          aria-label="Fermer l’annotation"
+        >
+          <Icon n="x" />
+        </button>
+      </div>
+      <blockquote
+        className="lyr my-3 pl-3"
+        style={{ fontSize: '1.2rem', lineHeight: 1.7, borderLeft: '4px solid var(--or)' }}
+      >
+        {p.line}
+      </blockquote>
+      {s ? (
+        <Source id={s} />
+      ) : (
+        <p className="text-sm">
+          <b>{p.title}</b> <span className="mut">· {p.artist}</span>
+        </p>
+      )}
+      {p.u ? <p className="mut mt-1 text-xs">Punchline proposée par @{p.u}</p> : null}
+      {top ? (
+        <>
+          <div className="au mt-4">
+            <Avatar u={nu(st, top.u)} z="2.6rem" />
+            <p className="min-w-0 flex-1 truncate font-bold">
+              @{nu(st, top.u)} <Bdg u={top.u} />
+            </p>
+            <SpecBadge u={top.u} ar={p.artist} />
+            <ExplVote k={k} x={top} />
+          </div>
+          {hasBest(list) ? (
+            <p className="mt-3">
+              <span className="bdg cert">
+                <Icon n="ck" size={12} /> Meilleure explication
+              </span>
+            </p>
+          ) : null}
+          <Explanation key={top.id} k={k} text={top.text} mine={top.mine} />
+          <OtherExplanations k={k} list={list.slice(1)} ar={p.artist} />
+        </>
+      ) : (
+        <div className="mt-5 pt-4" style={{ borderTop: '1.5px dashed var(--line)' }}>
+          <label className="font-semibold" htmlFor="exp">
+            Personne ne l’a encore expliquée. Que veut dire cette ligne ?
+          </label>
+          <textarea
+            id="exp"
+            className="fi mt-2"
+            rows={4}
+            maxLength={400}
+            placeholder="Une référence, un double sens, un jeu de mots…"
+            value={text}
+            onChange={e => {
+              setText(e.target.value);
+              setErr('');
+            }}
+          />
+          {err ? (
+            <p className="mt-2 text-sm" style={ERR} role="alert">
+              {err}
+            </p>
+          ) : null}
+          <button className="btn mt-3" onClick={publish}>
+            Publier l’explication
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function Drawer() {
   const { st, dispatch } = useApp();
   const open = !!st.k;
@@ -433,7 +525,8 @@ export default function Drawer() {
   const lastK = useRef(st.k);
   if (st.k) lastK.current = st.k;
   const k = st.k || lastK.current;
-  const A = k ? getA(st, k) : null;
+  const own = isPropKey(k),
+    A = k && !own ? getA(st, k) : null;
 
   // chaque punchline s'ouvre en haut du tiroir
   useEffect(() => {
@@ -449,7 +542,11 @@ export default function Drawer() {
       />
       <aside id="panel" ref={panel} className={'pn' + (open ? ' open' : '')} aria-label="Annotation">
         {/* la clé change à chaque punchline et à la fermeture : formulaires et vidéo repartent de zéro */}
-        {k ? <div key={(open ? 'o:' : 'c:') + k}>{A.e ? <Decoded k={k} /> : <Undecoded k={k} />}</div> : null}
+        {k ? (
+          <div key={(open ? 'o:' : 'c:') + k}>
+            {own ? <Proposed k={k} /> : A.e ? <Decoded k={k} /> : <Undecoded k={k} />}
+          </div>
+        ) : null}
       </aside>
     </>
   );

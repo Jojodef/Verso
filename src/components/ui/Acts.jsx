@@ -3,7 +3,7 @@ import Icon from './Icon.jsx';
 
 const AB = {
   f: ['h', 'Ajouter aux favoris', 'Dans mes favoris'],
-  l: ['e', 'Marquer écouté', 'Écouté'],
+  l: ['ca', 'Marquer écouté', 'Écouté'],
   q: ['pl', 'Ajouter à ma liste', 'Dans ma liste'],
 };
 

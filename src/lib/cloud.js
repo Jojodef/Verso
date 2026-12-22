@@ -1,7 +1,7 @@
 /* Lecture et écriture des données d'un compte (profil, notes, avis, favoris, liste, écoutes, explications, XP, punchlines) dans Supabase.
    Chaque fonction d'écriture renvoie null si tout va bien, sinon un message d'erreur. */
 import { AL, P, S } from '../data/index.js';
-import { cleanAnn, cleanPl } from '../store/proposals.js';
+import { cleanAnn, cleanPl, isPropKey, propKey } from '../store/proposals.js';
 import { supabase } from './supabase.js';
 
 const TYPE = { a: 'album', s: 'single' };
@@ -30,7 +30,7 @@ async function readAll(query) {
 
 /** Profil, notes et punchlines du compte, au format de l'état de l'app. Lance une erreur si la lecture échoue. */
 export async function fetchAccount(uid) {
-  const [p, ratings, l, saves, events, expl, ev] = await Promise.all([
+  const [p, ratings, l, saves, events, expl, ev, rep] = await Promise.all([
     supabase.from('profiles').select('username, xp').eq('id', uid).single(),
     readAll(() =>
       supabase
@@ -61,12 +61,15 @@ export async function fetchAccount(uid) {
     readAll(() =>
       supabase
         .from('explanations')
-        .select('id, punchline_id, kind, text, quote, created_at')
+        .select('*') // et non la liste des colonnes : `proposal_id` manque tant que le schéma n'est pas relancé
         .eq('user_id', uid)
         .order('created_at', { ascending: false })
         .order('id')
     ),
-    fetchVotes(uid).catch(() => ({})), // table absente (schéma pas encore relancé) : le compte s'ouvre quand même
+    fetchVotes(uid).catch(() => ({})), // idem ci-dessous : table absente (schéma pas encore relancé) : le compte s'ouvre quand même
+    readAll(() =>
+      supabase.from('punchline_reports').select('punchline_id').eq('user_id', uid).order('punchline_id')
+    ).catch(() => []),
   ]);
   const err = p.error || l.error;
   if (err) throw err;
@@ -87,11 +90,12 @@ export async function fetchAccount(uid) {
     q: marks(SAVES.q),
     l: marks(SAVES.l),
     ev,
+    rep: Object.fromEntries(rep.map(x => [x.punchline_id, true])),
     // explications de punchlines (une par punchline) et annotations de lignes
     my: Object.fromEntries(
       expl
-        .filter(x => x.kind === 'reponse' && Object.hasOwn(P, x.punchline_id))
-        .map(x => [x.punchline_id, { id: x.id, text: x.text }])
+        .filter(x => x.kind === 'reponse' && (x.proposal_id || Object.hasOwn(P, x.punchline_id)))
+        .map(x => [x.proposal_id ? propKey(x.proposal_id) : x.punchline_id, { id: x.id, text: x.text }])
     ),
     an: expl
       .filter(x => x.kind !== 'reponse')
@@ -206,7 +210,7 @@ async function fetchVotes(uid) {
 
 /**
  * Explications publiques et compteurs de votes (visiteurs compris) : { co: { d2: [{ id, uid, u, text, v }] },
- * cv: { a1: votes de l'explication du catalogue }, pc: punchlines proposées (pour le prestige), ux: { pseudo: xp } }, la plus ancienne d'abord. Les votes de `uid`
+ * cv: { a1: votes de l'explication du catalogue }, pc: punchlines proposées pour un son du catalogue, ux: { pseudo: xp } }, la plus ancienne d'abord. Les votes de `uid`
  * sont retirés des compteurs : l'app ajoute elle-même le vote en cours (st.ev). Lance une erreur si la lecture échoue.
  */
 export async function fetchCommunity(uid) {
@@ -215,20 +219,18 @@ export async function fetchCommunity(uid) {
       supabase
         .from('explanations')
         // la clé étrangère est nommée : la table des votes relie aussi explications et profils
-        .select(
-          'id, punchline_id, user_id, text, votes_count, created_at, profiles!explanations_user_id_fkey(username, xp)'
-        )
+        .select('*, profiles!explanations_user_id_fkey(username, xp)')
         .eq('kind', 'reponse')
         .order('created_at')
         .order('id')
     ),
     readAll(() => supabase.from('catalog_punchlines').select('id, votes_count').gt('votes_count', 0).order('id')),
     uid ? fetchVotes(uid) : {},
-    // seulement qui, où et quand : le texte des punchlines proposées n'est pas montré aux autres
+    // la base ne renvoie pas celles qui ont été signalées 3 fois
     readAll(() =>
       supabase
         .from('punchlines')
-        .select('id, user_id, item_id, likes_count, created_at, profiles!punchlines_user_id_fkey(username)')
+        .select('id, user_id, item_id, tag, text, likes_count, created_at, profiles!punchlines_user_id_fkey(username)')
         .not('item_id', 'is', null)
         .order('created_at')
         .order('id')
@@ -238,8 +240,8 @@ export async function fetchCommunity(uid) {
   const co = {},
     ux = {};
   for (const x of rows) {
-    if (!x.profiles || !Object.hasOwn(P, x.punchline_id)) continue;
-    (co[x.punchline_id] ||= []).push({
+    if (!x.profiles || !(x.proposal_id || Object.hasOwn(P, x.punchline_id))) continue;
+    (co[x.proposal_id ? propKey(x.proposal_id) : x.punchline_id] ||= []).push({
       id: x.id,
       uid: x.user_id,
       u: x.profiles.username,
@@ -251,14 +253,21 @@ export async function fetchCommunity(uid) {
   }
   const pc = prop
     .filter(x => x.profiles && Object.hasOwn(S, x.item_id))
-    .map(x => ({
-      id: x.id,
-      uid: x.user_id,
-      u: x.profiles.username,
-      s: x.item_id,
-      v: x.likes_count,
-      d: x.created_at,
-    }));
+    .map(x => {
+      // texte écrit par un autre : mêmes contrôles qu'à la relecture du stockage ; titre et artiste viennent du catalogue
+      const { t, al } = S[x.item_id];
+      const p = cleanPl({
+        id: x.id,
+        title: t,
+        artist: AL[al].ar,
+        line: x.text,
+        tag: x.tag,
+        s: x.item_id,
+        d: x.created_at,
+      });
+      return p && { ...p, uid: x.user_id, u: x.profiles.username, v: x.likes_count };
+    })
+    .filter(Boolean);
   return { co, pc, cv: Object.fromEntries(cat.map(x => [x.id, others(x.votes_count, 'cat:' + x.id)])), ux };
 }
 
@@ -274,6 +283,22 @@ export async function syncVotes(uid, prev, next) {
       const t = supabase.from('explanation_votes');
       const { error } = next[id] ? await t.insert(row(id)) : await t.delete().match(row(id));
       if (error && error.code !== '23505') return error.message; // 23505 : déjà voté, c'est bien ce qu'on voulait
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/** Enregistre les signalements de punchlines ajoutés entre deux états { id: true } (on ne les retire pas). */
+export async function syncReports(uid, prev, next) {
+  try {
+    for (const id of Object.keys(next)) {
+      if (prev[id]) continue;
+      const { error } = await supabase.from('punchline_reports').insert({ user_id: uid, punchline_id: id });
+      if (error?.code === 'PGRST205')
+        return 'la base doit être mise à jour (relance supabase-schema.sql) pour signaler';
+      if (error && error.code !== '23505') return error.message; // 23505 : déjà signalée
     }
   } catch (e) {
     return String(e.message || e);
@@ -304,11 +329,13 @@ export async function syncExplanations(uid, prev, next) {
         const { error } = await table().insert({
           id: b.id,
           user_id: uid,
-          punchline_id: k,
+          ...(isPropKey(k) ? { proposal_id: k.slice(2) } : { punchline_id: k }),
           kind: 'reponse',
           text: b.text,
           quote: '',
         });
+        if (error?.code === 'PGRST204')
+          return 'la base doit être mise à jour (relance supabase-schema.sql) pour garder l’explication';
         if (error) return error.code === '23505' ? 'tu as déjà expliqué cette punchline' : error.message;
       }
     }
