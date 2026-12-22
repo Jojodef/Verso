@@ -3,7 +3,7 @@ import { AL, S, CAP, XP, P, O, ks } from '../data/index.js';
 import { fmt } from '../lib/format.js';
 import { fromPath } from '../lib/route.js';
 import { mediaOf } from '../lib/media.js';
-import { canValidate, explList, getA, lineOf, nm, nu, propOf, rk, ce, badges, statsOf } from './selectors.js';
+import { canValidate, explList, getA, isValid, lineOf, nm, nu, propOf, rk, ce, badges, statsOf } from './selectors.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
 /** Profil de démonstration : quelques notes, favoris et un peu d'XP. */
@@ -16,6 +16,7 @@ const seed = () => ({
   sr: {}, // avis écrits et dates d'écoute, sons et albums : { 's:s6': { text, date, at } } (at = date de publication)
   my: {}, // explications de l'utilisateur, une par punchline : { d2: { id, text } }
   ev: {}, // votes pour des explications : { 'cat:a1': true, <id de l'explication>: true } (voir explList)
+  pv: {}, // votes pour des punchlines proposées par d'autres : { <id>: true } (voir propVotes)
   rep: {}, // punchlines d'autres personnes signalées par l'utilisateur, masquées pour lui : { <id>: true }
   xe: {}, // XP déjà gagnés, une fois par action et par cible : { 'txt:a1': 1 } (voir gain)
   vt: {},
@@ -54,6 +55,7 @@ const blank = () => ({
   ned: [],
   my: {},
   ev: {},
+  pv: {},
   rep: {},
   dp: null,
   xe: {},
@@ -411,6 +413,19 @@ export function reducer(st, a) {
             'Vote enregistré'
           );
     }
+    case 'pvote': {
+      // vote ▲ pour la punchline proposée par un autre, ou retrait du vote ; compte obligatoire
+      const p = propOf(st, propKey(a.id));
+      if (!p?.u) return st;
+      if (!st.user) return toast(st, 'Il faut un compte pour voter', 'Se connecter', null, { type: 'auo' });
+      const { [a.id]: had, ...rest } = st.pv;
+      if (had) return { ...st, pv: rest };
+      const next = { ...st, pv: { ...rest, [a.id]: true } };
+      return toast(
+        lg(next, 'Tu as voté pour la punchline « ' + short(p.line, 36) + ' »'),
+        isValid(next, a.id) && !isValid(st, a.id) ? 'Vote enregistré : punchline validée' : 'Vote enregistré'
+      );
+    }
     case 'report': {
       // signaler la punchline d'un autre : elle disparaît tout de suite pour l'utilisateur, le serveur compte
       const p = propOf(st, propKey(a.id));
@@ -655,6 +670,7 @@ export function reducer(st, a) {
           l: a.l,
           my: a.my,
           ev: a.ev,
+          pv: a.pv,
           rep: a.rep,
           xe: a.xe,
           sa: statsOf(a.xe),

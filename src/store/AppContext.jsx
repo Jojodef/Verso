@@ -4,6 +4,7 @@ import {
   fetchCommunity,
   syncAnnotations,
   syncExplanations,
+  syncPunchlineVotes,
   syncPunchlines,
   syncRatings,
   syncReports,
@@ -23,7 +24,7 @@ export function AppProvider({ children }) {
 
   // Compte connecté : `user` (ref, pour les effets) et `last`, la dernière version connue côté serveur de chaque donnée.
   const user = useRef(null);
-  const last = useRef({ r: {}, sr: {}, f: {}, q: {}, l: {}, my: {}, ev: {}, rep: {}, an: [], xe: {}, pl: [] });
+  const last = useRef({ r: {}, sr: {}, f: {}, q: {}, l: {}, my: {}, ev: {}, pv: {}, rep: {}, an: [], xe: {}, pl: [] });
 
   /** Lit le compte dans Supabase et remplace le profil affiché. */
   const load = useCallback(async u => {
@@ -143,6 +144,14 @@ export function AppProvider({ children }) {
     last.current = { ...p, ev };
     enqueue(uid => syncVotes(uid, p.ev, ev));
   }, [st.ev, enqueue]);
+  // votes pour des punchlines proposées
+  useEffect(() => {
+    const p = last.current,
+      pv = st.pv;
+    if (!user.current || pv === p.pv) return;
+    last.current = { ...p, pv };
+    enqueue(uid => syncPunchlineVotes(uid, p.pv, pv));
+  }, [st.pv, enqueue]);
   // signalements de punchlines
   useEffect(() => {
     const p = last.current,

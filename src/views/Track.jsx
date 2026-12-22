@@ -2,14 +2,15 @@
 import { AL, S, XP, ks } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { EDA, avg, songOthers, top3 } from '../store/selectors.js';
+import { isPropKey } from '../store/proposals.js';
+import { EDA, avg, propOf, songOthers, songTop } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Pcw } from '../components/cards/StoryCard.jsx';
 import { albumAccent } from '../lib/accent.js';
 import ArtistLink from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
-import { SongProposals } from '../components/Proposals.jsx';
+import { PropCard, SongProposals } from '../components/Proposals.jsx';
 import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
@@ -26,9 +27,10 @@ export default function Track() {
     v = avg(st, s, k),
     n = s.n + (r ? 1 : 0),
     i = al.tr.indexOf(id),
-    kk = top3(st, id),
+    kk = songTop(st, id),
     es = EDA(st).filter(e => e.s === id),
-    nProp = st.prop.pl.filter(p => p.s === id).length + songOthers(st, id).length, // punchlines proposées affichées
+    nProp =
+      st.prop.pl.filter(p => p.s === id).length + songOthers(st, id).length + kk.filter(x => propOf(st, x)?.u).length, // punchlines proposées affichées
     addPl = () => dispatch({ type: 'pfo', s: id }),
     addEd = () => dispatch({ type: 'npo', al: s.al, s: id });
   return (
@@ -96,9 +98,7 @@ export default function Track() {
         ) : null}
         {kk.length ? (
           <div className="row">
-            {kk.map((x, j) => (
-              <Pcw key={x} k={x} n={j + 1} />
-            ))}
+            {kk.map((x, j) => (isPropKey(x) ? <PropCard key={x} k={x} n={j + 1} /> : <Pcw key={x} k={x} n={j + 1} />))}
           </div>
         ) : nProp ? null : (
           <Empty

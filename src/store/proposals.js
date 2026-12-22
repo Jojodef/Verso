@@ -31,6 +31,9 @@ export const same = t => nz(String(t)).replace(/[^a-z0-9]+/g, '');
 /** Au plus 3 punchlines proposées par son (comme les 3 du catalogue : droits d'auteur, pas de couplets). */
 export const PER_SONG = 3;
 
+/** Votes ▲ de personnes différentes à partir desquels une punchline proposée est « Validée ». */
+export const VALID_AT = 3;
+
 /** Son du catalogue qui porte ce titre et cet artiste (casse, accents et ponctuation ignorés), ou null. */
 export function matchSong(title, artist) {
   const t = same(title),

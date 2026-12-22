@@ -1,10 +1,12 @@
-/* Propositions : annotations de lignes et punchlines proposées, les siennes et celles de la communauté (fiche d'un son). */
+/* Propositions : annotations de lignes et punchlines proposées, les siennes et celles de la communauté (fiche d'un son), avec leurs votes ▲. */
 import { useState } from 'react';
 import { O, P, hc } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { PER_SONG, kindLabel, propKey } from '../store/proposals.js';
-import { explList, songOthers } from '../store/selectors.js';
+import { PER_SONG, VALID_AT, kindLabel, propKey } from '../store/proposals.js';
+import { explList, isHidden, isValid, propOf, propVotes, songOthers } from '../store/selectors.js';
+import ArtistLink from './ArtistLink.jsx';
+import { Pcd } from './cards/StoryCard.jsx';
 import Icon from './ui/Icon.jsx';
 import { SpecBadge } from './Prestige.jsx';
 import { Empty } from './ui/Media.jsx';
@@ -49,6 +51,73 @@ function Report({ id }) {
     <button className="mut text-xs hover:underline" onClick={() => setSure(true)}>
       Signaler
     </button>
+  );
+}
+
+/** ▲ + compteur d'une punchline proposée (un clic de plus retire le vote). On ne vote pas pour la sienne. */
+function PropVote({ p }) {
+  const { st, dispatch } = useApp();
+  const v = propVotes(st, p.id),
+    n = v + ' vote' + (v > 1 ? 's' : '');
+  return (
+    <button
+      className="upv"
+      onClick={() => dispatch({ type: 'pvote', id: p.id })}
+      disabled={!p.u}
+      aria-pressed={!!st.pv[p.id]}
+      aria-label={p.u ? `Voter pour la punchline de @${p.u} (${n})` : `Ta punchline : ${n}`}
+      title={p.u ? undefined : 'Tu ne peux pas voter pour ta propre punchline'}
+    >
+      <Icon n="u" />
+      <b>{v}</b>
+    </button>
+  );
+}
+
+/** Badge « Validée » (3 votes de personnes différentes). */
+function Valid({ id }) {
+  const { st } = useApp();
+  return isValid(st, id) && !isHidden(st, id) ? (
+    <span className="bdg" title={`Au moins ${VALID_AT} votes de la communauté`}>
+      <Icon n="ck" />
+      Validée
+    </span>
+  ) : null;
+}
+
+/** Punchline proposée montée dans « Les 3 meilleures punchlines » : même carte que le catalogue, n = son rang. */
+export function PropCard({ k, n }) {
+  const { st, dispatch } = useApp();
+  const p = propOf(st, k),
+    top = explList(st, k)[0];
+  return (
+    <article className="pcw">
+      <span className="rkn">{n}</span>
+      <button
+        className="pch"
+        onClick={() => dispatch({ type: 'sty', k })}
+        aria-label={`Créer la vidéo de « ${p.line} »`}
+      >
+        <Pcd k={k} />
+      </button>
+      <div className="pca">
+        <PropVote p={p} />
+        <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
+          <Icon n={top ? 'e' : 'pl'} size={15} />
+          {top ? 'Explication' : 'Expliquer'}
+        </button>
+      </div>
+      <p className="pcm">
+        {p.title} · <ArtistLink name={p.artist} />
+      </p>
+      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        <Valid id={p.id} />
+        <span className="mut">
+          par <b>@{p.u || st.me}</b>
+        </span>
+        {p.u ? <Report id={p.id} /> : null}
+      </p>
+    </article>
   );
 }
 
@@ -110,6 +179,7 @@ export function PlItem({ p, link }) {
           )}
         </span>
         {p.u ? <SpecBadge u={p.u} ar={p.artist} /> : null}
+        <Valid id={p.id} />
       </p>
       <blockquote
         className="lyr my-2 pl-3"
@@ -123,8 +193,13 @@ export function PlItem({ p, link }) {
         </p>
       )}
       {p.context ? <p className="mut mt-1 text-sm whitespace-pre-line">{p.context}</p> : null}
+      {isHidden(st, p.id) ? (
+        <p className="mt-2 text-sm">Masquée après 3 signalements, en attente de vérification : toi seul la vois.</p>
+      ) : null}
       {top ? null : <p className="mut mt-2 text-sm">Pas encore d’explication : dis ce que la ligne veut dire.</p>}
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+        {/* pas de vote tant qu'elle n'est pas publiée : sans compte, ou son absent du catalogue */}
+        {p.u || (st.user && p.s) ? <PropVote p={p} /> : null}
         <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
           <Icon n={top ? 'e' : 'pl'} size={15} />
           {top ? 'Lire l’explication' + (top.v ? ' · ▲ ' + top.v : '') : 'Expliquer cette punchline'}
@@ -154,7 +229,10 @@ export function SongProposals({ id }) {
       {mine.length ? <MyProposals mine={mine} /> : null}
       {com.length ? (
         <div className="mt-6">
-          <h3 className="mb-2 font-semibold">Proposées par la communauté</h3>
+          <h3 className="font-semibold">Proposées par la communauté</h3>
+          <p className="mut mb-2 text-sm">
+            À {VALID_AT} votes ▲, une punchline est validée et peut entrer dans les 3 meilleures.
+          </p>
           <ul className="max-w-2xl space-y-3">
             {com.map(p => (
               <PlItem key={p.id} p={p} />

@@ -359,6 +359,39 @@ drop trigger if exists punchline_reports_count on public.punchline_reports;
 create trigger punchline_reports_count after insert or delete on public.punchline_reports
   for each row execute function public.punchline_reports_count();
 
+-- ───────────────────────── punchline_votes ─────────────────────────
+-- Une ligne = un vote ▲ pour une punchline proposée. Un par personne (clé primaire), jamais pour la sienne (règle
+-- punchline_votes_insert_own). Retirer = supprimer la ligne. À 3 votes (VALID_AT, src/store/proposals.js) l'app l'affiche
+-- « Validée » ; rien d'autre n'est stocké, le statut suit likes_count.
+create table if not exists public.punchline_votes (
+  user_id       uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  punchline_id  text not null references public.punchlines (id) on delete cascade,
+  created_at    timestamptz not null default now(),
+  primary key (user_id, punchline_id)
+);
+create index if not exists punchline_votes_target_idx on public.punchline_votes (punchline_id);
+
+-- Compteur punchlines.likes_count : le navigateur ne peut pas l'écrire, seul ce déclencheur le fait.
+create or replace function public.punchline_votes_count()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'INSERT' then
+    update public.punchlines set likes_count = likes_count + 1 where id = new.punchline_id;
+  else
+    update public.punchlines set likes_count = greatest(0, likes_count - 1) where id = old.punchline_id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.punchline_votes_count() from public, anon, authenticated;
+drop trigger if exists punchline_votes_count on public.punchline_votes;
+create trigger punchline_votes_count after insert or delete on public.punchline_votes
+  for each row execute function public.punchline_votes_count();
+
 -- Limites : 3 punchlines par son et par utilisateur, 200 au total (comme dans l'app).
 create or replace function public.punchlines_limits()
 returns trigger
@@ -415,6 +448,7 @@ alter table public.saves      enable row level security;
 alter table public.xp_events  enable row level security;
 alter table public.explanations enable row level security;
 alter table public.punchline_reports enable row level security;
+alter table public.punchline_votes enable row level security;
 alter table public.explanation_votes enable row level security;
 alter table public.catalog_punchlines enable row level security;
 
@@ -443,13 +477,11 @@ drop policy if exists "ratings_delete_own" on public.ratings;
 create policy "ratings_delete_own" on public.ratings for delete to authenticated
   using ((select auth.uid()) = user_id);
 
--- punchlines : idem
+-- punchlines : l'auteur crée et supprime ; pas de modification, sinon le texte pourrait changer après avoir reçu ses votes
 drop policy if exists "punchlines_insert_own" on public.punchlines;
 create policy "punchlines_insert_own" on public.punchlines for insert to authenticated
   with check ((select auth.uid()) = user_id);
 drop policy if exists "punchlines_update_own" on public.punchlines;
-create policy "punchlines_update_own" on public.punchlines for update to authenticated
-  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 drop policy if exists "punchlines_delete_own" on public.punchlines;
 create policy "punchlines_delete_own" on public.punchlines for delete to authenticated
   using ((select auth.uid()) = user_id);
@@ -495,6 +527,20 @@ drop policy if exists "explanation_votes_delete_own" on public.explanation_votes
 create policy "explanation_votes_delete_own" on public.explanation_votes for delete to authenticated
   using ((select auth.uid()) = user_id);
 
+-- votes pour une punchline proposée : lecture publique ; chacun ajoute et retire les siens, jamais sur sa punchline ni sur
+-- une punchline masquée (la sous-requête passe par punchlines_read)
+drop policy if exists "punchline_votes_read" on public.punchline_votes;
+create policy "punchline_votes_read" on public.punchline_votes for select to anon, authenticated using (true);
+drop policy if exists "punchline_votes_insert_own" on public.punchline_votes;
+create policy "punchline_votes_insert_own" on public.punchline_votes for insert to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and exists (select 1 from public.punchlines p where p.id = punchline_id and p.user_id <> (select auth.uid()))
+  );
+drop policy if exists "punchline_votes_delete_own" on public.punchline_votes;
+create policy "punchline_votes_delete_own" on public.punchline_votes for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
 -- signalements : chacun ajoute les siens (jamais sur sa propre punchline) et ne lit que les siens ; aucune suppression
 drop policy if exists "punchline_reports_read_own" on public.punchline_reports;
 create policy "punchline_reports_read_own" on public.punchline_reports for select to authenticated
@@ -518,7 +564,8 @@ create policy "xp_events_read_own" on public.xp_events for select to authenticat
 -- ───────────────────────── droits par colonne ─────────────────────────
 -- La RLS filtre les lignes ; ces droits filtrent les colonnes (xp et likes_count ne sont pas modifiables côté client).
 revoke all on public.profiles, public.ratings, public.punchlines, public.saves, public.xp_events,
-  public.explanations, public.explanation_votes, public.catalog_punchlines, public.punchline_reports from anon, authenticated;
+  public.explanations, public.explanation_votes, public.catalog_punchlines, public.punchline_reports,
+  public.punchline_votes from anon, authenticated;
 grant select on public.profiles, public.ratings, public.punchlines to anon, authenticated;
 
 grant update (username, avatar_url, bio) on public.profiles to authenticated;
@@ -528,7 +575,6 @@ grant update (score, review, listened_on) on public.ratings to authenticated;
 grant delete on public.ratings to authenticated;
 
 grant insert (id, user_id, item_id, title, artist, tag, context, text) on public.punchlines to authenticated;
-grant update (title, artist, tag, context, text) on public.punchlines to authenticated;
 grant delete on public.punchlines to authenticated;
 
 grant select, delete on public.saves to authenticated;
@@ -543,6 +589,10 @@ grant delete on public.explanations to authenticated;
 
 grant insert (user_id, explanation_id, catalog_id) on public.explanation_votes to authenticated;
 grant delete on public.explanation_votes to authenticated;
+
+grant select on public.punchline_votes to anon, authenticated;
+grant insert (user_id, punchline_id) on public.punchline_votes to authenticated;
+grant delete on public.punchline_votes to authenticated;
 
 grant select on public.punchline_reports to authenticated;
 grant insert (user_id, punchline_id) on public.punchline_reports to authenticated;

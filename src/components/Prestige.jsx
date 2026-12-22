@@ -60,7 +60,8 @@ export function PrestigePanel() {
             )}
           </p>
           <p className="mut mt-1 text-xs">
-            Seuls les autres t’en donnent : 1 par vote reçu, {BEST_BONUS} de plus par « Meilleure explication ».
+            Seuls les autres t’en donnent : 1 par vote reçu (une punchline proposée compte dès qu’elle est validée),{' '}
+            {BEST_BONUS} de plus par « Meilleure explication ».
           </p>
         </div>
       </div>

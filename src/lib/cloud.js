@@ -30,7 +30,7 @@ async function readAll(query) {
 
 /** Profil, notes et punchlines du compte, au format de l'état de l'app. Lance une erreur si la lecture échoue. */
 export async function fetchAccount(uid) {
-  const [p, ratings, l, saves, events, expl, ev, rep] = await Promise.all([
+  const [p, ratings, l, saves, events, expl, ev, pv, rep] = await Promise.all([
     supabase.from('profiles').select('username, xp').eq('id', uid).single(),
     readAll(() =>
       supabase
@@ -67,6 +67,7 @@ export async function fetchAccount(uid) {
         .order('id')
     ),
     fetchVotes(uid).catch(() => ({})), // idem ci-dessous : table absente (schéma pas encore relancé) : le compte s'ouvre quand même
+    fetchPlVotes(uid).catch(() => ({})),
     readAll(() =>
       supabase.from('punchline_reports').select('punchline_id').eq('user_id', uid).order('punchline_id')
     ).catch(() => []),
@@ -90,6 +91,7 @@ export async function fetchAccount(uid) {
     q: marks(SAVES.q),
     l: marks(SAVES.l),
     ev,
+    pv,
     rep: Object.fromEntries(rep.map(x => [x.punchline_id, true])),
     // explications de punchlines (une par punchline) et annotations de lignes
     my: Object.fromEntries(
@@ -208,13 +210,21 @@ async function fetchVotes(uid) {
   return Object.fromEntries(rows.map(x => [x.explanation_id || 'cat:' + x.catalog_id, true]));
 }
 
+/** Votes de l'utilisateur pour des punchlines proposées : { <id>: true }. */
+async function fetchPlVotes(uid) {
+  const rows = await readAll(() =>
+    supabase.from('punchline_votes').select('punchline_id').eq('user_id', uid).order('punchline_id')
+  );
+  return Object.fromEntries(rows.map(x => [x.punchline_id, true]));
+}
+
 /**
  * Explications publiques et compteurs de votes (visiteurs compris) : { co: { d2: [{ id, uid, u, text, v }] },
  * cv: { a1: votes de l'explication du catalogue }, pc: punchlines proposées pour un son du catalogue, ux: { pseudo: xp } }, la plus ancienne d'abord. Les votes de `uid`
- * sont retirés des compteurs : l'app ajoute elle-même le vote en cours (st.ev). Lance une erreur si la lecture échoue.
+ * sont retirés des compteurs : l'app ajoute elle-même le vote en cours (st.ev, st.pv). Lance une erreur si la lecture échoue.
  */
 export async function fetchCommunity(uid) {
-  const [rows, cat, own, prop] = await Promise.all([
+  const [rows, cat, own, prop, ownPl] = await Promise.all([
     readAll(() =>
       supabase
         .from('explanations')
@@ -230,11 +240,12 @@ export async function fetchCommunity(uid) {
     readAll(() =>
       supabase
         .from('punchlines')
-        .select('id, user_id, item_id, tag, text, likes_count, created_at, profiles!punchlines_user_id_fkey(username)')
+        .select('*, profiles!punchlines_user_id_fkey(username)') // `*` : `reports_count` manque tant que le schéma n'est pas relancé
         .not('item_id', 'is', null)
         .order('created_at')
         .order('id')
     ),
+    uid ? fetchPlVotes(uid).catch(() => ({})) : {},
   ]);
   const others = (n, id) => Math.max(0, n - (own[id] ? 1 : 0));
   const co = {},
@@ -265,7 +276,16 @@ export async function fetchCommunity(uid) {
         s: x.item_id,
         d: x.created_at,
       });
-      return p && { ...p, uid: x.user_id, u: x.profiles.username, v: x.likes_count };
+      // hid : masquée après 3 signalements (la base ne la montre plus qu'à son auteur)
+      return (
+        p && {
+          ...p,
+          uid: x.user_id,
+          u: x.profiles.username,
+          v: Math.max(0, x.likes_count - (ownPl[x.id] ? 1 : 0)),
+          hid: x.reports_count >= 3,
+        }
+      );
     })
     .filter(Boolean);
   return { co, pc, cv: Object.fromEntries(cat.map(x => [x.id, others(x.votes_count, 'cat:' + x.id)])), ux };
@@ -283,6 +303,24 @@ export async function syncVotes(uid, prev, next) {
       const t = supabase.from('explanation_votes');
       const { error } = next[id] ? await t.insert(row(id)) : await t.delete().match(row(id));
       if (error && error.code !== '23505') return error.message; // 23505 : déjà voté, c'est bien ce qu'on voulait
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/** Enregistre les votes pour des punchlines proposées ajoutés ou retirés entre deux états { id: true }. */
+export async function syncPunchlineVotes(uid, prev, next) {
+  try {
+    for (const id of new Set([...Object.keys(prev), ...Object.keys(next)])) {
+      if (!!prev[id] === !!next[id]) continue;
+      const row = { user_id: uid, punchline_id: id },
+        t = supabase.from('punchline_votes');
+      const { error } = next[id] ? await t.insert(row) : await t.delete().match(row);
+      if (error?.code === 'PGRST205') return 'la base doit être mise à jour (relance supabase-schema.sql) pour voter';
+      if (['42501', '23503'].includes(error?.code)) return 'cette punchline n’est plus visible';
+      if (error && error.code !== '23505') return error.message; // 23505 : déjà voté
     }
   } catch (e) {
     return String(e.message || e);

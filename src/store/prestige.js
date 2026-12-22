@@ -1,10 +1,10 @@
 /* Prestige communautaire : réputation (vinyle de collection), spécialités par artiste, badges de défricheur.
-   Tout vient de la validation des autres : votes reçus et explications élues, jamais du volume publié. Rien n'est envoyé ni
+   Tout vient de la validation des autres : votes reçus (explications, punchlines validées) et explications élues, jamais du volume publié. Rien n'est envoyé ni
    stocké : on recalcule à partir de tables publiques que l'utilisateur ne peut pas falsifier (votes_count tenu par
    déclencheur, vote pour soi refusé, created_at posé par le serveur ; voir supabase-schema.sql). */
 import { AL, O, S } from '../data/index.js';
 import { propKey } from './proposals.js';
-import { explList, hasBest } from './selectors.js';
+import { explList, hasBest, isValid, propVotes } from './selectors.js';
 
 /** Points de réputation : 1 par vote reçu, plus un bonus par explication élue « Meilleure explication ». */
 export const BEST_BONUS = 5;
@@ -29,7 +29,7 @@ const artistOf = s => AL[S[s].al].ar;
 let memo = null;
 /** Votes et élections par auteur ('*' = l'utilisateur), et ordre des contributeurs de chaque album. */
 function community(st) {
-  const deps = [st.co, st.cv, st.ev, st.my, st.pc, st.prop.pl, st.user];
+  const deps = [st.co, st.cv, st.ev, st.pv, st.my, st.pc, st.prop.pl, st.user];
   if (memo && deps.every((d, i) => d === memo.deps[i])) return memo;
   const by = new Map(),
     contributions = []; // [album, auteur, date]
@@ -68,7 +68,9 @@ function community(st) {
     const own = me && p.uid === me;
     if (own && !mine.has(p.id)) continue; // supprimée depuis
     seen.add(p.id);
-    credit(own ? '*' : p.u, p.s, p.v);
+    // les votes d'une punchline ne comptent qu'une fois qu'elle est validée ; plus du tout si elle est masquée
+    if (isValid(st, p.id) && !p.hid) credit(own ? '*' : p.u, p.s, propVotes(st, p.id));
+    if (p.hid) continue;
     contributions.push([S[p.s].al, own ? '*' : p.u, p.d]);
   }
   for (const p of st.prop.pl) if (p.s && !seen.has(p.id)) contributions.push([S[p.s].al, '*', '9']);
@@ -96,7 +98,7 @@ function totals(st, u) {
   };
 }
 
-/** Réputation d'un auteur : { pts, votes, ok (explications votées), best, tier, next, pct vers le palier suivant }. */
+/** Réputation d'un auteur : { pts, votes, ok (explications et punchlines votées), best, tier, next, pct vers le palier suivant }. */
 export function reputation(st, u = '*') {
   const t = totals(st, u),
     pts = t.votes + t.best * BEST_BONUS,

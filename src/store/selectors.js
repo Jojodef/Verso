@@ -1,23 +1,50 @@
 /* Sélecteurs : tout ce qui se calcule à partir de l'état (st) et du catalogue statique. */
 import { AL, S, ED, RK, U, P, O, ks } from '../data/index.js';
-import { PER_SONG, isPropKey, propKey, same } from './proposals.js';
+import { PER_SONG, VALID_AT, isPropKey, propKey, same } from './proposals.js';
 
 /** Punchlines proposées par les autres et pas signalées par l'utilisateur. */
 const others = st => st.pc.filter(p => p.uid !== st.user?.id && !st.rep[p.id]);
 /** Punchline proposée (la sienne, ou celle d'un autre : champ `u`), à partir de sa clé « p:… » ; undefined sinon. */
 export const propOf = (st, k) =>
   isPropKey(k) ? [...st.prop.pl, ...others(st)].find(p => propKey(p.id) === k) : undefined;
+/** Version lue sur le serveur d'une punchline proposée (la sienne aussi) : v = votes des autres, hid = masquée. */
+const published = (st, id) => st.pc.find(p => p.id === id);
+/** Votes ▲ d'une punchline proposée, celui de l'utilisateur compris. */
+export const propVotes = (st, id) => (published(st, id)?.v || 0) + (st.pv[id] ? 1 : 0);
+/** « Validée » par la communauté. */
+export const isValid = (st, id) => propVotes(st, id) >= VALID_AT;
+/** Masquée après 3 signalements : seul son auteur la voit encore. */
+export const isHidden = (st, id) => !!published(st, id)?.hid;
+
 /**
- * Punchlines proposées par les autres à montrer sur la fiche d'un son : PER_SONG au plus (droits d'auteur), sans doublon.
- * D'abord celles dont l'explication a le plus de votes, puis les plus anciennes.
+ * « Les 3 meilleures punchlines » d'un son : clés du catalogue et des punchlines proposées validées, les plus votées d'abord.
+ * À égalité, le catalogue passe devant. Une phrase déjà au catalogue ou proposée deux fois n'y est qu'une fois.
+ */
+export const songTop = (st, s) => {
+  const seen = new Set(ks(s).map(k => same(P[k])));
+  const valid = [...st.prop.pl, ...others(st)]
+    .filter(p => p.s === s && isValid(st, p.id) && !isHidden(st, p.id))
+    .map(p => [propVotes(st, p.id), propKey(p.id), same(p.line)])
+    .sort((a, b) => b[0] - a[0])
+    .filter(x => !seen.has(x[2]) && seen.add(x[2]));
+  return [...ks(s).map(k => [vts(st, k), k]), ...valid]
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, 3)
+    .map(x => x[1]);
+};
+/**
+ * Autres punchlines proposées par la communauté pour un son : PER_SONG au plus (droits d'auteur), sans doublon ni celles déjà
+ * dans songTop. D'abord les plus votées, puis celles dont l'explication l'est, puis les plus anciennes.
  */
 export const songOthers = (st, s) => {
-  const seen = new Set(st.prop.pl.filter(p => p.s === s).map(p => same(p.line))),
-    top = p => explList(st, propKey(p.id))[0]?.v || 0;
+  const top = songTop(st, s),
+    seen = new Set([...top.map(k => lineOf(st, k)), ...st.prop.pl.filter(p => p.s === s).map(p => p.line)].map(same)),
+    expl = p => explList(st, propKey(p.id))[0]?.v || 0;
   return others(st)
-    .filter(p => p.s === s && !seen.has(same(p.line)) && seen.add(same(p.line)))
-    .map(p => [top(p), p])
-    .sort((a, b) => b[0] - a[0])
+    .filter(p => p.s === s)
+    .map(p => [propVotes(st, p.id), p, expl(p)])
+    .sort((a, b) => b[0] - a[0] || b[2] - a[2])
+    .filter(([, p]) => !seen.has(same(p.line)) && seen.add(same(p.line)))
     .slice(0, PER_SONG)
     .map(x => x[1]);
 };
