@@ -440,17 +440,6 @@ export default function Profile() {
   ];
   return (
     <>
-      {st.demoP ? (
-        <div className="pn mb-6 flex flex-wrap items-center gap-3 p-3 text-sm">
-          <span className="min-w-0">
-            Profil de démonstration : quelques écoutes et un peu d’XP sont déjà là pour montrer à quoi ressemble ton
-            profil.
-          </span>
-          <button className="ab ml-auto" onClick={() => dispatch({ type: 'reset' })}>
-            Repartir de zéro
-          </button>
-        </div>
-      ) : null}
       <section className="flex items-center gap-5">
         <div className="av" style={{ width: '4.5rem', height: '4.5rem', fontSize: '1.8rem' }}>
           {st.me.slice(0, 2).toUpperCase()}

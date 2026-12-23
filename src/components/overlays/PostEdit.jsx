@@ -91,7 +91,7 @@ function PostBody({ init }) {
           >
             {Object.keys(AL).map(i => (
               <option key={i} value={i}>
-                {AL[i].t}
+                {AL[i].ar} · {AL[i].t}
               </option>
             ))}
           </select>
@@ -116,12 +116,12 @@ function PostBody({ init }) {
         id="edh"
         className="fi mt-1"
         maxLength={48}
-        placeholder="Ex : Sisyphe prend le RER"
+        placeholder="Ex : Le drop de Tchoin"
         value={f.h}
         onChange={e => set({ h: e.target.value })}
       />
       <p className="xpl mt-3">
-        Tu gagnes <b>+{XP.ed} XP</b> (une fois par son) et le badge <b>Monteur</b>. Dans la maquette, le lien n’est pas
+        Tu gagnes <b>+{XP.ed} XP</b> (une fois par son) et le badge <b>Monteur</b>. Pour l’instant, le lien n’est pas
         vérifié en ligne.
       </p>
       <button className="btn mt-3 w-full justify-center" onClick={submit}>

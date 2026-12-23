@@ -1,6 +1,5 @@
 /* Extraits officiels de 30 s : Deezer d'abord (lib/deezer.js), puis l'API publique iTunes Search en secours (aucun fichier
-   audio hébergé par Verso). On ne cherche que pour les albums recensés (vrais artistes, `reel`) : un artiste fictif n'a pas
-   d'extrait, et chercher son nom risquerait de faire jouer le morceau d'un vrai artiste homonyme sous un faux nom.
+   audio hébergé par Verso). On ne cherche que pour les albums recensés (`reel`).
    Le plus souvent l'identifiant Deezer du titre est connu (data/extraits.js) : on ne demande que l'adresse du moment. Sinon on
    cherche, avec les mêmes règles pour les deux sources : titre ET artiste identiques (casse, accents et ponctuation ignorés) et, quand les deux
    durées sont connues, durée proche : sinon rien (« Extrait indisponible »). On préfère la version de l'album du catalogue à

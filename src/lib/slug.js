@@ -1,4 +1,4 @@
-/** Identifiant d'artiste à partir de son nom : « Sélim Vaux » → 'selim-vaux', « IAM » → 'iam' (le même que celui du recensement). */
+/** Identifiant d'artiste à partir de son nom : « Fonky Family » → 'fonky-family', « IAM » → 'iam' (le même que celui du recensement). */
 export const slug = name =>
   String(name)
     .toLowerCase()

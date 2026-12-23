@@ -45,26 +45,3 @@ export function Arrows({ target }) {
     </span>
   );
 }
-
-/** Filtre « Tout / Vidéo / Écrit ». */
-export function TypeChips({ cur, onChange }) {
-  return (
-    <div className="flex gap-2" role="group" aria-label="Type de punchline">
-      {[
-        ['all', 'Tout'],
-        ['v', 'Vidéo'],
-        ['w', 'Écrit'],
-      ].map(([f, t]) => (
-        <button
-          key={f}
-          className={'chip' + (cur === f ? ' on' : '')}
-          onClick={() => onChange(f)}
-          aria-pressed={cur === f}
-        >
-          {f === 'v' ? <Icon n="p" fill size={10} /> : null}
-          {t}
-        </button>
-      ))}
-    </div>
-  );
-}

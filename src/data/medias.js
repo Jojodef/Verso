@@ -1,5 +1,5 @@
 /* Médias des sons : un clip YouTube (youtubeUrl) et/ou un inédit ou une exclu SoundCloud (soundcloudUrl).
-   Clé = identifiant du son : 's1'… pour le catalogue fictif (songs.js), ou pour un son recensé « r » + les 8 premiers
+   Clé = identifiant du son : pour un son recensé, « r » + les 8 premiers
    caractères du mbid de l'album + « - » + les 8 premiers du mbid de l'enregistrement (cherche le titre dans src/data/recense.js : la clé de
    l'objet SR est l'identifiant). Les deux champs sont facultatifs ; on peut aussi les écrire directement dans l'objet
    du son. Ils sont relus et vérifiés par src/lib/media.js : une adresse invalide est ignorée.

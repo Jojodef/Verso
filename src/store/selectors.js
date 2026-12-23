@@ -1,5 +1,5 @@
 /* Sélecteurs : tout ce qui se calcule à partir de l'état (st) et du catalogue statique. */
-import { AL, S, ED, RK, U, P, O, ks } from '../data/index.js';
+import { AL, S, RK, P, O, ks } from '../data/index.js';
 import { PER_SONG, VALID_AT, isPropKey, propKey, same } from './proposals.js';
 
 /** Punchlines proposées par les autres et pas signalées par l'utilisateur. */
@@ -48,6 +48,37 @@ export const songOthers = (st, s) => {
     .slice(0, PER_SONG)
     .map(x => x[1]);
 };
+/**
+ * Punchlines à montrer pour un son hors de sa fiche : 3 au plus, les plus votées d'abord. songTop, puis celles pas encore validées
+ * (les siennes comprises). Clés du catalogue ou « p:… ».
+ */
+const songBest = (st, s) => {
+  const seen = new Set();
+  return [
+    ...songTop(st, s),
+    ...[...songOthers(st, s), ...st.prop.pl.filter(p => p.s === s && !isHidden(st, p.id))].map(p => propKey(p.id)),
+  ]
+    .filter(k => !seen.has(same(lineOf(st, k))) && seen.add(same(lineOf(st, k))))
+    .sort((a, b) => plVotes(st, b) - plVotes(st, a))
+    .slice(0, PER_SONG);
+};
+/** Votes d'une punchline, du catalogue ou proposée. */
+export const plVotes = (st, k) => (isPropKey(k) ? propVotes(st, k.slice(2)) : vts(st, k));
+/** Sons qui ont des punchlines : [{ s, keys, v (total des votes) }], les plus votés d'abord. `only` : ids de sons à garder. */
+export const songsWithPl = (st, only) => {
+  const ids = new Set([...Object.values(O), ...st.pc.map(p => p.s), ...st.prop.pl.map(p => p.s)]);
+  return [...ids]
+    .filter(s => s && S[s] && (!only || only.has(s)))
+    .map(s => {
+      const keys = songBest(st, s);
+      return { s, keys, v: keys.reduce((t, k) => t + plVotes(st, k), 0) };
+    })
+    .filter(x => x.keys.length)
+    .sort((a, b) => b.v - a.v);
+};
+/** Toutes ces punchlines à plat, les plus votées d'abord. */
+export const rankPl = (st, songs) => songs.flatMap(x => x.keys).sort((a, b) => plVotes(st, b) - plVotes(st, a));
+
 /** Texte d'une punchline du catalogue ou proposée. */
 export const lineOf = (st, k) => P[k] || propOf(st, k)?.line || '';
 
@@ -116,20 +147,16 @@ export const sc = (st, k) => {
 };
 export const vts = (st, k) => getA(st, k).k + (st.vt[k] || 0);
 export const top3 = (st, id) => ks(id).sort((a, b) => vts(st, b) - vts(st, a));
-export const PK = st => Object.keys(P).filter(k => getA(st, k).e);
-export const PQ = st => Object.keys(P).filter(k => !getA(st, k).e);
-/** filtre « Tout / Vidéo / Écrit » */
-export const tf = (st, k, t) => t === 'all' || (t === 'v') === !!getA(st, k).vid;
 export const keysOf = (st, m) => Object.keys(st[m]).filter(k => st[m][k]);
 
-/* edits */
-export const EDA = st => [...st.ned, ...ED];
+/* edits postés par les membres */
+export const EDA = st => st.ned;
 export const edLk = (st, e) => e.l + (st.el[e.id] ? 1 : 0);
 export const edFilt = (st, f) => EDA(st).filter(e => f === 'all' || (f === 'tr' ? e.l >= 7000 : e.t.includes(f)));
 
 /* pseudos, XP, rangs */
 export const nu = (st, u) => (u === '*' ? st.me : u);
-export const xo = (st, u) => (u === '*' || u === st.me ? st.xp : (st.ux[u] ?? (U[u] ? U[u].x : 50)));
+export const xo = (st, u) => (u === '*' || u === st.me ? st.xp : (st.ux[u] ?? 0));
 export const rk = x => RK.filter(r => x >= r[0]).pop();
 export const ce = (st, u) => xo(st, u) >= 500;
 

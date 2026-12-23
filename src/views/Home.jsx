@@ -1,42 +1,32 @@
 /* Accueil : recherche, albums à noter, sons à noter, top punchlines, edits, punchlines à décrypter. */
 import { useMemo } from 'react';
-import { AL, S, P, O, XP, hasPl } from '../data/index.js';
+import { AL, S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { EDA, PK, PQ, edLk, getA, tf, vts } from '../store/selectors.js';
+import { isClassic, releaseOf } from '../store/artists.js';
+import { isPropKey } from '../store/proposals.js';
+import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import EdCard from '../components/cards/EdCard.jsx';
-import { Pcw } from '../components/cards/StoryCard.jsx';
 import { AlbumTile, SoundTile } from '../components/cards/Tiles.jsx';
+import { PlCard } from '../components/Proposals.jsx';
 import Search from '../components/Search.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
-import { Arrows, Row, TypeChips } from '../components/ui/Row.jsx';
+import { Arrows, Row } from '../components/ui/Row.jsx';
 
-const FL = { all: 'Rap FR', cl: 'Classiques', new: 'Sorties de la semaine', reel: 'Vrais artistes (prototype)' };
-
-/** évite deux sons du même album d'affilée */
-const mix = a => {
-  const o = [],
-    r = a.slice();
-  while (r.length) {
-    let i = r.findIndex(x => !o.length || S[x].al !== S[o[o.length - 1]].al);
-    if (i < 0) i = 0;
-    o.push(r.splice(i, 1)[0]);
-  }
-  return o;
-};
+const FL = { all: 'Rap FR', cl: 'Classiques', new: 'Sorties récentes' };
+/** Sorties des 12 derniers mois ; une date incomplète (année seule) compte à partir de son premier jour. */
+const isNew = al => Date.now() - Date.parse(releaseOf(al)) < 365 * 864e5;
+const IN = { all: () => true, cl: isClassic, new: isNew };
 
 /**
- * Alterne les artistes : un album de chacun, puis un deuxième de chacun… L'ordre des vrais albums vient de leur identifiant
- * MusicBrainz, donc du hasard, mais il ne change jamais. Les albums fictifs restent devant, dans l'ordre du catalogue.
+ * Alterne les artistes : un album de chacun, puis un deuxième de chacun… L'ordre vient des identifiants d'albums, donc du
+ * hasard, mais il ne change jamais.
  */
 const alternate = ids => {
   const by = {};
-  ids
-    .filter(i => AL[i].reel)
-    .sort()
-    .forEach(i => (by[AL[i].ar] ||= []).push(i));
-  const out = ids.filter(i => !AL[i].reel),
+  [...ids].sort().forEach(i => (by[AL[i].ar] ||= []).push(i));
+  const out = [],
     groups = Object.values(by);
   for (let n = 0; groups.some(g => n < g.length); n++) out.push(...groups.filter(g => n < g.length).map(g => g[n]));
   return out;
@@ -44,45 +34,39 @@ const alternate = ids => {
 
 const SOUNDS = 24; // tuiles de « Sons à noter »
 const secs = d => d.split(':').reduce((t, x) => t * 60 + +x, 0);
-/** Un titre sans punchline à proposer pour un album : une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
+/** Le titre à proposer pour un album : une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
 const pickSong = al => {
-  const l = AL[al].tr.filter(t => !hasPl(t)).sort();
+  const l = [...AL[al].tr].sort();
   const real = t =>
     secs(S[t].d) >= 120 && secs(S[t].d) <= 360 && !/\b(intro|outro|interlude|skit|instrumental)\b/i.test(S[t].t);
   return l.find(real) || l[0];
 };
-/** Sons à noter : d'abord ceux qui ont des punchlines, puis un titre par album (`ids`, déjà alternés) pour compléter. */
-const songsOf = ids => {
+/** Sons à noter : d'abord ceux qui ont des punchlines (`known`), puis un titre par album (`ids`, déjà alternés) pour compléter. */
+const songsOf = (ids, known) => {
   const inside = new Set(ids);
-  const known = mix(
-    Object.keys(S)
-      .filter(i => hasPl(i) && inside.has(S[i].al))
-      .sort((a, b) => S[b].n - S[a].n)
+  return [...new Set([...known.filter(s => inside.has(S[s].al)), ...ids.map(pickSong).filter(Boolean)])].slice(
+    0,
+    SOUNDS
   );
-  return [...known, ...ids.map(pickSong).filter(Boolean)].slice(0, Math.max(SOUNDS, known.length));
 };
 
+/** Punchline proposée que personne n'a encore expliquée. */
 function Decode({ k }) {
   const { st, dispatch } = useApp();
-  const s = S[O[k]],
-    A = getA(st, k);
+  const p = propOf(st, k);
   return (
     <li>
       <button className="dec" onClick={() => dispatch({ type: 'openDr', k })}>
-        <Cover a={s.al} alt={false} />
+        <Cover a={S[p.s].al} alt={false} />
         <span className="min-w-0 flex-1">
           <span className="lyr block" style={{ fontSize: '1.15rem', lineHeight: 1.8 }}>
-            <span className="ask" style={{ pointerEvents: 'none' }} data-q={A.q}>
-              {P[k]}
-            </span>
+            {p.line}
           </span>
           <span className="mut mt-1 block truncate text-sm">
-            {s.t} · {AL[s.al].ar} · {A.q} demande{A.q > 1 ? 's' : ''}
+            {p.title} · {p.artist}
           </span>
         </span>
-        <span className="btn s shrink-0">
-          Expliquer<span className="hidden sm:inline"> · +{XP.txt + XP.bty} XP</span>
-        </span>
+        <span className="btn s shrink-0">Expliquer</span>
       </button>
     </li>
   );
@@ -92,20 +76,16 @@ export default function Home() {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const f = st.hf;
-  const [ids, sons] = useMemo(() => {
-    const l = alternate(Object.keys(AL).filter(i => f === 'all' || AL[i].tg === f));
-    return [l, songsOf(l)];
-  }, [f]);
-  const tops = PK(st)
-      .filter(k => tf(st, k, st.ht))
-      .sort((a, b) => vts(st, b) - vts(st, a))
-      .slice(0, 8),
-    dq = PQ(st)
-      .sort((a, b) => getA(st, b).q - getA(st, a).q)
-      .slice(0, 5),
-    eds = EDA(st)
-      .sort((a, b) => edLk(st, b) - edLk(st, a))
-      .slice(0, 8),
+  const ids = useMemo(() => alternate(Object.keys(AL).filter(IN[f])), [f]);
+  const songs = songsWithPl(st),
+    sons = songsOf(
+      ids,
+      songs.map(x => x.s)
+    ),
+    ranked = rankPl(st, songs),
+    tops = ranked.slice(0, 8),
+    dq = ranked.filter(k => isPropKey(k) && !explList(st, k).length).slice(0, 5),
+    eds = [...EDA(st)].sort((a, b) => edLk(st, b) - edLk(st, a)).slice(0, 8),
     edIds = eds.map(e => e.id);
 
   const pickShortcut = k => {
@@ -180,16 +160,19 @@ export default function Home() {
           <h2 className="sec-t">Top punchlines</h2>
           <span className="mut pb-1 text-sm">Classées par la communauté</span>
           <div className="ml-auto flex items-center gap-3">
-            <TypeChips cur={st.ht} onChange={v => dispatch({ type: 'set', patch: { ht: v } })} />
-            <Arrows target="top" />
+            <button className="btn s" onClick={() => dispatch({ type: 'pfo' })}>
+              <Icon n="pl" size={14} />
+              Proposer
+            </button>
+            {tops.length ? <Arrows target="top" /> : null}
           </div>
         </div>
         <p className="mut text-sm">Touche une carte pour monter ton edit 2.5D et choisir sa direction artistique.</p>
-        <Row key={st.ht} id="top">
+        <Row id="top">
           {tops.length ? (
-            tops.map((k, i) => <Pcw key={k} k={k} n={i + 1} />)
+            tops.map((k, i) => <PlCard key={k} k={k} n={i + 1} />)
           ) : (
-            <Empty title="Rien ici">Aucune punchline dans ce filtre.</Empty>
+            <Empty title="Pas encore de punchline">Propose la première, depuis ici ou depuis la fiche d’un son.</Empty>
           )}
         </Row>
         <button className="lnk" onClick={() => nav({ v: 'pl' })}>
@@ -206,13 +189,15 @@ export default function Home() {
               <Icon n="pl" size={14} />
               Poster mon edit
             </button>
-            <Arrows target="eds" />
+            {eds.length ? <Arrows target="eds" /> : null}
           </div>
         </div>
         <Row id="eds">
-          {eds.map(e => (
-            <EdCard key={e.id} e={e} list={edIds} />
-          ))}
+          {eds.length ? (
+            eds.map(e => <EdCard key={e.id} e={e} list={edIds} />)
+          ) : (
+            <Empty title="Pas encore d’edit">Poste le premier, il apparaîtra ici.</Empty>
+          )}
         </Row>
         <button className="lnk" onClick={() => nav({ v: 'ed' })}>
           Voir tous les edits →
@@ -222,7 +207,7 @@ export default function Home() {
       <section className="py-8">
         <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-1">
           <h2 className="sec-t">Punchlines à décrypter</h2>
-          <span className="mut pb-1 text-sm">Tu comprends la ligne ? Explique-la, tu gagnes des XP.</span>
+          <span className="mut pb-1 text-sm">Tu comprends la ligne ? Explique-la.</span>
         </div>
         {dq.length ? (
           <ul>
@@ -231,7 +216,7 @@ export default function Home() {
             ))}
           </ul>
         ) : (
-          <Empty title="Tout est décrypté">Demande l’explication d’une punchline : elle apparaîtra ici.</Empty>
+          <Empty title="Rien à décrypter">Les punchlines proposées sans explication apparaîtront ici.</Empty>
         )}
       </section>
     </>

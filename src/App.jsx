@@ -125,8 +125,8 @@ function Shell() {
         <View />
       </main>
       <footer className="wrap mut py-10 text-center text-xs">
-        Maquette : artistes, punchlines, clips, edits, notes, XP et commentaires fictifs. Pochettes, décors et fonds
-        d’ambiance générés pour l’occasion. Aucun visage d’artiste.
+        Discographies : MusicBrainz et Deezer. Pochettes : Cover Art Archive et Deezer. Présentations : Wikipedia (CC
+        BY-SA). Punchlines, notes et edits : proposés par les membres.
       </footer>
       <Drawer />
       <StoryModal />

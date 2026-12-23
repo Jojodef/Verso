@@ -139,7 +139,7 @@ function Form() {
         </div>
       </form>
       <p className="mut mt-4 text-xs">
-        Sans compte, tu peux explorer avec le profil de démonstration ; rien n’est gardé sur un serveur.{' '}
+        Sans compte, tu peux tout explorer et noter, mais rien n’est gardé sur un serveur.{' '}
         <button
           className="underline"
           type="button"
@@ -148,7 +148,7 @@ function Form() {
             nav({ v: 'prof', tab: 'a' });
           }}
         >
-          Voir le profil de démonstration
+          Voir mon profil
         </button>
       </p>
     </FormBox>

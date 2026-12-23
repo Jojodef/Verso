@@ -20,19 +20,29 @@ export default function Edits() {
           Poster mon edit
         </button>
       </div>
-      <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Filtrer les edits">
-        {EF.map(([f, t]) => (
-          <button
-            key={f}
-            className={'chip' + (st.ef === f ? ' on' : '')}
-            onClick={() => dispatch({ type: 'set', patch: { ef: f } })}
-            aria-pressed={st.ef === f}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
-      {es.length ? <EdGrid edits={es} /> : <Empty title="Aucun edit ici">Change de filtre ou poste le tien.</Empty>}
+      {st.ned.length ? (
+        <div className="my-5 flex flex-wrap gap-2" role="group" aria-label="Filtrer les edits">
+          {EF.map(([f, t]) => (
+            <button
+              key={f}
+              className={'chip' + (st.ef === f ? ' on' : '')}
+              onClick={() => dispatch({ type: 'set', patch: { ef: f } })}
+              aria-pressed={st.ef === f}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="my-5" />
+      )}
+      {es.length ? (
+        <EdGrid edits={es} />
+      ) : st.ned.length ? (
+        <Empty title="Aucun edit ici">Change de filtre ou poste le tien.</Empty>
+      ) : (
+        <Empty title="Pas encore d’edit">Poste le premier : il sera rattaché à son album.</Empty>
+      )}
     </>
   );
 }

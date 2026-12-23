@@ -1,6 +1,6 @@
 /* Tiroir d'annotation : explication d'une punchline, ou demande à décrypter. */
 import { useEffect, useRef, useState } from 'react';
-import { AL, S, P, O, U, XP, hc, ks } from '../../data/index.js';
+import { AL, S, P, O, XP, hc, ks } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { supabase } from '../../lib/supabase.js';
 import { isPropKey, matchSong, newId } from '../../store/proposals.js';
@@ -348,8 +348,7 @@ function Decoded({ k }) {
     mine = au === '*',
     who = nu(st, au),
     nr = A.n + (st.pr[k] ? 1 : 0),
-    rr = mine ? st.r['s:' + id] || 0 : A.r,
-    fb = !mine && U[au] && U[au].b;
+    rr = mine ? st.r['s:' + id] || 0 : A.r;
   return (
     <>
       <Head
@@ -382,11 +381,6 @@ function Decoded({ k }) {
               'n’a pas noté le son'
             )}
             {top.cat ? null : <SpecBadge u={au} ar={al.ar} />}
-            {fb ? (
-              <span className="bdg" style={{ borderStyle: 'solid' }}>
-                {fb}
-              </span>
-            ) : null}
           </p>
         </div>
         <ExplVote k={k} x={top} />

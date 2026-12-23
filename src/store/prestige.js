@@ -57,7 +57,7 @@ function community(st) {
     const list = explList(st, k),
       best = hasBest(list);
     list.forEach((x, i) => {
-      if (x.cat) return; // auteur fictif du catalogue : pas de réputation
+      if (x.cat) return; // explication du catalogue : pas de réputation
       const a = credit(x.u, song[k], x.v);
       if (best && !i) a.best++;
       contributions.push([S[song[k]].al, x.u, dates[x.id] || '9']); // pas encore relue du serveur : la dernière
@@ -84,19 +84,8 @@ function community(st) {
   return (memo = { deps, by, first });
 }
 
-/** Totaux d'un auteur. Le profil de démonstration ajoute ses votes fictifs (st.dp), pour '*' seulement. */
-function totals(st, u) {
-  const a = community(st).by.get(u) || blank();
-  if (u !== '*' || !st.dp) return a;
-  const art = { ...a.art };
-  Object.entries(st.dp.art).forEach(([ar, v]) => (art[ar] = (art[ar] || 0) + v));
-  return {
-    art,
-    votes: a.votes + Object.values(st.dp.art).reduce((x, y) => x + y, 0),
-    ok: a.ok + st.dp.ok,
-    best: a.best + st.dp.best,
-  };
-}
+/** Totaux d'un auteur ('*' = l'utilisateur). */
+const totals = (st, u) => community(st).by.get(u) || blank();
 
 /** Réputation d'un auteur : { pts, votes, ok (explications et punchlines votées), best, tier, next, pct vers le palier suivant }. */
 export function reputation(st, u = '*') {

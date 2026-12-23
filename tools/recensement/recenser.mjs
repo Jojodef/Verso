@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Prototype de recensement d'artistes et d'albums. N'écrit RIEN dans src/ : le catalogue fictif de l'app n'est pas touché.
+ * Prototype de recensement d'artistes et d'albums. N'écrit RIEN dans src/ : c'est vers-catalogue.mjs qui génère le catalogue.
  *
  *   npm run recenser                          # les artistes de artistes.json
  *   npm run recenser -- --artiste "IAM"       # un seul artiste (répétable)

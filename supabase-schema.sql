@@ -75,7 +75,7 @@ create table if not exists public.saves (
 );
 
 -- ───────────────────────── catalogue des punchlines ─────────────────────────
--- Identifiants des punchlines du site (src/data/songs.js) ; is_open = « à décrypter » (sans explication dans le catalogue).
+-- Identifiants des punchlines du site (champ `l` des sons) ; is_open = « à décrypter » (sans explication dans le catalogue).
 -- Sert à refuser une explication sur une punchline inventée. `npm run verifier` compare cette liste au catalogue :
 -- après un ajout de punchlines, complète-la ici puis relance ce fichier.
 create table if not exists public.catalog_punchlines (
@@ -84,14 +84,12 @@ create table if not exists public.catalog_punchlines (
   votes_count integer not null default 0 check (votes_count >= 0) -- votes pour l'explication du catalogue
 );
 alter table public.catalog_punchlines add column if not exists votes_count integer not null default 0 check (votes_count >= 0);
-insert into public.catalog_punchlines (id, is_open) values
-  -- début liste
-  ('a1', false), ('a2', false), ('a3', false), ('b1', false), ('b2', false), ('b3', false), ('c1', false),
-  ('c2', false), ('c3', false), ('d1', false), ('d2', true), ('d3', false), ('e1', false), ('e2', true),
-  ('e3', false), ('f1', false), ('f2', true), ('f3', false), ('g1', false), ('g2', true), ('g3', false),
-  ('h1', false), ('h2', false), ('h3', false), ('i1', false), ('i2', false), ('i3', false)
-  -- fin liste
-  on conflict (id) do update set is_open = excluded.is_open;
+-- Aucune punchline au catalogue pour l'instant : elles sont toutes proposées par les membres (table punchlines). Pour en ajouter :
+--   insert into public.catalog_punchlines (id, is_open) values
+--   (lignes « ('a1', false), » entre les deux repères ci-dessous, sans les tirets)
+--   on conflict (id) do update set is_open = excluded.is_open;
+-- début liste
+-- fin liste
 
 -- ───────────────────────── explanations ─────────────────────────
 -- kind : 'reponse' = explication d'une punchline (une par personne et par punchline), soumise au vote ; elle rapporte de l'XP

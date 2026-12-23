@@ -110,7 +110,7 @@ function PlayerBody({ id }) {
           </button>
           <button
             className="ab"
-            onClick={() => dispatch({ type: 'toast', m: 'Lien de l’edit copié (simulé dans la maquette)' })}
+            onClick={() => dispatch({ type: 'toast', m: 'Lien de l’edit copié (simulé pour l’instant)' })}
           >
             <Icon n="sh" />
             Partager

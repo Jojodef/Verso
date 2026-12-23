@@ -3,8 +3,8 @@ import { useApp } from './AppContext.jsx';
 import { usePlayer } from './PlayerContext.jsx';
 
 /**
- * Navigation : nav({ v: 'al', al: 'al1' }), nav({ v: 'tr', s: 's1', pl: true, k: 'a1' }).
- * v = home | pl | ed | prof | al | tr | ar (nav({ v: 'ar', ar: 'selim-vaux' })) ; pl = lancer l'extrait ; k = ouvrir l'annotation de cette punchline.
+ * Navigation : nav({ v: 'al', al: <id d'album> }), nav({ v: 'tr', s: <id de son>, pl: true }).
+ * v = home | pl | ed | prof | al | tr | ar (nav({ v: 'ar', ar: 'kaaris' })) ; pl = lancer l'extrait ; k = ouvrir l'annotation de cette punchline.
  */
 export function useNav() {
   const { dispatch } = useApp();

@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { O, P, hc } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { PER_SONG, VALID_AT, kindLabel, propKey } from '../store/proposals.js';
+import { PER_SONG, VALID_AT, isPropKey, kindLabel, propKey } from '../store/proposals.js';
 import { explList, isHidden, isValid, propOf, propVotes, songOthers } from '../store/selectors.js';
 import ArtistLink from './ArtistLink.jsx';
-import { Pcd } from './cards/StoryCard.jsx';
+import { Pcd, Pcw } from './cards/StoryCard.jsx';
 import Icon from './ui/Icon.jsx';
 import { SpecBadge } from './Prestige.jsx';
 import { Empty } from './ui/Media.jsx';
@@ -55,7 +55,7 @@ function Report({ id }) {
 }
 
 /** ▲ + compteur d'une punchline proposée (un clic de plus retire le vote). On ne vote pas pour la sienne. */
-function PropVote({ p }) {
+export function PropVote({ p }) {
   const { st, dispatch } = useApp();
   const v = propVotes(st, p.id),
     n = v + ' vote' + (v > 1 ? 's' : '');
@@ -120,6 +120,9 @@ export function PropCard({ k, n }) {
     </article>
   );
 }
+
+/** Carte d'une punchline, du catalogue ou proposée. */
+export const PlCard = ({ k, n }) => (isPropKey(k) ? <PropCard k={k} n={n} /> : <Pcw k={k} n={n} />);
 
 /** Une annotation proposée. `line` : affiche aussi la ligne annotée (page du profil). */
 export function AnnItem({ a, line }) {

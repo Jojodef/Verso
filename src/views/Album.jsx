@@ -1,6 +1,6 @@
 /* Fiche album : note, lecteur 30 s, tracklist avec punchlines, edits de la communauté, avis. */
 import { useState } from 'react';
-import { AL, ARTISTES, S, P, RV, XP, ks } from '../data/index.js';
+import { AL, ARTISTES, S, P, XP, ks } from '../data/index.js';
 import { cap, cut, durT, fmt } from '../lib/format.js';
 import ArtistLink from '../components/ArtistLink.jsx';
 import { MediaBadges } from '../components/Listen.jsx';
@@ -9,7 +9,7 @@ import { albumAccent } from '../lib/accent.js';
 import { useApp } from '../store/AppContext.jsx';
 import { usePlayer, useTime } from '../store/PlayerContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { EDA, avg, getA, myReview, top3 } from '../store/selectors.js';
+import { EDA, avg, getA, myReview, songsWithPl, top3 } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Upvote } from '../components/cards/StoryCard.jsx';
 import { SpecBadge } from '../components/Prestige.jsx';
@@ -259,7 +259,7 @@ function AlbumEdits({ id }) {
 function ReviewList({ id }) {
   const { st } = useApp();
   const me = myReview(st, id),
-    all = [...(me ? [['*', me.n, me.t, 0, me.d]] : []), ...(RV[id] || [])];
+    all = me ? [['*', me.n, me.t, 0, me.d]] : [];
   return (
     <ul className="mt-4 list-none p-0">
       {all.map(([u, n, t, l, d], i) => {
@@ -292,7 +292,7 @@ function AlbumReviews({ id }) {
   const [err, setErr] = useState('');
   const k = 'a:' + id;
   const me = myReview(st, id),
-    all = [...(me ? [me.n] : []), ...(RV[id] || []).map(r => r[1])],
+    all = me ? [me.n] : [],
     cnt = n => all.filter(x => Math.ceil(x) === n).length,
     mx = Math.max(1, ...[1, 2, 3, 4, 5].map(cnt));
   const publish = () => {
@@ -360,7 +360,6 @@ function ReelNote({ a }) {
   return (
     <section className="pn rc mt-6" aria-label="Source des informations">
       <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-        <span className="bdg">Réel · prototype</span>
         Infos issues de{' '}
         <a
           className="lnk"
@@ -391,7 +390,7 @@ function ReelNote({ a }) {
         {a.reel.vraiePochette
           ? `Pochette : ${a.reel.deezer ? 'Deezer' : 'Cover Art Archive'}.`
           : 'Pochette générée par Verso : la vraie pochette n’est pas affichée (elle peut montrer le visage de l’artiste).'}{' '}
-        Pas encore de note, de punchline ni de clip : propose-en une depuis la fiche d’un son.
+        Une punchline te vient ? Propose-la depuis la fiche d’un son.
       </p>
     </section>
   );
@@ -407,8 +406,8 @@ export default function Album() {
     v = avg(st, a, k),
     n = a.n + (r ? 1 : 0),
     nE = EDA(st).filter(e => e.al === id).length,
-    nR = (RV[id] || []).length + (myReview(st, id) ? 1 : 0),
-    nP = a.tr.reduce((t, x) => t + ks(x).length, 0),
+    nR = myReview(st, id) ? 1 : 0,
+    nP = songsWithPl(st, new Set(a.tr)).reduce((t, x) => t + x.keys.length, 0),
     tabs = [
       ['t', 'Tracklist & Punchlines'],
       ['e', 'Edits (communauté)', nE],

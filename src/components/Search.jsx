@@ -6,7 +6,7 @@ import { allArtists } from '../store/artists.js';
 import { useNav } from '../store/useNav.js';
 import { Cover } from './ui/Media.jsx';
 
-const SUGGEST = ['Sisyphe', 'Minuit Béton', 'Dame Okapi', 'Zone Grise'];
+const SUGGEST = ['Kaaris', 'Or noir', 'Booba', 'Deux frères'];
 
 /** Résultats pour une requête déjà normalisée (sans accents, en minuscules). */
 function find(q) {
@@ -109,7 +109,7 @@ export default function Search({ variant }) {
           </div>
         ))
       ) : (
-        <p className="mut p-4 text-sm">Aucun résultat. Essaie « Sisyphe » ou « Okapi ».</p>
+        <p className="mut p-4 text-sm">Aucun résultat. Essaie « Kaaris » ou « Deux frères ».</p>
       )}
     </>
   );

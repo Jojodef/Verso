@@ -1,16 +1,14 @@
-/* Catalogue fictif de Verso : points d'entrée uniques pour les données statiques (jamais modifiées à l'exécution). */
-import { AL } from './albums.js';
-import { S } from './songs.js';
+/* Catalogue de Verso, uniquement de vrais artistes : point d'entrée unique des données statiques (jamais modifiées à l'exécution).
+   AL : albums, S : sons. */
 import { ALR, SR } from './recense.js';
 import { MEDIAS } from './medias.js';
 import { SNEP } from './certifications.js';
 import { FRISE as FRISE_MAIN, SORTIES as SORTIES_MAIN } from './frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from './sync-auto.js';
 
-/* Prototype de recensement : les vrais artistes (src/data/recense.js, généré par tools/recensement) s'ajoutent
-   au catalogue fictif, après lui. Pour les retirer : vider recense.js (ou supprimer ces deux lignes). */
-Object.assign(AL, ALR);
-Object.assign(S, SR);
+/* Artistes recensés (src/data/recense.js, généré par tools/recensement). */
+export const AL = { ...ALR };
+export const S = { ...SR };
 
 /* Nouveautés trouvées par scripts/sync-frise.mjs (Deezer, SNEP) : fichier généré, jamais mélangé aux données saisies à la main. */
 Object.entries(ALBUMS_AUTO).forEach(([id, { sortie, ...a }]) => (AL[id] = a));
@@ -31,13 +29,10 @@ Object.entries({ ...SNEP, ...CERTIFS_AUTO }).forEach(([id, c]) => {
   if (o) o.certification = c.certification;
 });
 
-export { AL, TR } from './albums.js';
-export { S } from './songs.js';
 export { ARTISTES } from './recense.js';
-export { ART } from './fiches.js';
 export { EVENEMENTS } from './frise-evenements.js';
-export { ED, EF } from './edits.js';
-export { RV, U, C0, CAP, RK, XP } from './community.js';
+export { EF } from './edits.js';
+export { CAP, RK, XP } from './community.js';
 
 /** Frise et dates de sortie : saisies à la main + synchronisation. L'ordre est refait par store/artists.js. */
 export const FRISE = Object.fromEntries(
@@ -51,7 +46,8 @@ export const SORTIES = {
   ...Object.fromEntries(Object.entries(ALBUMS_AUTO).map(([id, a]) => [id, a.sortie])),
 };
 
-/* P : texte d'une punchline par clé (« a1 »), O : identifiant du son qui la contient */
+/* Punchlines du catalogue, écrites dans le champ `l` d'un son ([[clé|texte]]) : aucune pour l'instant, celles qu'on lit sur Verso sont
+   proposées par les membres (st.prop.pl, st.pc). P : texte par clé, O : identifiant du son. */
 export const P = {};
 export const O = {};
 Object.entries(S).forEach(([id, s]) =>

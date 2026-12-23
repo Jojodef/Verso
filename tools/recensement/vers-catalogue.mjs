@@ -95,7 +95,7 @@ for (const f of fichiers) {
 }
 
 const entete = `/* GÉNÉRÉ par tools/recensement/vers-catalogue.mjs le ${new Date().toISOString().slice(0, 10)} : ne pas modifier à la main.
-   Vrais artistes recensés (MusicBrainz, Wikipedia) ajoutés au catalogue fictif par data/index.js. Pochettes : ${
+   Vrais artistes recensés (MusicBrainz, Wikipedia) lus par data/index.js. Pochettes : ${
      VRAIES_POCHETTES ? 'vraies (Cover Art Archive)' : 'typographiques neutres'
    }. */\n`;
 await writeFile(

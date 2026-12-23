@@ -2,15 +2,13 @@
 import { AL, S, XP, ks } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { isPropKey } from '../store/proposals.js';
 import { EDA, avg, propOf, songOthers, songTop } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
-import { Pcw } from '../components/cards/StoryCard.jsx';
 import { albumAccent } from '../lib/accent.js';
 import ArtistLink from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
-import { PropCard, SongProposals } from '../components/Proposals.jsx';
+import { PlCard, SongProposals } from '../components/Proposals.jsx';
 import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
@@ -98,7 +96,9 @@ export default function Track() {
         ) : null}
         {kk.length ? (
           <div className="row">
-            {kk.map((x, j) => (isPropKey(x) ? <PropCard key={x} k={x} n={j + 1} /> : <Pcw key={x} k={x} n={j + 1} />))}
+            {kk.map((x, j) => (
+              <PlCard key={x} k={x} n={j + 1} />
+            ))}
           </div>
         ) : nProp ? null : (
           <Empty

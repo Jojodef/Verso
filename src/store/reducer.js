@@ -4,46 +4,13 @@ import { fmt } from '../lib/format.js';
 import { fromPath } from '../lib/route.js';
 import { mediaOf } from '../lib/media.js';
 import { canValidate, explList, getA, isValid, lineOf, nm, nu, propOf, rk, ce, badges, statsOf } from './selectors.js';
+import { isClassic } from './artists.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
-/** Profil de démonstration : quelques notes, favoris et un peu d'XP. */
-const seed = () => ({
-  r: { 'a:al2': 4.5, 's:s6': 5, 'a:al5': 5, 's:s3': 4.5 },
-  l: { 'a:al2': true, 's:s6': true, 'a:al5': true, 's:s2': true, 's:s3': true },
-  f: { 'a:al2': true, 's:s6': true, 's:s3': true },
-  q: { 'a:al1': true, 's:s8': true },
-  pr: { c2: 5 },
-  sr: {}, // avis écrits et dates d'écoute, sons et albums : { 's:s6': { text, date, at } } (at = date de publication)
-  my: {}, // explications de l'utilisateur, une par punchline : { d2: { id, text } }
-  ev: {}, // votes pour des explications : { 'cat:a1': true, <id de l'explication>: true } (voir explList)
-  pv: {}, // votes pour des punchlines proposées par d'autres : { <id>: true } (voir propVotes)
-  rep: {}, // punchlines d'autres personnes signalées par l'utilisateur, masquées pour lui : { <id>: true }
-  xe: {}, // XP déjà gagnés, une fois par action et par cible : { 'txt:a1': 1 } (voir gain)
-  vt: {},
-  c: {},
-  cl: {},
-  el: { e2: true },
-  xp: 460,
-  sa: { ann: 3, ans: 1, req: 2, ed: 0, rv: 0, art: { 'Dame Okapi': 2, 'Sélim Vaux': 1 }, alb: { al2: 2 } },
-  val: {},
-  rq: {},
-  dp: { art: { 'Dame Okapi': 22, 'Sélim Vaux': 9 }, ok: 3, best: 1 }, // votes reçus fictifs de la démonstration (voir prestige.js)
-  g: [
-    ['15 déc., 19:08', 'Tu as noté une punchline de « Mille Miroirs » 5,0 sur 5'],
-    ['15 déc., 18:52', 'Tu as écouté « Cendres d’été »'],
-    ['14 déc., 22:44', 'Tu as ajouté aux favoris « Mille Miroirs »'],
-    ['14 déc., 22:41', 'Tu as noté « Mille Miroirs » 4,5 sur 5'],
-    ['13 déc., 21:10', '+30 XP · Tu as expliqué une punchline de « Mille Miroirs »'],
-    ['12 déc., 20:15', 'Tu as noté « Zone Grise » 5,0 sur 5'],
-    ['12 déc., 20:02', 'Tu as noté « Brume » 5,0 sur 5'],
-    ['11 déc., 23:30', 'Tu as noté « Néon Mélancolie » 4,5 sur 5'],
-  ],
-});
-
-/** Profil vide : ce que voit un compte tout neuf (et ce que remet « reset »). */
+/** Profil vide : sans compte, ou compte tout neuf. */
 const blank = () => ({
   r: {},
-  sr: {},
+  sr: {}, // avis écrits et dates d'écoute, sons et albums : { 's:<son>': { text, date, at } } (at = date de publication)
   l: {},
   f: {},
   q: {},
@@ -53,14 +20,12 @@ const blank = () => ({
   cl: {},
   el: {},
   ned: [],
-  my: {},
-  ev: {},
-  pv: {},
-  rep: {},
-  dp: null,
-  xe: {},
+  my: {}, // explications de l'utilisateur, une par punchline : { 'p:<id>': { id, text } }
+  ev: {}, // votes pour des explications : { <id de l'explication>: true } (voir explList)
+  pv: {}, // votes pour des punchlines proposées par d'autres : { <id>: true } (voir propVotes)
+  rep: {}, // punchlines d'autres personnes signalées par l'utilisateur, masquées pour lui : { <id>: true }
+  xe: {}, // XP déjà gagnés, une fois par action et par cible : { 'rv:<album>': 1 } (voir gain)
   g: [],
-  demoP: false,
   xp: 0,
   sa: { ann: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} },
   val: {},
@@ -70,9 +35,9 @@ const blank = () => ({
 export const initialState = () => ({
   // navigation : v = vue (home, pl, ed, prof, al, tr, ar), tab = onglet du profil, tb = onglet de l'album, ar = artiste affiché
   v: 'home',
-  al: 'al1',
+  al: Object.keys(AL)[0],
   ar: null,
-  tk: 's1',
+  tk: Object.keys(S)[0],
   tab: 'a',
   tb: 't',
   ex: {}, // morceaux dépliés dans la tracklist
@@ -80,26 +45,22 @@ export const initialState = () => ({
   target: null, // id d'une ligne vers laquelle défiler après la navigation
   // filtres
   hf: 'all',
-  ht: 'all',
-  pt: 'all',
   ef: 'all',
   pk: 'all',
   // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil
   ...(typeof window !== 'undefined' ? fromPath(window.location.pathname) : null),
   // données de l'utilisateur
-  ...seed(),
-  ned: [], // edits postés
+  ...blank(), // ned : edits postés
   ann: {}, // demandes d'explication ajoutées par l'utilisateur : { d2: { q } }
   co: {}, // explications de la communauté (publiques) : { d2: [{ id, uid, u: pseudo, text, v: votes des autres }] }, la plus ancienne d'abord
   cv: {}, // votes des autres pour l'explication du catalogue : { a1: 3 }
   pc: [], // punchlines proposées par tous (ordre de contribution) : [{ id, uid, u: pseudo, s, title, artist, line, tag, v, d }]
   ux: {}, // XP des auteurs de ces explications, par pseudo
   me: 'toi',
-  user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = profil de démonstration
+  user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = sans compte
   au: false, // fenêtre de connexion / inscription ouverte
   cc: false, // carte « Profil Collector » ouverte
   rm: null, // fenêtre « Noter / Donner mon avis » d'un son : { s }
-  demoP: true,
   seq: 0,
   // fenêtres ouvertes
   k: null, // tiroir d'annotation : clé de la punchline
@@ -474,7 +435,7 @@ export function reducer(st, a) {
       return n;
     }
     case 'npo':
-      return { ...st, nf: { al: a.al || (st.v === 'al' ? st.al : 'al1'), s: a.s || null } };
+      return { ...st, nf: { al: a.al || (st.v === 'al' ? st.al : Object.keys(AL)[0]), s: a.s || null } };
     case 'npx':
       return { ...st, nf: null };
     // annotation d'une ligne et proposition de punchline (localStorage, voir proposals.js)
@@ -558,7 +519,7 @@ export function reducer(st, a) {
         l: 0,
         d,
         p,
-        t: [al.tg === 'cl' ? 'cl' : 'fr'],
+        t: [isClassic(f.al) ? 'cl' : 'fr'],
         h: h || 'Mon edit sur ' + S[f.s].t,
         fr: 0,
         am: k0 ? getA(st, k0).am : 'neon',
@@ -589,12 +550,6 @@ export function reducer(st, a) {
         };
       return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »', 'Avis publié');
     }
-    case 'reset':
-      // les propositions restent, avec leurs explications
-      return toast(
-        { ...st, ...blank(), my: Object.fromEntries(Object.entries(st.my).filter(([k]) => isPropKey(k))) },
-        'Profil remis à zéro. À toi de jouer.'
-      );
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
       return S[a.s] ? { ...st, rm: { s: a.s } } : st;
     case 'rvx':
@@ -688,13 +643,11 @@ export function reducer(st, a) {
           prop: { ann: a.an, pl: a.pl },
           fx: null,
         };
-      // déconnexion : retour au profil de démonstration et aux propositions gardées dans ce navigateur
+      // déconnexion : retour à un profil vide et aux propositions gardées dans ce navigateur
       return {
         ...st,
-        ...seed(),
+        ...blank(),
         ann: {},
-        ned: [],
-        demoP: true,
         user: null,
         me: 'toi',
         ...loadLocal(),

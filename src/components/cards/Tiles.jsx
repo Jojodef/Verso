@@ -38,7 +38,6 @@ export function AlbumTile({ id, noArtist = false }) {
         </button>
         <CertBadge c={a.certification} />
         {st.f[k] ? <span className="sticker">Favori</span> : null}
-        {a.reel ? <span className="bdg bg-card absolute top-2 left-2">Réel</span> : null}
         <div className="ov">
           <Vin v={st.r[k] || 0} z="1.1rem" k={k} act="rate" />
           <Heart k={k} />

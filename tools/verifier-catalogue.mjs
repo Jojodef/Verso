@@ -79,7 +79,7 @@ for (const [id, liste, auto] of [
   ...Object.entries(FRISE).map(x => [...x, false]),
   ...Object.entries(EVENEMENTS_AUTO).map(x => [...x, true]),
 ]) {
-  if (!slugsReels.has(id)) err(id, 'frise d’un artiste inconnu ou fictif');
+  if (!slugsReels.has(id)) err(id, 'frise d’un artiste inconnu');
   let avant = '';
   liste.forEach((e, i) => {
     const ou = `${id}, événement ${i + 1} « ${e.t} »`;
