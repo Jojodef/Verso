@@ -68,7 +68,7 @@ export function Empty({ title, action, children }) {
   );
 }
 
-/* onde sonore (thème sombre) : barres générées de façon stable à partir de l'identifiant du morceau */
+/* onde sonore : barres générées de façon stable à partir de l'identifiant du morceau */
 function bars(id, n) {
   let h = 0;
   for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;

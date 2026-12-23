@@ -22,7 +22,6 @@
   cursor: pointer;
   container-type: inline-size;
   isolation: isolate;
-  box-shadow: 0 12px 24px -16px var(--shadow);
   transition: transform 0.2s;
 }
 .edc:hover {
@@ -90,7 +89,6 @@
 }
 .edc .du {
   right: 0.55rem;
-  font-variant-numeric: tabular-nums;
 }
 .edc .pl2 {
   position: absolute;
@@ -314,8 +312,8 @@
   gap: 0.4rem;
 }
 .lkb[aria-pressed='true'] {
-  color: var(--or);
-  border-color: var(--or);
+  color: var(--brick-text);
+  border-color: var(--accent-brick);
 }
 
 /* tiroir d’annotation */
@@ -406,7 +404,6 @@
 }
 .rkr .n {
   font: 400 1.9rem/1 var(--fd);
-  color: var(--ot);
 }
 .rkr .q {
   font: 500 1.1rem/1.75 var(--fl);

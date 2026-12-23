@@ -188,14 +188,10 @@
   transform: translateY(-50%);
   border-radius: 50%;
   pointer-events: none;
-  opacity: 0.2;
   background:
     radial-gradient(circle, #14130f 0 3%, #8a5a34 3.2% 14%, #14130f 14.2% 16%, #0000 16.2%),
     conic-gradient(from 210deg, #0000 0 8%, #c47a4459 12%, #0000 18% 50%, #c47a4440 58%, #0000 66%),
     repeating-radial-gradient(circle, #0000 0 3px, #ffffff12 3px 4px), radial-gradient(circle, #24231f, #0c0c0b 100%);
-  box-shadow: inset 0 0 0 2px #ffffff10;
-}
-:root[data-mode='dark'] .hero2::before {
   opacity: 0.85;
   box-shadow:
     inset 0 0 0 2px #ffffff14,
@@ -203,9 +199,6 @@
 }
 @media (max-width: 640px) {
   .hero2::before {
-    opacity: 0.12;
-  }
-  :root[data-mode='dark'] .hero2::before {
     opacity: 0.5;
   }
 }

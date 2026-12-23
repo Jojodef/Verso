@@ -132,15 +132,15 @@
 .oth .du {
   justify-self: end;
   color: var(--mut);
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
 }
 .oth.cur {
   background: color-mix(in srgb, var(--or) 7%, transparent);
-  box-shadow: inset 3px 0 0 var(--or);
+  box-shadow: inset 2px 0 0 var(--accent-amber);
 }
 .oth.cur b {
-  color: var(--tx);
+  color: var(--ot);
 }
 @media (max-width: 479px) {
   .oth > button {

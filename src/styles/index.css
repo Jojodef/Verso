@@ -14,12 +14,9 @@
 @import './artist.css';
 @import './certification.css';
 @import './prestige.css';
-@import './theme-dark.css';
+@import './theme.css';
 @import './glass.css';
 @import './detail.css';
-
-/* `dark:` suit data-mode="dark" (et pas le réglage du système). Préfère quand même les variables. */
-@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
 
 /* Utilitaires Tailwind branchés sur les variables du thème : bg-paper, bg-card, text-tx, text-mut,
    border-line, text-accent, bg-accent, text-accent-tx, bg-brick, font-display, font-ui, font-lyrics, font-mono… */

@@ -1,6 +1,5 @@
 /* Verso · fiches album / EP / single / son : en-tête en verre fumé, statistiques, barre de note, tracklist.
-   Composants : components/DetailParts.jsx. Tout passe par les variables du thème (--tx, --or, --pn, --line) :
-   en sombre, elles valent #E6E1D6 (texte) et #C47A44 (ambre). Chargé après glass.css. */
+   Composants : components/DetailParts.jsx. Tout passe par les variables du thème (--tx, --or, --pn, --line). Chargé après glass.css. */
 
 /* Fluidité : aucun backdrop-filter dans l'en-tête, les statistiques ni « Ta note » (le flou était recalculé à chaque image
    du défilement, plusieurs fois l'un dans l'autre). Le verre fumé vient de fonds semi-opaques, du halo et des filets clairs.
@@ -10,14 +9,11 @@
   will-change: transform;
 }
 /* badges posés sur la pochette de l'en-tête : même verre fumé, sans flou */
-:root:root .dh .cbadge,
-:root:root .dh .sticker {
+.dh .cbadge,
+.dh .sticker {
   background: rgba(24, 25, 24, 0.78);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-}
-:root[data-mode='dark'] .dh {
-  background: rgba(31, 32, 31, 0.85);
 }
 
 /* ───── 1. en-tête (hero) : surface en verre, halo de la pochette, filet ambré en bas ───── */
@@ -33,7 +29,7 @@
   border: 1px solid color-mix(in srgb, var(--tx) 10%, transparent);
   border-bottom-color: color-mix(in srgb, var(--tx) 10%, transparent);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--pn) 92%, transparent);
+  background: rgba(31, 32, 31, 0.85);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tx) 8%, transparent);
 }
 /* halo flouté de la couleur de la pochette (≈ 14 %) */
@@ -79,8 +75,7 @@
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .dh,
-  :root[data-mode='dark'] .dh {
+  .dh {
     background: var(--pn);
   }
 }
@@ -118,11 +113,9 @@
   margin: 0;
 }
 .dst dd b {
-  font-size: 1.45rem;
+  font-size: 0.9em;
+  font-weight: 400;
   line-height: 1.1;
-}
-.dst dd b.big {
-  font-size: 2.1rem;
 }
 @media (min-width: 640px) {
   .dstats {
@@ -143,12 +136,12 @@
   gap: 1rem 2rem;
   margin: -1.2rem 1rem 0;
   padding: 0.9rem 1.2rem;
-  border: 1px solid color-mix(in srgb, var(--tx) 16%, transparent);
+  border: 1px solid rgba(230, 225, 214, 0.14);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--pn) 92%, transparent);
+  background: rgba(39, 40, 39, 0.85);
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--tx) 10%, transparent),
-    0 14px 30px -14px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 30px -14px rgba(0, 0, 0, 0.6);
 }
 .rbar-a {
   margin-left: auto;
@@ -171,19 +164,14 @@
     background-color 0.15s;
 }
 .rbar .ab:hover {
-  border-color: var(--or);
   background: color-mix(in srgb, var(--or) 16%, transparent);
 }
 .rbar .ab:focus-visible {
   outline: 2px solid var(--or);
   outline-offset: 2px;
 }
-.rbar .ab.on {
-  transform: none;
-}
 @media (prefers-reduced-transparency: reduce) {
-  .rbar,
-  :root[data-mode='dark'] .rbar {
+  .rbar {
     background: var(--pn);
   }
 }
@@ -195,28 +183,14 @@
 
 /* ═════ Passe 2 : plus de couleur et de contraste ═════ */
 
-/* verre sombre : mêmes valeurs pour les cartes de stats et la barre « Ta note » */
-:root[data-mode='dark'] .dst,
-:root[data-mode='dark'] .rbar {
+/* cartes de stats : même verre que la barre « Ta note » */
+.dst {
   background: rgba(255, 255, 255, 0.055);
   border-color: rgba(230, 225, 214, 0.14);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-:root[data-mode='dark'] .rbar {
-  background: rgba(39, 40, 39, 0.85);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 14px 30px -14px rgba(0, 0, 0, 0.6);
-}
 
-/* cartes de stats : gros chiffres gras, label discret, pastille de couleur */
-.dst dd b {
-  font-size: 1.7rem;
-  font-weight: 800;
-}
-.dst dd b.big {
-  font-size: 2.3rem;
-}
+/* cartes de stats : label discret, pastille de couleur */
 .dst dt {
   display: flex;
   align-items: center;
@@ -247,9 +221,6 @@
 /* note moyenne : teinte ambre + liseré à gauche */
 .dst.main {
   border-left: 3px solid var(--or);
-  background: color-mix(in srgb, var(--or) 14%, transparent);
-}
-:root[data-mode='dark'] .dst.main {
   background: linear-gradient(90deg, rgba(196, 122, 68, 0.2), rgba(255, 255, 255, 0.055) 70%);
   border-color: rgba(230, 225, 214, 0.14);
   border-left-color: #c47a44;
@@ -267,9 +238,6 @@
   letter-spacing: 0.06em;
   vertical-align: 0.06em;
 }
-:root:not([data-mode='dark']) .ctag {
-  color: color-mix(in srgb, var(--hue) 45%, #1e1c18);
-}
 
 /* éléments interactifs : bordure ambre plus présente et légère élévation au survol */
 .rbar .ab {
@@ -283,16 +251,6 @@
 }
 .rbar .ab:hover {
   transform: translateY(-2px);
-}
-.rbar .ab.on {
-  border-color: transparent;
-  color: var(--ot);
-}
-.rbar .vr.live > [role='button'] {
-  transition: transform 0.15s;
-}
-.rbar .vr.live > [role='button']:hover {
-  transform: translateY(-3px);
 }
 /* ═════ Passe 3 : « Ta note » autonome, tracklist en mini-cartes ═════ */
 
@@ -333,16 +291,17 @@
 .rbar .ab[data-a='q']:hover {
   background: color-mix(in srgb, var(--or) 26%, transparent);
 }
+.rbar .ab:not(.on):hover {
+  border-color: var(--ctl-soft);
+}
 .rbar .ab.on {
-  border: 1.5px solid var(--or);
-  background: color-mix(in srgb, var(--or) 18%, transparent);
+  transform: none;
+  border: 1px solid var(--or);
+  background: color-mix(in srgb, var(--or) 13%, var(--pn));
   color: var(--ot);
 }
-.rbar .ab.on::before {
-  display: none; /* pas de tampon rugueux sur ces boutons : le trait ambre suffit */
-}
 
-/* casque « Écouté » : ambre franc (#C47A44 en sombre), le texte garde l'ambre clair lisible */
+/* casque « Écouté » : ambre franc (#C47A44), le texte garde l'ambre clair lisible */
 .ab.on[data-a='l'] .ic {
   color: var(--or);
 }
@@ -460,7 +419,6 @@
   font-size: 0.72rem;
 }
 .mps .chip.on {
-  border-color: var(--or);
   color: var(--ot);
 }
 
@@ -491,8 +449,8 @@
 }
 
 /* reflets sur le verre : filet clair en haut + ombre ambiante, 15 % de la couleur au maximum */
-:root:root .alb .dst,
-:root:root .alb .rbar {
+.alb .dst,
+.alb .rbar {
   border-top-color: color-mix(in srgb, var(--album-accent) 22%, rgba(230, 225, 214, 0.14));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -502,7 +460,7 @@
     background-color 0.4s ease,
     border-color 0.3s ease;
 }
-:root:root .alb .rbar {
+.alb .rbar {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 10px 18px -12px color-mix(in srgb, var(--album-accent) 15%, transparent),
@@ -511,8 +469,8 @@
 }
 
 /* tracklist : le survol reprend la couleur de la pochette (la piste en cours reste ambre, voir plus bas) */
-:root:root .alb .trk:hover,
-:root:root .alb .trk:focus-within {
+.alb .trk:hover,
+.alb .trk:focus-within {
   border-color: color-mix(in srgb, var(--album-accent) 55%, transparent);
   background: color-mix(in srgb, var(--album-accent) 8%, transparent);
 }
@@ -521,22 +479,18 @@
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
-/* onde et barre de progression : la couleur est rapprochée de celle du texte, pour rester à 3:1 au moins sur le lecteur
-   (un rouge sombre s'y perdait en thème sombre, une teinte pâle en thème clair) */
+/* onde : la couleur est rapprochée de celle du texte, pour rester à 3:1 au moins sur le lecteur */
 .alb .mp {
   --accent-read: color-mix(in srgb, var(--album-accent) 65%, var(--tx));
 }
-/* lecture en cours : halo du bouton Play et onde / barre de progression à la couleur de la pochette */
+/* lecture en cours : halo du bouton Play et onde à la couleur de la pochette */
 .alb .mp.run .mpb {
   box-shadow:
     0 0 0 4px color-mix(in srgb, var(--album-accent) 22%, transparent),
     0 0 18px color-mix(in srgb, var(--album-accent) 50%, transparent);
 }
-:root:root .alb .mp .wf {
+.alb .mp .wf {
   --wa: var(--accent-read);
-}
-.alb .mp .pgb i {
-  background: var(--accent-read);
 }
 .alb .mp {
   transition: border-color 0.3s ease;
@@ -563,13 +517,10 @@
   padding: 0.8rem 1rem;
   border: 1px solid color-mix(in srgb, var(--tx) 12%, transparent);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--tx) 4%, transparent);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
-}
-:root[data-mode='dark'] .trk {
   background: rgba(255, 255, 255, 0.035);
   border-color: rgba(230, 225, 214, 0.1);
 }
@@ -581,7 +532,7 @@
   background-color: color-mix(in srgb, var(--tx) 7%, transparent);
 }
 /* piste en cours : bordure et halo ambre, titre ambre */
-:root:root .trk.cur {
+.trk.cur {
   border-color: var(--or);
   background-color: color-mix(in srgb, var(--or) 9%, transparent);
   box-shadow: 0 0 22px -8px color-mix(in srgb, var(--or) 55%, transparent);
@@ -589,7 +540,7 @@
 .trk.cur .tlk {
   color: var(--ot);
 }
-:root:root .trk.cur .wf {
+.trk.cur .wf {
   --wa: var(--or);
 }
 
@@ -659,19 +610,12 @@
   padding: 0.3rem 0.9rem;
   border: 1px solid color-mix(in srgb, var(--tx) 16%, transparent);
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--tx) 6%, transparent);
   cursor: default;
   transition:
     background-color 0.15s,
     border-color 0.15s;
-}
-:root[data-mode='dark'] .rpill {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(230, 225, 214, 0.14);
-}
-.rpill:hover,
-.rpill:focus-within {
-  border-color: color-mix(in srgb, var(--or) 60%, transparent);
 }
 .rpill .vr {
   --vg: 0.15rem;
@@ -726,10 +670,7 @@
   grid-area: wf;
   display: none;
 }
-:root[data-mode='dark'] .trk > .wfc {
-  display: none;
-}
-:root[data-mode='dark'] .wfr {
+.wfr {
   --wh: 1.3rem;
   gap: 1.5px;
   margin: 0;
@@ -740,7 +681,7 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--mut);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
 }
 .trk > .chev {
   grid-area: cv;
@@ -772,12 +713,12 @@
   }
 }
 @media (min-width: 1100px) {
-  /* la forme d'onde n'existe qu'en sombre : en clair, pas de colonne vide */
-  :root[data-mode='dark'] .trk {
+  /* une colonne de plus pour la forme d'onde */
+  .trk {
     grid-template-columns: 1.6rem 2.3rem minmax(0, 1fr) 4.5rem 10.4rem 8.8rem 2.8rem 1rem;
     grid-template-areas: 'tn pl ti wf rt bd du cv';
   }
-  :root[data-mode='dark'] .trk > .wfc {
+  .trk > .wfc {
     display: block;
   }
 }

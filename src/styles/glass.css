@@ -1,26 +1,16 @@
 /* Verso · verre dépoli fumé, par petites touches : en-tête, recherche du hero, filtres, badges sur pochettes,
-   panneau d'écoute. Chargé en dernier (après theme-dark) ; les pochettes, vinyles et cartes de punchlines restent mats.
+   panneau d'écoute. Chargé en dernier (après theme.css) ; les pochettes, vinyles et cartes de punchlines restent mats.
    Si backdrop-filter n'existe pas, le fond reste assez opaque pour rester lisible. */
 :root {
-  --gl-bg: color-mix(in srgb, var(--pn) 62%, transparent);
   --gl-bg-d: rgba(24, 25, 24, 0.6); /* fumé sombre : badges posés sur une image */
-  --gl-bd: rgba(244, 241, 234, 0.22); /* liseré ivoire */
   --gl-ivory: #f4f1ea;
   --gl-blur: blur(14px) saturate(1.2);
-}
-:root[data-mode='dark'] {
   --gl-bg: rgba(34, 36, 34, 0.55);
-  --gl-bd: rgba(244, 241, 234, 0.1);
+  --gl-bd: rgba(244, 241, 234, 0.1); /* liseré ivoire */
 }
 
 /* 1. en-tête sticky */
-:root:root .hd {
-  background: color-mix(in srgb, var(--paper) 72%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
-  backdrop-filter: blur(16px) saturate(1.15);
-  border-bottom: 1px solid color-mix(in srgb, var(--gl-ivory) 35%, var(--line));
-}
-:root[data-mode='dark'] .hd {
+.hd {
   background: rgba(24, 25, 24, 0.7);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
   backdrop-filter: blur(16px) saturate(1.15);
@@ -28,36 +18,30 @@
 }
 
 /* 2. recherche du hero */
-:root:root .hq input {
-  background: var(--gl-bg);
+.hq input {
   -webkit-backdrop-filter: var(--gl-blur);
   backdrop-filter: var(--gl-blur);
-  border: 1.5px solid color-mix(in srgb, var(--tx) 28%, transparent);
   box-shadow:
     inset 0 1px 0 rgba(244, 241, 234, 0.18),
     0 14px 26px -18px var(--shadow);
-}
-:root[data-mode='dark'] .hq input {
   border: 1px solid var(--gl-bd);
   background: var(--gl-bg);
 }
-:root:root .hq input:focus {
+.hq input:focus {
   border-color: var(--or);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--or) 28%, transparent);
 }
 
 /* 3. filtres en pilules du hero */
-:root:root .chip.big {
+.chip.big {
   background: var(--gl-bg);
   -webkit-backdrop-filter: var(--gl-blur);
   backdrop-filter: var(--gl-blur);
   border: 1px solid color-mix(in srgb, var(--tx) 20%, transparent);
   box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.16);
-}
-:root[data-mode='dark'] .chip.big {
   border-color: var(--gl-bd);
 }
-:root:root .chip.big.on {
+.chip.big.on {
   background: var(--tx);
   border-color: var(--tx);
   box-shadow: none;
@@ -66,10 +50,10 @@
 }
 
 /* 4. badges posés dans les angles des pochettes (favori, réel, single, certifications) */
-:root:root .tlc .bdg,
-:root:root .ar-sg .bdg,
-:root:root .cbadge,
-:root:root .sticker {
+.tlc .bdg,
+.ar-sg .bdg,
+.cbadge,
+.sticker {
   background: var(--gl-bg-d);
   -webkit-backdrop-filter: blur(8px) saturate(1.3);
   backdrop-filter: blur(8px) saturate(1.3);
@@ -79,7 +63,7 @@
   box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.18);
   text-shadow: none;
 }
-:root:root .sticker {
+.sticker {
   top: 0.5rem;
   right: 0.5rem;
   transform: none;
@@ -88,37 +72,34 @@
   font: 700 0.66rem/1.5 var(--f-inter, var(--fu));
   letter-spacing: 0.09em;
 }
-:root:root .sticker::before {
-  display: none;
-}
 /* la teinte de la certification reste lisible sur le verre */
-:root:root .cb-or,
-:root:root .cb-double-or {
+.cb-or,
+.cb-double-or {
   color: #f0d27a;
   border-color: #e8c76588;
 }
-:root:root .cb-platine,
-:root:root .cb-double-platine,
-:root:root .cb-triple-platine {
+.cb-platine,
+.cb-double-platine,
+.cb-triple-platine {
   color: #e6e9ec;
   border-color: #d5d9dd88;
 }
-:root:root .cb-diamant,
-:root:root .cb-double-diamant {
+.cb-diamant,
+.cb-double-diamant {
   color: #cfeaff;
   border-color: #9fd8ff99;
 }
-:root:root .cb-triple-diamant {
+.cb-triple-diamant {
   color: #ffd6f4;
   border-color: #c9a0ff99;
 }
-:root:root .cb-quadruple-diamant {
+.cb-quadruple-diamant {
   color: #ffe2c2;
   border-color: #c47a44;
 }
 
-/* 5. panneau d'écoute : verre fumé sombre dans les deux thèmes (textes éclaircis en conséquence) */
-:root:root .lpn {
+/* 5. panneau d'écoute : verre fumé, textes éclaircis en conséquence */
+.lpn {
   --tx: #e6e1d6;
   --mut: #9a968c;
   --ot: #d99560;
@@ -131,26 +112,26 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :root:root .hd,
-  :root:root .hq input,
-  :root:root .chip.big,
-  :root:root .lpn {
+  .hd,
+  .hq input,
+  .chip.big,
+  .lpn {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  :root:root .hd,
-  :root:root .hq input,
-  :root:root .chip.big {
+  .hd,
+  .hq input,
+  .chip.big {
     background: var(--pn);
   }
-  :root:root .lpn {
+  .lpn {
     background: #181918;
   }
 }
 
 /* flèches de défilement des carrousels : verre fumé bien visible */
-:root:root .vb-car,
-:root:root .rowx-b {
+.vb-car,
+.rowx-b {
   background: rgba(58, 60, 58, 0.55);
   -webkit-backdrop-filter: blur(12px) saturate(1.3);
   backdrop-filter: blur(12px) saturate(1.3);
@@ -160,9 +141,9 @@
     inset 0 1px 0 rgba(230, 225, 214, 0.25),
     0 6px 16px -6px rgba(0, 0, 0, 0.55);
 }
-:root:root .vb-car:hover,
-:root:root .rowx-b:hover,
-:root:root .rowx-b:focus-visible {
+.vb-car:hover,
+.rowx-b:hover,
+.rowx-b:focus-visible {
   border-color: #c47a44;
   background: rgba(70, 62, 54, 0.62);
   color: #e6e1d6;

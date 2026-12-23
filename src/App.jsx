@@ -15,7 +15,6 @@ import SvgDefs from './components/SvgDefs.jsx';
 import { fromPath, toPath, toTitle } from './lib/route.js';
 import { AppProvider, useApp } from './store/AppContext.jsx';
 import { PlayerProvider } from './store/PlayerContext.jsx';
-import { useTheme } from './theme/useTheme.js';
 import Album from './views/Album.jsx';
 import Artist from './views/Artist.jsx';
 import Edits from './views/Edits.jsx';
@@ -111,7 +110,7 @@ function useGlobalKeys(st, dispatch) {
   }, [st.cc, st.rm, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
 }
 
-function Shell({ theme }) {
+function Shell() {
   const { st, dispatch } = useApp();
   useBodyState(st);
   useScrollOnNav(st);
@@ -121,7 +120,7 @@ function Shell({ theme }) {
   return (
     <>
       <SvgDefs />
-      <Header theme={theme} />
+      <Header />
       <main id="app" className="wrap py-6 sm:py-8">
         <View />
       </main>
@@ -139,7 +138,7 @@ function Shell({ theme }) {
       <RateModal />
       <CollectorCard />
       <ListenPanel />
-      {/* grain argentique 35 mm : visible seulement en sombre */}
+      {/* grain argentique 35 mm */}
       <div id="grain" aria-hidden="true" />
       <Toast />
     </>
@@ -147,11 +146,10 @@ function Shell({ theme }) {
 }
 
 export default function App() {
-  const theme = useTheme();
   return (
     <AppProvider>
       <PlayerProvider>
-        <Shell theme={theme} />
+        <Shell />
       </PlayerProvider>
     </AppProvider>
   );

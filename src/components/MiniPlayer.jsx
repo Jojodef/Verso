@@ -84,9 +84,6 @@ export default function MiniPlayer({ a }) {
             }
           }}
         >
-          <span className="pgb">
-            <i />
-          </span>
           <Wf id={cur} n={144} cls="wfp" />
         </span>
         <div className="mpt">

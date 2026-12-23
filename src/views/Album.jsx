@@ -73,17 +73,6 @@ function Tpi({ k, j }) {
   );
 }
 
-/** Barre de progression de la ligne en cours : seule elle se redessine quand la position change (voir useTime). */
-function RowProgress({ cur, d }) {
-  const t = useTime(cur);
-  return (
-    <span className="pgm" style={cur ? { '--p': Math.min(100, (t / d) * 100) + '%' } : undefined}>
-      <span className="pgb">
-        <i />
-      </span>
-    </span>
-  );
-}
 /** Forme d'onde de la ligne (colorée au fil de la lecture quand elle est en cours). */
 function RowWave({ id, cur, d }) {
   const t = useTime(cur);
@@ -156,7 +145,6 @@ function TrackRow({ t, i }) {
             </span>
           </b>
           {sub ? <span className="tsub">{sub}</span> : null}
-          <RowProgress cur={cur} d={p.d || 30} />
           {cur && p.tap ? (
             <span className="tna" role="status">
               Extrait prêt : appuie encore une fois sur lecture

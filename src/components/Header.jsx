@@ -3,7 +3,6 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { rk } from '../store/selectors.js';
 import Search from './Search.jsx';
-import { ModeToggle } from './ThemeControls.jsx';
 import { Avatar } from './ui/Media.jsx';
 
 /* Le profil (avec les favoris) n'est plus un onglet : c'est la bulle d'avatar en haut à droite */
@@ -14,7 +13,7 @@ const NAV = [
 ];
 const navOn = (st, n) => (n === 'home' ? ['home', 'al', 'tr', 'ar'].includes(st.v) : st.v === n);
 
-export default function Header({ theme }) {
+export default function Header() {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const tabs = useRef(null);
@@ -60,9 +59,6 @@ export default function Header({ theme }) {
             {' · ' + rk(st.xp)[1]}
           </span>
         </button>
-        <div className="order-2 flex items-center gap-2 sm:order-3 sm:gap-3 lg:order-4">
-          <ModeToggle mode={theme.mode} onToggle={theme.toggleMode} />
-        </div>
         <button
           className={'pfb order-2 sm:order-3 lg:order-4' + (st.v === 'prof' ? ' on' : '')}
           onClick={() => dispatch({ type: 'auo' })}

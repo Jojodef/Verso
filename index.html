@@ -6,20 +6,12 @@
     <title>Verso, paroles annotées, notes et favoris</title>
     <meta
       name="description"
-      content="Verso : albums et sons à noter avec des vinyles, punchlines annotées, cartes Story, edits, favoris et profil. Thème clair ou sombre."
+      content="Verso : albums et sons à noter avec des vinyles, punchlines annotées, cartes Story, edits, favoris et profil."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- Applique tout de suite le thème enregistré, avant React : pas d’éclair clair avant le sombre. -->
-    <script>
-      (function () {
-        try {
-          var r = document.documentElement,
-            m = localStorage.getItem('verso-mode');
-          if (m === 'dark') r.dataset.mode = 'dark';
-          localStorage.removeItem('verso-paper'); // ancien choix de fond, supprimé
-        } catch (e) {}
-      })();
-    </script>
+    <!-- le navigateur peint tout de suite un fond sombre, avant même les styles -->
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#181918" />
   </head>
   <body>
     <noscript

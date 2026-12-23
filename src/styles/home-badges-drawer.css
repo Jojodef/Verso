@@ -2,7 +2,8 @@
    Ordre de chargement : celui de index.html (la cascade en dépend). */
 
 ::selection {
-  background: color-mix(in srgb, var(--or) 38%, transparent);
+  background: color-mix(in srgb, var(--accent-amber) 45%, transparent);
+  color: var(--text-primary);
 }
 .sr-only {
   position: absolute;
@@ -19,16 +20,16 @@
   align-items: center;
   gap: 0.3rem;
   padding: 0.26rem 0.7rem;
-  border: 1.5px dashed var(--or);
   border-radius: 999px;
   font: 600 0.78rem var(--fu);
-  color: var(--ot);
-  background: var(--pn);
   white-space: nowrap;
+  border: 1px solid var(--accent-brick);
+  background: color-mix(in srgb, var(--accent-brick) 14%, var(--bg-primary));
+  color: var(--brick-text);
 }
 .xpp b {
   font: 400 1.05rem/1 var(--fd);
-  letter-spacing: 0.03em;
+  font-size: 0.85rem;
 }
 .xpp:hover {
   border-style: solid;
@@ -83,9 +84,10 @@ body[data-v='home'].hs .srchw {
   padding: 1.4rem 0 2.2rem;
 }
 .hero2 h1 {
-  font-size: clamp(2.5rem, 7.2vw, 4.7rem);
-  line-height: 1.12;
   text-wrap: balance;
+  font-size: clamp(2.1rem, 6vw, 3.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 .hq {
   position: relative;
@@ -99,15 +101,14 @@ body[data-v='home'].hs .srchw {
   padding: 0 1.4rem 0 3.5rem;
   font-size: clamp(1rem, 2.5vw, 1.35rem);
   border-radius: 999px;
-  border: 2.5px solid var(--tx);
-  background: var(--pn);
   outline: none;
   color: var(--tx);
-  box-shadow: 0 14px 26px -16px var(--shadow);
+  border: 1.5px solid var(--ctl);
+  background: var(--bg-card);
+  box-shadow: none;
 }
 .hq input:focus {
-  border-color: var(--or);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--or) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-amber) 28%, transparent);
 }
 .hq > svg {
   position: absolute;
@@ -199,7 +200,7 @@ body[data-v='home'].hs .srchw {
   background: color-mix(in srgb, var(--tx) 8%, transparent);
 }
 .hrt.on {
-  color: var(--or);
+  color: var(--brick-text);
 }
 
 /* punchlines du jour */
@@ -213,16 +214,13 @@ body[data-v='home'].hs .srchw {
   flex-direction: column;
   text-align: left;
   min-width: 0;
-  background: var(--t-grain2), var(--pn);
-  background-blend-mode: multiply;
   border: 1px solid var(--line);
   border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 10px 22px -14px var(--shadow);
   transition: transform 0.2s;
 }
 .pd:hover {
-  transform: translateY(-3px) rotate(-0.4deg);
+  transform: translateY(-3px);
 }
 .pdi {
   position: relative;
@@ -278,9 +276,6 @@ body[data-v='home'].hs .srchw {
   padding: 0.9rem 0;
   border-top: 1px solid var(--line);
 }
-.dec:hover {
-  background: color-mix(in srgb, var(--tx) 4%, transparent);
-}
 .dec .cv {
   width: 3.4rem;
   flex: none;
@@ -296,45 +291,42 @@ body[data-v='home'].hs .srchw {
   align-items: center;
   gap: 0.25rem;
   padding: 0 0.45rem;
-  border: 1.5px dashed var(--or);
   border-radius: 3px;
-  color: var(--ot);
   font: 600 0.66rem/1.55 var(--fu);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   vertical-align: middle;
   white-space: nowrap;
+  border: 1px solid var(--accent-brick);
+  color: var(--brick-text);
+  background: color-mix(in srgb, var(--accent-brick) 14%, transparent);
 }
 .bdg svg {
   width: 0.85em;
   height: 0.85em;
 }
 .bdg.cert {
-  background: var(--or);
   border: 1.5px solid var(--or);
-  color: var(--on);
 }
 .bt {
   padding: 0.7rem 0.8rem;
-  border: 1.5px dashed var(--or);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--or) 7%, transparent);
+  border: 1px solid var(--accent-brick);
+  background: color-mix(in srgb, var(--accent-brick) 12%, transparent);
 }
 .bt.lk {
-  border-color: var(--line);
-  background: transparent;
   color: var(--mut);
+  border-color: var(--border-subtle);
+  background: transparent;
 }
 .bt.cr2.ok {
-  background: var(--or);
   border: 1.5px solid var(--or);
-  color: var(--on);
 }
 .bar {
   height: 0.7rem;
   border-radius: 99px;
-  background: var(--line);
   overflow: hidden;
+  background: #34372f;
 }
 .bar i {
   display: block;
@@ -412,9 +404,6 @@ body[data-v='home'].hs .srchw {
   background: var(--paper);
   text-align: left;
 }
-.vc:hover {
-  border-color: var(--mut);
-}
 .vct {
   position: relative;
   width: 6.4rem;
@@ -453,21 +442,17 @@ body[data-v='home'].hs .srchw {
   padding: 0.55rem 0.7rem;
   border-radius: 6px;
   border: 1.5px solid var(--line);
-  background: var(--paper);
   color: var(--tx);
   font-size: 0.95rem;
   outline: none;
   resize: vertical;
 }
-.fi:focus {
-  border-color: var(--or);
-}
 .xpl {
   padding: 0.5rem 0.7rem;
-  border: 1.5px dashed var(--or);
   border-radius: 6px;
   font-size: 0.85rem;
-  background: color-mix(in srgb, var(--or) 7%, transparent);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--accent-amber) 8%, transparent);
 }
 .ab[disabled] {
   opacity: 0.7;

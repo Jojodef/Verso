@@ -1,5 +1,5 @@
 /* Verso · src/styles/artist.css   Pages d'artistes : lien d'un nom, en-tête avec pile de pochettes, chiffres, thèmes, frise.
-   Couleurs : uniquement les variables du thème (--pn, --line, --tx, --mut, --or, --ot, --b1…, --u1…), donc clair et sombre suivent. */
+   Couleurs : uniquement les variables du thème (--pn, --line, --tx, --mut, --or, --ot, --b1…, --u1…). */
 
 /* nom d'artiste cliquable, discret : souligné en orange au survol */
 .alk {
@@ -82,13 +82,10 @@
   padding: 0.85rem 1rem;
 }
 .ar-stat b {
-  font: 400 2.2rem/1 var(--fd);
   color: var(--ot);
-}
-/* sombre : la règle des nombres en mono (.num) réduirait ces chiffres, on garde leur taille */
-:root[data-mode='dark'] .ar-stat b {
   font: 700 1.9rem/1 var(--fm);
 }
+/* la règle des nombres en mono (.num) réduirait ces chiffres, on garde leur taille */
 .ar-stat span {
   font-size: 0.8rem;
   color: var(--mut);
@@ -285,6 +282,7 @@
 .hz-y .bdg {
   border-color: var(--k);
   color: var(--kt);
+  background: color-mix(in srgb, var(--k) 14%, transparent);
 }
 .hz-n .hz-d {
   width: 1.5rem;
@@ -359,9 +357,6 @@
 .hz-i.dn .hz-c {
   top: calc(50% + 1.6rem);
 }
-.hz-i.album .hz-c {
-  border-color: color-mix(in srgb, var(--or) 45%, var(--line));
-}
 .hz-y {
   display: flex;
   align-items: center;
@@ -369,7 +364,7 @@
 }
 .hz-y b {
   font-size: 1.6rem;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--ot);
 }
 .hz-t {

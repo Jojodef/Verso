@@ -1,13 +1,9 @@
-/** Définitions SVG partagées : filtre #rg (bord « tampon » irrégulier) et symbole #vn (vinyle, étiquette en var(--lab)). */
+/** Définitions SVG partagées : symbole #vn (vinyle, étiquette en var(--lab)). */
 export default function SvgDefs() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-      <filter id="rg">
-        <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="2" />
-      </filter>
       <symbol id="vn" viewBox="0 0 100 100">
-        <path fill="#17161a" fillRule="evenodd" d="M50 1a49 49 0 1 0 .01 0zM50 47.6a2.4 2.4 0 1 1-.01 0z" />
+        <path fill="#090a09" fillRule="evenodd" d="M50 1a49 49 0 1 0 .01 0zM50 47.6a2.4 2.4 0 1 1-.01 0z" />
         <g fill="none" stroke="#fff" strokeOpacity=".1" strokeWidth=".7">
           <circle cx="50" cy="50" r="44" />
           <circle cx="50" cy="50" r="39" />
