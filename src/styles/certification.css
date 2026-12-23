@@ -59,7 +59,8 @@
     radial-gradient(circle at 35% 30%, #242422, #0b0b0a 72%);
   --cd-label: #5a4a3c;
 }
-.c-or {
+.c-or,
+.c-double-or {
   --cd-bg: conic-gradient(from 20deg, #a97a22, #f0d27a, #9a6e1e, #e8c765, #a97a22, #f4dc8c, #9a6e1e, #e8c765, #a97a22);
   --cd-label: #7a5516;
 }
@@ -67,7 +68,8 @@
   --cd-bg: conic-gradient(from 20deg, #8d9399, #e6e9ec, #7e848a, #d5d9dd, #8d9399, #eef0f2, #7e848a, #d5d9dd, #8d9399);
   --cd-label: #6a7076;
 }
-.c-double-platine {
+.c-double-platine,
+.c-triple-platine {
   --cd-bg: conic-gradient(from 20deg, #8d9399, #e6e9ec, #7e848a, #d5d9dd, #8d9399, #eef0f2, #7e848a, #d5d9dd, #8d9399);
   --cd-label: #6a7076;
   box-shadow:
@@ -141,7 +143,8 @@
   box-shadow: 0 1px 4px #0004;
 }
 .cb-platine,
-.cb-double-platine {
+.cb-double-platine,
+.cb-triple-platine {
   background: #dfe2e5;
 }
 .cb-diamant,

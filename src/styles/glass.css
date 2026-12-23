@@ -92,12 +92,14 @@
   display: none;
 }
 /* la teinte de la certification reste lisible sur le verre */
-:root:root .cb-or {
+:root:root .cb-or,
+:root:root .cb-double-or {
   color: #f0d27a;
   border-color: #e8c76588;
 }
 :root:root .cb-platine,
-:root:root .cb-double-platine {
+:root:root .cb-double-platine,
+:root:root .cb-triple-platine {
   color: #e6e9ec;
   border-color: #d5d9dd88;
 }
