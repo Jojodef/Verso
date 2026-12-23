@@ -1,40 +1,18 @@
 /* Extraits officiels de 30 s : Deezer d'abord (lib/deezer.js), puis l'API publique iTunes Search en secours (aucun fichier
    audio hébergé par Verso). On ne cherche que pour les albums recensés (vrais artistes, `reel`) : un artiste fictif n'a pas
    d'extrait, et chercher son nom risquerait de faire jouer le morceau d'un vrai artiste homonyme sous un faux nom.
-   Mêmes règles pour les deux sources : titre ET artiste identiques (casse, accents et ponctuation ignorés) et, quand les deux
+   Le plus souvent l'identifiant Deezer du titre est connu (data/extraits.js) : on ne demande que l'adresse du moment. Sinon on
+   cherche, avec les mêmes règles pour les deux sources : titre ET artiste identiques (casse, accents et ponctuation ignorés) et, quand les deux
    durées sont connues, durée proche : sinon rien (« Extrait indisponible »). On préfère la version de l'album du catalogue à
    celle d'une compilation. Les adresses renvoyées sont revérifiées (https, domaines Deezer ou Apple) avant d'aller dans une
    balise <audio>. */
+import { EXTRAITS } from '../data/extraits.js';
 import { AL, S } from '../data/index.js';
-import { searchDeezer } from './deezer.js';
-import { nz } from './format.js';
+import { searchDeezer, trackDeezer } from './deezer.js';
+import { bare, closeEnough, credited, secs, spoken } from './match.js';
 
 const API = 'https://itunes.apple.com/search';
 const cache = new Map(); // id du son → { res: Promise<{ url, link, from, until } | null>, until }
-
-/** MusicBrainz écrit « Khéops ∈ à l'horizon », iTunes « Kheops appartient à l'horizon » : on lit le symbole. */
-const spoken = t => String(t).replace(/∈/g, 'appartient');
-/** lettres et chiffres seulement */
-const key = t => nz(spoken(t)).replace(/[^a-z0-9]+/g, '');
-/** Deux écritures d'un même titre : « & » / « et », « Part 3 » / « pt. 3 » (titres seulement, pas les noms d'artistes). */
-const sameWords = t => t.replace(/&/g, ' et ').replace(/\b(?:part|pt)\b\.?(?=\s*\d)/gi, 'partie');
-/** Titre comparable : on ne retire que les invités (« (feat. X) ») et les mentions d'édition sans effet sur le morceau
- *  (« - Remastered 2012 », « (Album Version) »…). Un remix ou une autre version garde sa mention : il ne doit pas
- *  être confondu avec l'original. */
-const NEUTRAL =
-  /\b(feat|ft|featuring|remaster(ed|isé|isée)?|album version|version album|radio edit|explicit|clean|mono|stereo|stéréo)(?![a-zà-ÿ])/i; // pas de \b final : « é » n'est pas une lettre pour \b, « (Remasterisé) » serait raté
-const bare = t =>
-  key(
-    sameWords(String(t))
-      .replace(/\s*[([]([^)\]]*)[)\]]/g, (m, inner) => (NEUTRAL.test(inner) ? '' : m))
-      .replace(/\s+-\s+(.*)$/, (m, tail) => (NEUTRAL.test(tail) ? '' : m))
-  );
-/** les artistes d'un crédit (« A & B », « A, B », « A feat. B ») */
-const credits = t =>
-  String(t)
-    .split(/\s*(?:&|,|\bfeat\.?|\bft\.?|\bx\b|\bet\b)\s*/i)
-    .map(key)
-    .filter(Boolean);
 
 const safe = (u, hosts) => {
   try {
@@ -54,14 +32,6 @@ function override(s) {
 
 /** Le son peut-il avoir un extrait officiel ? Les vrais artistes recensés, ou un son à qui l'on a donné un audioQuery. */
 export const canPreview = id => !!(S[id] && (AL[S[id].al]?.reel || Object.values(override(S[id])).some(Boolean)));
-
-/** « 4:27 » → 267 (secondes) ; 0 si inconnue (les titres sans durée dans MusicBrainz valent « 0:00 »). */
-const secs = d => {
-  const m = /^(\d+):(\d{2})$/.exec(String(d));
-  return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
-};
-/** Écart de durée acceptable : 20 s ou 12 %. Une version live, un remix ou un enregistrement refait s'en écartent presque toujours. */
-const closeEnough = (mine, ms) => !mine || !ms || Math.abs(mine - ms / 1000) <= Math.max(20, mine * 0.12);
 
 /** iTunes, au format commun : { title, artist, album, ms, url, link }. */
 async function itunes(term) {
@@ -103,6 +73,22 @@ async function first(searches, ok, album) {
   return null;
 }
 
+/** Identifiant Deezer d'un son : relevé et vérifié (data/extraits.js), ou contenu dans l'id des sons venus de Deezer. */
+const deezerId = id => EXTRAITS[id] || Number(/^d\d+-(\d+)$/.exec(id)?.[1]) || 0;
+
+/** Titre Deezer brut → extrait. L'adresse est signée et valable un quart d'heure : jamais écrite dans les données. */
+function fromDeezer(x) {
+  const url = safe(x?.preview, ['dzcdn.net']);
+  return url
+    ? {
+        url,
+        link: safe(x.link, ['deezer.com']),
+        from: 'Deezer',
+        until: (Number(/exp=(\d+)/.exec(url)?.[1]) || 0) * 1000,
+      }
+    : null;
+}
+
 async function find(id) {
   const s = S[id],
     a = AL[s.al],
@@ -111,13 +97,22 @@ async function find(id) {
   const wTitle = o.title || s.t,
     wArtist = o.artist || a.ar,
     wAlbum = o.album || a.t;
-  const artist = key(wArtist),
-    title = bare(wTitle),
+  const title = bare(wTitle),
     album = bare(wAlbum),
     len = secs(s.d);
-  const ok = x => x.url && bare(x.title) === title && credits(x.artist).includes(artist) && closeEnough(len, x.ms);
+  const ok = x => x.url && bare(x.title) === title && credited(x.artist, wArtist) && closeEnough(len, x.ms);
 
   let failed = null;
+  // 1) identifiant Deezer déjà vérifié : on demande seulement une adresse fraîche. S'il ne donne plus rien, on cherche.
+  const known = deezerId(id);
+  if (known) {
+    try {
+      const r = fromDeezer(await trackDeezer(known));
+      if (r) return r;
+    } catch {
+      /* titre retiré ou Deezer en panne : la recherche ci-dessous le dira */
+    }
+  }
   try {
     const hit = await first(
       [
@@ -127,14 +122,8 @@ async function find(id) {
       ok,
       album
     );
-    const url = hit && safe(hit.url, ['dzcdn.net']);
-    if (url)
-      return {
-        url,
-        link: safe(hit.link, ['deezer.com']),
-        from: 'Deezer',
-        until: (Number(/exp=(\d+)/.exec(url)?.[1]) || 0) * 1000, // adresse signée, valable un quart d'heure
-      };
+    const r = hit && fromDeezer({ preview: hit.url, link: hit.link });
+    if (r) return r;
   } catch (e) {
     failed = e; // Deezer en panne ou bloqué : iTunes prend le relais
   }

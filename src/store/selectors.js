@@ -120,7 +120,6 @@ export const PK = st => Object.keys(P).filter(k => getA(st, k).e);
 export const PQ = st => Object.keys(P).filter(k => !getA(st, k).e);
 /** filtre « Tout / Vidéo / Écrit » */
 export const tf = (st, k, t) => t === 'all' || (t === 'v') === !!getA(st, k).vid;
-export const arOf = k => AL[S[O[k]].al].ar;
 export const keysOf = (st, m) => Object.keys(st[m]).filter(k => st[m][k]);
 
 /* edits */

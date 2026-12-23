@@ -1,9 +1,8 @@
-/* Connexion / inscription (e-mail + mot de passe) et menu du compte, via Supabase Auth. */
+/* Connexion / inscription (e-mail + mot de passe), via Supabase Auth. Une fois connecté : components/AccountMenu.jsx. */
 import { useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
-import { Avatar } from '../ui/Media.jsx';
 import { Err, Field, FormBox, FormModal } from './forms.jsx';
 
 const MIN_PASSWORD = 8;
@@ -21,41 +20,6 @@ const explain = e => {
   if (m.includes('password')) return 'Mot de passe refusé : choisis-en un plus long ou moins courant.';
   return 'Une erreur est survenue. Réessaie dans un instant.';
 };
-
-function Account() {
-  const { st, dispatch } = useApp();
-  const nav = useNav();
-  const [busy, setBusy] = useState(false);
-  const out = async () => {
-    setBusy(true);
-    await supabase.auth.signOut();
-    dispatch({ type: 'aux' });
-    dispatch({ type: 'toast', m: 'Tu es déconnecté·e' });
-  };
-  return (
-    <FormBox title="Mon compte" onClose={() => dispatch({ type: 'aux' })}>
-      <div className="mt-4 flex items-center gap-3">
-        <Avatar u={st.me} z="3rem" />
-        <div className="min-w-0">
-          <p className="truncate font-semibold">@{st.me}</p>
-          <p className="mut truncate text-sm">{st.user.email}</p>
-        </div>
-      </div>
-      <p className="mut mt-3 text-sm">
-        Tes notes, tes avis, tes favoris, ta liste, tes explications, tes XP et tes punchlines proposées sont
-        enregistrés sur ton compte.
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button className="btn grow justify-center" onClick={() => nav({ v: 'prof', tab: 'a' })}>
-          Voir mon profil
-        </button>
-        <button className="ab" onClick={out} disabled={busy}>
-          Se déconnecter
-        </button>
-      </div>
-    </FormBox>
-  );
-}
 
 function Form() {
   const { dispatch } = useApp();
@@ -205,9 +169,10 @@ function Unavailable() {
 
 export default function AuthModal() {
   const { st } = useApp();
+  const open = st.au && !st.user;
   return (
-    <FormModal id="aum" open={st.au} label="Compte Verso">
-      {st.au ? !supabase ? <Unavailable /> : st.user ? <Account /> : <Form /> : null}
+    <FormModal id="aum" open={open} label="Compte Verso">
+      {open ? supabase ? <Form /> : <Unavailable /> : null}
     </FormModal>
   );
 }

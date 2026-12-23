@@ -1,0 +1,158 @@
+# Extraits Deezer : rapport (généré)
+
+2686 sons sur 2734 ont un extrait Deezer vérifié.
+
+## Sans extrait Deezer (48)
+
+L'app essaie encore Apple Music à la lecture.
+
+- Damso · Batterie Faible · Amnésie (3:34) : titre absent de l’album Deezer `r1fd02a81-43ea4792`
+- Gradur · ShegueyVara 2 · Trap Queen (3:16) : titre absent de l’album Deezer `r37f69b20-11b69338`
+- Gradur · L’Homme au bob · Beef (5:09) : titre absent de l’album Deezer `r9130732b-7bf4fbd4`
+- Gradur · ShegueyVara 2 · Motema (3:12) : titre absent de l’album Deezer `r37f69b20-91fcdc49`
+- Gradur · Zone 59 · Ne reviens pas (remix) (3:13) : titre absent de l’album Deezer `r1da5ded4-d1b5fa2c`
+- IAM · Concept · IAM (4:26) : album absent de Deezer `re02ab2e8-24617828`
+- IAM · Concept · Elle est à moi (3:45) : album absent de Deezer `re02ab2e8-914377ec`
+- IAM · Concept · Il n’y a pas d’autre alternative (4:12) : album absent de Deezer `re02ab2e8-1303fc30`
+- IAM · Concept · We Got the Power (3:53) : album absent de Deezer `re02ab2e8-c3441d18`
+- IAM · Concept · Motherland (4:27) : album absent de Deezer `re02ab2e8-73b76a67`
+- IAM · Concept · Total Kheops (4:47) : album absent de Deezer `re02ab2e8-481ffbde`
+- IAM · Concept · The Real B Side (4:55) : album absent de Deezer `re02ab2e8-1e9d2d1b`
+- IAM · Concept · Red Black Green (4:05) : album absent de Deezer `re02ab2e8-3a250586`
+- IAM · Concept · Soumis à l’État (4:39) : album absent de Deezer `re02ab2e8-97babf6d`
+- IAM · Concept · Vietnam (5:03) : album absent de Deezer `re02ab2e8-0f56b39f`
+- IAM · Concept · I Won’t Stop (4:45) : album absent de Deezer `re02ab2e8-ce167f34`
+- IAM · Concept · Akhenaton (7:09) : album absent de Deezer `re02ab2e8-f7530b23`
+- IAM · Ombre est lumière · Rappel (0:00) : titre absent de l’album Deezer `rfe3bb3f5-9a0eb380`
+- IAM · Saison 5 · Il en faut peu (3:19) : titre absent de l’album Deezer `rd63b80be-f7490e85`
+- La Fouine · Capitale du Crime, Volume 3 · C’est bien de... (3:45) : titre absent de l’album Deezer `r66b35777-7e532cdd`
+- La Fouine · Capitale du Crime, Volume 3 · A la youv (3:33) : titre absent de l’album Deezer `r66b35777-66ffecf9`
+- La Fouine · Capitale du Crime, Volume 3 · On me disait (3:34) : titre absent de l’album Deezer `r66b35777-d5c38d5e`
+- La Fouine · Capitale du Crime, Volume 3 · Rappelle-toi (3:04) : titre absent de l’album Deezer `r66b35777-b08d65ea`
+- La Fouine · Capitale du Crime, Volume 3 · Le Silence (4:06) : titre absent de l’album Deezer `r66b35777-5feb398f`
+- Lunatic · Mauvais Œil · Intro (2:00) : album absent de Deezer `r1d23a921-6136b14d`
+- Lunatic · Mauvais Œil · Pas l’temps pour les regrets (4:41) : album absent de Deezer `r1d23a921-1551a2d5`
+- Lunatic · Mauvais Œil · L’Effort de paix (4:33) : album absent de Deezer `r1d23a921-d8e0fdbb`
+- Lunatic · Mauvais Œil · La Lettre (4:50) : album absent de Deezer `r1d23a921-1fac41e7`
+- Lunatic · Mauvais Œil · Si tu kiffes pas… (4:30) : album absent de Deezer `r1d23a921-7c0adbff`
+- Lunatic · Mauvais Œil · 92 I (5:48) : album absent de Deezer `r1d23a921-e07970c6`
+- Lunatic · Mauvais Œil · HLM 3 (5:19) : album absent de Deezer `r1d23a921-bc50eb98`
+- Lunatic · Mauvais Œil · Le Son qui met la pression (4:20) : album absent de Deezer `r1d23a921-1ee48df4`
+- Lunatic · Mauvais Œil · Avertisseurs (4:31) : album absent de Deezer `r1d23a921-22698415`
+- Lunatic · Mauvais Œil · Mauvais Œil (3:26) : album absent de Deezer `r1d23a921-7f38b8d9`
+- Maes · Pure · 100K (Bonus Track) (4:10) : titre absent de l’album Deezer `rbbf820c7-b9ba75e0`
+- Maes · Pure · Fresh (Bonus Track) (3:35) : titre absent de l’album Deezer `rbbf820c7-36788bca`
+- Maes · Les Derniers Salopards · Radio (Bonus Track) (3:16) : titre absent de l’album Deezer `r763d3499-b592e29c`
+- Mister You · Dans ma grotte · Funk you (3:12) : titre absent de l’album Deezer `r0a623096-b4648f88`
+- Mister You · Le Prince · Pietro Beretta (4:08) : titre absent de l’album Deezer `rda62e0cf-b0053a94`
+- Mister You · Le Prince · Room Service (3:34) : titre absent de l’album Deezer `rda62e0cf-8925ae92`
+- Mister You · Le Prince · Chambre 1408 (4:11) : titre absent de l’album Deezer `rda62e0cf-eefed8b0`
+- Mister You · Le Prince · 11.43 (11:43) : titre absent de l’album Deezer `rda62e0cf-f1189eaf`
+- Mister You · Le Prince · Gracias (0:27) : titre absent de l’album Deezer `rda62e0cf-7ea6c840`
+- Mister You · Le Prince · Charly Mattei (5:28) : titre absent de l’album Deezer `rda62e0cf-9ed93009`
+- Niro · Miraculé · Me revoilà (4:13) : titre absent de l’album Deezer `ra6ccb4c7-51cd11c0`
+- SDM · Liens du 100 · Hier encore (2:02) : titre absent de l’album Deezer `r4d78135b-177de199`
+- WeRenoi · Diamant Noir · BOSS (3:15) : sur Deezer, mais sans extrait `r5551d56d-198bc164`
+- WeRenoi · Diamant Noir · Célébrité (1:54) : titre absent de l’album Deezer `r5551d56d-f0a2040e`
+
+## Titre écrit autrement sur Deezer (48), à relire
+
+- Alonzo · Les Temps modernes · « Guarcia civil » (2:13) → « Guardia Civil » (2:12) https://www.deezer.com/track/5193213
+- Alonzo · Stone · « Stone I » (1:08) → « Stone l » (1:08) https://www.deezer.com/track/827411302
+- Alonzo · Stone · « Stone II » (2:31) → « Stone ll » (2:30) https://www.deezer.com/track/827411342
+- Bigflo & Oli · La Vie de rêve · « Demain » (4:12) → « Demain (Bigflo & Oli X Petit Biscuit) » (4:12) https://www.deezer.com/track/714021822
+- Booba · Ouest Side · « Pittbull » (3:52) → « Pitbull » (3:49) https://www.deezer.com/track/369711491
+- Gradur · ShegueyVara 2 · « Catachanababy » (3:29) → « Catchanababy » (3:29) https://www.deezer.com/track/4053341001
+- Gradur · ShegueyVara 2 · « Bouge ton labou » (2:34) → « Bouge ton lebou » (2:33) https://www.deezer.com/track/4053341011
+- Gradur · L’Homme au bob · « BANG BANG » (3:45) → « BANG BANG (SchweitzerNVRsquaad) » (3:44) https://www.deezer.com/track/2252856627
+- IAM · Saison 5 · « Tu le sais, Part I / Tu le sais, Part II » (4:31) → « Tu le sais part I / tu la sais part II » (4:30) https://www.deezer.com/track/929263
+- Kery James · Réel · « Lettre à mon public » (7:24) → « Lettre à mon public (Longue version) » (7:26) https://www.deezer.com/track/365936071
+- La Fouine · Aller retour · « Intro » (0:58) → « Aller retour (Intro) » (0:58) https://www.deezer.com/track/554583
+- La Fouine · Aller retour · « On s’en bat les c******s » (4:05) → « On s'en bat les c... » (4:05) https://www.deezer.com/track/568084
+- La Fouine · Aller retour · « Quel est mon rôle : outro » (3:52) → « Quel est mon rôle ? » (3:52) https://www.deezer.com/track/554599
+- La Fouine · Mes repères · « Hamdoula moi ça va » (4:34) → « Hamdoulah ça va (feat. Canardo) » (4:34) https://www.deezer.com/track/2905450
+- La Fouine · La Fouine vs Laouni · « Fouiny Juice » (4:15) → « Fouiny Juice (hosted by DJ Battle) » (4:15) https://www.deezer.com/track/9809495
+- La Fouine · La Fouine vs Laouni · « Bafana Bafana remix » (6:08) → « Bafana Bafana Remix (feat. Soprano, Admiral T, Seth Gueko, Nessbeal, Canardo & Cut Killer) (hosted by Cut Killer & DJ Battle) » (6:08) https://www.deezer.com/track/9809496
+- La Fouine · Drôle de parcours · « Panam Boss » (6:51) → « Paname Boss (feat. Sniper, Niro, Youssoupha, Canardo, Fababy & Sultan) » (6:51) https://www.deezer.com/track/64346866
+- La Fouine · CAPITALE DU CRIME RADIO · « Sierra Leon » (2:39) → « Sierra Leone » (2:39) https://www.deezer.com/track/3135513771
+- Maes · Pure · « Outro » (2:32) → « Outro (Maes / Pure) » (2:30) https://www.deezer.com/track/594724792
+- Mister You · Mec de rue · « Ça sort du zoogattaga » (3:37) → « Ça Sort Du Zoogataga » (3:37) https://www.deezer.com/track/2188959877
+- Nekfeu · Feu · « Nique les clones, Part II » (3:44) → « Nique les clones, Pt. II » (3:44) https://www.deezer.com/track/101764797
+- Niro · Rééducation · « Pas d’blahh » (4:51) → « Pas D'Blaah » (4:50) https://www.deezer.com/track/67973977
+- Niska · Charo Life · « Matudi Charo (PSG) » (4:22) → « Matuidi Charo (PSG) » (4:22) https://www.deezer.com/track/108624716
+- Niska · Charo Life · « Ohlolo (Big Money on My Mind) » (3:07) → « Ohlolo » (3:06) https://www.deezer.com/track/108624724
+- Orelsan · Perdu d’avance · « La Peur de l’échec » (5:14) → « Peur De L'échec (feat. Ron Thal) » (5:15) https://www.deezer.com/track/3766769
+- Oxmo Puccino · L’amour est mort · « Mine de cristal » (4:50) → « Mines de cristal (Remasterisé) » (4:50) https://www.deezer.com/track/483173732
+- Oxmo Puccino · Le Cactus de Sibérie · « Laisse‐moi fleurter » (3:07) → « Laisse-moi flirter » (3:07) https://www.deezer.com/track/365911791
+- Oxmo Puccino · Le Cactus de Sibérie · « Parallèles » (3:48) → « Parallèle » (3:48) https://www.deezer.com/track/365911851
+- Oxmo Puccino · Le Cactus de Sibérie · « Warriorz » (5:03) → « Warriorz (Outro) » (5:02) https://www.deezer.com/track/365911861
+- Oxmo Puccino · Lipopette Bar · « Depuis… » (0:44) → « Depuis... (Interlude) [Remasterisé] » (0:44) https://www.deezer.com/track/483173192
+- Oxmo Puccino · Lipopette Bar · « Ceux qui disent… » (0:52) → « Ceux qui disent... (Interlude) [Remasterisé] » (0:51) https://www.deezer.com/track/483173252
+- Rohff · La Fierté des nôtres · « La vie continue » (5:07) → « La vie continue (avec Judy) » (5:06) https://www.deezer.com/track/3093947
+- Rohff · La Fierté des nôtres · « Ça fait plaisir » (4:20) → « Ça fait plaisir (avec Intouchable) » (4:19) https://www.deezer.com/track/3093948
+- Rohff · La Fierté des nôtres · « Dur d’être peace » (3:51) → « Dur d'être peace (avec Janice) » (3:51) https://www.deezer.com/track/3093949
+- Rohff · La Fierté des nôtres · « Pétrole » (4:29) → « Pétrole (avec Kayna Samet) » (4:28) https://www.deezer.com/track/3093951
+- Rohff · La Fierté des nôtres · « Trop d’énergie » (4:08) → « Trop d'énergie (avec Mohamed Lamine) » (4:08) https://www.deezer.com/track/3093952
+- Rohff · La Fierté des nôtres · « Charisme » (4:14) → « Charisme (avec Wallen) » (4:13) https://www.deezer.com/track/3093956
+- Rohff · La Fierté des nôtres · « Le son qui tue » (3:43) → « Le son qui tue (avec Natty) » (3:44) https://www.deezer.com/track/3093957
+- Rohff · La Fierté des nôtres · « Le son de la Hagra » (5:49) → « Le son de la Hagra (avec Expression Direkt) » (5:48) https://www.deezer.com/track/3093958
+- Rohff · La Fierté des nôtres · « Mal aimé » (4:35) → « Mal aimé (avec Kery James) » (4:35) https://www.deezer.com/track/3093959
+- Rohff · La Fierté des nôtres · « Bling bling » (3:56) → « Bling bling (avec Admiral T) » (3:55) https://www.deezer.com/track/3093962
+- Rohff · La Fierté des nôtres · « Fiston » (4:35) → « Fiston (avec J Mi Sissoko) » (4:35) https://www.deezer.com/track/3093966
+- Rohff · La Fierté des nôtres · « Zone internationale » (5:14) → « Zone internationale (avec Roldan G. Rivero) » (5:14) https://www.deezer.com/track/3093969
+- Rohff · La Fierté des nôtres · « Code 187 » (6:13) → « Code 187 (avec K.Mel L'ancien, Alibi Montana & Sefyu) » (6:12) https://www.deezer.com/track/3093972
+- Rohff · Le Code de l’horreur · « Sévères » (3:33) → « Sévère » (3:33) https://www.deezer.com/track/3129186
+- Suprême NTM · Paris sous les bombes · « Popopop !! » (3:58) → « Popopop !! (Freestyle) » (3:58) https://www.deezer.com/track/1037930
+- Vald · XEU · « Rockin Chair » (3:36) → « Rocking Chair » (3:36) https://www.deezer.com/track/4336138972
+- WeRenoi · Diamant Noir · « Clair de Lune » (3:41) → « Claire de Lune » (3:41) https://www.deezer.com/track/3340400191
+
+## Corrigés à la main (48, extraits-corriges.json)
+
+- Alonzo · Règlement de comptes · « Merci » (3:00) → « Merci » (3:59) https://www.deezer.com/track/94070256
+- Alonzo · Avenue de St Antoine · « Oh My God » (3:33) → « Oh My God (Bonus) » (3:33) https://www.deezer.com/track/125089746
+- Alonzo · Stone · « Stone III » (1:50) → « Stone lll » (1:50) https://www.deezer.com/track/827411402
+- Bigflo & Oli · La Cour des grands · « Nous aussi » (4:00) → « Nous aussi » (4:59) https://www.deezer.com/track/101326464
+- Booba · Temps mort · « Sans ratures » (6:41) → « Sans ratures » (4:32) https://www.deezer.com/track/558787812
+- Booba · Ouest Side · « Au fond d’la classe » (3:58) → « Au fond de la classe » (3:53) https://www.deezer.com/track/369711541
+- Booba · Futur · « Futur » (4:33) → « Futur » (3:33) https://www.deezer.com/track/72787752
+- Damso · Ipséité · « Ξ. Une âme pour deux » (3:00) → « Ξ. Une âme pour deux » (4:00) https://www.deezer.com/track/354918101
+- Damso · Lithopédion · « Humain » (3:54) → « Humains (Bonus Track) » (3:54) https://www.deezer.com/track/516941992
+- Djadja & Dinaz · Drôle de mentalité · « Possédé- Djadja et Dinaz » (0:00) → « Possédé » (4:29) https://www.deezer.com/track/797769422
+- Djadja & Dinaz · Drôle de mentalité · « On avance loin » (0:00) → « Loin » (3:02) https://www.deezer.com/track/797769462
+- Djadja & Dinaz · ALPHA · « Pas là (Edition Aube) » (2:27) → « Pas là (Bonus track - édition Aube) » (2:27) https://www.deezer.com/track/2607111282
+- Fonky Family · Art de rue · « Djel & Pone » (1:53) → « Djel & Pone (Instrumental) » (1:52) https://www.deezer.com/track/75212318
+- Fonky Family · Art de rue · « Filles, flics, de$centes » (4:01) → « Filles, Flics, Descentes » (4:08) https://www.deezer.com/track/3668487332
+- IAM · Ombre est lumière · « Le Feu » (4:55) → « Le feu » (4:15) https://www.deezer.com/track/91045633
+- IAM · Ombre est lumière · « Une femme seule » (4:40) → « Une femme seule » (5:17) https://www.deezer.com/track/91045657
+- IAM · Saison 5 · « Une autre brique » (4:29) → « Une autre brique (Edit Version) » (3:51) https://www.deezer.com/track/929261
+- IAM · Saison 5 · « Si tu m’aimais » (5:22) → « Si tu m'aimais (Edit Version) » (5:03) https://www.deezer.com/track/929270
+- IAM · Saison 5 · « Au quartier » (4:57) → « Au quartier (Edit Version) » (4:19) https://www.deezer.com/track/929274
+- IAM · Saison 5 · « United » (3:59) → « United (Edit Version) » (3:44) https://www.deezer.com/track/929275
+- Koba LaD · L’Affranchi · « C’est moi » (2:00) → « C’est moi » (2:59) https://www.deezer.com/track/736945922
+- La Fouine · Bourré au son · « Groupie Love (Manque d’argent part 2) » (3:18) → « Groupie Love » (3:18) https://www.deezer.com/track/569440
+- La Fouine · Mes repères · « Ça fait mal (remix) » (4:36) → « Ca Fait Mal (Remix Album Version) » (4:32) https://www.deezer.com/track/2905457
+- La Fouine · Capitale du Crime, Volume 3 · « T’es mort dans le film » (2:04) → « T'es mort dans l'film » (3:04) https://www.deezer.com/track/3449740211
+- La Fouine · État des lieux · « Pars pas (outro) » (2:25) → « Outro (Pars pas) » (2:25) https://www.deezer.com/track/3285228531
+- Lacrim · R.I.P.R.O, Volume 1 · « Corleone » (6:21) → « Corleone (Remix) » (6:20) https://www.deezer.com/track/101346062
+- Maes · La Vie Continue · « YEEZY » (2:00) → « YEEZY » (3:00) https://www.deezer.com/track/2892578482
+- Mister You · Dans ma grotte · « On ne t’oublie pas » (3:25) → « ON NE T'OUBLIE PAS » (5:25) https://www.deezer.com/track/2930083611
+- Mister You · MDR 2 · « On se rattrape » (2:00) → « On Se Rattrape » (2:58) https://www.deezer.com/track/59541381
+- Mister You · Le grand méchant You · « O.P. (Bonus Track) » (3:09) → « O.P. » (3:09) https://www.deezer.com/track/4426914931
+- Mister You · Hasta la muerte · « Touche pas à mon biff » (2:00) → « Touche pas à mon biff » (3:00) https://www.deezer.com/track/4081672231
+- Nekfeu · Les Étoiles vagabondes · « Όλά καλά » (5:03) → « Óλά Καλά » (5:03) https://www.deezer.com/track/698747452
+- Niro · Rééducation · « Ji3an » (4:35) → « Jihan » (4:35) https://www.deezer.com/track/67973987
+- Niro · Si je me souviens · « Who’s Bad » (3:00) → « Who's Bad » (3:59) https://www.deezer.com/track/111779092
+- Niro · HAYATI (Episode 1 : Du sable et du sang) · « Hania (Épisode 2) » (3:09) → « Hania » (3:08) https://www.deezer.com/track/3437485151
+- Niska · Zifukoro · « Spleingof » (3:00) → « Speingof » (4:00) https://www.deezer.com/track/126024243
+- Oxmo Puccino · Lipopette Bar · « La Roulette russe » (3:00) → « La roulette russe (Remasterisé) » (3:59) https://www.deezer.com/track/483173232
+- Oxmo Puccino · Lipopette Bar · « Nirvana » (9:51) → « Nirvana (Remasterisé) » (7:49) https://www.deezer.com/track/483173272
+- Oxmo Puccino · L’Arme de paix · « Partir 5 minutes » (0:00) → « Partir 5 min » (4:02) https://www.deezer.com/track/1212824812
+- Oxmo Puccino · L’Arme de paix · « Je te connaissais pas » (0:00) → « J'te connaissais pas » (3:54) https://www.deezer.com/track/1212824822
+- PLK · Platinum · « Flamenco » (3:00) → « Flamenco (Bonus Track) » (3:00) https://www.deezer.com/track/472899682
+- Suprême NTM · 1993… J’appuie sur la gâchette · « Prisonnier du passé » (4:06) → « Prisonnier du passé » (2:48) https://www.deezer.com/track/1073652
+- Suprême NTM · 1993… J’appuie sur la gâchette · « C’est clair, Part II » (3:52) → « C'est clair, Pt. 2 » (3:51) https://www.deezer.com/track/1073666
+- Suprême NTM · Paris sous les bombes · « Paris sous les bombes (intro) » (0:42) → « Intro (Paris sous les bombes) » (0:41) https://www.deezer.com/track/1037916
+- Suprême NTM · Suprême NTM · « On est encore là (I) » (3:40) → « On est encore là, Pt. 1 » (3:39) https://www.deezer.com/track/870859
+- Suprême NTM · Suprême NTM · « On est encore là (II) » (3:57) → « On est encore là, Pt. 2 » (3:57) https://www.deezer.com/track/870864
+- TK · Dossier TK · « J’ai fait l’con » (0:00) → « J'ai fais l'con » (4:00) https://www.deezer.com/track/1623333622
+- WeRenoi · Diamant Noir · « 11.04.25 » (2:52) → « 11.04.2025 » (1:53) https://www.deezer.com/track/3340400181

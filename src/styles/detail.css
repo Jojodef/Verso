@@ -822,3 +822,197 @@ button.rpill {
   display: inline-flex;
   color: var(--ot);
 }
+
+/* ═════ Mobile compact (640 px et moins) : en-tête, statistiques et lecteur sans place perdue ═════ */
+@media (max-width: 640px) {
+  .alb .pcrumb {
+    margin-bottom: 0.6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* pochette à gauche, titre et artiste à droite */
+  .dh {
+    align-items: center;
+    gap: 0.75rem 0.8rem;
+    padding: 0.8rem;
+  }
+  .dh-cover {
+    width: 5.75rem; /* 92 px */
+    margin-right: 1.6rem; /* le vinyle dépasse d'environ 28 px */
+  }
+  .dh-body {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .dh-body h1.dp {
+    margin: 0.1rem 0;
+    font-size: 1.35rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .dh-body p {
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  .dh-body p.text-lg {
+    font-size: 1rem;
+  }
+  .dh-cover .cbadge,
+  .dh-cover .sticker {
+    top: 0.25rem;
+    padding: 0.05rem 0.3rem;
+    font-size: 0.55rem;
+  }
+  .dh-cover .cbadge {
+    left: 0.25rem;
+  }
+  .dh-cover .sticker {
+    top: auto;
+    right: 0.25rem;
+    bottom: 0.25rem;
+  }
+
+  /* note moyenne sur une ligne, puis les compteurs en colonnes égales */
+  .dstats {
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-top: 0;
+  }
+  .dst {
+    padding: 0.4rem 0.5rem;
+  }
+  .dst dt {
+    gap: 0.3rem;
+    margin-bottom: 0.1rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .dst .dot {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+  .dst.main {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.7rem;
+  }
+  .dst.main dt {
+    margin: 0;
+  }
+  .dst.main dd {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+  .dst.main .big {
+    font-size: 1.25rem;
+  }
+  .dst.main .text-sm {
+    font-size: 0.7rem;
+  }
+  .dst.main .vd {
+    --z: 1rem !important;
+  }
+
+  /* « Ta note » : même contenu, marges resserrées */
+  .rbar {
+    margin-top: 0.75rem;
+    padding: 0.8rem;
+    gap: 0.75rem;
+  }
+  .alb [role='tablist'] {
+    margin-top: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  /* lecteur : le titre a toute la largeur ; dessous, l'onde (plus courte, moins dense), le temps et les boutons */
+  #mp {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'b t t' 'b w n' 'b a n' 's s s';
+    gap: 0 0.7rem;
+    padding-top: 0.5rem;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  #mp .mpi {
+    display: contents;
+  }
+  #mp .mpb {
+    grid-area: b;
+  }
+  #mp .mpi > :first-child {
+    grid-area: t;
+    min-width: 0;
+  }
+  #mp .pgs {
+    grid-area: w;
+    padding: 0.2rem 0 0.1rem;
+  }
+  #mp div.mpt {
+    grid-area: a;
+    font-size: 0.68rem;
+  }
+  #mp .mpn {
+    grid-area: n;
+  }
+  #mp .mps {
+    grid-area: s;
+  }
+  /* une barre sur six : 24 barres, quelle que soit la largeur */
+  #mp .wfp {
+    --wh: 1.15rem;
+    gap: 3px;
+  }
+  #mp .wfp i {
+    display: none;
+  }
+  #mp .wfp i:nth-child(6n + 1) {
+    display: block;
+  }
+  body[data-v='al'] #app,
+  body[data-v='tr'] #app {
+    padding-top: 0.8rem;
+  }
+  .dh-body .lnk {
+    text-align: left;
+  }
+  .dst:not(.main) dd .text-sm {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .dst:not(.main) dd .lnk {
+    white-space: nowrap;
+  }
+  .rbar-a .flex {
+    gap: 0.45rem;
+  }
+  .rbar .ab {
+    gap: 0.35rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+/* très petit écran : la note tient encore sur sa ligne */
+@media (max-width: 359px) {
+  .dst .dot,
+  .dst.main .text-sm {
+    display: none;
+  }
+  .dst {
+    padding-inline: 0.4rem;
+  }
+  .dst dt {
+    letter-spacing: 0;
+  }
+  .dst:not(.main) dd .text-sm {
+    font-size: 0.66rem;
+  }
+}

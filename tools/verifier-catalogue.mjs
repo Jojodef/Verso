@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { AL, O, P, S } from '../src/data/index.js';
 import { PHOTOS } from '../src/data/photos.js';
+import { EXTRAITS } from '../src/data/extraits.js';
 import { MEDIAS } from '../src/data/medias.js';
 import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from '../src/data/sync-auto.js';
@@ -54,6 +55,10 @@ for (const [id, s] of Object.entries(S)) {
 for (const [id, c] of [...Object.entries(SNEP), ...Object.entries(CERTIFS_AUTO)]) {
   if (!AL[id] && !S[id]) err(id, 'certification d’un identifiant inconnu (certifications.js)');
   if (!Object.hasOwn(CERTIFS, c.certification)) err(id, `certification inconnue (${c.certification})`);
+}
+for (const [id, n] of Object.entries(EXTRAITS)) {
+  if (!S[id]) err(id, 'identifiant Deezer d’un son inconnu (extraits.js) : relance npm run recenser:extraits');
+  if (!Number.isInteger(n) || n <= 0) err(id, `identifiant Deezer invalide (${n})`);
 }
 for (const [id, m] of Object.entries(MEDIAS)) {
   if (!S[id]) err(id, 'médias d’un identifiant inconnu (medias.js)');

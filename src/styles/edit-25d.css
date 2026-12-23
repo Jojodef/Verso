@@ -44,7 +44,43 @@
 .vnote a {
   text-decoration: underline;
 }
-/* avancement du détourage de « Ma photo » */
+/* interrupteur « Détourer la photo » */
+.sw-l {
+  cursor: pointer;
+}
+.sw-l input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2.1rem;
+  height: 1.2rem;
+  border: 1px solid var(--ctl-soft);
+  border-radius: 99px;
+  background: var(--pn);
+  cursor: inherit;
+  transition: background-color 0.15s;
+}
+.sw-l input::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0.15rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--mut);
+  transform: translateY(-50%);
+  transition: left 0.15s;
+}
+.sw-l input:checked {
+  border-color: var(--or);
+  background: var(--or);
+}
+.sw-l input:checked::before {
+  left: 1.05rem;
+  background: var(--on);
+}
+/* avancement du détourage */
 .cutp {
   order: 5;
   flex-basis: 100%;

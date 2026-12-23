@@ -356,7 +356,84 @@
   }
 }
 
-/* page punchlines */
+/* page punchlines : titre et bouton sur une ligne, filtres et raccourcis sur la suivante */
+.plh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.plh h1 {
+  font-size: 2.4rem;
+}
+.plh p {
+  flex: 1 0 100%;
+}
+.plf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin: 1rem 0 1.6rem;
+}
+.plj {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+/* sous-label au-dessus de la liste */
+.plk {
+  color: var(--mut);
+  font: 600 0.72rem/1.4 var(--fu);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sgh h3 {
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+@media (max-width: 640px) {
+  body[data-v='pl'] #app {
+    padding-top: 0.8rem;
+  }
+  .plh {
+    gap: 0.35rem 0.75rem;
+  }
+  .plh h1 {
+    font-size: 1.6rem;
+  }
+  .plh .btn {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  .plh p {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .plf {
+    justify-content: space-between;
+    gap: 0.45rem 0.8rem;
+    margin: 0.6rem 0 0.9rem;
+  }
+  .plf .chip {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+  }
+  .plf > [role='group'] {
+    gap: 0.3rem;
+  }
+  .plj {
+    gap: 0.7rem;
+    font-size: 0.78rem;
+  }
+  .plk {
+    font-size: 0.66rem;
+  }
+  .sgh h3 {
+    font-size: 1.1rem;
+  }
+}
 .pod {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 13.5rem));
@@ -410,6 +487,14 @@
 }
 .sgrp {
   padding: 1.2rem 0 0.4rem;
+}
+@media (max-width: 640px) {
+  .sgrp {
+    padding-top: 0.7rem;
+  }
+  .sgrp + .sgrp {
+    padding-top: 1.4rem;
+  }
 }
 .sgh {
   display: flex;

@@ -14,6 +14,7 @@
     "test:sync": "node --test scripts/sync-frise.test.mjs",
     "recenser": "node tools/recensement/recenser.mjs",
     "recenser:spotify": "node tools/recensement/spotify.mjs",
+    "recenser:extraits": "node tools/recensement/extraits.mjs && prettier --write src/data/extraits.js",
     "recenser:photos": "node tools/recensement/photos.mjs && prettier --write src/data/photos.js",
     "recenser:catalogue": "node tools/recensement/vers-catalogue.mjs && prettier --write src/data/recense.js",
     "recenser:pochettes": "node tools/recensement/vers-catalogue.mjs --pochettes && prettier --write src/data/recense.js"

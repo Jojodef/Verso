@@ -44,12 +44,13 @@ const photoCredit = (g, meta, x, y) => {
 /**
  * Place un sujet détouré, coupé par le bas du cadre, le haut de la tête à `head`. Une épaule tranchée par le bord de la photo ferait
  * une arête au milieu de l'image : le sujet est agrandi (1,6 fois au plus) pour que cette coupe passe sous le cadre, ou collé au bord
- * du côté coupé quand ça ne suffit pas.
+ * du côté coupé quand ça ne suffit pas. Au-delà de 1240 de large, ses deux bords sortent déjà du cadre : l'agrandir encore ne ferait
+ * que couper le visage.
  */
 const ZOOM = 1.6;
 const bust = ({ h, head, ar, left, right, bleed, x }) => {
   const free = h + bleed - head,
-    tall = Math.min(free, 1240 / ar) * Math.min(ZOOM, 1 / Math.max(0.1, Math.min(left, right))),
+    tall = Math.min(free * Math.min(ZOOM, 1 / Math.max(0.1, Math.min(left, right))), 1240 / ar),
     half = (tall * ar) / 2,
     l = left < 1 / ZOOM,
     r = right < 1 / ZOOM;

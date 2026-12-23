@@ -166,6 +166,22 @@ button {
   border-color: var(--or);
   border-bottom-width: 2px;
 }
+/* petit écran : en-tête resserré (logo, recherche, onglets) */
+@media (max-width: 640px) {
+  .hd > .wrap {
+    row-gap: 0.3rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0;
+  }
+  .hd .srch {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+  .hd .tab {
+    padding-top: 0.3rem;
+    padding-bottom: 0.35rem;
+  }
+}
 .btn {
   display: inline-flex;
   align-items: center;

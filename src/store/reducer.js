@@ -81,7 +81,6 @@ export const initialState = () => ({
   // filtres
   hf: 'all',
   ht: 'all',
-  pa: 'all',
   pt: 'all',
   ef: 'all',
   pk: 'all',

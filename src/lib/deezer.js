@@ -10,7 +10,7 @@ addEventListener('message', function (e) {
   function end(m) { delete window[cb]; s.remove(); m.id = id; parent.postMessage(m, '*'); }
   window[cb] = function (r) { end({ json: JSON.stringify(r) }); };
   s.onerror = function () { end({ fail: true }); };
-  s.src = 'https://api.deezer.com/search?limit=25&output=jsonp&callback=' + cb + '&q=' + encodeURIComponent(String(e.data.q));
+  s.src = 'https://api.deezer.com/' + (e.data.t ? 'track/' + Number(e.data.t) + '?' : 'search?limit=25&q=' + encodeURIComponent(String(e.data.q)) + '&') + 'output=jsonp&callback=' + cb;
   document.head.appendChild(s);
 });
 parent.postMessage({ ready: true }, '*');
@@ -35,8 +35,8 @@ function open() {
       waiting.delete(e.data.id);
       try {
         const r = typeof e.data.json === 'string' ? JSON.parse(e.data.json) : null;
-        if (!Array.isArray(r?.data)) throw new Error(r?.error?.message || 'Deezer injoignable'); // quota dépassé, par exemple
-        w[0](r.data);
+        if (!r || r.error) throw new Error(r?.error?.message || 'Deezer injoignable'); // quota dépassé, par exemple
+        w[0](r);
       } catch (err) {
         w[1](err);
       }
@@ -45,12 +45,22 @@ function open() {
   }));
 }
 
-/** Titres trouvés par Deezer (25 au plus), bruts. Rejette si Deezer ne répond pas en 6 s ou refuse. */
-export function searchDeezer(q) {
+/** Une demande à Deezer. Rejette s'il ne répond pas en 6 s ou refuse. */
+function ask(what) {
   const id = ++last;
   return new Promise((ok, ko) => {
     waiting.set(id, [ok, ko]);
     setTimeout(() => waiting.delete(id) && ko(new Error('Deezer ne répond pas')), 6000);
-    open().then(w => w.postMessage({ id, q }, '*')); // origine opaque : pas d'adresse à viser, et rien de privé dans la demande
+    open().then(w => w.postMessage({ id, ...what }, '*')); // origine opaque : pas d'adresse à viser, et rien de privé dans la demande
   });
 }
+
+/** Titres trouvés par Deezer (25 au plus), bruts. */
+export async function searchDeezer(q) {
+  const r = await ask({ q });
+  if (!Array.isArray(r.data)) throw new Error('Deezer injoignable');
+  return r.data;
+}
+
+/** Un titre par son identifiant, brut (`preview` = adresse de l'extrait, signée pour un quart d'heure). */
+export const trackDeezer = t => ask({ t });

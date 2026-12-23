@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { rk } from '../store/selectors.js';
+import AccountMenu from './AccountMenu.jsx';
 import Search from './Search.jsx';
-import { Avatar } from './ui/Media.jsx';
 
 /* Le profil (avec les favoris) n'est plus un onglet : c'est la bulle d'avatar en haut à droite */
 const NAV = [
@@ -14,7 +14,7 @@ const NAV = [
 const navOn = (st, n) => (n === 'home' ? ['home', 'al', 'tr', 'ar'].includes(st.v) : st.v === n);
 
 export default function Header() {
-  const { st, dispatch } = useApp();
+  const { st } = useApp();
   const nav = useNav();
   const tabs = useRef(null);
 
@@ -59,16 +59,7 @@ export default function Header() {
             {' · ' + rk(st.xp)[1]}
           </span>
         </button>
-        <button
-          className={'pfb order-2 sm:order-3 lg:order-4' + (st.v === 'prof' ? ' on' : '')}
-          onClick={() => dispatch({ type: 'auo' })}
-          aria-haspopup="dialog"
-          aria-label={st.user ? 'Mon compte, @' + st.me : 'Se connecter ou créer un compte'}
-          aria-current={st.v === 'prof' ? 'page' : undefined}
-          title={st.user ? '@' + st.me : 'Se connecter'}
-        >
-          <Avatar u={st.me} z="1.9rem" />
-        </button>
+        <AccountMenu />
         <Search key={'search' + st.nav} variant="header" />
         <nav
           ref={tabs}

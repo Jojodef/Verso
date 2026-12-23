@@ -5,6 +5,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { DAS, ENTREES, FORMATS, PALETTES, RYTHMES, VISUELS, daOf, defaultLook } from '../../lib/edit-looks.js';
 import { exportEdit, exportPoster, videoType } from '../../lib/edit25d.js';
 import { AUDIO_ACCEPT, openAudio } from '../../lib/local-audio.js';
+import { useArtistCut, useCutter } from '../../lib/cutout.js';
 import { PHOTO_ACCEPT, useMyPhoto } from '../../lib/my-photo.js';
 import { slug } from '../../lib/slug.js';
 import { sourcesOf, useVisual } from '../../lib/visuals.js';
@@ -157,18 +158,33 @@ function StoryBody({ k }) {
   const [da, setDa] = useState(base.da);
   const mine = visual === 'mine',
     always = da === 'profondeur'; // ce style vit du sujet détouré
-  const { photo, cut, loading: opening, open, remove, retry, warm } = useMyPhoto(m => dispatch({ type: 'toast', m }));
+  const cutter = useCutter();
+  const {
+    photo,
+    cut: myCut,
+    loading: opening,
+    open,
+    remove,
+    retry,
+  } = useMyPhoto(cutter, m => dispatch({ type: 'toast', m }));
   const [wantCut, setWantCut] = useState(false);
-  const cutting = mine && !!photo && (always || wantCut) && (cut.step === 'load' || cut.step === 'work');
   const { pic: found, loading: finding, note } = useVisual(src, visual);
+  // photo d'artiste vraiment affichée (pas la pochette qui la remplace) : elle seule se détoure
+  const artist = visual === 'artist' && found?.url === src.artist?.url ? found : null;
+  const cutOn = wantCut || (mine && always);
+  const artistCut = useArtistCut(cutter, artist, wantCut);
+  const cut = mine ? myCut : artistCut;
+  const cutting = cutOn && !!(mine ? photo : artist) && (cut.step === 'load' || cut.step === 'work');
   const [tone, setTone] = useState(TONE); // contraste de « Ma photo »
   const [raw, setRaw] = useState(false); // couleurs d'origine, sans le traitement du style
   const slow = useDeferredValue(tone); // le curseur reste fluide pendant que les images se refont
   const pic = useMemo(() => {
-    const base = !mine ? found : (always || wantCut) && cut.pic ? cut.pic : photo;
-    if (!mine || !base) return base;
+    const base = cutOn && cut.pic ? cut.pic : mine ? photo : found;
+    if (!base) return base;
+    // artiste détouré : même traitement des tons que « Ma photo », au réglage normal
+    if (!mine) return base.cut ? { ...base, tone: TONE } : base;
     return { ...base, key: base.key + (raw ? ':brut' : ':c' + slow), tone: slow, raw };
-  }, [mine, found, always, wantCut, cut.pic, photo, slow, raw]);
+  }, [mine, found, cutOn, cut.pic, photo, slow, raw]);
   const picLoading = finding || opening || cutting;
   const meta = useMemo(() => ({ ...credits, pic, bare: visual === 'none' }), [credits, pic, visual]);
   const [pal, setPal] = useState(null); // null = la palette du style
@@ -248,7 +264,7 @@ function StoryBody({ k }) {
   const pickVisual = v => {
     setVisual(v);
     if (v !== 'mine') return;
-    warm(); // le détourage se prépare pendant qu'on choisit la photo
+    cutter.warm(); // le détourage se prépare pendant qu'on choisit la photo
     if (!photo) photoFile.current.click();
   };
 
@@ -584,6 +600,51 @@ function StoryBody({ k }) {
               />
               <Words board={base} marks={picked} onChange={setPicked} disabled={lock} />
               <Choice label="Visuel" value={visual} onChange={pickVisual} disabled={lock} options={VISUELS} />
+              {mine || artist ? (
+                <div className="opt" role="group" aria-label="Détourage">
+                  <span />
+                  <div>
+                    <label className="inc sw-l">
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        checked={cutOn}
+                        disabled={lock || (mine && always)}
+                        onChange={e => setWantCut(e.target.checked)}
+                      />
+                      Détourer la photo
+                      {mine && always ? <small className="mut">Toujours, dans ce style</small> : null}
+                    </label>
+                    {cutOn && (mine ? photo : artist) && cut.step !== 'ok' && cut.step !== 'idle' ? (
+                      <div className="cutp" role="status">
+                        {cutting ? (
+                          <>
+                            <span>
+                              {cut.step === 'load'
+                                ? 'Préparation du détourage (une seule fois)…'
+                                : 'Détourage en cours…'}
+                            </span>
+                            <progress
+                              max="100"
+                              value={cut.step === 'load' ? cut.pct : undefined}
+                              aria-label="Détourage"
+                            />
+                          </>
+                        ) : cut.step === 'empty' ? (
+                          'Personne n’a été trouvé sur la photo : elle est montrée entière.'
+                        ) : cut.step === 'fail' ? (
+                          <>
+                            Le détourage n’a pas marché : la photo est montrée entière.{' '}
+                            <button className="lnk" onClick={mine ? retry : artistCut.retry}>
+                              Réessayer
+                            </button>
+                          </>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
               <input
                 ref={photoFile}
                 type="file"
@@ -608,17 +669,6 @@ function StoryBody({ k }) {
                           <Icon n="x" size={14} />
                           Retirer
                         </button>
-                        {always ? null : (
-                          <label className="inc">
-                            <input
-                              type="checkbox"
-                              checked={wantCut}
-                              disabled={lock}
-                              onChange={e => setWantCut(e.target.checked)}
-                            />
-                            Détourer le sujet
-                          </label>
-                        )}
                         {raw ? null : (
                           <label className="deb">
                             Contraste
@@ -658,33 +708,6 @@ function StoryBody({ k }) {
                         <small className="mut self-center">Elle reste sur ton appareil.</small>
                       </>
                     )}
-                    {photo && (always || wantCut) && cut.step !== 'ok' ? (
-                      <div className="cutp" role="status">
-                        {cutting ? (
-                          <>
-                            <span>
-                              {cut.step === 'load'
-                                ? 'Préparation du détourage (une seule fois)…'
-                                : 'Détourage en cours…'}
-                            </span>
-                            <progress
-                              max="100"
-                              value={cut.step === 'load' ? cut.pct : undefined}
-                              aria-label="Détourage"
-                            />
-                          </>
-                        ) : cut.step === 'empty' ? (
-                          'Personne n’a été trouvé sur la photo : elle est montrée entière.'
-                        ) : cut.step === 'fail' ? (
-                          <>
-                            Le détourage n’a pas marché : la photo est montrée entière.{' '}
-                            <button className="lnk" onClick={retry}>
-                              Réessayer
-                            </button>
-                          </>
-                        ) : null}
-                      </div>
-                    ) : null}
                   </div>
                 </div>
               ) : null}
