@@ -111,7 +111,7 @@ function timeline(albums, fiche, reel, moments) {
     });
   }
   // une date incomplète passe avant les dates précises de la même année (ou du même mois) ; à égalité, l'ordre des types
-  const ord = { debut: 0, projet: 1, album: 2, certif: 3, scene: 3, moment: 3 };
+  const ord = { debut: 0, projet: 1, album: 2, sortie: 2, certif: 3, scene: 3, moment: 3 };
   const cle = x => x.date.padEnd(10, '-00');
   return items.sort((a, b) => cle(a).localeCompare(cle(b)) || ord[a.type] - ord[b.type]);
 }

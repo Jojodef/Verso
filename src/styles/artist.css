@@ -321,7 +321,7 @@
   bottom: 0;
   outline: none;
 }
-.hz-i:is(.projet, .debut, .scene, .moment) .hz-n::after {
+.hz-i:is(.projet, .sortie, .debut, .scene, .moment) .hz-n::after {
   content: '';
   width: 0.8rem;
   height: 0.8rem;

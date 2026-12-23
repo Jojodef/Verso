@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "format": "prettier --write .",
     "verifier": "node tools/verifier-catalogue.mjs",
+    "sync:frise": "node scripts/sync-frise.mjs",
+    "test:sync": "node --test scripts/sync-frise.test.mjs",
     "recenser": "node tools/recensement/recenser.mjs",
     "recenser:spotify": "node tools/recensement/spotify.mjs",
     "recenser:photos": "node tools/recensement/photos.mjs && prettier --write src/data/photos.js",

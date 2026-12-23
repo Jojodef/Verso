@@ -1,0 +1,85 @@
+# Chaque lundi matin : nouveautés Deezer et certifications SNEP → pull request à relire (jamais de commit direct sur main).
+# À régler une fois sur GitHub : Settings → Actions → General → « Allow GitHub Actions to create and approve pull requests ».
+name: Synchroniser la frise
+
+on:
+  schedule:
+    - cron: '17 5 * * 1' # lundi 5 h 17 UTC : 6 h 17 à Paris en hiver, 7 h 17 en été
+  workflow_dispatch:
+    inputs:
+      depuis:
+        description: 'Remonter jusqu’au (AAAA-MM-JJ, facultatif : 60 jours par défaut)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-frise
+
+env:
+  BRANCHE: sync-frise/auto
+  BASE: ${{ github.event.repository.default_branch }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # une pull request déjà ouverte est complétée (tes retouches sont gardées), sinon on repart de la branche principale
+      - name: Préparer la branche
+        id: pr
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          numero=$(gh pr list --head "$BRANCHE" --state open --json number --jq '.[0].number // empty')
+          echo "numero=$numero" >> "$GITHUB_OUTPUT"
+          if [ -n "$numero" ]; then
+            git checkout -B "$BRANCHE" "origin/$BRANCHE"
+            git merge --no-edit "origin/$BASE"
+          else
+            git checkout -B "$BRANCHE"
+          fi
+
+      - run: npm ci
+      - run: npm run test:sync
+
+      - name: Chercher les nouveautés
+        env:
+          DEPUIS: ${{ inputs.depuis }}
+        run: npm run sync:frise -- --rapport "$RUNNER_TEMP/rapport.md" ${DEPUIS:+--depuis "$DEPUIS"}
+
+      - run: npm run verifier
+      - run: npm run build
+
+      - name: Ouvrir ou compléter la pull request
+        env:
+          NUMERO: ${{ steps.pr.outputs.numero }}
+        run: |
+          if git diff --quiet -- src/data/sync-auto.js; then
+            echo 'Rien de nouveau : pas de pull request.'
+            exit 0
+          fi
+          git add src/data/sync-auto.js
+          git commit -m "Frise : nouveautés du $(date +%d/%m/%Y)"
+          if [ -n "$NUMERO" ]; then
+            git push origin "$BRANCHE"
+            gh pr comment "$NUMERO" --body-file "$RUNNER_TEMP/rapport.md"
+          else
+            git push --force origin "$BRANCHE"
+            gh pr create --base "$BASE" --head "$BRANCHE" --title 'Frise : nouvelles sorties et certifications' \
+              --body-file "$RUNNER_TEMP/rapport.md" \
+              || { echo "::error::Branche $BRANCHE envoyée, mais GitHub refuse la pull request : autorise-la dans Settings → Actions → General."; exit 1; }
+          fi

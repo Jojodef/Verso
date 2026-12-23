@@ -6,6 +6,7 @@ import { AL, O, P, S } from '../src/data/index.js';
 import { PHOTOS } from '../src/data/photos.js';
 import { MEDIAS } from '../src/data/medias.js';
 import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
+import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from '../src/data/sync-auto.js';
 import { slug } from '../src/lib/slug.js';
 import { SNEP } from '../src/data/certifications.js';
 import { CERTIFS, certOf } from '../src/lib/certif.js';
@@ -42,12 +43,15 @@ for (const [id, a] of Object.entries(AL)) {
 }
 for (const [id, s] of Object.entries(S)) {
   if (!texte(s.t)) err(id, 'titre manquant');
-  if (s.reel && !/^r[0-9a-f]{8}-[0-9a-f]{8}$/.test(id))
-    err(id, 'identifiant instable (attendu : r + album MusicBrainz + - + enregistrement MusicBrainz)');
+  if (s.reel && !(SONS_AUTO[id] ? /^d\d+-\d+$/ : /^r[0-9a-f]{8}-[0-9a-f]{8}$/).test(id))
+    err(
+      id,
+      'identifiant instable (attendu : r + album MusicBrainz + - + enregistrement, ou d + album Deezer + - + piste)'
+    );
   if (!/^\d+:[0-5]\d$/.test(s.d)) err(id, `durée invalide (${s.d})`);
   if (!vus.has(id)) err(id, 'son absent de toute tracklist');
 }
-for (const [id, c] of Object.entries(SNEP)) {
+for (const [id, c] of [...Object.entries(SNEP), ...Object.entries(CERTIFS_AUTO)]) {
   if (!AL[id] && !S[id]) err(id, 'certification d’un identifiant inconnu (certifications.js)');
   if (!Object.hasOwn(CERTIFS, c.certification)) err(id, `certification inconnue (${c.certification})`);
 }
@@ -66,12 +70,15 @@ const dateOk = d => {
   const t = new Date(`${y}-${m}-${j}T00:00:00Z`);
   return !Number.isNaN(+t) && t.toISOString().slice(0, 10) === `${y}-${m}-${j}`;
 };
-for (const [id, liste] of Object.entries(FRISE)) {
-  if (!slugsReels.has(id)) err(id, 'frise d’un artiste inconnu ou fictif (frise-evenements.js)');
+for (const [id, liste, auto] of [
+  ...Object.entries(FRISE).map(x => [...x, false]),
+  ...Object.entries(EVENEMENTS_AUTO).map(x => [...x, true]),
+]) {
+  if (!slugsReels.has(id)) err(id, 'frise d’un artiste inconnu ou fictif');
   let avant = '';
   liste.forEach((e, i) => {
     const ou = `${id}, événement ${i + 1} « ${e.t} »`;
-    if (!Object.hasOwn(EVENEMENTS, e.k)) err(ou, `type inconnu (${e.k})`);
+    if (!Object.hasOwn(EVENEMENTS, e.k) || (e.k === 'sortie' && !auto)) err(ou, `type inconnu (${e.k})`);
     if (!dateOk(e.date)) err(ou, `date invalide (${e.date})`);
     else {
       if (e.date > aujourdhui) err(ou, `date future (${e.date})`);
@@ -89,6 +96,22 @@ for (const id of slugsReels)
   if (!FRISE[id]) err(id, 'artiste absent de frise-evenements.js (liste vide si rien à dire)');
 for (const [id, d] of Object.entries(SORTIES))
   if (!AL[id] || !dateOk(d) || Number(d.slice(0, 4)) !== AL[id].y) err(id, `date de sortie incohérente (${d})`);
+
+// synchronisation : pas de doublon avec le catalogue, ni entre deux passages
+const parTitre = new Map();
+for (const [id, a] of Object.entries(AL)) {
+  if (!a.reel) continue;
+  const cle = slug(a.ar) + '|' + slug(a.t);
+  if (parTitre.has(cle) && (ALBUMS_AUTO[id] || ALBUMS_AUTO[parTitre.get(cle)]))
+    err(id, `« ${a.t} » existe déjà (${parTitre.get(cle)}) : retire l’un des deux`);
+  parTitre.set(cle, id);
+}
+for (const [id, a] of Object.entries(ALBUMS_AUTO))
+  if (!/^d\d+$/.test(id) || !dateOk(a.sortie) || Number(a.sortie.slice(0, 4)) !== a.y || a.sortie > aujourdhui)
+    err(id, `album synchronisé incohérent (${a.sortie})`);
+const cles = Object.values(EVENEMENTS_AUTO).flatMap(l => l.map(e => e.cle));
+for (const c of new Set(cles.filter((c, i) => !c || cles.indexOf(c) !== i)))
+  err(c || '?', 'événement en double ou sans clé (sync-auto.js)');
 
 const artistesReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [a.reel.artiste] : [])));
 for (const [id, p] of Object.entries(PHOTOS)) {

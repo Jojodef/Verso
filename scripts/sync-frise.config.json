@@ -1,0 +1,26 @@
+{
+  "fenetreJours": 60,
+  "singlesDansLaFrise": ["diamant", "double-diamant", "triple-diamant", "quadruple-diamant"],
+  "ignorer": [],
+  "artistes": {
+    "booba": { "deezer": 390, "snep": ["BOOBA"] },
+    "damso": { "deezer": 9197980, "snep": ["DAMSO"] },
+    "fonky-family": { "deezer": 2518, "snep": ["FONKY FAMILY"] },
+    "iam": { "deezer": 48, "snep": ["IAM"] },
+    "jul": { "deezer": 1191615, "snep": ["JUL"] },
+    "kaaris": { "deezer": 388973, "snep": ["KAARIS"] },
+    "kery-james": { "deezer": 5025, "snep": ["KERY JAMES"] },
+    "lacrim": { "deezer": 4087782, "snep": ["LACRIM"] },
+    "lunatic": { "deezer": 3574, "snep": ["LUNATIC"] },
+    "mc-solaar": { "deezer": 63, "snep": ["MC SOLAAR"] },
+    "nekfeu": { "deezer": 1412564, "snep": ["NEKFEU"] },
+    "ninho": { "deezer": 5542343, "snep": ["NINHO"] },
+    "orelsan": { "deezer": 259467, "snep": ["ORELSAN"] },
+    "oxmo-puccino": { "deezer": 7983, "snep": ["OXMO PUCCINO"] },
+    "pnl": { "deezer": 1519461, "snep": ["PNL"] },
+    "rohff": { "deezer": 750, "snep": ["ROHFF"] },
+    "sch": { "deezer": 162665, "snep": ["SCH"] },
+    "supreme-ntm": { "deezer": 752, "snep": ["NTM", "SUPREME NTM"] },
+    "vald": { "deezer": 5175734, "snep": ["VALD"] }
+  }
+}

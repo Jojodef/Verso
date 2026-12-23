@@ -376,11 +376,15 @@ function ReelNote({ a }) {
         Infos issues de{' '}
         <a
           className="lnk"
-          href={'https://musicbrainz.org/release-group/' + a.reel.mbid}
+          href={
+            a.reel.deezer
+              ? 'https://www.deezer.com/album/' + a.reel.deezer
+              : 'https://musicbrainz.org/release-group/' + a.reel.mbid
+          }
           target="_blank"
           rel="noopener noreferrer"
         >
-          MusicBrainz
+          {a.reel.deezer ? 'Deezer' : 'MusicBrainz'}
         </a>
       </p>
       {ar?.bio ? (
@@ -397,7 +401,7 @@ function ReelNote({ a }) {
       ) : null}
       <p className="mut mt-2 text-xs">
         {a.reel.vraiePochette
-          ? 'Pochette : Cover Art Archive.'
+          ? `Pochette : ${a.reel.deezer ? 'Deezer' : 'Cover Art Archive'}.`
           : 'Pochette générée par Verso : la vraie pochette n’est pas affichée (elle peut montrer le visage de l’artiste).'}{' '}
         Pas encore de note, de punchline ni de clip : propose-en une depuis la fiche d’un son.
       </p>
