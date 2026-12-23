@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-23T10:45:52.304Z",
+  "genere_le": "2026-12-23T11:13:15.709Z",
   "artistes": [
     {
       "id": "iam",
@@ -154,6 +154,41 @@
       "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
       "albums": 3,
       "titres": 45
+    },
+    {
+      "id": "maes",
+      "nom": "Maes",
+      "mbid": "74def643-c770-470d-a0b5-21c0fa60069e",
+      "albums": 6,
+      "titres": 94
+    },
+    {
+      "id": "sdm",
+      "nom": "SDM",
+      "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77",
+      "albums": 3,
+      "titres": 46
+    },
+    {
+      "id": "alonzo",
+      "nom": "Alonzo",
+      "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca",
+      "albums": 9,
+      "titres": 161
+    },
+    {
+      "id": "werenoi",
+      "nom": "WeRenoi",
+      "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
+      "albums": 4,
+      "titres": 67
+    },
+    {
+      "id": "la-fouine",
+      "nom": "La Fouine",
+      "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73",
+      "albums": 9,
+      "titres": 167
     }
   ]
 }

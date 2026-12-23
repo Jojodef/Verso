@@ -194,5 +194,67 @@
         "edition": "50630111-724e-4525-bfa2-0f811a2ce0af"
       }
     ]
+  },
+  {
+    "nom": "Maes",
+    "mbid": "74def643-c770-470d-a0b5-21c0fa60069e",
+    "albums": ["Réelle vie 2.0", "Pure", "Les Derniers Salopards", "Réelle vie 3.0", "Omerta", "La Vie Continue"]
+  },
+  {
+    "nom": "Werenoi",
+    "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
+    "albums": [
+      "Telegram",
+      "Carré",
+      "Pyramide",
+      {
+        "titre": "Diamant Noir",
+        "date": "2025-04-11"
+      }
+    ]
+  },
+  {
+    "nom": "La Fouine",
+    "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73",
+    "albums": [
+      "Bourré au son",
+      "Aller retour",
+      "Mes repères",
+      {
+        "titre": "La Fouine vs Laouni",
+        "edition": "91b803d5-2cc2-4fd0-acbf-e07236f903c1"
+      },
+      "Capitale du Crime, Volume 3",
+      "Drôle de parcours",
+      "CAPITALE DU CRIME RADIO",
+      "État des lieux",
+      "Silence Radio"
+    ]
+  },
+  {
+    "nom": "Alonzo",
+    "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca",
+    "albums": [
+      "Les Temps modernes",
+      "Règlement de comptes",
+      "Avenue de St Antoine",
+      "100 %",
+      {
+        "titre": "Stone",
+        "edition": "f315829a-26bc-4a54-b320-c7e48e2a772b"
+      },
+      "Capo Dei Capi Vol. II & III",
+      {
+        "titre": "QUARTIERS NORD",
+        "edition": "f07e9d1d-5f2c-4ba8-ba81-c09ea25ceb33"
+      },
+      "Longue Vie à Nous",
+      "DRAKKAR"
+    ]
+  },
+  {
+    "nom": "SDM",
+    "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77",
+    "albums": ["OCHO", "Liens du 100", "A LA VIE A LA MORT"]
   }
 ]

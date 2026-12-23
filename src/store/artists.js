@@ -45,6 +45,8 @@ export function artistInfo(id) {
       Number(moments.find(m => m.k === 'debut')?.date.slice(0, 4)) ||
       Number(reel?.debut) ||
       AL[albums[0]].y,
+    // année où la carrière s'arrête (événement `fin: true` de la frise, ex. la mort de l'artiste), sinon null
+    fin: Number(moments.find(m => m.fin)?.date.slice(0, 4)) || null,
     genres: reel?.genres?.length
       ? reel.genres
       : [...new Set(albums.flatMap(a => AL[a].gn.split(',').map(g => g.trim())).filter(Boolean))].slice(0, 4),

@@ -9,7 +9,8 @@
  *   npm run recenser -- --refresh             # ignore le cache et réinterroge les API
  *
  * artistes.json : { nom, mbid (conseillé : évite les homonymes), albums: [titres choisis] }.
- * Un album peut s'écrire { titre, edition } : identifiant MusicBrainz de l'édition à prendre quand la plus ancienne a des titres
+ * Un album peut s'écrire { titre, date } : date de sortie vérifiée, quand celle de MusicBrainz est fausse ; ou
+ * { titre, edition } : identifiant MusicBrainz de l'édition à prendre quand la plus ancienne a des titres
  * bonus ou pas de durées. Sans `albums`, on prend les plus
  * anciens. Un titre demandé et absent de MusicBrainz est signalé (`albums_introuvables`), jamais inventé ni remplacé.
  *
@@ -221,9 +222,9 @@ function choisir(tous, titres) {
   const gardes = [],
     manquants = [];
   for (const x of titres) {
-    const { titre: t, edition } = typeof x === 'string' ? { titre: x } : x;
+    const { titre: t, edition, date } = typeof x === 'string' ? { titre: x } : x;
     const g = tous.find(y => cle(y.title) === cle(t));
-    if (g) gardes.push({ ...g, edition });
+    if (g) gardes.push({ ...g, edition, 'first-release-date': date || g['first-release-date'] });
     else manquants.push({ titre: t, proches: tous.map(x => `${x.title} (${annee(x['first-release-date']) || '?'})`) });
   }
   return { gardes, manquants };

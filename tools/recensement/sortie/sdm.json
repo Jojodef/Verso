@@ -1,0 +1,451 @@
+{
+  "id": "sdm",
+  "nom": "SDM",
+  "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1995-11-28",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "SDM né le 28 novembre 1995 à Meudon (Hauts-de-Seine), est un rappeur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/SDM_(rappeur)",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "OCHO",
+      "mbid": "4fab497a-e13b-409a-8294-d2e554e05d41",
+      "type": "Album",
+      "date": "2021-04-09",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "7c9a8b05-e931-488e-ab71-2a4dc401e59f",
+        "date": "2021-04-09",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2021-04-09",
+          "pays": null,
+          "titres": 16
+        },
+        {
+          "date": "2021-12-09",
+          "pays": "XW",
+          "titres": 26,
+          "precision": "Deluxe"
+        },
+        {
+          "date": "2021-12-10",
+          "pays": "FR",
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4fab497a-e13b-409a-8294-d2e554e05d41/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4fab497a-e13b-409a-8294-d2e554e05d41/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "5218fbbb-74aa-434e-ae27-d9268fa8103c"
+        },
+        {
+          "n": 2,
+          "titre": "Yakalelo",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "8df694b5-cb38-4c24-89f5-28fa9808eb82"
+        },
+        {
+          "n": 3,
+          "titre": "Rihanna",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "6447d3a1-6c24-466e-a875-c2b50e3ce74f"
+        },
+        {
+          "n": 4,
+          "titre": "Le bruit des applaudissements",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "281693ec-aacb-4880-a94c-92fad2e85025"
+        },
+        {
+          "n": 5,
+          "titre": "Cello",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "ab863d77-d11d-47d1-b1ea-33e44eef8953"
+        },
+        {
+          "n": 6,
+          "titre": "Van Damme",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "abe54950-3245-4774-a752-ef9d46e91444"
+        },
+        {
+          "n": 7,
+          "titre": "Appelez les pim-pom",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "d7e9ad1d-70d1-42c4-a656-8ab984e04e16"
+        },
+        {
+          "n": 8,
+          "titre": "Daddy",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "dad8791b-7842-499e-aa11-d2f564086721"
+        },
+        {
+          "n": 9,
+          "titre": "La vie de rêve",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "65bb813c-a04c-422f-a56d-b03d2a369c5f"
+        },
+        {
+          "n": 10,
+          "titre": "Rentrer",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "0303afec-ede9-4507-af4b-d6b228fd4da9"
+        },
+        {
+          "n": 11,
+          "titre": "Keur nwar",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "db659d8f-23fa-40ec-ba75-e579f341c126"
+        },
+        {
+          "n": 12,
+          "titre": "Droit de véto",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "743d2378-7371-47e9-a526-08ee74238450"
+        },
+        {
+          "n": 13,
+          "titre": "Love",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "6d7bdba4-176c-49e8-bd2a-b88639fa49cf"
+        },
+        {
+          "n": 14,
+          "titre": "Game Over",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "47cb40db-9300-46af-bc00-fdc8e353b54b"
+        },
+        {
+          "n": 15,
+          "titre": "Compte sur moi",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "8f72c577-4184-4051-99b6-cbfaf84f0d10"
+        },
+        {
+          "n": 16,
+          "titre": "100-Ocho",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "3b8ded84-a888-4b39-aadd-fbdf02c6e287"
+        }
+      ]
+    },
+    {
+      "titre": "Liens du 100",
+      "mbid": "4d78135b-3542-4f67-af8f-6538d34489db",
+      "type": "Album",
+      "date": "2022-12-02",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "bfd0ac0e-a331-43e0-abfa-608c1bfaba5f",
+        "date": "2022-12-02",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-12-02",
+          "pays": "XW",
+          "titres": 16
+        },
+        {
+          "date": "2022-12-09",
+          "pays": null,
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4d78135b-3542-4f67-af8f-6538d34489db/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4d78135b-3542-4f67-af8f-6538d34489db/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Hier encore",
+          "duree": "2:02",
+          "duree_ms": 122000,
+          "mbid": "177de199-1c74-49cb-bc2e-edd5960e2e49"
+        },
+        {
+          "n": 2,
+          "titre": "Mr. Ocho",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "mbid": "e7b8d34d-1683-4209-9735-fa61b62db5ea"
+        },
+        {
+          "n": 3,
+          "titre": "Bolide allemand",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "a5e0bd7c-72f2-4b88-92ad-8b99e56f708d"
+        },
+        {
+          "n": 4,
+          "titre": "Ragnar",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "0d8fcf0c-b355-4a86-b5d4-b30fa0b65ede"
+        },
+        {
+          "n": 5,
+          "titre": "Nwar sur Nwar",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "9bfe0f95-7b31-471a-8793-69c87421ede3"
+        },
+        {
+          "n": 6,
+          "titre": "Si tu savais",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "1ca33eb6-8fda-4c62-86be-3767126d5767"
+        },
+        {
+          "n": 7,
+          "titre": "Cette année-là",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "f5902c14-dd3c-4d86-960b-b214e755a90b"
+        },
+        {
+          "n": 8,
+          "titre": "Fame",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "ada4b917-d07d-4c3f-a677-bdc419768a8d"
+        },
+        {
+          "n": 9,
+          "titre": "Dans le club",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "f90228c5-230c-4cb8-8991-d89ce4423bb2"
+        },
+        {
+          "n": 10,
+          "titre": "Jacque*** Bag",
+          "duree": "1:51",
+          "duree_ms": 111000,
+          "mbid": "0b207b96-9475-4d86-8c1c-08e78267c9ab"
+        },
+        {
+          "n": 11,
+          "titre": "Franklin Saint",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "mbid": "34e04c78-6347-47d9-8a63-00aa8504dc0c"
+        },
+        {
+          "n": 12,
+          "titre": "2sang43",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "b144761a-f37c-410e-ac0e-471c16d0b53d"
+        },
+        {
+          "n": 13,
+          "titre": "Redescends",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "fe18de03-a8b9-4810-970e-05fef7a7c2d0"
+        },
+        {
+          "n": 14,
+          "titre": "File de gauche",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "bbaa96ed-ba9a-4859-a361-8a2bfa3a602a"
+        },
+        {
+          "n": 15,
+          "titre": "Le temps",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "121baf3c-e6d9-4d97-9f47-3468e8cd6e4c"
+        },
+        {
+          "n": 16,
+          "titre": "Sang40",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "8e51a364-a227-4bf7-9cee-f24f83a3807e"
+        }
+      ]
+    },
+    {
+      "titre": "A LA VIE A LA MORT",
+      "mbid": "901888b7-d739-4c52-b3ee-c453ac83d882",
+      "type": "Album",
+      "date": "2024-09-27",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "2f5ae499-0af5-4e9d-ba11-6042ecca0066",
+        "date": "2024-09-27",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-09-27",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2024-09-27",
+          "pays": "FR",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/901888b7-d739-4c52-b3ee-c453ac83d882/front-250",
+        "url_500": "https://coverartarchive.org/release-group/901888b7-d739-4c52-b3ee-c453ac83d882/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "DRAGO MALEFOY",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "3b75ee74-1e69-4212-8878-49ef96af661f"
+        },
+        {
+          "n": 2,
+          "titre": "PLUS RIEN",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "6a0312ce-7018-4858-b8e3-76516f781527"
+        },
+        {
+          "n": 3,
+          "titre": "METALLICA",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "b6df1854-ee8a-46f7-952b-e01c3d15a183"
+        },
+        {
+          "n": 4,
+          "titre": "POUR ELLE",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "f0c5c642-5bcf-4d9f-a6cc-aad6f3c99629"
+        },
+        {
+          "n": 5,
+          "titre": "JEUX D’ÉCHECS",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "1adfc4c8-294e-46df-841c-80a43925ecea"
+        },
+        {
+          "n": 6,
+          "titre": "CARTIER SANTOS",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "1b386c60-336e-473b-b8fe-fbc64d6dd7eb"
+        },
+        {
+          "n": 7,
+          "titre": "ALVALM",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "80a6774f-6266-4649-8ec2-100629f40591"
+        },
+        {
+          "n": 8,
+          "titre": "TOKA",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "f0fc7286-f476-4c62-98ef-ad8b55a644e5"
+        },
+        {
+          "n": 9,
+          "titre": "MERCI",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "91352bcd-0eab-4434-b621-786b608cf845"
+        },
+        {
+          "n": 10,
+          "titre": "AFFRANCHIS",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "69bdf8e8-882f-48f1-8f51-16cdfbe188b5"
+        },
+        {
+          "n": 11,
+          "titre": "MAINTENANT ÇA VA",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "e34121ee-edf4-411c-83f5-a3a74ede1d82"
+        },
+        {
+          "n": 12,
+          "titre": "J’Y PENSE",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "8ca92c23-0966-4c6c-8ff8-fc4a741e9bc0"
+        },
+        {
+          "n": 13,
+          "titre": "SEQUOIA",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "db5cc2aa-2f3a-40da-9ff6-c6ca563143a0"
+        },
+        {
+          "n": 14,
+          "titre": "DANS LA TÊTE DES GENS",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "963efdd2-961a-4dcf-a37b-7f35ab37c6fb"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 4,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T11:08:38.605Z"
+}

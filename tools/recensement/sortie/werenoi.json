@@ -1,0 +1,633 @@
+{
+  "id": "werenoi",
+  "nom": "WeRenoi",
+  "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1994-01-30",
+  "fin": "2025-05-17",
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Werenoi, nom d’artiste de Jérémy Bana Owona, né le 30 janvier 1994 à Melun (Seine-et-Marne) et mort le 17 mai 2025 à l’âge de 31 ans dans le 13e arrondissement de Paris, est un rappeur et chanteur français originaire de Montreuil en Seine-Saint-Denis.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Werenoi",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Telegram",
+      "mbid": "ac0f7656-4888-470d-b0c0-33a2fa3dfbb9",
+      "type": "EP",
+      "date": "2022-10-28",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "1accc8d0-cdf3-43f4-bf00-6f0bce433242",
+        "date": "2022-10-28",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-10-28",
+          "pays": "XW",
+          "titres": 14
+        },
+        {
+          "date": "2022-10-28",
+          "pays": "XW",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ac0f7656-4888-470d-b0c0-33a2fa3dfbb9/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ac0f7656-4888-470d-b0c0-33a2fa3dfbb9/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Vulgaire",
+          "duree": "1:22",
+          "duree_ms": 82000,
+          "mbid": "f79d8f67-674e-4be5-9325-659fcba6bd13"
+        },
+        {
+          "n": 2,
+          "titre": "Jamal",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "6ae80c3b-b8da-4547-afe2-c4baf829753b"
+        },
+        {
+          "n": 3,
+          "titre": "Crédibilité",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "283f68cf-af1c-4c46-b010-8b4487220d62"
+        },
+        {
+          "n": 4,
+          "titre": "Balmain",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "5f3db781-6e87-4c0b-b126-2d5211798ef5"
+        },
+        {
+          "n": 5,
+          "titre": "Le sas",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "a94cbaad-9462-44b6-86c9-a1e81753ae3f"
+        },
+        {
+          "n": 6,
+          "titre": "7 vie la",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "0c79ba19-1c60-496e-b059-998e14e17944"
+        },
+        {
+          "n": 7,
+          "titre": "Ndrangheta",
+          "duree": "1:53",
+          "duree_ms": 113000,
+          "mbid": "9cf7c6e9-aa5a-44a4-8cab-1a1ea003be71"
+        },
+        {
+          "n": 8,
+          "titre": "Sale histoire",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "58ccff93-7776-44fd-99ef-a6bb2b3fe558"
+        },
+        {
+          "n": 9,
+          "titre": "Déjà vu",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "4bc018bd-be5c-452c-86de-3c59f4f1d9b5"
+        },
+        {
+          "n": 10,
+          "titre": "Solitaire",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "b0828909-52b8-49f0-9fce-ce3c65cb7e52"
+        },
+        {
+          "n": 11,
+          "titre": "Selfie",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "c81c7539-0d2f-4d6c-a32c-8ad4478b1e97"
+        },
+        {
+          "n": 12,
+          "titre": "Ordinateur",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "0323c83f-0ed5-45ca-accf-dde74eaf621e"
+        },
+        {
+          "n": 13,
+          "titre": "All eyes on me",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "6d48089e-6053-4f3a-be28-1990fa312d3e"
+        },
+        {
+          "n": 14,
+          "titre": "3 singes",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "f651e405-98d8-4f40-ac86-577ad5c3eef5"
+        }
+      ]
+    },
+    {
+      "titre": "Carré",
+      "mbid": "0833b640-d37c-4bf3-be8d-758b753e7829",
+      "type": "Album",
+      "date": "2023-03-09",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "1042469d-d194-41e1-bd29-0907d654f040",
+        "date": "2023-03-09",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-03-09",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2023-03-10",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2023-03-10",
+          "pays": "XW",
+          "titres": 19
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0833b640-d37c-4bf3-be8d-758b753e7829/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0833b640-d37c-4bf3-be8d-758b753e7829/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro Rolex",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "fea1a80d-3bbe-4e08-adec-bad1e449ba40"
+        },
+        {
+          "n": 2,
+          "titre": "Maison hantée",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "9bda6b06-d2ba-4d19-92e0-e8940a2670c0"
+        },
+        {
+          "n": 3,
+          "titre": "Ciao",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "c9f87971-c132-4960-9373-40f59c8bc815"
+        },
+        {
+          "n": 4,
+          "titre": "Figaro",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "9bea71d4-2367-4e6a-b8f2-11fdde1485f4"
+        },
+        {
+          "n": 5,
+          "titre": "Grisaille",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "c39286e5-2d18-4b60-ab13-dc5552c89ddc"
+        },
+        {
+          "n": 6,
+          "titre": "Laboratoire",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "b5f3ec92-cb82-4526-84fb-3bd5b78c3d9c"
+        },
+        {
+          "n": 7,
+          "titre": "Tout seul",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "803ea544-057d-4f81-8714-433e1e564387"
+        },
+        {
+          "n": 8,
+          "titre": "L’ancien",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "25ac0fb3-9f25-4879-b4c5-1ff6b3697ed7"
+        },
+        {
+          "n": 9,
+          "titre": "Vroum Vroum",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "c9257871-cc07-45c8-a438-dcb220f49b34"
+        },
+        {
+          "n": 10,
+          "titre": "Satan 2",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "538c4ba8-adbc-4000-b2ee-e519757c74bd"
+        },
+        {
+          "n": 11,
+          "titre": "Nos labels c’est du papel",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "6a66e967-9d28-4e03-bfd3-776d872ecf15"
+        },
+        {
+          "n": 12,
+          "titre": "Boussole",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "a70a1207-5a6d-43db-aecc-6f82dc27403d"
+        },
+        {
+          "n": 13,
+          "titre": "Escorte",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "753d4aeb-4269-49f4-b847-e7e12203fd13"
+        },
+        {
+          "n": 14,
+          "titre": "Salaire",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "6a72dd0a-242a-4554-af32-a19e4e6ed587"
+        },
+        {
+          "n": 15,
+          "titre": "Rude Boy",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "7b7e6ae0-02a0-41ee-98cb-3bc712aa6d4c"
+        },
+        {
+          "n": 16,
+          "titre": "Chemin d’or",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "220605f8-f223-4342-bbaa-14a075e55609"
+        },
+        {
+          "n": 17,
+          "titre": "10.03.2023",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "0032b706-0ca1-4099-8b13-e34e15c7c03a"
+        },
+        {
+          "n": 18,
+          "titre": "Millionnaire",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "542598de-ec7b-4914-9e1e-866eef9378b4"
+        }
+      ]
+    },
+    {
+      "titre": "Pyramide",
+      "mbid": "2ce43dc0-e14e-4b4e-b346-80c038fe03f1",
+      "type": "Album",
+      "date": "2024-02-16",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "30e06f40-f129-466c-a62f-f06defb51870",
+        "date": "2024-02-16",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-02-16",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2024-02-16",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2ce43dc0-e14e-4b4e-b346-80c038fe03f1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2ce43dc0-e14e-4b4e-b346-80c038fe03f1/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro Morphée",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "3c4ab615-4e38-486b-8f5e-4352495b1436"
+        },
+        {
+          "n": 2,
+          "titre": "Téléphérique",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "f6aed02b-527c-4d70-9e22-f526beb8db14"
+        },
+        {
+          "n": 3,
+          "titre": "Pyramide",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "bcfbb61d-9546-406d-ad9a-2db812f9f915"
+        },
+        {
+          "n": 4,
+          "titre": "Animal",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "698df239-6e30-44ac-b946-342769b5d6c5"
+        },
+        {
+          "n": 5,
+          "titre": "Dans un verre",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "0bcae442-1ca9-4710-bb4c-f1093ad7fbdc"
+        },
+        {
+          "n": 6,
+          "titre": "Location",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "mbid": "0d3d1c25-dd47-41d7-9455-30f96767fcb6"
+        },
+        {
+          "n": 7,
+          "titre": "Témoin",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "01b2817d-a26c-4ce5-8e19-a99fafb6519d"
+        },
+        {
+          "n": 8,
+          "titre": "Chaleur",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "86922583-5317-43f2-8278-a2fddb34eb84"
+        },
+        {
+          "n": 9,
+          "titre": "Je suis en moto",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "e95b937e-c405-4057-bd95-e8e231df8b0d"
+        },
+        {
+          "n": 10,
+          "titre": "Maudit",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "d9c77f4d-60af-450e-937b-942ecd2e623b"
+        },
+        {
+          "n": 11,
+          "titre": "FBI",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "ad24597f-ff2e-4a06-a82e-e9079d812393"
+        },
+        {
+          "n": 12,
+          "titre": "Casse bélier",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "74ab7fd8-82e1-4d8b-8a14-70bb705e49be"
+        },
+        {
+          "n": 13,
+          "titre": "Picasso",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "20c73678-2469-4a24-a13e-3247a03ffa73"
+        },
+        {
+          "n": 14,
+          "titre": "La vie de star",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "473e1adc-74fc-4ec5-9170-8826640de609"
+        },
+        {
+          "n": 15,
+          "titre": "Faf",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "mbid": "a43e623f-f08c-42b4-9f3b-19ca2ee8dec1"
+        },
+        {
+          "n": 16,
+          "titre": "16.02.2024",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "2f387faf-9d2b-4a01-9873-b8d171dd77fd"
+        },
+        {
+          "n": 17,
+          "titre": "Chemin de diamant",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "d7b5b9bc-1917-484c-a7c6-fb5fa3c17166"
+        },
+        {
+          "n": 18,
+          "titre": "Pétunias",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "7c1ea759-990a-4b46-8f64-7090ae7d3935"
+        }
+      ]
+    },
+    {
+      "titre": "Diamant Noir",
+      "mbid": "5551d56d-8762-4dc9-8b0a-7098751a0e4e",
+      "type": "Album",
+      "date": "2025-04-11",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "dbc51f07-6404-447b-b205-9105c687f036",
+        "date": "2024",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2025-04-11",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2025-04-11",
+          "pays": "XW",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5551d56d-8762-4dc9-8b0a-7098751a0e4e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5551d56d-8762-4dc9-8b0a-7098751a0e4e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Poney",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "ce0b765f-b493-49a7-83f9-a30259310431"
+        },
+        {
+          "n": 2,
+          "titre": "Dispense",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "18718f97-7960-49c0-ae8e-3f98ad39dcdb"
+        },
+        {
+          "n": 3,
+          "titre": "First",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "52cb2a5b-6b52-483e-aa4b-1db05d2ea310"
+        },
+        {
+          "n": 4,
+          "titre": "Triple V",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "8f00e5d0-cb07-4fd8-ba08-814cf4caac27"
+        },
+        {
+          "n": 5,
+          "titre": "Riri",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "4e12709c-d7d0-4fc5-b03d-f9caf91987f5"
+        },
+        {
+          "n": 6,
+          "titre": "BOSS",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "198bc164-5f2c-4972-a323-3ac907eb5951"
+        },
+        {
+          "n": 7,
+          "titre": "Embouteillé",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "c7e220e9-829d-4956-beb6-44b9e1da51a7"
+        },
+        {
+          "n": 8,
+          "titre": "Jalouse",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "bcbbdf62-3349-4fcd-9b14-9d949fc811dd"
+        },
+        {
+          "n": 9,
+          "titre": "Colisée",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "bc03d08d-afbd-4d70-bf4e-201d036042f4"
+        },
+        {
+          "n": 10,
+          "titre": "Diamant Noir",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "e7589bdf-9eb7-4ad6-9600-6a08958d122c"
+        },
+        {
+          "n": 11,
+          "titre": "Gulfstream",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "68987eff-530f-436b-b1e6-da4d0ec9c7f5"
+        },
+        {
+          "n": 12,
+          "titre": "Faillite",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "fa80a2f7-7ff1-49fb-8464-3d8a269d6d2f"
+        },
+        {
+          "n": 13,
+          "titre": "FTR",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "3bfb7fcc-1ccd-4404-8963-3a5b86a604d3"
+        },
+        {
+          "n": 14,
+          "titre": "Célébrité",
+          "duree": "1:54",
+          "duree_ms": 114000,
+          "mbid": "f0a2040e-a330-4f7c-a0b6-2cbf03b64bce"
+        },
+        {
+          "n": 15,
+          "titre": "Clair de Lune",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "72fffe9b-18be-4b85-8c64-cde6a431948f"
+        },
+        {
+          "n": 16,
+          "titre": "11.04.25",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "fb6737f0-d92c-4f5e-9b57-e6bff7bf84a8"
+        },
+        {
+          "n": 17,
+          "titre": "Titanic",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "5d6e176b-19bb-4a20-9f40-85c3643e5b83"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T11:10:07.005Z"
+}

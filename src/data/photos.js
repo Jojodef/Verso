@@ -2,6 +2,13 @@
    Photos libres des vrais artistes (Wikimedia Commons), clé = identifiant de l'artiste. { img, by: auteur, lic: licence, page,
    at: [x, y, côté] cadrage du carré }. L'auteur et la licence sont à citer partout où la photo apparaît. */
 export const PHOTOS = {
+  alonzo: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Alonzo%2C_lors_du_concert_du_ZEVENT_2025_-_04.jpg/960px-Alonzo%2C_lors_du_concert_du_ZEVENT_2025_-_04.jpg',
+    by: 'Mickaël Schauli',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Alonzo,_lors_du_concert_du_ZEVENT_2025_-_04.jpg',
+    at: [0.63, 0.5, 0.95],
+  },
   booba: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Booba_15%C3%A8me_%C3%A9dition_du_FEMUA_-_05.jpg/960px-Booba_15%C3%A8me_%C3%A9dition_du_FEMUA_-_05.jpg',
     by: 'BorisAhonon',
@@ -57,6 +64,13 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:KobaLaD.jpg',
     at: [0.36, 0.32, 0.62],
+  },
+  'la-fouine': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/La_Fouine.jpg/960px-La_Fouine.jpg',
+    by: 'BACHELOR45',
+    lic: 'CC BY 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:La_Fouine.jpg',
+    at: [0.57, 0.3, 0.75],
   },
   lacrim: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Lacrim_en_2012.png/960px-Lacrim_en_2012.png',
@@ -135,6 +149,13 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2022_-_SCH_-_038_(cropped).jpg',
     at: [0.4, 0.36, 0.85],
   },
+  sdm: {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/2/23/SDMconcert.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:SDMconcert.jpg',
+    at: [0.62, 0.33, 0.75],
+  },
   'supreme-ntm': {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Supreme_NTM_festivalbeauregard_jbquentin2019.jpg/960px-Supreme_NTM_festivalbeauregard_jbquentin2019.jpg',
     by: 'JB Quentin',
@@ -148,5 +169,12 @@ export const PHOTOS = {
     lic: 'CC BY-SA 2.0',
     page: 'https://commons.wikimedia.org/wiki/File:Vald_Hip_Hop_2015.jpg',
     at: [0.65, 0.45, 0.8],
+  },
+  werenoi: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Werenoi.jpg/960px-Werenoi.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Werenoi.jpg',
+    at: [0.5, 0.33, 0.9],
   },
 };

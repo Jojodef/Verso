@@ -17,6 +17,7 @@ const DEST = join(HERE, '../../src/data/photos.js');
 const UA = 'Punchboard-prototype/0.1 ( prototype local )';
 const LIBRE = /^(cc by(-sa)? \d|cc0|public domain)/i;
 const CADRE = {
+  alonzo: [0.63, 0.5, 0.95],
   booba: [0.45, 0.45, 0.85],
   damso: [0.5, 0.34, 0.9],
   gazo: [0.48, 0.5, 1],
@@ -25,6 +26,7 @@ const CADRE = {
   kaaris: [0.45, 0.26, 0.6],
   'kery-james': [0.45, 0.33, 0.95],
   'koba-lad': [0.36, 0.32, 0.62],
+  'la-fouine': [0.57, 0.3, 0.75],
   lacrim: [0.55, 0.38, 0.75],
   'mc-solaar': [0.45, 0.42, 0.8],
   nekfeu: [0.47, 0.35, 0.95],
@@ -37,7 +39,9 @@ const CADRE = {
   rohff: [0.52, 0.38, 0.75],
   sch: [0.4, 0.36, 0.85],
   'supreme-ntm': [0.53, 0.5, 0.9],
+  sdm: [0.62, 0.33, 0.75],
   vald: [0.65, 0.45, 0.8],
+  werenoi: [0.5, 0.33, 0.9],
 };
 
 async function api(hote, params) {

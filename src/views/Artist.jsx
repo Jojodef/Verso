@@ -131,7 +131,7 @@ export default function Artist() {
         </button>
       </Empty>
     );
-  const { nom, albums, songs, plKeys, fiche, reel, genres, debut, timeline, singles } = info;
+  const { nom, albums, songs, plKeys, fiche, reel, genres, debut, fin, timeline, singles } = info;
 
   // chiffres : ils suivent tes propres notes, comme sur les fiches d'album
   const rated = albums.map(al => {
@@ -145,7 +145,7 @@ export default function Artist() {
   const best = rated.filter(x => x.n > 0).sort((a, b) => b.v - a.v)[0];
   const votes = plKeys.reduce((t, k) => t + vts(st, k), 0);
   const top = [...plKeys].sort((a, b) => vts(st, b) - vts(st, a)).slice(0, 6);
-  const ans = new Date().getFullYear() - debut;
+  const ans = (fin || new Date().getFullYear()) - debut;
   const lieu = fiche?.ville || [reel?.zone, reel?.pays].filter((v, i, t) => v && t.indexOf(v) === i).join(', ');
 
   return (
@@ -158,7 +158,7 @@ export default function Artist() {
         <Stack albums={albums} />
         <div className="min-w-0 flex-1" style={{ minWidth: 'min(100%,18rem)' }}>
           <p className="mut meta text-sm">
-            Artiste{lieu ? ` · ${lieu}` : ''} · actif depuis {debut}
+            Artiste{lieu ? ` · ${lieu}` : ''} · {fin ? `actif de ${debut} à ${fin}` : `actif depuis ${debut}`}
             {ans > 0 ? ` (${ans} an${ans > 1 ? 's' : ''})` : ''}
           </p>
           <h1 className="dp ar-nom">{nom}</h1>

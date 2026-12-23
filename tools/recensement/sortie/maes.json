@@ -1,0 +1,877 @@
+{
+  "id": "maes",
+  "nom": "Maes",
+  "mbid": "74def643-c770-470d-a0b5-21c0fa60069e",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1995-01-10",
+  "fin": null,
+  "genres": [
+    "gangsta rap",
+    "hip hop",
+    "pop rap"
+  ],
+  "bio": {
+    "texte": "Maes, de son vrai nom Walid Georgey, né le 10 janvier 1995 à Villepinte (Seine-Saint-Denis), est un rappeur et chanteur français, originaire de Sevran.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Maes_(rappeur)",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Réelle vie 2.0",
+      "mbid": "3c0032a0-ef08-4bca-874d-c9666dda7cba",
+      "type": "Mixtape",
+      "date": "2018-03-02",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "2ce8ffdf-4d4e-4e8b-86bc-df6261e97643",
+        "date": "2018-03-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-03-02",
+          "pays": "FR",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3c0032a0-ef08-4bca-874d-c9666dda7cba/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3c0032a0-ef08-4bca-874d-c9666dda7cba/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Libérable",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "d614c373-7758-4c48-8852-a521f59bf2b0"
+        },
+        {
+          "n": 2,
+          "titre": "Mal à la vie",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "25c4810e-ecab-442e-b87a-4c18bcbb0425"
+        },
+        {
+          "n": 3,
+          "titre": "Tmax 530",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "a3007034-83fe-4050-b648-44be4b6da33f"
+        },
+        {
+          "n": 4,
+          "titre": "Penave",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "2737debd-dd60-4751-ab7a-83c5f1c9a923"
+        },
+        {
+          "n": 5,
+          "titre": "Sale histoire",
+          "duree": "3:51",
+          "duree_ms": 231000,
+          "mbid": "ce51f65a-25d0-4fed-b579-eeb30a940837"
+        },
+        {
+          "n": 6,
+          "titre": "42 by Night",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "a4c60c0e-d6f2-4c81-a8d4-75a2be68a983"
+        },
+        {
+          "n": 7,
+          "titre": "Dans l’tieks",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "7bc4807a-ae06-4360-baee-35ecbe0a61fe"
+        },
+        {
+          "n": 8,
+          "titre": "Switch Up",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "42859637-2702-46d7-bc28-500e03decd76"
+        },
+        {
+          "n": 9,
+          "titre": "Évitez nous",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "d2ff9a12-54e4-4eb6-bb19-d816ee83147a"
+        },
+        {
+          "n": 10,
+          "titre": "RS6",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "3860c5eb-cc02-4703-b60c-002f58b82257"
+        },
+        {
+          "n": 11,
+          "titre": "Sur moi",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "mbid": "5a5bcd60-fc07-4155-9f0c-213cea266c99"
+        }
+      ]
+    },
+    {
+      "titre": "Pure",
+      "mbid": "bbf820c7-a154-49c7-a472-952d84310027",
+      "type": "Album",
+      "date": "2018-11-30",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "14410091-10c3-4c81-8692-a525d7d84349",
+        "date": "2018-11-30",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-11-30",
+          "pays": "FR",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/bbf820c7-a154-49c7-a472-952d84310027/front-250",
+        "url_500": "https://coverartarchive.org/release-group/bbf820c7-a154-49c7-a472-952d84310027/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "LDS",
+          "duree": "2:44",
+          "duree_ms": 164266,
+          "mbid": "442a7e53-d39c-4836-8998-6a9ef5396ad6"
+        },
+        {
+          "n": 2,
+          "titre": "Mama",
+          "duree": "3:41",
+          "duree_ms": 220773,
+          "mbid": "d69e952a-448a-48a7-874d-91d1d5373119"
+        },
+        {
+          "n": 3,
+          "titre": "Billets verts",
+          "duree": "2:50",
+          "duree_ms": 169880,
+          "mbid": "8665eeff-7e27-445c-8cb0-471c34ad6bf7"
+        },
+        {
+          "n": 4,
+          "titre": "Vue",
+          "duree": "3:24",
+          "duree_ms": 203800,
+          "mbid": "aeaf43b6-b319-4b29-84fc-6031791a687d"
+        },
+        {
+          "n": 5,
+          "titre": "Fumer",
+          "duree": "3:32",
+          "duree_ms": 211800,
+          "mbid": "d3bdf92d-86dd-407f-8287-5acc4fa9ecc9"
+        },
+        {
+          "n": 6,
+          "titre": "Madrina",
+          "duree": "3:40",
+          "duree_ms": 220213,
+          "mbid": "c5a0c9fa-a286-4b43-8c6d-b345eaf783fa"
+        },
+        {
+          "n": 7,
+          "titre": "Avenue Montaigne",
+          "duree": "3:02",
+          "duree_ms": 182320,
+          "mbid": "10bee2e6-2172-43dc-960c-147aedbb8873"
+        },
+        {
+          "n": 8,
+          "titre": "Mula",
+          "duree": "3:07",
+          "duree_ms": 187466,
+          "mbid": "8c6730e2-fa91-4a53-99d8-eedcea4ff66b"
+        },
+        {
+          "n": 9,
+          "titre": "J’voulais",
+          "duree": "3:34",
+          "duree_ms": 213773,
+          "mbid": "ddcf5062-1413-4b0d-b485-4e8c50a3c14f"
+        },
+        {
+          "n": 10,
+          "titre": "Zipette",
+          "duree": "2:23",
+          "duree_ms": 143400,
+          "mbid": "98bc1652-fdb6-4d8f-91e2-a177383870c9"
+        },
+        {
+          "n": 11,
+          "titre": "Depardieu",
+          "duree": "2:48",
+          "duree_ms": 168453,
+          "mbid": "5069d8eb-bbba-40d1-8520-8f1f446d6f02"
+        },
+        {
+          "n": 12,
+          "titre": "Weed",
+          "duree": "3:08",
+          "duree_ms": 187906,
+          "mbid": "148988a9-5a1a-4877-9f4c-b4d6580c11cb"
+        },
+        {
+          "n": 13,
+          "titre": "Panamera",
+          "duree": "2:51",
+          "duree_ms": 171386,
+          "mbid": "4d5d42c5-d96c-4f0a-a7b0-be050bbe1e02"
+        },
+        {
+          "n": 14,
+          "titre": "Bâtiment",
+          "duree": "3:05",
+          "duree_ms": 185080,
+          "mbid": "80889b78-5a65-479f-a4df-3719a4e1c085"
+        },
+        {
+          "n": 15,
+          "titre": "Particulière",
+          "duree": "3:53",
+          "duree_ms": 232613,
+          "mbid": "7b4e9d9e-d909-4028-b493-335ed67d0c93"
+        },
+        {
+          "n": 16,
+          "titre": "Outro",
+          "duree": "2:32",
+          "duree_ms": 151960,
+          "mbid": "77b82635-21bb-4d4b-b12b-53c017e337b8"
+        },
+        {
+          "n": 17,
+          "titre": "100K (Bonus Track)",
+          "duree": "4:10",
+          "duree_ms": 250373,
+          "mbid": "b9ba75e0-1570-4815-a427-32865f41768a"
+        },
+        {
+          "n": 18,
+          "titre": "Fresh (Bonus Track)",
+          "duree": "3:35",
+          "duree_ms": 214693,
+          "mbid": "36788bca-d76d-4d3b-aebc-e1ddf04a7261"
+        }
+      ]
+    },
+    {
+      "titre": "Les Derniers Salopards",
+      "mbid": "763d3499-e280-4795-89a4-08e5b5ad1fd3",
+      "type": "Album",
+      "date": "2020-01-17",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "22b5bb9e-8d8e-46dd-99fe-82a7f0e3ed82",
+        "date": "2020-01-17",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-01-17",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2020-01-17",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2020-07-16",
+          "pays": "AF",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/763d3499-e280-4795-89a4-08e5b5ad1fd3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/763d3499-e280-4795-89a4-08e5b5ad1fd3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Dragovic",
+          "duree": "2:51",
+          "duree_ms": 170826,
+          "mbid": "f1c4b071-6eae-402a-9600-b94ebf74f049"
+        },
+        {
+          "n": 2,
+          "titre": "Street",
+          "duree": "3:04",
+          "duree_ms": 184320,
+          "mbid": "e7b2b087-28c7-434d-a1d2-15cd4d1b834f"
+        },
+        {
+          "n": 3,
+          "titre": "Elvira",
+          "duree": "4:04",
+          "duree_ms": 244266,
+          "mbid": "338610f8-0f08-4d98-b4ae-2a879b718a30"
+        },
+        {
+          "n": 4,
+          "titre": "Mémoire",
+          "duree": "3:21",
+          "duree_ms": 201466,
+          "mbid": "3c063857-2e65-4fc6-a960-0cdb6ee018e1"
+        },
+        {
+          "n": 5,
+          "titre": "Blanche",
+          "duree": "3:13",
+          "duree_ms": 193453,
+          "mbid": "03312c45-5340-46d2-83d4-1fe9f622d5d2"
+        },
+        {
+          "n": 6,
+          "titre": "Les gens disent",
+          "duree": "2:36",
+          "duree_ms": 156493,
+          "mbid": "9258b986-b00c-4cc8-8101-c14eb08866a2"
+        },
+        {
+          "n": 7,
+          "titre": "À côté de moi",
+          "duree": "3:28",
+          "duree_ms": 208013,
+          "mbid": "ce287800-70c2-4f2e-85c2-9bec07105f22"
+        },
+        {
+          "n": 8,
+          "titre": "Distant",
+          "duree": "2:42",
+          "duree_ms": 162013,
+          "mbid": "91889b3f-a7ad-428d-82dd-f4c503c94c08"
+        },
+        {
+          "n": 9,
+          "titre": "Police",
+          "duree": "3:42",
+          "duree_ms": 222173,
+          "mbid": "a72614e7-8dbd-40ac-8e27-a6c4f305a257"
+        },
+        {
+          "n": 10,
+          "titre": "Chrome",
+          "duree": "3:12",
+          "duree_ms": 191600,
+          "mbid": "0baa9ed0-7cf6-4f34-b307-7f3f3f9f0c1f"
+        },
+        {
+          "n": 11,
+          "titre": "Dybala",
+          "duree": "3:31",
+          "duree_ms": 211226,
+          "mbid": "1cedcab2-9b58-436e-b4a5-71c25b141751"
+        },
+        {
+          "n": 12,
+          "titre": "Marco Polo",
+          "duree": "2:28",
+          "duree_ms": 148226,
+          "mbid": "88a2e345-e858-4e79-9d24-407deab8d082"
+        },
+        {
+          "n": 13,
+          "titre": "Étoile",
+          "duree": "3:03",
+          "duree_ms": 183386,
+          "mbid": "740db3cc-0206-483c-bb34-3fb4f598973b"
+        },
+        {
+          "n": 14,
+          "titre": "Imparfait",
+          "duree": "2:41",
+          "duree_ms": 160626,
+          "mbid": "6b3f6e1b-43b1-435d-9837-57b6d3e6f2df"
+        },
+        {
+          "n": 15,
+          "titre": "Radio (Bonus Track)",
+          "duree": "3:16",
+          "duree_ms": 195586,
+          "mbid": "b592e29c-e33a-4c43-b5a5-cb3e93276ed0"
+        }
+      ]
+    },
+    {
+      "titre": "Réelle vie 3.0",
+      "mbid": "02a61c35-8a3b-4d9c-87a4-ecec6211b088",
+      "type": "Mixtape",
+      "date": "2021-11-26",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "633c8853-1495-4491-8fb0-6875da9076fb",
+        "date": "2021-11-26",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-11-26",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2021-12-22",
+          "pays": null,
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/02a61c35-8a3b-4d9c-87a4-ecec6211b088/front-250",
+        "url_500": "https://coverartarchive.org/release-group/02a61c35-8a3b-4d9c-87a4-ecec6211b088/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Profesor",
+          "duree": "3:24",
+          "duree_ms": 203947,
+          "mbid": "e0ae132e-a0a0-47b5-be28-6506fd1d5c61"
+        },
+        {
+          "n": 2,
+          "titre": "Sachet",
+          "duree": "2:29",
+          "duree_ms": 148520,
+          "mbid": "d4c448e4-0d24-4695-9c5e-b75b76a00bc6"
+        },
+        {
+          "n": 3,
+          "titre": "Argent sal",
+          "duree": "3:15",
+          "duree_ms": 194520,
+          "mbid": "74d691cf-086a-4bd7-bfef-60afa695db29"
+        },
+        {
+          "n": 4,
+          "titre": "Hypocrite",
+          "duree": "3:21",
+          "duree_ms": 200907,
+          "mbid": "c6ce754d-2a2c-42e9-baa2-0b800b3e8a5e"
+        },
+        {
+          "n": 5,
+          "titre": "Berline noire",
+          "duree": "3:15",
+          "duree_ms": 195493,
+          "mbid": "69b0d0eb-3e72-419f-96a0-2f23c3ebd179"
+        },
+        {
+          "n": 6,
+          "titre": "Le maire",
+          "duree": "2:19",
+          "duree_ms": 138813,
+          "mbid": "e5e569e3-4b18-40e6-9809-f1fc58588b1d"
+        },
+        {
+          "n": 7,
+          "titre": "Özil",
+          "duree": "2:57",
+          "duree_ms": 176787,
+          "mbid": "e17e7513-e449-45c9-861a-2068466c4579"
+        },
+        {
+          "n": 8,
+          "titre": "Platine o Plomo",
+          "duree": "2:37",
+          "duree_ms": 157040,
+          "mbid": "04aab5e6-cfac-4314-97db-28ccff7db3da"
+        },
+        {
+          "n": 9,
+          "titre": "Local",
+          "duree": "2:54",
+          "duree_ms": 173547,
+          "mbid": "24062529-5068-42a3-a85b-f6ed73d93001"
+        },
+        {
+          "n": 10,
+          "titre": "De Niro",
+          "duree": "3:07",
+          "duree_ms": 187199,
+          "mbid": "fc901f24-085a-4da4-93b1-2b8dea05640a"
+        },
+        {
+          "n": 11,
+          "titre": "Mardi gras",
+          "duree": "2:28",
+          "duree_ms": 148293,
+          "mbid": "a60bf433-6ac4-4c89-97c7-ec2f2df42d91"
+        },
+        {
+          "n": 12,
+          "titre": "T-max 560",
+          "duree": "2:59",
+          "duree_ms": 178587,
+          "mbid": "6e4cc97e-3dd7-4f9f-a488-6cce6f8edb9c"
+        },
+        {
+          "n": 13,
+          "titre": "La planque",
+          "duree": "3:49",
+          "duree_ms": 228680,
+          "mbid": "0c36e46e-eca0-4d1e-8214-4b905326e94c"
+        },
+        {
+          "n": 14,
+          "titre": "Quotidien",
+          "duree": "3:19",
+          "duree_ms": 198613,
+          "mbid": "47b6529f-fb62-45cd-bda8-b16775ecfa8a"
+        }
+      ]
+    },
+    {
+      "titre": "Omerta",
+      "mbid": "25ef00f5-2b12-4cdd-afb2-de7b64f81fba",
+      "type": "Album",
+      "date": "2023-03-10",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "57999c95-150f-4f8a-ac54-ff6054032638",
+        "date": "2023-03-10",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-03-10",
+          "pays": "XW",
+          "titres": 21
+        },
+        {
+          "date": "2023-03-10",
+          "pays": "XW",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/25ef00f5-2b12-4cdd-afb2-de7b64f81fba/front-250",
+        "url_500": "https://coverartarchive.org/release-group/25ef00f5-2b12-4cdd-afb2-de7b64f81fba/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:55",
+          "duree_ms": 115466,
+          "mbid": "09bcd506-7027-43dc-a928-bef3eac1a68e"
+        },
+        {
+          "n": 2,
+          "titre": "Frank Lucas",
+          "duree": "3:52",
+          "duree_ms": 232146,
+          "mbid": "f77fd48b-a38a-436a-8e32-9520bad87c8f"
+        },
+        {
+          "n": 3,
+          "titre": "Opaque",
+          "duree": "3:35",
+          "duree_ms": 214946,
+          "mbid": "a63c4d24-e9d2-4673-8ebd-0ebff43191a5"
+        },
+        {
+          "n": 4,
+          "titre": "Galactic",
+          "duree": "2:15",
+          "duree_ms": 134920,
+          "mbid": "d70190ec-8ca3-4614-8bb5-bc78608b188d"
+        },
+        {
+          "n": 5,
+          "titre": "Fetty Wap",
+          "duree": "2:44",
+          "duree_ms": 164346,
+          "mbid": "c90094eb-3234-4e24-a77a-77a2f485161a"
+        },
+        {
+          "n": 6,
+          "titre": "Omerta",
+          "duree": "1:32",
+          "duree_ms": 92000,
+          "mbid": "27bb5144-2615-48e3-a980-4fc693e1558e"
+        },
+        {
+          "n": 7,
+          "titre": "Quand t’es là",
+          "duree": "2:50",
+          "duree_ms": 169986,
+          "mbid": "cbc6e3ad-8231-4321-bba9-dd5c4cf7970e"
+        },
+        {
+          "n": 8,
+          "titre": "La Pègre",
+          "duree": "2:29",
+          "duree_ms": 148986,
+          "mbid": "50f29e63-5311-45ca-8b25-4437523567b9"
+        },
+        {
+          "n": 9,
+          "titre": "Velar",
+          "duree": "2:42",
+          "duree_ms": 161920,
+          "mbid": "ba2a98fe-f2ea-43a6-9dd7-def1be8dc194"
+        },
+        {
+          "n": 10,
+          "titre": "Le Moine",
+          "duree": "3:28",
+          "duree_ms": 207560,
+          "mbid": "484deb03-59c9-4a64-ab3c-b876d0c5a5c9"
+        },
+        {
+          "n": 11,
+          "titre": "B22",
+          "duree": "3:17",
+          "duree_ms": 196653,
+          "mbid": "117b1ecf-9290-44f9-b0c0-7fe93109bf6b"
+        },
+        {
+          "n": 12,
+          "titre": "Rif",
+          "duree": "2:04",
+          "duree_ms": 123920,
+          "mbid": "e7b64ab6-c788-4e24-9ca3-f4e55404c349"
+        },
+        {
+          "n": 13,
+          "titre": "Criminel",
+          "duree": "2:44",
+          "duree_ms": 163920,
+          "mbid": "7ee6f4a4-f87b-4293-88c8-b5a78c42f4b1"
+        },
+        {
+          "n": 14,
+          "titre": "Araï",
+          "duree": "3:03",
+          "duree_ms": 182973,
+          "mbid": "bd808e9f-b56a-47a8-a9af-06db010aba5e"
+        },
+        {
+          "n": 15,
+          "titre": "Malembé",
+          "duree": "3:14",
+          "duree_ms": 194253,
+          "mbid": "4ea6569f-df42-49e8-82e7-29c3d2c1173b"
+        },
+        {
+          "n": 16,
+          "titre": "Haut et bas",
+          "duree": "2:56",
+          "duree_ms": 175760,
+          "mbid": "81437231-d8ff-45f6-aca1-fe884b5f5523"
+        },
+        {
+          "n": 17,
+          "titre": "Boîte à gants",
+          "duree": "2:48",
+          "duree_ms": 167960,
+          "mbid": "c68a98e5-76b6-4472-b36b-3aff58169496"
+        },
+        {
+          "n": 18,
+          "titre": "La Moto",
+          "duree": "2:54",
+          "duree_ms": 174240,
+          "mbid": "b0e70304-74cb-4010-856c-cb1a0e3f176e"
+        },
+        {
+          "n": 19,
+          "titre": "La Honda",
+          "duree": "2:43",
+          "duree_ms": 163226,
+          "mbid": "6d8ffaef-2ee8-47ae-aa35-c4b74568cbd9"
+        },
+        {
+          "n": 20,
+          "titre": "Manon",
+          "duree": "2:26",
+          "duree_ms": 146466,
+          "mbid": "0b68f915-faec-4b93-a587-18f4747b013d"
+        },
+        {
+          "n": 21,
+          "titre": "Méchant",
+          "duree": "2:21",
+          "duree_ms": 141247,
+          "mbid": "08d77975-28b3-4030-939a-3cac04424668"
+        }
+      ]
+    },
+    {
+      "titre": "La Vie Continue",
+      "mbid": "b3bf2bb1-19b0-4e0a-99d3-557f2c714e04",
+      "type": "Album",
+      "date": "2024-07-19",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "2a2f3642-e732-4161-9d85-a5e855700932",
+        "date": "2024-07-19",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-07-19",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2024-10-20",
+          "pays": "XW",
+          "titres": 20
+        },
+        {
+          "date": "2024-10-23",
+          "pays": null,
+          "titres": 20,
+          "precision": "BONUS"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b3bf2bb1-19b0-4e0a-99d3-557f2c714e04/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b3bf2bb1-19b0-4e0a-99d3-557f2c714e04/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "HERMÈS",
+          "duree": "3:23",
+          "duree_ms": 203160,
+          "mbid": "403a19d7-5a32-443a-94c8-96ad4569f87f"
+        },
+        {
+          "n": 2,
+          "titre": "MAGIE",
+          "duree": "3:39",
+          "duree_ms": 218520,
+          "mbid": "aeb32d26-4eb8-4fbf-8952-a3040be88906"
+        },
+        {
+          "n": 3,
+          "titre": "SURVIE",
+          "duree": "2:55",
+          "duree_ms": 174533,
+          "mbid": "187094f7-0284-456d-8bc3-12daed772c3a"
+        },
+        {
+          "n": 4,
+          "titre": "INTERPOL",
+          "duree": "2:31",
+          "duree_ms": 151453,
+          "mbid": "6f2f67cc-882f-4538-931d-7135cbb75908"
+        },
+        {
+          "n": 5,
+          "titre": "MARIO",
+          "duree": "3:09",
+          "duree_ms": 189280,
+          "mbid": "e060f0c4-7d04-4cd6-8b2d-51cd113159c6"
+        },
+        {
+          "n": 6,
+          "titre": "4MOTION",
+          "duree": "3:20",
+          "duree_ms": 199533,
+          "mbid": "c66f684c-9fc3-4f72-9967-abc72c00250e"
+        },
+        {
+          "n": 7,
+          "titre": "VALHALLA",
+          "duree": "2:38",
+          "duree_ms": 157947,
+          "mbid": "44737513-123b-4730-825f-9ae75343abb5"
+        },
+        {
+          "n": 8,
+          "titre": "BALANCE",
+          "duree": "3:14",
+          "duree_ms": 193773,
+          "mbid": "f60204c2-3656-4afe-943f-2588be5b346c"
+        },
+        {
+          "n": 9,
+          "titre": "93",
+          "duree": "2:20",
+          "duree_ms": 140080,
+          "mbid": "bef64f0a-01d0-4cb0-b266-3a3c02ddf692"
+        },
+        {
+          "n": 10,
+          "titre": "CORDILLÈRE",
+          "duree": "3:19",
+          "duree_ms": 198947,
+          "mbid": "82506479-4b4a-4492-9461-cdebe8cd28df"
+        },
+        {
+          "n": 11,
+          "titre": "YEEZY",
+          "duree": "2:00",
+          "duree_ms": 179973,
+          "mbid": "56c234eb-d11b-40f7-a8b8-48c64af1231a"
+        },
+        {
+          "n": 12,
+          "titre": "LUMIÈRE",
+          "duree": "3:14",
+          "duree_ms": 194027,
+          "mbid": "9b0be8e8-89c1-42aa-904a-4d5631f26d8a"
+        },
+        {
+          "n": 13,
+          "titre": "SAMU",
+          "duree": "2:29",
+          "duree_ms": 149347,
+          "mbid": "934fe0e2-6059-4032-bb2b-6421eb383a14"
+        },
+        {
+          "n": 14,
+          "titre": "INSOMNIE",
+          "duree": "3:31",
+          "duree_ms": 210920,
+          "mbid": "31079332-d88f-4a54-85da-358ed02a47c6"
+        },
+        {
+          "n": 15,
+          "titre": "SEVRAN b",
+          "duree": "2:15",
+          "duree_ms": 135240,
+          "mbid": "c5913232-f14d-4bb1-b0d2-6af134e9362f"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 8,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T11:04:24.432Z"
+}
