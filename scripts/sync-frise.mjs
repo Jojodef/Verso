@@ -199,6 +199,15 @@ export const extraitDe = (titre, date, album, sons) =>
   Math.abs(new Date(date) - new Date(album.sortie)) <= 3 * 864e5 &&
   album.tr.some(t => sons[t] && base(sons[t].t) === base(titre));
 
+/** Son visé par une certification. Plusieurs sons du même titre (« Outro ») : la date de sortie tranche, sinon personne. */
+export const choisirSon = (candidats, sortie) => {
+  if (candidats.length < 2) return candidats[0];
+  const proches = candidats.filter(
+    c => c.sortie && sortie && Math.abs(new Date(c.sortie) - new Date(sortie)) <= 7 * 864e5
+  );
+  return proches.length === 1 ? proches[0] : undefined;
+};
+
 /* ---------- réseau ---------- */
 
 const attendre = ms => new Promise(r => setTimeout(r, ms));
@@ -248,7 +257,7 @@ async function principal() {
   if (intruse) throw new Error(`option inconnue : ${intruse}`);
 
   const cfg = JSON.parse(readFileSync(new URL('scripts/sync-frise.config.json', RACINE), 'utf8'));
-  const { AL, S, ARTISTES, FRISE } = await import('../src/data/index.js');
+  const { AL, S, ARTISTES, FRISE, SORTIES } = await import('../src/data/index.js');
   const auto = await import('../src/data/sync-auto.js');
   const D = structuredClone({
     albums: auto.ALBUMS_AUTO,
@@ -415,10 +424,20 @@ async function principal() {
           const cle = `snep:${id}:${l.type}:${b}:${l.niveau}`;
           const src = `${SNEP_URL}?interprete=${encodeURIComponent(l.artiste)}&titre=${encodeURIComponent(l.titre)}`;
           // sur le catalogue : le vinyle de l'album ou du son, seulement si le niveau monte
-          const objet =
+          const sons =
             l.type === 'album'
-              ? siens.find(([, x]) => base(x.t) === b)
-              : siens.flatMap(([, x]) => x.tr.map(t => [t, S[t] || D.sons[t]])).find(([, x]) => base(x.t) === b);
+              ? []
+              : siens.flatMap(([al, x]) =>
+                  x.tr
+                    .map(t => ({ id: t, son: S[t] || D.sons[t], sortie: x.sortie || SORTIES[al] }))
+                    .filter(c => base(c.son.t) === b)
+                );
+          const son = choisirSon(sons, l.sortie);
+          const objet = l.type === 'album' ? siens.find(([, x]) => base(x.t) === b) : son && [son.id, son.son];
+          if (sons.length > 1 && !son)
+            ecarts.push(
+              `${nom} · ${l.titre} : ${sons.length} sons portent ce titre, aucun badge posé (à faire à la main)`
+            );
           if (vus.has(cle)) continue;
           // bon titre : celui de Verso, sinon le titre du SNEP (en capitales) remis en minuscules
           const titre = objet?.[1].t || l.titre[0].toUpperCase() + l.titre.slice(1).toLowerCase();

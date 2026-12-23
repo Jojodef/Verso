@@ -1,7 +1,17 @@
 /* Tests hors ligne de scripts/sync-frise.mjs : npm run test:sync */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { base, carteCertif, estInterprete, extraitDe, lireSnep, niveau, texte, trierParutions } from './sync-frise.mjs';
+import {
+  base,
+  carteCertif,
+  choisirSon,
+  estInterprete,
+  extraitDe,
+  lireSnep,
+  niveau,
+  texte,
+  trierParutions,
+} from './sync-frise.mjs';
 
 const bloc = (o = {}) => {
   const x = {
@@ -88,4 +98,13 @@ test('un single sorti avec son album est reconnu, pas un vrai single d’avance'
   assert.ok(extraitDe('Medellín', '2026-12-03', album, sons));
   assert.ok(!extraitDe('Medellín', '2026-11-20', album, sons));
   assert.ok(!extraitDe('Autre', '2026-12-04', album, sons));
+});
+test('deux sons du même titre : la date tranche, sinon aucun badge', () => {
+  const a = { id: 'a', sortie: '2019-03-22' },
+    b = { id: 'b', sortie: '2021-12-03' };
+  assert.equal(choisirSon([a, b], '2021-12-03'), b);
+  assert.equal(choisirSon([a, b], '2020-06-01'), undefined);
+  assert.equal(choisirSon([a, b], null), undefined);
+  assert.equal(choisirSon([a], null), a);
+  assert.equal(choisirSon([], null), undefined);
 });
