@@ -2,6 +2,18 @@
   "fenetreJours": 60,
   "singlesDansLaFrise": ["diamant", "double-diamant", "triple-diamant", "quadruple-diamant"],
   "ignorer": [],
+  "decouverte": {
+    "fansMin": 50000,
+    "moisRecents": 36,
+    "maxParSemaine": 15,
+    "editeur": 2960047984,
+    "playlists": {
+      "1071669561": "Actu Rap",
+      "3272614282": "Rapstars",
+      "1701025601": "Hits de Rue",
+      "3187943682": "La League"
+    }
+  },
   "artistes": {
     "booba": { "deezer": 390, "snep": ["BOOBA"] },
     "damso": { "deezer": 9197980, "snep": ["DAMSO"] },

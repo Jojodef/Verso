@@ -5,11 +5,14 @@ import {
   base,
   carteCertif,
   choisirSon,
+  disquesRecents,
   estInterprete,
   extraitDe,
   lireSnep,
   niveau,
+  tableauArtistes,
   texte,
+  trierCandidats,
   trierParutions,
 } from './sync-frise.mjs';
 
@@ -107,4 +110,51 @@ test('deux sons du même titre : la date tranche, sinon aucun badge', () => {
   assert.equal(choisirSon([a, b], null), undefined);
   assert.equal(choisirSon([a], null), a);
   assert.equal(choisirSon([], null), undefined);
+});
+test('découverte : ni artiste connu, ni refusé, ni déjà proposé, ni trop peu suivi', () => {
+  const a = (id, name, nb_fan) => ({ id, name, nb_fan });
+  const l = trierCandidats(
+    [
+      a(1, 'Connu', 9e5),
+      a(2, 'BOOBA', 9e5),
+      a(3, 'Vu', 9e5),
+      a(4, 'Petit', 49999),
+      a(5, 'B', 5e4),
+      a(6, 'A', 8e4),
+      a(6, 'A', 8e4),
+    ],
+    { ids: new Set([1]), noms: new Set(['booba']), vus: new Set(['artiste:3']), fansMin: 5e4 }
+  );
+  assert.deepEqual(
+    l.map(x => x.id),
+    [6, 5]
+  );
+});
+test('découverte : seuls un album ou un EP récents comptent', () => {
+  const p = (id, title, release_date, record_type = 'album') => ({ id, title, release_date, record_type });
+  const l = disquesRecents(
+    [
+      p(1, 'Vieux', '2020-01-01'),
+      p(2, 'Single', '2026-11-01', 'single'),
+      p(3, 'Neuf (Live)', '2026-11-01'),
+      p(7, 'Vieux (10 Years Anniversary)', '2026-11-02'),
+      p(4, 'EP', '2026-02-01', 'ep'),
+      p(5, 'Neuf', '2026-10-01'),
+      p(6, 'Futur', '2027-01-01'),
+    ],
+    { depuis: '2024-12-23', jusqua: '2026-12-23' }
+  );
+  assert.deepEqual(
+    l.map(x => x.id),
+    [5, 4]
+  );
+});
+test('découverte : un nom piégé ne casse pas le tableau', () => {
+  assert.equal(tableauArtistes([]), '');
+  const t = tableauArtistes([
+    { id: 7, nom: 'A|B](x)\nC', fans: 60000, album: 8, disque: 'D', ep: true, sortie: '2026-10-01' },
+  ]);
+  const ligne = t.trim().split('\n').at(-1);
+  assert.equal(ligne.match(/(?<!\\)\|/g).length, 6);
+  assert.ok(ligne.includes('A\\|B\\](x) C') && ligne.includes('| 7 |') && ligne.includes('(EP)'));
 });

@@ -68,18 +68,18 @@ jobs:
         env:
           NUMERO: ${{ steps.pr.outputs.numero }}
         run: |
-          if git diff --quiet -- src/data/sync-auto.js; then
+          if git diff --quiet -- src/data/sync-auto.js scripts/artistes-suggeres.json; then
             echo 'Rien de nouveau : pas de pull request.'
             exit 0
           fi
-          git add src/data/sync-auto.js
+          git add src/data/sync-auto.js scripts/artistes-suggeres.json
           git commit -m "Frise : nouveautés du $(date +%d/%m/%Y)"
           if [ -n "$NUMERO" ]; then
             git push origin "$BRANCHE"
             gh pr comment "$NUMERO" --body-file "$RUNNER_TEMP/rapport.md"
           else
             git push --force origin "$BRANCHE"
-            gh pr create --base "$BASE" --head "$BRANCHE" --title 'Frise : nouvelles sorties et certifications' \
+            gh pr create --base "$BASE" --head "$BRANCHE" --title 'Frise : nouveautés et artistes suggérés' \
               --body-file "$RUNNER_TEMP/rapport.md" \
               || { echo "::error::Branche $BRANCHE envoyée, mais GitHub refuse la pull request : autorise-la dans Settings → Actions → General."; exit 1; }
           fi

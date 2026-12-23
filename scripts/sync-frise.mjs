@@ -2,17 +2,19 @@
 /*
  * Nouveautés des vrais artistes de Verso : albums, EP et singles récents (API publique Deezer) et certifications récentes (SNEP).
  * Écrit seulement src/data/sync-auto.js (généré) : les données saisies à la main et recense.js ne sont jamais touchées.
+ * Propose aussi de nouveaux artistes de rap français dans le rapport, sans jamais les ajouter au catalogue ; ceux déjà
+ * proposés sont notés dans scripts/artistes-suggeres.json (généré) pour ne pas revenir chaque semaine.
  *
  *   npm run sync:frise -- --dry-run                 # montre ce qui serait ajouté, n'écrit rien
  *   npm run sync:frise                              # ajoute, puis lance `npm run verifier` (échec = fichier remis comme avant)
  *   … --depuis 2026-01-01                           # remonte plus loin que la fenêtre de 60 jours
  *   … --artiste jul                                 # un seul artiste
- *   … --source deezer | snep                        # une seule source
+ *   … --source deezer | snep | artistes             # une seule source (artistes : seulement les suggestions)
  *   … --rapport fichier.md                          # écrit aussi le résumé dans un fichier (corps de la pull request)
  *
  * Règles : on ajoute, on ne modifie ni ne supprime rien (seule une certification peut monter). Une source en panne ou qui a
  * changé de format est ignorée, avec un avertissement. Réglages et identifiants : scripts/sync-frise.config.json
- * (`ignorer` : clés à ne plus proposer, par exemple "deezer:123456").
+ * (`ignorer` : clés à ne plus proposer, par exemple "deezer:123456" pour un disque ou "artiste:123" pour un artiste).
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -23,9 +25,11 @@ import { PALETTE, hash, pochette } from '../tools/recensement/pochette.mjs';
 
 const RACINE = new URL('..', import.meta.url);
 const CIBLE = new URL('src/data/sync-auto.js', RACINE);
+const SUGGERES = new URL('scripts/artistes-suggeres.json', RACINE);
 const SNEP_URL = 'https://snepmusique.com/les-certifications/';
 const CLIENT = { 'User-Agent': 'sync-frise/1.0 (script hebdomadaire, une page par artiste)' };
 const PAUSE = { deezer: 150, snep: 2500 }; // ms entre deux requêtes
+const GENRE_RAP = 116; // « Rap/Hip Hop » sur Deezer
 const PAGES_SNEP = 5; // par artiste, au plus
 const RANGS = Object.keys(CERTIFS).slice(1); // de « or » au plus haut
 
@@ -208,6 +212,39 @@ export const choisirSon = (candidats, sortie) => {
   return proches.length === 1 ? proches[0] : undefined;
 };
 
+/** Artistes à examiner : pas encore sur Verso, ni refusés, ni déjà proposés, assez suivis ; les plus suivis d'abord. */
+export const trierCandidats = (liste, { ids, noms, vus, fansMin }) =>
+  [...new Map(liste.map(a => [a.id, a])).values()]
+    .filter(a => Number.isInteger(a.id) && slug(texte(a.name)) && a.nb_fan >= fansMin)
+    .filter(a => !ids.has(a.id) && !noms.has(slug(texte(a.name))) && !vus.has('artiste:' + a.id))
+    .sort((a, b) => b.nb_fan - a.nb_fan || a.id - b.id);
+
+/** Albums et EP parus dans la période, du plus récent au plus ancien, sans les singles, versions dérivées ni rééditions anniversaire. */
+export const disquesRecents = (liste, { depuis, jusqua }) =>
+  liste
+    .filter(p => ['album', 'ep'].includes(p.record_type) && dateValide(p.release_date))
+    .filter(p => !DERIVE.test(p.title) && !/anniversa(ry|ire)|r[ée]{1,2}dition/i.test(p.title))
+    .filter(p => p.release_date >= depuis && p.release_date <= jusqua)
+    .sort((a, b) => b.release_date.localeCompare(a.release_date) || b.id - a.id);
+
+/** Section « Nouveaux artistes suggérés » du rapport. Les noms viennent de l'extérieur : ils ne doivent pas casser le tableau. */
+export const tableauArtistes = l => {
+  if (!l.length) return '';
+  const cellule = s => texte(s, 80).replace(/[\\|[\]*_~]/g, '\\$&');
+  return (
+    `\n### Nouveaux artistes suggérés (${l.length})\n\n` +
+    'Rien n’est ajouté au catalogue : dis lesquels tu veux intégrer. Chacun n’est proposé qu’une fois.\n\n' +
+    '| Artiste | ID Deezer | Fans | Dernier album ou EP | Sortie |\n| --- | --- | ---: | --- | --- |\n' +
+    l
+      .map(
+        a =>
+          `| [${cellule(a.nom)}](https://www.deezer.com/artist/${a.id}) | ${a.id} | ${a.fans.toLocaleString('fr-FR')} | ` +
+          `[${cellule(a.disque)}](https://www.deezer.com/album/${a.album})${a.ep ? ' (EP)' : ''} | ${jourFr(a.sortie)} |\n`
+      )
+      .join('')
+  );
+};
+
 /* ---------- réseau ---------- */
 
 const attendre = ms => new Promise(r => setTimeout(r, ms));
@@ -246,6 +283,64 @@ async function parutions(id) {
   return out;
 }
 
+/**
+ * Nouveaux artistes de rap français : artistes similaires aux nôtres et playlists de la rédaction Deezer France. Pas le
+ * classement Deezer : il suit le pays de la machine (les serveurs de GitHub sont aux États-Unis).
+ */
+async function decouvrir({ cfg, artistes, vus, jusqua, alerte }) {
+  const c = cfg.decouverte;
+  const trouves = [];
+  const noms = new Set(Object.values(artistes).map(a => slug(a.nom)));
+  const ids = new Set(Object.values(cfg.artistes).map(a => a.deezer));
+  const essayer = async (quoi, f) => {
+    try {
+      return await f();
+    } catch (e) {
+      alerte(`Découverte, ${quoi} : ${texte(e.message)}. Ignoré cette fois.`);
+    }
+  };
+  for (const [id, a] of Object.entries(cfg.artistes))
+    await essayer(`artistes proches de ${id}`, async () => {
+      trouves.push(...(await deezer(`artist/${a.deezer}/related?limit=50`)).data);
+    });
+  const complets = new Set(trouves.map(a => a.id));
+  for (const [pid, nom] of Object.entries(c.playlists))
+    await essayer(`playlist « ${nom} »`, async () => {
+      const p = await deezer(`playlist/${Number(pid)}`);
+      if (p.creator?.id !== c.editeur) throw new Error('elle n’appartient plus à la rédaction Deezer France');
+      for (const { artist: a } of p.tracks.data) {
+        if (!a || complets.has(a.id) || ids.has(a.id) || vus.has('artiste:' + a.id)) continue;
+        complets.add(a.id);
+        await essayer(texte(a.name, 60), async () => trouves.push(await deezer(`artist/${Number(a.id)}`))); // nombre de fans
+      }
+    });
+
+  const depuis = new Date(Date.now() - c.moisRecents * 30.44 * 864e5).toISOString().slice(0, 10);
+  const retenus = [];
+  for (const a of trierCandidats(trouves, { ids, noms, vus, fansMin: c.fansMin })) {
+    if (retenus.length === c.maxParSemaine) break;
+    await essayer(texte(a.name, 60), async () => {
+      for (const p of disquesRecents(await parutions(a.id), { depuis, jusqua }).slice(0, 5)) {
+        const x = await deezer(`album/${Number(p.id)}`);
+        // un album commun est classé au nom d'un seul des deux : les autres sont dans `contributors`
+        if (x.artist?.id !== a.id && !x.contributors?.some(q => q.id === a.id)) continue; // simple participation
+        if (x.genre_id !== GENRE_RAP && !x.genres?.data?.some(g => g.id === GENRE_RAP)) continue;
+        retenus.push({
+          id: a.id,
+          nom: texte(a.name, 80),
+          fans: a.nb_fan,
+          album: Number(p.id),
+          disque: texte(p.title, 80),
+          ep: p.record_type === 'ep',
+          sortie: p.release_date,
+        });
+        break;
+      }
+    });
+  }
+  return retenus;
+}
+
 /* ---------- synchronisation ---------- */
 
 async function principal() {
@@ -270,13 +365,15 @@ async function principal() {
   const depuis = opt('--depuis') ?? new Date(Date.now() - cfg.fenetreJours * 864e5).toISOString().slice(0, 10);
   if (!dateValide(depuis)) throw new Error('--depuis attend une date AAAA-MM-JJ');
   const source = opt('--source');
-  if (args.includes('--source') && !['deezer', 'snep'].includes(source))
-    throw new Error('--source attend deezer ou snep');
+  if (args.includes('--source') && !['deezer', 'snep', 'artistes'].includes(source))
+    throw new Error('--source attend deezer, snep ou artistes');
   const seul = opt('--artiste');
   if (args.includes('--artiste') && !cfg.artistes[seul]) throw new Error(`artiste inconnu : ${seul}`);
 
+  const suggeres = JSON.parse(readFileSync(SUGGERES, 'utf8'));
   const vus = new Set([
     ...cfg.ignorer,
+    ...Object.keys(suggeres).map(id => 'artiste:' + id),
     ...Object.keys(D.albums).map(id => 'deezer:' + id.slice(1)),
     ...Object.values(D.evenements).flatMap(l => l.map(e => e.cle)),
   ]);
@@ -297,7 +394,7 @@ async function principal() {
 
   let pannesSnep = 0;
   for (const [id, a] of Object.entries(cfg.artistes)) {
-    if ((seul && seul !== id) || !ARTISTES[id]) continue;
+    if (source === 'artistes' || (seul && seul !== id) || !ARTISTES[id]) continue;
     const nom = ARTISTES[id].nom;
     const siens = Object.entries(AL)
       .filter(([, x]) => x.reel?.artiste === id)
@@ -469,20 +566,35 @@ async function principal() {
     }
   }
 
+  const nouveaux = seul || source === 'snep' ? [] : await decouvrir({ cfg, artistes: ARTISTES, vus, jusqua, alerte });
+
   const bloc = (titre, l) => (l.length ? `\n### ${titre} (${l.length})\n\n${l.map(x => '- ' + x).join('\n')}\n` : '');
   // les titres viennent de l'extérieur : pas de mention ni de HTML dans la pull request
   const propre = s => s.replace(/@/g, '@\u200b').replace(/</g, '&lt;').replace(/`/g, "'");
   const resume =
     `Nouveautés du ${jourFr(depuis)} au ${jourFr(jusqua)}.\n` +
     (ajouts.length ? '' : '\nRien de nouveau à ajouter.\n') +
-    propre(bloc('Ajouté', ajouts) + bloc('Avertissements', alertes) + bloc('Laissé de côté', ecarts));
+    propre(
+      bloc('Ajouté', ajouts) +
+        tableauArtistes(nouveaux) +
+        bloc('Avertissements', alertes) +
+        bloc('Laissé de côté', ecarts)
+    );
   console.log(resume);
   if (opt('--rapport')) writeFileSync(opt('--rapport'), resume);
   if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, resume, { flag: 'a' });
 
   if (essai) return console.log('Essai (--dry-run) : aucun fichier modifié.');
-  if (!ajouts.length) return;
+  if (ajouts.length) await enregistrer(D, ajouts.length);
+  if (nouveaux.length) {
+    for (const a of nouveaux) suggeres[a.id] = { nom: a.nom, propose: jusqua };
+    writeFileSync(SUGGERES, JSON.stringify(suggeres, null, 2) + '\n');
+    console.log(`scripts/artistes-suggeres.json mis à jour (${nouveaux.length} artiste(s) proposé(s)).`);
+  }
+}
 
+/** Écrit sync-auto.js, puis lance verifier ; s'il refuse, le fichier est remis comme avant. */
+async function enregistrer(D, nombre) {
   let code =
     '/* GÉNÉRÉ par scripts/sync-frise.mjs (npm run sync:frise) : nouveautés Deezer et certifications SNEP des vrais artistes.\n' +
     '   Fusionné par data/index.js. Pour refuser une entrée : la retirer ici et ajouter sa clé à `ignorer` (sync-frise.config.json). */\n' +
@@ -510,7 +622,7 @@ async function principal() {
     ecrire(avant);
     throw new Error(`verifier refuse le résultat, sync-auto.js est remis comme avant :\n${v.stdout}${v.stderr}`);
   }
-  console.log(`src/data/sync-auto.js mis à jour (${ajouts.length} ajout(s)), verifier OK.`);
+  console.log(`src/data/sync-auto.js mis à jour (${nombre} ajout(s)), verifier OK.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
