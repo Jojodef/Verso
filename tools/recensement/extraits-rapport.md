@@ -1,14 +1,14 @@
 # Extraits Deezer : rapport (généré)
 
-2686 sons sur 2734 ont un extrait Deezer vérifié.
+2836 sons sur 2897 ont un extrait Deezer vérifié.
 
-## Sans extrait Deezer (48)
+## Sans extrait Deezer (61)
 
 L'app essaie encore Apple Music à la lecture.
 
 - Damso · Batterie Faible · Amnésie (3:34) : titre absent de l’album Deezer `r1fd02a81-43ea4792`
-- Gradur · ShegueyVara 2 · Trap Queen (3:16) : titre absent de l’album Deezer `r37f69b20-11b69338`
 - Gradur · L’Homme au bob · Beef (5:09) : titre absent de l’album Deezer `r9130732b-7bf4fbd4`
+- Gradur · ShegueyVara 2 · Trap Queen (3:16) : titre absent de l’album Deezer `r37f69b20-11b69338`
 - Gradur · ShegueyVara 2 · Motema (3:12) : titre absent de l’album Deezer `r37f69b20-91fcdc49`
 - Gradur · Zone 59 · Ne reviens pas (remix) (3:13) : titre absent de l’album Deezer `r1da5ded4-d1b5fa2c`
 - IAM · Concept · IAM (4:26) : album absent de Deezer `re02ab2e8-24617828`
@@ -25,6 +25,19 @@ L'app essaie encore Apple Music à la lecture.
 - IAM · Concept · Akhenaton (7:09) : album absent de Deezer `re02ab2e8-f7530b23`
 - IAM · Ombre est lumière · Rappel (0:00) : titre absent de l’album Deezer `rfe3bb3f5-9a0eb380`
 - IAM · Saison 5 · Il en faut peu (3:19) : titre absent de l’album Deezer `rd63b80be-f7490e85`
+- Kaaris · 43ème Bima · Intro (Bugsy) (1:10) : album absent de Deezer `r66b0a5a1-ec3aec4b`
+- Kaaris · 43ème Bima · Aides moi, tues moi (3:54) : album absent de Deezer `r66b0a5a1-4922f7cc`
+- Kaaris · 43ème Bima · Déjà vu (4:09) : album absent de Deezer `r66b0a5a1-d7462aab`
+- Kaaris · 43ème Bima · Mets moi prem’s (3:17) : album absent de Deezer `r66b0a5a1-915dcfdf`
+- Kaaris · 43ème Bima · Telephone (2:11) : album absent de Deezer `r66b0a5a1-20b77f1f`
+- Kaaris · 43ème Bima · Mes pulsions (4:04) : album absent de Deezer `r66b0a5a1-7b6fe227`
+- Kaaris · 43ème Bima · Qu’est ce qui nous arrive ? (3:29) : album absent de Deezer `r66b0a5a1-f0f79aea`
+- Kaaris · 43ème Bima · Aéroport (1:49) : album absent de Deezer `r66b0a5a1-3e5edb43`
+- Kaaris · 43ème Bima · Bouana (3:57) : album absent de Deezer `r66b0a5a1-bf7733d8`
+- Kaaris · 43ème Bima · On est chez nous partout (3:53) : album absent de Deezer `r66b0a5a1-64decdc8`
+- Kaaris · 43ème Bima · Mes pulsions (remix) (4:04) : album absent de Deezer `r66b0a5a1-eabe02cc`
+- Kaaris · 43ème Bima · Outro (2:34) : album absent de Deezer `r66b0a5a1-860bc709`
+- Kaaris · Z.E.R.O. · Criminelle League (5:03) : titre absent de l’album Deezer `rbd6e6d9f-b5032ac9`
 - La Fouine · Capitale du Crime, Volume 3 · C’est bien de... (3:45) : titre absent de l’album Deezer `r66b35777-7e532cdd`
 - La Fouine · Capitale du Crime, Volume 3 · A la youv (3:33) : titre absent de l’album Deezer `r66b35777-66ffecf9`
 - La Fouine · Capitale du Crime, Volume 3 · On me disait (3:34) : titre absent de l’album Deezer `r66b35777-d5c38d5e`
@@ -55,17 +68,18 @@ L'app essaie encore Apple Music à la lecture.
 - WeRenoi · Diamant Noir · BOSS (3:15) : sur Deezer, mais sans extrait `r5551d56d-198bc164`
 - WeRenoi · Diamant Noir · Célébrité (1:54) : titre absent de l’album Deezer `r5551d56d-f0a2040e`
 
-## Titre écrit autrement sur Deezer (48), à relire
+## Titre écrit autrement sur Deezer (49), à relire
 
 - Alonzo · Les Temps modernes · « Guarcia civil » (2:13) → « Guardia Civil » (2:12) https://www.deezer.com/track/5193213
 - Alonzo · Stone · « Stone I » (1:08) → « Stone l » (1:08) https://www.deezer.com/track/827411302
 - Alonzo · Stone · « Stone II » (2:31) → « Stone ll » (2:30) https://www.deezer.com/track/827411342
 - Bigflo & Oli · La Vie de rêve · « Demain » (4:12) → « Demain (Bigflo & Oli X Petit Biscuit) » (4:12) https://www.deezer.com/track/714021822
 - Booba · Ouest Side · « Pittbull » (3:52) → « Pitbull » (3:49) https://www.deezer.com/track/369711491
+- Gradur · L’Homme au bob · « BANG BANG » (3:45) → « BANG BANG (SchweitzerNVRsquaad) » (3:44) https://www.deezer.com/track/2252856627
 - Gradur · ShegueyVara 2 · « Catachanababy » (3:29) → « Catchanababy » (3:29) https://www.deezer.com/track/4053341001
 - Gradur · ShegueyVara 2 · « Bouge ton labou » (2:34) → « Bouge ton lebou » (2:33) https://www.deezer.com/track/4053341011
-- Gradur · L’Homme au bob · « BANG BANG » (3:45) → « BANG BANG (SchweitzerNVRsquaad) » (3:44) https://www.deezer.com/track/2252856627
 - IAM · Saison 5 · « Tu le sais, Part I / Tu le sais, Part II » (4:31) → « Tu le sais part I / tu la sais part II » (4:30) https://www.deezer.com/track/929263
+- Kaaris · Z.E.R.O. · « Hémophyle » (3:56) → « Hémophiles » (3:54) https://www.deezer.com/track/3175069881
 - Kery James · Réel · « Lettre à mon public » (7:24) → « Lettre à mon public (Longue version) » (7:26) https://www.deezer.com/track/365936071
 - La Fouine · Aller retour · « Intro » (0:58) → « Aller retour (Intro) » (0:58) https://www.deezer.com/track/554583
 - La Fouine · Aller retour · « On s’en bat les c******s » (4:05) → « On s'en bat les c... » (4:05) https://www.deezer.com/track/568084

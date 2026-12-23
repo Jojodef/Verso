@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-23T14:09:22.143Z",
+  "genere_le": "2026-12-23T17:48:22.485Z",
   "artistes": [
     {
       "id": "iam",
@@ -56,13 +56,6 @@
       "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9",
       "albums": 1,
       "titres": 14
-    },
-    {
-      "id": "kaaris",
-      "nom": "Kaaris",
-      "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
-      "albums": 1,
-      "titres": 17
     },
     {
       "id": "booba",
@@ -217,6 +210,13 @@
       "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a",
       "albums": 13,
       "titres": 215
+    },
+    {
+      "id": "kaaris",
+      "nom": "Kaaris",
+      "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
+      "albums": 12,
+      "titres": 180
     }
   ]
 }

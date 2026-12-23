@@ -140,7 +140,20 @@
   {
     "nom": "Kaaris",
     "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
-    "albums": ["Or noir"]
+    "albums": [
+      "43ème Bima",
+      { "titre": "Z.E.R.O.", "edition": "f396ee24-71d5-4c6d-9cde-40405feed84b" },
+      "Or noir",
+      { "titre": "Or noir, part II", "date": "2014" },
+      { "titre": "Le bruit de mon âme", "edition": "8ba2c6fb-96bb-4301-a2b0-2912b65db76e" },
+      "Double F**k",
+      "Okou Gnakouri",
+      "Dozo",
+      { "titre": "Or noir, part 3", "edition": "6a4c4d2b-d952-4e6c-af87-957eacaac0d7" },
+      { "titre": "2.7.0", "edition": "2f406b9a-ae65-498f-8279-d410db08c872" },
+      "Day One",
+      "BYAKUGAN"
+    ]
   },
   {
     "nom": "Niska",
