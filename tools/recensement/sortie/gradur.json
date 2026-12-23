@@ -1,0 +1,930 @@
+{
+  "id": "gradur",
+  "nom": "Gradur",
+  "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1990-11-28",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "drill",
+    "hardcore hip hop",
+    "trap"
+  ],
+  "bio": {
+    "texte": "Gradur, de son vrai nom Wanani Gradi-Mariadi, né le 28 novembre 1990 à Roubaix, est un rappeur, chanteur et ancien militaire franco-congolais qui fait partie, avec les rappeurs Cahiips, Nyda et Brabra, du collectif Sheguey Squaad.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Gradur",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "L’Homme au bob",
+      "mbid": "9130732b-6086-4be8-aa2b-f6c87525c841",
+      "type": "Album",
+      "date": "2015-02-23",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "434f84cd-7760-4171-a20c-2cd4cfe3a1ff",
+        "date": "2015-02-23",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-02-23",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2015-02-23",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/9130732b-6086-4be8-aa2b-f6c87525c841/front-250",
+        "url_500": "https://coverartarchive.org/release-group/9130732b-6086-4be8-aa2b-f6c87525c841/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Calibré",
+          "duree": "2:51",
+          "duree_ms": 171093,
+          "mbid": "c9929e23-1513-42cb-930b-9e72b58efbdc"
+        },
+        {
+          "n": 2,
+          "titre": "Terrasser",
+          "duree": "3:41",
+          "duree_ms": 221453,
+          "mbid": "bf04a875-5f47-4241-a944-d298f1deafa7"
+        },
+        {
+          "n": 3,
+          "titre": "J’donne ça",
+          "duree": "4:39",
+          "duree_ms": 279133,
+          "mbid": "54215333-a48e-4411-a63f-919ddaf115b2"
+        },
+        {
+          "n": 4,
+          "titre": "Jamais",
+          "duree": "3:07",
+          "duree_ms": 187147,
+          "mbid": "bbc53342-811d-4eaa-8429-3a5e1519efbd"
+        },
+        {
+          "n": 5,
+          "titre": "Militarizé",
+          "duree": "4:30",
+          "duree_ms": 269653,
+          "mbid": "6413addf-959a-4d6a-9162-92023cec5779"
+        },
+        {
+          "n": 6,
+          "titre": "Bloody Murder",
+          "duree": "4:12",
+          "duree_ms": 251933,
+          "mbid": "24032c93-4319-4220-b4a1-82550893b0ec"
+        },
+        {
+          "n": 7,
+          "titre": "R.D.C",
+          "duree": "4:49",
+          "duree_ms": 289067,
+          "mbid": "fd2eac89-d6ef-4481-9ae8-3a10fd850153"
+        },
+        {
+          "n": 8,
+          "titre": "Priez pour moi",
+          "duree": "3:36",
+          "duree_ms": 215587,
+          "mbid": "1be08443-aa0e-4e66-9f71-234737b280c3"
+        },
+        {
+          "n": 9,
+          "titre": "BANG BANG",
+          "duree": "3:45",
+          "duree_ms": 224640,
+          "mbid": "d4b09fa9-1fef-4f60-ad9b-7e5b4f31939c"
+        },
+        {
+          "n": 10,
+          "titre": "Stringer Bell",
+          "duree": "4:22",
+          "duree_ms": 262160,
+          "mbid": "8c026a42-b7f0-4c03-aefc-6ef9f2eb04e8"
+        },
+        {
+          "n": 11,
+          "titre": "Verre de sky",
+          "duree": "3:54",
+          "duree_ms": 234453,
+          "mbid": "693f1eed-f6df-4125-b821-3b49de1bcc49"
+        },
+        {
+          "n": 12,
+          "titre": "La Douille",
+          "duree": "4:54",
+          "duree_ms": 294267,
+          "mbid": "944f2356-d6d4-4fab-a8e6-5170bfb67358"
+        },
+        {
+          "n": 13,
+          "titre": "Beef",
+          "duree": "5:09",
+          "duree_ms": 309400,
+          "mbid": "7bf4fbd4-382a-4358-9163-1b2df39cd07b"
+        },
+        {
+          "n": 14,
+          "titre": "Makak",
+          "duree": "3:56",
+          "duree_ms": 236227,
+          "mbid": "f49e7f7c-1ad9-4739-9e35-abe58177d0da"
+        },
+        {
+          "n": 15,
+          "titre": "#LHOMMEAUBOB",
+          "duree": "4:24",
+          "duree_ms": 264240,
+          "mbid": "f22ac73d-868a-436b-aa0a-91f281e22230"
+        },
+        {
+          "n": 16,
+          "titre": "Secteur",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "384b3ba6-ab57-4267-b3a5-6d145f26fc3b"
+        },
+        {
+          "n": 17,
+          "titre": "Confessions",
+          "duree": "5:04",
+          "duree_ms": 303760,
+          "mbid": "0272b780-5023-44e8-bc09-027287d1199b"
+        }
+      ]
+    },
+    {
+      "titre": "ShegueyVara 2",
+      "mbid": "37f69b20-50ac-4589-bb81-68a014367d74",
+      "type": "Mixtape",
+      "date": "2015-11-27",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "afa23ff2-1750-4543-a17d-32aec80c94ad",
+        "date": "2015-11-27",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2015-11-27",
+          "pays": "XW",
+          "titres": 30
+        },
+        {
+          "date": "2015-11-27",
+          "pays": "FR",
+          "titres": 30
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/37f69b20-50ac-4589-bb81-68a014367d74/front-250",
+        "url_500": "https://coverartarchive.org/release-group/37f69b20-50ac-4589-bb81-68a014367d74/front-500",
+        "existe": null
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "5d7041fc-6a8f-4d46-9320-e8b68de9b0b4"
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "Ma paki mé niéma",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "9d0e14ef-e328-40fe-bf76-50345596bffa"
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "Los Santos",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "45361be9-461c-4b51-81d3-e7ae4522d7db"
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "Passe à la caisse",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "0a18ceef-8dc5-48d5-a95e-dbe8c6593935"
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "Tu crois que je mens",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "3dab4429-aac4-4aaa-b77f-31b2fc2fa719"
+        },
+        {
+          "disque": 1,
+          "n": 6,
+          "titre": "La Peuf",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "5245984f-8912-431c-8f9c-45107a2bfbf5"
+        },
+        {
+          "disque": 1,
+          "n": 7,
+          "titre": "Catachanababy",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "f6814393-56f9-48bb-88a5-5b2bbcfaa38d"
+        },
+        {
+          "disque": 1,
+          "n": 8,
+          "titre": "Bouge ton labou",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "4ddb2408-16ea-4148-9696-f18b82a4dd51"
+        },
+        {
+          "disque": 1,
+          "n": 9,
+          "titre": "Philly",
+          "duree": "4:49",
+          "duree_ms": 289000,
+          "mbid": "8bc393c1-f509-4b92-be1a-233d10fe165b"
+        },
+        {
+          "disque": 1,
+          "n": 10,
+          "titre": "Est-ce que ?",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "8a831251-4c25-44ca-a4e1-e139917739ab"
+        },
+        {
+          "disque": 1,
+          "n": 11,
+          "titre": "Grady",
+          "duree": "3:59",
+          "duree_ms": 239000,
+          "mbid": "ed9174d2-579a-42df-946e-1d07488d336e"
+        },
+        {
+          "disque": 1,
+          "n": 12,
+          "titre": "La Moula",
+          "duree": "4:14",
+          "duree_ms": 254000,
+          "mbid": "c37f015a-96aa-4d34-81b5-0d3bbc7c65e5"
+        },
+        {
+          "disque": 1,
+          "n": 13,
+          "titre": "Balti",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "716f1311-6a50-4e99-9c51-d191b00877e2"
+        },
+        {
+          "disque": 1,
+          "n": 14,
+          "titre": "Bandit",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "f3970308-0e7e-40b0-934a-6656c51ad66f"
+        },
+        {
+          "disque": 1,
+          "n": 15,
+          "titre": "Paire de cazal",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "bd62a859-345d-4c55-a8da-b7a581438f08"
+        },
+        {
+          "disque": 1,
+          "n": 16,
+          "titre": "Squad",
+          "duree": "4:29",
+          "duree_ms": 269000,
+          "mbid": "7d499a49-5627-4d40-ac9a-777c0e756f47"
+        },
+        {
+          "disque": 1,
+          "n": 17,
+          "titre": "#PTT",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "9f6efafb-06e3-4bb1-a195-57e964543880"
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "Kumbaya",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "8e3c4343-218b-4c37-8011-ff6d0b8d9a2c"
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "Rosa",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "040004ac-11fc-4848-b9ac-511fc46afb6d"
+        },
+        {
+          "disque": 2,
+          "n": 3,
+          "titre": "Illegal",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "5ab459b7-0c3d-4823-96d9-1de9aceef096"
+        },
+        {
+          "disque": 2,
+          "n": 4,
+          "titre": "D’or et de platine",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "83b4b8e1-bad2-41b4-9588-88dae1cd71be"
+        },
+        {
+          "disque": 2,
+          "n": 5,
+          "titre": "Je m’en vais",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "717832e6-c725-427c-a1c0-70460254178f"
+        },
+        {
+          "disque": 2,
+          "n": 6,
+          "titre": "Donne-moi ta main",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "f8f5393f-0434-4865-89be-88ce87191b10"
+        },
+        {
+          "disque": 2,
+          "n": 7,
+          "titre": "Maille",
+          "duree": "4:04",
+          "duree_ms": 244000,
+          "mbid": "283490cd-7806-49a9-b674-9bb6a99f83c5"
+        },
+        {
+          "disque": 2,
+          "n": 8,
+          "titre": "Laisse-moi oublier",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "291c0121-091e-401a-a7cb-146f8834f4fb"
+        },
+        {
+          "disque": 2,
+          "n": 9,
+          "titre": "La Mala",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "68aa27ae-0c28-4b02-beaf-65d235f73a4e"
+        },
+        {
+          "disque": 2,
+          "n": 10,
+          "titre": "Elle était",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "742348fc-e82d-437b-be50-0d0f583d2be1"
+        },
+        {
+          "disque": 2,
+          "n": 11,
+          "titre": "Concentrate",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "8456b7a0-e7e2-46df-8f01-99aa8a24a513"
+        },
+        {
+          "disque": 2,
+          "n": 12,
+          "titre": "Trap Queen",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "11b69338-3b6d-46e8-ace3-e51b12957871"
+        },
+        {
+          "disque": 2,
+          "n": 13,
+          "titre": "Motema",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "91fcdc49-41d2-47e4-aa1c-d9768dd95615"
+        }
+      ]
+    },
+    {
+      "titre": "Where Is l’album de Gradur",
+      "mbid": "0d314138-9f52-4bb5-9957-034c24c2f679",
+      "type": "Album",
+      "date": "2016-11-25",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "023a30a3-206a-4e60-b5e9-152c85a3720c",
+        "date": "2016-11-25",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2016-11-25",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2016-11-25",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0d314138-9f52-4bb5-9957-034c24c2f679/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0d314138-9f52-4bb5-9957-034c24c2f679/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:25",
+          "duree_ms": 145427,
+          "mbid": "6b484427-aaae-456c-9c54-3a711988a22e"
+        },
+        {
+          "n": 2,
+          "titre": "Cherche la monnaie",
+          "duree": "3:04",
+          "duree_ms": 184187,
+          "mbid": "3caede3e-9a27-4e78-a22b-60ad2e148de9"
+        },
+        {
+          "n": 3,
+          "titre": "Bigo",
+          "duree": "3:08",
+          "duree_ms": 188467,
+          "mbid": "280ccd69-5533-4715-8cba-6cd6b0471c1c"
+        },
+        {
+          "n": 4,
+          "titre": "Flex",
+          "duree": "2:57",
+          "duree_ms": 176973,
+          "mbid": "9fd395bc-d555-4220-94ae-94679ea06372"
+        },
+        {
+          "n": 5,
+          "titre": "Dolla",
+          "duree": "3:45",
+          "duree_ms": 225467,
+          "mbid": "e641979f-4dc1-4c8c-a062-fb1185111522"
+        },
+        {
+          "n": 6,
+          "titre": "Dans ma vie",
+          "duree": "3:07",
+          "duree_ms": 186507,
+          "mbid": "d2283c1a-43c8-4c46-93d4-c79f8cd1fb3d"
+        },
+        {
+          "n": 7,
+          "titre": "Benz",
+          "duree": "3:07",
+          "duree_ms": 187227,
+          "mbid": "ff8805c9-8ba8-43fd-a9a8-13b4ceabab6b"
+        },
+        {
+          "n": 8,
+          "titre": "Ken",
+          "duree": "3:36",
+          "duree_ms": 216413,
+          "mbid": "a09d1bf1-eb68-4358-bb9d-5e0334be9d8d"
+        },
+        {
+          "n": 9,
+          "titre": "Beue shit",
+          "duree": "3:39",
+          "duree_ms": 218920,
+          "mbid": "f7c2df08-0d58-493b-be3a-1ca66f4335be"
+        },
+        {
+          "n": 10,
+          "titre": "Never Change",
+          "duree": "3:11",
+          "duree_ms": 191160,
+          "mbid": "f3b171e0-cb9e-4eb6-966c-5169ddde729f"
+        },
+        {
+          "n": 11,
+          "titre": "Oblah",
+          "duree": "3:31",
+          "duree_ms": 211320,
+          "mbid": "a36b985b-cec7-42b5-9470-541d60762760"
+        },
+        {
+          "n": 12,
+          "titre": "Coller serré",
+          "duree": "3:17",
+          "duree_ms": 197173,
+          "mbid": "8c976be2-c48f-4e55-b10d-60a29d90cd03"
+        },
+        {
+          "n": 13,
+          "titre": "Bibi",
+          "duree": "3:15",
+          "duree_ms": 195173,
+          "mbid": "2ed4dc7f-0727-416d-9d32-13bb59535f74"
+        },
+        {
+          "n": 14,
+          "titre": "Encore",
+          "duree": "3:02",
+          "duree_ms": 182467,
+          "mbid": "c58a14bd-9af7-46ee-a4d5-e5fad24c1fbe"
+        },
+        {
+          "n": 15,
+          "titre": "Wanani Gradi Mariadi",
+          "duree": "3:17",
+          "duree_ms": 197253,
+          "mbid": "1698c421-99cb-4e2f-971e-fe74c6372b73"
+        },
+        {
+          "n": 16,
+          "titre": "Maman",
+          "duree": "3:37",
+          "duree_ms": 217040,
+          "mbid": "43ccd865-1e3c-4772-9c80-240809973ee1"
+        }
+      ]
+    },
+    {
+      "titre": "Zone 59",
+      "mbid": "1da5ded4-b3c0-43f1-b59f-df81a90f4a59",
+      "type": "Album",
+      "date": "2019-11-29",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "5d670d79-43ba-4a26-be89-f7eaa124dcd2",
+        "date": "2019-11-29",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2019-11-29",
+          "pays": "XW",
+          "titres": 22
+        },
+        {
+          "date": "2019-11-29",
+          "pays": "FR",
+          "titres": 21
+        },
+        {
+          "date": "2020-08-06",
+          "pays": "XW",
+          "titres": 23
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/1da5ded4-b3c0-43f1-b59f-df81a90f4a59/front-250",
+        "url_500": "https://coverartarchive.org/release-group/1da5ded4-b3c0-43f1-b59f-df81a90f4a59/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Sauvage",
+          "duree": "2:59",
+          "duree_ms": 178787,
+          "mbid": "d05b5086-3377-44ba-a43d-a0ed3c070381"
+        },
+        {
+          "n": 2,
+          "titre": "Atlanta",
+          "duree": "3:16",
+          "duree_ms": 195747,
+          "mbid": "f2ef987e-0cb8-46b8-9468-92888bd431f3"
+        },
+        {
+          "n": 3,
+          "titre": "BLH",
+          "duree": "3:32",
+          "duree_ms": 211933,
+          "mbid": "2be8ef14-6a91-436a-bfd1-2308e0bbf6e3"
+        },
+        {
+          "n": 4,
+          "titre": "Rari",
+          "duree": "2:53",
+          "duree_ms": 173387,
+          "mbid": "e8375100-cf4c-4bae-b1b8-2d054ddd2d96"
+        },
+        {
+          "n": 5,
+          "titre": "Zone 59",
+          "duree": "2:44",
+          "duree_ms": 163600,
+          "mbid": "6601d72e-8001-4350-801e-435a42238e31"
+        },
+        {
+          "n": 6,
+          "titre": "Méchant Sheguey",
+          "duree": "3:05",
+          "duree_ms": 185173,
+          "mbid": "55c13a6c-4f06-4c66-aeda-f0a6cda348ad"
+        },
+        {
+          "n": 7,
+          "titre": "Ne reviens pas",
+          "duree": "3:09",
+          "duree_ms": 188613,
+          "mbid": "f27f711c-f978-4ae4-9848-e96d0cf7a075"
+        },
+        {
+          "n": 8,
+          "titre": "Pour la vie",
+          "duree": "3:06",
+          "duree_ms": 185667,
+          "mbid": "c280a885-5637-45e7-bae9-07e97c6ec42e"
+        },
+        {
+          "n": 9,
+          "titre": "Billets",
+          "duree": "3:16",
+          "duree_ms": 195853,
+          "mbid": "88508b51-0cfd-441b-bfdf-42852825f427"
+        },
+        {
+          "n": 10,
+          "titre": "Ma petite",
+          "duree": "3:14",
+          "duree_ms": 193907,
+          "mbid": "8345a237-4b23-4207-a388-9d0d4715b714"
+        },
+        {
+          "n": 11,
+          "titre": "Rends-moi mes lovés",
+          "duree": "2:49",
+          "duree_ms": 169373,
+          "mbid": "6993ad7e-e614-470e-af49-1498778b7adb"
+        },
+        {
+          "n": 12,
+          "titre": "AMG",
+          "duree": "2:39",
+          "duree_ms": 159347,
+          "mbid": "f7e3f9e0-9eea-42a8-b3c0-1d27bab877c3"
+        },
+        {
+          "n": 13,
+          "titre": "The Wire",
+          "duree": "2:54",
+          "duree_ms": 174147,
+          "mbid": "d208472e-697c-4c83-af62-a010dd735749"
+        },
+        {
+          "n": 14,
+          "titre": "Baby Mama",
+          "duree": "3:31",
+          "duree_ms": 211027,
+          "mbid": "aa7ff2db-a488-4c5b-9f76-b2605f3c930c"
+        },
+        {
+          "n": 15,
+          "titre": "Juste 1 minute",
+          "duree": "2:56",
+          "duree_ms": 175547,
+          "mbid": "979488a4-9129-4f1e-97f3-b125fb4a7719"
+        },
+        {
+          "n": 16,
+          "titre": "1er contact",
+          "duree": "3:55",
+          "duree_ms": 234947,
+          "mbid": "65baf97e-5b7a-4ed9-925f-17c8e6998d18"
+        },
+        {
+          "n": 17,
+          "titre": "OG",
+          "duree": "3:06",
+          "duree_ms": 185667,
+          "mbid": "5a1f46c8-ae69-41c4-b268-5b6cbbbf680d"
+        },
+        {
+          "n": 18,
+          "titre": "Rolling Stones",
+          "duree": "3:23",
+          "duree_ms": 202853,
+          "mbid": "fc5f19a2-9134-4074-abd5-b9d85ba2da8c"
+        },
+        {
+          "n": 19,
+          "titre": "Petit frère",
+          "duree": "2:44",
+          "duree_ms": 163520,
+          "mbid": "893fdda9-7bd2-4875-8d61-db21c3d32555"
+        },
+        {
+          "n": 20,
+          "titre": "On avait tout pour nous",
+          "duree": "3:16",
+          "duree_ms": 196293,
+          "mbid": "56dd9883-f5e7-4fb8-8790-b3749cee4247"
+        },
+        {
+          "n": 21,
+          "titre": "Sheguey 13",
+          "duree": "3:26",
+          "duree_ms": 206171,
+          "mbid": "196d4d7c-0b2d-47cc-8e32-4aecaf30ca55"
+        },
+        {
+          "n": 22,
+          "titre": "Ne reviens pas (remix)",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "d1b5fa2c-787e-44f1-a4a2-ff8d2518837a"
+        }
+      ]
+    },
+    {
+      "titre": "Décennie",
+      "mbid": "be0ebde2-2128-4d3f-8433-9f988cd203f8",
+      "type": "Album",
+      "date": "2026-04-24",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "342f6a32-06ac-4bde-a07e-72a653137541",
+        "date": "2026-04-24",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-04-24",
+          "pays": "XW",
+          "titres": 16
+        },
+        {
+          "date": "2026-04-24",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/be0ebde2-2128-4d3f-8433-9f988cd203f8/front-250",
+        "url_500": "https://coverartarchive.org/release-group/be0ebde2-2128-4d3f-8433-9f988cd203f8/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Décennie",
+          "duree": "2:37",
+          "duree_ms": 157375,
+          "mbid": "88babb62-2c57-4720-870c-46e56797b69b"
+        },
+        {
+          "n": 2,
+          "titre": "Train de vie de Pacha",
+          "duree": "2:19",
+          "duree_ms": 138917,
+          "mbid": "103ee5b7-43fd-462c-9252-12f51bd15245"
+        },
+        {
+          "n": 3,
+          "titre": "Opps",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "44f6459a-fcb2-4326-b867-b4c213a8787e"
+        },
+        {
+          "n": 4,
+          "titre": "Broly",
+          "duree": "2:44",
+          "duree_ms": 164240,
+          "mbid": "700fb0de-f0d6-4b96-a506-b360c17bc850"
+        },
+        {
+          "n": 5,
+          "titre": "Vacances sur la côte",
+          "duree": "2:10",
+          "duree_ms": 130004,
+          "mbid": "af39922c-bdd9-4936-a594-8592b3a8baf8"
+        },
+        {
+          "n": 6,
+          "titre": "Bolide",
+          "duree": "2:59",
+          "duree_ms": 179496,
+          "mbid": "c6e6ec7f-3920-4b37-a848-5cd91b336821"
+        },
+        {
+          "n": 7,
+          "titre": "Musala",
+          "duree": "2:35",
+          "duree_ms": 154500,
+          "mbid": "d57348c1-eeb1-44c0-aa58-27606c43cadf"
+        },
+        {
+          "n": 8,
+          "titre": "Plus jamais",
+          "duree": "2:42",
+          "duree_ms": 161684,
+          "mbid": "28cf9c1c-0ab2-4ef8-8e82-b926603a91ca"
+        },
+        {
+          "n": 9,
+          "titre": "4 saisons",
+          "duree": "2:38",
+          "duree_ms": 158045,
+          "mbid": "5d8989d9-15fe-441a-9763-a342aa520bdb"
+        },
+        {
+          "n": 10,
+          "titre": "4 années",
+          "duree": "2:40",
+          "duree_ms": 160125,
+          "mbid": "1d54f077-ef6d-46ab-bc3e-97bf59db480a"
+        },
+        {
+          "n": 11,
+          "titre": "Lettre d’un banlieusard",
+          "duree": "2:46",
+          "duree_ms": 165750,
+          "mbid": "52a5bb1e-857e-44f6-adab-c12c18ff8edd"
+        },
+        {
+          "n": 12,
+          "titre": "Foutu succès",
+          "duree": "2:57",
+          "duree_ms": 177240,
+          "mbid": "9577d9f1-8041-4169-a664-a0d617baaa46"
+        },
+        {
+          "n": 13,
+          "titre": "Parano",
+          "duree": "2:42",
+          "duree_ms": 162442,
+          "mbid": "61d80fbd-397a-4adc-9c7a-7e3afa3b4ee4"
+        },
+        {
+          "n": 14,
+          "titre": "Comme un Sheguey",
+          "duree": "2:39",
+          "duree_ms": 159376,
+          "mbid": "90743fde-f6bc-4d42-aeeb-7f67ebaee58f"
+        },
+        {
+          "n": 15,
+          "titre": "Les amis d’avant",
+          "duree": "2:34",
+          "duree_ms": 153752,
+          "mbid": "081ef581-661d-4e18-8f62-53230cb95a18"
+        },
+        {
+          "n": 16,
+          "titre": "Pas solo",
+          "duree": "2:41",
+          "duree_ms": 161277,
+          "mbid": "42e6c0f0-6453-4b49-8686-2a41276bc04a"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 8,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T14:08:02.773Z"
+}

@@ -1,0 +1,426 @@
+{
+  "id": "tk",
+  "nom": "TK",
+  "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Mehdi Benafa, connu sous le nom de scène TK et également sous les surnoms de TK13 ou encore TK13002 est un rappeur et chanteur français. Connu pour son style festif et mélancolique, ainsi que pour son apparence masquée. Il apparaît toujours avec un masque de Guy Fawkes, noir ou blanc. Il s’est fait connaître grâce au soutien du rappeur Jul.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/TK_(rappeur)",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Pas ouehda",
+      "mbid": "de60a756-3de6-4aa9-b86d-858ddf555783",
+      "type": "Album",
+      "date": "2020-12-04",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "8a9f9cda-021e-49eb-b997-63dc6e52671c",
+        "date": "2020-11-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-11-20",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2020-12-04",
+          "pays": "AF",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/de60a756-3de6-4aa9-b86d-858ddf555783/front-250",
+        "url_500": "https://coverartarchive.org/release-group/de60a756-3de6-4aa9-b86d-858ddf555783/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Début de l’album",
+          "duree": "2:44",
+          "duree_ms": 164440,
+          "mbid": "02788905-4928-44f9-a04e-e90338987f20"
+        },
+        {
+          "n": 2,
+          "titre": "Nobody",
+          "duree": "2:42",
+          "duree_ms": 162040,
+          "mbid": "c224c16b-8b6f-4def-adf3-067cc6b4cb2f"
+        },
+        {
+          "n": 3,
+          "titre": "Du rêve",
+          "duree": "3:18",
+          "duree_ms": 198426,
+          "mbid": "66a55fb5-ea35-407f-9d0f-329943229fdf"
+        },
+        {
+          "n": 4,
+          "titre": "Tranquillement",
+          "duree": "2:57",
+          "duree_ms": 177066,
+          "mbid": "3537b7ec-6bdf-4854-b509-65cc079b7f71"
+        },
+        {
+          "n": 5,
+          "titre": "Dimanche",
+          "duree": "3:14",
+          "duree_ms": 194106,
+          "mbid": "84d2ccab-bd01-4a52-99e2-ecf5d9743ec3"
+        },
+        {
+          "n": 6,
+          "titre": "Crush",
+          "duree": "3:01",
+          "duree_ms": 181426,
+          "mbid": "c07fe813-f00c-4fd0-8459-28630030942a"
+        },
+        {
+          "n": 7,
+          "titre": "Freestyle Skyrock 4",
+          "duree": "3:09",
+          "duree_ms": 188906,
+          "mbid": "d636256c-bd57-484e-8214-aada581e00b7"
+        },
+        {
+          "n": 8,
+          "titre": "À qui la faute ?",
+          "duree": "3:22",
+          "duree_ms": 201760,
+          "mbid": "bddc274f-f8ab-449d-9e21-65ef0d557ec3"
+        },
+        {
+          "n": 9,
+          "titre": "Je pense plus à toi",
+          "duree": "2:46",
+          "duree_ms": 166266,
+          "mbid": "6832ac5f-9045-4a69-ba43-65b466445ec4"
+        },
+        {
+          "n": 10,
+          "titre": "Le Crime",
+          "duree": "3:45",
+          "duree_ms": 225386,
+          "mbid": "9ac3d582-5d28-4513-9682-a843e8af93b2"
+        },
+        {
+          "n": 11,
+          "titre": "Bon anniversaire maman",
+          "duree": "4:18",
+          "duree_ms": 257706,
+          "mbid": "a512a4da-dafe-4e19-a918-67d23c8c36fd"
+        },
+        {
+          "n": 12,
+          "titre": "OK d’accord",
+          "duree": "3:11",
+          "duree_ms": 191120,
+          "mbid": "d6028163-012d-466a-9262-d79016a08f6b"
+        },
+        {
+          "n": 13,
+          "titre": "Call of Duty",
+          "duree": "4:16",
+          "duree_ms": 256279,
+          "mbid": "3d77c276-c736-4fa0-9388-91c92cdc1c86"
+        },
+        {
+          "n": 14,
+          "titre": "Bellucci",
+          "duree": "3:17",
+          "duree_ms": 196826,
+          "mbid": "5342cb5d-5240-41d1-a993-d2ec32e22978"
+        },
+        {
+          "n": 15,
+          "titre": "Reste avec moi",
+          "duree": "3:13",
+          "duree_ms": 192986,
+          "mbid": "ca5a52dd-7fc2-45e2-9810-45973ee8c206"
+        },
+        {
+          "n": 16,
+          "titre": "Elle piste elle piste",
+          "duree": "3:17",
+          "duree_ms": 196960,
+          "mbid": "781eeb0f-65d6-4ed5-89fc-29f50fc8bd98"
+        },
+        {
+          "n": 17,
+          "titre": "Fin de l’album. merci",
+          "duree": "5:18",
+          "duree_ms": 318200,
+          "mbid": "4003e973-bdef-492c-bd4f-ea180a6a32cc"
+        }
+      ]
+    },
+    {
+      "titre": "Dossier TK",
+      "mbid": "c0c141ce-6919-4f11-baa5-45e344debaf5",
+      "type": "Mixtape",
+      "date": "2022-01-14",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "14407b5f-5fcf-4863-a3cd-25ba93f9c829",
+        "date": "2022-01-01",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2022-01-01",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c0c141ce-6919-4f11-baa5-45e344debaf5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c0c141ce-6919-4f11-baa5-45e344debaf5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Kestafait",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "72600ab4-5db9-4851-a751-8be6a5abf67e"
+        },
+        {
+          "n": 2,
+          "titre": "Le seum",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "61fe83c1-8b8a-4017-8967-efad54f84028"
+        },
+        {
+          "n": 3,
+          "titre": "Tu Réponds Pas",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "bd48307b-ea17-4031-9a1a-1737262cc9d6"
+        },
+        {
+          "n": 4,
+          "titre": "Je gère",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "f20707a7-3822-48e9-88b4-c29cefb54640"
+        },
+        {
+          "n": 5,
+          "titre": "Scarface 1",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "49394c06-adcc-4bf4-9bea-b47e3937ab68"
+        },
+        {
+          "n": 6,
+          "titre": "Merci les Zhommes",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "3917a87a-e21c-4e52-b04c-2b17aed1c781"
+        },
+        {
+          "n": 7,
+          "titre": "Au charbon",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "88ea30d5-3932-4fde-85f6-76cc5ea5b7bc"
+        },
+        {
+          "n": 8,
+          "titre": "Bastardo",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "b80258d1-18fa-4460-b711-ec6c68017921"
+        },
+        {
+          "n": 9,
+          "titre": "Netflix",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "ba8f1925-be5f-465c-b591-0df3e694769a"
+        },
+        {
+          "n": 10,
+          "titre": "J’ai fait l’con",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "12e9fedb-0e9d-4c69-a21c-1c01c76aafae"
+        }
+      ]
+    },
+    {
+      "titre": "Avant la fête",
+      "mbid": "3a324512-dd52-4118-aabf-7c717a334901",
+      "type": "Album",
+      "date": "2022-07-01",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "039b72f9-fc44-419c-906b-21bddd38b5d3",
+        "date": "2022-07-01",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2022-07-01",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2022-08-12",
+          "pays": "DZ",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3a324512-dd52-4118-aabf-7c717a334901/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3a324512-dd52-4118-aabf-7c717a334901/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Les deux",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "2e19a399-b782-4a25-a2bd-cda72a1fcc2b"
+        },
+        {
+          "n": 2,
+          "titre": "Tagada",
+          "duree": "3:23",
+          "duree_ms": 202920,
+          "mbid": "d325f8dd-7bc8-4111-8634-b5f1e1a42f03"
+        },
+        {
+          "n": 3,
+          "titre": "Bisou Omri",
+          "duree": "3:36",
+          "duree_ms": 215512,
+          "mbid": "01040c45-281a-4d8d-9f9f-2f2acb61b580"
+        },
+        {
+          "n": 4,
+          "titre": "Prada",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "7bf97445-db4b-49c5-8b0e-d96b5dcb97a9"
+        },
+        {
+          "n": 5,
+          "titre": "Carton rouge",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "104559ec-d449-4e2b-891f-8f6f182e060a"
+        },
+        {
+          "n": 6,
+          "titre": "La mort et les soucis (30k)",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "6e773c5f-5f7b-4cd5-bfa6-629691a11354"
+        },
+        {
+          "n": 7,
+          "titre": "BB BB BB",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "b6d2edaa-5980-47b7-91dd-d67ab69324b9"
+        },
+        {
+          "n": 8,
+          "titre": "La tartine",
+          "duree": "3:04",
+          "duree_ms": 184200,
+          "mbid": "603225c5-c805-4f2d-aa74-2cdf16974841"
+        },
+        {
+          "n": 9,
+          "titre": "Tu vas rappeler",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "3580246c-3764-474a-ac31-57b7418b3096"
+        },
+        {
+          "n": 10,
+          "titre": "Ils vont dire que je suis fou",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "57dc3f5c-610b-40a2-9769-bae3163b3568"
+        },
+        {
+          "n": 11,
+          "titre": "Mat riskich (Would el Houma), Pt. 1",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "ea3bd1db-edfd-4dc4-bdbc-fcb81c716782"
+        },
+        {
+          "n": 12,
+          "titre": "Ma chouchou (TPO)",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "1ca9fa14-677f-42a6-9da1-1e114acb0861"
+        },
+        {
+          "n": 13,
+          "titre": "Le 7",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "cf77ac23-cfda-4af6-97bd-e9d1fa324313"
+        },
+        {
+          "n": 14,
+          "titre": "Une fois deux fois trois fois",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "7a57d576-6dd1-4bec-9819-de583d150f15"
+        },
+        {
+          "n": 15,
+          "titre": "Du mauvais côté de l’amour",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "d9f198d8-ff9f-4c5b-add7-731203245d91"
+        },
+        {
+          "n": 16,
+          "titre": "J’ai du mal",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "7ce12d90-3bc7-40cb-8613-660cc8a7c8c4"
+        },
+        {
+          "n": 17,
+          "titre": "Avant la fête",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "b47643ba-93f8-48af-a12c-8eb58b06cd51"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 3,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T14:08:41.042Z"
+}

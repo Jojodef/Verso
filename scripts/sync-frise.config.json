@@ -43,6 +43,11 @@
     "werenoi": { "deezer": 121672292, "snep": ["WERENOI"] },
     "la-fouine": { "deezer": 12778, "snep": ["LA FOUINE"] },
     "alonzo": { "deezer": 259729, "snep": ["ALONZO"] },
-    "sdm": { "deezer": 604107, "snep": ["SDM"] }
+    "sdm": { "deezer": 604107, "snep": ["SDM"] },
+    "mister-you": { "deezer": 256681, "snep": ["MISTER YOU"] },
+    "niro": { "deezer": 58624, "snep": ["NIRO"] },
+    "bigflo-oli": { "deezer": 5497121, "snep": ["BIGFLO & OLI"] },
+    "gradur": { "deezer": 5876247, "snep": ["GRADUR"] },
+    "tk": { "deezer": 261065, "snep": ["TK"] }
   }
 }

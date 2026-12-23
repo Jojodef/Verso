@@ -9,6 +9,13 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Alonzo,_lors_du_concert_du_ZEVENT_2025_-_04.jpg',
     at: [0.63, 0.5, 0.95],
   },
+  'bigflo-oli': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/P2N2019BigfloOli_16_%28cropped%29.jpg/960px-P2N2019BigfloOli_16_%28cropped%29.jpg',
+    by: 'Selbymay',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:P2N2019BigfloOli_16_(cropped).jpg',
+    at: [0.42, 0.29, 0.6],
+  },
   booba: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Booba_15%C3%A8me_%C3%A9dition_du_FEMUA_-_05.jpg/960px-Booba_15%C3%A8me_%C3%A9dition_du_FEMUA_-_05.jpg',
     by: 'BorisAhonon',
@@ -29,6 +36,13 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:P2N2023Gazo_2.jpg',
     at: [0.48, 0.5, 1],
+  },
+  gradur: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gradur.jpg/960px-Gradur.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Gradur.jpg',
+    at: [0.48, 0.4, 0.85],
   },
   iam: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg/960px-IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg',
@@ -99,6 +113,13 @@ export const PHOTOS = {
     lic: 'CC BY-SA 2.0',
     page: 'https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2022_-_Ninho_-_004.jpg',
     at: [0.5, 0.42, 0.75],
+  },
+  niro: {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/d/dd/NIRO%2C_rappeur_fran%C3%A7ais.png',
+    by: 'Kodintd',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:NIRO,_rappeur_fran%C3%A7ais.png',
+    at: [0.47, 0.5, 0.9],
   },
   niska: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/P2N2023Niska_01.jpg/960px-P2N2023Niska_01.jpg',

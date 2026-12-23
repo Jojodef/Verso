@@ -18,9 +18,11 @@ const UA = 'Punchboard-prototype/0.1 ( prototype local )';
 const LIBRE = /^(cc by(-sa)? \d|cc0|public domain)/i;
 const CADRE = {
   alonzo: [0.63, 0.5, 0.95],
+  'bigflo-oli': [0.42, 0.29, 0.6],
   booba: [0.45, 0.45, 0.85],
   damso: [0.5, 0.34, 0.9],
   gazo: [0.48, 0.5, 1],
+  gradur: [0.48, 0.4, 0.85],
   iam: [0.52, 0.5, 1],
   jul: [0.58, 0.3, 0.75],
   kaaris: [0.45, 0.26, 0.6],
@@ -31,6 +33,7 @@ const CADRE = {
   'mc-solaar': [0.45, 0.42, 0.8],
   nekfeu: [0.47, 0.35, 0.95],
   ninho: [0.5, 0.42, 0.75],
+  niro: [0.47, 0.5, 0.9],
   niska: [0.53, 0.35, 0.8],
   orelsan: [0.42, 0.3, 0.85],
   'oxmo-puccino': [0.5, 0.33, 1],

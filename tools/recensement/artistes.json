@@ -256,5 +256,67 @@
     "nom": "SDM",
     "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77",
     "albums": ["OCHO", "Liens du 100", "A LA VIE A LA MORT"]
+  },
+  {
+    "nom": "Mister You",
+    "mbid": "c614004f-7450-4172-b6fd-37ea95af1214",
+    "albums": [
+      "Mec de rue",
+      "Dans ma grotte",
+      "MDR 2",
+      "Le Prince",
+      "Le grand méchant You",
+      "Hasta la muerte",
+      "HLM2",
+      {
+        "titre": "HLM3",
+        "date": "2023-11-10"
+      },
+      "PLS"
+    ]
+  },
+  {
+    "nom": "Niro",
+    "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a",
+    "albums": [
+      "Paraplégique",
+      { "titre": "Rééducation", "date": "2013-06-10" },
+      "Miraculé",
+      { "titre": "Si je me souviens", "date": "2015-11-06" },
+      "Or Game",
+      "Les Autres",
+      "OX7",
+      "M8RE",
+      "Mens Rea",
+      "Stupéfiant",
+      "Sale môme",
+      "Taulier",
+      "HAYATI (Episode 1 : Du sable et du sang)"
+    ]
+  },
+  {
+    "nom": "Bigflo & Oli",
+    "mbid": "f4824366-d97b-4929-a970-a94845306f4a",
+    "albums": ["La Cour des grands", "La vraie vie", "La Vie de rêve", "Les autres c’est nous", "Karma"]
+  },
+  {
+    "nom": "Gradur",
+    "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760",
+    "albums": ["L’Homme au bob", "ShegueyVara 2", "Where Is l’album de Gradur", "Zone 59", "Décennie"]
+  },
+  {
+    "nom": "TK",
+    "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f",
+    "albums": [
+      {
+        "titre": "Pas ouehda",
+        "date": "2020-12-04"
+      },
+      {
+        "titre": "Dossier TK",
+        "date": "2022-01-14"
+      },
+      "Avant la fête"
+    ]
   }
 ]

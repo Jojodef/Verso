@@ -1,0 +1,821 @@
+{
+  "id": "bigflo-oli",
+  "nom": "Bigflo & Oli",
+  "mbid": "f4824366-d97b-4929-a970-a94845306f4a",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "2005",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Bigflo et Oli est un duo français de rap originaire de Toulouse (Haute-Garonne). Il est composé des frères Ordoñez : Florian « Bigflo » né le 22 janvier 1993 et Olivio « Oli » né le 19 avril 1996.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Bigflo_et_Oli",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "La Cour des grands",
+      "mbid": "eac0c874-cafc-41d7-a6e2-528dacd09437",
+      "type": "Album",
+      "date": "2015-05-04",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "cb273074-2336-4147-9029-ade4c4cd3ed5",
+        "date": "2015-05-04",
+        "pays": "AO"
+      },
+      "editions": [
+        {
+          "date": "2015-05-04",
+          "pays": "AO",
+          "titres": 18
+        },
+        {
+          "date": "2015-06-02",
+          "pays": "AF",
+          "titres": 18
+        },
+        {
+          "date": "2015",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2015",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2016-06-24",
+          "pays": "DZ",
+          "titres": 31,
+          "precision": "Deluxe Edition"
+        },
+        {
+          "date": "2016-07-22",
+          "pays": "AL",
+          "titres": 13,
+          "precision": "reissue"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/eac0c874-cafc-41d7-a6e2-528dacd09437/front-250",
+        "url_500": "https://coverartarchive.org/release-group/eac0c874-cafc-41d7-a6e2-528dacd09437/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La Cour des grands",
+          "duree": "4:44",
+          "duree_ms": 284027,
+          "mbid": "42c71ada-946c-4f4a-9855-4c5fcfec1dee"
+        },
+        {
+          "n": 2,
+          "titre": "C’est qui ces deux-là ?",
+          "duree": "3:59",
+          "duree_ms": 239067,
+          "mbid": "7c0c13f7-c4d1-4368-a143-059cf19b19b5"
+        },
+        {
+          "n": 3,
+          "titre": "Comme d’hab",
+          "duree": "4:05",
+          "duree_ms": 244667,
+          "mbid": "e2486574-87b5-4289-80d7-185a9ab17f6f"
+        },
+        {
+          "n": 4,
+          "titre": "Le Bouchon",
+          "duree": "4:38",
+          "duree_ms": 278107,
+          "mbid": "6eefffa8-b925-4061-a57b-45198d808c43"
+        },
+        {
+          "n": 5,
+          "titre": "Marco",
+          "duree": "3:48",
+          "duree_ms": 228413,
+          "mbid": "3d47ec12-869c-43bf-8031-e48728cb60bf"
+        },
+        {
+          "n": 6,
+          "titre": "J’attends la vague",
+          "duree": "4:10",
+          "duree_ms": 249920,
+          "mbid": "2e83a70b-920b-4b4c-a6ff-afcc0c7b8bd1"
+        },
+        {
+          "n": 7,
+          "titre": "Raccroche",
+          "duree": "3:39",
+          "duree_ms": 218907,
+          "mbid": "e1b63c86-6d05-4ec5-b948-29ec0f7e3712"
+        },
+        {
+          "n": 8,
+          "titre": "Le Cordon",
+          "duree": "4:17",
+          "duree_ms": 257480,
+          "mbid": "8d61999d-c4b3-4aef-9b0f-0bfd4989032f"
+        },
+        {
+          "n": 9,
+          "titre": "Aujourd’hui",
+          "duree": "3:43",
+          "duree_ms": 222613,
+          "mbid": "64ff55bf-bbc8-4f00-b3a4-4628aa775d1b"
+        },
+        {
+          "n": 10,
+          "titre": "Ça coûte rien",
+          "duree": "3:08",
+          "duree_ms": 188093,
+          "mbid": "f6b03540-0fd3-4677-9d96-76a502446aa0"
+        },
+        {
+          "n": 11,
+          "titre": "Le Bijoutier",
+          "duree": "4:06",
+          "duree_ms": 246107,
+          "mbid": "a4e6c3ac-65d5-4cb1-aada-caeabf42fa42"
+        },
+        {
+          "n": 12,
+          "titre": "Nous aussi",
+          "duree": "4:00",
+          "duree_ms": 299787,
+          "mbid": "5fa378fe-ade3-4ad1-8336-532287e7d7eb"
+        },
+        {
+          "n": 13,
+          "titre": "Nik ta mère",
+          "duree": "5:01",
+          "duree_ms": 300760,
+          "mbid": "8cd3e134-ddc4-40e7-baf3-28fb9f497e2e"
+        },
+        {
+          "n": 14,
+          "titre": "Le Philosophe sans la barbe",
+          "duree": "4:01",
+          "duree_ms": 241147,
+          "mbid": "0aa80026-3ba8-4a9d-b15e-c74d27b7d561"
+        },
+        {
+          "n": 15,
+          "titre": "Miroir",
+          "duree": "4:13",
+          "duree_ms": 252773,
+          "mbid": "7d3475a5-6815-433f-84df-2460a8419439"
+        },
+        {
+          "n": 16,
+          "titre": "C’est pas du rap...",
+          "duree": "4:14",
+          "duree_ms": 253747,
+          "mbid": "391ddde7-3cd3-4c0c-87d0-554f642b231b"
+        },
+        {
+          "n": 17,
+          "titre": "Monsieur Tout le monde",
+          "duree": "4:37",
+          "duree_ms": 276600,
+          "mbid": "a1abd7b3-da0f-4b89-abdc-217882454f6f"
+        },
+        {
+          "n": 18,
+          "titre": "Gangsta",
+          "duree": "3:39",
+          "duree_ms": 219161,
+          "mbid": "a1f55047-9161-4126-ad5c-6f35e41adf09"
+        }
+      ]
+    },
+    {
+      "titre": "La vraie vie",
+      "mbid": "7d8ff8ee-e4e5-47a4-a469-7bc15415bb44",
+      "type": "Album",
+      "date": "2017-06-23",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "96147ed3-4360-4d21-a620-cda8a8ada8f4",
+        "date": "2017-06-23",
+        "pays": "XE"
+      },
+      "editions": [
+        {
+          "date": "2017-06-23",
+          "pays": "XE",
+          "titres": 15
+        },
+        {
+          "date": "2017-06-23",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2017-06-23",
+          "pays": "AI",
+          "titres": 15
+        },
+        {
+          "date": "2017-11-03",
+          "pays": "AL",
+          "titres": 25
+        },
+        {
+          "date": "2017",
+          "pays": "XE",
+          "titres": 15
+        },
+        {
+          "date": "2017",
+          "pays": "XE",
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7d8ff8ee-e4e5-47a4-a469-7bc15415bb44/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7d8ff8ee-e4e5-47a4-a469-7bc15415bb44/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La vraie vie",
+          "duree": "8:07",
+          "duree_ms": 486640,
+          "mbid": "111af7d8-8176-434c-b7e8-b0572a76f655"
+        },
+        {
+          "n": 2,
+          "titre": "Alors alors",
+          "duree": "3:55",
+          "duree_ms": 235200,
+          "mbid": "2e83e41f-7ee0-437b-9b2a-4762574b89d3"
+        },
+        {
+          "n": 3,
+          "titre": "Personne",
+          "duree": "4:32",
+          "duree_ms": 271960,
+          "mbid": "a86aa538-2bf5-4e99-bd4a-1ce753a2dff6"
+        },
+        {
+          "n": 4,
+          "titre": "Salope !",
+          "duree": "4:23",
+          "duree_ms": 263107,
+          "mbid": "92bce336-8275-420e-ad9e-7dbec00d0e36"
+        },
+        {
+          "n": 5,
+          "titre": "Trop tard",
+          "duree": "5:07",
+          "duree_ms": 307213,
+          "mbid": "b43d47ec-7b43-48e1-b697-7724662edb03"
+        },
+        {
+          "n": 6,
+          "titre": "Papa",
+          "duree": "5:18",
+          "duree_ms": 318173,
+          "mbid": "cd7cd1b1-eb56-422e-b351-bf8734fd0fc5"
+        },
+        {
+          "n": 7,
+          "titre": "Répondez-moi",
+          "duree": "6:00",
+          "duree_ms": 360320,
+          "mbid": "b38d247b-044e-4b82-a233-fe6e67e18cfc"
+        },
+        {
+          "n": 8,
+          "titre": "Olivio",
+          "duree": "5:08",
+          "duree_ms": 307787,
+          "mbid": "79552436-6a5b-4c26-bcd2-fc2df3babb82"
+        },
+        {
+          "n": 9,
+          "titre": "La vie normale",
+          "duree": "4:49",
+          "duree_ms": 289400,
+          "mbid": "6e70fc91-40aa-4b87-ab6a-5b320da5d92f"
+        },
+        {
+          "n": 10,
+          "titre": "Autre part",
+          "duree": "6:24",
+          "duree_ms": 384173,
+          "mbid": "49ded104-8e8b-427f-9d49-2813269c51fb"
+        },
+        {
+          "n": 11,
+          "titre": "Dommage",
+          "duree": "3:58",
+          "duree_ms": 238147,
+          "mbid": "5734b90b-aa4b-4bb8-90b8-43476e8650d4"
+        },
+        {
+          "n": 12,
+          "titre": "Ça va trop vite",
+          "duree": "4:25",
+          "duree_ms": 265160,
+          "mbid": "3e87ec05-041b-457a-9ef9-1422acc9a423"
+        },
+        {
+          "n": 13,
+          "titre": "Sac à dos",
+          "duree": "5:08",
+          "duree_ms": 307907,
+          "mbid": "6cf30007-567b-4b1c-a63a-bd94c06806a5"
+        },
+        {
+          "n": 14,
+          "titre": "Dans mon lit",
+          "duree": "7:05",
+          "duree_ms": 425413,
+          "mbid": "1c0c6380-458d-4b8a-8fa3-26c12d717d9d"
+        },
+        {
+          "n": 15,
+          "titre": "Je suis",
+          "duree": "4:35",
+          "duree_ms": 275147,
+          "mbid": "0151425f-dee9-4fb4-9ea4-96dd6d3389dd"
+        }
+      ]
+    },
+    {
+      "titre": "La Vie de rêve",
+      "mbid": "68ee3e01-4f52-4a2c-840d-74303cae8d64",
+      "type": "Album",
+      "date": "2018-11-23",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "23126fdc-112f-4cb6-88b7-7fb82fe87603",
+        "date": "2018-11-23",
+        "pays": "DZ"
+      },
+      "editions": [
+        {
+          "date": "2018-11-23",
+          "pays": "DZ",
+          "titres": 15
+        },
+        {
+          "date": "2018-11-23",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2018-11-23",
+          "pays": "DZ",
+          "titres": 16
+        },
+        {
+          "date": "2018-11-24",
+          "pays": "DZ",
+          "titres": 17
+        },
+        {
+          "date": "2019-07-19",
+          "pays": null,
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/68ee3e01-4f52-4a2c-840d-74303cae8d64/front-250",
+        "url_500": "https://coverartarchive.org/release-group/68ee3e01-4f52-4a2c-840d-74303cae8d64/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Nous aussi 2",
+          "duree": "5:08",
+          "duree_ms": 308440,
+          "mbid": "fa35e5ed-a279-4592-80ce-ccccc96b15a8"
+        },
+        {
+          "n": 2,
+          "titre": "Plus tard",
+          "duree": "3:25",
+          "duree_ms": 205293,
+          "mbid": "83e242ce-4b14-4660-9f02-0c3065c7e202"
+        },
+        {
+          "n": 3,
+          "titre": "Demain",
+          "duree": "4:12",
+          "duree_ms": 251933,
+          "mbid": "21683a18-39d8-4289-aa6f-7fd72682684e"
+        },
+        {
+          "n": 4,
+          "titre": "Rentrez chez vous",
+          "duree": "6:43",
+          "duree_ms": 402720,
+          "mbid": "7e77590a-03a4-4c98-9724-096470502ec8"
+        },
+        {
+          "n": 5,
+          "titre": "Bienvenue chez moi",
+          "duree": "4:37",
+          "duree_ms": 276720,
+          "mbid": "1c5f04b1-e45e-43c8-b47a-f0236689885d"
+        },
+        {
+          "n": 6,
+          "titre": "Maman",
+          "duree": "5:16",
+          "duree_ms": 316240,
+          "mbid": "b6fbf68e-456e-4b51-a5a0-320a9b92f9e5"
+        },
+        {
+          "n": 7,
+          "titre": "La Seule",
+          "duree": "5:40",
+          "duree_ms": 339787,
+          "mbid": "f22eda46-6f85-451e-b802-bd870aee3556"
+        },
+        {
+          "n": 8,
+          "titre": "Florian",
+          "duree": "6:51",
+          "duree_ms": 410907,
+          "mbid": "ec76e1e2-4cbf-4b8c-80a3-df7b0fc2e889"
+        },
+        {
+          "n": 9,
+          "titre": "Ferme les yeux",
+          "duree": "5:05",
+          "duree_ms": 304827,
+          "mbid": "3c34c9d9-b37e-49a9-aa26-ccc072c9e0e2"
+        },
+        {
+          "n": 10,
+          "titre": "Rendez-vous là-haut",
+          "duree": "3:31",
+          "duree_ms": 211187,
+          "mbid": "0b80ef51-ef04-441f-a785-b682df7ba01d"
+        },
+        {
+          "n": 11,
+          "titre": "Sur la lune",
+          "duree": "3:55",
+          "duree_ms": 234987,
+          "mbid": "81a6fbc7-4177-4aba-9917-c8f94206f17b"
+        },
+        {
+          "n": 12,
+          "titre": "C’est que du rap",
+          "duree": "6:18",
+          "duree_ms": 377800,
+          "mbid": "19cfc6bc-e6de-4db2-88a0-e4e3e4f639f7"
+        },
+        {
+          "n": 13,
+          "titre": "Château de sable",
+          "duree": "4:33",
+          "duree_ms": 272560,
+          "mbid": "c55c4589-8df2-40ad-a6bb-b26decf35f99"
+        },
+        {
+          "n": 14,
+          "titre": "Il est où ton frère ?",
+          "duree": "5:35",
+          "duree_ms": 334640,
+          "mbid": "fb3c0da2-bbf5-4c4b-b087-c69d5256afca"
+        },
+        {
+          "n": 15,
+          "titre": "La Vie de rêve",
+          "duree": "6:24",
+          "duree_ms": 383987,
+          "mbid": "80d54325-d7fe-46bc-8b3c-398e306cb99c"
+        }
+      ]
+    },
+    {
+      "titre": "Les autres c’est nous",
+      "mbid": "832fe3b6-2fe3-406f-b9e5-22c6fa797548",
+      "type": "Album",
+      "date": "2022-06-23",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "16e7f7d3-d4cc-451c-a273-cd675ae648db",
+        "date": "2022-06-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-06-23",
+          "pays": "XW",
+          "titres": 21
+        },
+        {
+          "date": "2022-06-24",
+          "pays": null,
+          "titres": 21
+        },
+        {
+          "date": "2022-07-11",
+          "pays": null,
+          "titres": 22
+        },
+        {
+          "date": "2022",
+          "pays": "XE",
+          "titres": 21
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/832fe3b6-2fe3-406f-b9e5-22c6fa797548/front-250",
+        "url_500": "https://coverartarchive.org/release-group/832fe3b6-2fe3-406f-b9e5-22c6fa797548/front-500",
+        "existe": null
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La vie d’après",
+          "duree": "6:49",
+          "duree_ms": 408706,
+          "mbid": "81daebda-53f8-4379-9fcd-defff61bd8a5"
+        },
+        {
+          "n": 2,
+          "titre": "J’étais pas là",
+          "duree": "3:52",
+          "duree_ms": 232453,
+          "mbid": "52a338a1-a7ae-481c-9418-b210427ebcc6"
+        },
+        {
+          "n": 3,
+          "titre": "Bons élèves",
+          "duree": "4:59",
+          "duree_ms": 298986,
+          "mbid": "e0e5c1c2-0dda-443a-a13f-225d51deaa24"
+        },
+        {
+          "n": 4,
+          "titre": "Booba",
+          "duree": "3:53",
+          "duree_ms": 232893,
+          "mbid": "aea9e7dd-7867-4643-86db-79907e445383"
+        },
+        {
+          "n": 5,
+          "titre": "Tant pis ou tant mieux",
+          "duree": "3:33",
+          "duree_ms": 212733,
+          "mbid": "242d965f-aa6a-4ae1-a3af-c17dcea52d9c"
+        },
+        {
+          "n": 6,
+          "titre": "Trust Myself",
+          "duree": "3:25",
+          "duree_ms": 205266,
+          "mbid": "a200efa4-5a4c-4b9e-96a7-818495b57b66"
+        },
+        {
+          "n": 7,
+          "titre": "Super Héros",
+          "duree": "4:31",
+          "duree_ms": 270786,
+          "mbid": "aa1f717c-fdf1-44ac-91ef-e2ab77070571"
+        },
+        {
+          "n": 8,
+          "titre": "Fan",
+          "duree": "3:25",
+          "duree_ms": 205226,
+          "mbid": "c08b4a10-9127-4b2b-bfcd-0b6c975e90e3"
+        },
+        {
+          "n": 9,
+          "titre": "Coup de vieux",
+          "duree": "3:52",
+          "duree_ms": 232373,
+          "mbid": "65a82cd4-d00c-4073-943e-576eb6c2983a"
+        },
+        {
+          "n": 10,
+          "titre": "Lili",
+          "duree": "2:39",
+          "duree_ms": 159466,
+          "mbid": "8e75c383-c61f-4bdc-8340-7e60d98bbb99"
+        },
+        {
+          "n": 11,
+          "titre": "Une belle chanson",
+          "duree": "3:42",
+          "duree_ms": 221866,
+          "mbid": "b188ef37-aee9-4eb1-bfad-7ef554bcd83c"
+        },
+        {
+          "n": 12,
+          "titre": "Ça va beaucoup trop vite",
+          "duree": "4:04",
+          "duree_ms": 243546,
+          "mbid": "00d91c49-7805-464c-86b7-45849c201875"
+        },
+        {
+          "n": 13,
+          "titre": "José et Amar",
+          "duree": "4:32",
+          "duree_ms": 272400,
+          "mbid": "ef0e8f93-056d-4fb5-a777-4d09763fab6e"
+        },
+        {
+          "n": 14,
+          "titre": "Le Son préféré de mes potes",
+          "duree": "5:03",
+          "duree_ms": 302866,
+          "mbid": "24db567b-9793-47fb-b9a2-9e701a8b0056"
+        },
+        {
+          "n": 15,
+          "titre": "Sacré Bordel",
+          "duree": "4:27",
+          "duree_ms": 267493,
+          "mbid": "e1aff968-d185-42e4-b670-a41c50b34974"
+        },
+        {
+          "n": 16,
+          "titre": "Trèfle",
+          "duree": "3:46",
+          "duree_ms": 225760,
+          "mbid": "834513e3-3659-4da0-9315-9f293a854d8d"
+        },
+        {
+          "n": 17,
+          "titre": "La familia",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "2faab169-eff1-4361-87fb-3cd490fc5c0f"
+        },
+        {
+          "n": 18,
+          "titre": "Copier / Coller",
+          "duree": "3:02",
+          "duree_ms": 181866,
+          "mbid": "243ff85c-d443-40f3-a14f-887cd9d09628"
+        },
+        {
+          "n": 19,
+          "titre": "Les Gens tristes",
+          "duree": "3:12",
+          "duree_ms": 192080,
+          "mbid": "72afc0a9-9c5a-491c-bd02-6bc635cde3be"
+        },
+        {
+          "n": 20,
+          "titre": "Dernière",
+          "duree": "3:23",
+          "duree_ms": 203146,
+          "mbid": "a5628308-478e-4f0a-a56c-fe6a54d6c976"
+        },
+        {
+          "n": 21,
+          "titre": "Sans Transition",
+          "duree": "4:12",
+          "duree_ms": 251866,
+          "mbid": "6e500a7a-b3b6-4dd6-9225-32e63e6b162d"
+        }
+      ]
+    },
+    {
+      "titre": "Karma",
+      "mbid": "946c11a5-e7b8-4fc9-a5c5-5559524329f1",
+      "type": "Album",
+      "date": "2026-03-13",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "d8e3e017-4983-443c-a10c-77936817b332",
+        "date": "2026-03-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2026-03-13",
+          "pays": "FR",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/946c11a5-e7b8-4fc9-a5c5-5559524329f1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/946c11a5-e7b8-4fc9-a5c5-5559524329f1/front-500",
+        "existe": null
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Family Business",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "84996db6-0e14-4727-998e-b74cd7903c6e"
+        },
+        {
+          "n": 2,
+          "titre": "Minimum !",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "1c9deae8-3744-49e9-8aea-53d4db2b019d"
+        },
+        {
+          "n": 3,
+          "titre": "44D",
+          "duree": "5:33",
+          "duree_ms": 333000,
+          "mbid": "b7c2a41d-b4ef-4a5f-8fc7-068a5772ca9a"
+        },
+        {
+          "n": 4,
+          "titre": "Karma",
+          "duree": "4:19",
+          "duree_ms": 259000,
+          "mbid": "085d1e9f-d61a-435c-8bec-57de7f5e742c"
+        },
+        {
+          "n": 5,
+          "titre": "Le Retour du Texte",
+          "duree": "4:00",
+          "duree_ms": 240000,
+          "mbid": "52f52ebd-9312-4c06-8d45-2fd22e5a32c0"
+        },
+        {
+          "n": 6,
+          "titre": "Focus",
+          "duree": "4:06",
+          "duree_ms": 246000,
+          "mbid": "5715a02f-0e08-405b-a1f3-f2dcc01e2e8b"
+        },
+        {
+          "n": 7,
+          "titre": "Le goût du sel",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "6bbd4ecc-8145-4122-8d77-e69b180ff951"
+        },
+        {
+          "n": 8,
+          "titre": "Picasso",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "377b44bc-65d5-44eb-a7b4-15b590a4fe20"
+        },
+        {
+          "n": 9,
+          "titre": "DU RAP HARDCORE",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "198e4b39-1d7a-4f06-bb61-5a5fb49a94c4"
+        },
+        {
+          "n": 10,
+          "titre": "W_Osaka_hotel.mp3",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "2d7ef757-2d3b-4b72-9c40-4ecc9b23bcba"
+        },
+        {
+          "n": 11,
+          "titre": "tumemanques",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "8e379d04-d4b0-4e3b-a70c-37df9b73d40e"
+        },
+        {
+          "n": 12,
+          "titre": "Remontada",
+          "duree": "4:24",
+          "duree_ms": 264000,
+          "mbid": "0b0cddc9-66cd-45b3-b1f4-9cb5d1dc000b"
+        },
+        {
+          "n": 13,
+          "titre": "Les Dieux et les Rois",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "007366ac-e304-4676-aaae-9f75562f037f"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 8,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T14:09:07.893Z"
+}

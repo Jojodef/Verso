@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-23T11:13:15.709Z",
+  "genere_le": "2026-12-23T14:09:22.143Z",
   "artistes": [
     {
       "id": "iam",
@@ -189,6 +189,34 @@
       "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73",
       "albums": 9,
       "titres": 167
+    },
+    {
+      "id": "gradur",
+      "nom": "Gradur",
+      "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760",
+      "albums": 5,
+      "titres": 101
+    },
+    {
+      "id": "tk",
+      "nom": "TK",
+      "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f",
+      "albums": 3,
+      "titres": 44
+    },
+    {
+      "id": "bigflo-oli",
+      "nom": "Bigflo & Oli",
+      "mbid": "f4824366-d97b-4929-a970-a94845306f4a",
+      "albums": 5,
+      "titres": 82
+    },
+    {
+      "id": "niro",
+      "nom": "Niro",
+      "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a",
+      "albums": 13,
+      "titres": 215
     }
   ]
 }
