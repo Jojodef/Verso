@@ -8,7 +8,18 @@ import { AUDIO_ACCEPT, openAudio } from '../../lib/local-audio.js';
 import { PHOTO_ACCEPT, useMyPhoto } from '../../lib/my-photo.js';
 import { slug } from '../../lib/slug.js';
 import { sourcesOf, useVisual } from '../../lib/visuals.js';
-import { MAX_EDIT, MIN_PLAN, ROLES, TOURS, buildPrompt, changeDur, retime, setDurs } from '../../lib/storyboard.js';
+import {
+  MAX_EDIT,
+  MIN_PLAN,
+  ROLES,
+  TOURS,
+  buildPrompt,
+  changeDur,
+  retime,
+  setDurs,
+  markWords,
+  wordsOf,
+} from '../../lib/storyboard.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { explList, propOf } from '../../store/selectors.js';
@@ -95,9 +106,42 @@ function Choice({ label, value, options, onChange, disabled }) {
   );
 }
 
+/** « Mots mis en avant » : un mot = une pastille. `marks` null = le choix automatique, montré par les pastilles actives. */
+function Words({ board, marks, onChange, disabled }) {
+  const words = wordsOf(board),
+    on = words.filter(w => w.hit).map(w => w.i);
+  return (
+    <div className="words" role="group" aria-label="Mots mis en avant">
+      <p>
+        <span>Mots mis en avant</span>
+        <button onClick={() => onChange(null)} aria-pressed={!marks} disabled={disabled}>
+          Auto
+        </button>
+        <button onClick={() => onChange([])} aria-pressed={!!marks && !on.length} disabled={disabled}>
+          Aucun
+        </button>
+      </p>
+      <div>
+        {words.map(w => (
+          <button
+            key={w.i}
+            onClick={() => onChange(w.hit ? on.filter(i => i !== w.i) : [...on, w.i])}
+            aria-pressed={w.hit}
+            disabled={disabled}
+          >
+            {w.t}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function StoryBody({ k }) {
   const { st, dispatch } = useApp();
-  const { board: base, meta: credits, theme } = useEdit(k);
+  const { board: auto, meta: credits, theme } = useEdit(k);
+  const [picked, setPicked] = useState(null); // mots en accent choisis à la main (leurs places) ; null = automatique
+  const base = useMemo(() => markWords(auto, picked), [auto, picked]);
   const [tab, setTab] = useState('video');
   const image = tab === 'image';
   const [format, setFormat] = useState('story');
@@ -538,6 +582,7 @@ function StoryBody({ k }) {
                   </>,
                 ])}
               />
+              <Words board={base} marks={picked} onChange={setPicked} disabled={lock} />
               <Choice label="Visuel" value={visual} onChange={pickVisual} disabled={lock} options={VISUELS} />
               <input
                 ref={photoFile}

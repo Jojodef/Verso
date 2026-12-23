@@ -1000,7 +1000,7 @@ const zine = {
   word(g, o, { x, ty, fs, hh, padX }) {
     const r = random(o.n * 13 + 5),
       j = () => (r() - 0.5) * fs * 0.2,
-      bg = o.hit ? C.a : ['#fbfaf6', C.ink, '#fbfaf6', C.c][pick(o.n, 4)],
+      bg = o.hit ? C.a : ['#fbfaf6', C.ink, '#fbfaf6', o.plain ? C.ink : C.c][pick(o.n, 4)],
       l = x - padX,
       e = x + o.w + padX;
     const pts = [

@@ -9,13 +9,36 @@ import { AL } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { avg } from '../store/selectors.js';
+import { CERTIFS, CERT_HUE, certOf } from '../lib/certif.js';
 import { Cover } from './ui/Media.jsx';
 import { Mini } from './ui/Vinyl.jsx';
 
 const RATIO = 1.25; // pixels de page défilés pour 1 pixel de frise : un peu plus lent que 1 pour garder la main
-const BLOCK_REM = 34; // hauteur du bloc collé (titre + frise), voir artist.css
+const LONG = 12; // au-delà, la frise avance plus vite (1 pour 1) et on peut la passer d'un bouton
+const PIN_REM = 3; // ce que le bloc gagne en hauteur une fois collé (barre de progression, bouton « Passer la frise »)
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 const headerH = () => document.querySelector('.hd')?.offsetHeight || 70;
+
+/** « 2018-12-06 » → « 6 décembre 2018 », « 2012-03 » → « mars 2012 » ; rien pour une année seule (déjà affichée en grand). */
+function jour(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  if (!m) return '';
+  return new Date(y, m - 1, d || 1).toLocaleDateString('fr-FR', {
+    day: d ? 'numeric' : undefined,
+    month: 'long',
+    year: 'numeric',
+  });
+}
+const site = url => new URL(url).hostname.replace(/^(www|fr|en|leclaireur)\./, '');
+
+/** Petit disque de certification, à la couleur du métal. Décoratif : le niveau est écrit à côté. */
+const Disque = ({ c }) => (
+  <svg viewBox="0 0 20 20" className="hz-d" style={{ '--c': CERT_HUE[c] }} aria-hidden="true">
+    <circle cx="10" cy="10" r="9" />
+    <circle cx="10" cy="10" r="6" />
+    <circle cx="10" cy="10" r="1.6" />
+  </svg>
+);
 
 export default function ArtistTimeline({ items }) {
   const { st } = useApp();
@@ -25,13 +48,19 @@ export default function ArtistTimeline({ items }) {
   const stage = useRef(null);
   const track = useRef(null);
   const bar = useRef(null);
+  const end = useRef(null);
   const geo = useRef({ len: 0, top: 0, dist: 0 });
   const [pin, setPin] = useState(false);
+  const long = items.length > LONG;
 
   // mode : collé si l'écran est assez haut et que les animations sont permises
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const decide = () => setPin(!mq.matches && window.innerHeight >= BLOCK_REM * rem() + headerH() + 24);
+    const decide = () => {
+      const pinned = wrap.current.classList.contains('pin');
+      const need = sticky.current.offsetHeight + (pinned ? 0 : PIN_REM * rem()) + headerH() + 12;
+      setPin(!mq.matches && window.innerHeight >= need);
+    };
     decide();
     window.addEventListener('resize', decide);
     mq.addEventListener('change', decide);
@@ -65,7 +94,7 @@ export default function ArtistTimeline({ items }) {
       const top = headerH() + 12;
       s.style.top = top + 'px';
       const len = Math.max(0, t.offsetWidth - g.clientWidth);
-      const dist = len * RATIO;
+      const dist = len * (long ? 1 : RATIO);
       geo.current = { len, top, dist };
       w.style.height = s.offsetHeight + dist + 'px';
       update();
@@ -86,7 +115,7 @@ export default function ArtistTimeline({ items }) {
       cancelAnimationFrame(raf);
       reset();
     };
-  }, [pin, items]);
+  }, [pin, items, long]);
 
   // clavier : quand un lien de la frise prend le focus hors champ, on défile la page jusqu'à lui
   const onFocus = e => {
@@ -103,6 +132,13 @@ export default function ArtistTimeline({ items }) {
     window.scrollTo({ top: wrapTop - top + (len ? (want / len) * dist : 0) });
   };
 
+  // la page saute juste après la frise ; le focus suit, pour le clavier
+  const passer = () => {
+    const w = wrap.current;
+    window.scrollTo({ top: w.getBoundingClientRect().bottom + window.scrollY - headerH() - 12 });
+    end.current.focus({ preventScroll: true });
+  };
+
   return (
     <div ref={wrap} className={'hz' + (pin ? ' pin' : '')}>
       <div ref={sticky} className="hz-s">
@@ -111,8 +147,14 @@ export default function ArtistTimeline({ items }) {
             Sa frise
           </h2>
           <span className="mut pb-1 text-sm">
-            Albums, projets et moments clés{pin ? ' · défile la page pour avancer dans le temps' : ''}
+            Albums, projets et moments clés
+            {pin ? <span className="max-sm:hidden"> · défile la page pour avancer dans le temps</span> : null}
           </span>
+          {pin && long ? (
+            <button className="lnk pb-1 text-sm" onClick={passer}>
+              Passer la frise
+            </button>
+          ) : null}
           <span className="hz-prog" aria-hidden="true">
             <i ref={bar} />
           </span>
@@ -129,6 +171,8 @@ export default function ArtistTimeline({ items }) {
             {items.map((it, i) => {
               const a = it.al ? AL[it.al] : null;
               const k = a ? 'a:' + it.al : '';
+              const cert = certOf(it.certification);
+              const quand = [it.lieu, a ? '' : jour(it.date)].filter(Boolean).join(' · ');
               return (
                 <li key={it.key} className={'hz-i ' + it.type + (i % 2 ? ' dn' : ' up')}>
                   <span className="hz-n" style={a ? { '--lab': a.lab } : undefined} aria-hidden="true">
@@ -136,12 +180,15 @@ export default function ArtistTimeline({ items }) {
                       <svg viewBox="0 0 100 100">
                         <use href="#vn" />
                       </svg>
+                    ) : cert ? (
+                      <Disque c={cert} />
                     ) : null}
                   </span>
                   <div className="hz-c pn">
                     <p className="hz-y">
                       <b className="dp">{it.y}</b>
                       <span className="bdg">{it.kind}</span>
+                      {cert ? <span className="hz-m">{CERTIFS[cert].toLowerCase()}</span> : null}
                     </p>
                     {a ? (
                       <div className="mt-2 flex items-start gap-3">
@@ -167,6 +214,24 @@ export default function ArtistTimeline({ items }) {
                     ) : (
                       <h3 className="mt-2 font-semibold">{it.titre}</h3>
                     )}
+                    {quand || it.src ? (
+                      <p className="mut mt-1 text-xs">
+                        {quand}
+                        {quand && it.src ? ' · ' : ''}
+                        {it.src ? (
+                          <a
+                            className="hz-src"
+                            href={it.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={site(it.src)}
+                            aria-label={`Source : ${site(it.src)} (nouvel onglet)`}
+                          >
+                            Source
+                          </a>
+                        ) : null}
+                      </p>
+                    ) : null}
                     {it.texte ? <p className="hz-t">{it.texte}</p> : null}
                     {a ? (
                       <button className="lnk mt-1 text-sm" onClick={() => nav({ v: 'al', al: it.al })}>
@@ -182,6 +247,7 @@ export default function ArtistTimeline({ items }) {
           </ol>
         </div>
       </div>
+      <span ref={end} tabIndex={-1} className="hz-end" />
     </div>
   );
 }

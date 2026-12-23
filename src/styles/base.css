@@ -41,6 +41,15 @@
   --f-inter: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fm: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --err: #b42318;
+  /* frise d'un artiste : repère, puis texte du badge */
+  --fz-debut: #7fcb9b;
+  --fz-debut-t: #2a6b45;
+  --fz-certif: #d9b23f;
+  --fz-certif-t: #7a5a0a;
+  --fz-scene: #7db9de;
+  --fz-scene-t: #1f5f86;
+  --fz-moment: #c9603f;
+  --fz-moment-t: #9b3b22;
   /* noms de variables communs aux deux thèmes (le thème sombre les redéfinit plus bas, dans 08-theme-sombre.css) */
   --bg-primary: var(--paper);
   --bg-card: var(--pn);

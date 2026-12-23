@@ -5,6 +5,7 @@ import { mediaOf } from '../lib/media.js';
 import { canPreview } from '../lib/preview.js';
 import { useApp } from '../store/AppContext.jsx';
 import { usePlayer, useTime } from '../store/PlayerContext.jsx';
+import Volume from './Volume.jsx';
 import Icon from './ui/Icon.jsx';
 import { Wf } from './ui/Media.jsx';
 
@@ -37,7 +38,12 @@ export default function MiniPlayer({ a }) {
   return (
     <section
       id="mp"
-      className={'mp pn' + (mine && p.on ? ' run' : '') + (mine && (p.st === 'none' || p.st === 'err') ? ' na' : '')}
+      className={
+        'mp pn' +
+        (mine && p.on ? ' run' : '') +
+        (mine && (p.st === 'none' || p.st === 'err') ? ' na' : '') +
+        (mine && p.tap ? ' tapme' : '')
+      }
       style={{ '--p': pct + '%' }}
     >
       <button
@@ -133,6 +139,7 @@ export default function MiniPlayer({ a }) {
         <button className="vb" onClick={() => step(1)} aria-label="Morceau suivant">
           <Icon n="sk" fill size={16} />
         </button>
+        <Volume />
       </div>
     </section>
   );

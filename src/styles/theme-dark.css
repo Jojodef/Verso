@@ -116,6 +116,14 @@
   --wave-off: #7b7a72;
   --ctl: #6f6e67;
   --ctl-soft: #4a4d46;
+  --fz-debut: #6fa585;
+  --fz-debut-t: #93c9a8;
+  --fz-certif: #c9a94e;
+  --fz-certif-t: #e3c56b;
+  --fz-scene: #6f9fbd;
+  --fz-scene-t: #94c3e0;
+  --fz-moment: var(--accent-brick);
+  --fz-moment-t: var(--brick-text);
   /* les noms utilisés par tout le reste du site */
   --paper: var(--bg-primary);
   --pn: var(--bg-card);
@@ -733,6 +741,16 @@
   :root[data-mode='dark'] #mp .mpl {
     display: none;
   }
+  /* « appuie encore une fois » doit se lire : il prend la place du temps */
+  :root[data-mode='dark'] #mp.tapme .mpl {
+    display: inline;
+  }
+  :root[data-mode='dark'] #mp.tapme #mpa {
+    display: none;
+  }
+  :root[data-mode='dark'] #mp.tapme .mpt {
+    white-space: normal;
+  }
   :root[data-mode='dark'] #mpa::after {
     content: none;
   }
@@ -754,4 +772,11 @@
 :root[data-mode='dark'] .rank:hover,
 :root[data-mode='dark'] .dec:hover {
   background: color-mix(in srgb, var(--tx) 5%, transparent);
+}
+
+/* frise d'un artiste : le badge garde la couleur de son type (sinon tous seraient brique) */
+:root[data-mode='dark'] .hz-y .bdg {
+  border-color: var(--k);
+  color: var(--kt);
+  background: color-mix(in srgb, var(--k) 14%, transparent);
 }

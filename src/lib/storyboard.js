@@ -135,11 +135,11 @@ function tourOf(text, a, b, explanation) {
 const syl = w => Math.max(1, (nz(w).match(/[aeiouyœ]+/g) || []).length);
 const round = x => Math.round(x * 100) / 100;
 
-/** Cale chaque mot sur le débit de la phrase ; `hit` marque les mots en accent. */
-function timed(words, isHit) {
+/** Cale chaque mot sur le débit de la phrase ; `hit` marque les mots en accent, `i` est la place du mot dans la phrase (à partir de `from`). */
+function timed(words, isHit, from) {
   let t = 0.08;
   const list = words.map((w, i) => {
-    const o = { t: w, at: round(t), hit: isHit(w, i) };
+    const o = { t: w, at: round(t), hit: isHit(w, i), i: from + i };
     t += 0.07 + 0.085 * syl(w) + (ENDS.test(w) ? 0.1 : 0);
     return o;
   });
@@ -172,25 +172,26 @@ export function storyboard(text, explanation = '') {
   // mot du hook : celui qui porte l'image principale, sinon le plus long
   const key = w.find(x => imagesOf(x)[0] === main) || [...w].sort((x, y) => bare(y).length - bare(x).length)[0] || text;
   const scenes = [];
-  const add = (role, words, isHit, x = {}) => {
-    const { list, end } = timed(words, isHit);
+  const add = (role, words, isHit, from, x) => {
+    const { list, end } = timed(words, isHit, from);
     scenes.push({ role, words: list, dur: round(Math.min(2.6, Math.max(0.95, end + 0.4))), ...x });
   };
   let img = main;
-  const shot = (role, part, isHit) =>
+  const shot = (role, part, isHit, from) =>
     chunks(part).forEach(c => {
       img = imagesOf(c.join(' '))[0] || img; // pas d'image dans ce bout de phrase : on garde la précédente
-      add(role, c, isHit, { img });
+      add(role, c, isHit, from, { img });
+      from += c.length;
     });
 
-  add('hook', [bare(key)], () => true, { img: main });
-  shot('metaphore', a, x => x === key);
+  add('hook', [bare(key)], () => true, w.indexOf(key), { img: main });
+  shot('metaphore', a, x => x === key, 0);
   scenes.push({ role: 'metaphore', words: [], dur: 1.15, img: main, img2: other, fx: tour });
   const tail = b.slice(-Math.min(3, Math.ceil(b.length / 2)));
   while (tail.length > 1 && WEAK.test(tail[0])) tail.shift();
-  shot('chute', b, x => tail.includes(x));
+  shot('chute', b, x => tail.includes(x), p);
   // la phrase entière, plus rapide, assez longtemps pour être relue
-  const full = timed(w, (x, i) => i >= w.length - tail.length);
+  const full = timed(w, (x, i) => i >= w.length - tail.length, 0);
   full.list.forEach(o => (o.at = round(o.at * 0.35)));
   scenes.push({ role: 'signature', words: full.list, dur: round(1.6 + w.length * 0.12), img: main });
 
@@ -202,6 +203,20 @@ export function storyboard(text, explanation = '') {
   });
   const seed = [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 4;
   return { text, tour, da: TOURS[tour][2], seed, dur: round(start), scenes };
+}
+
+/** Mots de la phrase entière, dans l'ordre : { t, hit }. */
+export const wordsOf = board => board.scenes.at(-1).words;
+/** Le même storyboard avec les mots en accent choisis à la main : `marks` = leurs places dans la phrase ([] = aucun), sur tous les
+ * plans, hook compris ; null = le choix automatique. `plain` : les autres mots restent neutres (le zine leur donne sinon des couleurs). */
+export function markWords(board, marks) {
+  if (!marks) return board;
+  const scenes = board.scenes.map(x => ({
+    ...x,
+    lay: null,
+    words: x.words.map(w => ({ ...w, hit: marks.includes(w.i), plain: true })),
+  }));
+  return { ...board, scenes, marks };
 }
 
 const FX = {
@@ -217,7 +232,7 @@ const sec = x => x.toFixed(1).replace('.', ',') + ' s';
  * deviendraient trop courts pour être lus, les deux voisins les plus légers sont réunis.
  */
 export function retime(board, total) {
-  let list = board.scenes.map(x => ({ ...x }));
+  let list = board.scenes.map(x => ({ ...x, lay: null })); // `lay` : mise en page gardée par edit25d.js, avec les anciens instants
   const last = list.pop(),
     sum = l => l.reduce((t, x) => t + x.dur, 0);
   // la phrase entière reste lisible : au moins 30 % du temps
@@ -270,7 +285,13 @@ export const MAX_EDIT = 60;
 export function setDurs(board, durs) {
   let start = 0;
   const scenes = board.scenes.map((x, i) => {
-    const o = { ...x, start, dur: durs[i], words: x.words.map(w => ({ ...w, at: round((w.at * durs[i]) / x.dur) })) };
+    const o = {
+      ...x,
+      lay: null,
+      start,
+      dur: durs[i],
+      words: x.words.map(w => ({ ...w, at: round((w.at * durs[i]) / x.dur) })),
+    };
     start = round(start + durs[i]);
     return o;
   });
@@ -294,11 +315,20 @@ export function buildPrompt(board, look, theme = '', visual = 'icon') {
     entry = ENTREES.find(x => x[0] === look.entry) || ENTREES[0],
     // ces styles n'emploient que trois couleurs
     extra = ['iso', 'noir'].includes(d.id) ? '' : `, couleurs d’appui ${b} et ${c}`,
-    [name, why] = TOURS[board.tour];
+    [name, why] = TOURS[board.tour],
+    // choisis à la main dans « Mots mis en avant »
+    hits = wordsOf(board)
+      .filter(w => w.hit)
+      .map(w => `« ${w.t} »`),
+    strong = !board.marks
+      ? 'mots forts'
+      : hits.length
+        ? `seulement sur ${hits.join(', ')}`
+        : 'décor seulement, aucun mot';
   return [
     `Edit vertical 9:16, 1080 × 1920, ${sec(board.dur)}, ${board.scenes.length} plans courts, pour TikTok, Reels et YouTube Shorts.`,
     `Direction artistique : ${d.prompt}`,
-    `Palette stricte « ${pal} » : foncé ${ink}, clair ${paper}, accent ${a} (mots forts)${extra}. Aucune autre couleur.`,
+    `Palette stricte « ${pal} » : foncé ${ink}, clair ${paper}, accent ${a} (${strong})${extra}. Aucune autre couleur.`,
     `Ambiance surréaliste et artistique : ${d.mood}.${theme ? ` Thème de la phrase : ${theme}.` : ''}`,
     `Phrase : « ${board.text} »`,
     `Tournure : ${name}. ${why}`,

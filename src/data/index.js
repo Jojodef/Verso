@@ -29,6 +29,7 @@ export { AL, TR } from './albums.js';
 export { S } from './songs.js';
 export { ARTISTES } from './recense.js';
 export { ART } from './fiches.js';
+export { EVENEMENTS, FRISE, SORTIES } from './frise-evenements.js';
 export { ED, EF } from './edits.js';
 export { RV, U, C0, CAP, RK, XP } from './community.js';
 

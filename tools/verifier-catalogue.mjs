@@ -5,8 +5,10 @@ import { readFileSync } from 'node:fs';
 import { AL, O, P, S } from '../src/data/index.js';
 import { PHOTOS } from '../src/data/photos.js';
 import { MEDIAS } from '../src/data/medias.js';
+import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
+import { slug } from '../src/lib/slug.js';
 import { SNEP } from '../src/data/certifications.js';
-import { CERTIFS } from '../src/lib/certif.js';
+import { CERTIFS, certOf } from '../src/lib/certif.js';
 import { mediaOf } from '../src/lib/media.js';
 
 const erreurs = [],
@@ -54,6 +56,39 @@ for (const [id, m] of Object.entries(MEDIAS)) {
   else if ((m.youtubeUrl && !mediaOf(S[id]).yt) || (m.soundcloudUrl && !mediaOf(S[id]).sc))
     err(id, 'adresse YouTube ou SoundCloud invalide');
 }
+
+// frise des vrais artistes : rien sans date valide ni source
+const slugsReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [slug(a.ar)] : [])));
+const aujourdhui = new Date().toISOString().slice(0, 10);
+const dateOk = d => {
+  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(d || '')) return false;
+  const [y, m = '01', j = '01'] = d.split('-');
+  const t = new Date(`${y}-${m}-${j}T00:00:00Z`);
+  return !Number.isNaN(+t) && t.toISOString().slice(0, 10) === `${y}-${m}-${j}`;
+};
+for (const [id, liste] of Object.entries(FRISE)) {
+  if (!slugsReels.has(id)) err(id, 'frise d’un artiste inconnu ou fictif (frise-evenements.js)');
+  let avant = '';
+  liste.forEach((e, i) => {
+    const ou = `${id}, événement ${i + 1} « ${e.t} »`;
+    if (!Object.hasOwn(EVENEMENTS, e.k)) err(ou, `type inconnu (${e.k})`);
+    if (!dateOk(e.date)) err(ou, `date invalide (${e.date})`);
+    else {
+      if (e.date > aujourdhui) err(ou, `date future (${e.date})`);
+      if (e.date.padEnd(10, '-00') < avant) err(ou, 'mal rangé : du plus ancien au plus récent');
+      avant = e.date.padEnd(10, '-00');
+    }
+    if (!texte(e.t) || e.t.length > 45) err(ou, 'titre manquant ou de plus de 45 caractères');
+    if (!texte(e.d) || e.d.length > 140) err(ou, 'texte manquant ou de plus de 140 caractères');
+    if (!/^https:\/\/[^\s]+$/.test(e.src || '')) err(ou, 'source manquante ou non https');
+    if (e.k === 'scene' && !texte(e.lieu)) err(ou, 'lieu manquant');
+    if ((e.k === 'certif') !== Boolean(certOf(e.certification))) err(ou, `certification invalide (${e.certification})`);
+  });
+}
+for (const id of slugsReels)
+  if (!FRISE[id]) err(id, 'artiste absent de frise-evenements.js (liste vide si rien à dire)');
+for (const [id, d] of Object.entries(SORTIES))
+  if (!AL[id] || !dateOk(d) || Number(d.slice(0, 4)) !== AL[id].y) err(id, `date de sortie incohérente (${d})`);
 
 const artistesReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [a.reel.artiste] : [])));
 for (const [id, p] of Object.entries(PHOTOS)) {

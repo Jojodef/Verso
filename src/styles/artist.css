@@ -261,17 +261,76 @@
   height: 100%;
   overflow: visible;
 }
-.hz-i.projet .hz-n::after,
-.hz-i.debut .hz-n::after {
+/* couleur de chaque type d'événement : repère sur le rail et badge (`--k` fond du repère, `--kt` texte lisible) */
+.hz-i {
+  --k: var(--or);
+  --kt: var(--ot);
+}
+.hz-i.debut {
+  --k: var(--fz-debut);
+  --kt: var(--fz-debut-t);
+}
+.hz-i.certif {
+  --k: var(--fz-certif);
+  --kt: var(--fz-certif-t);
+}
+.hz-i.scene {
+  --k: var(--fz-scene);
+  --kt: var(--fz-scene-t);
+}
+.hz-i.moment {
+  --k: var(--fz-moment);
+  --kt: var(--fz-moment-t);
+}
+.hz-y .bdg {
+  border-color: var(--k);
+  color: var(--kt);
+}
+.hz-n .hz-d {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.hz-d circle {
+  fill: var(--c);
+  stroke: #1e1c18;
+  stroke-width: 1;
+}
+.hz-d circle + circle {
+  fill: none;
+  stroke-opacity: 0.45;
+}
+.hz-d circle:last-child {
+  fill: #1e1c18;
+}
+.hz-m {
+  font: 600 0.75rem/1.4 var(--fu);
+  color: var(--kt);
+}
+.hz-m::first-letter {
+  text-transform: uppercase;
+}
+.hz-src {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hz-src:hover {
+  color: var(--tx);
+}
+.hz-end {
+  position: absolute;
+  bottom: 0;
+  outline: none;
+}
+.hz-i:is(.projet, .debut, .scene, .moment) .hz-n::after {
   content: '';
   width: 0.8rem;
   height: 0.8rem;
   border-radius: 50%;
-  border: 2px solid var(--or);
+  border: 2px solid var(--k);
   background: var(--paper);
 }
-.hz-i.debut .hz-n::after {
-  background: var(--or);
+.hz-i:is(.debut, .scene, .moment) .hz-n::after {
+  background: var(--k);
 }
 /* trait qui relie le repère à sa carte */
 .hz-i::after {

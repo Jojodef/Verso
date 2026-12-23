@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { AL, S } from '../data/index.js';
 import { forgetPreview, lookupPreview } from '../lib/preview.js';
+import { bindVolume } from '../lib/volume.js';
 import { useApp } from './AppContext.jsx';
 
 const PlayerContext = createContext(null);
@@ -124,6 +125,8 @@ export function PlayerProvider({ children }) {
     time.current.set(0);
     setP(IDLE);
   }, []);
+
+  useEffect(() => (audio.current ? bindVolume(audio.current) : undefined), []);
 
   // événements de la balise audio → état affiché
   useEffect(() => {
