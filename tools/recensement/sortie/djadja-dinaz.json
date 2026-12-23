@@ -1,0 +1,1070 @@
+{
+  "id": "djadja-dinaz",
+  "nom": "Djadja & Dinaz",
+  "mbid": "a4ab6bb1-2b7e-4d5f-bad6-dcd6b6daa5d6",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "Paris",
+  "debut": "2014",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "pop rap"
+  ],
+  "bio": {
+    "texte": "Djadja & Dinaz est un duo de rap français composé de Gianni « Djadja » Bellou et Azzedine « Dinaz » Hedhli, deux amis d’enfance originaires de la cité de La Pierre-Collinet à Meaux, en Seine-et-Marne.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Djadja_et_Dinaz",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "On s’promet",
+      "mbid": "5b9adbc5-5274-4e81-b6c8-eb4e6ffa1a88",
+      "type": "Album",
+      "date": "2016-05-06",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "acc587e3-70e9-467b-ac96-b2b465cd1939",
+        "date": "2016-05-06",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2016-05-06",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5b9adbc5-5274-4e81-b6c8-eb4e6ffa1a88/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5b9adbc5-5274-4e81-b6c8-eb4e6ffa1a88/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Block 16",
+          "duree": "3:34",
+          "duree_ms": 213643,
+          "mbid": "8820bd22-4b40-43c7-af5d-f7dc07f3d3e8"
+        },
+        {
+          "n": 2,
+          "titre": "Rien n’a changé",
+          "duree": "3:00",
+          "duree_ms": 180019,
+          "mbid": "3513f1b9-6700-4758-a627-b6ea91614878"
+        },
+        {
+          "n": 3,
+          "titre": "La base",
+          "duree": "3:31",
+          "duree_ms": 210514,
+          "mbid": "4eb40b02-1f66-4a2a-9abd-daf0163274f9"
+        },
+        {
+          "n": 4,
+          "titre": "J’fais mes affaires",
+          "duree": "3:35",
+          "duree_ms": 214616,
+          "mbid": "aba3f359-ffcc-4189-a259-c1106aca2413"
+        },
+        {
+          "n": 5,
+          "titre": "On reconnaît",
+          "duree": "4:20",
+          "duree_ms": 260169,
+          "mbid": "a3400809-cde7-4d30-a767-115dd85f2497"
+        },
+        {
+          "n": 6,
+          "titre": "Ma zone",
+          "duree": "3:28",
+          "duree_ms": 208097,
+          "mbid": "9e51633a-6867-48ef-a9b1-ff23313627bb"
+        },
+        {
+          "n": 7,
+          "titre": "Dans mon dos",
+          "duree": "3:28",
+          "duree_ms": 208313,
+          "mbid": "77329cae-4f34-4fa7-b4d1-7855d027102a"
+        },
+        {
+          "n": 8,
+          "titre": "J’y pense",
+          "duree": "4:23",
+          "duree_ms": 263146,
+          "mbid": "f9cfc00f-b4f9-4844-b2cf-ada9ab72574f"
+        },
+        {
+          "n": 9,
+          "titre": "À la cool",
+          "duree": "3:26",
+          "duree_ms": 206342,
+          "mbid": "61c45ffc-898c-439e-98c2-f62e522586a1"
+        },
+        {
+          "n": 10,
+          "titre": "Elle",
+          "duree": "3:31",
+          "duree_ms": 211401,
+          "mbid": "3c069f7f-70d3-4df0-bd16-311a89395ec3"
+        },
+        {
+          "n": 11,
+          "titre": "Répondeur",
+          "duree": "3:38",
+          "duree_ms": 217655,
+          "mbid": "17577420-2744-430f-ab47-537fc3265b6e"
+        },
+        {
+          "n": 12,
+          "titre": "J’reprends",
+          "duree": "3:31",
+          "duree_ms": 210880,
+          "mbid": "bb27e753-8c38-473f-88b7-76e10d441f56"
+        },
+        {
+          "n": 13,
+          "titre": "On s’est fait seul",
+          "duree": "4:04",
+          "duree_ms": 243890,
+          "mbid": "5a521447-5d8c-44c4-85b5-857f6a5336ad"
+        },
+        {
+          "n": 14,
+          "titre": "La vie qu’on mène",
+          "duree": "3:01",
+          "duree_ms": 181142,
+          "mbid": "40efe818-895a-4d39-8a01-d2a4709a0a35"
+        },
+        {
+          "n": 15,
+          "titre": "On s’en va",
+          "duree": "3:29",
+          "duree_ms": 209221,
+          "mbid": "7aaac763-2582-4b07-bbbb-383d26416764"
+        }
+      ]
+    },
+    {
+      "titre": "Dans l’arène",
+      "mbid": "2fe3a7c4-0e8a-4b15-8976-f53b23ecfe3c",
+      "type": "Album",
+      "date": "2017-03-17",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "86204afa-4f8b-42f0-8b08-79f4583552ae",
+        "date": "2017-03-17",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-03-17",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2fe3a7c4-0e8a-4b15-8976-f53b23ecfe3c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2fe3a7c4-0e8a-4b15-8976-f53b23ecfe3c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Dans la cité",
+          "duree": "3:25",
+          "duree_ms": 204627,
+          "mbid": "0d23a1e1-0a63-481b-ab6d-623f927b4a2f"
+        },
+        {
+          "n": 2,
+          "titre": "En vrai",
+          "duree": "3:50",
+          "duree_ms": 230315,
+          "mbid": "13845aa5-09f6-4f8a-ae72-a7b5aae64549"
+        },
+        {
+          "n": 3,
+          "titre": "Catalogués bandits",
+          "duree": "3:39",
+          "duree_ms": 219392,
+          "mbid": "974e21b5-e0f3-4ceb-a198-a4190f5d91be"
+        },
+        {
+          "n": 4,
+          "titre": "La haine",
+          "duree": "3:18",
+          "duree_ms": 197855,
+          "mbid": "0ca2f265-0b0f-437f-8157-805c22345ce4"
+        },
+        {
+          "n": 5,
+          "titre": "On parle pas",
+          "duree": "4:09",
+          "duree_ms": 249140,
+          "mbid": "ac8bb1e4-889f-442b-86a3-492f2cdb57d1"
+        },
+        {
+          "n": 6,
+          "titre": "J’suis kha",
+          "duree": "3:04",
+          "duree_ms": 183583,
+          "mbid": "5ac3a341-abee-4199-8e4e-da808f1b65b2"
+        },
+        {
+          "n": 7,
+          "titre": "C’est la même",
+          "duree": "3:43",
+          "duree_ms": 222725,
+          "mbid": "c11b0c9f-a9cd-494b-ac07-2bd7667b0375"
+        },
+        {
+          "n": 8,
+          "titre": "Souviens-toi",
+          "duree": "3:09",
+          "duree_ms": 188927,
+          "mbid": "3d1efea4-b5e6-4d01-868b-71c08199dd12"
+        },
+        {
+          "n": 9,
+          "titre": "Avant",
+          "duree": "3:55",
+          "duree_ms": 234540,
+          "mbid": "cd9909ba-8f20-4cc5-a453-282c3a3f9551"
+        },
+        {
+          "n": 10,
+          "titre": "J’veux plus les voir",
+          "duree": "3:08",
+          "duree_ms": 187791,
+          "mbid": "9fae9844-9bc4-4a50-bb7f-9f5d8648f1a8"
+        },
+        {
+          "n": 11,
+          "titre": "Déstabilisé",
+          "duree": "4:16",
+          "duree_ms": 256226,
+          "mbid": "14617785-e72b-4c5b-b58b-ad493267f463"
+        },
+        {
+          "n": 12,
+          "titre": "Mauvais comportement",
+          "duree": "2:49",
+          "duree_ms": 169027,
+          "mbid": "68e1f835-fee2-429d-a618-9182ec0f97d3"
+        },
+        {
+          "n": 13,
+          "titre": "Les crocs",
+          "duree": "3:32",
+          "duree_ms": 211558,
+          "mbid": "3fd81a57-fe1e-460e-ba17-5284d32274e5"
+        },
+        {
+          "n": 14,
+          "titre": "Tu veux les billets",
+          "duree": "3:09",
+          "duree_ms": 188630,
+          "mbid": "f18f5636-cdda-4cf7-b0a6-ab2a1b676f1e"
+        },
+        {
+          "n": 15,
+          "titre": "Je m’isole",
+          "duree": "3:37",
+          "duree_ms": 216752,
+          "mbid": "f0e4b20d-7819-4cb0-91af-a1588e9d24a2"
+        },
+        {
+          "n": 16,
+          "titre": "J’ai pas dormi de la nuit",
+          "duree": "3:25",
+          "duree_ms": 204643,
+          "mbid": "a422ac02-cad9-462a-8496-5193592da359"
+        },
+        {
+          "n": 17,
+          "titre": "Seuls",
+          "duree": "3:49",
+          "duree_ms": 229035,
+          "mbid": "bb289cc8-24b3-46e0-95d7-7d2079577304"
+        }
+      ]
+    },
+    {
+      "titre": "Le revers de la médaille",
+      "mbid": "e8be049e-0267-4bf2-a00f-9e02e2ee9b3d",
+      "type": "Album",
+      "date": "2018-04-20",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "864c6546-a192-44f3-bba5-e3c4fa823ebe",
+        "date": "2018-04-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-04-20",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2018-07-20",
+          "pays": "XW",
+          "titres": 29
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/e8be049e-0267-4bf2-a00f-9e02e2ee9b3d/front-250",
+        "url_500": "https://coverartarchive.org/release-group/e8be049e-0267-4bf2-a00f-9e02e2ee9b3d/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Ce qui est à nous",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "925fdcef-bb23-4605-ac76-ea2e6cb5e99a"
+        },
+        {
+          "n": 2,
+          "titre": "Tourner",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "49d7960e-f8bd-4944-a92d-0b9907601e03"
+        },
+        {
+          "n": 3,
+          "titre": "J’souris",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "d7cefa55-6f25-4860-8735-05f52e9e8b64"
+        },
+        {
+          "n": 4,
+          "titre": "Tu perds la foi",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "fc659070-3768-4d3e-9a07-955ae04d7dda"
+        },
+        {
+          "n": 5,
+          "titre": "Non Non",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "5186d4a8-2316-4f5e-a637-647d72cf7d84"
+        },
+        {
+          "n": 6,
+          "titre": "C’est pas ça la vie",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "85a65892-5384-46ee-90be-6966ef197b8c"
+        },
+        {
+          "n": 7,
+          "titre": "Zumba",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "1513c58f-30df-4a3b-befb-d5839ce60302"
+        },
+        {
+          "n": 8,
+          "titre": "Brassard",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "0fbdc425-95a9-43c8-b525-9cda29b2d71b"
+        },
+        {
+          "n": 9,
+          "titre": "En otage",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "4bde3f7c-7939-48a9-a57a-610d42689e8c"
+        },
+        {
+          "n": 10,
+          "titre": "Privado",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "bf51844a-ad39-4c21-830d-ee0b20815542"
+        },
+        {
+          "n": 11,
+          "titre": "Poto j’suis là",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "cf3b0231-e783-4984-b37a-ad2919aec45a"
+        },
+        {
+          "n": 12,
+          "titre": "Fais du pain",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "afcbdc60-4e8a-4a76-901d-7ecd9e821778"
+        },
+        {
+          "n": 13,
+          "titre": "Zéro",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "042c0119-2d8e-4424-880a-2069d8346580"
+        },
+        {
+          "n": 14,
+          "titre": "Ciroc",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "2dce4fef-aa3a-4b49-b8a8-3f708e1a6bab"
+        },
+        {
+          "n": 15,
+          "titre": "On avance seuls",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "7164d98b-d8c5-42a7-b5af-a44eafb9e770"
+        },
+        {
+          "n": 16,
+          "titre": "Du mal á m’y faire",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "4d1134a8-adf8-42cd-b126-79dcd71d86df"
+        }
+      ]
+    },
+    {
+      "titre": "Drôle de mentalité",
+      "mbid": "803cd8b6-abc6-4e18-b457-4b51f5ec7453",
+      "type": "Album",
+      "date": "2019-03-22",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "ab4addfd-50e0-4913-8008-e8e0ed4bad62",
+        "date": "2019-03-22",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-03-22",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2019-11-08",
+          "pays": "FR",
+          "titres": 30
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/803cd8b6-abc6-4e18-b457-4b51f5ec7453/front-250",
+        "url_500": "https://coverartarchive.org/release-group/803cd8b6-abc6-4e18-b457-4b51f5ec7453/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Drôle de mentalité",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "8a6e2373-1d76-4988-8d25-a5d334e06c2d"
+        },
+        {
+          "n": 2,
+          "titre": "Pour la moula",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "1178a420-3eae-49fb-bc7e-27836b9dc74e"
+        },
+        {
+          "n": 3,
+          "titre": "Carré d’as",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "045c4116-1d8d-46c1-b042-e45ecdc599de"
+        },
+        {
+          "n": 4,
+          "titre": "20h20",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "995756be-a587-44ce-97b9-66e8d5968f85"
+        },
+        {
+          "n": 5,
+          "titre": "Magicien",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "0ae01574-4625-482e-be4b-67848bdb7bbb"
+        },
+        {
+          "n": 6,
+          "titre": "Million",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "4696f293-efaf-433a-8f29-821fd93ee07b"
+        },
+        {
+          "n": 7,
+          "titre": "Possédé- Djadja et Dinaz",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "5e832b3f-bec5-45cd-97a8-f839e4f68552"
+        },
+        {
+          "n": 8,
+          "titre": "Bomba",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "b2cdb3ab-edd6-4ac5-a641-a7bc13a6e967"
+        },
+        {
+          "n": 9,
+          "titre": "Sommet",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "779ea5c1-e373-4831-b54b-fe92a35259a9"
+        },
+        {
+          "n": 10,
+          "titre": "Chacun son sort",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "4536ef6e-4e6c-4ef2-b994-9f6539f0bebf"
+        },
+        {
+          "n": 11,
+          "titre": "On avance loin",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "d22f40c7-36de-4985-998d-c0f9a2eb229e"
+        },
+        {
+          "n": 12,
+          "titre": "Ça vend",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "cea94a88-8354-41b9-a570-7018ed4e9a01"
+        },
+        {
+          "n": 13,
+          "titre": "Divisé",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "cbbc37a1-635f-40f4-8093-da106fc19f78"
+        },
+        {
+          "n": 14,
+          "titre": "Mon temps",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "550ec900-4af4-4e67-8e2c-ba40952dc0aa"
+        },
+        {
+          "n": 15,
+          "titre": "TPLM",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "60338fc5-2cba-4ceb-b1bd-354e4495a858"
+        },
+        {
+          "n": 16,
+          "titre": "Sous tension",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "469f23f5-2eb3-4b6a-8c50-f2cf2235323e"
+        },
+        {
+          "n": 17,
+          "titre": "Oubliez-moi",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "ef6a420c-79a8-445d-baa7-cb7cd311acc5"
+        }
+      ]
+    },
+    {
+      "titre": "Spleen",
+      "mbid": "e475009e-165e-4e07-b4f7-933963e001c0",
+      "type": "Album",
+      "date": "2021-03-20",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "18c3b63e-926f-4baa-8322-270251a62e02",
+        "date": "2021-03-26",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-03-20",
+          "pays": "XW",
+          "titres": 21
+        },
+        {
+          "date": "2021-03-26",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2021-03-26",
+          "pays": "XW",
+          "titres": 19,
+          "precision": "Bonus Track Version"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/e475009e-165e-4e07-b4f7-933963e001c0/front-250",
+        "url_500": "https://coverartarchive.org/release-group/e475009e-165e-4e07-b4f7-933963e001c0/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La cage et la clef",
+          "duree": "3:50",
+          "duree_ms": 229733,
+          "mbid": "d46f1646-3441-4a61-bc98-6340f8c4618c"
+        },
+        {
+          "n": 2,
+          "titre": "Plein les poches",
+          "duree": "2:45",
+          "duree_ms": 165413,
+          "mbid": "85236301-643c-40cf-86ed-32b0d5959902"
+        },
+        {
+          "n": 3,
+          "titre": "Moi-même",
+          "duree": "3:30",
+          "duree_ms": 209667,
+          "mbid": "bfdc1ba9-d9d7-4540-a380-2f2f11da05b7"
+        },
+        {
+          "n": 4,
+          "titre": "Demain sera meilleur",
+          "duree": "2:45",
+          "duree_ms": 165027,
+          "mbid": "2257e388-c0c4-44e3-824d-7fd43f5b75dc"
+        },
+        {
+          "n": 5,
+          "titre": "Anonymat",
+          "duree": "3:43",
+          "duree_ms": 223467,
+          "mbid": "97890b12-0e39-4876-bc99-b814d005e9f8"
+        },
+        {
+          "n": 6,
+          "titre": "Mailler",
+          "duree": "3:01",
+          "duree_ms": 181093,
+          "mbid": "58ac8f94-3378-4153-9a3a-1b1be017272f"
+        },
+        {
+          "n": 7,
+          "titre": "Paré",
+          "duree": "3:09",
+          "duree_ms": 188573,
+          "mbid": "89510f54-6c45-411e-beee-ca991e4004ce"
+        },
+        {
+          "n": 8,
+          "titre": "À cœur ouvert",
+          "duree": "2:46",
+          "duree_ms": 165520,
+          "mbid": "09bdc743-52ed-499d-991b-96fdae24fe57"
+        },
+        {
+          "n": 9,
+          "titre": "Essayez",
+          "duree": "2:58",
+          "duree_ms": 177533,
+          "mbid": "129e7602-3933-4e52-9e7e-f483353ea754"
+        },
+        {
+          "n": 10,
+          "titre": "BB",
+          "duree": "2:53",
+          "duree_ms": 172920,
+          "mbid": "4e3f1815-47b3-4bb7-80c1-2f1dc272e55f"
+        },
+        {
+          "n": 11,
+          "titre": "Certitude",
+          "duree": "2:34",
+          "duree_ms": 153733,
+          "mbid": "0f19d64a-c8d6-4231-8496-9f8ad022d45c"
+        },
+        {
+          "n": 12,
+          "titre": "Ancolie",
+          "duree": "3:11",
+          "duree_ms": 190627,
+          "mbid": "33cde091-af63-47b0-a33c-eb84b170ed44"
+        },
+        {
+          "n": 13,
+          "titre": "Perdu",
+          "duree": "3:46",
+          "duree_ms": 226493,
+          "mbid": "bccd37dd-ff07-4b9f-ae87-df476275aa64"
+        },
+        {
+          "n": 14,
+          "titre": "Loup",
+          "duree": "3:06",
+          "duree_ms": 186080,
+          "mbid": "f5fc5812-b42e-41c7-acde-8516ec553362"
+        },
+        {
+          "n": 15,
+          "titre": "Loyal",
+          "duree": "2:45",
+          "duree_ms": 164893,
+          "mbid": "1e27829d-54a0-4a4d-9242-278efc0785df"
+        },
+        {
+          "n": 16,
+          "titre": "Ça va aller",
+          "duree": "2:52",
+          "duree_ms": 172213,
+          "mbid": "bd2a3c61-77c3-42bd-917c-d844df10a9c9"
+        },
+        {
+          "n": 17,
+          "titre": "Spleen",
+          "duree": "3:34",
+          "duree_ms": 213773,
+          "mbid": "92e3b0a3-9537-4549-a11b-7d84b05afdc2"
+        }
+      ]
+    },
+    {
+      "titre": "ALPHA",
+      "mbid": "f242ad7b-70c6-41b1-bfef-a0abd0e69104",
+      "type": "Album",
+      "date": "2023-03-03",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "59768126-9e88-4091-9590-6ea41fc4b1fd",
+        "date": "2023-03-03",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-03-03",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2023-03-17",
+          "pays": "XW",
+          "titres": 36,
+          "precision": "Parties 1 & 2"
+        },
+        {
+          "date": "2023",
+          "pays": "FR",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f242ad7b-70c6-41b1-bfef-a0abd0e69104/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f242ad7b-70c6-41b1-bfef-a0abd0e69104/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:13",
+          "duree_ms": 73146,
+          "mbid": "6178a935-6c46-49d4-afdc-6bab79adf26b"
+        },
+        {
+          "n": 2,
+          "titre": "La force tranquille",
+          "duree": "4:04",
+          "duree_ms": 244040,
+          "mbid": "a069fc02-2b05-4261-8254-fe9492450dd3"
+        },
+        {
+          "n": 3,
+          "titre": "J’connais",
+          "duree": "2:28",
+          "duree_ms": 147986,
+          "mbid": "b1943a74-7813-42c8-b350-0882b49a9283"
+        },
+        {
+          "n": 4,
+          "titre": "Alpha",
+          "duree": "2:56",
+          "duree_ms": 175586,
+          "mbid": "33e239c3-a5fd-4f5b-bcbc-93dadf7703a9"
+        },
+        {
+          "n": 5,
+          "titre": "Full black",
+          "duree": "2:48",
+          "duree_ms": 168066,
+          "mbid": "1b4e7531-b4d0-4b99-a578-489ed23144c8"
+        },
+        {
+          "n": 6,
+          "titre": "Mayday",
+          "duree": "2:57",
+          "duree_ms": 176973,
+          "mbid": "4c4b9c0a-c7c6-4f7f-823c-4fb2de3813c2"
+        },
+        {
+          "n": 7,
+          "titre": "L’Escalier",
+          "duree": "2:23",
+          "duree_ms": 143280,
+          "mbid": "acbba905-8d26-4f4a-8710-bb95e76be889"
+        },
+        {
+          "n": 8,
+          "titre": "Moi aussi",
+          "duree": "3:11",
+          "duree_ms": 190840,
+          "mbid": "9fae452a-ec68-4e3c-a6ab-27cf48e3d94f"
+        },
+        {
+          "n": 9,
+          "titre": "Avenue",
+          "duree": "3:17",
+          "duree_ms": 197146,
+          "mbid": "4533d085-bd4f-41eb-a4d4-0ebfc86ad926"
+        },
+        {
+          "n": 10,
+          "titre": "Toujours la même",
+          "duree": "2:56",
+          "duree_ms": 176200,
+          "mbid": "239b789a-e3c6-4b0d-ad6c-1ce253b2a742"
+        },
+        {
+          "n": 11,
+          "titre": "L’Essentiel",
+          "duree": "2:38",
+          "duree_ms": 158146,
+          "mbid": "3cfd81b2-e3f3-4a4c-84e7-437f21c91544"
+        },
+        {
+          "n": 12,
+          "titre": "Envahir",
+          "duree": "3:17",
+          "duree_ms": 197066,
+          "mbid": "bedd01df-3b40-4cad-9f7d-f3cd9373c01b"
+        },
+        {
+          "n": 13,
+          "titre": "J’réfléchis",
+          "duree": "2:54",
+          "duree_ms": 174320,
+          "mbid": "1008f9cb-6263-441f-af59-371a7a15cca2"
+        },
+        {
+          "n": 14,
+          "titre": "Coller",
+          "duree": "2:20",
+          "duree_ms": 140120,
+          "mbid": "5c9a62d4-1755-411f-9d0f-d3b23cf0ecee"
+        },
+        {
+          "n": 15,
+          "titre": "Le Métier",
+          "duree": "2:38",
+          "duree_ms": 158333,
+          "mbid": "c2b26eb2-a699-4b8e-b0f2-e152fb9c79ee"
+        },
+        {
+          "n": 16,
+          "titre": "Everyday",
+          "duree": "3:30",
+          "duree_ms": 209813,
+          "mbid": "cc239bc9-29b5-4a96-870c-c10b4c92417f"
+        },
+        {
+          "n": 17,
+          "titre": "Outro",
+          "duree": "4:54",
+          "duree_ms": 293880,
+          "mbid": "9bd8d760-6341-4b7b-91ed-5675f3d97549"
+        },
+        {
+          "n": 18,
+          "titre": "Pas là (Edition Aube)",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "61978412-82c2-4788-a9a4-8cc4c5d67be0"
+        }
+      ]
+    },
+    {
+      "titre": "TERMINAL 7",
+      "mbid": "abc0288c-4d28-4fa2-8711-26ce503c82f4",
+      "type": "Album",
+      "date": "2025-06-27",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "27994205-4701-426a-8427-7b225036ac5f",
+        "date": "2025-06-27",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-06-27",
+          "pays": "XW",
+          "titres": 17
+        },
+        {
+          "date": "2025-08-15",
+          "pays": "XW",
+          "titres": 25,
+          "precision": "Réédition"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/abc0288c-4d28-4fa2-8711-26ce503c82f4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/abc0288c-4d28-4fa2-8711-26ce503c82f4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "En Bas",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "0df4a3b3-debc-4516-bdab-20c37f5a83fc"
+        },
+        {
+          "n": 2,
+          "titre": "J’viens d’là",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "95dd6317-12f0-4e99-bd8e-06ed31621153"
+        },
+        {
+          "n": 3,
+          "titre": "Avancer",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "48bca9f2-475a-443d-86e6-8d1eeec65c01"
+        },
+        {
+          "n": 4,
+          "titre": "Au front",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "da36e512-0a26-434a-a44c-4462530a2e07"
+        },
+        {
+          "n": 5,
+          "titre": "En vrai de vrai",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "1365bc87-48b8-46e5-a7ac-7babaef7cd14"
+        },
+        {
+          "n": 6,
+          "titre": "Tu sais",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "1c25caa1-a013-4d7a-8041-bd8a6f09354c"
+        },
+        {
+          "n": 7,
+          "titre": "11M2",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "f08d2444-34cf-4d46-af3c-5ad72bf243ba"
+        },
+        {
+          "n": 8,
+          "titre": "Les Codes",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "d32c3c43-8d89-43a9-a102-62dac611ccf7"
+        },
+        {
+          "n": 9,
+          "titre": "Gustavo",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "41ccb099-c196-4bd3-90ca-097092f24057"
+        },
+        {
+          "n": 10,
+          "titre": "La Bonne Méthode",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "6a1fc2c2-2529-4ad7-9304-a7298f0d6115"
+        },
+        {
+          "n": 11,
+          "titre": "Tomber les Masques",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "c4a11c89-b92a-4503-b588-420b5de54007"
+        },
+        {
+          "n": 12,
+          "titre": "Enquêter",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "257ad23c-7c92-4e74-b24c-f6b3e13fc1d1"
+        },
+        {
+          "n": 13,
+          "titre": "600CV",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "164aaa02-37e0-4f99-a715-583f999373e8"
+        },
+        {
+          "n": 14,
+          "titre": "La paix",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "c2099184-9e2f-4a76-9f06-dfc3c9c59c85"
+        },
+        {
+          "n": 15,
+          "titre": "Plus jamais",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "9b3f64a4-ebee-42fd-b539-4e43bee774d3"
+        },
+        {
+          "n": 16,
+          "titre": "Distances",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "efacb11e-5403-4611-811c-f9153c826b20"
+        },
+        {
+          "n": 17,
+          "titre": "Gucci Gucci",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "77a56f0e-7418-4e72-af49-d49f4cdc8fef"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 8,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T10:45:44.757Z"
+}

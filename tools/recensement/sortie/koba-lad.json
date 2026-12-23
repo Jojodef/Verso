@@ -1,0 +1,464 @@
+{
+  "id": "koba-lad",
+  "nom": "Koba LaD",
+  "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "2000-04-03",
+  "fin": null,
+  "genres": [
+    "trap"
+  ],
+  "bio": {
+    "texte": "Koba LaD, nom de scène de Marcel Loutarila, né le 3 avril 2000 à Saint-Denis (Seine-Saint-Denis), est un rappeur, chanteur, producteur et mannequin français originaire d’Évry-Courcouronnes dans l’Essonne.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Koba_LaD",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "VII",
+      "mbid": "46cf3653-1e41-4e8c-bea8-26407310739c",
+      "type": "Album",
+      "date": "2018-09-28",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "a6fb9bf7-5992-4d33-9caa-5afc1cc0c279",
+        "date": "2018-09-28",
+        "pays": "AL"
+      },
+      "editions": [
+        {
+          "date": "2018-09-28",
+          "pays": "AL",
+          "titres": 15
+        },
+        {
+          "date": "2018-09-28",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2018-09-28",
+          "pays": "AL",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/46cf3653-1e41-4e8c-bea8-26407310739c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/46cf3653-1e41-4e8c-bea8-26407310739c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:39",
+          "duree_ms": 159346,
+          "mbid": "6e215737-dc32-4ec7-b566-0c119ba95ab8"
+        },
+        {
+          "n": 2,
+          "titre": "Chambre 122",
+          "duree": "3:17",
+          "duree_ms": 196973,
+          "mbid": "25fb71a2-6c12-4d68-823d-0d7b634ca2ce"
+        },
+        {
+          "n": 3,
+          "titre": "Honey",
+          "duree": "1:44",
+          "duree_ms": 103893,
+          "mbid": "c9384daf-cef0-40b8-bf99-e67d2e20d2e0"
+        },
+        {
+          "n": 4,
+          "titre": "Moments durs",
+          "duree": "3:22",
+          "duree_ms": 202213,
+          "mbid": "03d19120-948d-42fd-9112-01fa75ad2963"
+        },
+        {
+          "n": 5,
+          "titre": "Everyday",
+          "duree": "3:07",
+          "duree_ms": 187333,
+          "mbid": "5499d152-3dc7-4e42-8c27-781bbebfcbb8"
+        },
+        {
+          "n": 6,
+          "titre": "La C",
+          "duree": "3:03",
+          "duree_ms": 183026,
+          "mbid": "5b8ac781-05d3-49a3-bb44-93e74fe70bcc"
+        },
+        {
+          "n": 7,
+          "titre": "Suge",
+          "duree": "3:14",
+          "duree_ms": 194213,
+          "mbid": "3f935ea0-430e-4f4a-80f6-a87403b83d72"
+        },
+        {
+          "n": 8,
+          "titre": "Tout",
+          "duree": "3:02",
+          "duree_ms": 182200,
+          "mbid": "53646e02-fa8e-4421-bb4a-d39f0654e74d"
+        },
+        {
+          "n": 9,
+          "titre": "Train de vie",
+          "duree": "3:35",
+          "duree_ms": 214520,
+          "mbid": "1317c7c2-92d0-4b2b-bbc2-86822482c556"
+        },
+        {
+          "n": 10,
+          "titre": "Rachète",
+          "duree": "3:13",
+          "duree_ms": 192986,
+          "mbid": "268592a5-6ea3-46a2-ab80-8eabc01b83f1"
+        },
+        {
+          "n": 11,
+          "titre": "Recul",
+          "duree": "2:55",
+          "duree_ms": 174986,
+          "mbid": "9f4e7451-7153-4b03-98bd-0ede7fac930e"
+        },
+        {
+          "n": 12,
+          "titre": "Oyé",
+          "duree": "3:08",
+          "duree_ms": 187973,
+          "mbid": "441427b3-c2a6-46b9-8193-a44114f9c9ce"
+        },
+        {
+          "n": 13,
+          "titre": "Seven Binks",
+          "duree": "3:36",
+          "duree_ms": 216040,
+          "mbid": "52b74bd5-d5e8-4b0c-bfcd-714aa55b0be3"
+        },
+        {
+          "n": 14,
+          "titre": "J’en veux",
+          "duree": "3:21",
+          "duree_ms": 201320,
+          "mbid": "a02d95d4-6854-4c57-b8a6-e5d26d573113"
+        },
+        {
+          "n": 15,
+          "titre": "ORgueilleux",
+          "duree": "3:20",
+          "duree_ms": 199880,
+          "mbid": "876590f8-65fb-447e-a8fc-071bef859479"
+        }
+      ]
+    },
+    {
+      "titre": "L’Affranchi",
+      "mbid": "29e6caba-47bb-461a-8e9a-dc11a61c0e69",
+      "type": "Album",
+      "date": "2019-04-19",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "17a54d43-2e95-4ba8-b9eb-cae204bf093e",
+        "date": "2019-04-19",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-04-19",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2019-04-19",
+          "pays": "DZ",
+          "titres": 15
+        },
+        {
+          "date": "2019-04-19",
+          "pays": "AL",
+          "titres": 15
+        },
+        {
+          "date": "2019-08-22",
+          "pays": "AL",
+          "titres": 16
+        },
+        {
+          "date": "2019-09-27",
+          "pays": "AL",
+          "titres": 19
+        },
+        {
+          "date": "2019-11-20",
+          "pays": "XW",
+          "titres": 20,
+          "precision": "Deluxe"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/29e6caba-47bb-461a-8e9a-dc11a61c0e69/front-250",
+        "url_500": "https://coverartarchive.org/release-group/29e6caba-47bb-461a-8e9a-dc11a61c0e69/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Koba du 7",
+          "duree": "2:57",
+          "duree_ms": 177160,
+          "mbid": "f4ccb828-5df6-4e60-985d-febf8eccd10c"
+        },
+        {
+          "n": 2,
+          "titre": "Cellophané",
+          "duree": "3:23",
+          "duree_ms": 203427,
+          "mbid": "0238be7d-e533-44b6-b03d-b5e3190fa40b"
+        },
+        {
+          "n": 3,
+          "titre": "Quadrillé",
+          "duree": "3:20",
+          "duree_ms": 199827,
+          "mbid": "cb584cae-12bc-45b3-974b-fbc6a6cfccc9"
+        },
+        {
+          "n": 4,
+          "titre": "Matin",
+          "duree": "3:36",
+          "duree_ms": 215880,
+          "mbid": "f7b62de5-9659-442d-adff-4b68743a9915"
+        },
+        {
+          "n": 5,
+          "titre": "C’est moi",
+          "duree": "2:00",
+          "duree_ms": 179600,
+          "mbid": "7dc0492c-0635-4ebb-8e64-d086860945f5"
+        },
+        {
+          "n": 6,
+          "titre": "Amitiés gâchées",
+          "duree": "3:08",
+          "duree_ms": 187627,
+          "mbid": "a8ec7fee-99ed-4375-8e66-b1b90103296c"
+        },
+        {
+          "n": 7,
+          "titre": "Mélange",
+          "duree": "3:21",
+          "duree_ms": 200750,
+          "mbid": "0a881f0d-70af-475a-be80-c678d0cc81ee"
+        },
+        {
+          "n": 8,
+          "titre": "Demain j’arrête",
+          "duree": "3:13",
+          "duree_ms": 192733,
+          "mbid": "b8eff9cb-13c6-4647-87f7-719fa6686fcd"
+        },
+        {
+          "n": 9,
+          "titre": "Quotidien",
+          "duree": "3:14",
+          "duree_ms": 194067,
+          "mbid": "55087692-8620-4a67-b254-d79ebb5d1bbd"
+        },
+        {
+          "n": 10,
+          "titre": "Quand j’étais petit",
+          "duree": "3:10",
+          "duree_ms": 190453,
+          "mbid": "db418d4e-d62b-4d74-927d-3cd2091ee7bf"
+        },
+        {
+          "n": 11,
+          "titre": "Le Magot",
+          "duree": "3:03",
+          "duree_ms": 183160,
+          "mbid": "b99f9724-eab9-4668-94dd-a1735b61f512"
+        },
+        {
+          "n": 12,
+          "titre": "O.G",
+          "duree": "3:13",
+          "duree_ms": 192560,
+          "mbid": "07e6b909-563b-4b15-9bcf-b5b08b785aaf"
+        },
+        {
+          "n": 13,
+          "titre": "Guedro",
+          "duree": "3:48",
+          "duree_ms": 228360,
+          "mbid": "921c7237-4747-4b88-809c-b45b9c32c60a"
+        },
+        {
+          "n": 14,
+          "titre": "RR 9.1",
+          "duree": "3:21",
+          "duree_ms": 200507,
+          "mbid": "fdde3d58-3b02-4e58-8fb1-e3e3ce263dac"
+        },
+        {
+          "n": 15,
+          "titre": "Pour toi",
+          "duree": "2:47",
+          "duree_ms": 167107,
+          "mbid": "4da1c0c0-60d9-48b6-be1a-48e17b8f2801"
+        }
+      ]
+    },
+    {
+      "titre": "Détail",
+      "mbid": "56865d36-d7d8-4466-bfd9-89ddbe8f3fbb",
+      "type": "Album",
+      "date": "2020-10-23",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "c9d3d0c1-f139-4e2a-afb3-9263d33ce27e",
+        "date": "2020-10-23",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-10-23",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2020-10-24",
+          "pays": null,
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/56865d36-d7d8-4466-bfd9-89ddbe8f3fbb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/56865d36-d7d8-4466-bfd9-89ddbe8f3fbb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "En gros",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "c818b45a-d950-4846-a504-6a137e1da3c2"
+        },
+        {
+          "n": 2,
+          "titre": "Dans l’avion",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "d1866698-c967-476f-bfc3-5fc3286298d0"
+        },
+        {
+          "n": 3,
+          "titre": "Pas de reine",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "d39c9ce9-0650-4f95-bec5-e24b079ef515"
+        },
+        {
+          "n": 4,
+          "titre": "Chambre d’hotel",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "cb4c2e3c-7773-4049-80ee-2769bb065a51"
+        },
+        {
+          "n": 5,
+          "titre": "5H55",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "47b54be9-30d4-4551-a657-64762f04dd02"
+        },
+        {
+          "n": 6,
+          "titre": "Feux éteints",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "f3d70222-ee3e-4366-a110-86ef98ad3c50"
+        },
+        {
+          "n": 7,
+          "titre": "7 sur 7",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "5ed944c4-2d90-40c7-b422-6a00e33346ed"
+        },
+        {
+          "n": 8,
+          "titre": "Bedodo",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "6798cd4b-d129-41f3-89f4-675702c16714"
+        },
+        {
+          "n": 9,
+          "titre": "Cité",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "2717aa52-37ca-4ac2-8023-c793d24d0604"
+        },
+        {
+          "n": 10,
+          "titre": "Encore",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "e70e979a-39a4-435b-be56-fb44e5c0de87"
+        },
+        {
+          "n": 11,
+          "titre": "Céramique",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "85991c96-6186-4bd8-8ff1-35089ceff771"
+        },
+        {
+          "n": 12,
+          "titre": "Omar",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "94079bc8-c785-48fd-b53e-647ce94aba7c"
+        },
+        {
+          "n": 13,
+          "titre": "Helsinki",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "ab567e3a-ca7d-4942-a425-2fa6b0b37413"
+        },
+        {
+          "n": 14,
+          "titre": "Coffre plein",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "083ff3b5-1ec7-4241-a8f3-40bba9119d2b"
+        },
+        {
+          "n": 15,
+          "titre": "Déclic",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "e2b4442d-ef9f-49de-bc65-70b92bba6ad1"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T10:44:04.421Z"
+}

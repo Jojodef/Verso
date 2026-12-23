@@ -16,6 +16,13 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2018_-_Damso_-_009_(cropped).jpg',
     at: [0.5, 0.34, 0.9],
   },
+  gazo: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/P2N2023Gazo_2.jpg/960px-P2N2023Gazo_2.jpg',
+    by: 'Selbymay',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:P2N2023Gazo_2.jpg',
+    at: [0.48, 0.5, 1],
+  },
   iam: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg/960px-IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg',
     by: 'Thesupermat',
@@ -43,6 +50,13 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2017_-_Kery_James_-_077.jpg',
     at: [0.45, 0.33, 0.95],
+  },
+  'koba-lad': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/KobaLaD.jpg/960px-KobaLaD.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:KobaLaD.jpg',
+    at: [0.36, 0.32, 0.62],
   },
   lacrim: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Lacrim_en_2012.png/960px-Lacrim_en_2012.png',
@@ -72,6 +86,13 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2022_-_Ninho_-_004.jpg',
     at: [0.5, 0.42, 0.75],
   },
+  niska: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/P2N2023Niska_01.jpg/960px-P2N2023Niska_01.jpg',
+    by: 'Selbymay',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:P2N2023Niska_01.jpg',
+    at: [0.53, 0.35, 0.8],
+  },
   orelsan: {
     img: 'https://upload.wikimedia.org/wikipedia/commons/4/43/Orelsan_Deauville_2019.jpg',
     by: 'Georges Biard',
@@ -85,6 +106,13 @@ export const PHOTOS = {
     lic: 'CC BY 2.0',
     page: 'https://commons.wikimedia.org/wiki/File:Oxmo_Puccino_portrait.jpg',
     at: [0.5, 0.33, 1],
+  },
+  plk: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/PLK_%C3%A0_N%C3%AEmes_en_2024.jpg/960px-PLK_%C3%A0_N%C3%AEmes_en_2024.jpg',
+    by: 'Dieegcmo',
+    lic: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:PLK_%C3%A0_N%C3%AEmes_en_2024.jpg',
+    at: [0.48, 0.43, 0.62],
   },
   pnl: {
     img: 'https://upload.wikimedia.org/wikipedia/commons/2/25/PNL_%28Peace_N%E2%80%99_Lov%C3%A9s%29_%2716_concert.jpg',

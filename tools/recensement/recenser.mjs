@@ -69,7 +69,7 @@ async function cadence(url) {
   dernierMb = Date.now();
 }
 
-/** GET avec cache. `texte` : renvoie le JSON déjà décodé. Réessaie si le serveur est occupé (503) ou limite (429). */
+/** GET avec cache. `texte` : renvoie le JSON déjà décodé. Réessaie si le serveur est en erreur (5xx) ou limite (429). */
 async function get(url) {
   const fichier = join(CACHE, createHash('sha1').update(url).digest('hex') + '.json');
   if (!REFRESH) {
@@ -96,7 +96,7 @@ async function get(url) {
       await writeFile(fichier, JSON.stringify(json));
       return json;
     }
-    if ((res.status === 503 || res.status === 429) && essai < attentes.length) {
+    if ((res.status >= 500 || res.status === 429) && essai < attentes.length) {
       console.log(`  … serveur occupé (${res.status}), nouvel essai dans ${attentes[essai] / 1000} s`);
       await sleep(attentes[essai]);
       continue;

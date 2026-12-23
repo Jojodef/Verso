@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-22T17:40:37.870Z",
+  "genere_le": "2026-12-23T10:45:52.304Z",
   "artistes": [
     {
       "id": "iam",
@@ -119,6 +119,41 @@
       "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
       "albums": 2,
       "titres": 44
+    },
+    {
+      "id": "niska",
+      "nom": "Niska",
+      "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
+      "albums": 5,
+      "titres": 83
+    },
+    {
+      "id": "koba-lad",
+      "nom": "Koba LaD",
+      "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
+      "albums": 3,
+      "titres": 45
+    },
+    {
+      "id": "djadja-dinaz",
+      "nom": "Djadja & Dinaz",
+      "mbid": "a4ab6bb1-2b7e-4d5f-bad6-dcd6b6daa5d6",
+      "albums": 7,
+      "titres": 117
+    },
+    {
+      "id": "plk",
+      "nom": "PLK",
+      "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
+      "albums": 6,
+      "titres": 120
+    },
+    {
+      "id": "gazo",
+      "nom": "Gazo",
+      "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
+      "albums": 3,
+      "titres": 45
     }
   ]
 }

@@ -1,0 +1,436 @@
+{
+  "id": "gazo",
+  "nom": "Gazo",
+  "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1994-08-05",
+  "fin": null,
+  "genres": [
+    "drill",
+    "hip hop",
+    "pop rap",
+    "trap"
+  ],
+  "bio": {
+    "texte": "Gazo, nom de scène d’Ibrahima Diakité, né le 5 août 1994 à Châteauroux (Indre), est un rappeur français. Il commence la musique en solo sous le nom de Bramsou ainsi qu’avec un groupe nommé Barrodeur Music.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Gazo",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "DRILL FR",
+      "mbid": "b241a515-1741-459a-84a8-ca744dba1bdc",
+      "type": "Mixtape",
+      "date": "2021-02-26",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "bb5c7e34-431f-47be-aab0-910ae14dc771",
+        "date": "2021-02-26",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-02-26",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b241a515-1741-459a-84a8-ca744dba1bdc/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b241a515-1741-459a-84a8-ca744dba1bdc/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "927e506d-74bd-4344-bceb-5cc80b4c3aa7"
+        },
+        {
+          "n": 2,
+          "titre": "Cache cou",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "e2886e67-1873-46f1-9279-4c79e38bbfd6"
+        },
+        {
+          "n": 3,
+          "titre": "Parkinson",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "e15ef27b-1fcf-466e-af1e-c52ff3bdce94"
+        },
+        {
+          "n": 4,
+          "titre": "Kassav",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "0b82d9fc-d02f-479b-82c8-5139a4a1f9a4"
+        },
+        {
+          "n": 5,
+          "titre": "Tchin 2x",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "47a45d17-a25b-4345-82cc-ef37ab7b2af8"
+        },
+        {
+          "n": 6,
+          "titre": "On a",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "3262bb92-9330-4236-b4c6-4afcc1186945"
+        },
+        {
+          "n": 7,
+          "titre": "Go",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "862020e3-2242-4b7b-9dd5-61293977396f"
+        },
+        {
+          "n": 8,
+          "titre": "A$AP",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "dd14cc8c-11c5-418e-8e23-964d52d79957"
+        },
+        {
+          "n": 9,
+          "titre": "Drill FR 5",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "370902cf-189b-486b-b178-c338d32b134d"
+        },
+        {
+          "n": 10,
+          "titre": "Haine & Sex",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "8700c07c-25a5-4fb3-ad66-a1f408118fd1"
+        },
+        {
+          "n": 11,
+          "titre": "Inhumain",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "9864dda5-8573-44c1-a9c3-693fb937bbb5"
+        },
+        {
+          "n": 12,
+          "titre": "BSB",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "bcd0fcf8-d4bc-435e-a019-aebaf7233433"
+        },
+        {
+          "n": 13,
+          "titre": "Euphon",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "37b63da5-9183-4bf7-9b77-30ffe78406fd"
+        },
+        {
+          "n": 14,
+          "titre": "Mon cher",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "c6d5a1c0-8c18-4007-a97a-2ad2c836c3ad"
+        },
+        {
+          "n": 15,
+          "titre": "Malagangx",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "63f58061-8b56-4176-8c82-278efd8fbcef"
+        }
+      ]
+    },
+    {
+      "titre": "KMT",
+      "mbid": "93c0058b-093e-419a-a2f7-d485d641ff82",
+      "type": "Mixtape",
+      "date": "2022-07-01",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "878b1a7d-3d2a-4c4e-9b52-54a1455810fd",
+        "date": "2022-07-01",
+        "pays": "AF"
+      },
+      "editions": [
+        {
+          "date": "2022-07-01",
+          "pays": "AF",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/93c0058b-093e-419a-a2f7-d485d641ff82/front-250",
+        "url_500": "https://coverartarchive.org/release-group/93c0058b-093e-419a-a2f7-d485d641ff82/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "BECTE",
+          "duree": "2:19",
+          "duree_ms": 138786,
+          "mbid": "756e8543-c615-4fab-abd8-092334e74312"
+        },
+        {
+          "n": 2,
+          "titre": "BODIES",
+          "duree": "2:46",
+          "duree_ms": 166373,
+          "mbid": "da31d88d-03e9-4284-aabb-16a90713e73a"
+        },
+        {
+          "n": 3,
+          "titre": "LETTRE À UN OPPS",
+          "duree": "2:59",
+          "duree_ms": 178813,
+          "mbid": "ca755f0b-73d0-4d70-9e82-6a1a1446a759"
+        },
+        {
+          "n": 4,
+          "titre": "RAPPEL",
+          "duree": "3:38",
+          "duree_ms": 217946,
+          "mbid": "8b1af74c-22a1-480e-a0b2-e757be63fe8a"
+        },
+        {
+          "n": 5,
+          "titre": "JEUX DANGEREUX",
+          "duree": "2:29",
+          "duree_ms": 148866,
+          "mbid": "0ceebcbf-5878-4980-80c2-8285020d2d2d"
+        },
+        {
+          "n": 6,
+          "titre": "M.A.L.A",
+          "duree": "3:47",
+          "duree_ms": 226680,
+          "mbid": "a71ed7da-5616-4f7f-a6a3-de30f5eebc18"
+        },
+        {
+          "n": 7,
+          "titre": "GRA GRA BOOM",
+          "duree": "3:28",
+          "duree_ms": 208413,
+          "mbid": "1c4e7f76-27c3-437b-8c8e-78cfe0c7145f"
+        },
+        {
+          "n": 8,
+          "titre": "HENNESSY",
+          "duree": "3:38",
+          "duree_ms": 217960,
+          "mbid": "c437d824-b783-4bbe-838a-3ed1ff4e37c1"
+        },
+        {
+          "n": 9,
+          "titre": "IMPACT",
+          "duree": "3:06",
+          "duree_ms": 186400,
+          "mbid": "cdbeef58-f262-4bc6-ac18-4eeb4f179ff0"
+        },
+        {
+          "n": 10,
+          "titre": "DIE",
+          "duree": "4:00",
+          "duree_ms": 240413,
+          "mbid": "3a674a58-8a01-45fa-867f-9f9b7b274af6"
+        },
+        {
+          "n": 11,
+          "titre": "BOSS",
+          "duree": "3:09",
+          "duree_ms": 188933,
+          "mbid": "eb645b55-1a46-41a0-9621-7f449b5dd662"
+        },
+        {
+          "n": 12,
+          "titre": "CELINE 3X",
+          "duree": "2:38",
+          "duree_ms": 158226,
+          "mbid": "b42ca551-35f2-42b8-a166-be8c8df403a6"
+        },
+        {
+          "n": 13,
+          "titre": "MOLLY",
+          "duree": "3:30",
+          "duree_ms": 210440,
+          "mbid": "67b586d9-60a5-48e4-a29d-1ddf6e366629"
+        },
+        {
+          "n": 14,
+          "titre": "FLEURS",
+          "duree": "3:31",
+          "duree_ms": 210933,
+          "mbid": "556758a5-ca56-4cbb-be3f-b4f0ceba586a"
+        },
+        {
+          "n": 15,
+          "titre": "MAUVAIS 2X",
+          "duree": "3:38",
+          "duree_ms": 217946,
+          "mbid": "bbfa19de-b19c-4080-b363-de212f0e798b"
+        }
+      ]
+    },
+    {
+      "titre": "APOCALYPSE",
+      "mbid": "78863586-5ba6-4ad4-8229-8e0ac7876cec",
+      "type": "Album",
+      "date": "2024-11-29",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "50630111-724e-4525-bfa2-0f811a2ce0af",
+        "date": "2024-11-29",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-11-29",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2024-11-29",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2024-11-29",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/78863586-5ba6-4ad4-8229-8e0ac7876cec/front-250",
+        "url_500": "https://coverartarchive.org/release-group/78863586-5ba6-4ad4-8229-8e0ac7876cec/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "TOKI",
+          "duree": "3:27",
+          "duree_ms": 206813,
+          "mbid": "5b8f96fd-8f34-4495-bec9-c0f7dbebeb38"
+        },
+        {
+          "n": 2,
+          "titre": "ENCORE PLUS FORT ELLE AIME ÇA",
+          "duree": "3:02",
+          "duree_ms": 182026,
+          "mbid": "17f054b9-96ef-4d9b-8123-8d82b68386a9"
+        },
+        {
+          "n": 3,
+          "titre": "LA BELLE ET LA BÊTE",
+          "duree": "3:15",
+          "duree_ms": 194800,
+          "mbid": "a62215f1-f83c-4860-9a17-6cd799945cc6"
+        },
+        {
+          "n": 4,
+          "titre": "SELELE",
+          "duree": "3:17",
+          "duree_ms": 197346,
+          "mbid": "9715d227-e73f-4ca6-b772-4279e2390f69"
+        },
+        {
+          "n": 5,
+          "titre": "NANANI NANANA",
+          "duree": "3:38",
+          "duree_ms": 217693,
+          "mbid": "3ce7ee8a-ae72-464e-828a-4feae2de874c"
+        },
+        {
+          "n": 6,
+          "titre": "PURE CODEI",
+          "duree": "4:05",
+          "duree_ms": 244866,
+          "mbid": "551675b3-8756-400e-bfec-80c75e5f6219"
+        },
+        {
+          "n": 7,
+          "titre": "WEMBY",
+          "duree": "3:01",
+          "duree_ms": 180893,
+          "mbid": "5aa7fba9-e42f-44d0-99cc-7a7e4c0269e4"
+        },
+        {
+          "n": 8,
+          "titre": "BIRTHDAY",
+          "duree": "3:33",
+          "duree_ms": 213133,
+          "mbid": "d61914e6-793b-4ef1-8d67-b2c125f0cb98"
+        },
+        {
+          "n": 9,
+          "titre": "PROBATION",
+          "duree": "3:40",
+          "duree_ms": 219584,
+          "mbid": "384f46d1-6698-4cdd-bbaf-1c17269d93f0"
+        },
+        {
+          "n": 10,
+          "titre": "FIESTA",
+          "duree": "2:56",
+          "duree_ms": 176280,
+          "mbid": "755ffad8-6a1a-402f-9b37-dd8803bce516"
+        },
+        {
+          "n": 11,
+          "titre": "OPTIMALE",
+          "duree": "3:04",
+          "duree_ms": 184186,
+          "mbid": "9c531168-c9a2-43da-9c5e-22299919858a"
+        },
+        {
+          "n": 12,
+          "titre": "WAYANS",
+          "duree": "2:37",
+          "duree_ms": 156506,
+          "mbid": "e9868faf-3b1d-4a7f-8428-bef2008b2ece"
+        },
+        {
+          "n": 13,
+          "titre": "SEVICE",
+          "duree": "3:29",
+          "duree_ms": 209106,
+          "mbid": "164783cd-0e3b-49f3-a817-3163dc9a4da3"
+        },
+        {
+          "n": 14,
+          "titre": "POP",
+          "duree": "3:36",
+          "duree_ms": 216261,
+          "mbid": "5e580fa3-dbf3-4ad2-8b1e-397e12a68065"
+        },
+        {
+          "n": 15,
+          "titre": "iLUV",
+          "duree": "2:27",
+          "duree_ms": 146693,
+          "mbid": "480301b0-b66d-441a-b072-56390d113e6c"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T10:45:52.303Z"
+}

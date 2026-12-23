@@ -1,0 +1,1052 @@
+{
+  "id": "plk",
+  "nom": "PLK",
+  "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1997-04-15",
+  "fin": null,
+  "genres": [
+    "pop rap",
+    "trap"
+  ],
+  "bio": {
+    "texte": "PLK, de son vrai nom Mathieu Pruski, est un rappeur et chanteur français, né le 15 avril 1997 dans le 14e arrondissement de Paris. Il est membre du groupe Panama Bende et du collectif La Confrérie, ce dernier étant composé de trois membres de Panama Bende.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/PLK_(rappeur)",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Platinum",
+      "mbid": "ac23e602-cd0b-4834-bbd5-b519c8d26437",
+      "type": "Mixtape",
+      "date": "2018-03-30",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "1314ac9e-f190-4f30-822f-b4e65ba9dc3b",
+        "date": "2018-03-30",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-03-30",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ac23e602-cd0b-4834-bbd5-b519c8d26437/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ac23e602-cd0b-4834-bbd5-b519c8d26437/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pas besoin",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "96dc5ec9-7b2b-4271-b5b9-ec33c0f4cc9b"
+        },
+        {
+          "n": 2,
+          "titre": "Mentalité",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "1dae8513-3d3a-4533-96b9-7ca84f40928f"
+        },
+        {
+          "n": 3,
+          "titre": "Izé",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "91ae0db8-6a2a-44f8-bc75-688a79a846fe"
+        },
+        {
+          "n": 4,
+          "titre": "A A A",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "376460ce-236a-4f92-b395-0ecebc1f721d"
+        },
+        {
+          "n": 5,
+          "titre": "La Rue",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "e0b488cd-a30b-41f6-bb0f-3a6c26ec2df9"
+        },
+        {
+          "n": 6,
+          "titre": "Pas les mêmes",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "e289e2fe-a316-45c2-9163-4693f37cd721"
+        },
+        {
+          "n": 7,
+          "titre": "Homies",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "f2452b35-51db-4b66-9460-3047074eeca9"
+        },
+        {
+          "n": 8,
+          "titre": "Colis piégés",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "02c6c5a5-89ad-4a03-877f-e3a545a4c433"
+        },
+        {
+          "n": 9,
+          "titre": "Platinum",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "a3bf0fba-6ad4-4697-ae5d-7011c862fbd6"
+        },
+        {
+          "n": 10,
+          "titre": "260",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "8f028911-71f8-4195-9d06-16d05d143059"
+        },
+        {
+          "n": 11,
+          "titre": "Copine",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "ae431623-599c-4b04-a005-506459590359"
+        },
+        {
+          "n": 12,
+          "titre": "High",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "2972866b-fb98-45c3-a8bc-dbc9577ac96d"
+        },
+        {
+          "n": 13,
+          "titre": "Niveau",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "16ec4072-3871-4787-a755-38fa4825d498"
+        },
+        {
+          "n": 14,
+          "titre": "Dis-moi oui",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "9d412540-8e7c-4343-87c1-cd93c0932f9d"
+        },
+        {
+          "n": 15,
+          "titre": "Go",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "99f93ddd-2018-427f-afcd-8299e8edaef2"
+        },
+        {
+          "n": 16,
+          "titre": "C’est grave",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "399badc5-2758-4941-b55c-560cb505c990"
+        },
+        {
+          "n": 17,
+          "titre": "Flamenco",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "b2ea760c-c2e8-44bc-8fe5-63a912b41ef1"
+        }
+      ]
+    },
+    {
+      "titre": "Polak",
+      "mbid": "f5d8d65e-940c-4cb3-b692-b1c840bb06a1",
+      "type": "Album",
+      "date": "2018-10-05",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "4c58e74b-499d-42b1-bb6f-147996762a50",
+        "date": "2018-10-05",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-10-05",
+          "pays": "FR",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f5d8d65e-940c-4cb3-b692-b1c840bb06a1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f5d8d65e-940c-4cb3-b692-b1c840bb06a1/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:36",
+          "duree_ms": 156262,
+          "mbid": "a90ca0ce-e8c7-46fa-a9d8-74b08eef8965"
+        },
+        {
+          "n": 2,
+          "titre": "Le Sel",
+          "duree": "2:52",
+          "duree_ms": 172173,
+          "mbid": "d6a72cdf-41ca-4a35-9a1b-923a9c3ae64e"
+        },
+        {
+          "n": 3,
+          "titre": "Waow",
+          "duree": "3:15",
+          "duree_ms": 194934,
+          "mbid": "1729e256-abbc-406b-b443-8545c660177a"
+        },
+        {
+          "n": 4,
+          "titre": "Séparer",
+          "duree": "3:02",
+          "duree_ms": 181881,
+          "mbid": "03c0ca73-3b23-480c-9877-e03b54f1afda"
+        },
+        {
+          "n": 5,
+          "titre": "250",
+          "duree": "2:47",
+          "duree_ms": 166729,
+          "mbid": "5c1ef8a6-7731-48f8-a1f2-a3066a4ca387"
+        },
+        {
+          "n": 6,
+          "titre": "Idiote",
+          "duree": "3:20",
+          "duree_ms": 200004,
+          "mbid": "12d4daaa-db14-42ba-92de-ef7ab8d3bc08"
+        },
+        {
+          "n": 7,
+          "titre": "Polak",
+          "duree": "2:54",
+          "duree_ms": 173712,
+          "mbid": "5198baf7-b34e-4fea-b185-76bd0b2516e2"
+        },
+        {
+          "n": 8,
+          "titre": "Gozier",
+          "duree": "3:08",
+          "duree_ms": 188011,
+          "mbid": "92755b1a-a5b8-4387-89e6-1f9adf80cf18"
+        },
+        {
+          "n": 9,
+          "titre": "Bunkoeur",
+          "duree": "3:32",
+          "duree_ms": 212115,
+          "mbid": "317b45a8-6bcf-4cb8-a58e-1ba30f959abb"
+        },
+        {
+          "n": 10,
+          "titre": "Monégasque",
+          "duree": "3:24",
+          "duree_ms": 203553,
+          "mbid": "63809b25-bef7-4f30-a13f-e67592662029"
+        },
+        {
+          "n": 11,
+          "titre": "Hier",
+          "duree": "3:40",
+          "duree_ms": 220032,
+          "mbid": "fbb86b2f-49e6-4dd7-94cb-ef5560739eb5"
+        },
+        {
+          "n": 12,
+          "titre": "Ils nous comprennent pas",
+          "duree": "3:02",
+          "duree_ms": 182292,
+          "mbid": "94256ac0-85a8-40cf-9eef-642489ab1f52"
+        },
+        {
+          "n": 13,
+          "titre": "Olcho Gvng",
+          "duree": "3:24",
+          "duree_ms": 204169,
+          "mbid": "5600daa9-607d-43bd-9536-d4f92029dbba"
+        },
+        {
+          "n": 14,
+          "titre": "Weed",
+          "duree": "3:15",
+          "duree_ms": 195224,
+          "mbid": "ad941c06-ef79-4aee-bc90-66a98b2d1352"
+        },
+        {
+          "n": 15,
+          "titre": "Enfant du hall",
+          "duree": "3:41",
+          "duree_ms": 221096,
+          "mbid": "a784f6a3-7a4b-4440-a39c-7f9756e0ce09"
+        },
+        {
+          "n": 16,
+          "titre": "Dingue",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "9f74e32a-8051-429d-89fd-bf24330214ca"
+        },
+        {
+          "n": 17,
+          "titre": "Sans suite",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "3f1238f2-fd14-4024-bc7f-3549a9b7bf13"
+        },
+        {
+          "n": 18,
+          "titre": "Émotif (Booska 1H)",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "f10ad341-d315-4f97-92ca-114ef23cf215"
+        }
+      ]
+    },
+    {
+      "titre": "Mental",
+      "mbid": "370f9acc-bc88-4a97-8c47-72245d9426c7",
+      "type": "Mixtape",
+      "date": "2019-09-13",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "f6f47e1d-926b-4c47-bf00-8464dce88c65",
+        "date": "2019-09-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-09-13",
+          "pays": "FR",
+          "titres": 19
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/370f9acc-bc88-4a97-8c47-72245d9426c7/front-250",
+        "url_500": "https://coverartarchive.org/release-group/370f9acc-bc88-4a97-8c47-72245d9426c7/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intr100000",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "241a6511-6f1e-47de-80da-b34eb46f5033"
+        },
+        {
+          "n": 2,
+          "titre": "Un peu de haine",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "164777ee-c8e3-481c-b2c7-2a188034bc72"
+        },
+        {
+          "n": 3,
+          "titre": "Arai",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "6a105377-5a91-4015-9b36-f97f4d588e0f"
+        },
+        {
+          "n": 4,
+          "titre": "Toute l’année",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "7f58cd2d-c95d-47a7-9460-2f5ea15567bd"
+        },
+        {
+          "n": 5,
+          "titre": "Hola",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "82e1241b-2051-41c0-a4a7-9ee87505a3bb"
+        },
+        {
+          "n": 6,
+          "titre": "Travailler",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "f0cd7729-721d-4a21-a75f-b616d2282ccc"
+        },
+        {
+          "n": 7,
+          "titre": "Nana",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "c1c3cc69-028e-42f8-9106-da4d5b6fc482"
+        },
+        {
+          "n": 8,
+          "titre": "Meilleur cauchemar",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "deb3a8f2-e7d3-405d-8f35-61e8a5337227"
+        },
+        {
+          "n": 9,
+          "titre": "Tout recommencer",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "79029032-7df9-4ea0-85d8-182b5b94a102"
+        },
+        {
+          "n": 10,
+          "titre": "V2V",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "7416d1d8-09fa-43e6-a9bd-efa830cfc62a"
+        },
+        {
+          "n": 11,
+          "titre": "Corazon",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "8c07db22-33cf-41af-82f8-7ccc5ffa65c1"
+        },
+        {
+          "n": 12,
+          "titre": "Le P",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "516dd1d8-2d58-45b5-92d0-41ef127decc3"
+        },
+        {
+          "n": 13,
+          "titre": "Ma génération",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "e33c354a-ea3d-4b39-aee2-07fd2fa54719"
+        },
+        {
+          "n": 14,
+          "titre": "Mental",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "edfe6ec2-c156-4f4a-89f1-a00a72b19072"
+        },
+        {
+          "n": 15,
+          "titre": "Problèmes",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "0b16ea8a-9410-4b2d-aa6f-1bcf22876b8c"
+        },
+        {
+          "n": 16,
+          "titre": "Cartelo",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "df832923-e75f-442b-8739-26f5418105ed"
+        },
+        {
+          "n": 17,
+          "titre": "RS3",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "0bc58335-e729-48b4-807c-525c184c9848"
+        },
+        {
+          "n": 18,
+          "titre": "TT",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "6ba6863a-65ff-49b5-a2a1-cce731b642eb"
+        },
+        {
+          "n": 19,
+          "titre": "Temps perdu",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "9a54161e-fbdf-468e-acbf-afad98999de3"
+        }
+      ]
+    },
+    {
+      "titre": "Enna",
+      "mbid": "87f0287a-4afc-46a0-9c49-cf911e693342",
+      "type": "Album",
+      "date": "2020-08-28",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "78c99607-a422-4953-ab57-02e7aea509b8",
+        "date": "2020-08-28",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-08-28",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2021-11-12",
+          "pays": "XW",
+          "titres": 29
+        },
+        {
+          "date": "2021",
+          "pays": "FR",
+          "titres": 29
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/87f0287a-4afc-46a0-9c49-cf911e693342/front-250",
+        "url_500": "https://coverartarchive.org/release-group/87f0287a-4afc-46a0-9c49-cf911e693342/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bénef",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "80d5fdb6-3526-4e76-8009-943aaf385ab3"
+        },
+        {
+          "n": 2,
+          "titre": "On sait jamais",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "3cb62798-cf15-4aa2-b9d8-bca1b1fa750a"
+        },
+        {
+          "n": 3,
+          "titre": "Les comptes",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "5c067b9a-aa10-4926-ba31-3e38edff7910"
+        },
+        {
+          "n": 4,
+          "titre": "Billet d’20",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "c1604698-96fe-4817-ba1a-8403b0d45109"
+        },
+        {
+          "n": 5,
+          "titre": "Dégaine de bandit",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "192f001f-67f7-47ba-b033-4588811ac7d8"
+        },
+        {
+          "n": 6,
+          "titre": "Dans les clips",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "1ddee514-5f2b-4704-bd78-9214ba23e24f"
+        },
+        {
+          "n": 7,
+          "titre": "C’est mort",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "014b2b0e-46ac-4897-9d98-df2ae00141f3"
+        },
+        {
+          "n": 8,
+          "titre": "Pourtant",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "9e671f56-8a2d-41ef-84f6-990b94f891e6"
+        },
+        {
+          "n": 9,
+          "titre": "Mamie",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "0180c525-4802-4e3a-b392-742a80ca2fd5"
+        },
+        {
+          "n": 10,
+          "titre": "Alleluia",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "f7a1aed6-d90b-40a6-954a-f99072f1d88a"
+        },
+        {
+          "n": 11,
+          "titre": "Chandon et Moët",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "7b20dce2-3497-414e-9f45-e8f632207195"
+        },
+        {
+          "n": 12,
+          "titre": "Calme",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "8a4015e6-7229-43b0-a0b3-ba3685cb09c9"
+        },
+        {
+          "n": 13,
+          "titre": "La vie c’est marrant",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "d3f62e47-f889-42a9-a5a5-178c2400f186"
+        },
+        {
+          "n": 14,
+          "titre": "3 en 1",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "4b09abf1-beb8-46af-bcc3-b6b9d2f64715"
+        },
+        {
+          "n": 15,
+          "titre": "Toutes générations",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "a8421ba6-bb8c-4cdb-9701-9e6856ef1722"
+        },
+        {
+          "n": 16,
+          "titre": "Au fond d’ma tête",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "dffc2ad7-9560-473f-bf63-feb603a42587"
+        },
+        {
+          "n": 17,
+          "titre": "Pilote",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "fa7edfe3-e6bd-44cb-9e73-c17ba6a21738"
+        },
+        {
+          "n": 18,
+          "titre": "Terrible",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "ea1f9d4a-ce4a-4309-b358-84564f1f80bb"
+        }
+      ]
+    },
+    {
+      "titre": "Chambre 140",
+      "mbid": "75f958c2-d112-4721-82cd-0701b2222929",
+      "type": "Album",
+      "date": "2024-01-18",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "5438e09c-c800-4073-ad4d-8bbb11bcdcdf",
+        "date": "2024-02-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-01-18",
+          "pays": "XW",
+          "titres": 11
+        },
+        {
+          "date": "2024-01-19",
+          "pays": "XW",
+          "titres": 11
+        },
+        {
+          "date": "2024-01-25",
+          "pays": "FR",
+          "titres": 21
+        },
+        {
+          "date": "2024-02-02",
+          "pays": "FR",
+          "titres": 31
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/75f958c2-d112-4721-82cd-0701b2222929/front-250",
+        "url_500": "https://coverartarchive.org/release-group/75f958c2-d112-4721-82cd-0701b2222929/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "* * * * *",
+          "duree": "0:38",
+          "duree_ms": 37627,
+          "mbid": "d31524c6-3224-49bd-b97c-1c750c25109f"
+        },
+        {
+          "n": 2,
+          "titre": "Ça fait longtemps",
+          "duree": "2:25",
+          "duree_ms": 145173,
+          "mbid": "1ef57923-3d8a-4e70-bbc2-ef049bb0a5f0"
+        },
+        {
+          "n": 3,
+          "titre": "Onana",
+          "duree": "2:59",
+          "duree_ms": 179307,
+          "mbid": "b2208017-3fc1-45d9-bd7d-621a165be1e1"
+        },
+        {
+          "n": 4,
+          "titre": "Faut pas",
+          "duree": "2:19",
+          "duree_ms": 138933,
+          "mbid": "757484b2-f80c-48f2-af75-b0d8be560b14"
+        },
+        {
+          "n": 5,
+          "titre": "La Vraie Vie",
+          "duree": "2:30",
+          "duree_ms": 149787,
+          "mbid": "f170ef6c-9263-4e93-b9e3-74b739be451c"
+        },
+        {
+          "n": 6,
+          "titre": "Interlude * * * * *",
+          "duree": "0:41",
+          "duree_ms": 41253,
+          "mbid": "a17fa456-b90f-4df2-a8c4-16957e064859"
+        },
+        {
+          "n": 7,
+          "titre": "Chouchou",
+          "duree": "2:52",
+          "duree_ms": 172080,
+          "mbid": "951aa785-1bb2-437f-8b88-51b7c4a74ebe"
+        },
+        {
+          "n": 8,
+          "titre": "1€ / 1Eu",
+          "duree": "2:44",
+          "duree_ms": 164160,
+          "mbid": "59e1de87-ddf1-48ea-aa4d-ddf73699fbbe"
+        },
+        {
+          "n": 9,
+          "titre": "Mon poto",
+          "duree": "2:33",
+          "duree_ms": 152987,
+          "mbid": "116b9cb1-022f-4379-b1d0-f5805d0aa56c"
+        },
+        {
+          "n": 10,
+          "titre": "Une pêche une patate",
+          "duree": "2:28",
+          "duree_ms": 148320,
+          "mbid": "833cf782-185a-4716-98f8-7a9aa1463920"
+        },
+        {
+          "n": 11,
+          "titre": "* * *",
+          "duree": "0:32",
+          "duree_ms": 32160,
+          "mbid": "ad22e4c3-1838-4a94-bdd2-f81d08a316c6"
+        },
+        {
+          "n": 12,
+          "titre": "Chambre 140",
+          "duree": "1:21",
+          "duree_ms": 80947,
+          "mbid": "cd2a587d-b25e-48bf-a69a-8361566acb38"
+        },
+        {
+          "n": 13,
+          "titre": "En mieux",
+          "duree": "3:01",
+          "duree_ms": 180933,
+          "mbid": "04e3e663-0a06-48b4-8082-4d97d228fe8c"
+        },
+        {
+          "n": 14,
+          "titre": "Dangereux",
+          "duree": "2:46",
+          "duree_ms": 165640,
+          "mbid": "e4ebd8e3-c98b-475b-9c80-ff8e41b53aa7"
+        },
+        {
+          "n": 15,
+          "titre": "Mignon tout plein",
+          "duree": "2:25",
+          "duree_ms": 144933,
+          "mbid": "866572a9-1ea9-4ba6-a59d-008d021c35be"
+        },
+        {
+          "n": 16,
+          "titre": "Interlude * * *",
+          "duree": "0:54",
+          "duree_ms": 54240,
+          "mbid": "8c5de178-b409-4e37-9183-50ac8fb59a5c"
+        },
+        {
+          "n": 17,
+          "titre": "P*tain",
+          "duree": "2:36",
+          "duree_ms": 155547,
+          "mbid": "c5073c2a-75a0-4263-ae8d-d7299167affd"
+        },
+        {
+          "n": 18,
+          "titre": "Bikini Bottom",
+          "duree": "2:43",
+          "duree_ms": 162547,
+          "mbid": "a563c532-60e6-4cdd-a2a9-b0f8a3c88055"
+        },
+        {
+          "n": 19,
+          "titre": "J’attends",
+          "duree": "2:11",
+          "duree_ms": 130680,
+          "mbid": "96b7ac4f-df2c-4b08-8bc8-53ca950f8f2d"
+        },
+        {
+          "n": 20,
+          "titre": "Avec les miens",
+          "duree": "2:54",
+          "duree_ms": 174133,
+          "mbid": "9ea6d927-4c5f-45ff-8ad5-90448d3c5c6a"
+        },
+        {
+          "n": 21,
+          "titre": "*",
+          "duree": "0:39",
+          "duree_ms": 39333,
+          "mbid": "f7d74419-b12e-4c3b-a292-50ed53fb22f3"
+        },
+        {
+          "n": 22,
+          "titre": "EA7",
+          "duree": "1:31",
+          "duree_ms": 91000,
+          "mbid": "0cf735a3-1115-4b04-bb2a-9703a2f28f84"
+        },
+        {
+          "n": 23,
+          "titre": "Gare du Nord",
+          "duree": "2:21",
+          "duree_ms": 140627,
+          "mbid": "10b09f77-a807-47ff-91f7-30ed25e6cc06"
+        },
+        {
+          "n": 24,
+          "titre": "Ça mène à rien",
+          "duree": "3:19",
+          "duree_ms": 198773,
+          "mbid": "2dcdac0d-8aea-4ea7-833e-2d31d510338f"
+        },
+        {
+          "n": 25,
+          "titre": "A l’envers",
+          "duree": "2:30",
+          "duree_ms": 150267,
+          "mbid": "80a5642e-07e6-4ef7-97bd-d39f3455d891"
+        },
+        {
+          "n": 26,
+          "titre": "Interlude *",
+          "duree": "0:40",
+          "duree_ms": 40040,
+          "mbid": "4834cb84-0164-493d-a393-871b18a91c72"
+        },
+        {
+          "n": 27,
+          "titre": "Flash",
+          "duree": "2:24",
+          "duree_ms": 144120,
+          "mbid": "f2da76ee-c646-424f-a258-886046f419c4"
+        },
+        {
+          "n": 28,
+          "titre": "La Nuit",
+          "duree": "2:57",
+          "duree_ms": 176973,
+          "mbid": "ae992dc3-21eb-4976-b466-0ec391aec7ac"
+        },
+        {
+          "n": 29,
+          "titre": "Périph",
+          "duree": "2:49",
+          "duree_ms": 168867,
+          "mbid": "1e7fbb09-474c-4347-9c77-4046ac177b06"
+        },
+        {
+          "n": 30,
+          "titre": "Sun",
+          "duree": "2:14",
+          "duree_ms": 133533,
+          "mbid": "290f9231-996e-4574-8a2a-cb68b0d8025a"
+        },
+        {
+          "n": 31,
+          "titre": "Il pleut à Paris",
+          "duree": "2:27",
+          "duree_ms": 147373,
+          "mbid": "90123301-28fe-48d5-a64f-faa78854b32a"
+        }
+      ]
+    },
+    {
+      "titre": "Grand Garçon",
+      "mbid": "145052b5-2c23-49eb-8be7-b59e9252ff65",
+      "type": "Album",
+      "date": "2026-03-13",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "6c30458f-0994-4e5a-b21d-cdaf777e3fa5",
+        "date": "2026-03-13",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-03-13",
+          "pays": "XW",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/145052b5-2c23-49eb-8be7-b59e9252ff65/front-250",
+        "url_500": "https://coverartarchive.org/release-group/145052b5-2c23-49eb-8be7-b59e9252ff65/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Tu crois j’suis con ou quoi",
+          "duree": "2:14",
+          "duree_ms": 134333,
+          "mbid": "04215713-7e79-4034-b09a-4986a5d9217e"
+        },
+        {
+          "n": 2,
+          "titre": "Pocahontas",
+          "duree": "2:49",
+          "duree_ms": 168547,
+          "mbid": "8e070988-a534-4741-a16d-d2038b4a5e6d"
+        },
+        {
+          "n": 3,
+          "titre": "Business Class",
+          "duree": "2:17",
+          "duree_ms": 137373,
+          "mbid": "532990b0-1c49-4b15-b872-8e6fdbad32ce"
+        },
+        {
+          "n": 4,
+          "titre": "Jamie Bynoe-Gittens",
+          "duree": "2:20",
+          "duree_ms": 140253,
+          "mbid": "ffe6c83a-1f9a-4763-85f8-97a3028ea2e3"
+        },
+        {
+          "n": 5,
+          "titre": "Sacré quotidien",
+          "duree": "2:46",
+          "duree_ms": 165747,
+          "mbid": "2d6a99b9-6841-4272-93df-75f46e056406"
+        },
+        {
+          "n": 6,
+          "titre": "Façon d’penser",
+          "duree": "2:58",
+          "duree_ms": 177613,
+          "mbid": "a022fd61-82e7-4bc7-9701-4899190e583f"
+        },
+        {
+          "n": 7,
+          "titre": "Sex Model",
+          "duree": "2:47",
+          "duree_ms": 166933,
+          "mbid": "c180edea-646e-4c9c-802d-e2433767b8dd"
+        },
+        {
+          "n": 8,
+          "titre": "Henri cimer",
+          "duree": "3:32",
+          "duree_ms": 211667,
+          "mbid": "a2268eb6-6f92-42c2-805c-2295d45f0c2c"
+        },
+        {
+          "n": 9,
+          "titre": "Le Cœur des hommes",
+          "duree": "2:42",
+          "duree_ms": 162120,
+          "mbid": "71e02bdf-3388-4d05-bb36-3ff54bd1b473"
+        },
+        {
+          "n": 10,
+          "titre": "Porte d’Orléans",
+          "duree": "3:09",
+          "duree_ms": 188520,
+          "mbid": "e9cd80d4-8c0e-4752-967a-c3a3755aea7d"
+        },
+        {
+          "n": 11,
+          "titre": "Toi",
+          "duree": "2:58",
+          "duree_ms": 177920,
+          "mbid": "0ea49d80-8591-406d-9130-5d28c12d8fe5"
+        },
+        {
+          "n": 12,
+          "titre": "Tu dors ?",
+          "duree": "2:09",
+          "duree_ms": 128920,
+          "mbid": "114ae9ad-a724-4d07-b7e6-5fb3c2582cb9"
+        },
+        {
+          "n": 13,
+          "titre": "Sac à dos",
+          "duree": "2:54",
+          "duree_ms": 174387,
+          "mbid": "9391f84a-9b7c-496c-a0a9-48d9a9a6b718"
+        },
+        {
+          "n": 14,
+          "titre": "Plus j’avance",
+          "duree": "2:17",
+          "duree_ms": 137067,
+          "mbid": "7ed3c176-93df-4799-a74e-58a27f8951d2"
+        },
+        {
+          "n": 15,
+          "titre": "Wemby",
+          "duree": "3:17",
+          "duree_ms": 196653,
+          "mbid": "214263ad-e094-49c8-af82-76f26f56433d"
+        },
+        {
+          "n": 16,
+          "titre": "Bleu & rouge",
+          "duree": "2:53",
+          "duree_ms": 173080,
+          "mbid": "859dfbd5-7a44-4fcf-a2c0-baa90626c377"
+        },
+        {
+          "n": 17,
+          "titre": "Pas comme eux",
+          "duree": "2:52",
+          "duree_ms": 171920,
+          "mbid": "b556a89e-3ada-4be8-bf72-62f91a9b2bb2"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 9,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-23T10:45:48.175Z"
+}

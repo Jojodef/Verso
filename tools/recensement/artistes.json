@@ -141,5 +141,58 @@
     "nom": "Kaaris",
     "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
     "albums": ["Or noir"]
+  },
+  {
+    "nom": "Niska",
+    "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
+    "albums": ["Charo Life", "Zifukoro", "Commando", "Mr Sal", "Le monde est méchant"]
+  },
+  {
+    "nom": "Djadja & Dinaz",
+    "mbid": "a4ab6bb1-2b7e-4d5f-bad6-dcd6b6daa5d6",
+    "albums": [
+      "On s’promet",
+      "Dans l’arène",
+      "Le revers de la médaille",
+      "Drôle de mentalité",
+      {
+        "titre": "Spleen",
+        "edition": "18c3b63e-926f-4baa-8322-270251a62e02"
+      },
+      "ALPHA",
+      "TERMINAL 7"
+    ]
+  },
+  {
+    "nom": "Koba LaD",
+    "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
+    "albums": ["VII", "L’Affranchi", "Détail"]
+  },
+  {
+    "nom": "PLK",
+    "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
+    "albums": [
+      "Platinum",
+      "Polak",
+      "Mental",
+      "Enna",
+      {
+        "titre": "Chambre 140",
+        "edition": "5438e09c-c800-4073-ad4d-8bbb11bcdcdf"
+      },
+      "Grand Garçon"
+    ]
+  },
+  {
+    "nom": "Gazo",
+    "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
+    "albums": [
+      "DRILL FR",
+      "KMT",
+      {
+        "titre": "APOCALYPSE",
+        "edition": "50630111-724e-4525-bfa2-0f811a2ce0af"
+      }
+    ]
   }
 ]

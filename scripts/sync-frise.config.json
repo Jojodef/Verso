@@ -33,6 +33,11 @@
     "rohff": { "deezer": 750, "snep": ["ROHFF"] },
     "sch": { "deezer": 162665, "snep": ["SCH"] },
     "supreme-ntm": { "deezer": 752, "snep": ["NTM", "SUPREME NTM"] },
-    "vald": { "deezer": 5175734, "snep": ["VALD"] }
+    "vald": { "deezer": 5175734, "snep": ["VALD"] },
+    "niska": { "deezer": 5288900, "snep": ["NISKA"] },
+    "djadja-dinaz": { "deezer": 9930130, "snep": ["DJADJA & DINAZ"] },
+    "koba-lad": { "deezer": 14621667, "snep": ["KOBA LAD"] },
+    "plk": { "deezer": 1479842, "snep": ["PLK"] },
+    "gazo": { "deezer": 8873540, "snep": ["GAZO"] }
   }
 }
