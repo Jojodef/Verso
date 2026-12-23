@@ -8,7 +8,7 @@ import { nz } from './format.js';
 export const TOURS = {
   opposition: ['Opposition', 'Deux idées se répondent : l’image se coupe en deux avant la chute.', 'noir'],
   double: ['Double sens', 'Un mot dit deux choses : l’objet et son reflet se partagent le plan.', 'iso'],
-  metaphore: ['Métaphore', 'Une chose en devient une autre : un objet se transforme à l’image.', 'papier'],
+  metaphore: ['Métaphore', 'Une chose en devient une autre : un objet se transforme à l’image.', 'collage'],
   tension: ['Montée en tension', 'La phrase serre peu à peu : la caméra avance par à-coups.', 'noir'],
 };
 
@@ -292,8 +292,8 @@ export function buildPrompt(board, look, theme = '', visual = 'icon') {
   const d = daOf(look.da),
     [pal, ink, paper, a, b, c] = PALETTES[look.pal],
     entry = ENTREES.find(x => x[0] === look.entry) || ENTREES[0],
-    // les trois premiers styles n'emploient que trois couleurs
-    extra = ['papier', 'iso', 'noir'].includes(d.id) ? '' : `, couleurs d’appui ${b} et ${c}`,
+    // ces styles n'emploient que trois couleurs
+    extra = ['iso', 'noir'].includes(d.id) ? '' : `, couleurs d’appui ${b} et ${c}`,
     [name, why] = TOURS[board.tour];
   return [
     `Edit vertical 9:16, 1080 × 1920, ${sec(board.dur)}, ${board.scenes.length} plans courts, pour TikTok, Reels et YouTube Shorts.`,

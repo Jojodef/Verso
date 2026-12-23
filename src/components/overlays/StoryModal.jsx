@@ -1,10 +1,11 @@
-/* Fenêtre « Créer un visuel », deux onglets qui partagent style, palette et visuel (pochette, artiste, icône, aucun).
+/* Fenêtre « Créer un visuel », deux onglets qui partagent style, palette et visuel (pochette, artiste, « Ma photo » détourée, icône, aucun).
    Vidéo : edit 2.5D animé, rythme et entrée du texte, son local pour se caler, découpage (durées réglables à la main ou en
    tapant le rythme), export vidéo 9:16. Image : la phrase entière, fixe, en 9:16, 4:5 ou 1:1, export PNG. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DAS, ENTREES, FORMATS, PALETTES, RYTHMES, VISUELS, daOf, defaultLook } from '../../lib/edit-looks.js';
 import { exportEdit, exportPoster, videoType } from '../../lib/edit25d.js';
 import { AUDIO_ACCEPT, openAudio } from '../../lib/local-audio.js';
+import { PHOTO_ACCEPT, useMyPhoto } from '../../lib/my-photo.js';
 import { slug } from '../../lib/slug.js';
 import { sourcesOf, useVisual } from '../../lib/visuals.js';
 import { MAX_EDIT, MIN_PLAN, ROLES, TOURS, buildPrompt, changeDur, retime, setDurs } from '../../lib/storyboard.js';
@@ -108,9 +109,16 @@ function StoryBody({ k }) {
     [k, isProp, sound, credits.artist]
   );
   const [visual, setVisual] = useState(src.real ? 'cover' : 'icon');
-  const { pic, loading: picLoading, note } = useVisual(src, visual);
-  const meta = useMemo(() => ({ ...credits, pic, bare: visual === 'none' }), [credits, pic, visual]);
   const [da, setDa] = useState(base.da);
+  const mine = visual === 'mine',
+    always = da === 'profondeur'; // ce style vit du sujet détouré
+  const { photo, cut, loading: opening, open, remove, retry, warm } = useMyPhoto(m => dispatch({ type: 'toast', m }));
+  const [wantCut, setWantCut] = useState(false);
+  const cutting = mine && !!photo && (always || wantCut) && (cut.step === 'load' || cut.step === 'work');
+  const { pic: found, loading: finding, note } = useVisual(src, visual);
+  const pic = !mine ? found : (always || wantCut) && cut.pic ? cut.pic : photo;
+  const picLoading = finding || opening || cutting;
+  const meta = useMemo(() => ({ ...credits, pic, bare: visual === 'none' }), [credits, pic, visual]);
   const [pal, setPal] = useState(null); // null = la palette du style
   const [pace, setPace] = useState('standard');
   const [entry, setEntry] = useState('mot');
@@ -137,6 +145,7 @@ function StoryBody({ k }) {
   const pad = useRef(null);
   const tapBtn = useRef(null);
   const file = useRef(null);
+  const photoFile = useRef(null);
   const gone = useRef(false);
   const [on, setOn] = useState(() => !still());
   const [phase, setPhase] = useState('idle'); // idle → render → done → idle
@@ -182,6 +191,13 @@ function StoryBody({ k }) {
     if (clock.current >= start + dur) clock.current += next[i] - dur;
     else if (clock.current > start) clock.current = start + ((clock.current - start) * next[i]) / dur;
     setD(next);
+  };
+
+  const pickVisual = v => {
+    setVisual(v);
+    if (v !== 'mine') return;
+    warm(); // le détourage se prépare pendant qu'on choisit la photo
+    if (!photo) photoFile.current.click();
   };
 
   /* ───── son local ───── */
@@ -286,8 +302,8 @@ function StoryBody({ k }) {
     };
   }, [tapping, dispatch]);
 
-  // un son chargé ou un calage ne se perd pas sur un clic à côté de la fenêtre
-  const keep = !!(track || durs || tapping);
+  // une photo, un son chargé ou un calage ne se perd pas sur un clic à côté de la fenêtre
+  const keep = !!(photo || track || durs || tapping);
   useEffect(() => {
     if (!keep) return;
     const f = e => e.target.id === 'sty' && e.stopPropagation();
@@ -514,10 +530,89 @@ function StoryBody({ k }) {
                   </>,
                 ])}
               />
-              <Choice label="Visuel" value={visual} onChange={setVisual} disabled={lock} options={VISUELS} />
-              {picLoading || note || pic?.credit ? (
+              <Choice label="Visuel" value={visual} onChange={pickVisual} disabled={lock} options={VISUELS} />
+              <input
+                ref={photoFile}
+                type="file"
+                accept={PHOTO_ACCEPT}
+                hidden
+                onChange={e => {
+                  const f = e.target.files[0];
+                  e.target.value = ''; // la même photo peut être choisie de nouveau
+                  if (f) open(f);
+                }}
+              />
+              {mine ? (
+                <div className="opt" role="group" aria-label="Photo">
+                  <span>Photo</span>
+                  <div>
+                    {photo ? (
+                      <>
+                        <span className="fn" title={photo.name}>
+                          {photo.name}
+                        </span>
+                        <button onClick={remove} disabled={lock}>
+                          <Icon n="x" size={14} />
+                          Retirer
+                        </button>
+                        {always ? null : (
+                          <label className="inc">
+                            <input
+                              type="checkbox"
+                              checked={wantCut}
+                              disabled={lock}
+                              onChange={e => setWantCut(e.target.checked)}
+                            />
+                            Détourer le sujet
+                          </label>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          onClick={() => photoFile.current.click()}
+                          disabled={lock || opening}
+                          aria-busy={opening}
+                        >
+                          <Icon n="pl" size={14} />
+                          {opening ? 'Lecture de la photo…' : 'Importer une photo'}
+                        </button>
+                        <small className="mut self-center">Elle reste sur ton appareil.</small>
+                      </>
+                    )}
+                    {photo && (always || wantCut) && cut.step !== 'ok' ? (
+                      <div className="cutp" role="status">
+                        {cutting ? (
+                          <>
+                            <span>
+                              {cut.step === 'load'
+                                ? 'Préparation du détourage (une seule fois)…'
+                                : 'Détourage en cours…'}
+                            </span>
+                            <progress
+                              max="100"
+                              value={cut.step === 'load' ? cut.pct : undefined}
+                              aria-label="Détourage"
+                            />
+                          </>
+                        ) : cut.step === 'empty' ? (
+                          'Personne n’a été trouvé sur la photo : elle est montrée entière.'
+                        ) : cut.step === 'fail' ? (
+                          <>
+                            Le détourage n’a pas marché : la photo est montrée entière.{' '}
+                            <button className="lnk" onClick={retry}>
+                              Réessayer
+                            </button>
+                          </>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
+              {finding || note || (!mine && pic?.credit) ? (
                 <p className="vnote mut" role="status">
-                  {picLoading ? (
+                  {finding ? (
                     'Chargement de l’image…'
                   ) : pic?.credit ? (
                     <a href={pic.page} target="_blank" rel="noreferrer">

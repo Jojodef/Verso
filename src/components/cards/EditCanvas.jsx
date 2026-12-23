@@ -15,10 +15,11 @@ export function useEdit(k) {
     why = explList(st, k)[0]?.text || '',
     title = p ? p.title : S[O[k]].t,
     artist = p ? p.artist : AL[S[O[k]].al].ar,
+    year = AL[S[p ? p.s : O[k]]?.al]?.y,
     theme = p?.tag || '';
   return useMemo(
-    () => ({ board: storyboard(line, why), meta: { artist, title }, theme }),
-    [line, why, artist, title, theme]
+    () => ({ board: storyboard(line, why), meta: { artist, title, year }, theme }),
+    [line, why, artist, title, year, theme]
   );
 }
 

@@ -1,4 +1,4 @@
-/* Styles d'edit ajoutés aux trois premiers (edit25d.js). Chacun fournit :
+/* Styles d'edit ajoutés à ceux du moteur (edit25d.js). Chacun fournit :
    decor(seed, mot) → couches { d: profondeur, front, noflip, draw(g, s) } ; object(g, s, tracé, alt, fill) dans une boîte de 100 ;
    word(g, mot, { x, ty, fs, hh, padX, bg }) ; et, au besoin, text (mise en page), tilt, bg, over, grain, sway, move, sprite.
    Couleurs : uniquement celles de la palette en cours (C). Pas d'ombre floue image par image : tout ce qui coûte est en cache. */
@@ -24,6 +24,7 @@ import {
   random,
   shadow,
 } from './edit-kit.js';
+import { EDITORIAL } from './edit-editorial.js';
 import { pixelPic } from './edit-pics.js';
 
 const TAU = Math.PI * 2;
@@ -1022,4 +1023,4 @@ const zine = {
   },
 };
 
-export const STYLES = { affiche, pop, pixel, collage, maxi, zine };
+export const STYLES = { affiche, pop, pixel, collage, maxi, zine, ...EDITORIAL };

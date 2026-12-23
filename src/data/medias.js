@@ -10,11 +10,11 @@
 
    Mets ici uniquement des liens officiels (la chaîne ou le compte de l'artiste ou de son label).
 
-   audioQuery (facultatif) : l'orthographe du titre / de l'artiste / de l'album telle qu'elle est chez iTunes, quand elle
+   audioQuery (facultatif) : l'orthographe du titre / de l'artiste / de l'album telle qu'elle est chez Deezer (ou iTunes), quand elle
    diffère de celle de Verso (MusicBrainz). Elle sert à chercher l'extrait de 30 s ET à vérifier le résultat ; le titre
    affiché sur Verso ne change pas. Chaque champ est facultatif ; la durée du morceau est toujours contrôlée.
      s123: { audioQuery: { title: 'Red, Black and Green' } },
-     s124: { audioQuery: { title: 'Un autre titre', artist: 'Nom chez iTunes', album: 'Autre album' } },
+     s124: { audioQuery: { title: 'Un autre titre', artist: 'Nom chez Deezer', album: 'Autre album' } },
    À ne renseigner qu'après avoir vérifié à la main que c'est bien le même enregistrement.
 */
 export const MEDIAS = {};

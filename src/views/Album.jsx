@@ -157,6 +157,11 @@ function TrackRow({ t, i }) {
           </b>
           {sub ? <span className="tsub">{sub}</span> : null}
           <RowProgress cur={cur} d={p.d || 30} />
+          {cur && p.tap ? (
+            <span className="tna" role="status">
+              Extrait prêt : appuie encore une fois sur lecture
+            </span>
+          ) : null}
           {cur && (p.st === 'none' || p.st === 'err') ? (
             <span className="tna" role="status">
               {p.st === 'none' ? 'Extrait indisponible' : 'Extrait injoignable · réessaie'}

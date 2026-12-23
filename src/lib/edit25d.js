@@ -26,7 +26,6 @@ import {
   poly,
   random,
   setPalette,
-  shadow,
 } from './edit-kit.js';
 import { FORMATS } from './edit-looks.js';
 import { drawPic } from './edit-pics.js';
@@ -35,94 +34,6 @@ import { STYLES, drawPixels } from './edit-styles.js';
 export { AMBER, CREAM, H, INK, W, alpha, font, mix };
 
 /* ───────── décors : chaque direction renvoie des couches { d: profondeur, draw(g, s) } du fond vers l'avant ───────── */
-
-/** Papier découpé : cadres percés, du plus clair au fond au plus sombre devant, avec une vraie ombre entre chaque feuille. */
-function papier(seed) {
-  const r = random(seed + 11);
-  const hole = (g, rx, ry, cy, rough) => {
-    const n = 16,
-      pts = Array.from({ length: n }, (_, i) => {
-        const a = (i / n) * Math.PI * 2,
-          k = 1 + (r() - 0.5) * rough;
-        return [W / 2 + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
-      });
-    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-    const m0 = mid(pts[n - 1], pts[0]);
-    g.moveTo(...m0);
-    pts.forEach((p, i) => g.quadraticCurveTo(...p, ...mid(p, pts[(i + 1) % n])));
-    g.closePath();
-  };
-  const sheet = (g, s, color, ...h) => {
-    g.save();
-    shadow(g, s, 46, 16, 0.55);
-    g.beginPath();
-    g.rect(-MARGE - 80, -MARGE - 80, LW + 160, LH + 160);
-    hole(g, ...h);
-    g.fillStyle = color;
-    g.fill('evenodd');
-    g.restore();
-  };
-  /** immeubles ou collines découpés, posés en bas d'une feuille */
-  const skyline = (g, s, color, base, high) => {
-    g.save();
-    shadow(g, s, 34, -6, 0.45);
-    g.beginPath();
-    g.moveTo(-MARGE, H + MARGE);
-    let x = -MARGE;
-    while (x < W + MARGE) {
-      const w = 90 + r() * 130,
-        y = base - r() * high;
-      g.lineTo(x, y);
-      if (r() > 0.6) g.lineTo(x + w / 2, y - 50);
-      g.lineTo(x + w, y);
-      x += w;
-    }
-    g.lineTo(W + MARGE, H + MARGE);
-    g.closePath();
-    g.fillStyle = color;
-    g.fill();
-    g.restore();
-  };
-  const sx = 300 + r() * 480;
-  return [
-    {
-      d: 0.25,
-      draw(g, s) {
-        g.fillStyle = mix(C.paper, C.a, 0.14);
-        g.fillRect(-MARGE, -MARGE, LW, LH);
-        g.save();
-        shadow(g, s, 30, 10, 0.35);
-        g.beginPath();
-        g.arc(sx, 520, 250, 0, 7);
-        g.fillStyle = C.paper;
-        g.fill();
-        g.restore();
-        skyline(g, s, mix(C.paper, C.a, 0.42), 1180, 260);
-      },
-    },
-    {
-      d: 0.55,
-      draw(g, s) {
-        skyline(g, s, mix(C.a, C.ink, 0.12), 1360, 240);
-        sheet(g, s, mix(C.paper, C.a, 0.68), 540, 900, 860, 0.36);
-      },
-    },
-    {
-      d: 0.95,
-      front: true,
-      draw(g, s) {
-        sheet(g, s, mix(C.a, C.ink, 0.5), 620, 980, 900, 0.3);
-      },
-    },
-    {
-      d: 1.35,
-      front: true,
-      draw(g, s) {
-        sheet(g, s, C.ink, 690, 1060, 930, 0.28);
-      },
-    },
-  ];
-}
 
 /** Isométrique : blocs de béton ; (x, y) = coin avant du dessus du bloc. */
 function iso(seed) {
@@ -301,7 +212,7 @@ function noir(seed) {
     },
   ];
 }
-const DECORS = { papier, iso, noir };
+const DECORS = { iso, noir };
 
 const decorOf = (da, seed, word) => (DECORS[da] || STYLES[da].decor)(seed, word);
 const layersOf = (da, pal, seed, word, s) =>
@@ -318,8 +229,9 @@ const layersOf = (da, pal, seed, word, s) =>
 
 const OBJ = 900; // côté de l'image d'un objet (dessin de 700 + marge pour l'ombre et l'épaisseur)
 /** Un objet, ou l'image `pic`, dans la matière de la direction choisie. alt = seconde couleur (reflet, camp opposé). */
-const objectOf = (da, pal, name, alt, s, pic) =>
-  cached(`${da}:${pal}:${pic ? 'pic:' + pic.key : name}:${alt ? 1 : 0}@${s}`, () => {
+const objectOf = (da, pal, name, alt, scale, pic, fine = 1) =>
+  cached(`${da}:${pal}:${pic ? 'pic:' + pic.key : name}:${alt ? 1 : 0}:${fine}@${scale}`, () => {
+    const s = scale * fine; // un visuel affiché plus grand que 700 est dessiné plus fin
     const p = pic ? null : new Path2D(SHAPES[name]),
       c = canvas(OBJ * s, OBJ * s),
       g = c.getContext('2d'),
@@ -355,22 +267,6 @@ const objectOf = (da, pal, name, alt, s, pic) =>
     }
     if (STYLES[da]) {
       STYLES[da].object(g, s, p, alt, fill);
-      return c;
-    }
-    if (da === 'papier') {
-      const color = alt ? C.ink : C.a;
-      g.save();
-      shadow(g, s, 34, 20, 0.55);
-      g.strokeStyle = g.fillStyle = C.paper; // bord blanc du papier découpé
-      g.lineWidth = 6;
-      g.stroke(p);
-      g.restore();
-      fill(mix(color, C.ink, 0.35));
-      g.save();
-      g.clip(p, 'evenodd');
-      shadow(g, s, 10, 6, 0.5);
-      fill(color, -1.6, -1.8); // seconde feuille, un peu décalée
-      g.restore();
       return c;
     }
     // noir : disque clair, silhouette à l'encre, liseré de lumière sur un bord
@@ -477,7 +373,7 @@ function drawText(g, sc, da, entry, t, bg, zone) {
       if (p <= 0) return;
       if (T.measure) return T.draw(g, o, x0 + o.x, y0, fs); // police bitmap : posée sur la grille, sans animation
       const e = easeOut(p),
-        tilt = da === 'papier' ? (((i * 3 + j * 5) % 5) - 2) * 0.011 : style?.tilt ? style.tilt(o.n) : 0,
+        tilt = style?.tilt ? style.tilt(o.n) : 0,
         swing = entry === 'bloc' ? 0.02 : j % 2 ? 0.05 : -0.05,
         padX = da === 'iso' ? 0 : fs * 0.13,
         hh = fs * 0.62;
@@ -500,13 +396,8 @@ function drawText(g, sc, da, entry, t, bg, zone) {
         for (let d = 7; d > 0; d--) g.fillText(o.t, x + d * fs * 0.009, ty + d * fs * 0.011);
         g.fillStyle = o.hit ? C.a : C.paper;
       } else {
-        if (da === 'papier') {
-          g.fillStyle = 'rgba(12,10,8,.42)';
-          g.fillRect(x - padX + 7, -hh + 11, o.w + padX * 2, hh * 2);
-        } else {
-          g.fillStyle = C.ink;
-          g.fillRect(x - padX - 6, -hh - 6, o.w + padX * 2 + 12, hh * 2 + 12);
-        }
+        g.fillStyle = C.ink;
+        g.fillRect(x - padX - 6, -hh - 6, o.w + padX * 2 + 12, hh * 2 + 12);
         g.fillStyle = o.hit ? C.a : C.paper;
         g.fillRect(x - padX, -hh, o.w + padX * 2, hh * 2);
         g.fillStyle = C.ink;
@@ -585,27 +476,18 @@ const move = (g, cam, d) => {
   g.translate(-W / 2, -H / 2);
 };
 
-function drawObject(g, look, s, name, alt, x, y, size, t, turn = 1, delay = 0, pic = look.pic) {
+function drawObject(g, look, s, name, alt, x, y, size, t, turn = 1, delay = 0, pic = look.pic, fine = 1) {
   const { da, pal } = look,
     p = (t - delay) / 0.38;
   if (p <= 0) return;
   if (STYLES[da]?.sprite) return STYLES[da].sprite(g, pal, name, alt, x, y, size, t, p, turn, pic);
   g.save();
   g.translate(x, y + (1 - easeOut(p)) * 90);
-  g.rotate(Math.sin(t * 1.7 + x) * (da === 'papier' ? 0.03 : (STYLES[da]?.sway ?? 0.008)));
-  if (da === 'papier') {
-    // fil du diorama
-    g.strokeStyle = alpha(C.ink, 0.55);
-    g.lineWidth = 4;
-    g.beginPath();
-    g.moveTo(0, -size * 0.3);
-    g.lineTo(0, -H);
-    g.stroke();
-  }
+  g.rotate(Math.sin(t * 1.7 + x) * (STYLES[da]?.sway ?? 0.008));
   const k = (size / 700) * (0.72 + 0.28 * back(p));
   g.globalAlpha = clamp(p * 2.5);
   g.scale(k * turn, k);
-  g.drawImage(objectOf(da, pal, name, alt, s, pic), -OBJ / 2, -OBJ / 2, OBJ, OBJ);
+  g.drawImage(objectOf(da, pal, name, alt, s, pic, fine), -OBJ / 2, -OBJ / 2, OBJ, OBJ);
   g.restore();
 }
 
@@ -687,6 +569,72 @@ function drawRain(g, t) {
   g.stroke();
 }
 
+/**
+ * Texte, visuel et mentions des styles éditoriaux (`comp`, edit-editorial.js) : le texte est mesuré d'abord, le visuel prend la place
+ * qui reste, devant ou derrière. Sert à la vidéo (cam = caméra, parallaxe) et à l'image fixe (cam absente).
+ */
+function stage(g, look, meta, sc, { h, s, t, n, total, img, cam, fresh }) {
+  const { da, entry } = look,
+    style = STYLES[da],
+    { comp } = style,
+    { pic, bare } = meta,
+    cut = !!pic?.cut,
+    zone = { maxH: bare ? comp.bare(h) : comp.maxText(h), big: sc.role !== 'hook' },
+    { fs, lines, T } = layout(g, sc, da, zone),
+    last = fs * T.pitch,
+    textH = lines.length * last,
+    // un sujet détouré est coupé par le bas du cadre : il descend un peu plus bas que lui, pour les mouvements de caméra
+    bleed = cam ? 110 : 0,
+    at = comp.place({
+      h,
+      textH,
+      last,
+      ar: pic?.ar || 1,
+      left: pic?.left,
+      right: pic?.right,
+      cut,
+      bleed,
+      hero: sc.role === 'hook',
+    }),
+    top = bare ? Math.max(at.top * (comp.textAfter ? 0 : 1), (h - textH) / 2 - 20) : at.top;
+  const words = () => {
+    g.save();
+    if (cam) move(g, cam, comp.front ? 0.25 : 0);
+    drawText(g, sc, da, entry, t, null, { ...zone, y: top + textH / 2 });
+    g.restore();
+  };
+  const subject = () => {
+    if (bare) return;
+    g.save();
+    // un tirage encadré bouge moins : il ne doit pas sortir de l'image
+    if (cam) move(g, cam, comp.front ? (cut ? 1.15 : 0.4) : 0.2);
+    const fine = at.size > 760 ? Math.min(1.8, Math.round((at.size / 700) * 5) / 5) : 1,
+      // le visuel entre au premier plan, puis reste en place d'un plan à l'autre
+      time = cam && fresh ? t + 0.05 : 9,
+      put = (alt, dx, dy, k, a) => {
+        g.save();
+        g.translate(at.x + dx, at.y + dy);
+        g.rotate(a);
+        g.translate(-at.x, -at.y);
+        drawObject(g, look, s, img, alt, at.x, at.y, at.size * k, time, 1, 0, pic, fine);
+        g.restore();
+      };
+    if (comp.twin && !cut) put(true, at.size * 0.4, -at.size * 0.05, 0.7, 0.13);
+    put(false, comp.twin && !cut ? -at.size * 0.12 : 0, 0, 1, cut ? 0 : comp.rot || 0);
+    g.restore();
+  };
+  if (comp.front) {
+    words();
+    subject();
+  } else {
+    subject();
+    words();
+  }
+  g.save();
+  style.credits(g, meta, h, { n, total });
+  g.restore();
+}
+
 /** Instant qui résume l'edit : le dernier plan, tous les mots posés. */
 export const posterTime = board => board.dur - 0.05;
 
@@ -708,7 +656,7 @@ export function drawEdit(ctx, board, look, meta, t) {
     bg = style?.bg ? style.bg(sc.role === 'signature' ? 0 : n) : null,
     place = style?.move || move,
     // sans visuel, le texte se place au centre ; un plan sans texte montre le mot du hook
-    say = meta.bare && !sc.words.length ? board.scenes[0] : sc,
+    say = (meta.bare || style?.comp) && !sc.words.length ? board.scenes[0] : sc,
     zone = meta.bare
       ? { y: sc.role === 'signature' ? 880 : 930, maxH: 1000 }
       : meta.pic && sc.role === 'signature'
@@ -729,15 +677,21 @@ export function drawEdit(ctx, board, look, meta, t) {
   ctx.fillStyle = bg || C.ink;
   ctx.fillRect(0, 0, W, H);
   layers.filter(l => !l.front).forEach(layer);
-  if (sc.fx === 'opposition') drawSplit(ctx, lt);
-  ctx.save();
-  place(ctx, cam, 0.85);
-  if (!meta.bare) drawSubject(ctx, sc, meta.pic ? { ...look, pic: meta.pic } : look, s, lt);
-  ctx.restore();
+  if (style?.comp)
+    stage(ctx, look, meta, say, { h: H, s, t: lt, n, total: board.scenes.length, img: sc.img, cam, fresh: !n });
+  else {
+    if (sc.fx === 'opposition') drawSplit(ctx, lt);
+    ctx.save();
+    place(ctx, cam, 0.85);
+    if (!meta.bare) drawSubject(ctx, sc, meta.pic ? { ...look, pic: meta.pic } : look, s, lt);
+    ctx.restore();
+  }
   if (da === 'noir') drawRain(ctx, t);
   layers.filter(l => l.front).forEach(layer);
-  drawText(ctx, say, da, entry, lt, bg, zone);
-  if (sc.role === 'signature') drawCredits(ctx, da, meta, lt);
+  if (!style?.comp) {
+    drawText(ctx, say, da, entry, lt, bg, zone);
+    if (sc.role === 'signature') drawCredits(ctx, da, meta, lt);
+  }
   finish(ctx, da, s, H, Math.floor(t * 12));
   ctx.restore();
 }
@@ -770,10 +724,9 @@ function finish(ctx, da, s, h, f) {
 /** Mise en page par format : milieu et côté du visuel, haut du bandeau de crédits. Le texte prend la place entre les deux. */
 const POSTER = { story: [520, 600, 1530], post: [300, 460, 1122], carre: [212, 320, 858] };
 /**
- * Décor d'un format plus court que 9:16. Le fond est centré sur le visuel ; pour le premier plan : 'scale' = resserré en hauteur,
- * 'low' = calé en bas, sinon le haut reste en haut et le bas en bas.
+ * Décor d'un format plus court que 9:16. Le fond est centré sur le visuel ; pour le premier plan : 'low' = calé en bas, sinon le haut reste en haut et le bas en bas.
  */
-const FRONT = { papier: 'scale', iso: 'low', pixel: 'low' };
+const FRONT = { iso: 'low', pixel: 'low' };
 
 /**
  * Image fixe : toute la phrase, le visuel, les crédits. Le canvas a le rapport du format (voir FORMATS), à n'importe quelle taille.
@@ -793,13 +746,12 @@ export function drawPoster(ctx, board, look, meta, format) {
     zone = { y: (top + low) / 2, maxH: low - top, big: true },
     decor = () => decorOf(da, board.seed, board.scenes[0].words[0].t.toUpperCase()),
     layers = decor();
-  const part = (l, y, y0, y1, k = 1) => {
+  const part = (l, y, y0, y1) => {
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, y0, W, y1 - y0);
     ctx.clip();
     ctx.translate(0, y);
-    ctx.scale(1, k);
     l.draw(ctx, s);
     ctx.restore();
   };
@@ -808,15 +760,19 @@ export function drawPoster(ctx, board, look, meta, format) {
   ctx.fillStyle = bg || C.ink;
   ctx.fillRect(0, 0, W, h);
   // le décor déborde de MARGE : on ne le décale jamais plus
-  const dy = Math.min(MARGE, Math.max(h - H - MARGE, (meta.bare ? zone.y : py) - 690));
+  const dy = style?.comp ? 0 : Math.min(MARGE, Math.max(h - H - MARGE, (meta.bare ? zone.y : py) - 690));
   layers.filter(l => !l.front).forEach(l => part(l, dy, 0, h));
   const subject = () => meta.bare || drawObject(ctx, { ...look, pic: meta.pic }, s, last.img, false, 540, py, size, 1);
+  if (style?.comp) {
+    stage(ctx, look, meta, last, { h, s, t: 9, n: 0, total: 0, img: last.img });
+    finish(ctx, da, s, h, 0);
+    return ctx.restore();
+  }
   if (da !== 'noir') subject();
   layers
     .filter(l => l.front)
     .forEach(l => {
       if (h === H) return part(l, 0, 0, h);
-      if (FRONT[da] === 'scale') return part(l, 0, 0, h, h / H);
       if (FRONT[da] === 'low') return part(l, h - H, 0, h);
       // deux décors neufs : le même hasard, donc les deux moitiés d'un même dessin
       const i = layers.indexOf(l);
@@ -854,9 +810,13 @@ export async function exportPoster(board, look, meta, format) {
 let fonts;
 export const editFonts = () =>
   (fonts ||= Promise.all(
-    ['400 100px Anton', '500 40px "Instrument Sans"', '700 40px "Instrument Sans"', '600 100px Newsreader'].map(f =>
-      document.fonts.load(f, 'AÉ’').catch(() => {})
-    )
+    [
+      '400 100px Anton',
+      '500 40px "Instrument Sans"',
+      '700 40px "Instrument Sans"',
+      '600 100px Newsreader',
+      '700 100px Caveat',
+    ].map(f => document.fonts.load(f, 'AÉ’').catch(() => {}))
   ));
 
 /* ───────── export vidéo ───────── */

@@ -1,5 +1,5 @@
 /* Outils communs des edits 2.5D : dimensions, palette en cours, couleurs, tracés des objets, cache. Sert à edit25d.js
-   (moteur et trois premiers styles) et à edit-styles.js (les autres styles). */
+   (moteur et styles iso et noir) et à edit-styles.js (les autres styles). */
 import { PALETTES } from './edit-looks.js';
 
 export const W = 1080;
@@ -121,6 +121,9 @@ export function cached(key, make) {
 }
 /** Oublie les images d'une échelle (les couches pleine définition de l'export pèsent lourd). */
 export const freeScale = s => [...cache.keys()].forEach(k => k.endsWith('@' + s) && cache.delete(k));
+
+/** Oublie une image et tout ce qui en a été tiré (« Ma photo » ne survit pas à la fenêtre). */
+export const freePic = key => [...cache.keys()].forEach(k => k.includes(key) && cache.delete(k));
 
 /** luminance perçue, de 0 à 1 */
 const lum = h => rgb(h).reduce((t, v, i) => t + (v / 255) ** 2.2 * [0.2126, 0.7152, 0.0722][i], 0);

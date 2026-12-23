@@ -29,9 +29,11 @@ export default function MiniPlayer({ a }) {
         ? 'Extrait indisponible'
         : p.st === 'err'
           ? 'Extrait injoignable · réessaie'
-          : p.on
-            ? 'Extrait officiel 30 s · en lecture'
-            : 'Extrait officiel 30 s';
+          : p.tap
+            ? 'Extrait prêt : appuie encore une fois sur lecture'
+            : p.on
+              ? 'Extrait officiel 30 s · en lecture'
+              : 'Extrait officiel 30 s';
   return (
     <section
       id="mp"
@@ -91,7 +93,7 @@ export default function MiniPlayer({ a }) {
               <>
                 {' · '}
                 <a className="lnk" href={p.link} target="_blank" rel="noopener noreferrer">
-                  Apple Music
+                  {p.from}
                 </a>
               </>
             ) : null}

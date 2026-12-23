@@ -15,7 +15,7 @@ Object.entries(MEDIAS).forEach(([id, m]) => {
   if (!S[id]) return;
   if (m.youtubeUrl) S[id].youtubeUrl = m.youtubeUrl;
   if (m.soundcloudUrl) S[id].soundcloudUrl = m.soundcloudUrl;
-  if (m.audioQuery) S[id].audioQuery = m.audioQuery; // orthographe iTunes d'un titre (voir medias.js et lib/preview.js)
+  if (m.audioQuery) S[id].audioQuery = m.audioQuery; // orthographe Deezer ou iTunes d'un titre (voir medias.js et lib/preview.js)
 });
 
 /* Certifications SNEP des vrais albums et sons (voir certifications.js) : ajoutées ici pour survivre à une régénération

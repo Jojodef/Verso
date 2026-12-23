@@ -16,6 +16,13 @@ export const PALETTES = {
   feutres: ['Feutres', '#1E1C18', '#F7F1E5', '#FFB08F', '#2F6DB3', '#F3C532'],
   flyer: ['Flyer', '#1D1020', '#FFF3E2', '#FF8148', '#CF2378', '#8BDB62'],
   riso: ['Riso', '#17253D', '#F8F2E4', '#FF8064', '#23877B', '#FFCB52'],
+  suisse: ['Gris suisse', '#111111', '#E3E3DF', '#E1301C', '#6F6F6B', '#BDBDB8'],
+  cobalt: ['Cobalt', '#0E1330', '#E4E7EC', '#1F47D6', '#5E6A8C', '#B9C2D6'],
+  argentique: ['Argentique', '#161514', '#F6F3EC', '#CB3A2B', '#8C8880', '#DDD8CD'],
+  violet: ['Violet sombre', '#2B1546', '#F2E9D8', '#8146B8', '#A7937C', '#D9C9B0'],
+  encre: ['Encre noire', '#151312', '#F2E9D8', '#8C5A3C', '#A7937C', '#D9C9B0'],
+  bordeaux: ['Bordeaux', '#4B0D1C', '#F2E9D8', '#B02A41', '#A7937C', '#D9C9B0'],
+  nuit: ['Bleu nuit', '#0F1E40', '#F2E9D8', '#2F62B5', '#A7937C', '#D9C9B0'],
 };
 
 /**
@@ -23,15 +30,6 @@ export const PALETTES = {
  * ambiance pour le prompt vidéo.
  */
 export const DAS = [
-  {
-    id: 'papier',
-    name: 'Diorama papier',
-    desc: 'Papier découpé, couches en relief',
-    pals: ['verso', 'nb', 'sepia', 'riso'],
-    prompt:
-      'Diorama en papier découpé 2.5D : couches de papier épais superposées, bords nets coupés au cutter, ombres portées douces entre les couches, objets suspendus à un fil.',
-    mood: 'un théâtre miniature où des objets du quotidien flottent, trop grands pour la ville qui les entoure',
-  },
   {
     id: 'iso',
     name: 'Isométrique brutaliste',
@@ -104,8 +102,36 @@ export const DAS = [
       'Zine photocopié 2.5D : silhouettes à capuche sans visage et immeubles découpés aux ciseaux avec un bord blanc irrégulier, forte parallaxe entre les découpes, traces de photocopieuse, mots découpés un par un dans des papiers différents.',
     mood: 'une foule de papier immobile devant un objet géant posé sur la ville',
   },
+  {
+    id: 'suisse',
+    name: 'Grille suisse',
+    desc: 'Papier gris, lignes fines, grande typo noire, photo contrastée',
+    pals: ['suisse', 'cobalt', 'nb', 'verso'],
+    prompt:
+      'Graphisme suisse éditorial : papier gris clair, fines lignes horizontales de grille, numérotation discrète, typographie sans-serif noire géante alignée à gauche, photo noir et blanc très contrastée en bas de page, aucun ornement.',
+    mood: 'une page de revue de design, calme et précise, où un seul élément prend toute la place',
+  },
+  {
+    id: 'planche',
+    name: 'Planche contact',
+    desc: 'Pellicule, Polaroid grainé, écriture à la main',
+    pals: ['argentique', 'nb', 'sepia', 'verso'],
+    prompt:
+      'Planche contact de photographe : fond blanc cassé argentique, bords de pellicule perforée avec numéros de vue, tirages noir et blanc grainés façon Polaroid légèrement inclinés, phrase écrite à la main au feutre noir, marques au crayon gras.',
+    mood: 'le carnet d’un photographe de concert, annoté dans la nuit',
+  },
+  {
+    id: 'profondeur',
+    name: 'Affiche profondeur',
+    desc: 'Lettres immenses, visuel au premier plan devant la phrase',
+    pals: ['violet', 'encre', 'bordeaux', 'nuit'],
+    prompt:
+      'Affiche éditoriale en profondeur : papier crème texturé et plié, typographie ultra-condensée immense en arrière-plan, sujet en noir et blanc contrasté détouré au premier plan devant les lettres, petits tampons et crédits à la verticale dans les marges, forte parallaxe entre le texte et le sujet.',
+    mood: 'une affiche de musée où le sujet sort du papier et cache une partie des lettres',
+  },
 ];
-export const daOf = id => DAS.find(x => x.id === id) || DAS[0];
+/** Style d'un identifiant ; un style retiré ou inconnu (ancien « papier ») devient le roman graphique noir. */
+export const daOf = id => DAS.find(x => x.id === id) || DAS.find(x => x.id === 'noir');
 
 /** Rythme : [identifiant, nom, durée totale en secondes]. */
 export const RYTHMES = [
@@ -124,6 +150,7 @@ export const ENTREES = [
 export const VISUELS = [
   ['cover', 'Pochette'],
   ['artist', 'Artiste'],
+  ['mine', 'Ma photo'],
   ['icon', 'Icône'],
   ['none', 'Aucun'],
 ];
@@ -136,4 +163,4 @@ export const FORMATS = [
 
 /** Réglage de départ d'un style : { da, pal, entry }. Toujours le même objet, pour ne pas redessiner sans raison. */
 const LOOKS = Object.fromEntries(DAS.map(d => [d.id, { da: d.id, pal: d.pals[0], entry: 'mot' }]));
-export const defaultLook = da => LOOKS[da] || LOOKS.papier;
+export const defaultLook = da => LOOKS[daOf(da).id];

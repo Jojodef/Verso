@@ -1,4 +1,4 @@
-/* Lecteur d'extraits officiels de 30 s (iTunes, voir lib/preview.js), partagé par la tracklist et la barre de lecture.
+/* Lecteur d'extraits officiels de 30 s (Deezer, sinon iTunes : voir lib/preview.js), partagé par la tracklist et la barre de lecture.
    Une seule balise <audio>, cachée et pilotée par notre interface : un seul son à la fois. Aucun fichier hébergé par Verso. */
 import {
   createContext,
@@ -11,16 +11,39 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { AL, S } from '../data/index.js';
-import { lookupPreview } from '../lib/preview.js';
+import { forgetPreview, lookupPreview } from '../lib/preview.js';
 import { useApp } from './AppContext.jsx';
 
 const PlayerContext = createContext(null);
 /**
  * s : son affiché ; d : durée (s) ; on : en lecture ;
  * st : 'idle' | 'load' (recherche de l'extrait) | 'ok' | 'none' (pas d'extrait officiel) | 'err' (réseau) ;
- * link : page Apple Music du titre (à afficher avec l'extrait).
+ * link : page du titre (à afficher avec l'extrait) chez `from` (« Deezer » ou « Apple Music ») ;
+ * tap : le navigateur a refusé de lancer le son tout seul, il faut un nouvel appui.
  */
-const IDLE = { s: null, d: 30, on: false, st: 'idle', link: null };
+const IDLE = { s: null, d: 30, on: false, st: 'idle', link: null, from: '', tap: false };
+
+/* Un son muet d'un dixième de seconde, lancé pendant le clic : Safari retient que la balise a été autorisée par un geste, et
+   accepte ensuite l'extrait, qui n'arrive qu'après la recherche. S'il refuse quand même : `tap`. */
+const silence = () => {
+  const n = 800,
+    v = new DataView(new ArrayBuffer(44 + n)),
+    txt = (at, t) => [...t].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  txt(0, 'RIFF');
+  v.setUint32(4, 36 + n, true);
+  txt(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); // PCM, mono, 8 bits, 8 kHz
+  v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true);
+  v.setUint32(28, 8000, true);
+  v.setUint16(32, 1, true);
+  v.setUint16(34, 8, true);
+  txt(36, 'data');
+  v.setUint32(40, n, true);
+  new Uint8Array(v.buffer, 44).fill(128);
+  return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
+};
 
 /* La position de lecture change 4 fois par seconde : elle n'est PAS dans `p`, sinon toute la tracklist se redessinerait
    à chaque mise à jour. Elle vit dans ce petit magasin, que seuls les composants qui l'affichent écoutent (useTime). */
@@ -50,6 +73,7 @@ export function PlayerProvider({ children }) {
     audio.current.preload = 'none';
   }
   const token = useRef(0); // invalide les recherches dépassées (on a cliqué sur un autre son entre-temps)
+  const unlock = useRef(null); // adresse du son muet tant qu'il occupe la balise : ses événements ne comptent pas
   const pRef = useRef(p);
   pRef.current = p;
   // la vue courante décide si on enchaîne le morceau suivant (pas sur la fiche d'un son)
@@ -64,6 +88,11 @@ export function PlayerProvider({ children }) {
     if (!a) return;
     a.pause();
     const my = ++token.current;
+    if (unlock.current === null) {
+      unlock.current = silence();
+      a.src = unlock.current;
+      a.play().catch(() => {}); // pendant le geste de l'utilisateur, avant toute attente
+    }
     time.current.set(0);
     setP({ ...IDLE, s, st: 'load' });
     let res;
@@ -76,11 +105,16 @@ export function PlayerProvider({ children }) {
     if (my !== token.current) return;
     if (!res) return setP(q => ({ ...q, st: 'none' }));
     a.src = res.url;
-    setP(q => ({ ...q, st: 'ok', link: res.link }));
+    if (unlock.current) {
+      URL.revokeObjectURL(unlock.current);
+      unlock.current = '';
+    }
+    setP(q => ({ ...q, st: 'ok', link: res.link, from: res.from }));
     try {
       await a.play();
-    } catch {
-      // lecture refusée par le navigateur (ex. Safari après une attente réseau) : un nouveau clic la lance
+    } catch (e) {
+      // lecture refusée par le navigateur (Safari après une attente réseau) : on invite à rappuyer
+      if (my === token.current && e.name === 'NotAllowedError') setP(q => ({ ...q, tap: true }));
     }
   }, []);
 
@@ -99,13 +133,15 @@ export function PlayerProvider({ children }) {
       timeupdate: () => time.current.set(a.currentTime),
       durationchange: () => setP(q => ({ ...q, d: Number.isFinite(a.duration) && a.duration > 0 ? a.duration : 30 })),
       play: () => {
-        setP(q => ({ ...q, on: true }));
+        setP(q => ({ ...q, on: true, tap: false }));
         // un seul son à la fois : l'extrait ferme le lecteur YouTube / SoundCloud
         if (lpRef.current) dispatch({ type: 'lpx' });
       },
       pause: () => setP(q => ({ ...q, on: false })),
       error: () => {
-        if (a.getAttribute('src')) setP(q => ({ ...q, on: false, st: 'err' }));
+        if (!a.getAttribute('src')) return;
+        if (pRef.current.s) forgetPreview(pRef.current.s); // adresse expirée, peut-être : on la redemandera
+        setP(q => ({ ...q, on: false, st: 'err' }));
       },
       ended: () => {
         const q = pRef.current;
@@ -118,9 +154,10 @@ export function PlayerProvider({ children }) {
         }
       },
     };
-    Object.entries(on).forEach(([e, f]) => a.addEventListener(e, f));
+    const list = Object.entries(on).map(([e, f]) => [e, () => unlock.current || f()]);
+    list.forEach(([e, f]) => a.addEventListener(e, f));
     return () => {
-      Object.entries(on).forEach(([e, f]) => a.removeEventListener(e, f));
+      list.forEach(([e, f]) => a.removeEventListener(e, f));
       a.pause();
     };
   }, [dispatch, start]);
@@ -132,6 +169,7 @@ export function PlayerProvider({ children }) {
     if (leave) stop();
   }, [p.s, st.v, st.al, st.tk, stop]);
 
+  /** relance l'extrait déjà trouvé ; une adresse périmée passe par l'événement `error` */
   const toggle = useCallback(
     s => {
       const q = pRef.current,

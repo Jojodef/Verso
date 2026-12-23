@@ -44,6 +44,26 @@
 .vnote a {
   text-decoration: underline;
 }
+/* avancement du détourage de « Ma photo » */
+.cutp {
+  order: 5;
+  flex-basis: 100%;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.cutp progress {
+  display: block;
+  width: 100%;
+  height: 0.4rem;
+  margin-top: 0.35rem;
+  accent-color: var(--or);
+}
+.opt .cutp button {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
 .ppb {
   position: absolute;
   inset: 0;
