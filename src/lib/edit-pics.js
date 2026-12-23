@@ -47,6 +47,8 @@ function square({ img, at = [0.5, 0.5, 1] }, n) {
   );
   return c;
 }
+/** L'image dans la matière du style, ou telle quelle (« Photo originale », `raw`). */
+const press = (P, g, pic, alt, n) => (pic.raw ? put(g, square(pic, n)) : P.art(g, pic, alt, n));
 /** Pixels du carré et leur luminance de 0 à 1, étirée pour qu'une image terne ou sombre reste lisible. */
 function read(pic, n) {
   const c = square(pic, n),
@@ -76,8 +78,15 @@ function read(pic, n) {
     if (!out) sum += l[i];
   }
   // photo de concert ou pochette très sombre : on remonte les tons moyens, sans toucher au noir ni au blanc
-  const up = Math.max(0.82, Math.min(1.1, Math.log(0.45) / Math.log(clamp(sum / (seen || 1), 0.05, 0.95))));
+  // « Ma photo » (`tone`) : une peau claire ou surexposée est aussi assombrie, jusqu'à retrouver des gris
+  const own = pic.tone != null,
+    up = Math.max(0.82, Math.min(own ? 2.4 : 1.1, Math.log(0.45) / Math.log(clamp(sum / (seen || 1), 0.05, 0.95))));
   for (let i = 0; i < l.length; i++) l[i] **= up;
+  if (own) {
+    // réglage Contraste : 0 = doux, 50 = normal, 100 = dur, autour du gris moyen
+    const c = 0.5 + pic.tone / 100;
+    for (let i = 0; i < l.length; i++) l[i] = clamp(0.47 + (l[i] - 0.47) * c);
+  }
   return { c, im, l, n: c.width };
 }
 /** Dégradé de couleurs lu à q (0 à 1) ; `steps` : nombre d'aplats. */
@@ -310,7 +319,7 @@ const PICS = {
           read(pic, n),
           (
             tone => l =>
-              tone(smooth(0.1, 0.9, l))
+              tone(pic.tone != null ? l : smooth(0.1, 0.9, l))
           )(ramp([mix(C.ink, '#000000', 0.5), '#8b8b89', '#fbfbf9']))
         )
       ),
@@ -347,10 +356,15 @@ const PICS = {
     },
     art(g, pic, alt, n) {
       const r = random(53),
-        tone = ramp([mix(C.ink, '#000000', 0.62), mix(C.ink, '#8d8883', 0.72), '#fbf7ee']);
+        tone = ramp([
+          mix(C.ink, '#000000', 0.62),
+          mix(C.ink, '#8d8883', pic.cut ? 0.85 : 0.72),
+          // sujet détouré : ses blancs restent plus foncés que le papier, sinon la peau semble trouée
+          pic.cut ? '#dcd8d1' : '#fbf7ee',
+        ]);
       put(
         g,
-        paint(read(pic, n), l => tone(smooth(0.06, 0.88, l) + (r() - 0.5) * 0.09))
+        paint(read(pic, n), l => tone((pic.cut ? l : smooth(0.06, 0.88, l)) + (r() - 0.5) * 0.09))
       );
     },
     cut: () => ({ soft: 0.5 }),
@@ -380,7 +394,7 @@ function drawCut(g, s, P, pic, alt, n) {
     { ring, plates = [], soft } = P.cut();
   a.save();
   a.scale(side / 100, side / 100);
-  P.art(a, pic, alt, n);
+  press(P, a, pic, alt, n);
   a.restore();
   a.globalCompositeOperation = 'destination-in';
   a.drawImage(mask, 0, 0);
@@ -421,7 +435,7 @@ export function drawPic(g, s, da, pic, alt, px) {
     g.shadowColor = 'transparent';
     g.save();
     clip(g);
-    P.art(g, pic, alt, n);
+    press(P, g, pic, alt, n);
     g.restore();
     P.over?.(g, s, alt);
   }
@@ -450,10 +464,12 @@ export function pixelPic(pic, n, alt) {
   const art = canvas(n, n),
     q = art.getContext('2d');
   q.drawImage(
-    paint(read(pic, n), (l, i, x, y) => {
-      const v = l * (tones.length - 1) + (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.47);
-      return tones[clamp(Math.round(v), 0, tones.length - 1)];
-    }),
+    pic.raw
+      ? square(pic, n)
+      : paint(read(pic, n), (l, i, x, y) => {
+          const v = l * (tones.length - 1) + (BAYER[(y % 4) * 4 + (x % 4)] / 16 - 0.47);
+          return tones[clamp(Math.round(v), 0, tones.length - 1)];
+        }),
     0,
     0
   );

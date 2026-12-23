@@ -1,7 +1,7 @@
 /* Fenêtre « Créer un visuel », deux onglets qui partagent style, palette et visuel (pochette, artiste, « Ma photo » détourée, icône, aucun).
    Vidéo : edit 2.5D animé, rythme et entrée du texte, son local pour se caler, découpage (durées réglables à la main ou en
    tapant le rythme), export vidéo 9:16. Image : la phrase entière, fixe, en 9:16, 4:5 ou 1:1, export PNG. */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { DAS, ENTREES, FORMATS, PALETTES, RYTHMES, VISUELS, daOf, defaultLook } from '../../lib/edit-looks.js';
 import { exportEdit, exportPoster, videoType } from '../../lib/edit25d.js';
 import { AUDIO_ACCEPT, openAudio } from '../../lib/local-audio.js';
@@ -33,6 +33,7 @@ const fr = x => String(Math.round(x * 100) / 100).replace('.', ',');
 const mmss = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')},${Math.floor((x * 10) % 10)}`;
 const planText = s =>
   s.role === 'signature' ? 'La phrase entière' : s.words.map(x => x.t).join(' ') || 'Plan visuel, sans texte';
+const TONE = 50;
 const TABS = [
   ['video', 'Vidéo'],
   ['image', 'Image'],
@@ -116,7 +117,14 @@ function StoryBody({ k }) {
   const [wantCut, setWantCut] = useState(false);
   const cutting = mine && !!photo && (always || wantCut) && (cut.step === 'load' || cut.step === 'work');
   const { pic: found, loading: finding, note } = useVisual(src, visual);
-  const pic = !mine ? found : (always || wantCut) && cut.pic ? cut.pic : photo;
+  const [tone, setTone] = useState(TONE); // contraste de « Ma photo »
+  const [raw, setRaw] = useState(false); // couleurs d'origine, sans le traitement du style
+  const slow = useDeferredValue(tone); // le curseur reste fluide pendant que les images se refont
+  const pic = useMemo(() => {
+    const base = !mine ? found : (always || wantCut) && cut.pic ? cut.pic : photo;
+    if (!mine || !base) return base;
+    return { ...base, key: base.key + (raw ? ':brut' : ':c' + slow), tone: slow, raw };
+  }, [mine, found, always, wantCut, cut.pic, photo, slow, raw]);
   const picLoading = finding || opening || cutting;
   const meta = useMemo(() => ({ ...credits, pic, bare: visual === 'none' }), [credits, pic, visual]);
   const [pal, setPal] = useState(null); // null = la palette du style
@@ -566,6 +574,31 @@ function StoryBody({ k }) {
                             Détourer le sujet
                           </label>
                         )}
+                        {raw ? null : (
+                          <label className="deb">
+                            Contraste
+                            <input
+                              type="range"
+                              min="0"
+                              max="100"
+                              step="10"
+                              value={tone}
+                              disabled={lock}
+                              aria-valuetext={tone + ' %'}
+                              onChange={e => setTone(+e.target.value)}
+                            />
+                            <span className="num">{tone}</span>
+                          </label>
+                        )}
+                        <label className="inc">
+                          <input
+                            type="checkbox"
+                            checked={raw}
+                            disabled={lock}
+                            onChange={e => setRaw(e.target.checked)}
+                          />
+                          Photo originale (couleurs)
+                        </label>
                       </>
                     ) : (
                       <>

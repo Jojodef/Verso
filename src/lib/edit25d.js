@@ -580,9 +580,10 @@ function stage(g, look, meta, sc, { h, s, t, n, total, img, cam, fresh }) {
     { pic, bare } = meta,
     cut = !!pic?.cut,
     zone = { maxH: bare ? comp.bare(h) : comp.maxText(h), big: sc.role !== 'hook' },
-    { fs, lines, T } = layout(g, sc, da, zone),
+    mute = !sc.words.length, // plan visuel : le fond, le visuel et les mentions, aucun mot
+    { fs, lines, T } = mute ? { fs: 0, lines: [], T: style.text } : layout(g, sc, da, zone),
     last = fs * T.pitch,
-    textH = lines.length * last,
+    textH = mute ? (comp.textAfter ? 0 : h * 0.2) : lines.length * last,
     // un sujet détouré est coupé par le bas du cadre : il descend un peu plus bas que lui, pour les mouvements de caméra
     bleed = cam ? 110 : 0,
     at = comp.place({
@@ -598,6 +599,7 @@ function stage(g, look, meta, sc, { h, s, t, n, total, img, cam, fresh }) {
     }),
     top = bare ? Math.max(at.top * (comp.textAfter ? 0 : 1), (h - textH) / 2 - 20) : at.top;
   const words = () => {
+    if (mute) return;
     g.save();
     if (cam) move(g, cam, comp.front ? 0.25 : 0);
     drawText(g, sc, da, entry, t, null, { ...zone, y: top + textH / 2 });
@@ -655,8 +657,7 @@ export function drawEdit(ctx, board, look, meta, t) {
     layers = layersOf(da, pal, board.seed, board.scenes[0].words[0].t.toUpperCase(), s),
     bg = style?.bg ? style.bg(sc.role === 'signature' ? 0 : n) : null,
     place = style?.move || move,
-    // sans visuel, le texte se place au centre ; un plan sans texte montre le mot du hook
-    say = (meta.bare || style?.comp) && !sc.words.length ? board.scenes[0] : sc,
+    // sans visuel, le texte se place au centre ; un plan sans texte n'en affiche jamais
     zone = meta.bare
       ? { y: sc.role === 'signature' ? 880 : 930, maxH: 1000 }
       : meta.pic && sc.role === 'signature'
@@ -678,7 +679,7 @@ export function drawEdit(ctx, board, look, meta, t) {
   ctx.fillRect(0, 0, W, H);
   layers.filter(l => !l.front).forEach(layer);
   if (style?.comp)
-    stage(ctx, look, meta, say, { h: H, s, t: lt, n, total: board.scenes.length, img: sc.img, cam, fresh: !n });
+    stage(ctx, look, meta, sc, { h: H, s, t: lt, n, total: board.scenes.length, img: sc.img, cam, fresh: !n });
   else {
     if (sc.fx === 'opposition') drawSplit(ctx, lt);
     ctx.save();
@@ -689,7 +690,7 @@ export function drawEdit(ctx, board, look, meta, t) {
   if (da === 'noir') drawRain(ctx, t);
   layers.filter(l => l.front).forEach(layer);
   if (!style?.comp) {
-    drawText(ctx, say, da, entry, lt, bg, zone);
+    if (sc.words.length) drawText(ctx, sc, da, entry, lt, bg, zone);
     if (sc.role === 'signature') drawCredits(ctx, da, meta, lt);
   }
   finish(ctx, da, s, H, Math.floor(t * 12));

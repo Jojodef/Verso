@@ -1,12 +1,13 @@
 /* Détourage d'une personne, dans un worker : la fenêtre reste fluide et la photo ne quitte pas l'appareil. Modèle MODNet
-   (portrait matting, licence Apache 2.0) exécuté par ONNX Runtime Web ; moteur et modèle sont servis par Verso, chargés au premier
+   (portrait matting, licence Apache 2.0), en précision 16 bits : la version 8 bits, deux fois plus légère, perdait le cou et les
+   épaules des peaux claires. Il est exécuté par ONNX Runtime Web ; moteur et modèle sont servis par Verso, chargés au premier
    besoin seulement. Messages reçus : { load: true } ou { id, bitmap } ; envoyés : { pct }, { ready }, { id, w, h, mask } (mask : opacité de
    0 à 255, null si personne), { id, error }. */
 import * as ort from 'onnxruntime-web/wasm';
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import modelUrl from '../assets/models/modnet.onnx?url';
 
-const SIZES = [14.9e6, 6.7e6]; // poids attendus, pour la progression quand le serveur n'annonce pas la taille
+const SIZES = [14.9e6, 13e6]; // poids attendus, pour la progression quand le serveur n'annonce pas la taille
 const got = [0, 0];
 async function grab(url, i) {
   const r = await fetch(url);
@@ -34,13 +35,13 @@ const load = () =>
     return s;
   })());
 
-/** Garde le plus grand morceau et ceux qui comptent (15 % au moins de sa taille) : les taches isolées disparaissent. */
-function clean(a, w, h) {
+/** Morceaux d'un seul tenant des pixels où `on(i)` est vrai : tag[i] = n° du morceau (0 = aucun), sizes[n] = sa taille. */
+function pieces(w, h, on) {
   const tag = new Int32Array(w * h),
     sizes = [0],
     stack = [];
-  for (let i = 0; i < a.length; i++) {
-    if (tag[i] || a[i] < 0.5) continue;
+  for (let i = 0; i < tag.length; i++) {
+    if (tag[i] || !on(i)) continue;
     const n = sizes.length;
     let size = 0;
     stack.push(i);
@@ -50,41 +51,73 @@ function clean(a, w, h) {
         x = p % w;
       size++;
       for (const q of [x ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w])
-        if (q >= 0 && q < a.length && !tag[q] && a[q] >= 0.5) {
+        if (q >= 0 && q < tag.length && !tag[q] && on(q)) {
           tag[q] = n;
           stack.push(q);
         }
     }
     sizes.push(size);
   }
-  const best = Math.max(...sizes);
+  return { tag, sizes };
+}
+/** Distance de chaque pixel (à peu près euclidienne) au pixel le plus proche où `on(i)` est vrai. */
+function distance(w, h, on) {
+  const d = new Float32Array(w * h);
+  for (let i = 0; i < d.length; i++) d[i] = on(i) ? 0 : 1e6;
+  const pass = (i, x, dx, dy) => {
+    const side = dx < 0 ? x > 0 : x < w - 1,
+      back = dx < 0 ? x < w - 1 : x > 0,
+      row = i + dy * w,
+      inside = row >= 0 && row < d.length;
+    let v = d[i];
+    if (side) v = Math.min(v, d[i + dx] + 1);
+    if (inside) {
+      v = Math.min(v, d[row] + 1);
+      if (side) v = Math.min(v, d[row + dx] + 1.41);
+      if (back) v = Math.min(v, d[row - dx] + 1.41);
+    }
+    d[i] = v;
+  };
+  for (let i = 0; i < d.length; i++) pass(i, i % w, -1, -1);
+  for (let i = d.length - 1; i >= 0; i--) pass(i, i % w, 1, 1);
+  return d;
+}
+
+/**
+ * Nettoie l'opacité donnée par le modèle ; renvoie false s'il n'y a personne. Dans l'ordre : taches isolées retirées, trous de la
+ * silhouette bouchés, petites entailles refermées là où le modèle hésite, intérieur rendu tout à fait opaque. Seul le bord (cheveux)
+ * garde une transparence.
+ */
+function clean(a, w, h) {
+  const subject = i => a[i] >= 0.5;
+  const { tag, sizes } = pieces(w, h, subject),
+    best = Math.max(...sizes);
   if (best < w * h * 0.015) return false;
-  const keep = sizes.map(v => v >= best * 0.15);
-  // un pixel de bord (opacité faible) suit le morceau qu'il touche : on ne retire que ce qui est loin de tout morceau gardé
-  const near = new Uint8Array(w * h),
-    R = 10;
-  for (let y = 0; y < h; y++)
-    for (let x = 0, run = -99; x < w; x++) {
-      if (keep[tag[y * w + x]] && tag[y * w + x]) run = x;
-      if (x - run <= R) near[y * w + x] = 1;
-    }
-  for (let y = 0; y < h; y++)
-    for (let x = w - 1, run = 1e9; x >= 0; x--) {
-      if (keep[tag[y * w + x]] && tag[y * w + x]) run = x;
-      if (run - x <= R) near[y * w + x] = 1;
-    }
-  const v = new Uint8Array(near);
-  for (let x = 0; x < w; x++) {
-    for (let y = 0, run = -99; y < h; y++) {
-      if (near[y * w + x]) run = y;
-      if (y - run <= R) v[y * w + x] = 1;
-    }
-    for (let y = h - 1, run = 1e9; y >= 0; y--) {
-      if (near[y * w + x]) run = y;
-      if (run - y <= R) v[y * w + x] = 1;
-    }
+  // le plus grand morceau et ceux qui comptent (15 % de sa taille), avec leur bord flou
+  const far = distance(w, h, i => tag[i] && sizes[tag[i]] >= best * 0.15);
+  for (let i = 0; i < a.length; i++) if (far[i] > 10) a[i] = 0;
+
+  // un vide qui ne touche ni le haut ni les côtés est un trou ; un grand vide très net reste (bras sur la hanche, jambes écartées)
+  const gaps = pieces(w, h, i => !subject(i)),
+    sum = new Float64Array(gaps.sizes.length),
+    outside = new Uint8Array(gaps.sizes.length);
+  for (let i = 0; i < a.length; i++) {
+    const n = gaps.tag[i],
+      x = i % w;
+    sum[n] += a[i];
+    if (i < w || x === 0 || x === w - 1) outside[n] = 1;
   }
-  for (let i = 0; i < a.length; i++) if (!v[i]) a[i] = 0;
+  const hole = n => n && !outside[n] && (gaps.sizes[n] < best * 0.02 || sum[n] / gaps.sizes[n] > 0.12);
+  for (let i = 0; i < a.length; i++) if (hole(gaps.tag[i])) a[i] = 1;
+
+  // fermeture : dilatation puis érosion
+  const R = 5,
+    out = distance(w, h, subject),
+    back = distance(w, h, i => out[i] > R);
+  for (let i = 0; i < a.length; i++) if (a[i] > 0.08 && back[i] > R) a[i] = Math.max(a[i], 0.95);
+
+  const deep = distance(w, h, i => !subject(i));
+  for (let i = 0; i < a.length; i++) if (deep[i] > 4) a[i] = 1;
   return true;
 }
 

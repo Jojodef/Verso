@@ -132,7 +132,7 @@ export function useMyPhoto(onFail) {
       const { at, ...pic } = applyMask(shot.current, data);
       setCut({ step: 'ok', pct: 100, pic: { ...pic, key: data.id + ':cut', cut: true } });
       // photo entière : le carré se centre sur la personne
-      setPhoto(p => p && { ...p, at: [...at, 1] });
+      setPhoto(p => p && { ...p, key: data.id + ':vu', at: [...at, 1] });
     };
     return w;
   }, []);

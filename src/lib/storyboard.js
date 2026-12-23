@@ -317,7 +317,7 @@ export function buildPrompt(board, look, theme = '', visual = 'icon') {
       const texte = s.words.length
         ? `Texte : « ${s.words.map(x => x.t).join(' ')} ».`
         : visual === 'none'
-          ? `Texte : « ${board.scenes[0].words[0].t} », en géant.`
+          ? 'Sans texte : le décor seul, en mouvement.'
           : visual === 'cover'
             ? 'Sans texte.'
             : `Sans texte : ${FX[s.fx]}.`;
