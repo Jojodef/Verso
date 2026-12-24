@@ -2,6 +2,61 @@
    Fusionné par data/index.js (le plus haut niveau gagne). Ne pas modifier à la main, sauf pour retirer une entrée fausse
    (et ajouter « certif:<id> » à `ignorer` dans scripts/sync-frise.config.json). */
 export const SNEP_ALBUMS = {
+  r8d0e1ef8: {
+    certification: 'double-platine',
+    constat: '2024-05-23',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ALONZO&titre=AVENUE%20DE%20ST%20ANTOINE',
+  }, // Alonzo, Avenue de St Antoine
+  r4e2a2679: {
+    certification: 'double-platine',
+    constat: '2025-04-17',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ALONZO&titre=100%20%25',
+  }, // Alonzo, 100 %
+  r3799c461: {
+    certification: 'platine',
+    constat: '2026-11-13',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ALONZO&titre=STONE',
+  }, // Alonzo, Stone
+  rf1099329: {
+    certification: 'platine',
+    constat: '2023-07-20',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ALONZO&titre=CAPO%20DEI%20CAPI%20VOL.%20II%20%26%20III',
+  }, // Alonzo, Capo Dei Capi Vol. II & III
+  rf8d1be3f: {
+    certification: 'platine',
+    constat: '2023-02-09',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ALONZO&titre=QUARTIERS%20NORD',
+  }, // Alonzo, QUARTIERS NORD
+  reea14ce6: {
+    certification: 'or',
+    constat: '2026-02-19',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ALONZO&titre=LONGUE%20VIE%20%C3%80%20NOUS',
+  }, // Alonzo, Longue Vie à Nous
+  reac0c874: {
+    certification: 'or',
+    constat: '2015-12-23',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BIGFLO%20%26%20OLI&titre=LA%20COUR%20DES%20GRANDS',
+  }, // Bigflo & Oli, La Cour des grands
+  r7d8ff8ee: {
+    certification: 'diamant',
+    constat: '2020-08-28',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BIGFLO%20%26%20OLI&titre=LA%20VRAIE%20VIE',
+  }, // Bigflo & Oli, La vraie vie
+  r68ee3e01: {
+    certification: 'triple-platine',
+    constat: '2020-05-22',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BIGFLO%20%26%20OLI&titre=LA%20VIE%20DE%20R%C3%8AVE',
+  }, // Bigflo & Oli, La Vie de rêve
+  r832fe3b6: {
+    certification: 'double-platine',
+    constat: '2024-03-28',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BIGFLO%20%26%20OLI&titre=LES%20AUTRES%20C%E2%80%99EST%20NOUS',
+  }, // Bigflo & Oli, Les autres c’est nous
+  r946c11a5: {
+    certification: 'platine',
+    constat: '2026-10-22',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BIGFLO%20%26%20OLI&titre=KARMA',
+  }, // Bigflo & Oli, Karma
   r1bd0767d: {
     certification: 'or',
     constat: '2003-01-21',
@@ -17,16 +72,31 @@ export const SNEP_ALBUMS = {
     constat: '2008-11-12',
     src: 'https://snepmusique.com/les-certifications/?interprete=booba',
   }, // Booba, Ouest Side
+  r1f422be0: {
+    certification: 'double-platine',
+    constat: '2025-04-10',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BOOBA&titre=LUNATIC',
+  }, // Booba, Lunatic
   r00e2061c: {
-    certification: 'platine',
-    constat: '2016-11-30',
-    src: 'https://snepmusique.com/les-certifications/?interprete=booba',
+    certification: 'triple-platine',
+    constat: '2022-03-10',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BOOBA&titre=NERO%20NEMESIS',
   }, // Booba, Nero Nemesis
   r3e472e7e: {
     certification: 'diamant',
     constat: '2022-07-21',
     src: 'https://snepmusique.com/les-certifications/?interprete=booba',
   }, // Booba, Trône
+  r1fd02a81: {
+    certification: 'triple-platine',
+    constat: '2023-10-26',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DAMSO&titre=BATTERIE%20FAIBLE',
+  }, // Damso, Batterie Faible
+  rb61b58cb: {
+    certification: 'double-diamant',
+    constat: '2024-04-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DAMSO&titre=IPS%C3%89IT%C3%89',
+  }, // Damso, Ipséité
   rc8aea4a2: {
     certification: 'diamant',
     constat: '2023-10-26',
@@ -37,6 +107,61 @@ export const SNEP_ALBUMS = {
     constat: '2023-08-31',
     src: 'https://snepmusique.com/les-certifications/?interprete=damso',
   }, // Damso, QALF
+  rb6307767: {
+    certification: 'or',
+    constat: '2021-07-22',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DINOS&titre=IMANY',
+  }, // Dinos, Imany
+  rda7c7021: {
+    certification: 'platine',
+    constat: '2022-11-17',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DINOS&titre=TACITURNE',
+  }, // Dinos, Taciturne
+  rd3bccafb: {
+    certification: 'platine',
+    constat: '2024-02-29',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DINOS&titre=HIVER%20%C3%80%20PARIS',
+  }, // Dinos, Hiver à Paris
+  rbc51e11f: {
+    certification: 'or',
+    constat: '2025-05-15',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DINOS&titre=KINTSUGI',
+  }, // Dinos, KINTSUGI
+  r5b9adbc5: {
+    certification: 'triple-platine',
+    constat: '2024-11-07',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DJADJA%20%26%20DINAZ&titre=ON%20S%E2%80%99PROMET',
+  }, // Djadja & Dinaz, On s’promet
+  r2fe3a7c4: {
+    certification: 'triple-platine',
+    constat: '2025-04-10',
+    src: "https://snepmusique.com/les-certifications/?interprete=DJADJA%20%26%20DINAZ&titre=DANS%20L'AR%C3%88NE",
+  }, // Djadja & Dinaz, Dans l’arène
+  re8be049e: {
+    certification: 'triple-platine',
+    constat: '2026-10-08',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DJADJA%20%26%20DINAZ&titre=LE%20REVERS%20DE%20LA%20M%C3%89DAILLE',
+  }, // Djadja & Dinaz, Le revers de la médaille
+  r803cd8b6: {
+    certification: 'diamant',
+    constat: '2026-10-22',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DJADJA%20%26%20DINAZ&titre=DR%C3%94LE%20DE%20MENTALIT%C3%89',
+  }, // Djadja & Dinaz, Drôle de mentalité
+  re475009e: {
+    certification: 'triple-platine',
+    constat: '2024-06-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DJADJA%20%26%20DINAZ&titre=SPLEEN',
+  }, // Djadja & Dinaz, Spleen
+  rf242ad7b: {
+    certification: 'double-platine',
+    constat: '2024-10-10',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DJADJA%20%26%20DINAZ&titre=ALPHA',
+  }, // Djadja & Dinaz, ALPHA
+  rabc0288c: {
+    certification: 'platine',
+    constat: '2026-04-09',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DJADJA%20%26%20DINAZ&titre=TERMINAL%207',
+  }, // Djadja & Dinaz, TERMINAL 7
   ra7fcbe99: {
     certification: 'double-or',
     constat: '2000-05-30',
@@ -47,6 +172,76 @@ export const SNEP_ALBUMS = {
     constat: '2001-05-15',
     src: 'https://snepmusique.com/les-certifications/?interprete=fonky+family',
   }, // Fonky Family, Art de rue
+  r02d6ab53: {
+    certification: 'double-platine',
+    constat: '2025-02-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=FREEZE%20CORLEONE&titre=LMF',
+  }, // Freeze Corleone, LMF
+  r92cde637: {
+    certification: 'platine',
+    constat: '2024-05-30',
+    src: 'https://snepmusique.com/les-certifications/?interprete=FREEZE%20CORLEONE&titre=ADC',
+  }, // Freeze Corleone, ADC
+  rb241a515: {
+    certification: 'double-platine',
+    constat: '2024-02-22',
+    src: 'https://snepmusique.com/les-certifications/?interprete=GAZO&titre=DRILL%20FR',
+  }, // Gazo, DRILL FR
+  r93c0058b: {
+    certification: 'diamant',
+    constat: '2025-09-18',
+    src: 'https://snepmusique.com/les-certifications/?interprete=GAZO&titre=KMT',
+  }, // Gazo, KMT
+  r78863586: {
+    certification: 'double-platine',
+    constat: '2026-07-23',
+    src: 'https://snepmusique.com/les-certifications/?interprete=GAZO&titre=APOCALYPSE',
+  }, // Gazo, APOCALYPSE
+  r37f69b20: {
+    certification: 'double-platine',
+    constat: '2023-09-28',
+    src: 'https://snepmusique.com/les-certifications/?interprete=GRADUR&titre=SHEGUEYVARA%202',
+  }, // Gradur, ShegueyVara 2
+  r9130732b: {
+    certification: 'platine',
+    constat: '2021-01-01',
+    src: "https://snepmusique.com/les-certifications/?interprete=GRADUR&titre=L'HOMME%20AU%20BOB",
+  }, // Gradur, L’Homme au bob
+  r0d314138: {
+    certification: 'platine',
+    constat: '2017-10-06',
+    src: "https://snepmusique.com/les-certifications/?interprete=GRADUR&titre=WHERE%20IS%20L'ALBUM%20DE%20GRADUR",
+  }, // Gradur, Where Is l’album de Gradur
+  r1da5ded4: {
+    certification: 'platine',
+    constat: '2020-09-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=GRADUR&titre=ZONE%2059',
+  }, // Gradur, Zone 59
+  r2ee1bf9c: {
+    certification: 'double-platine',
+    constat: '2025-06-19',
+    src: 'https://snepmusique.com/les-certifications/?interprete=HAMZA&titre=1994',
+  }, // Hamza, 1994
+  reec9d469: {
+    certification: 'platine',
+    constat: '2022-05-12',
+    src: 'https://snepmusique.com/les-certifications/?interprete=HAMZA&titre=PARADISE',
+  }, // Hamza, Paradise
+  r612e7c0b: {
+    certification: 'triple-platine',
+    constat: '2025-12-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=HAMZA&titre=SINC%C3%88REMENT',
+  }, // Hamza, Sincèrement
+  r13f27e56: {
+    certification: 'platine',
+    constat: '2025-12-11',
+    src: 'https://snepmusique.com/les-certifications/?interprete=HAMZA&titre=MANIA',
+  }, // Hamza, MANIA
+  r38cae64d: {
+    certification: 'diamant',
+    constat: '2017-06-06',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=MY%20WORLD',
+  }, // Jul, My World
   r3bc752fe: {
     certification: 'diamant',
     constat: '2022-07-07',
@@ -62,11 +257,61 @@ export const SNEP_ALBUMS = {
     constat: '2016-10-31',
     src: 'https://snepmusique.com/les-certifications/?interprete=kaaris',
   }, // Kaaris, Le bruit de mon âme
+  rde288f72: {
+    certification: 'triple-platine',
+    constat: '2026-09-17',
+    src: 'https://snepmusique.com/les-certifications/?interprete=KAARIS&titre=OKOU%20GNAKOURI',
+  }, // Kaaris, Okou Gnakouri
+  re0e4cbdd: {
+    certification: 'double-platine',
+    constat: '2025-04-03',
+    src: 'https://snepmusique.com/les-certifications/?interprete=KAARIS&titre=DOZO',
+  }, // Kaaris, Dozo
+  r1f16039d: {
+    certification: 'platine',
+    constat: '2024-07-11',
+    src: 'https://snepmusique.com/les-certifications/?interprete=KAARIS&titre=OR%20NOIR%20PART%203',
+  }, // Kaaris, Or noir, part 3
+  r642ab471: {
+    certification: 'platine',
+    constat: '2022-11-29',
+    src: 'https://snepmusique.com/les-certifications/?interprete=KAARIS&titre=2.7.0',
+  }, // Kaaris, 2.7.0
+  r46cf3653: {
+    certification: 'double-platine',
+    constat: '2026-12-18',
+    src: 'https://snepmusique.com/les-certifications/?interprete=KOBA%20LAD&titre=VII',
+  }, // Koba LaD, VII
+  r29e6caba: {
+    certification: 'triple-platine',
+    constat: '2026-07-09',
+    src: "https://snepmusique.com/les-certifications/?interprete=KOBA%20LAD&titre=L'AFFRANCHI",
+  }, // Koba LaD, L’Affranchi
+  r56865d36: {
+    certification: 'platine',
+    constat: '2022-08-11',
+    src: 'https://snepmusique.com/les-certifications/?interprete=KOBA%20LAD&titre=D%C3%89TAIL',
+  }, // Koba LaD, Détail
+  rf596f07f: {
+    certification: 'platine',
+    constat: '2025-05-01',
+    src: 'https://snepmusique.com/les-certifications/?interprete=LA%20FOUINE&titre=ALLER%20RETOUR',
+  }, // La Fouine, Aller retour
+  rf0808a8a: {
+    certification: 'or',
+    constat: '2026-09-10',
+    src: 'https://snepmusique.com/les-certifications/?interprete=LA%20FOUINE&titre=CAPITALE%20DU%20CRIME%20RADIO',
+  }, // La Fouine, CAPITALE DU CRIME RADIO
   rbbc296e7: {
     certification: 'double-platine',
     constat: '2022-03-11',
     src: 'https://snepmusique.com/les-certifications/?interprete=lacrim',
   }, // Lacrim, Corleone
+  rcfbdb627: {
+    certification: 'platine',
+    constat: '2016-11-30',
+    src: 'https://snepmusique.com/les-certifications/?interprete=LACRIM&titre=R.I.P.R.O.%20Volume%201',
+  }, // Lacrim, R.I.P.R.O, Volume 1
   r8f6cf2c2: {
     certification: 'triple-platine',
     constat: '2020-02-07',
@@ -77,11 +322,61 @@ export const SNEP_ALBUMS = {
     constat: '2023-11-09',
     src: 'https://snepmusique.com/les-certifications/?interprete=lacrim',
   }, // Lacrim, Lacrim
+  r1d23a921: {
+    certification: 'or',
+    constat: '2001-07-03',
+    src: 'https://snepmusique.com/les-certifications/?interprete=LUNATIC&titre=MAUVAIS%20%3FIL',
+  }, // Lunatic, Mauvais Œil
+  r3c0032a0: {
+    certification: 'or',
+    constat: '2020-10-09',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MAES&titre=R%C3%89ELLE%20VIE%202.0',
+  }, // Maes, Réelle vie 2.0
+  rbbf820c7: {
+    certification: 'triple-platine',
+    constat: '2025-10-02',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MAES&titre=PURE',
+  }, // Maes, Pure
+  r763d3499: {
+    certification: 'diamant',
+    constat: '2025-05-01',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MAES&titre=LES%20DERNIERS%20SALOPARDS',
+  }, // Maes, Les Derniers Salopards
+  r02a61c35: {
+    certification: 'double-platine',
+    constat: '2026-09-17',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MAES&titre=R%C3%89ELLE%20VIE%203.0',
+  }, // Maes, Réelle vie 3.0
+  r25ef00f5: {
+    certification: 'platine',
+    constat: '2023-12-07',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MAES&titre=OMERTA',
+  }, // Maes, Omerta
+  rb3bf2bb1: {
+    certification: 'double-platine',
+    constat: '2026-09-03',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MAES&titre=LA%20VIE%20CONTINUE',
+  }, // Maes, La Vie Continue
   rb199910b: {
     certification: 'double-or',
     constat: '1994-08-17',
     src: 'https://snepmusique.com/les-certifications/?interprete=mc+solaar',
   }, // MC Solaar, Prose Combat
+  r6d0e42c6: {
+    certification: 'or',
+    constat: '2024-02-01',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MISTER%20YOU&titre=LE%20GRAND%20MECHANT%20YOU',
+  }, // Mister You, Le grand méchant You
+  r9e4405a9: {
+    certification: 'or',
+    constat: '2025-09-25',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MISTER%20YOU&titre=HASTA%20LA%20MUERTE',
+  }, // Mister You, Hasta la muerte
+  re400d98d: {
+    certification: 'or',
+    constat: '2023-11-23',
+    src: 'https://snepmusique.com/les-certifications/?interprete=MISTER%20YOU&titre=HLM2',
+  }, // Mister You, HLM2
   r3448c75c: {
     certification: 'double-diamant',
     constat: '2024-05-09',
@@ -97,6 +392,11 @@ export const SNEP_ALBUMS = {
     constat: '2022-03-17',
     src: 'https://snepmusique.com/les-certifications/?interprete=ninho',
   }, // Ninho, Comme prévu
+  rbfccab71: {
+    certification: 'diamant',
+    constat: '2025-07-17',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NINHO&titre=M.I.L.S.%202.0',
+  }, // Ninho, M.I.L.S 2.0
   re512bd2f: {
     certification: 'double-diamant',
     constat: '2024-12-19',
@@ -107,11 +407,116 @@ export const SNEP_ALBUMS = {
     constat: '2023-08-24',
     src: 'https://snepmusique.com/les-certifications/?interprete=ninho',
   }, // Ninho, Jefe
-  r393bb42a: {
+  rbb3b92fc: {
+    certification: 'triple-platine',
+    constat: '2025-09-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NINHO&titre=NI',
+  }, // Ninho, NI
+  r384016fa: {
+    certification: 'platine',
+    constat: '2023-05-11',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NIRO&titre=OX7',
+  }, // Niro, OX7
+  rbd1aaadf: {
+    certification: 'or',
+    constat: '2025-11-06',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NIRO&titre=M8RE',
+  }, // Niro, M8RE
+  r84f03811: {
+    certification: 'or',
+    constat: '2025-04-10',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NIRO&titre=MENS%20REA',
+  }, // Niro, Mens Rea
+  re8887f06: {
+    certification: 'platine',
+    constat: '2026-10-22',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NIRO&titre=STUP%C3%89FIANT',
+  }, // Niro, Stupéfiant
+  r1ea9607b: {
+    certification: 'platine',
+    constat: '2022-10-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NIRO&titre=SALE%20M%C3%94ME',
+  }, // Niro, Sale môme
+  r9414a981: {
+    certification: 'platine',
+    constat: '2026-11-06',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NIRO&titre=TAULIER',
+  }, // Niro, Taulier
+  r2ea9d53f: {
+    certification: 'platine',
+    constat: '2017-10-13',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NISKA&titre=ZIFUKORO',
+  }, // Niska, Zifukoro
+  r84162092: {
     certification: 'diamant',
-    constat: '2018-06-22',
-    src: 'https://web.archive.org/web/20210409210405/https://snepmusique.com/les-certifications/?interprete=orelsan',
+    constat: '2018-09-14',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NISKA&titre=COMMANDO',
+  }, // Niska, Commando
+  r3aea4251: {
+    certification: 'triple-platine',
+    constat: '2021-09-16',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NISKA&titre=MR%20SAL',
+  }, // Niska, Mr Sal
+  r199d4bf2: {
+    certification: 'triple-platine',
+    constat: '2024-07-25',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NISKA&titre=LE%20MONDE%20EST%20M%C3%89CHANT',
+  }, // Niska, Le monde est méchant
+  r5546f504: {
+    certification: 'double-platine',
+    constat: '2026-01-01',
+    src: "https://snepmusique.com/les-certifications/?interprete=ORELSAN&titre=PERDU%20D'AVANCE",
+  }, // Orelsan, Perdu d’avance
+  r8324a2f1: {
+    certification: 'triple-platine',
+    constat: '2022-04-07',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ORELSAN&titre=LE%20CHANT%20DES%20SIRENES',
+  }, // Orelsan, Le Chant des sirènes
+  r393bb42a: {
+    certification: 'double-diamant',
+    constat: '2023-01-12',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ORELSAN&titre=LA%20F%C3%8ATE%20EST%20FINIE',
   }, // Orelsan, La fête est finie
+  r8ffdc8ed: {
+    certification: 'double-diamant',
+    constat: '2026-02-05',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ORELSAN&titre=CIVILISATION',
+  }, // Orelsan, Civilisation
+  rac23e602: {
+    certification: 'platine',
+    constat: '2024-07-25',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=PLATINUM',
+  }, // PLK, Platinum
+  rf5d8d65e: {
+    certification: 'triple-platine',
+    constat: '2024-12-26',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=POLAK',
+  }, // PLK, Polak
+  r370f9acc: {
+    certification: 'triple-platine',
+    constat: '2026-04-23',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=MENTAL',
+  }, // PLK, Mental
+  r87f0287a: {
+    certification: 'diamant',
+    constat: '2024-05-23',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=ENNA',
+  }, // PLK, Enna
+  r75f958c2: {
+    certification: 'triple-platine',
+    constat: '2025-06-26',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=CHAMBRE%20140',
+  }, // PLK, Chambre 140
+  r145052b5: {
+    certification: 'triple-platine',
+    constat: '2026-11-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=GRAND%20GAR%C3%87ON',
+  }, // PLK, Grand Garçon
+  r2e1cc0aa: {
+    certification: 'double-platine',
+    constat: '2025-02-28',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PNL&titre=QUE%20LA%20FAMILLE',
+  }, // PNL, Que la famille
   rfb0e1291: {
     certification: 'diamant',
     constat: '2022-05-19',
@@ -142,16 +547,66 @@ export const SNEP_ALBUMS = {
     constat: '2025-08-31',
     src: 'https://snepmusique.com/les-certifications/?interprete=sch',
   }, // SCH, A7
+  r9bffed76: {
+    certification: 'triple-platine',
+    constat: '2025-05-15',
+    src: 'https://snepmusique.com/les-certifications/?interprete=SCH&titre=JVLIVS',
+  }, // SCH, JVLIVS
   r15d92bb8: {
     certification: 'diamant',
     constat: '2025-10-09',
     src: 'https://snepmusique.com/les-certifications/?interprete=sch',
   }, // SCH, JVLIVS II
+  r4fab497a: {
+    certification: 'triple-platine',
+    constat: '2025-03-06',
+    src: 'https://snepmusique.com/les-certifications/?interprete=SDM&titre=OCHO',
+  }, // SDM, OCHO
+  r4d78135b: {
+    certification: 'triple-platine',
+    constat: '2025-03-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=SDM&titre=LIENS%20DU%20100',
+  }, // SDM, Liens du 100
+  r901888b7: {
+    certification: 'triple-platine',
+    constat: '2025-11-20',
+    src: 'https://snepmusique.com/les-certifications/?interprete=SDM&titre=A%20LA%20VIE%20A%20LA%20MORT',
+  }, // SDM, A LA VIE A LA MORT
+  r019254fa: {
+    certification: 'or',
+    constat: '1991-06-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NTM&titre=AUTHENTIK',
+  }, // Suprême NTM, Authentik
+  rb449b65e: {
+    certification: 'or',
+    constat: '1997-05-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NTM&titre=1993%20J%3Fappuie%20sur%20la%20gachette',
+  }, // Suprême NTM, 1993… J’appuie sur la gâchette
   r3a99d115: {
     certification: 'platine',
     constat: '1997-05-27',
     src: 'https://snepmusique.com/les-certifications/?interprete=ntm',
   }, // Suprême NTM, Paris sous les bombes
+  rf7c8f02f: {
+    certification: 'diamant',
+    constat: '2025-09-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=TIAKOLA&titre=M%C3%89LO',
+  }, // Tiakola, Mélo
+  refb1a852: {
+    certification: 'triple-platine',
+    constat: '2026-01-08',
+    src: 'https://snepmusique.com/les-certifications/?interprete=TIAKOLA&titre=BDLM%20VOL.1',
+  }, // Tiakola, BDLM VOL. 1
+  r2b2ef1ea: {
+    certification: 'platine',
+    constat: '2026-12-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=TIAKOLA&titre=WPOINTM',
+  }, // Tiakola, WpointM
+  rde60a756: {
+    certification: 'or',
+    constat: '2025-07-24',
+    src: 'https://snepmusique.com/les-certifications/?interprete=TK&titre=PAS%20OUEHDA',
+  }, // TK, Pas ouehda
   r95939f17: {
     certification: 'double-platine',
     constat: '2020-07-31',
@@ -162,4 +617,19 @@ export const SNEP_ALBUMS = {
     constat: '2023-01-05',
     src: 'https://snepmusique.com/les-certifications/?interprete=vald',
   }, // Vald, XEU
+  rac0f7656: {
+    certification: 'double-platine',
+    constat: '2025-02-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=TELEGRAM',
+  }, // WeRenoi, Telegram
+  r0833b640: {
+    certification: 'diamant',
+    constat: '2026-05-21',
+    src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=CARR%C3%89',
+  }, // WeRenoi, Carré
+  r5551d56d: {
+    certification: 'triple-platine',
+    constat: '2026-03-19',
+    src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=DIAMANT%20NOIR',
+  }, // WeRenoi, Diamant Noir
 };
