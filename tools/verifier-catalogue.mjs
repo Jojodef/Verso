@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /* Contrôle la structure du catalogue (hors ligne, instantané) : npm run verifier
    À lancer après chaque import. Code de sortie 1 s'il y a une erreur ; les « à compléter » ne bloquent pas. */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { AL, O, P, S } from '../src/data/index.js';
 import { PHOTOS } from '../src/data/photos.js';
+import { PHOTOS_MAISON } from '../src/data/photos-maison.js';
 import { EXTRAITS } from '../src/data/extraits.js';
 import { MEDIAS } from '../src/data/medias.js';
 import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
@@ -128,6 +129,15 @@ for (const c of new Set(cles.filter((c, i) => !c || cles.indexOf(c) !== i)))
   err(c || '?', 'événement en double ou sans clé (sync-auto.js)');
 
 const artistesReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [a.reel.artiste] : [])));
+// photos fournies à la main : un artiste du catalogue, et le fichier doit être là
+for (const [id, p] of Object.entries(PHOTOS_MAISON)) {
+  if (!slugsReels.has(id)) err('photos-maison', `${id} n'est pas un artiste du catalogue`);
+  if (
+    !/^\/artistes\/[a-z0-9-]+\.(webp|png|jpg)$/.test(p.img) ||
+    !existsSync(new URL(`../public${p.img}`, import.meta.url))
+  )
+    err('photos-maison', `${id} : fichier absent ou mal nommé (${p.img})`);
+}
 for (const [id, p] of Object.entries(PHOTOS)) {
   if (!artistesReels.has(id)) err(id, 'photo d’un artiste inconnu (photos.js)');
   if (!/^https:\/\/[a-z]+\.wikimedia\.org\//.test(p.img) || !/^https:\/\/commons\.wikimedia\.org\//.test(p.page))

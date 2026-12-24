@@ -1,6 +1,7 @@
 /* Page d'un artiste : présentation, albums et singles, frise horizontale de ses projets, chiffres et thèmes, meilleures punchlines.
    Infos : seulement MusicBrainz / Wikipedia et la frise sourcée ; punchlines : celles des membres. */
 import { AL } from '../data/index.js';
+import { PHOTOS_MAISON } from '../data/photos-maison.js';
 import { fk, note } from '../lib/format.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
@@ -25,6 +26,24 @@ function Stack({ albums }) {
         </div>
       ))}
     </div>
+  );
+}
+
+/** Photo fournie pour l'artiste : portrait 4:5, calé en haut pour ne jamais couper la tête. */
+function Portrait({ photo, nom }) {
+  return (
+    <figure className="ar-photo">
+      <div className="ar-photo-c">
+        <img
+          className="h-full w-full object-cover object-top"
+          src={photo.img}
+          alt={'Portrait de ' + nom}
+          width="662"
+          height="828"
+        />
+      </div>
+      {photo.credit ? <figcaption className="mut mt-2 text-center text-xs">{photo.credit}</figcaption> : null}
+    </figure>
   );
 }
 
@@ -96,7 +115,11 @@ export default function Artist() {
       </nav>
 
       <section className="ar-hero">
-        <Stack albums={albums} />
+        {Object.hasOwn(PHOTOS_MAISON, st.ar) ? (
+          <Portrait photo={PHOTOS_MAISON[st.ar]} nom={nom} />
+        ) : (
+          <Stack albums={albums} />
+        )}
         <div className="min-w-0 flex-1" style={{ minWidth: 'min(100%,18rem)' }}>
           <p className="mut meta text-sm">
             Artiste{lieu ? ` · ${lieu}` : ''} · {fin ? `actif de ${debut} à ${fin}` : `actif depuis ${debut}`}

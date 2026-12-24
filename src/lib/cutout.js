@@ -153,7 +153,7 @@ export function useArtistCut(cutter, photo, on) {
                 key: url + ':cut',
                 cut: true,
                 page: photo.page,
-                credit: photo.credit.replace('recadrée', 'détourée'),
+                credit: photo.credit?.replace('recadrée', 'détourée'),
               },
             }
           : { ...NO_CUT, step: 'empty' }

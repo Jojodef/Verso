@@ -59,6 +59,27 @@
   transform: rotate(-11deg);
 }
 
+/* photo fournie (data/photos-maison.js) : portrait détouré sur une lueur ambre, centré sur petit écran */
+.ar-photo {
+  flex: none;
+  width: 12.5rem;
+}
+.ar-photo-c {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(75% 60% at 50% 32%, color-mix(in srgb, var(--or) 34%, transparent), transparent 72%), var(--pn);
+  box-shadow: 0 14px 28px var(--shadow);
+}
+@media (max-width: 639px) {
+  .ar-photo {
+    width: min(15rem, 70vw);
+    margin-inline: auto;
+  }
+}
+
 /* chiffres */
 .ar-stats {
   display: grid;

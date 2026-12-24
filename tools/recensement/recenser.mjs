@@ -8,7 +8,8 @@
  *   npm run recenser -- --max-albums 4        # 8 albums par artiste par défaut
  *   npm run recenser -- --refresh             # ignore le cache et réinterroge les API
  *
- * artistes.json : { nom, mbid (conseillé : évite les homonymes), albums: [titres choisis] }.
+ * artistes.json : { nom, mbid (conseillé : évite les homonymes), albums: [titres choisis],
+ *   bio: { texte, source, licence } (facultatif : bio écrite à la main d'après une source, elle passe devant la bio lue) }.
  * Un album peut s'écrire { titre, date } : date de sortie vérifiée, quand celle de MusicBrainz est fausse ; ou
  * { titre, edition } : identifiant MusicBrainz de l'édition à prendre quand la plus ancienne a des titres
  * bonus ou pas de durées. Sans `albums`, on prend les plus
@@ -306,10 +307,12 @@ async function recenser(entree) {
       .slice(0, 5)
       .map(g => g.name),
     // la bio est un plus : un refus de Wikipédia (limite de débit) ne fait pas perdre l'artiste, relancer la reprend
-    bio: await resume(a.relations).catch(e => {
-      console.log(`  ! bio non lue (${e.message}) : relance plus tard pour la reprendre`);
-      return null;
-    }),
+    bio: entree.bio
+      ? { texte: entree.bio.texte, langue: 'fr', source: entree.bio.source, licence: entree.bio.licence }
+      : await resume(a.relations).catch(e => {
+          console.log(`  ! bio non lue (${e.message}) : relance plus tard pour la reprendre`);
+          return null;
+        }),
     albums,
     albums_au_total: tous.length,
     ...(manquants.length ? { albums_introuvables: manquants } : {}),

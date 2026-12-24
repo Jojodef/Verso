@@ -10,7 +10,12 @@
   "genres": [
     "hip hop"
   ],
-  "bio": null,
+  "bio": {
+    "texte": "Jolagreen23, de son vrai nom Jorghen Monteiro-Mbombo, est un rappeur français né le 23 mars 2001 à Bois-Colombes (Hauts-de-Seine). Il se met à la musique début 2021, pendant le confinement, et signe chez Blue Sky en janvier 2023. Après les EP 23 et 888823, il sort son premier album, Recherche&Destruction, en décembre 2023, puis +99XP en 2024.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Jolagreen23",
+    "licence": "texte résumé, CC BY-SA 4.0"
+  },
   "albums": [
     {
       "titre": "23",
