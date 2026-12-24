@@ -9,6 +9,8 @@
   /* palette */
   --bg-primary: #181918;
   --bg-card: #222422;
+  --bg-warm: #211e1a; /* accueil : haut du dégradé, anthracite chaud */
+  --bg-deep: #121312; /* accueil : bas du dégradé, charbon profond */
   --border-subtle: #2f322e;
   --text-primary: #e6e1d6;
   --text-secondary: #9a968c;

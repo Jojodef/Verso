@@ -7,6 +7,11 @@
   --gl-blur: blur(14px) saturate(1.2);
   --gl-bg: rgba(34, 36, 34, 0.55);
   --gl-bd: rgba(244, 241, 234, 0.1); /* liseré ivoire */
+  --gl-edge: rgba(255, 255, 255, 0.09); /* accueil : bordure fine des surfaces */
+  --gl-search: rgba(48, 44, 39, 0.46);
+  --gl-card-top: rgba(255, 255, 255, 0.048);
+  --gl-card-bottom: rgba(255, 255, 255, 0.018);
+  --gl-ph: #b5b0a5; /* texte d'exemple : plus clair que --mut, lisible sur la lueur */
 }
 
 /* 1. en-tête sticky */
@@ -24,8 +29,11 @@
   box-shadow:
     inset 0 1px 0 rgba(244, 241, 234, 0.18),
     0 14px 26px -18px var(--shadow);
-  border: 1px solid var(--gl-bd);
-  background: var(--gl-bg);
+  border: 1px solid var(--gl-edge);
+  background: var(--gl-search);
+}
+.hq input::placeholder {
+  color: var(--gl-ph);
 }
 .hq input:focus {
   border-color: var(--or);
@@ -37,9 +45,8 @@
   background: var(--gl-bg);
   -webkit-backdrop-filter: var(--gl-blur);
   backdrop-filter: var(--gl-blur);
-  border: 1px solid color-mix(in srgb, var(--tx) 20%, transparent);
+  border: 1px solid var(--gl-edge);
   box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.16);
-  border-color: var(--gl-bd);
 }
 .chip.big.on {
   background: var(--tx);
@@ -111,17 +118,47 @@
   box-shadow: -14px 0 34px -20px #000;
 }
 
+/* 6. accueil : chaque carte d'album ou de son est posée sur une plaque de verre fumé, disque compris */
+body[data-v='home'] .row > .tl {
+  --cw: clamp(10rem, 42vw, 12.5rem); /* largeur de la pochette, comme .tl */
+  --peek: 0.12; /* part du disque qui dépasse de la pochette */
+  width: calc(var(--cw) * (1 + var(--peek)) + 1.2rem);
+  margin-right: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--gl-edge);
+  border-radius: 14px;
+  background: linear-gradient(var(--gl-card-top), var(--gl-card-bottom));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 28px -22px var(--shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+body[data-v='home'] .row > .tl.has-disc {
+  --peek: 0.3;
+}
+body[data-v='home'] .row > .tl > .tlc {
+  width: var(--cw);
+}
+body[data-v='home'] #une,
+body[data-v='home'] #sons {
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .hd,
   .hq input,
   .chip.big,
+  body[data-v='home'] .row > .tl,
   .lpn {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   .hd,
   .hq input,
-  .chip.big {
+  .chip.big,
+  body[data-v='home'] .row > .tl {
     background: var(--pn);
   }
   .lpn {

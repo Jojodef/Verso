@@ -69,6 +69,7 @@ On n’ajoute pas de visage d’artiste, avec deux exceptions assumées par l’
 
 - Fond charbon `#181918`, cartes `#222422`, traits `#2F322E`, texte `#E6E1D6`, secondaire `#9A968C`, mousse `#262C27`.
 - Ambre `#C47A44` (petit texte `#D99560`) pour l’accent et les vinyles ; brique `#B2563F` (petit texte `#DA8570`) pour badges et états. Feutres en transparence sur le charbon.
+- Accueil seulement : fond en dégradé (`--bg-warm` en haut, `--bg-deep` en bas) avec une lumière ambre diffuse ; recherche, filtres et cartes d’album et de son en verre fumé à bordure fine (`glass.css`). La barre de défilement de « Albums à la une » n’est pas dessinée (avec des centaines d’albums, son curseur devient un point).
 - Un seul accent, l’ambre. Notes sur 5 en vinyles (symbole `#vn`), jamais d’étoiles. Favoris et statuts en tampons ou étiquettes de disquaire.
 - Grain argentique 35 mm : `#grain`, calque fixe à 5 % d’opacité. C’est une tuile PNG répétée (`src/assets/grain-film.png`) : pas de `<feTurbulence>`, `filter` ni `mix-blend-mode` ici.
 - Mobile (640 px et moins) : fiches compactes, à la fin de `detail.css` (pochette de 92 px à côté du titre, note sur une ligne, compteurs en colonnes égales, lecteur avec le titre sur toute la largeur).

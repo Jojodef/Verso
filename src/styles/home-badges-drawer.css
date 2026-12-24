@@ -129,6 +129,16 @@ body[data-v='home'].hs .srchw {
   }
 }
 
+/* accueil : fond en dégradé (anthracite chaud en haut, charbon profond en bas) et lumière ambre diffuse */
+body[data-v='home'] {
+  background:
+    radial-gradient(95% 34rem at 82% 11rem, color-mix(in srgb, var(--or) 9%, transparent), transparent 100%) no-repeat,
+    linear-gradient(var(--bg-warm), var(--paper) 45%, var(--bg-deep)) no-repeat var(--paper);
+}
+body[data-v='home']::before {
+  background: var(--bg-warm);
+}
+
 /* accueil : héros */
 .hero2 {
   z-index: 10; /* la liste de recherche passe devant les pochettes des rangées, sous l'en-tête (50) */
@@ -202,7 +212,12 @@ body[data-v='home'].hs .srchw {
 #une {
   scrollbar-color: transparent transparent;
 }
-@media (hover: none) {
+#une::-webkit-scrollbar-thumb,
+#une::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* « max-width » : certains téléphones se déclarent capables de survol */
+@media (hover: none), (max-width: 639px) {
   #une {
     scrollbar-width: none;
   }
