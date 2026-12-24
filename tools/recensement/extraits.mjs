@@ -9,7 +9,9 @@
  *   3. recherche Deezer, mêmes règles que l'app ; 4. recherche, titre écrit autrement, même artiste, même durée : listé.
  * extraits-corriges.json (à la main) passe avant tout : même morceau, mais durée fausse dans MusicBrainz, autre montage ou titre trop
  * différent ; l'artiste et la présence d'un extrait y sont quand même contrôlés.
- * Sinon il est signalé : l'app essaiera encore Apple Music. Aucune correspondance devinée. */
+ * Sinon il est signalé : l'app essaiera encore Apple Music. Aucune correspondance devinée.
+ * `--nouveaux` (utilisé par l'import) : seulement les albums dont aucun son n'a encore d'identifiant ; les autres ne bougent pas.
+ * Deezer répond selon le pays de la machine : une passe complète hors de France peut changer ou perdre des identifiants. */
 import { readFile, writeFile } from 'node:fs/promises';
 import { AL, S } from '../../src/data/index.js';
 import { bare, closeEnough, credited, key, secs, spoken } from '../../src/lib/match.js';
@@ -19,6 +21,8 @@ const ICI = new URL('.', import.meta.url);
 const cfg = JSON.parse(await readFile(new URL('../../scripts/sync-frise.config.json', ICI), 'utf8')).artistes;
 
 const corriges = JSON.parse(await readFile(new URL('extraits-corriges.json', ICI), 'utf8'));
+const NOUVEAUX = process.argv.includes('--nouveaux');
+const deja = NOUVEAUX ? (await import('../../src/data/extraits.js')).EXTRAITS : {};
 
 // 8 demandes par seconde au plus (Deezer en accepte 50 en 5 s)
 let prochain = 0;
@@ -81,14 +85,19 @@ const ressemble = (s, x) => {
 const strict = (s, x) => bare(x.title) === bare(s.t) && closeEnough(secs(s.d), x.duration * 1000);
 const parDuree = s => (a, b) => Math.abs(a.duration - secs(s.d)) - Math.abs(b.duration - secs(s.d));
 
-const albums = Object.entries(AL).filter(([, a]) => a.reel);
+const reels = Object.entries(AL).filter(([, a]) => a.reel);
+const albums = reels.filter(([, a]) => !NOUVEAUX || a.tr.every(id => /^d/.test(id) || !deja[id]));
+if (NOUVEAUX && !albums.length) {
+  console.log('Aucun nouvel album : extraits et rapport inchangés.');
+  process.exit(0);
+}
 const discographies = {};
 for (const ar of new Set(albums.map(([, a]) => slug(a.ar)))) {
   if (cfg[ar]?.deezer) discographies[ar] = await liste(`artist/${cfg[ar].deezer}/albums`);
   else console.warn(`! ${ar} : pas d'identifiant Deezer dans sync-frise.config.json`);
 }
 
-const extraits = {},
+const extraits = { ...deja },
   adaptes = [],
   main = [],
   sans = [];
@@ -153,7 +162,7 @@ await Promise.all(
   })
 );
 
-const total = albums.reduce((n, [, a]) => n + a.tr.filter(t => !/^d/.test(t)).length, 0);
+const total = reels.reduce((n, [, a]) => n + a.tr.filter(t => !/^d/.test(t)).length, 0);
 const ordre = Object.fromEntries(
   Object.keys(S)
     .filter(id => extraits[id])
@@ -176,12 +185,12 @@ const lignes = l =>
         `- ${a.ar} · ${a.t} · « ${s.t} » (${s.d}) → « ${x.title} » (${Math.floor(x.duration / 60)}:${String(x.duration % 60).padStart(2, '0')}) https://www.deezer.com/track/${x.id}`
     )
     .join('\n');
-await writeFile(
-  new URL('extraits-rapport.md', ICI),
-  `# Extraits Deezer : rapport (généré)
-
-${Object.keys(ordre).length} sons sur ${total} ont un extrait Deezer vérifié.
-
+// passe partielle : le rapport complet reste, les derniers albums traités s'ajoutent à la fin
+const RAPPORT = new URL('extraits-rapport.md', ICI);
+const SUITE = '\n## Derniers albums importés';
+const avant = NOUVEAUX ? (await readFile(RAPPORT, 'utf8')).split(SUITE)[0] : '';
+const neufs = albums.reduce((n, [, a]) => n + a.tr.filter(id => extraits[id]).length, 0);
+const detail = `
 ## Sans extrait Deezer (${sans.length})
 
 L'app essaie encore Apple Music à la lecture.
@@ -195,7 +204,12 @@ ${lignes(adaptes)}
 ## Corrigés à la main (${main.length}, extraits-corriges.json)
 
 ${lignes(main)}
-`
+`;
+await writeFile(
+  RAPPORT,
+  NOUVEAUX
+    ? `${avant}${SUITE}\n\n${albums.length} album(s), ${neufs} son(s) avec extrait.\n${detail.replace(/^## /gm, '### ')}`
+    : `# Extraits Deezer : rapport (généré)\n\n${Object.keys(ordre).length} sons sur ${total} ont un extrait Deezer vérifié.\n${detail}`
 );
 console.log(
   `${Object.keys(ordre).length}/${total} sons avec un extrait Deezer · ${adaptes.length} au titre écrit autrement · ${main.length} corrigés à la main · ${sans.length} sans extrait`

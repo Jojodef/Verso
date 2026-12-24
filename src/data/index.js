@@ -3,6 +3,8 @@
 import { ALR, SR } from './recense.js';
 import { MEDIAS } from './medias.js';
 import { SNEP } from './certifications.js';
+import { SNEP_ALBUMS } from './certifications-albums.js';
+import { CERTIFS } from '../lib/certif.js';
 import { FRISE as FRISE_MAIN, SORTIES as SORTIES_MAIN } from './frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from './sync-auto.js';
 
@@ -22,11 +24,13 @@ Object.entries(MEDIAS).forEach(([id, m]) => {
   if (m.audioQuery) S[id].audioQuery = m.audioQuery; // orthographe Deezer ou iTunes d'un titre (voir medias.js et lib/preview.js)
 });
 
-/* Certifications SNEP des vrais albums et sons (voir certifications.js) : ajoutées ici pour survivre à une régénération
-   de recense.js. Une valeur inconnue est ignorée à l'affichage (lib/certif.js). */
-Object.entries({ ...SNEP, ...CERTIFS_AUTO }).forEach(([id, c]) => {
+/* Certifications SNEP des vrais albums et sons : ajoutées ici pour survivre à une régénération de recense.js. Trois sources
+   (saisie à la main, albums, synchronisation hebdomadaire), le plus haut niveau gagne. Une valeur inconnue est ignorée à
+   l'affichage (lib/certif.js). */
+const RANGS = Object.keys(CERTIFS);
+[SNEP, SNEP_ALBUMS, CERTIFS_AUTO].flatMap(Object.entries).forEach(([id, c]) => {
   const o = AL[id] || S[id];
-  if (o) o.certification = c.certification;
+  if (o && !(RANGS.indexOf(o.certification) > RANGS.indexOf(c.certification))) o.certification = c.certification;
 });
 
 export { ARTISTES } from './recense.js';

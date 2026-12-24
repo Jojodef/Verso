@@ -26,7 +26,7 @@ import { PALETTE, hash, pochette } from '../tools/recensement/pochette.mjs';
 const RACINE = new URL('..', import.meta.url);
 const CIBLE = new URL('src/data/sync-auto.js', RACINE);
 const SUGGERES = new URL('scripts/artistes-suggeres.json', RACINE);
-const SNEP_URL = 'https://snepmusique.com/les-certifications/';
+export const SNEP_URL = 'https://snepmusique.com/les-certifications/';
 const CLIENT = { 'User-Agent': 'sync-frise/1.0 (script hebdomadaire, une page par artiste)' };
 const PAUSE = { deezer: 150, snep: 2500 }; // ms entre deux requêtes
 const GENRE_RAP = 116; // « Rap/Hip Hop » sur Deezer
@@ -248,12 +248,12 @@ export const tableauArtistes = l => {
 /* ---------- réseau ---------- */
 
 const attendre = ms => new Promise(r => setTimeout(r, ms));
-async function lire(url, pause) {
+export async function lire(url, pause, client = CLIENT) {
   let erreur;
   for (let essai = 0; essai < 3; essai++) {
     await attendre(pause * (1 + essai * 4));
     try {
-      const r = await fetch(url, { headers: CLIENT, signal: AbortSignal.timeout(20000) });
+      const r = await fetch(url, { headers: client, signal: AbortSignal.timeout(20000) });
       if (r.ok) return await r.text();
       erreur = new Error(`réponse ${r.status}`);
       if (r.status < 500 && r.status !== 429) break; // refusé ou introuvable : insister ne sert à rien

@@ -1,0 +1,63 @@
+# À la main (onglet Actions → « Importer et certifier » → Run workflow) : importe des artistes, ou relit toutes les
+# certifications SNEP. Le résultat arrive en pull request à relire, jamais directement sur main.
+# À régler une fois sur GitHub : Settings → Actions → General → « Allow GitHub Actions to create and approve pull requests ».
+name: Importer et certifier
+
+on:
+  workflow_dispatch:
+    inputs:
+      artistes:
+        description: 'Artistes à importer, séparés par des virgules (vide : relire les certifications de tout le catalogue)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: importer
+
+jobs:
+  importer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run test:sync
+
+      - name: Importer et certifier
+        env:
+          ARTISTES: ${{ inputs.artistes }} # par variable, jamais collé dans la commande
+        run: npm run importer -- --rapport "$RUNNER_TEMP/rapport.md"
+
+      - run: npm run verifier
+      - run: npm run build
+
+      - name: Ouvrir la pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+          BRANCHE: import/${{ github.run_id }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo 'Rien de nouveau : pas de pull request.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCHE"
+          git add src/data tools/recensement scripts/sync-frise.config.json
+          git commit -m "Catalogue : import et certifications du $(date +%d/%m/%Y)"
+          git push origin "$BRANCHE"
+          gh pr create --base "$BASE" --head "$BRANCHE" --title 'Catalogue : import et certifications SNEP' \
+            --body-file "$RUNNER_TEMP/rapport.md" \
+            || { echo "::error::Branche $BRANCHE envoyée, mais GitHub refuse la pull request : autorise-la dans Settings → Actions → General."; exit 1; }

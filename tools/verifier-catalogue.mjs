@@ -10,7 +10,9 @@ import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from '../src/data/sync-auto.js';
 import { slug } from '../src/lib/slug.js';
 import { SNEP } from '../src/data/certifications.js';
+import { SNEP_ALBUMS } from '../src/data/certifications-albums.js';
 import { CERTIFS, certOf } from '../src/lib/certif.js';
+import { estSourceSnep } from './recensement/certifications.mjs';
 import { mediaOf } from '../src/lib/media.js';
 
 const erreurs = [],
@@ -56,6 +58,12 @@ for (const [id, c] of [...Object.entries(SNEP), ...Object.entries(CERTIFS_AUTO)]
   if (!AL[id] && !S[id]) err(id, 'certification d’un identifiant inconnu (certifications.js)');
   if (!Object.hasOwn(CERTIFS, c.certification)) err(id, `certification inconnue (${c.certification})`);
 }
+for (const [id, c] of Object.entries(SNEP_ALBUMS)) {
+  if (!AL[id]) err(id, 'certification d’un album inconnu (certifications-albums.js)');
+  if (!certOf(c.certification)) err(id, `certification inconnue (${c.certification})`);
+  if (!/^\d{4}(-\d{2}){0,2}$/.test(c.constat || '')) err(id, `date de constat invalide (${c.constat})`);
+  if (!estSourceSnep(c.src)) err(id, 'certification sans source SNEP (certifications-albums.js)');
+}
 for (const [id, n] of Object.entries(EXTRAITS)) {
   if (!S[id]) err(id, 'identifiant Deezer d’un son inconnu (extraits.js) : relance npm run recenser:extraits');
   if (!Number.isInteger(n) || n <= 0) err(id, `identifiant Deezer invalide (${n})`);
@@ -97,8 +105,9 @@ for (const [id, liste, auto] of [
     if ((e.k === 'certif') !== Boolean(certOf(e.certification))) err(ou, `certification invalide (${e.certification})`);
   });
 }
+// un artiste tout juste importé n'a pas encore ses moments clés : la page les gère absents, on le rappelle sans bloquer
 for (const id of slugsReels)
-  if (!FRISE[id]) err(id, 'artiste absent de frise-evenements.js (liste vide si rien à dire)');
+  if (!FRISE[id]) notes.push(`${id} : frise à compléter dans frise-evenements.js (liste vide si rien à dire)`);
 for (const [id, d] of Object.entries(SORTIES))
   if (!AL[id] || !dateOk(d) || Number(d.slice(0, 4)) !== AL[id].y) err(id, `date de sortie incohérente (${d})`);
 

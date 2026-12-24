@@ -125,10 +125,13 @@ async function pochetteExiste(url) {
   }
   await sleep(150);
   try {
-    const res = await fetch(url, { method: 'HEAD', headers: { 'User-Agent': UA }, redirect: 'follow' });
+    // la pochette existe quand Cover Art Archive redirige vers son hébergeur : inutile de suivre la redirection
+    const res = await fetch(url, { method: 'HEAD', headers: { 'User-Agent': UA }, redirect: 'manual' });
+    if (!res.ok && ![301, 302, 307, 308, 404].includes(res.status)) return null; // panne : inconnu, pas « non »
+    const ok = res.status !== 404;
     await mkdir(CACHE, { recursive: true });
-    await writeFile(fichier, JSON.stringify({ ok: res.ok }));
-    return res.ok;
+    await writeFile(fichier, JSON.stringify({ ok }));
+    return ok;
   } catch {
     return null; // inconnu : réseau en échec, on ne le met pas en cache
   }
@@ -302,7 +305,11 @@ async function recenser(entree) {
       .sort((x, y) => y.count - x.count)
       .slice(0, 5)
       .map(g => g.name),
-    bio: await resume(a.relations),
+    // la bio est un plus : un refus de Wikipédia (limite de débit) ne fait pas perdre l'artiste, relancer la reprend
+    bio: await resume(a.relations).catch(e => {
+      console.log(`  ! bio non lue (${e.message}) : relance plus tard pour la reprendre`);
+      return null;
+    }),
     albums,
     albums_au_total: tous.length,
     ...(manquants.length ? { albums_introuvables: manquants } : {}),

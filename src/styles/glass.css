@@ -140,6 +140,11 @@ body[data-v='home'] .row > .tl.has-disc {
 body[data-v='home'] .row > .tl > .tlc {
   width: var(--cw);
 }
+/* au survol, le disque tourne en restant sur sa plaque */
+body[data-v='home'] .row > .tl > .tlc:hover .cdisc,
+body[data-v='home'] .row > .tl > .tlc:focus-within .cdisc {
+  transform: translateX(1%) rotate(14deg);
+}
 body[data-v='home'] #une,
 body[data-v='home'] #sons {
   gap: 0.75rem;

@@ -6,6 +6,7 @@
  * acceptées (CC BY, CC BY-SA, CC0, domaine public). Pas de photo libre = pas d'entrée, jamais de remplacement inventé.
  * CADRE : [x, y, côté] du carré à garder, réglé à l'œil : centre (0 à 1) et côté (part du petit côté de l'image). Sans réglage :
  * tout le petit côté, vers le haut.
+ * `--nouveaux` (utilisé par l'import) : seulement les artistes sans photo ; les entrées existantes ne bougent pas.
  */
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -48,12 +49,18 @@ const CADRE = {
 };
 
 async function api(hote, params) {
-  const r = await fetch(`https://${hote}/w/api.php?${new URLSearchParams({ format: 'json', ...params })}`, {
-    headers: { 'User-Agent': UA },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!r.ok) throw new Error(`HTTP ${r.status} (${hote})`);
-  return r.json();
+  for (let essai = 0; ; essai++) {
+    const r = await fetch(`https://${hote}/w/api.php?${new URLSearchParams({ format: 'json', ...params })}`, {
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (r.ok) return r.json();
+    if ((r.status !== 429 && r.status < 500) || essai === 4) throw new Error(`HTTP ${r.status} (${hote})`);
+    // Wikimedia dit combien patienter ; sinon de plus en plus longtemps
+    await new Promise(ok =>
+      setTimeout(ok, 1000 * Math.min(120, Number(r.headers.get('retry-after')) || 10 * 2 ** essai))
+    );
+  }
 }
 const texte = h =>
   String(h || '')
@@ -63,9 +70,12 @@ const texte = h =>
     .replace(/\s+/g, ' ')
     .trim();
 
+const NOUVEAUX = process.argv.includes('--nouveaux');
+const deja = NOUVEAUX ? (await import('../../src/data/photos.js')).PHOTOS : {};
 const artistes = [];
 for (const f of (await readdir(SORTIE)).filter(x => x.endsWith('.json') && x !== 'index.json').sort()) {
   const a = JSON.parse(await readFile(join(SORTIE, f), 'utf8'));
+  if (deja[a.id]) continue;
   const page = /^https:\/\/(fr|en)\.wikipedia\.org\/wiki\/(.+)$/.exec(a.bio?.source || '');
   artistes.push({
     id: a.id,
@@ -91,6 +101,10 @@ for (const lang of ['fr', 'en']) {
     a.q = Object.values(query.pages).find(p => p.title === (vers[a.titre] || a.titre))?.pageprops?.wikibase_item;
   });
 }
+if (!artistes.some(a => a.q)) {
+  console.log('Aucun nouvel artiste avec une page Wikipédia : photos inchangées.');
+  process.exit(0);
+}
 const { entities } = await api('www.wikidata.org', {
   action: 'wbgetentities',
   props: 'claims',
@@ -100,6 +114,10 @@ artistes.forEach(a => {
   const l = entities[a.q]?.claims?.P18 || [];
   a.fichier = (l.find(c => c.rank === 'preferred') || l[0])?.mainsnak.datavalue?.value;
 });
+if (!artistes.some(a => a.fichier)) {
+  console.log('Pas de nouvelle photo libre : photos inchangées.');
+  process.exit(0);
+}
 const { query } = await api('commons.wikimedia.org', {
   action: 'query',
   prop: 'imageinfo',
@@ -132,8 +150,12 @@ await writeFile(
   `/* GÉNÉRÉ par tools/recensement/photos.mjs : ne pas modifier à la main.
    Photos libres des vrais artistes (Wikimedia Commons), clé = identifiant de l'artiste. { img, by: auteur, lic: licence, page,
    at: [x, y, côté] cadrage du carré }. L'auteur et la licence sont à citer partout où la photo apparaît. */
-export const PHOTOS = ${JSON.stringify(photos, null, 2)};
+export const PHOTOS = ${JSON.stringify(
+    Object.fromEntries(Object.entries({ ...deja, ...photos }).sort(([a], [b]) => (a < b ? -1 : 1))),
+    null,
+    2
+  )};
 `
 );
-console.log(`${Object.keys(photos).length} photos sur ${artistes.length} artistes → src/data/photos.js`);
+console.log(`${Object.keys(photos).length} photo(s) sur ${artistes.length} artiste(s) cherché(s) → src/data/photos.js`);
 process.exit(0); // ferme les connexions gardées ouvertes
