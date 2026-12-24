@@ -524,7 +524,7 @@ export function reducer(st, a) {
         l: 0,
         p: link.p,
         url: link.url,
-        vid: link.vid || (isVideoId(a.vid) ? String(a.vid) : null), // lien court : identifiant donné par TikTok
+        vid: link.vid || (isVideoId(a.vid) ? String(a.vid) : null),
         t: [isClassic(f.al) ? 'cl' : 'fr'],
         h: h || 'Mon edit sur ' + S[f.s].t,
         fr: 0,

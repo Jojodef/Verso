@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { AL, S } from '../../data/index.js';
 import { fk } from '../../lib/format.js';
 import { duDisque } from '../../lib/kind.js';
-import { tiktokPlayer, useTikTok } from '../../lib/tiktok.js';
+import { tiktokAuthor } from '../../lib/edit-link.js';
+import { tiktokPlayer, usePlayerState } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { useNav } from '../../store/useNav.js';
@@ -15,8 +16,8 @@ import { Avatar, Bdg } from '../ui/Media.jsx';
 import { RateRow } from '../ui/Vinyl.jsx';
 import { useModalFocus } from './useModalFocus.js';
 
-/** Aperçu d'un edit sans lecteur intégré (Reels, Shorts, ou TikTok injoignable) : pochettes en fondu, lecture simulée. */
-function Apercu({ e, al, who, son, thumb }) {
+/** Aperçu d'un edit sans vidéo à lire ici (Reels, Shorts, TikTok refusé) : pochettes en fondu, lecture simulée. */
+function Apercu({ e, al, who, son }) {
   const [ep, setEp] = useState(0); // progression 0 → 100, en boucle de 20 s
   const [on, setOn] = useState(true);
 
@@ -45,18 +46,12 @@ function Apercu({ e, al, who, son, thumb }) {
     >
       <img
         className={'im' + (img === 0 ? ' on' : '')}
-        src={thumb || al.cl[e.fr] || al.cl[0]}
+        src={al.cl[e.fr] || al.cl[0]}
         alt=""
-        referrerPolicy={thumb ? 'no-referrer' : undefined}
         style={{ objectPosition: e.op }}
       />
-      <img
-        className={'im' + (img === 1 ? ' on' : '')}
-        src={thumb || al.cl[1 - (e.fr || 0)] || al.cl[0]}
-        alt=""
-        referrerPolicy={thumb ? 'no-referrer' : undefined}
-      />
-      {thumb ? null : <i className={`gr ${e.am}`} />}
+      <img className={'im' + (img === 1 ? ' on' : '')} src={al.cl[1 - (e.fr || 0)] || al.cl[0]} alt="" />
+      <i className={`gr ${e.am}`} />
       <span className="pt">{e.p}</span>
       <span className="hk">{e.h}</span>
       <span className="by">
@@ -77,8 +72,10 @@ function PlayerBody({ id }) {
   const nav = useNav();
   const audio = usePlayer();
   const e = EDA(st).find(x => x.id === id);
-  const [, tt] = useTikTok(e.p === 'TikTok' ? e.url : null);
-  const vid = e.p === 'TikTok' ? e.vid || tt?.vid || null : null;
+  const [frame, state] = usePlayerState();
+  const tiktok = e.p === 'TikTok',
+    vid = tiktok && state !== 'refused' ? e.vid : null,
+    by = tiktok ? tiktokAuthor(e.url) : '';
 
   // un seul son à la fois : la vidéo met en pause l'extrait de 30 s et ferme le panneau d'écoute
   useEffect(() => {
@@ -97,6 +94,7 @@ function PlayerBody({ id }) {
       {vid ? (
         <div id="edst" className="edst tt">
           <iframe
+            ref={frame}
             src={tiktokPlayer(vid)}
             title={'Vidéo TikTok : ' + e.h}
             allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
@@ -106,7 +104,7 @@ function PlayerBody({ id }) {
           />
         </div>
       ) : (
-        <Apercu e={e} al={al} who={who} son={s.t} thumb={tt?.thumb} />
+        <Apercu e={e} al={al} who={who} son={s.t} />
       )}
 
       <div className="edsd pn">
@@ -126,9 +124,14 @@ function PlayerBody({ id }) {
         <p className="text-sm">
           {s.t} · <b>{al.t}</b>, <ArtistLink name={al.ar} />
         </p>
+        {tiktok && !vid ? (
+          <p className="mut text-sm" role="status">
+            La vidéo ne peut pas être lue ici : ouvre-la sur TikTok.
+          </p>
+        ) : null}
         {e.url ? (
           <a className="lnk text-sm" href={e.url} target="_blank" rel="noopener noreferrer">
-            <Icon n="ext" size={13} /> {tt?.author ? `Vidéo de @${tt.author} sur ${e.p}` : `Ouvrir sur ${e.p}`}
+            <Icon n="ext" size={13} /> {by ? `Vidéo de @${by} sur ${e.p}` : `Ouvrir sur ${e.p}`}
           </a>
         ) : null}
         <button

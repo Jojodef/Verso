@@ -160,11 +160,32 @@
   text-overflow: ellipsis;
 }
 
-/* vraie miniature TikTok : montrée telle quelle, sans zoom ni teinte */
-.edc.vrai img,
-.edc.vrai:hover img {
-  transform: none;
-  animation: none;
+/* TikTok : le lecteur officiel en pause sert de miniature. Dessiné en double puis réduit de moitié, pour que ses
+   boutons tiennent dans une petite carte ; il ne prend ni appui ni focus, c'est la carte qu'on touche. */
+.edc iframe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200%;
+  height: 200%;
+  border: 0;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.edc.vrai iframe {
+  opacity: 1;
+}
+/* le bas du lecteur (compteurs, commandes) passe sous nos textes : voile plein à cet endroit */
+.edc.vrai::after {
+  background: linear-gradient(#0000 60%, #000d 76%, #000 90%);
+}
+/* il montre déjà TikTok, l'auteur et un bouton lecture : ni teinte ni doublons par-dessus */
+.edc.vrai .gr,
+.edc.vrai .pt,
+.edc.vrai .pl2 {
+  display: none;
 }
 
 /* lecteur d’edit plein écran */

@@ -1,8 +1,8 @@
 /* Fenêtre « Poster mon edit » : lien TikTok / Instagram (Reels) / YouTube (Shorts) rattaché à un album et à un son. */
 import { useEffect, useRef, useState } from 'react';
 import { AL, S, XP } from '../../data/index.js';
-import { editLink } from '../../lib/edit-link.js';
-import { oembed } from '../../lib/tiktok.js';
+import { editLink, shortCode } from '../../lib/edit-link.js';
+import { resolveShort } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useModalFocus } from './useModalFocus.js';
@@ -30,18 +30,17 @@ function PostBody({ init }) {
     if (!link.url)
       return setErr('Ce lien TikTok n’est pas celui d’une vidéo : ouvre-la, puis Partager → Copier le lien.');
     setErr('');
-    let { vid } = link;
-    if (link.p === 'TikTok') {
+    let { url, vid } = link;
+    const code = link.p === 'TikTok' && !vid ? shortCode(url) : null;
+    if (code) {
       setBusy(true);
-      const o = await oembed(link.url);
+      const found = await resolveShort(code);
       if (!ouvert.current) return;
       setBusy(false);
-      // TikTok ne répond pas : on publie quand même. Les photos ne sont pas toujours connues de l'oEmbed.
-      if (o?.missing && !link.url.includes('/photo/'))
-        return setErr('TikTok ne trouve pas cette vidéo : est-elle publique et toujours en ligne ?');
-      vid = vid || o?.vid || null;
+      if (found?.missing) return setErr('Ce lien court ne mène à aucune vidéo : copie-le à nouveau depuis TikTok.');
+      if (found) ({ url, vid } = found); // lecture impossible : on publie quand même, avec la pochette
     }
-    dispatch({ type: 'postEdit', f: { al: f.al, s: f.s }, url: link.url, vid, h: f.h.trim() });
+    dispatch({ type: 'postEdit', f: { al: f.al, s: f.s }, url, vid, h: f.h.trim() });
   };
 
   return (
@@ -128,7 +127,7 @@ function PostBody({ init }) {
         s’affiche et se lit ici.
       </p>
       <button className="btn mt-3 w-full justify-center" onClick={submit} disabled={busy} aria-busy={busy}>
-        {busy ? 'Vérification sur TikTok…' : 'Publier l’edit'}
+        {busy ? 'Lecture du lien…' : 'Publier l’edit'}
       </button>
       {err ? (
         <p className="mt-2 text-sm" style={{ color: 'var(--err)' }} role="alert">

@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AL, S } from '../../data/index.js';
 import { fk } from '../../lib/format.js';
-import { useTikTok } from '../../lib/tiktok.js';
+import { tiktokThumb, usePlayerState, useReachable } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { edLk, nu } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
@@ -13,14 +13,24 @@ export default function EdCard({ e, list }) {
     s = S[e.s],
     fr = al.cl[e.fr] || al.cl[0],
     open = () => dispatch({ type: 'edo', id: e.id, list });
-  // TikTok : la miniature de la vidéo remplace la pochette ; si elle ne vient pas, la pochette reste
-  const [box, tt] = useTikTok(e.p === 'TikTok' ? e.url : null);
-  const [casse, setCasse] = useState(null);
-  const thumb = tt?.thumb && tt.thumb !== casse ? tt.thumb : null;
+  // TikTok : le lecteur officiel en pause sert de miniature ; la pochette reste dessous tant qu'il ne montre rien
+  const vid = e.p === 'TikTok' ? e.vid : null;
+  const [box, ok] = useReachable(vid ? e.url : null);
+  const [frame, state] = usePlayerState();
+  const [loaded, setLoaded] = useState(false);
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    if (!loaded) return;
+    // il ne dit pas toujours qu'il est prêt : sans refus au bout d'un moment, on le montre
+    const t = setTimeout(() => setLate(true), 2500);
+    return () => clearTimeout(t);
+  }, [loaded]);
+  const player = ok && state !== 'refused',
+    video = player && (late || state === 'ready');
   return (
     <div
       ref={box}
-      className={thumb ? 'edc vrai' : 'edc'}
+      className={video ? 'edc vrai' : 'edc'}
       role="button"
       tabIndex={0}
       aria-label={`Voir l’edit : ${e.h}`}
@@ -33,15 +43,21 @@ export default function EdCard({ e, list }) {
         }
       }}
     >
-      <img
-        src={thumb || fr}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        referrerPolicy={thumb ? 'no-referrer' : undefined}
-        onError={() => thumb && setCasse(thumb)}
-      />
-      {thumb ? null : <i className={`gr ${e.am}`} />}
+      <img src={fr} alt="" loading="lazy" decoding="async" />
+      {player ? (
+        <iframe
+          ref={frame}
+          src={tiktokThumb(vid)}
+          title=""
+          inert
+          aria-hidden="true"
+          sandbox="allow-scripts allow-same-origin"
+          allow="encrypted-media"
+          referrerPolicy="strict-origin-when-cross-origin"
+          onLoad={() => setLoaded(true)}
+        />
+      ) : null}
+      <i className={`gr ${e.am}`} />
       <span className="pt">{e.p}</span>
       <span className="pl2">
         <Icon n="p" fill size={20} />

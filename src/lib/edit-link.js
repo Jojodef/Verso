@@ -20,6 +20,29 @@ function tiktok(x) {
   return isVideoId(vid) ? { url: garde, vid } : null;
 }
 
+/** Code d'un lien court : des lettres et des chiffres, rien d'autre. */
+export const isShortCode = c => /^[A-Za-z0-9]{5,16}$/.test(c);
+
+/** Code d'un lien court (vm. ou vt.tiktok.com/<code>, tiktok.com/t/<code>), ou null. */
+export function shortCode(url) {
+  try {
+    const x = new URL(url),
+      seg = x.pathname.split('/').filter(Boolean);
+    const code =
+      TIKTOK_COURT.has(x.hostname) && seg.length === 1
+        ? seg[0]
+        : TIKTOK.has(x.hostname) && seg.length === 2 && seg[0] === 't'
+          ? seg[1]
+          : '';
+    return isShortCode(code) ? code : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Pseudo écrit dans l'adresse d'une vidéo (/@pseudo/video/…), ou ''. */
+export const tiktokAuthor = url => /^https:\/\/[^/]+\/@([\w.-]{1,40})\//.exec(url || '')?.[1] || '';
+
 /**
  * Le lien collé → { p: 'TikTok' | 'Reels' | 'Shorts', url, vid }. null : lien non reconnu. `url` null : lien TikTok qui
  * n'est pas celui d'une vidéo (profil, recherche…). `vid` : identifiant TikTok quand le lien le contient.
