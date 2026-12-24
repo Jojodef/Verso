@@ -2,7 +2,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import {
   fetchAccount,
   fetchCommunity,
+  fetchEdits,
   syncAnnotations,
+  syncEditLikes,
+  syncEdits,
   syncExplanations,
   syncPunchlineVotes,
   syncPunchlines,
@@ -13,6 +16,7 @@ import {
   syncXp,
 } from '../lib/cloud.js';
 import { supabase } from '../lib/supabase.js';
+import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
 import { initialState, reducer } from './reducer.js';
 
@@ -24,7 +28,23 @@ export function AppProvider({ children }) {
 
   // Compte connecté : `user` (ref, pour les effets) et `last`, la dernière version connue côté serveur de chaque donnée.
   const user = useRef(null);
-  const last = useRef({ r: {}, sr: {}, f: {}, q: {}, l: {}, my: {}, ev: {}, pv: {}, rep: {}, an: [], xe: {}, pl: [] });
+  const last = useRef({
+    r: {},
+    sr: {},
+    f: {},
+    q: {},
+    l: {},
+    my: {},
+    ev: {},
+    pv: {},
+    rep: {},
+    an: [],
+    xe: {},
+    pl: [],
+    ned: [],
+    gone: {},
+    el: {},
+  });
 
   /** Lit le compte dans Supabase et remplace le profil affiché. */
   const load = useCallback(async u => {
@@ -32,7 +52,7 @@ export function AppProvider({ children }) {
       const d = await fetchAccount(u.id);
       user.current = u;
       const { username, xp, ...data } = d;
-      last.current = data;
+      last.current = { ...data, gone: {} };
       dispatch({ type: 'session', user: { id: u.id, email: u.email || '' }, username, xp, ...data });
     } catch (e) {
       // table, colonne ou fonction absente : la base n'a pas reçu la dernière version de supabase-schema.sql
@@ -58,6 +78,21 @@ export function AppProvider({ children }) {
       off = true;
     };
   }, [uid]);
+
+  // edits de tout le monde (lecture publique) : au démarrage, à chaque connexion ou déconnexion, puis à chaque retour sur
+  // l'accueil ou la page Edits
+  const seen = useRef({ key: null, run: 0 });
+  useEffect(() => {
+    if (!supabase) return;
+    const key = uid || '',
+      visit = st.v === 'home' || st.v === 'ed';
+    if (seen.current.key === key && !visit) return;
+    seen.current.key = key;
+    const run = ++seen.current.run; // seule la dernière demande compte
+    fetchEdits(uid)
+      .then(list => run === seen.current.run && dispatch({ type: 'edits', list }))
+      .catch(() => run === seen.current.run && dispatch({ type: 'edits', list: null })); // table absente ou hors ligne
+  }, [uid, st.v]);
 
   // connexion / déconnexion : INITIAL_SESSION arrive aussi au chargement de la page si une session est déjà là
   useEffect(() => {
@@ -168,7 +203,23 @@ export function AppProvider({ children }) {
     enqueue(uid => syncAnnotations(uid, p.an, an));
   }, [st.prop.ann, enqueue]);
 
-  // XP : après les avis et explications (l'ordre de ces effets compte : le serveur vérifie qu'ils existent)
+  // edits publiés ou supprimés, puis « j'aime »
+  useEffect(() => {
+    const p = last.current,
+      { ned, gone } = st;
+    if (!user.current || (ned === p.ned && gone === p.gone)) return;
+    last.current = { ...p, ned, gone };
+    enqueue(uid => syncEdits(uid, p.ned, ned, p.gone, gone));
+  }, [st.ned, st.gone, enqueue]);
+  useEffect(() => {
+    const p = last.current,
+      el = st.el;
+    if (!user.current || el === p.el) return;
+    last.current = { ...p, el };
+    enqueue(uid => syncEditLikes(uid, p.el, el));
+  }, [st.el, enqueue]);
+
+  // XP : après les avis, explications et edits (l'ordre de ces effets compte : le serveur vérifie qu'ils existent)
   useEffect(() => {
     const p = last.current,
       xe = st.xe;
@@ -195,6 +246,20 @@ export function AppProvider({ children }) {
         m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Tes propositions restent visibles jusqu’à la fermeture de la page.',
       });
   }, [st.prop, st.my, st.user]);
+
+  // de même pour ses edits et les « j'aime » posés dessus
+  const kept = useRef(st);
+  useEffect(() => {
+    const { ned, el } = kept.current;
+    if (st.ned === ned && st.el === el) return;
+    kept.current = { ned: st.ned, el: st.el };
+    if (st.user) return;
+    if (!saveLocalEdits(st.ned, st.el))
+      dispatch({
+        type: 'toast',
+        m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Ton edit reste visible jusqu’à la fermeture de la page.',
+      });
+  }, [st.ned, st.el, st.user]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

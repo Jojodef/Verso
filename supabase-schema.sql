@@ -1,9 +1,9 @@
--- Verso : comptes, notes, favoris, explications, XP et punchlines (à coller dans l'éditeur SQL de Supabase, puis « Run »).
+-- Verso : comptes, notes, favoris, explications, XP, punchlines et edits (à coller dans l'éditeur SQL de Supabase, puis « Run »).
 -- Sûr à relancer : tout est créé avec « if not exists » / « create or replace » ou supprimé avant d'être recréé.
 --
 -- Principe de sécurité : la RLS est activée sur chaque table. Tout le monde peut LIRE les profils, notes,
--- punchlines et explications ; les favoris, listes, écoutes (saves) et le détail des XP (xp_events) ne sont lisibles que par leur
--- propriétaire. Seul le propriétaire peut créer, modifier ou supprimer ses lignes. Les droits sont aussi limités colonne par colonne :
+-- punchlines, explications et edits ; les favoris, listes, écoutes (saves), likes d'edits et le détail des XP (xp_events) ne
+-- sont lisibles que par leur propriétaire. Seul le propriétaire peut créer, modifier ou supprimer ses lignes. Les droits sont aussi limités colonne par colonne :
 -- un utilisateur ne peut pas s'attribuer de l'XP ni des likes depuis le navigateur.
 
 -- ───────────────────────── profiles ─────────────────────────
@@ -188,9 +188,8 @@ create table if not exists public.xp_events (
 
 -- Le navigateur dit QUOI (l'action et sa cible), jamais COMBIEN. Barème : garder identique à XP (src/data/community.js).
 -- Renvoie le total d'XP du compte. Une action déjà récompensée ou au-delà de 100 par jour ne rapporte rien.
--- Vérifiés sur le serveur : l'avis d'album (rv), l'explication (txt) et sa prime (bty, pour la première réponse seulement).
--- Demande (me2) et validation (val) : la punchline doit exister au catalogue. Edits (ed) : pas encore stockés, donc pas
--- vérifiables ; seuls les doublons et la limite par jour s'appliquent.
+-- Vérifiés sur le serveur : l'avis d'album (rv), l'explication (txt) et sa prime (bty, pour la première réponse seulement),
+-- et l'edit posté (ed, sa cible est le son). Demande (me2) et validation (val) : la punchline doit exister au catalogue.
 create or replace function public.award_xp(p_kind text, p_ref text)
 returns integer
 language plpgsql
@@ -229,6 +228,7 @@ begin
      or (p_kind = 'me2' and not exists (select 1 from public.catalog_punchlines where id = p_ref and is_open))
      or (p_kind = 'val' and not exists (select 1 from public.catalog_punchlines where id = p_ref))
      or (p_kind = 'val' and total < 500)
+     or (p_kind = 'ed' and not exists (select 1 from public.edits where user_id = uid and track_id = p_ref))
      or (select count(*) from public.xp_events
          where user_id = uid and created_at > now() - interval '1 day') >= 100 then
     return total;
@@ -413,6 +413,79 @@ drop trigger if exists punchlines_limits on public.punchlines;
 create trigger punchlines_limits before insert on public.punchlines
   for each row execute function public.punchlines_limits();
 
+-- ───────────────────────── edits ─────────────────────────
+-- Un edit posté : l'adresse de la vidéo et de quoi l'afficher, jamais le fichier. album_id / track_id : le son du catalogue
+-- auquel il est rattaché. L'auteur est le compte (user_id) : son pseudo est lu dans `profiles`, personne ne peut publier sous
+-- celui d'un autre. L'app revérifie l'adresse à la lecture (src/lib/edit-link.js). Pour en retirer un : supprimer sa ligne.
+create table if not exists public.edits (
+  id          text primary key default gen_random_uuid()::text check (char_length(id) <= 40),
+  user_id     uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  url         text not null check (char_length(url) <= 300
+                and url ~ '^https://(www\.|m\.)?(tiktok\.com|instagram\.com|youtube\.com|youtu\.be)/[^[:space:]?#]+$'),
+  title       text not null default '' check (char_length(title) <= 48),
+  album_id    text not null check (char_length(album_id) between 1 and 60),
+  track_id    text not null check (char_length(track_id) between 1 and 60),
+  tags        text[] not null default '{}' check (tags <@ array['fr', 'cl', 'mel', 'ego']),
+  ambiance    text not null default 'neon' check (ambiance in ('rain', 'gold', 'vhs', 'dark', 'neon')),
+  likes_count integer not null default 0 check (likes_count >= 0), -- tenu à jour par edit_likes_count
+  created_at  timestamptz not null default now(),
+  unique (user_id, url) -- un même lien ne se poste qu'une fois par personne
+);
+create index if not exists edits_recent_idx on public.edits (created_at desc);
+create index if not exists edits_user_idx on public.edits (user_id);
+
+-- Une ligne = un « j'aime ». Un par personne et par edit (clé primaire). Retirer = supprimer la ligne.
+create table if not exists public.edit_likes (
+  user_id     uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  edit_id     text not null references public.edits (id) on delete cascade,
+  created_at  timestamptz not null default now(),
+  primary key (user_id, edit_id)
+);
+create index if not exists edit_likes_target_idx on public.edit_likes (edit_id);
+
+-- Compteur edits.likes_count : le navigateur ne peut pas l'écrire, seul ce déclencheur le fait.
+create or replace function public.edit_likes_count()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'INSERT' then
+    update public.edits set likes_count = likes_count + 1 where id = new.edit_id;
+  else
+    update public.edits set likes_count = greatest(0, likes_count - 1) where id = old.edit_id;
+  end if;
+  return null;
+end;
+$$;
+revoke execute on function public.edit_likes_count() from public, anon, authenticated;
+drop trigger if exists edit_likes_count on public.edit_likes;
+create trigger edit_likes_count after insert or delete on public.edit_likes
+  for each row execute function public.edit_likes_count();
+
+-- Limites contre le spam : 20 edits par jour et 200 au total par personne.
+create or replace function public.edits_limits()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.edits
+      where user_id = new.user_id and created_at > now() - interval '1 day') >= 20 then
+    raise exception 'Limite de 20 edits par jour atteinte';
+  end if;
+  if (select count(*) from public.edits where user_id = new.user_id) >= 200 then
+    raise exception 'Limite de 200 edits atteinte';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists edits_limits on public.edits;
+create trigger edits_limits before insert on public.edits
+  for each row execute function public.edits_limits();
+
 -- ───────────────────────── création automatique du profil ─────────────────────────
 -- À l'inscription, le pseudo vient des métadonnées (champ « username » du formulaire). Un pseudo invalide ou déjà pris
 -- est remplacé par « user_xxxxxxxx » : l'inscription n'échoue jamais pour ça. Le pseudo n'a aucun rôle de sécurité.
@@ -449,6 +522,8 @@ alter table public.punchline_reports enable row level security;
 alter table public.punchline_votes enable row level security;
 alter table public.explanation_votes enable row level security;
 alter table public.catalog_punchlines enable row level security;
+alter table public.edits      enable row level security;
+alter table public.edit_likes enable row level security;
 
 -- lecture : tout le monde (visiteurs compris)
 drop policy if exists "profiles_read" on public.profiles;
@@ -550,6 +625,27 @@ create policy "punchline_reports_insert_own" on public.punchline_reports for ins
     and exists (select 1 from public.punchlines p where p.id = punchline_id and p.user_id <> (select auth.uid()))
   );
 
+-- edits : lecture publique ; un compte publie et supprime les siens, sans modification après coup
+drop policy if exists "edits_read" on public.edits;
+create policy "edits_read" on public.edits for select to anon, authenticated using (true);
+drop policy if exists "edits_insert_own" on public.edits;
+create policy "edits_insert_own" on public.edits for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "edits_delete_own" on public.edits;
+create policy "edits_delete_own" on public.edits for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- « j'aime » d'un edit : chacun ne lit, n'ajoute et ne retire que les siens (le total est dans edits.likes_count)
+drop policy if exists "edit_likes_read_own" on public.edit_likes;
+create policy "edit_likes_read_own" on public.edit_likes for select to authenticated
+  using ((select auth.uid()) = user_id);
+drop policy if exists "edit_likes_insert_own" on public.edit_likes;
+create policy "edit_likes_insert_own" on public.edit_likes for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "edit_likes_delete_own" on public.edit_likes;
+create policy "edit_likes_delete_own" on public.edit_likes for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
 -- catalogue : lecture publique, aucune écriture depuis l'API
 drop policy if exists "catalog_punchlines_read" on public.catalog_punchlines;
 create policy "catalog_punchlines_read" on public.catalog_punchlines for select to anon, authenticated using (true);
@@ -563,7 +659,7 @@ create policy "xp_events_read_own" on public.xp_events for select to authenticat
 -- La RLS filtre les lignes ; ces droits filtrent les colonnes (xp et likes_count ne sont pas modifiables côté client).
 revoke all on public.profiles, public.ratings, public.punchlines, public.saves, public.xp_events,
   public.explanations, public.explanation_votes, public.catalog_punchlines, public.punchline_reports,
-  public.punchline_votes from anon, authenticated;
+  public.punchline_votes, public.edits, public.edit_likes from anon, authenticated;
 grant select on public.profiles, public.ratings, public.punchlines to anon, authenticated;
 
 grant update (username, avatar_url, bio) on public.profiles to authenticated;
@@ -594,3 +690,9 @@ grant delete on public.punchline_votes to authenticated;
 
 grant select on public.punchline_reports to authenticated;
 grant insert (user_id, punchline_id) on public.punchline_reports to authenticated;
+
+grant select on public.edits to anon, authenticated;
+grant insert (id, user_id, url, title, album_id, track_id, tags, ambiance) on public.edits to authenticated;
+grant delete on public.edits to authenticated;
+grant select, delete on public.edit_likes to authenticated;
+grant insert (user_id, edit_id) on public.edit_likes to authenticated;

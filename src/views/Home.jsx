@@ -5,6 +5,7 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { FL, albumsOf, sansSingles, soundsOf } from '../store/selection.js';
 import { isPropKey } from '../store/proposals.js';
+import { supabase } from '../lib/supabase.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import EdCard from '../components/cards/EdCard.jsx';
 import { AlbumTile, SoundTile } from '../components/cards/Tiles.jsx';
@@ -177,6 +178,10 @@ export default function Home() {
         <Row id="eds">
           {eds.length ? (
             eds.map(e => <EdCard key={e.id} e={e} list={edIds} />)
+          ) : supabase && !st.ecReady ? (
+            <p className="mut" role="status">
+              Chargement des edits…
+            </p>
           ) : (
             <Empty title="Pas encore d’edit">Poste le premier, il apparaîtra ici.</Empty>
           )}

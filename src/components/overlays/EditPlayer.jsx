@@ -72,6 +72,7 @@ function PlayerBody({ id }) {
   const nav = useNav();
   const audio = usePlayer();
   const e = EDA(st).find(x => x.id === id);
+  const [sure, setSure] = useState(false); // suppression en deux temps
   const [frame, state] = usePlayerState();
   const tiktok = e.p === 'TikTok',
     vid = tiktok && state !== 'refused' ? e.vid : null,
@@ -161,6 +162,26 @@ function PlayerBody({ id }) {
             Partager
           </button>
         </div>
+        {e.u === '*' ? (
+          sure ? (
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <button
+                className="lnk"
+                style={{ color: 'var(--err)' }}
+                onClick={() => dispatch({ type: 'edd', id: e.id })}
+              >
+                Oui, supprimer
+              </button>
+              <button className="lnk mut" onClick={() => setSure(false)}>
+                Annuler
+              </button>
+            </p>
+          ) : (
+            <button className="lnk mut self-start text-sm" onClick={() => setSure(true)}>
+              Supprimer mon edit
+            </button>
+          )
+        ) : null}
         <div className="nv">
           <button className="ab" onClick={() => dispatch({ type: 'edv', d: -1 })}>
             <Icon n="l" size={16} />
@@ -181,7 +202,12 @@ function PlayerBody({ id }) {
 
 export default function EditPlayer() {
   const { st, dispatch } = useApp();
-  const ref = useModalFocus(!!st.ed);
+  // un edit disparu de la liste (supprimé par son auteur, déconnexion) ferme le lecteur
+  const found = !!st.ed && EDA(st).some(e => e.id === st.ed);
+  useEffect(() => {
+    if (st.ed && !found) dispatch({ type: 'edx' });
+  }, [st.ed, found, dispatch]);
+  const ref = useModalFocus(found);
   return (
     <div
       id="edp"
@@ -190,10 +216,10 @@ export default function EditPlayer() {
       role="dialog"
       aria-modal="true"
       aria-label="Lecteur d’edit"
-      hidden={!st.ed}
+      hidden={!found}
       onClick={e => e.target === e.currentTarget && dispatch({ type: 'edx' })}
     >
-      {st.ed ? <PlayerBody key={st.ed} id={st.ed} /> : null}
+      {found ? <PlayerBody key={st.ed} id={st.ed} /> : null}
     </div>
   );
 }

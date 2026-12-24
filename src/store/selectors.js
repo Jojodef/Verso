@@ -151,9 +151,26 @@ export const top3 = (st, id) => ks(id).sort((a, b) => vts(st, b) - vts(st, a));
 export const keysOf = (st, m) => Object.keys(st[m]).filter(k => st[m][k]);
 
 /* edits postés par les membres */
-export const EDA = st => st.ned;
+/** Tous les edits à montrer, les plus récents d'abord : les miens (st.ned) et ceux publiés (st.ec), sans doublon. */
+export const EDA = st => {
+  const mine = new Set(st.ned.map(e => e.id)),
+    published = new Map(st.ec.map(e => [e.id, e]));
+  return [
+    ...st.ned.map(e => (published.has(e.id) ? { ...e, l: published.get(e.id).l } : e)), // compteur le plus frais
+    ...st.ec.filter(e => !mine.has(e.id)),
+  ]
+    .filter(e => !st.gone[e.id])
+    .map(e => (e.uid && e.uid === st.user?.id ? { ...e, u: '*' } : e)) // les miens, d'où qu'ils viennent
+    .sort((a, b) => b.d.localeCompare(a.d));
+};
 export const edLk = (st, e) => e.l + (st.el[e.id] ? 1 : 0);
-export const edFilt = (st, f) => EDA(st).filter(e => f === 'all' || (f === 'tr' ? e.l >= 7000 : e.t.includes(f)));
+/** Filtre de la page Edits ; « Tendances » : ceux qui ont des « j'aime », les plus aimés d'abord. */
+export const edFilt = (st, f) =>
+  f === 'tr'
+    ? EDA(st)
+        .filter(e => edLk(st, e) > 0)
+        .sort((a, b) => edLk(st, b) - edLk(st, a))
+    : EDA(st).filter(e => f === 'all' || e.t.includes(f));
 
 /* pseudos, XP, rangs */
 export const nu = (st, u) => (u === '*' ? st.me : u);

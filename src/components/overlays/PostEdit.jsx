@@ -2,15 +2,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { AL, S, XP } from '../../data/index.js';
 import { editLink, shortCode } from '../../lib/edit-link.js';
+import { supabase } from '../../lib/supabase.js';
 import { resolveShort } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
+import { TITLE_MAX } from '../../store/edits.js';
+import { newId } from '../../store/proposals.js';
+import { EDA } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
 import { useModalFocus } from './useModalFocus.js';
 
 const BAD_LINK = 'Lien non reconnu : colle un lien TikTok, Instagram (Reels) ou YouTube (Shorts).';
 
 function PostBody({ init }) {
-  const { dispatch } = useApp();
+  const { st, dispatch } = useApp();
   const [f, setF] = useState(() => ({ p: 'TikTok', al: init.al, s: init.s || AL[init.al].tr[0], u: '', h: '' }));
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,17 +34,21 @@ function PostBody({ init }) {
     if (!link.url)
       return setErr('Ce lien TikTok n’est pas celui d’une vidéo : ouvre-la, puis Partager → Copier le lien.');
     setErr('');
-    let { url, vid } = link;
-    const code = link.p === 'TikTok' && !vid ? shortCode(url) : null;
+    let { url } = link;
+    const code = link.p === 'TikTok' && !link.vid ? shortCode(url) : null;
     if (code) {
       setBusy(true);
       const found = await resolveShort(code);
       if (!ouvert.current) return;
       setBusy(false);
       if (found?.missing) return setErr('Ce lien court ne mène à aucune vidéo : copie-le à nouveau depuis TikTok.');
-      if (found) ({ url, vid } = found); // lecture impossible : on publie quand même, avec la pochette
+      // l'edit est gardé : on n'enregistre pas un lien qu'on ne saurait pas afficher
+      if (!found)
+        return setErr('Impossible de lire ce lien court pour le moment : réessaie, ou colle l’adresse complète.');
+      url = found.url;
     }
-    dispatch({ type: 'postEdit', f: { al: f.al, s: f.s }, url, vid, h: f.h.trim() });
+    if (EDA(st).some(e => e.u === '*' && e.url === url)) return setErr('Tu as déjà posté ce lien.');
+    dispatch({ type: 'postEdit', id: newId(), f: { al: f.al, s: f.s }, url, h: f.h.trim() });
   };
 
   return (
@@ -117,7 +125,7 @@ function PostBody({ init }) {
       <input
         id="edh"
         className="fi mt-1"
-        maxLength={48}
+        maxLength={TITLE_MAX}
         placeholder="Ex : Le drop de Tchoin"
         value={f.h}
         onChange={e => set({ h: e.target.value })}
@@ -126,6 +134,25 @@ function PostBody({ init }) {
         Tu gagnes <b>+{XP.ed} XP</b> (une fois par son) et le badge <b>Monteur</b>. Avec un lien TikTok, ta vraie vidéo
         s’affiche et se lit ici.
       </p>
+      {st.user ? (
+        <p className="mut mt-2 text-sm">Il sera visible par tout le monde, sous ton pseudo.</p>
+      ) : supabase ? (
+        <p className="mut mt-2 text-sm">
+          Sans compte, ton edit reste sur cet appareil.{' '}
+          <button
+            className="lnk"
+            onClick={() => {
+              dispatch({ type: 'npx' });
+              dispatch({ type: 'auo' });
+            }}
+          >
+            Connecte-toi
+          </button>{' '}
+          pour que tout le monde le voie.
+        </p>
+      ) : (
+        <p className="mut mt-2 text-sm">Ton edit reste sur cet appareil.</p>
+      )}
       <button className="btn mt-3 w-full justify-center" onClick={submit} disabled={busy} aria-busy={busy}>
         {busy ? 'Lecture du lien…' : 'Publier l’edit'}
       </button>

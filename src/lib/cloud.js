@@ -1,6 +1,7 @@
-/* Lecture et écriture des données d'un compte (profil, notes, avis, favoris, liste, écoutes, explications, XP, punchlines) dans Supabase.
+/* Lecture et écriture des données d'un compte (profil, notes, avis, favoris, liste, écoutes, explications, XP, punchlines, edits) dans Supabase.
    Chaque fonction d'écriture renvoie null si tout va bien, sinon un message d'erreur. */
 import { AL, P, S } from '../data/index.js';
+import { cleanEdit } from '../store/edits.js';
 import { cleanAnn, cleanPl, isPropKey, propKey } from '../store/proposals.js';
 import { supabase } from './supabase.js';
 
@@ -30,7 +31,7 @@ async function readAll(query) {
 
 /** Profil, notes et punchlines du compte, au format de l'état de l'app. Lance une erreur si la lecture échoue. */
 export async function fetchAccount(uid) {
-  const [p, ratings, l, saves, events, expl, ev, pv, rep] = await Promise.all([
+  const [p, ratings, l, saves, events, expl, ev, pv, rep, edits, el] = await Promise.all([
     supabase.from('profiles').select('username, xp').eq('id', uid).single(),
     readAll(() =>
       supabase
@@ -71,6 +72,8 @@ export async function fetchAccount(uid) {
     readAll(() =>
       supabase.from('punchline_reports').select('punchline_id').eq('user_id', uid).order('punchline_id')
     ).catch(() => []),
+    readAll(() => editRows().eq('user_id', uid)).catch(() => []), // table absente tant que le schéma n'est pas relancé
+    fetchEditLikes(uid).catch(() => ({})),
   ]);
   const err = p.error || l.error;
   if (err) throw err;
@@ -92,6 +95,8 @@ export async function fetchAccount(uid) {
     l: marks(SAVES.l),
     ev,
     pv,
+    el,
+    ned: edits.map(x => toEdit(x, el)).filter(Boolean),
     rep: Object.fromEntries(rep.map(x => [x.punchline_id, true])),
     // explications de punchlines (une par punchline) et annotations de lignes
     my: Object.fromEntries(
@@ -119,6 +124,92 @@ export async function fetchAccount(uid) {
       )
       .filter(Boolean),
   };
+}
+
+/* edits : la clé étrangère est nommée, la table des « j'aime » relie elle aussi edits et profils */
+const EDIT_COLS =
+  'id, user_id, url, title, track_id, tags, ambiance, likes_count, created_at, profiles!edits_user_id_fkey(username)';
+const editRows = () => supabase.from('edits').select(EDIT_COLS).order('created_at', { ascending: false }).order('id');
+
+/** « J'aime » posés par l'utilisateur : { <id de l'edit>: true }. */
+async function fetchEditLikes(uid) {
+  const rows = await readAll(() => supabase.from('edit_likes').select('edit_id').eq('user_id', uid).order('edit_id'));
+  return Object.fromEntries(rows.map(x => [x.edit_id, true]));
+}
+
+/** Ligne de la table → edit de l'app (null si elle ne passe pas la vérification). `own` : mes « j'aime », retirés du compte. */
+const toEdit = (x, own) =>
+  x.profiles &&
+  cleanEdit({
+    id: x.id,
+    uid: x.user_id,
+    u: x.profiles.username,
+    s: x.track_id,
+    url: x.url,
+    title: x.title,
+    t: x.tags,
+    am: x.ambiance,
+    l: x.likes_count - (own[x.id] ? 1 : 0),
+    d: x.created_at,
+  });
+
+/** Les 200 edits les plus récents de tout le monde (visiteurs compris). Lance une erreur si la lecture échoue. */
+export async function fetchEdits(uid) {
+  const [rows, own] = await Promise.all([editRows().limit(200), uid ? fetchEditLikes(uid) : {}]);
+  if (rows.error) throw rows.error;
+  return rows.data.map(x => toEdit(x, own)).filter(Boolean);
+}
+
+/** Publie les edits ajoutés à la liste et supprime ceux que l'utilisateur vient de retirer (`gone` : { id: true }). */
+export async function syncEdits(uid, prev, next, prevGone, gone) {
+  const had = new Set(prev.map(x => x.id));
+  const add = next
+    .filter(x => !had.has(x.id) && !gone[x.id])
+    .map(x => ({
+      id: x.id,
+      user_id: uid,
+      url: x.url,
+      title: x.title,
+      album_id: x.al,
+      track_id: x.s,
+      tags: x.t,
+      ambiance: x.am,
+    }));
+  const del = Object.keys(gone).filter(id => !prevGone[id]);
+  try {
+    if (add.length) {
+      const { error } = await supabase.from('edits').insert(add);
+      if (error?.code === 'PGRST205')
+        return 'la base doit être mise à jour (relance supabase-schema.sql) pour publier un edit';
+      if (error) return error.code === '23505' ? 'tu as déjà posté ce lien' : error.message;
+    }
+    if (del.length) {
+      const { error } = await supabase.from('edits').delete().eq('user_id', uid).in('id', del);
+      if (error) return error.message;
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
+}
+
+/** Enregistre les « j'aime » d'edits ajoutés ou retirés entre deux états { id: true }. */
+export async function syncEditLikes(uid, prev, next) {
+  try {
+    for (const id of new Set([...Object.keys(prev), ...Object.keys(next)])) {
+      if (!!prev[id] === !!next[id]) continue;
+      const row = { user_id: uid, edit_id: id },
+        t = supabase.from('edit_likes');
+      const { error } = next[id] ? await t.insert(row) : await t.delete().match(row);
+      if (error?.code === 'PGRST205')
+        return 'la base doit être mise à jour (relance supabase-schema.sql) pour aimer un edit';
+      if (error?.code === '23503') return 'cet edit a été supprimé';
+      if (error && error.code !== '23505') return error.message; // 23505 : déjà aimé
+    }
+  } catch (e) {
+    return String(e.message || e);
+  }
+  return null;
 }
 
 /**
