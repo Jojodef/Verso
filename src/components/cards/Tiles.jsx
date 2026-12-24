@@ -7,7 +7,7 @@ import ArtistLink from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
 import { CertBadge, CertDisc } from '../Certification.jsx';
-import { Mini, Vin } from '../ui/Vinyl.jsx';
+import { Vin } from '../ui/Vinyl.jsx';
 
 function Heart({ k, className = '' }) {
   const { st, dispatch } = useApp();
@@ -24,13 +24,24 @@ function Heart({ k, className = '' }) {
   );
 }
 
-/** Carte d'album : pochette nue (favori en haut à droite), et une seule note cliquable sous le titre. */
-export function AlbumTile({ id, noArtist = false }) {
+/** La seule note d'une carte, cliquable : la moyenne (la tienne tant que personne d'autre n'a noté). */
+function TileRate({ k, o, children }) {
   const { st } = useApp();
+  const v = avg(st, o, k);
+  return (
+    <p className="tl-rate">
+      <Vin v={v} z="1.25rem" k={k} act="rate" />
+      <b className="num">{note(v)}</b>
+      {children}
+    </p>
+  );
+}
+
+/** Carte d'album : pochette nue (favori en haut à droite), et une seule note sous le titre. */
+export function AlbumTile({ id, noArtist = false }) {
   const nav = useNav();
   const a = AL[id],
-    k = 'a:' + id,
-    v = avg(st, a, k);
+    k = 'a:' + id;
   return (
     <article className="tl has-disc" role="listitem">
       <div className="tlc">
@@ -57,23 +68,19 @@ export function AlbumTile({ id, noArtist = false }) {
           {a.y} · {a.kd}
         </span>
       </p>
-      <p className="tl-rate">
-        <Vin v={v} z="1.25rem" k={k} act="rate" />
-        <b className="num">{note(v)}</b>
-      </p>
+      <TileRate k={k} o={a} />
     </article>
   );
 }
 
-/** Pochette de son : note, favori, et ▶ pour écouter l'extrait sur sa fiche. */
+/** Carte de son : comme un album, avec ▶ sur la pochette pour écouter l'extrait sur sa fiche. */
 export function SoundTile({ id }) {
-  const { st } = useApp();
   const nav = useNav();
   const s = S[id],
     a = AL[s.al],
     k = 's:' + id;
   return (
-    <article className="tl snd" role="listitem">
+    <article className="tl" role="listitem">
       <div className="tlc">
         <button
           className="block w-full"
@@ -82,7 +89,6 @@ export function SoundTile({ id }) {
         >
           <Cover a={s.al} className="lift" alt={false} />
         </button>
-        {st.f[k] ? <span className="sticker">Favori</span> : null}
         <button
           className="tpl"
           onClick={() => nav({ v: 'tr', s: id, pl: true })}
@@ -90,10 +96,7 @@ export function SoundTile({ id }) {
         >
           <Icon n="p" fill size={18} />
         </button>
-        <div className="ov">
-          <Vin v={st.r[k] || 0} z="1.1rem" k={k} act="rate" />
-          <Heart k={k} />
-        </div>
+        <Heart k={k} className="hrt-top" />
       </div>
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {s.t}
@@ -105,10 +108,9 @@ export function SoundTile({ id }) {
         <span aria-hidden="true">·</span>
         <span className="truncate">{a.t}</span>
       </p>
-      <p className="mt-1 flex flex-wrap items-center gap-x-3">
-        <Mini v={avg(st, s, k)} />
+      <TileRate k={k} o={s}>
         <span className="mut meta hidden text-xs sm:inline">{s.d}</span>
-      </p>
+      </TileRate>
     </article>
   );
 }

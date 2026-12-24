@@ -205,41 +205,6 @@ body[data-v='home'].hs .srchw {
 .tlc {
   position: relative;
 }
-.ov {
-  position: absolute;
-  z-index: 4;
-  left: 0.35rem;
-  right: 0.35rem;
-  bottom: 0.35rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.25rem;
-  padding: 0.35rem 0.35rem 0.35rem 0.5rem;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 18px -8px var(--shadow);
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.18s,
-    transform 0.18s;
-}
-.tlc:hover .ov,
-.tlc:focus-within .ov {
-  opacity: 1;
-  transform: none;
-}
-@media (hover: none) {
-  .ov {
-    opacity: 1;
-    transform: none;
-  }
-}
-.ov .vr {
-  --vg: 0.08rem;
-}
 .hrt {
   width: 2rem;
   height: 2rem;
@@ -256,7 +221,7 @@ body[data-v='home'].hs .srchw {
   color: var(--brick-text);
 }
 
-/* carte d'album : un seul bouton discret sur la pochette, le favori */
+/* cartes d'album et de son : un seul bouton discret en haut de la pochette, le favori */
 .hrt.hrt-top {
   position: absolute;
   z-index: 4;
@@ -304,8 +269,9 @@ body[data-v='home'].hs .srchw {
 }
 .tl-rate {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  column-gap: 0.5rem;
   min-height: 2.25rem;
 }
 .tl-rate .vr {
@@ -355,15 +321,8 @@ body[data-v='home'].hs .srchw {
 .tlg .cdisc-back {
   left: 13%;
 }
-.tlg .tl-rate .vd,
-.tlg .snd .vd {
+.tlg .tl-rate .vd {
   --z: 1rem;
-}
-.tlg .snd .ov .vd {
-  --z: 0.82rem;
-}
-.tlg .snd .ov {
-  padding-left: 0.3rem;
 }
 @media (max-width: 639px) {
   .tlg h3 {
@@ -379,9 +338,7 @@ body[data-v='home'].hs .srchw {
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
     gap: 1.6rem 1.6rem;
   }
-  .tlg .tl-rate .vd,
-  .tlg .snd .vd,
-  .tlg .snd .ov .vd {
+  .tlg .tl-rate .vd {
     --z: 1.1rem;
   }
 }
