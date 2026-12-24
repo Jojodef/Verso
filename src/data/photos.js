@@ -30,6 +30,18 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2018_-_Damso_-_009_(cropped).jpg',
     at: [0.5, 0.34, 0.9],
   },
+  dinos: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Dinos_Rappeur.jpg/960px-Dinos_Rappeur.jpg',
+    by: 'Doctornoss',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Dinos_Rappeur.jpg',
+  },
+  'freeze-corleone': {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/1/11/Freeze_Corleone.jpg',
+    by: 'Owen Da Silva-Manière',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Freeze_Corleone.jpg',
+  },
   gazo: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/P2N2023Gazo_2.jpg/960px-P2N2023Gazo_2.jpg',
     by: 'Selbymay',
@@ -43,6 +55,12 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Gradur.jpg',
     at: [0.48, 0.4, 0.85],
+  },
+  hamza: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Hamza_-2.jpg/960px-Hamza_-2.jpg',
+    by: '200izo',
+    lic: 'CC BY 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Hamza_-2.jpg',
   },
   iam: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg/960px-IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg',
@@ -85,6 +103,12 @@ export const PHOTOS = {
     lic: 'CC BY 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:La_Fouine.jpg',
     at: [0.57, 0.3, 0.75],
+  },
+  'la-mano-1-9': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/La_Mano_1.9_-_Chauffer_dans_la_noirceur_2025.jpg/960px-La_Mano_1.9_-_Chauffer_dans_la_noirceur_2025.jpg',
+    by: 'Stéphane Mahot',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:La_Mano_1.9_-_Chauffer_dans_la_noirceur_2025.jpg',
   },
   lacrim: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Lacrim_en_2012.png/960px-Lacrim_en_2012.png',
@@ -183,6 +207,12 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Supreme_NTM_festivalbeauregard_jbquentin2019.jpg',
     at: [0.53, 0.5, 0.9],
+  },
+  tiakola: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/TiakolaConcert.jpg/960px-TiakolaConcert.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:TiakolaConcert.jpg',
   },
   vald: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Vald_Hip_Hop_2015.jpg/960px-Vald_Hip_Hop_2015.jpg',

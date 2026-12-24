@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-23T17:48:22.485Z",
+  "genere_le": "2026-12-24T16:34:00.768Z",
   "artistes": [
     {
       "id": "iam",
@@ -217,6 +217,48 @@
       "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
       "albums": 12,
       "titres": 180
+    },
+    {
+      "id": "la-mano-1-9",
+      "nom": "La Mano 1.9",
+      "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c",
+      "albums": 2,
+      "titres": 33
+    },
+    {
+      "id": "jolagreen23",
+      "nom": "Jolagreen23",
+      "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd",
+      "albums": 6,
+      "titres": 68
+    },
+    {
+      "id": "tiakola",
+      "nom": "Tiakola",
+      "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
+      "albums": 5,
+      "titres": 61
+    },
+    {
+      "id": "hamza",
+      "nom": "Hamza",
+      "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e",
+      "albums": 8,
+      "titres": 133
+    },
+    {
+      "id": "freeze-corleone",
+      "nom": "Freeze Corleone",
+      "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9",
+      "albums": 6,
+      "titres": 79
+    },
+    {
+      "id": "dinos",
+      "nom": "Dinos",
+      "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979",
+      "albums": 5,
+      "titres": 85
     }
   ]
 }

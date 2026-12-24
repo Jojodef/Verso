@@ -1,0 +1,667 @@
+{
+  "id": "jolagreen23",
+  "nom": "Jolagreen23",
+  "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "2001-03-23",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "23",
+      "mbid": "7435ccec-786b-4a45-9da6-03c6deb51527",
+      "type": "EP",
+      "date": "2023-03-23",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "5817b515-136a-4db2-82c2-fc05e3a59d19",
+        "date": "2023-03-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-03-23",
+          "pays": "XW",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7435ccec-786b-4a45-9da6-03c6deb51527/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7435ccec-786b-4a45-9da6-03c6deb51527/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "727BOEING",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "fbb76333-294d-4804-afc0-d5c70e791f7e"
+        },
+        {
+          "n": 2,
+          "titre": "45RUE",
+          "duree": "2:02",
+          "duree_ms": 122000,
+          "mbid": "505b5adf-5568-4730-a3ae-08fcc3f36e39"
+        },
+        {
+          "n": 3,
+          "titre": "AMAR’E STOUDEMIRE32",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "c282c4eb-c695-45e9-a10c-be0e1cd99c97"
+        },
+        {
+          "n": 4,
+          "titre": "M98B",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "00765efe-915d-47f9-9805-881318fb4657"
+        },
+        {
+          "n": 5,
+          "titre": "HKP30",
+          "duree": "1:58",
+          "duree_ms": 118000,
+          "mbid": "e1e8a201-213b-437d-851b-19b7250ffba5"
+        },
+        {
+          "n": 6,
+          "titre": "5008",
+          "duree": "1:56",
+          "duree_ms": 116000,
+          "mbid": "1508d1d3-de23-45a0-a37b-9a9b2aa9b33b"
+        }
+      ]
+    },
+    {
+      "titre": "888823",
+      "mbid": "0f951af0-189e-4624-935e-b6a8d49e53b8",
+      "type": "EP",
+      "date": "2023-08-30",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "ed531589-8f29-49d9-aa39-50517bbb978d",
+        "date": "2023-08-30",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-08-30",
+          "pays": "XW",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0f951af0-189e-4624-935e-b6a8d49e53b8/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0f951af0-189e-4624-935e-b6a8d49e53b8/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "DALL-E",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "a47c333e-b3df-4039-a42b-816f296587c3"
+        },
+        {
+          "n": 2,
+          "titre": "823YODA",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "2d7c4c2a-39f5-48bb-9a95-3288c4155ec1"
+        },
+        {
+          "n": 3,
+          "titre": "BIG PANZER",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "3be4a26b-dd29-48cf-a14d-b7f9b28e7def"
+        },
+        {
+          "n": 4,
+          "titre": "333",
+          "duree": "1:59",
+          "duree_ms": 119000,
+          "mbid": "64a0159e-09f2-4f9f-bd57-4db0b7025506"
+        },
+        {
+          "n": 5,
+          "titre": "888",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "mbid": "195a1bb9-2f0f-405c-ada2-07cf9aa21ea6"
+        },
+        {
+          "n": 6,
+          "titre": "W.A.R.",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "7bc3037f-aa5c-455c-9f6d-e46024fea9a2"
+        }
+      ]
+    },
+    {
+      "titre": "RECHERCHE&DESTRUCTION",
+      "mbid": "a561f2e7-9728-4966-9cf9-145605eabdf9",
+      "type": "Album",
+      "date": "2023-12-15",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "3988ca48-4e39-40fb-aaa4-2200e44d4140",
+        "date": "2023-12-15",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-12-15",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a561f2e7-9728-4966-9cf9-145605eabdf9/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a561f2e7-9728-4966-9cf9-145605eabdf9/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "12HEURES MINUIT",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "8dbbb7e1-c19d-4332-82d8-c2e7423dfe83"
+        },
+        {
+          "n": 2,
+          "titre": "JOUR J",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "680afc48-1e9b-4de6-9a5d-f8646c79bc1c"
+        },
+        {
+          "n": 3,
+          "titre": "GANGTAKA",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "72027b36-ba0a-4cde-a3d6-f848f6eee4c4"
+        },
+        {
+          "n": 4,
+          "titre": "JE CONNAIS LA PATIENCE",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "f9c42622-3bc5-410a-83b8-fcdd1624b087"
+        },
+        {
+          "n": 5,
+          "titre": "0.92",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "e7dbb204-a8d6-4628-8cff-36ed99cab37f"
+        },
+        {
+          "n": 6,
+          "titre": "C17",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "99b82a50-6736-435b-9706-402783312234"
+        },
+        {
+          "n": 7,
+          "titre": "OKC",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "577b3f2d-8a79-4627-ac80-830a9f0626a2"
+        },
+        {
+          "n": 8,
+          "titre": "MAYBACH F.L.O",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "6b8bffde-0c4b-485c-8b24-156610a82562"
+        },
+        {
+          "n": 9,
+          "titre": "DESPERATE BRIKLIFE…",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "4e3ba069-712b-4363-aa77-c003a4ff5a59"
+        },
+        {
+          "n": 10,
+          "titre": "AIMBOT (2021VERSION)",
+          "duree": "1:36",
+          "duree_ms": 96000,
+          "mbid": "578fec36-5b41-404d-880a-2391e4f2db2c"
+        },
+        {
+          "n": 11,
+          "titre": "DRAGON2KOMODO",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "9c5fa138-f621-4ac3-bf7e-9fdc9ac710a9"
+        },
+        {
+          "n": 12,
+          "titre": "BBP (BROKE.BEFORE.PRIME)",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "e52b8272-628d-451c-925e-a14d40ad752e"
+        }
+      ]
+    },
+    {
+      "titre": "+99XP",
+      "mbid": "78c112e9-a428-405b-884c-0b84c05d1ce4",
+      "type": "Album",
+      "date": "2024-11-08",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "04782820-e236-45fe-a362-630b66e13eb7",
+        "date": "2024-11-08",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-11-08",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/78c112e9-a428-405b-884c-0b84c05d1ce4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/78c112e9-a428-405b-884c-0b84c05d1ce4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "JOLLY ROGER",
+          "duree": "1:40",
+          "duree_ms": 100000,
+          "mbid": "3292b3f0-0c2f-4e7c-9fa5-6b819b0161ff"
+        },
+        {
+          "n": 2,
+          "titre": "LONGLIFE NICKY LARSON",
+          "duree": "4:35",
+          "duree_ms": 275000,
+          "mbid": "5064f6b4-6fc8-4709-9ebe-a67e5cdcc79a"
+        },
+        {
+          "n": 3,
+          "titre": "ESSKE ?",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "b97999d3-0f14-4dcc-ad1d-8f5f55443c21"
+        },
+        {
+          "n": 4,
+          "titre": "1.2.3 (2023VERSION)",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "8b8e7db5-45ab-4154-8b96-153329a1185d"
+        },
+        {
+          "n": 5,
+          "titre": "STALINGRAD",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "25ed4219-40a7-4972-8255-d7987fba30e3"
+        },
+        {
+          "n": 6,
+          "titre": "CRASH BANDICOOT",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "0394c2b1-b6f1-4b07-90c4-022b53b12529"
+        },
+        {
+          "n": 7,
+          "titre": "PUTAIN D’HIVER",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "47801991-305f-45b5-8dda-6a8551dbe623"
+        },
+        {
+          "n": 8,
+          "titre": "4BULLDOG",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "b2a4610a-7fe6-460e-b7db-46919dc9ee63"
+        },
+        {
+          "n": 9,
+          "titre": "PLUS LE MÊME",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "89331442-c3cd-4856-b0a0-7d46f0342c5c"
+        },
+        {
+          "n": 10,
+          "titre": "HELLCAT OU CAMARO",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "27e40d75-946a-4219-a0fb-f8c14bd9c4f2"
+        },
+        {
+          "n": 11,
+          "titre": "BRICK BY BRICK",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "35681183-1a1a-4995-a40b-cee48f91515f"
+        },
+        {
+          "n": 12,
+          "titre": "SLIDE",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "mbid": "9cb63419-26db-4d83-9b01-60b620f80b71"
+        },
+        {
+          "n": 13,
+          "titre": "360TRICKSHOT",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "b7fce113-aab7-43d1-a589-5b10444496d4"
+        },
+        {
+          "n": 14,
+          "titre": "800€",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "949150c7-d692-416e-8de0-c3f67a068c7d"
+        },
+        {
+          "n": 15,
+          "titre": "KEDOISJFAIRE",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "f0d8b71a-0e19-4ffa-9149-a73934cfbdea"
+        }
+      ]
+    },
+    {
+      "titre": "GOTY EDITION",
+      "mbid": "9944518e-8ffd-4739-9d11-84daa11454ca",
+      "type": "EP",
+      "date": "2025-03-23",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "5bf80613-4a8e-4937-9f65-b3ecea33e9a0",
+        "date": "2025-03-23",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2025-03-23",
+          "pays": "FR",
+          "titres": 6
+        },
+        {
+          "date": "2025-04-25",
+          "pays": "XW",
+          "titres": 9
+        },
+        {
+          "date": "2025-07-18",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/9944518e-8ffd-4739-9d11-84daa11454ca/front-250",
+        "url_500": "https://coverartarchive.org/release-group/9944518e-8ffd-4739-9d11-84daa11454ca/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "GUTEN TAG",
+          "duree": "2:51",
+          "duree_ms": 171373,
+          "mbid": "fe1e4792-001e-408b-b542-355d1f83bcb9"
+        },
+        {
+          "n": 2,
+          "titre": "APPEL D’UN BRO",
+          "duree": "3:17",
+          "duree_ms": 197080,
+          "mbid": "e6a8b963-52bb-43b7-b624-f29a90dd17a5"
+        },
+        {
+          "n": 3,
+          "titre": "1RUE PHILIPPE DE METZ",
+          "duree": "3:17",
+          "duree_ms": 197267,
+          "mbid": "a86d4499-f289-4f6c-9356-0cfff780074c"
+        },
+        {
+          "n": 4,
+          "titre": "300.000",
+          "duree": "3:05",
+          "duree_ms": 184720,
+          "mbid": "6672017d-523f-4d41-96b0-944d05658aae"
+        },
+        {
+          "n": 5,
+          "titre": "M4SHERMAN",
+          "duree": "2:39",
+          "duree_ms": 158760,
+          "mbid": "252d00df-bd8b-4109-a7d2-bb474ee59fd4"
+        },
+        {
+          "n": 6,
+          "titre": "DEEPSEEK",
+          "duree": "2:37",
+          "duree_ms": 157160,
+          "mbid": "9dfa30f6-8652-4530-a2ce-82c175fe409b"
+        }
+      ]
+    },
+    {
+      "titre": "23 JOURS PLUS TARD",
+      "mbid": "4aa0db06-89d9-44c9-a339-05d76364bc6e",
+      "type": "Album",
+      "date": "2026-03-13",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "ebf6549c-1cc8-4af1-85fe-50fa611cd61f",
+        "date": "2026-03-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2026-03-13",
+          "pays": "FR",
+          "titres": 23
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4aa0db06-89d9-44c9-a339-05d76364bc6e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4aa0db06-89d9-44c9-a339-05d76364bc6e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "MONSTRES&DEMONS",
+          "duree": "1:26",
+          "duree_ms": 86000,
+          "mbid": "be804d4f-6048-4293-8b4f-bc30140e220f"
+        },
+        {
+          "n": 2,
+          "titre": "JAPANEXPO",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "2a631783-3f68-403a-89b4-111e0e6f795e"
+        },
+        {
+          "n": 3,
+          "titre": "LOCKED UP",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "947ad060-f4bb-4af9-b6d4-87acc4075be4"
+        },
+        {
+          "n": 4,
+          "titre": "CRUELLA",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "0cbd3b84-a730-4611-b234-371a493e9110"
+        },
+        {
+          "n": 5,
+          "titre": "PHANTOM",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "c57287d9-b4ac-4a9b-9a5c-6e5520a32e92"
+        },
+        {
+          "n": 6,
+          "titre": "KADYROV",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "86ac3045-556b-4c52-bf36-cb14394f5050"
+        },
+        {
+          "n": 7,
+          "titre": "MON CARTOON",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "cb98e74a-2c97-40c1-b4a1-1b8d5c0eef35"
+        },
+        {
+          "n": 8,
+          "titre": "BLEUDECHANEL",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "0e0ccaf3-c0dc-42ad-8eee-8452d2a99418"
+        },
+        {
+          "n": 9,
+          "titre": "2319",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "bde84277-8fd2-4f3c-96e2-08a1dae6b96d"
+        },
+        {
+          "n": 10,
+          "titre": "INAZUMA11",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "dd647833-81fc-4acf-9363-977981207eec"
+        },
+        {
+          "n": 11,
+          "titre": "METAL",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "baf19d73-0af0-48b4-a2aa-2e7975b5ce5a"
+        },
+        {
+          "n": 12,
+          "titre": "LA QUÊTE",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "295b0418-8263-4aaa-91ad-e10d69a21840"
+        },
+        {
+          "n": 13,
+          "titre": "PAR LA FENÊTRE",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "1707a4a3-4ce8-413b-be76-f9d9ec03b94d"
+        },
+        {
+          "n": 14,
+          "titre": "M1030",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "7e2740ea-ef8c-4097-b248-73d72d506d28"
+        },
+        {
+          "n": 15,
+          "titre": "PARIS7",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "05542206-4d74-44f1-9aeb-40ef06d2b891"
+        },
+        {
+          "n": 16,
+          "titre": "2 TEMPS EN TEMPS",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "521bca3a-4c22-46ca-ad56-7c5af872a50c"
+        },
+        {
+          "n": 17,
+          "titre": "JME SENS DIFFERENT",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "mbid": "32ed0e5f-3b41-449a-9a34-4d3e94f43373"
+        },
+        {
+          "n": 18,
+          "titre": "FOUTULESEUM",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "c2529336-d427-4118-81f3-e0a959482328"
+        },
+        {
+          "n": 19,
+          "titre": "MARIA",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "a13d8244-6002-4b34-bc54-5c7bfc4e144d"
+        },
+        {
+          "n": 20,
+          "titre": "FAUX SOURIRE",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "b137a7c5-7c27-45a4-a9bd-7c002bb9a17f"
+        },
+        {
+          "n": 21,
+          "titre": "MADARASKIT",
+          "duree": "1:51",
+          "duree_ms": 111000,
+          "mbid": "e1718747-6cf6-4340-adcb-a92af7df1c02"
+        },
+        {
+          "n": 22,
+          "titre": "JOLAF",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "b445a067-97b1-475a-8cdf-7a64dd460e32"
+        },
+        {
+          "n": 23,
+          "titre": "23JOURSPLUSTARD",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "b47cffef-65e3-4575-ae43-5246ffa928d4"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T16:21:42.499Z"
+}

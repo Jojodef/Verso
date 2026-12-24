@@ -1,0 +1,316 @@
+{
+  "id": "la-mano-1-9",
+  "nom": "La Mano 1.9",
+  "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "Paris",
+  "debut": "2001-08-20",
+  "fin": null,
+  "genres": [],
+  "bio": {
+    "texte": "La Mano 1.9, ou simplement La Mano, nom de scène d’Ulrich Zie, est un rappeur, chanteur et acteur français, né le 20 août 2001 à Paris.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/La_Mano_1.9",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "R.A.T",
+      "mbid": "66d0cf8d-75cb-4c5a-b17b-d89c6a3b0a93",
+      "type": "Album",
+      "date": "2025-06-27",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "1f9e8288-89f1-4d25-a863-3cf974288a9b",
+        "date": "2025-06-27",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-06-27",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2025-11-13",
+          "pays": null,
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/66d0cf8d-75cb-4c5a-b17b-d89c6a3b0a93/front-250",
+        "url_500": "https://coverartarchive.org/release-group/66d0cf8d-75cb-4c5a-b17b-d89c6a3b0a93/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Encore",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "229364f5-5113-47f2-a744-af9ca798b37d"
+        },
+        {
+          "n": 2,
+          "titre": "Handek",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "mbid": "4ba98ec3-9cf1-4efb-b955-4df2a6fb0da7"
+        },
+        {
+          "n": 3,
+          "titre": "I’m Sorry",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "d11a4931-0789-42c2-b561-6858314aeb0a"
+        },
+        {
+          "n": 4,
+          "titre": "4K",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "c7790982-5687-4961-980b-0fd809529e13"
+        },
+        {
+          "n": 5,
+          "titre": "Crime ensoleillé",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "022d6df5-bf7c-4d5f-8fa9-c0b6608eec0b"
+        },
+        {
+          "n": 6,
+          "titre": "Mailler",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "d9e67d9d-610a-489a-add6-f8586f28b604"
+        },
+        {
+          "n": 7,
+          "titre": "City",
+          "duree": "2:10",
+          "duree_ms": 130000,
+          "mbid": "53869650-75e0-4be7-b898-b911b45f1d3d"
+        },
+        {
+          "n": 8,
+          "titre": "27.06.25 (Magie)",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "ba04ffbf-af44-4b41-a73b-4dea3634aca5"
+        },
+        {
+          "n": 9,
+          "titre": "BUSINESSMAN",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "13869e2f-7e5f-4aca-8810-d3a051a6db3a"
+        },
+        {
+          "n": 10,
+          "titre": "Bomberman",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "3a648f65-7bdd-4873-b866-680a9d1e761d"
+        },
+        {
+          "n": 11,
+          "titre": "Fourmi",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "9ac85a58-bb03-4b71-baf6-560ce35bcbe6"
+        },
+        {
+          "n": 12,
+          "titre": "Célibataire",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "7c1b4c0c-8437-4147-a09b-ddc67abdcf79"
+        },
+        {
+          "n": 13,
+          "titre": "Sexy Woman",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "1555b590-0e20-4899-89b4-a72cc99d4482"
+        },
+        {
+          "n": 14,
+          "titre": "No pain, No Gain",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "647fe7d9-dcc6-48cb-9a48-d8a2a680a4d9"
+        },
+        {
+          "n": 15,
+          "titre": "LVL UP",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "c58c4ada-8ee6-47ee-9eab-e3282639bdcd"
+        },
+        {
+          "n": 16,
+          "titre": "SWAT",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "5c62793d-135f-411c-84c5-a80ea7c6df4e"
+        },
+        {
+          "n": 17,
+          "titre": "Génération",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "c0a02123-19ec-49c5-969f-d485477007ee"
+        },
+        {
+          "n": 18,
+          "titre": "Kilo",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "a1cc5252-2479-49c0-97c2-e7ad346f0146"
+        }
+      ]
+    },
+    {
+      "titre": "BLESSED",
+      "mbid": "f0d0108e-62b5-45f5-9858-e162fb7322bd",
+      "type": "Album",
+      "date": "2026-10-01",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "e3719176-d7ef-4cc6-9e16-0769cd20478f",
+        "date": "2026-10-01",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-10-01",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f0d0108e-62b5-45f5-9858-e162fb7322bd/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f0d0108e-62b5-45f5-9858-e162fb7322bd/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Chicago",
+          "duree": "2:51",
+          "duree_ms": 170920,
+          "mbid": "96d71917-d9b0-4415-b00f-e918c7a7aa1c"
+        },
+        {
+          "n": 2,
+          "titre": "Tequila Shot",
+          "duree": "2:10",
+          "duree_ms": 129880,
+          "mbid": "d0d085ba-1cd0-4866-b107-8ef84373acfc"
+        },
+        {
+          "n": 3,
+          "titre": "MMA",
+          "duree": "2:28",
+          "duree_ms": 147773,
+          "mbid": "5c51d5f9-c147-4a2f-8dbd-bbbb86c2ec90"
+        },
+        {
+          "n": 4,
+          "titre": "Michael Olise",
+          "duree": "2:09",
+          "duree_ms": 129053,
+          "mbid": "e8310f35-ae35-47ca-b340-e46896b644a0"
+        },
+        {
+          "n": 5,
+          "titre": "Lok Lak",
+          "duree": "2:51",
+          "duree_ms": 170613,
+          "mbid": "a2f07a2d-204d-4897-9e88-692ce49f2e4c"
+        },
+        {
+          "n": 6,
+          "titre": "24 carats",
+          "duree": "2:45",
+          "duree_ms": 165280,
+          "mbid": "32a6ca38-5b25-4bf9-973c-1416dbee0459"
+        },
+        {
+          "n": 7,
+          "titre": "Dominé",
+          "duree": "2:53",
+          "duree_ms": 172933,
+          "mbid": "bfc8f544-4da5-4b8f-bf84-ee7f2bbead45"
+        },
+        {
+          "n": 8,
+          "titre": "Chanel",
+          "duree": "2:29",
+          "duree_ms": 148653,
+          "mbid": "e32a03d1-a4fd-403e-a12c-0b1f40c058cb"
+        },
+        {
+          "n": 9,
+          "titre": "How Much",
+          "duree": "2:30",
+          "duree_ms": 149600,
+          "mbid": "2ae8baf6-fa46-407d-a0d2-c358c926bb91"
+        },
+        {
+          "n": 10,
+          "titre": "Talmen",
+          "duree": "2:53",
+          "duree_ms": 173400,
+          "mbid": "0da58d30-c807-4dff-a258-5c02aee50152"
+        },
+        {
+          "n": 11,
+          "titre": "Jet Set",
+          "duree": "2:30",
+          "duree_ms": 150013,
+          "mbid": "fa907df1-87c4-4c1a-bb21-e261e4eba5cf"
+        },
+        {
+          "n": 12,
+          "titre": "Derede",
+          "duree": "2:36",
+          "duree_ms": 155653,
+          "mbid": "01e71dfa-3116-4b4e-bd5d-521fb01c5876"
+        },
+        {
+          "n": 13,
+          "titre": "Strike",
+          "duree": "2:31",
+          "duree_ms": 151400,
+          "mbid": "ed0af52b-a1de-48fd-bd1e-20ab3ab1a937"
+        },
+        {
+          "n": 14,
+          "titre": "ATL",
+          "duree": "2:43",
+          "duree_ms": 163480,
+          "mbid": "fea4f31b-f99a-49d1-a7c6-1a0a4719f129"
+        },
+        {
+          "n": 15,
+          "titre": "Theresa Mendoza",
+          "duree": "2:48",
+          "duree_ms": 168427,
+          "mbid": "e2cba04d-13bd-4001-a3ea-5979233f76bc"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 2,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T16:21:40.333Z"
+}

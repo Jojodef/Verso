@@ -170,3 +170,40 @@ L'app essaie encore Apple Music à la lecture.
 - Suprême NTM · Suprême NTM · « On est encore là (II) » (3:57) → « On est encore là, Pt. 2 » (3:57) https://www.deezer.com/track/870864
 - TK · Dossier TK · « J’ai fait l’con » (0:00) → « J'ai fais l'con » (4:00) https://www.deezer.com/track/1623333622
 - WeRenoi · Diamant Noir · « 11.04.25 » (2:52) → « 11.04.2025 » (1:53) https://www.deezer.com/track/3340400181
+
+## Derniers albums importés
+
+34 album(s), 450 son(s) avec extrait.
+
+### Sans extrait Deezer (21)
+
+L'app essaie encore Apple Music à la lecture.
+
+- Dinos · Hiver à Paris · CRTL + V (3:16) : titre absent de l’album Deezer `rd3bccafb-67dd8260`
+- Freeze Corleone · THC · R.N.T (2:00) : titre absent de l’album Deezer `rf5ca1197-7a5a76dd`
+- Freeze Corleone · Projet Blue Beam · So Congo Part 2 (3:48) : sur Deezer, mais sans extrait `rb191121a-366bf562`
+- Freeze Corleone · Projet Blue Beam · Baton Rouge (3:34) : sur Deezer, mais sans extrait `rb191121a-62c4d249`
+- Freeze Corleone · ADC · Cash Money (2:17) : titre absent de l’album Deezer `r92cde637-dcd8505c`
+- Freeze Corleone · ADC · Eclipse (3:07) : titre absent de l’album Deezer `r92cde637-4853ed2e`
+- Hamza · Santa Sauce · Sans fin (4:08) : titre absent de l’album Deezer `r60368704-192afd26`
+- Kaaris · 43ème Bima · Intro (Bugsy) (1:10) : album absent de Deezer `r66b0a5a1-ec3aec4b`
+- Kaaris · 43ème Bima · Aides moi, tues moi (3:54) : album absent de Deezer `r66b0a5a1-4922f7cc`
+- Kaaris · 43ème Bima · Déjà vu (4:09) : album absent de Deezer `r66b0a5a1-d7462aab`
+- Kaaris · 43ème Bima · Mets moi prem’s (3:17) : album absent de Deezer `r66b0a5a1-915dcfdf`
+- Kaaris · 43ème Bima · Telephone (2:11) : album absent de Deezer `r66b0a5a1-20b77f1f`
+- Kaaris · 43ème Bima · Mes pulsions (4:04) : album absent de Deezer `r66b0a5a1-7b6fe227`
+- Kaaris · 43ème Bima · Qu’est ce qui nous arrive ? (3:29) : album absent de Deezer `r66b0a5a1-f0f79aea`
+- Kaaris · 43ème Bima · Aéroport (1:49) : album absent de Deezer `r66b0a5a1-3e5edb43`
+- Kaaris · 43ème Bima · Bouana (3:57) : album absent de Deezer `r66b0a5a1-bf7733d8`
+- Kaaris · 43ème Bima · On est chez nous partout (3:53) : album absent de Deezer `r66b0a5a1-64decdc8`
+- Kaaris · 43ème Bima · Mes pulsions (remix) (4:04) : album absent de Deezer `r66b0a5a1-eabe02cc`
+- Kaaris · 43ème Bima · Outro (2:34) : album absent de Deezer `r66b0a5a1-860bc709`
+- Tiakola · Mélo · Interlude (3:23) : titre absent de l’album Deezer `rf7c8f02f-9b5f19d0`
+- Tiakola · Mélo · M4rio de Kin (3:37) : titre absent de l’album Deezer `rf7c8f02f-8600be5d`
+
+### Titre écrit autrement sur Deezer (2), à relire
+
+- Hamza · H-24 · « Police Ass Nigga » (3:35) → « Police Ass N**** » (3:35) https://www.deezer.com/track/3271035871
+- Hamza · Zombie Life · « Tu me donnes des idées » (3:37) → « Tu Me Donne Des Idées » (3:37) https://www.deezer.com/track/4386555111
+
+### Corrigés à la main (0, extraits-corriges.json)

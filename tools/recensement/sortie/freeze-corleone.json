@@ -1,0 +1,774 @@
+{
+  "id": "freeze-corleone",
+  "nom": "Freeze Corleone",
+  "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1992-06-06",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Issa Lorenzo Diakhaté, dit Freeze Corleone, est un rappeur et producteur franco-sénégalais, né le 6 juin 1992 aux Lilas (Seine-Saint-Denis). Il est l’un des fondateurs du collectif 667 anciennement FFG et du trio CFR avec Norsacce et Osirus Jack.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Freeze_Corleone",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "F.D.T",
+      "mbid": "93f41fde-e56c-43fe-9570-3ad7462a43f1",
+      "type": "Mixtape",
+      "date": "2016-09-11",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "d75b6da9-9029-4e33-83e6-44c88adf4b40",
+        "date": "2016-09-11",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2016-09-11",
+          "pays": "XW",
+          "titres": 13
+        },
+        {
+          "date": "2016-09-11",
+          "pays": "FR",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/93f41fde-e56c-43fe-9570-3ad7462a43f1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/93f41fde-e56c-43fe-9570-3ad7462a43f1/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "2016 T’as Peur",
+          "duree": "4:35",
+          "duree_ms": 274773,
+          "mbid": "5b39e480-5adc-49c8-bc1e-4eced3c9b074"
+        },
+        {
+          "n": 2,
+          "titre": "Alphonse Karr",
+          "duree": "4:09",
+          "duree_ms": 249200,
+          "mbid": "e489f3a4-afce-441e-aaa2-9c48abd7bbad"
+        },
+        {
+          "n": 3,
+          "titre": "Madara",
+          "duree": "3:34",
+          "duree_ms": 214066,
+          "mbid": "ec890f5a-3b5d-4df0-822d-d044a182836d"
+        },
+        {
+          "n": 4,
+          "titre": "Comme ça",
+          "duree": "4:13",
+          "duree_ms": 252813,
+          "mbid": "8480b3d3-7c07-4fb2-8f19-57abbe4ee247"
+        },
+        {
+          "n": 5,
+          "titre": "Karim Et Nico",
+          "duree": "3:38",
+          "duree_ms": 218346,
+          "mbid": "fa3d1376-b7f6-43e5-91cc-364d8fb75ba0"
+        },
+        {
+          "n": 6,
+          "titre": "Luffy",
+          "duree": "2:43",
+          "duree_ms": 162706,
+          "mbid": "05343d68-2fc1-49ac-aac2-5caffa87cd54"
+        },
+        {
+          "n": 7,
+          "titre": "Mode Avion",
+          "duree": "4:35",
+          "duree_ms": 275479,
+          "mbid": "a95e705e-9aca-4ce1-8962-c8a76a5de882"
+        },
+        {
+          "n": 8,
+          "titre": "Toilettes",
+          "duree": "3:14",
+          "duree_ms": 194106,
+          "mbid": "595c57b7-85bf-41e9-8d0e-42dcc83c4776"
+        },
+        {
+          "n": 9,
+          "titre": "Q.B",
+          "duree": "3:42",
+          "duree_ms": 221746,
+          "mbid": "569e61aa-aae7-48ae-a388-7308e2a52831"
+        },
+        {
+          "n": 10,
+          "titre": "Le Chen",
+          "duree": "2:54",
+          "duree_ms": 173840,
+          "mbid": "e1073aa6-9d77-4fb4-b85b-7801c210aeac"
+        },
+        {
+          "n": 11,
+          "titre": "S/O Congo",
+          "duree": "3:34",
+          "duree_ms": 214466,
+          "mbid": "5a48145a-f302-4b5e-8e14-60e77407a136"
+        },
+        {
+          "n": 12,
+          "titre": "Ekip",
+          "duree": "3:51",
+          "duree_ms": 230573,
+          "mbid": "94a216b8-d185-4b67-a461-70c638650f21"
+        },
+        {
+          "n": 13,
+          "titre": "Mage Noir",
+          "duree": "6:20",
+          "duree_ms": 380386,
+          "mbid": "bcaac70d-58c8-469b-910e-d98f9bb10784"
+        }
+      ]
+    },
+    {
+      "titre": "THC",
+      "mbid": "f5ca1197-1c23-4984-a256-ee03d33fddf1",
+      "type": "Mixtape",
+      "date": "2017-09-11",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "a44d6c04-bfe6-4599-82e1-7bd4c6dcaea6",
+        "date": "2017-09-11",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2017-09-11",
+          "pays": "XW",
+          "titres": 12
+        },
+        {
+          "date": "2017-09-11",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f5ca1197-1c23-4984-a256-ee03d33fddf1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f5ca1197-1c23-4984-a256-ee03d33fddf1/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "THC",
+          "duree": "2:25",
+          "duree_ms": 144586,
+          "mbid": "d277c05e-f9f5-4d2a-bbfa-0c50fd869543"
+        },
+        {
+          "n": 2,
+          "titre": "Karin",
+          "duree": "2:53",
+          "duree_ms": 172746,
+          "mbid": "6288f8ee-5d2f-4f71-b207-7fe32928744c"
+        },
+        {
+          "n": 3,
+          "titre": "8P4C",
+          "duree": "1:58",
+          "duree_ms": 118200,
+          "mbid": "15178924-a188-417e-8fa8-0dd04f6d9ea4"
+        },
+        {
+          "n": 4,
+          "titre": "Gobi",
+          "duree": "3:24",
+          "duree_ms": 203933,
+          "mbid": "58789486-c788-4416-a0f3-1bffac5de04e"
+        },
+        {
+          "n": 5,
+          "titre": "R.N.T",
+          "duree": "2:00",
+          "duree_ms": 179586,
+          "mbid": "7a5a76dd-ec96-47af-bf72-9a10005fd069"
+        },
+        {
+          "n": 6,
+          "titre": "TX",
+          "duree": "3:21",
+          "duree_ms": 200786,
+          "mbid": "fc455e4d-cb92-43d9-9ce8-6163779bbf7f"
+        },
+        {
+          "n": 7,
+          "titre": "ABC",
+          "duree": "2:34",
+          "duree_ms": 154333,
+          "mbid": "b85d4c4e-f6cc-4265-8229-47ca27a262d0"
+        },
+        {
+          "n": 8,
+          "titre": "Présence Menaçante",
+          "duree": "2:43",
+          "duree_ms": 162533,
+          "mbid": "9ac2d033-24e5-44c3-baeb-02638661bc13"
+        },
+        {
+          "n": 9,
+          "titre": "Benjamins Bleus",
+          "duree": "4:02",
+          "duree_ms": 242200,
+          "mbid": "80ea18d9-921f-45e7-8428-54271246af99"
+        },
+        {
+          "n": 10,
+          "titre": "Vuvuzela",
+          "duree": "3:09",
+          "duree_ms": 188546,
+          "mbid": "80e55a9f-af3b-46bd-8b96-2a68ca6bf4d2"
+        },
+        {
+          "n": 11,
+          "titre": "Prof Chen",
+          "duree": "3:27",
+          "duree_ms": 206680,
+          "mbid": "e1831bca-1519-4854-ba73-1bcf0ecdc028"
+        },
+        {
+          "n": 12,
+          "titre": "Hassan II",
+          "duree": "2:44",
+          "duree_ms": 164360,
+          "mbid": "1d9ae6f4-583f-40e7-b132-701f0f6d38f1"
+        }
+      ]
+    },
+    {
+      "titre": "Projet Blue Beam",
+      "mbid": "b191121a-84c4-459b-9b11-db3352057e4c",
+      "type": "Album",
+      "date": "2018-11-13",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "21f72d4e-ce5a-46e0-a40a-763b07232188",
+        "date": "2018-11-13",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2018-11-13",
+          "pays": "XW",
+          "titres": 11
+        },
+        {
+          "date": "2025-02",
+          "pays": "FR",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b191121a-84c4-459b-9b11-db3352057e4c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b191121a-84c4-459b-9b11-db3352057e4c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "82d97a7d-1709-4838-88ce-7b6b5bb9a472"
+        },
+        {
+          "n": 2,
+          "titre": "Jeremy Lin",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "8397d8bb-9070-4f6c-9040-adf7b8310608"
+        },
+        {
+          "n": 3,
+          "titre": "3 Planètes",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "6da0c91c-9500-4706-8b3c-01ad30085d13"
+        },
+        {
+          "n": 4,
+          "titre": "Lester",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "764064fb-3391-4b9d-b61c-f92a4dbeebb0"
+        },
+        {
+          "n": 5,
+          "titre": "LRH",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "cd534b0f-2022-4f03-b584-75682382daa3"
+        },
+        {
+          "n": 6,
+          "titre": "Fentanyl",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "4ebaa702-cc3b-4cbf-87e4-a8ccd7ce4422"
+        },
+        {
+          "n": 7,
+          "titre": "So Congo Part 2",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "366bf562-8c22-42b5-bd82-5a2774991714"
+        },
+        {
+          "n": 8,
+          "titre": "Fredo Santana",
+          "duree": "4:31",
+          "duree_ms": 271000,
+          "mbid": "0abe17dc-3b67-4e35-871f-c80a184186db"
+        },
+        {
+          "n": 9,
+          "titre": "Baton Rouge",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "62c4d249-2e4d-4093-b4b2-d94146a7bb8a"
+        },
+        {
+          "n": 10,
+          "titre": "Sacrifice De Masse",
+          "duree": "4:52",
+          "duree_ms": 292000,
+          "mbid": "8cfdd527-062b-4f1a-8595-05d025fb5611"
+        },
+        {
+          "n": 11,
+          "titre": "Donquixote Doflamingo",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "ed45e9c4-131c-463d-8e9c-68feb4aa4fda"
+        }
+      ]
+    },
+    {
+      "titre": "LMF",
+      "mbid": "02d6ab53-90ed-4f96-86c1-52c63c40fbeb",
+      "type": "Album",
+      "date": "2020-09-11",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "05f81115-6afe-4eaf-aaf3-ff69c9d527ed",
+        "date": "2020-09-11",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-09-11",
+          "pays": "XW",
+          "titres": 17
+        },
+        {
+          "date": "2020-09-11",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/02d6ab53-90ed-4f96-86c1-52c63c40fbeb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/02d6ab53-90ed-4f96-86c1-52c63c40fbeb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Freeze Raël",
+          "duree": "4:29",
+          "duree_ms": 268947,
+          "mbid": "d6894c4d-b6e6-4dfc-af1d-3ceab66061c7"
+        },
+        {
+          "n": 2,
+          "titre": "Hors ligne",
+          "duree": "4:39",
+          "duree_ms": 278560,
+          "mbid": "2d98625a-7204-4b0b-8d45-c97b615a0f36"
+        },
+        {
+          "n": 3,
+          "titre": "Scellé, part.2",
+          "duree": "2:50",
+          "duree_ms": 170107,
+          "mbid": "a22c6c0f-1f95-4c28-b45e-5ae6f35d98dd"
+        },
+        {
+          "n": 4,
+          "titre": "Tarkov",
+          "duree": "3:51",
+          "duree_ms": 230827,
+          "mbid": "4bbb1393-668d-467f-8dbe-d63ebd93ffff"
+        },
+        {
+          "n": 5,
+          "titre": "Rap catéchisme",
+          "duree": "2:58",
+          "duree_ms": 178253,
+          "mbid": "57edbceb-db17-4363-90cd-2ed6667dc58f"
+        },
+        {
+          "n": 6,
+          "titre": "Stretch 4",
+          "duree": "2:55",
+          "duree_ms": 174853,
+          "mbid": "6e3e9c04-7554-4b2f-9fd5-816ccaeee4f7"
+        },
+        {
+          "n": 7,
+          "titre": "Pas de refrain",
+          "duree": "2:54",
+          "duree_ms": 174027,
+          "mbid": "e918d988-71be-4eb6-b667-995d7d74a9f1"
+        },
+        {
+          "n": 8,
+          "titre": "Big Pharma",
+          "duree": "3:40",
+          "duree_ms": 220053,
+          "mbid": "6e85f8e0-dd5f-4f0b-9291-0249cd4be24e"
+        },
+        {
+          "n": 9,
+          "titre": "Logo Audi",
+          "duree": "3:44",
+          "duree_ms": 223587,
+          "mbid": "9d318ab4-2860-4495-83d8-e4781c85efbd"
+        },
+        {
+          "n": 10,
+          "titre": "Moncler",
+          "duree": "4:00",
+          "duree_ms": 240253,
+          "mbid": "ccdf1c6b-67de-49ee-8851-12501987d025"
+        },
+        {
+          "n": 11,
+          "titre": "R.I.P. Pop Smoke",
+          "duree": "4:18",
+          "duree_ms": 258253,
+          "mbid": "8bb6be7c-ae31-4dcb-ba62-3803bf251c5b"
+        },
+        {
+          "n": 12,
+          "titre": "L’Art de la guerre",
+          "duree": "3:39",
+          "duree_ms": 219373,
+          "mbid": "c4d746f4-b738-4aad-9135-c02a012c638c"
+        },
+        {
+          "n": 13,
+          "titre": "Numérologie",
+          "duree": "3:49",
+          "duree_ms": 228987,
+          "mbid": "bd6c6f69-6cfd-4ce8-82c1-8820d5edfb5b"
+        },
+        {
+          "n": 14,
+          "titre": "Dans les buissons",
+          "duree": "4:45",
+          "duree_ms": 284693,
+          "mbid": "f888053f-04b4-4d89-ba2b-856944ec1698"
+        },
+        {
+          "n": 15,
+          "titre": "Desiigner",
+          "duree": "3:05",
+          "duree_ms": 185453,
+          "mbid": "b7fceb28-83f8-4384-8a8d-5f28816d7699"
+        },
+        {
+          "n": 16,
+          "titre": "PDM",
+          "duree": "6:05",
+          "duree_ms": 365467,
+          "mbid": "09e2b307-b388-454d-88ba-9ec2fdec899b"
+        },
+        {
+          "n": 17,
+          "titre": "Chen Laden",
+          "duree": "3:19",
+          "duree_ms": 199187,
+          "mbid": "b093bfbb-a4c1-45d8-994e-5aadbb9e2d32"
+        }
+      ]
+    },
+    {
+      "titre": "RIYAD SADIO",
+      "mbid": "9dce558b-b3b3-4909-a7fa-e84adbd963b1",
+      "type": "Album",
+      "date": "2022-03-04",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "a27da45b-a277-4537-b9be-bc324c5a114d",
+        "date": "2022-03-04",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2022-03-04",
+          "pays": "FR",
+          "titres": 11
+        },
+        {
+          "date": "2022-03-04",
+          "pays": "XW",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/9dce558b-b3b3-4909-a7fa-e84adbd963b1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/9dce558b-b3b3-4909-a7fa-e84adbd963b1/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "INTRO",
+          "duree": "2:31",
+          "duree_ms": 150909,
+          "mbid": "bac25fc2-fba6-4a32-af80-1159c67a8df5"
+        },
+        {
+          "n": 2,
+          "titre": "DÉGRADÉ",
+          "duree": "3:45",
+          "duree_ms": 224571,
+          "mbid": "db825f03-80e2-46a5-8c72-019ee96e592e"
+        },
+        {
+          "n": 3,
+          "titre": "SADIO RIYAD",
+          "duree": "3:13",
+          "duree_ms": 192727,
+          "mbid": "c076447d-fd08-4426-b604-9b5f4034b7e2"
+        },
+        {
+          "n": 4,
+          "titre": "BILLETS",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "51edf501-cbb0-4554-b050-214687e74792"
+        },
+        {
+          "n": 5,
+          "titre": "MOISSANITE",
+          "duree": "3:26",
+          "duree_ms": 206143,
+          "mbid": "f65da0e1-a687-4245-a588-542e7548c7db"
+        },
+        {
+          "n": 6,
+          "titre": "INTERLUDE",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "19d1f459-afe2-48be-b822-9adfccd3e03e"
+        },
+        {
+          "n": 7,
+          "titre": "OLIVINE",
+          "duree": "3:22",
+          "duree_ms": 201980,
+          "mbid": "b221ca5e-fdd5-47f1-864d-534592949bc5"
+        },
+        {
+          "n": 8,
+          "titre": "CARTIER",
+          "duree": "3:08",
+          "duree_ms": 187826,
+          "mbid": "6ab6a8aa-59aa-4a4c-b05b-c364ecf80228"
+        },
+        {
+          "n": 9,
+          "titre": "YASSER",
+          "duree": "2:52",
+          "duree_ms": 172088,
+          "mbid": "d67804b4-95fe-4e77-8bae-09a851536adf"
+        },
+        {
+          "n": 10,
+          "titre": "SCELLÉ PART. 4",
+          "duree": "4:02",
+          "duree_ms": 241633,
+          "mbid": "bc06c233-54d4-463c-8fae-b9d80bf42cc8"
+        },
+        {
+          "n": 11,
+          "titre": "OUTRO",
+          "duree": "2:03",
+          "duree_ms": 122791,
+          "mbid": "eab9b0ff-0806-4160-bf83-bd99a921b985"
+        }
+      ]
+    },
+    {
+      "titre": "ADC",
+      "mbid": "92cde637-21e8-4eda-875d-37ac10bb290e",
+      "type": "Album",
+      "date": "2023-09-11",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "42ad49f8-c5eb-4785-befd-22f94860b383",
+        "date": "2023-09-11",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-09-11",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2023-09-11",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2023-09-11",
+          "pays": "FR",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/92cde637-21e8-4eda-875d-37ac10bb290e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/92cde637-21e8-4eda-875d-37ac10bb290e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "MW2",
+          "duree": "4:48",
+          "duree_ms": 287948,
+          "mbid": "43bad742-fe36-40b5-b8e2-aa66d4e466ff"
+        },
+        {
+          "n": 2,
+          "titre": "Isshin Ashina",
+          "duree": "4:53",
+          "duree_ms": 293216,
+          "mbid": "eb37c813-d0fa-46f3-a161-74cd0b68d472"
+        },
+        {
+          "n": 3,
+          "titre": "Shavkat",
+          "duree": "3:40",
+          "duree_ms": 219866,
+          "mbid": "2cd2396d-627f-4b8e-9fc0-72d0d57c31da"
+        },
+        {
+          "n": 4,
+          "titre": "Amérique du sud",
+          "duree": "3:32",
+          "duree_ms": 211720,
+          "mbid": "08d36bd5-f122-464e-8e61-0aa9ba82d4d2"
+        },
+        {
+          "n": 5,
+          "titre": "Ancelotti",
+          "duree": "3:41",
+          "duree_ms": 220935,
+          "mbid": "e9112542-e96d-4fc8-b5ea-a735dd2703ef"
+        },
+        {
+          "n": 6,
+          "titre": "Tse Chi Lop",
+          "duree": "3:18",
+          "duree_ms": 198253,
+          "mbid": "86a8ca41-abec-4a38-824c-078c59cf285d"
+        },
+        {
+          "n": 7,
+          "titre": "Kpop",
+          "duree": "3:01",
+          "duree_ms": 181175,
+          "mbid": "ca11ec5e-9e67-43c7-acb1-76ee92b2a014"
+        },
+        {
+          "n": 8,
+          "titre": "L’homme méthode",
+          "duree": "3:10",
+          "duree_ms": 190120,
+          "mbid": "a534c579-4c34-476f-8991-9689fd487425"
+        },
+        {
+          "n": 9,
+          "titre": "Bill Clinton",
+          "duree": "3:29",
+          "duree_ms": 209333,
+          "mbid": "d3af1017-e45d-4b33-8b24-98f3ea41372c"
+        },
+        {
+          "n": 10,
+          "titre": "Voldemort",
+          "duree": "3:49",
+          "duree_ms": 228801,
+          "mbid": "4a130169-eddb-4dab-86e2-095fa6f89429"
+        },
+        {
+          "n": 11,
+          "titre": "Argent noir part. 3",
+          "duree": "2:57",
+          "duree_ms": 177487,
+          "mbid": "e2653771-9c5f-45f3-b01c-2c3a46c34bc1"
+        },
+        {
+          "n": 12,
+          "titre": "Jour de plus",
+          "duree": "3:30",
+          "duree_ms": 209557,
+          "mbid": "3587493f-3162-433d-af90-b436a3f44dc4"
+        },
+        {
+          "n": 13,
+          "titre": "Lamborghini bénie",
+          "duree": "3:53",
+          "duree_ms": 233306,
+          "mbid": "f5cffa8b-a2e2-4cdf-bd1a-ac4f2ec8f712"
+        },
+        {
+          "n": 14,
+          "titre": "Cash Money",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "dcd8505c-3913-414a-a4f5-1be6c6f380c8"
+        },
+        {
+          "n": 15,
+          "titre": "Eclipse",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "4853ed2e-4889-47bc-a440-33557d3c78df"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 10,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T16:33:49.054Z"
+}

@@ -1,0 +1,603 @@
+{
+  "id": "tiakola",
+  "nom": "Tiakola",
+  "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1999-12-04",
+  "fin": null,
+  "genres": [
+    "pop rap"
+  ],
+  "bio": {
+    "texte": "Tiakola né le 4 décembre 1999 à Bondy (Seine-Saint-Denis), est un rappeur, chanteur et producteur de musique français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Tiakola",
+    "licence": "CC BY-SA 4.0 (Wikipedia) : citer la source"
+  },
+  "albums": [
+    {
+      "titre": "Mélo",
+      "mbid": "f7c8f02f-a70f-442e-b279-534ea779c2e7",
+      "type": "Album",
+      "date": "2022-05-27",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "36013793-657b-48a5-8dee-6491cea1c379",
+        "date": "2022-05-27",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2022-05-27",
+          "pays": "FR",
+          "titres": 19,
+          "precision": "Source CD"
+        },
+        {
+          "date": "2022-05-27",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f7c8f02f-a70f-442e-b279-534ea779c2e7/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f7c8f02f-a70f-442e-b279-534ea779c2e7/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "1ntro’p",
+          "duree": "3:32",
+          "duree_ms": 211747,
+          "mbid": "657301a1-6e3f-4150-8d60-4a1d73cdfe0b"
+        },
+        {
+          "n": 2,
+          "titre": "#TT",
+          "duree": "2:40",
+          "duree_ms": 159933,
+          "mbid": "cb0ec08f-c095-42c7-93f8-c108c86577d7"
+        },
+        {
+          "n": 3,
+          "titre": "Arsenik",
+          "duree": "3:28",
+          "duree_ms": 207893,
+          "mbid": "78b5ba5e-1f81-4d96-8049-0e7b5cd7f78a"
+        },
+        {
+          "n": 4,
+          "titre": "Parapluie",
+          "duree": "4:05",
+          "duree_ms": 244547,
+          "mbid": "1aa8b987-d6e6-438c-b48e-1510560a08bc"
+        },
+        {
+          "n": 5,
+          "titre": "La Clé",
+          "duree": "2:53",
+          "duree_ms": 172627,
+          "mbid": "30d42c02-02bb-44e3-a969-15993fe973e0"
+        },
+        {
+          "n": 6,
+          "titre": "Mode AV",
+          "duree": "3:13",
+          "duree_ms": 192920,
+          "mbid": "7b9ec6dd-1fb7-4dd1-9bdd-f78279a187f5"
+        },
+        {
+          "n": 7,
+          "titre": "Si j’savais",
+          "duree": "3:43",
+          "duree_ms": 223493,
+          "mbid": "d82ff524-86a3-4d41-b306-7984ac08ad32"
+        },
+        {
+          "n": 8,
+          "titre": "Meuda",
+          "duree": "2:34",
+          "duree_ms": 153547,
+          "mbid": "275fec31-943b-4913-8db1-817fa13ef9c7"
+        },
+        {
+          "n": 9,
+          "titre": "Gasolina",
+          "duree": "3:03",
+          "duree_ms": 183053,
+          "mbid": "f5ceb8d8-5bf6-40f2-830b-0ecca9accd0d"
+        },
+        {
+          "n": 10,
+          "titre": "Soza",
+          "duree": "3:41",
+          "duree_ms": 221427,
+          "mbid": "88999a2b-53bf-42ff-a4dd-bdeb7c4f5c14"
+        },
+        {
+          "n": 11,
+          "titre": "Riri / No Camera",
+          "duree": "5:58",
+          "duree_ms": 357707,
+          "mbid": "deb358b0-0e41-49cf-ab41-7537630dfe67"
+        },
+        {
+          "n": 12,
+          "titre": "M3lo",
+          "duree": "2:19",
+          "duree_ms": 138907,
+          "mbid": "a68d427b-a01b-4098-907a-aa73d7079c27"
+        },
+        {
+          "n": 13,
+          "titre": "Atasanté",
+          "duree": "3:35",
+          "duree_ms": 214613,
+          "mbid": "fb199a38-55a5-43d9-bfc4-689fea5095d7"
+        },
+        {
+          "n": 14,
+          "titre": "Roro",
+          "duree": "3:15",
+          "duree_ms": 194827,
+          "mbid": "93c0b54e-6837-47d5-90ba-d214f66da95a"
+        },
+        {
+          "n": 15,
+          "titre": "Coucher de soleil",
+          "duree": "4:25",
+          "duree_ms": 265200,
+          "mbid": "ce0081a0-4fa3-4cd9-89fa-9e2ce4c8c360"
+        },
+        {
+          "n": 16,
+          "titre": "R.I.Peace",
+          "duree": "3:46",
+          "duree_ms": 226160,
+          "mbid": "84ff1dfa-f4d9-4dad-ab52-b8f78f690435"
+        },
+        {
+          "n": 17,
+          "titre": "Étincelle (Maradona)",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "d17a2dd2-0148-46df-88d6-bd0d0789563b"
+        },
+        {
+          "n": 18,
+          "titre": "Interlude",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "9b5f19d0-f04b-484c-b8b2-d4744165c03c"
+        },
+        {
+          "n": 19,
+          "titre": "M4rio de Kin",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "8600be5d-aae9-40a0-89f1-553dff29b6b5"
+        }
+      ]
+    },
+    {
+      "titre": "X",
+      "mbid": "b1ca31de-1ea5-4fe1-8dda-b62bddbaa188",
+      "type": "EP",
+      "date": "2024-03-03",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "a3bc0ce0-c29e-41ee-9ae4-ed49f99421e7",
+        "date": "2024-03-03",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-03-03",
+          "pays": "XW",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b1ca31de-1ea5-4fe1-8dda-b62bddbaa188/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b1ca31de-1ea5-4fe1-8dda-b62bddbaa188/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "X",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "ff54c0a6-6c4c-4dce-bc63-eb6d00226f49"
+        },
+        {
+          "n": 2,
+          "titre": "Solo",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "2a290ef8-24ca-4641-893b-cac620b3269b"
+        },
+        {
+          "n": 3,
+          "titre": "#BÂTIMENT1",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "22c63a8e-a4a5-44d7-91bf-2cea55fd1365"
+        },
+        {
+          "n": 4,
+          "titre": "HUMAN WEAKNESS",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "mbid": "fbf232c8-ff41-4e23-9f25-cc9d3d2ebece"
+        },
+        {
+          "n": 5,
+          "titre": "2009’",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "085615c7-a76f-4da6-a038-b0ac8772e6e9"
+        },
+        {
+          "n": 6,
+          "titre": "P&LOVÉ",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "cd723282-03dd-4e1c-8e71-22a8df116190"
+        }
+      ]
+    },
+    {
+      "titre": "BDLM VOL. 1",
+      "mbid": "efb1a852-2be4-4c61-b2e2-2326794e7f96",
+      "type": "Mixtape",
+      "date": "2024-09-20",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "3c424172-b85a-4789-9016-bbf513968f91",
+        "date": "2024-09-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-09-20",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": null,
+          "pays": null,
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/efb1a852-2be4-4c61-b2e2-2326794e7f96/front-250",
+        "url_500": "https://coverartarchive.org/release-group/efb1a852-2be4-4c61-b2e2-2326794e7f96/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "T.I.A",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "1caf8236-e14a-435b-b2ed-d5e90d1e2370"
+        },
+        {
+          "n": 2,
+          "titre": "PONA NINI",
+          "duree": "4:06",
+          "duree_ms": 246000,
+          "mbid": "279d008c-c3e6-4553-8c5b-2aa984b06946"
+        },
+        {
+          "n": 3,
+          "titre": "G.A.N.G",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "d772d2af-194a-4a04-8109-1e236581ab5c"
+        },
+        {
+          "n": 4,
+          "titre": "CABREL",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "96bb5683-c9fb-454d-8ac9-f30e88c22549"
+        },
+        {
+          "n": 5,
+          "titre": "PROTECT",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "71d84dd5-1014-40b4-a0bb-4c476f5a6197"
+        },
+        {
+          "n": 6,
+          "titre": "PSYCHOLOGIQUE",
+          "duree": "3:55",
+          "duree_ms": 235000,
+          "mbid": "7641f2ee-8310-40a1-9010-2f3306c42fae"
+        },
+        {
+          "n": 7,
+          "titre": "PLAISIR NOCIF",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "3c16daa2-ad57-4ff9-9544-398fa30a0e9e"
+        },
+        {
+          "n": 8,
+          "titre": "PING PONG",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "f5bb7c5b-a377-4166-9c75-89b47dd5e680"
+        },
+        {
+          "n": 9,
+          "titre": "MANON B",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "57074892-1dc8-4db5-8112-1917dfbc4fe2"
+        },
+        {
+          "n": 10,
+          "titre": "FORMIDABLE",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "mbid": "3374e2cb-1675-4c90-97fb-13ddae138c49"
+        },
+        {
+          "n": 11,
+          "titre": "FAST LIFE & FAMILLE",
+          "duree": "4:58",
+          "duree_ms": 298000,
+          "mbid": "863e354d-21b9-4476-aa7f-2d1ecd4a3831"
+        },
+        {
+          "n": 12,
+          "titre": "RESTE-LÀ",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "d2d1b55e-b2c2-4065-9984-7961371a9b19"
+        },
+        {
+          "n": 13,
+          "titre": "Y.J (C’EST KO)",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "3e6bfcdd-d25d-4c24-b232-1ec64008ef49"
+        },
+        {
+          "n": 14,
+          "titre": "1h55",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "0ae1dce7-e0c7-47a1-999a-a90d329f30c2"
+        },
+        {
+          "n": 15,
+          "titre": "GRAND PRIX",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "9347b4bf-f491-42a3-86f1-45b0af677689"
+        },
+        {
+          "n": 16,
+          "titre": "DERNIERE DANSE",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "5cf9afaf-cf3b-47f9-ac9e-641ed9d63921"
+        }
+      ]
+    },
+    {
+      "titre": "FARA FARA GANG",
+      "mbid": "eca791e8-0311-41a8-8ff5-243239d2216c",
+      "type": "EP",
+      "date": "2025-06-19",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "04c435dd-3998-4d82-85b6-c00cf752e8b1",
+        "date": "2025-06-19",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2025-06-19",
+          "pays": null,
+          "titres": 3
+        },
+        {
+          "date": "2025-07-02",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/eca791e8-0311-41a8-8ff5-243239d2216c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/eca791e8-0311-41a8-8ff5-243239d2216c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "CODE 187",
+          "duree": "2:28",
+          "duree_ms": 147674,
+          "mbid": "0613fca6-8601-45d8-b7c6-fe22d0aad4d4"
+        },
+        {
+          "n": 2,
+          "titre": "MBIFE",
+          "duree": "3:49",
+          "duree_ms": 229189,
+          "mbid": "eb2e2c5a-3d26-4067-ae7d-d82afd21657d"
+        },
+        {
+          "n": 3,
+          "titre": "CATIMINI",
+          "duree": "3:22",
+          "duree_ms": 202426,
+          "mbid": "8fe25a98-ab6d-49aa-830c-ae44d6e5d228"
+        }
+      ]
+    },
+    {
+      "titre": "WpointM",
+      "mbid": "2b2ef1ea-5ddc-4a4c-bf8e-e6fc88f57b39",
+      "type": "Album",
+      "date": "2026-09-25",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "44498d43-ad0e-46a6-bdf9-bafe02e3ea6b",
+        "date": "2026-09-25",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-09-25",
+          "pays": "XW",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2b2ef1ea-5ddc-4a4c-bf8e-e6fc88f57b39/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2b2ef1ea-5ddc-4a4c-bf8e-e6fc88f57b39/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Les misérables",
+          "duree": "3:12",
+          "duree_ms": 191533,
+          "mbid": "3bda0f8c-eaf1-42b5-8aed-f8541c526cf1"
+        },
+        {
+          "n": 2,
+          "titre": "Savage",
+          "duree": "3:42",
+          "duree_ms": 222000,
+          "mbid": "764104af-800b-44de-9a63-fc6c3781bfe5"
+        },
+        {
+          "n": 3,
+          "titre": "Mode de vie",
+          "duree": "3:11",
+          "duree_ms": 190640,
+          "mbid": "0875d7f9-2ddc-43e1-a6fd-c132895d8871"
+        },
+        {
+          "n": 4,
+          "titre": "Mélo Décalé",
+          "duree": "2:36",
+          "duree_ms": 156066,
+          "mbid": "2c9a1fc9-5051-4ea8-abf9-65ef4c0bf088"
+        },
+        {
+          "n": 5,
+          "titre": "Bottega",
+          "duree": "4:10",
+          "duree_ms": 250040,
+          "mbid": "b792c05b-eace-48bd-9730-3764510f0927"
+        },
+        {
+          "n": 6,
+          "titre": "Juda",
+          "duree": "2:19",
+          "duree_ms": 139386,
+          "mbid": "930ed824-d2fb-40e7-b0ca-d85e4fda0daa"
+        },
+        {
+          "n": 7,
+          "titre": "Best",
+          "duree": "3:42",
+          "duree_ms": 222493,
+          "mbid": "e6a3cd35-3062-4f00-94e1-bf057de3a0f0"
+        },
+        {
+          "n": 8,
+          "titre": "Cœur De Pirate",
+          "duree": "3:00",
+          "duree_ms": 180186,
+          "mbid": "2235e13d-3622-48f4-a919-2d08e378b6c9"
+        },
+        {
+          "n": 9,
+          "titre": "Sans toi",
+          "duree": "3:31",
+          "duree_ms": 211413,
+          "mbid": "ecc9330c-dc70-45c3-a172-bb26b2940e55"
+        },
+        {
+          "n": 10,
+          "titre": "WpointM",
+          "duree": "4:30",
+          "duree_ms": 269546,
+          "mbid": "6782121f-e988-4a8e-95a0-3c13f3293f6f"
+        },
+        {
+          "n": 11,
+          "titre": "Vrai OG",
+          "duree": "3:38",
+          "duree_ms": 217813,
+          "mbid": "274f4c28-ef89-416d-94d7-fb21f30a8d02"
+        },
+        {
+          "n": 12,
+          "titre": "Caméléon",
+          "duree": "3:21",
+          "duree_ms": 200786,
+          "mbid": "358c5e6f-08fb-4ba6-8d8a-da283ab643fa"
+        },
+        {
+          "n": 13,
+          "titre": "La vie d’un Homme",
+          "duree": "3:44",
+          "duree_ms": 223920,
+          "mbid": "ca03ed06-56b7-4c78-8811-286e5950ea97"
+        },
+        {
+          "n": 14,
+          "titre": "AF1 NOUVO",
+          "duree": "3:03",
+          "duree_ms": 182693,
+          "mbid": "019bec91-334d-4de4-9d1f-6c95100f3231"
+        },
+        {
+          "n": 15,
+          "titre": "Jet Lag",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "6df4ed74-5767-48df-9ca3-e44503d8ca55"
+        },
+        {
+          "n": 16,
+          "titre": "La Nocturne",
+          "duree": "3:41",
+          "duree_ms": 221053,
+          "mbid": "3f857c62-1579-4fe5-af4f-578eb8ea2859"
+        },
+        {
+          "n": 17,
+          "titre": "Mission",
+          "duree": "3:48",
+          "duree_ms": 227733,
+          "mbid": "5b175e51-72fc-46e0-ad5f-dfe6717c03d2"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 8,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T16:21:42.509Z"
+}

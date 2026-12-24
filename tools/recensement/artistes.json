@@ -331,5 +331,31 @@
       },
       "Avant la fête"
     ]
+  },
+  { "nom": "La Mano 1.9", "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c", "albums": ["R.A.T", "BLESSED"] },
+  {
+    "nom": "Jolagreen23",
+    "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd",
+    "albums": ["23", "888823", "RECHERCHE&DESTRUCTION", "+99XP", "GOTY EDITION", "23 JOURS PLUS TARD"]
+  },
+  {
+    "nom": "Tiakola",
+    "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
+    "albums": ["Mélo", "X", "BDLM VOL. 1", "FARA FARA GANG", "WpointM"]
+  },
+  {
+    "nom": "Freeze Corleone",
+    "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9",
+    "albums": ["F.D.T", "THC", "Projet Blue Beam", "LMF", "RIYAD SADIO", "ADC"]
+  },
+  {
+    "nom": "Hamza",
+    "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e",
+    "albums": ["H-24", "Zombie Life", "Santa Sauce", "1994", "Paradise", "140 BPM 2", "Sincèrement", "MANIA"]
+  },
+  {
+    "nom": "Dinos",
+    "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979",
+    "albums": ["Imany", "Taciturne", "Stamina,", "Hiver à Paris", "KINTSUGI"]
   }
 ]

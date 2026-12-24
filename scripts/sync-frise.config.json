@@ -48,6 +48,12 @@
     "niro": { "deezer": 58624, "snep": ["NIRO"] },
     "bigflo-oli": { "deezer": 5497121, "snep": ["BIGFLO & OLI"] },
     "gradur": { "deezer": 5876247, "snep": ["GRADUR"] },
-    "tk": { "deezer": 261065, "snep": ["TK"] }
+    "tk": { "deezer": 261065, "snep": ["TK"] },
+    "la-mano-1-9": { "deezer": 184573357, "snep": ["LA MANO 1.9"] },
+    "jolagreen23": { "deezer": 132179322, "snep": ["JOLAGREEN23"] },
+    "tiakola": { "deezer": 13918545, "snep": ["TIAKOLA"] },
+    "hamza": { "deezer": 171998, "snep": ["HAMZA"] },
+    "freeze-corleone": { "deezer": 13755123, "snep": ["FREEZE CORLEONE"] },
+    "dinos": { "deezer": 292949, "snep": ["DINOS"] }
   }
 }
