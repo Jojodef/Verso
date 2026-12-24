@@ -196,6 +196,20 @@ body[data-v='home'].hs .srchw {
   margin: 0 -0.3rem;
   scrollbar-width: thin;
 }
+/* « Albums à la une » : avec plus de cent albums, le curseur de la barre de défilement n'est plus qu'un point gris.
+   On ne le dessine pas (on fait défiler au doigt, aux flèches ou au clavier). La barre reste transparente sur
+   ordinateur pour garder sa place ; au tactile elle flotte sur la page, on peut la retirer. */
+#une {
+  scrollbar-color: transparent transparent;
+}
+@media (hover: none) {
+  #une {
+    scrollbar-width: none;
+  }
+  #une::-webkit-scrollbar {
+    display: none;
+  }
+}
 .tl {
   flex: 0 0 auto;
   width: clamp(10rem, 42vw, 12.5rem);
