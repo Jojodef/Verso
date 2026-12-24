@@ -2,6 +2,13 @@
   "fenetreJours": 60,
   "singlesDansLaFrise": ["diamant", "double-diamant", "triple-diamant", "quadruple-diamant"],
   "ignorer": [],
+  "reeditions": {
+    "raafdf79f": ["FUTUR 2.0"],
+    "r6f0b2fb5": ["LES ÉTOILES VAGABONDES EXPANSION"],
+    "r78589cd8": ["QALF INFINITY"],
+    "r2ce43dc0": ["PYRAMIDE 2"],
+    "rbbbe872a": ["STAMINA, MEMENTO"]
+  },
   "decouverte": {
     "fansMin": 50000,
     "moisRecents": 36,

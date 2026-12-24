@@ -1,5 +1,6 @@
 /* Tests hors ligne de tools/recensement/certifications.mjs : npm run test:sync */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   depuisFrise,
@@ -44,6 +45,29 @@ test('album : accents et apostrophes ignorés, homonymes départagés par l’an
   assert.equal(trouverAlbum(albums, 'LACRIM', '2019-06-01'), 'r3');
   assert.equal(trouverAlbum(albums, 'LACRIM'), null);
   assert.equal(trouverAlbum(albums, 'Trône'), null);
+});
+test('album : ponctuation à part et rééditions déclarées, jamais une suite', () => {
+  const d = [
+    ['m1', { t: 'M.I.L.S.', y: 2016 }],
+    ['m2', { t: 'M.I.L.S 2.0', y: 2018 }],
+    ['f1', { t: 'Futur', y: 2012 }],
+    ['t1', { t: 'Telegram', y: 2022 }],
+  ];
+  const r = { f1: ['FUTUR 2.0'] };
+  assert.equal(trouverAlbum(d, 'MILS', undefined, r), 'm1');
+  assert.equal(trouverAlbum(d, 'MILS 2.0', undefined, r), 'm2');
+  assert.equal(trouverAlbum(d, 'M.I.L.S. 3', undefined, r), null);
+  assert.equal(trouverAlbum(d, 'FUTUR 2.0', '2013-11-25', r), 'f1');
+  assert.equal(trouverAlbum(d, 'FUTUR 2.0'), null);
+  assert.equal(trouverAlbum(d, 'TELEGRAM 2', undefined, r), null);
+});
+test('réglages : chaque réédition déclarée vise un album du catalogue', async () => {
+  const { AL } = await import('../../src/data/index.js');
+  const cfg = JSON.parse(readFileSync(new URL('../../scripts/sync-frise.config.json', import.meta.url), 'utf8'));
+  for (const [id, titres] of Object.entries(cfg.reeditions)) {
+    assert.ok(AL[id], `album inconnu : ${id}`);
+    assert.ok(titres.length && titres.every(t => typeof t === 'string' && t.trim()), id);
+  }
 });
 test('frise : un single n’est jamais pris pour un album', () => {
   assert.equal(titreAlbum(carte()), 'Nero Nemesis');

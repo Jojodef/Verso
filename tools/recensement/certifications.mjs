@@ -10,6 +10,9 @@
  *   … --rapport fichier.md   # écrit aussi le résumé dans un fichier
  *
  * Règles : on ne recopie que le SNEP (jamais Wikipédia ni la presse) ; on ajoute ou on monte un niveau, on ne retire jamais.
+ * Titres : même titre, ponctuation à part (« MILS » = « M.I.L.S. »). Le SNEP range une réédition sous son nouveau titre :
+ * l'ajouter à `reeditions` (sync-frise.config.json), seulement si une source (MusicBrainz, Wikipédia) dit que c'est le même
+ * album réédité. Une suite, avec d'autres morceaux, n'en est pas une.
  * Entrée fausse : la retirer du fichier généré et ajouter « certif:<id de l'album> » à `ignorer` (scripts/sync-frise.config.json).
  * Le robots.txt du SNEP refuse les robots d'IA : la lecture en ligne se lance à la main ou par GitHub Actions (case
  * « certifications » du workflow), pas par un assistant.
@@ -42,11 +45,18 @@ export const estSourceSnep = src => {
   }
 };
 
-/** Album visé, chez un artiste : même titre. Deux disques du même titre : l'année de sortie tranche, sinon aucun. */
-export function trouverAlbum(albums, titre, sortie) {
+/** Titre sans ponctuation ni espaces. */
+const serre = t => base(t).replaceAll('-', '');
+
+/** Album visé, chez un artiste : même titre, sinon à la ponctuation près, sinon le titre d'une réédition déclarée
+ *  (`reeditions` : id d'album → titres). Deux disques possibles : l'année de sortie tranche, sinon aucun. */
+export function trouverAlbum(albums, titre, sortie, reeditions = {}) {
   const b = base(titre);
   if (!b) return null;
+  const s = serre(titre);
   let c = albums.filter(([, a]) => base(a.t) === b);
+  if (!c.length) c = albums.filter(([, a]) => serre(a.t) === s);
+  if (!c.length) c = albums.filter(([id]) => reeditions[id]?.some(t => serre(t) === s));
   if (c.length > 1 && sortie) c = c.filter(([, a]) => Math.abs(a.y - Number(sortie.slice(0, 4))) <= 1);
   return c.length === 1 ? c[0][0] : null;
 }
@@ -59,12 +69,12 @@ export function titreAlbum(e) {
 }
 
 /** Certifications d'albums racontées par les frises, rangées selon leur source : SNEP, ou ailleurs (jamais recopiées). */
-export function depuisFrise(evenements, albums) {
+export function depuisFrise(evenements, albums, reeditions) {
   const snep = [],
     ailleurs = [];
   for (const e of evenements) {
     const titre = titreAlbum(e);
-    const id = titre && trouverAlbum(albums, titre);
+    const id = titre && trouverAlbum(albums, titre, undefined, reeditions);
     if (!id) continue;
     (estSourceSnep(e.src) ? snep : ailleurs).push({ id, certification: e.certification, constat: e.date, src: e.src });
   }
@@ -72,12 +82,12 @@ export function depuisFrise(evenements, albums) {
 }
 
 /** Lignes lues au SNEP → albums du catalogue. `orphelines` : certifications d'albums qui ne sont pas sur le site. */
-export function depuisSnep(lignes, albums, noms) {
+export function depuisSnep(lignes, albums, noms, reeditions) {
   const trouves = [],
     orphelines = [];
   for (const l of lignes) {
     if (l.type !== 'album' || !estInterprete(l.artiste, noms)) continue;
-    const id = l.niveau && trouverAlbum(albums, l.titre, l.sortie);
+    const id = l.niveau && trouverAlbum(albums, l.titre, l.sortie, reeditions);
     if (!id) orphelines.push(l);
     else
       trouves.push({
@@ -158,7 +168,7 @@ async function principal() {
     const albums = Object.entries(AL).filter(([al, a]) => a.reel?.artiste === id && !refuse(al));
     if (!albums.length) continue;
     const nom = ARTISTES[id].nom;
-    const f = depuisFrise(FRISE[id] || [], albums);
+    const f = depuisFrise(FRISE[id] || [], albums, cfg.reeditions);
     trouves.push(...f.snep);
     ailleurs.push(...f.ailleurs);
 
@@ -176,7 +186,7 @@ async function principal() {
     }
     if (lu) (lus++, (pannes = 0));
     else if (++pannes === 3) alerte('SNEP : trois artistes illisibles de suite, on arrête d’interroger le site.');
-    const s = depuisSnep(lignes, albums, noms);
+    const s = depuisSnep(lignes, albums, noms, cfg.reeditions);
     trouves.push(...s.trouves);
     orphelines.push(...s.orphelines.map(l => ({ nom, ...l })));
   }
