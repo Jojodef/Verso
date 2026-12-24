@@ -3,6 +3,7 @@ import { AL, S, CAP, XP, P, O, ks } from '../data/index.js';
 import { fmt } from '../lib/format.js';
 import { fromPath } from '../lib/route.js';
 import { mediaOf } from '../lib/media.js';
+import { editLink, isVideoId } from '../lib/edit-link.js';
 import { canValidate, explList, getA, isValid, lineOf, nm, nu, propOf, rk, ce, badges, statsOf } from './selectors.js';
 import { isClassic } from './artists.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
@@ -509,8 +510,10 @@ export function reducer(st, a) {
       return toast({ ...st, prop, my: a.kind === 'pl' ? my : st.my }, 'Proposition supprimée');
     }
     case 'postEdit': {
-      const { f, p, d, h } = a,
-        k0 = ks(f.s)[0],
+      const { f, h } = a,
+        link = editLink(a.url);
+      if (!link?.url) return toast(st, 'Lien non reconnu : l’edit n’a pas été publié');
+      const k0 = ks(f.s)[0],
         id = 'n' + (st.seq + 1),
         al = AL[f.al];
       const e = {
@@ -519,8 +522,9 @@ export function reducer(st, a) {
         s: f.s,
         u: '*',
         l: 0,
-        d,
-        p,
+        p: link.p,
+        url: link.url,
+        vid: link.vid || (isVideoId(a.vid) ? String(a.vid) : null), // lien court : identifiant donné par TikTok
         t: [isClassic(f.al) ? 'cl' : 'fr'],
         h: h || 'Mon edit sur ' + S[f.s].t,
         fr: 0,

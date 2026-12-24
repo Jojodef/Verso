@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Header from './components/Header.jsx';
+import TabBar from './components/TabBar.jsx';
 import CollectorCard from './components/overlays/CollectorCard.jsx';
 import AuthModal from './components/overlays/AuthModal.jsx';
 import RateModal from './components/overlays/RateModal.jsx';
@@ -138,6 +139,7 @@ function Shell() {
         Discographies : MusicBrainz et Deezer. Pochettes : Cover Art Archive et Deezer. Présentations : Wikipedia (CC
         BY-SA). Punchlines, notes et edits : proposés par les membres.
       </footer>
+      <TabBar />
       <Drawer />
       <StoryModal />
       <EditPlayer />

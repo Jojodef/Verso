@@ -11,7 +11,7 @@ export default function Edits() {
   return (
     <>
       <div className="mb-2 flex flex-wrap items-end gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-56">
           <h1 className="dp text-5xl">Edits</h1>
           <p className="mut mt-1">Les meilleurs edits TikTok, Reels et Shorts, rattachés à leurs albums.</p>
         </div>

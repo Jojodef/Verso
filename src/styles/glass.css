@@ -1,5 +1,5 @@
 /* Verso · verre dépoli fumé, par petites touches : en-tête, recherche du hero, filtres, badges sur pochettes,
-   panneau d'écoute. Chargé en dernier (après theme.css) ; les pochettes, vinyles et cartes de punchlines restent mats.
+   panneau d'écoute. Chargé en dernier (après theme.css) ; les pochettes et vinyles restent mats (les cartes de punchline ont leur feuille, quote-cards.css).
    Si backdrop-filter n'existe pas, le fond reste assez opaque pour rester lisible. */
 :root {
   --gl-bg-d: rgba(24, 25, 24, 0.6); /* fumé sombre : badges posés sur une image */

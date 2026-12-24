@@ -1,9 +1,12 @@
-/* Lecteur d'edit plein écran (simulé) : lecture/pause, edit précédent/suivant, like, note du son. */
+/* Lecteur d'edit plein écran : la vraie vidéo pour un TikTok (lecteur officiel), un aperçu pour Reels et Shorts ; edit
+   précédent/suivant, like, note du son. */
 import { useEffect, useState } from 'react';
 import { AL, S } from '../../data/index.js';
-import { dsec, fk } from '../../lib/format.js';
+import { fk } from '../../lib/format.js';
 import { duDisque } from '../../lib/kind.js';
+import { tiktokPlayer, useTikTok } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
+import { usePlayer } from '../../store/PlayerContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import ArtistLink from '../ArtistLink.jsx';
 import { EDA, edLk, nu } from '../../store/selectors.js';
@@ -12,71 +15,104 @@ import { Avatar, Bdg } from '../ui/Media.jsx';
 import { RateRow } from '../ui/Vinyl.jsx';
 import { useModalFocus } from './useModalFocus.js';
 
+/** Aperçu d'un edit sans lecteur intégré (Reels, Shorts, ou TikTok injoignable) : pochettes en fondu, lecture simulée. */
+function Apercu({ e, al, who, son, thumb }) {
+  const [ep, setEp] = useState(0); // progression 0 → 100, en boucle de 20 s
+  const [on, setOn] = useState(true);
+
+  useEffect(() => {
+    if (!on) return;
+    const t = setInterval(() => setEp(x => (x + 0.5) % 100), 100);
+    return () => clearInterval(t);
+  }, [on]);
+
+  const img = Math.floor(ep / 50) % 2;
+  return (
+    <div
+      id="edst"
+      className={'edst' + (on ? '' : ' pz')}
+      role="button"
+      tabIndex={0}
+      aria-label="Lecture ou pause de l’aperçu"
+      style={{ '--z': e.z }}
+      onClick={() => setOn(!on)}
+      onKeyDown={ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          setOn(!on);
+        }
+      }}
+    >
+      <img
+        className={'im' + (img === 0 ? ' on' : '')}
+        src={thumb || al.cl[e.fr] || al.cl[0]}
+        alt=""
+        referrerPolicy={thumb ? 'no-referrer' : undefined}
+        style={{ objectPosition: e.op }}
+      />
+      <img
+        className={'im' + (img === 1 ? ' on' : '')}
+        src={thumb || al.cl[1 - (e.fr || 0)] || al.cl[0]}
+        alt=""
+        referrerPolicy={thumb ? 'no-referrer' : undefined}
+      />
+      {thumb ? null : <i className={`gr ${e.am}`} />}
+      <span className="pt">{e.p}</span>
+      <span className="hk">{e.h}</span>
+      <span className="by">
+        @{who} · {son}
+      </span>
+      <span className="pp">
+        <Icon n={on ? 'q' : 'p'} fill size={26} />
+      </span>
+      <span className="edb">
+        <i style={{ '--p': ep + '%' }} />
+      </span>
+    </div>
+  );
+}
+
 function PlayerBody({ id }) {
   const { st, dispatch } = useApp();
   const nav = useNav();
+  const audio = usePlayer();
   const e = EDA(st).find(x => x.id === id);
-  const [ep, setEp] = useState(0); // progression 0 → 100
-  const [on, setOn] = useState(true);
+  const [, tt] = useTikTok(e.p === 'TikTok' ? e.url : null);
+  const vid = e.p === 'TikTok' ? e.vid || tt?.vid || null : null;
 
-  // 10 images par seconde ; la boucle repart à zéro
+  // un seul son à la fois : la vidéo met en pause l'extrait de 30 s et ferme le panneau d'écoute
   useEffect(() => {
-    if (!on) return;
-    const step = 100 / (dsec(e.d) * 10);
-    const t = setInterval(() => setEp(x => (x + step >= 100 ? 0 : x + step)), 100);
-    return () => clearInterval(t);
-  }, [on, e.d]);
+    if (!vid) return;
+    if (audio.p.on) audio.toggle(audio.p.s);
+    if (st.lp) dispatch({ type: 'lpx' });
+  }, [vid]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const al = AL[e.al],
     s = S[e.s],
     i = st.edl.indexOf(e.id),
     lk = !!st.el[e.id],
-    who = nu(st, e.u),
-    img = Math.floor(ep / 50) % 2;
+    who = nu(st, e.u);
   return (
     <div className="edx">
-      <div
-        id="edst"
-        className={'edst' + (on ? '' : ' pz')}
-        role="button"
-        tabIndex={0}
-        aria-label="Lecture ou pause de l’edit"
-        style={{ '--z': e.z }}
-        onClick={() => setOn(!on)}
-        onKeyDown={ev => {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            setOn(!on);
-          }
-        }}
-      >
-        <img
-          className={'im' + (img === 0 ? ' on' : '')}
-          src={al.cl[e.fr] || al.cl[0]}
-          alt=""
-          style={{ objectPosition: e.op }}
-        />
-        <img className={'im' + (img === 1 ? ' on' : '')} src={al.cl[1 - (e.fr || 0)] || al.cl[0]} alt="" />
-        <i className={`gr ${e.am}`} />
-        <span className="pt">{e.p}</span>
-        <span className="hk">{e.h}</span>
-        <span className="by">
-          @{who} · {s.t}
-        </span>
-        <span className="pp">
-          <Icon n={on ? 'q' : 'p'} fill size={26} />
-        </span>
-        <span className="edb">
-          <i style={{ '--p': ep + '%' }} />
-        </span>
-      </div>
+      {vid ? (
+        <div id="edst" className="edst tt">
+          <iframe
+            src={tiktokPlayer(vid)}
+            title={'Vidéo TikTok : ' + e.h}
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
+          />
+        </div>
+      ) : (
+        <Apercu e={e} al={al} who={who} son={s.t} thumb={tt?.thumb} />
+      )}
 
       <div className="edsd pn">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
-            <p className="mut meta text-xs font-semibold tracking-wider uppercase">
-              {e.p} · {e.d}
-            </p>
+            <p className="mut meta text-xs font-semibold tracking-wider uppercase">{e.p}</p>
             <h2 className="dp mt-1 text-2xl">{e.h}</h2>
             <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
               <Avatar u={who} z="1.6rem" />
@@ -90,6 +126,11 @@ function PlayerBody({ id }) {
         <p className="text-sm">
           {s.t} · <b>{al.t}</b>, <ArtistLink name={al.ar} />
         </p>
+        {e.url ? (
+          <a className="lnk text-sm" href={e.url} target="_blank" rel="noopener noreferrer">
+            <Icon n="ext" size={13} /> {tt?.author ? `Vidéo de @${tt.author} sur ${e.p}` : `Ouvrir sur ${e.p}`}
+          </a>
+        ) : null}
         <button
           className="btn s"
           onClick={() => nav({ v: 'al', al: e.al, s: e.s })}

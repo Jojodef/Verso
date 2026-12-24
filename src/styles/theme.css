@@ -64,7 +64,6 @@
 .vcap,
 .dist,
 .tab .mut,
-.pcm,
 .lkb span,
 #xpn,
 .xpp b,
@@ -99,8 +98,7 @@
 /* les cartes Story, et les edits gardent leur propre typographie */
 .pcd,
 .edc,
-.edst,
-.pcw .rkn {
+.edst {
   --fd: var(--f-anton);
   --fu: var(--f-instr);
 }
@@ -326,7 +324,7 @@ body[data-v='tr'] {
 }
 body[data-v='al'] #toast,
 body[data-v='tr'] #toast {
-  bottom: calc(7.4rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(7.4rem + var(--tabbar, 0px) + env(safe-area-inset-bottom, 0px));
 }
 @media (max-width: 639px) {
   #mp {

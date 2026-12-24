@@ -1,0 +1,194 @@
+/* Verso · src/styles/quote-cards.css   Cartes de punchline typographiques, en verre fumé (components/cards/QuoteCard.jsx).
+   Le bouton de la citation s'étend à toute la carte ; liens et boutons restent au-dessus de lui. */
+.qc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 1px solid var(--gl-edge);
+  border-radius: 16px;
+  background: linear-gradient(var(--gl-card-top), var(--gl-card-bottom)), rgba(34, 36, 34, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 16px 28px -22px var(--shadow);
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.qc:hover {
+  border-color: color-mix(in srgb, var(--or) 45%, transparent);
+  transform: translateY(-2px);
+}
+.row > .qc {
+  flex: 0 0 min(19rem, 78%);
+  scroll-snap-align: start;
+}
+body[data-v='home'] .qc {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.qc-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-height: 1.55rem;
+}
+.qc-mark {
+  height: 1.55rem;
+  font: 500 3.4rem/1 var(--fl);
+  color: var(--or);
+  opacity: 0.85;
+  user-select: none;
+}
+.qc-rank,
+.qc-vid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.08rem 0.55rem;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--or) 40%, transparent);
+  background: color-mix(in srgb, var(--or) 13%, transparent);
+  color: var(--ot);
+  font: 400 0.78rem/1.6 var(--fm);
+}
+.qc-vid {
+  margin-left: auto;
+}
+.qc-vid + .qc-rank,
+.qc-mark + .qc-rank {
+  margin-left: auto;
+}
+.qc-vid + .qc-rank {
+  margin-left: 0;
+}
+.qc-open {
+  flex: 1;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.qc-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.qc-open:focus-visible {
+  outline: none;
+}
+.qc-open:focus-visible::after {
+  outline: 2px solid var(--ot);
+  outline-offset: 2px;
+}
+.qc-q {
+  display: block;
+  font: 500 1.32rem/1.45 var(--fl);
+  color: var(--tx);
+  overflow-wrap: anywhere;
+}
+.qc.mid .qc-q {
+  font-size: 1.18rem;
+}
+.qc.long .qc-q {
+  font-size: 1.06rem;
+}
+.qc-src {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.qc-src .qc-cv {
+  width: 2.4rem;
+  flex: none;
+  border-radius: 6px;
+}
+.qc-vide {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--bg-moss);
+  color: var(--mut);
+}
+.qc-src p > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qc-src b {
+  font-size: 0.86rem;
+}
+.qc-src span {
+  font-size: 0.78rem;
+  color: var(--mut);
+}
+.qc-act,
+.qc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.qc-meta {
+  gap: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+/* au-dessus de la zone cliquable de la carte */
+.qc .alk,
+.qc-act > *,
+.qc-meta > * {
+  position: relative;
+  z-index: 1;
+}
+.qc-act .upv,
+.qc-act .sb {
+  min-height: 2.1rem;
+}
+.qc-act .sb {
+  border-radius: 99px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  body[data-v='home'] .qc {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--pn);
+  }
+}
+
+/* page Punchlines : le podium, et les trois de chaque morceau */
+.pod > .qc {
+  align-self: stretch;
+}
+@media (max-width: 767px) {
+  .pod > .qc {
+    flex: 0 0 min(19rem, 78%);
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 768px) {
+  .pod > .qc:first-child {
+    order: 2;
+    transform: translateY(-0.8rem);
+    border-color: color-mix(in srgb, var(--or) 45%, transparent);
+  }
+  .pod > .qc:first-child:hover {
+    transform: translateY(-1.1rem);
+  }
+  .pod > .qc:nth-child(2) {
+    order: 1;
+  }
+  .pod > .qc:nth-child(3) {
+    order: 3;
+  }
+}
+@media (min-width: 1024px) {
+  .sgrp .row > .qc {
+    flex-basis: 17rem;
+  }
+}

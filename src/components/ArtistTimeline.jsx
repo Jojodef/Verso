@@ -19,6 +19,7 @@ const LONG = 12; // au-delà, la frise avance plus vite (1 pour 1) et on peut la
 const PIN_REM = 3; // ce que le bloc gagne en hauteur une fois collé (barre de progression, bouton « Passer la frise »)
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 const headerH = () => document.querySelector('.hd')?.offsetHeight || 70;
+const tabbarH = () => document.querySelector('.tabbar')?.offsetHeight || 0; // barre d'onglets du téléphone
 
 /** « 2018-12-06 » → « 6 décembre 2018 », « 2012-03 » → « mars 2012 » ; rien pour une année seule (déjà affichée en grand). */
 function jour(date) {
@@ -88,7 +89,7 @@ export default function ArtistTimeline({ items }) {
     const decide = () => {
       const pinned = wrap.current.classList.contains('pin');
       const aide = sticky.current.querySelector('.hz-aide')?.offsetHeight || 0; // présente seulement en bande
-      const need = sticky.current.offsetHeight - aide + (pinned ? 0 : PIN_REM * rem()) + headerH() + 12;
+      const need = sticky.current.offsetHeight - aide + (pinned ? 0 : PIN_REM * rem()) + headerH() + 12 + tabbarH();
       setPin(!mq.matches && hauteurStable() >= need);
     };
     decide();

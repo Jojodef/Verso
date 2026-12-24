@@ -3,15 +3,8 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { rk } from '../store/selectors.js';
 import AccountMenu from './AccountMenu.jsx';
+import { NAV, navOn } from './nav.js';
 import Search from './Search.jsx';
-
-/* Le profil (avec les favoris) n'est plus un onglet : c'est la bulle d'avatar en haut à droite */
-const NAV = [
-  ['home', 'Découvrir', 'home'],
-  ['pl', 'Punchlines', 'pl'],
-  ['ed', 'Edits', 'ed'],
-];
-const navOn = (st, n) => (n === 'home' ? ['home', 'al', 'tr', 'ar', 'cat'].includes(st.v) : st.v === n);
 
 export default function Header() {
   const { st } = useApp();
@@ -64,17 +57,17 @@ export default function Header() {
         <nav
           ref={tabs}
           id="nav"
-          className="order-4 flex w-full overflow-x-auto text-[.95rem] lg:order-3 lg:ml-auto lg:w-auto"
+          className="order-4 flex w-full overflow-x-auto text-[.95rem] max-sm:hidden lg:order-3 lg:ml-auto lg:w-auto"
           aria-label="Navigation principale"
         >
-          {NAV.map(([n, label, v, tab]) => {
-            const on = navOn(st, n);
+          {NAV.map(([v, label]) => {
+            const on = navOn(st, v);
             return (
               <button
-                key={n}
+                key={v}
                 className={'tab' + (on ? ' on' : '')}
                 aria-current={on ? 'page' : undefined}
-                onClick={() => nav({ v, tab })}
+                onClick={() => nav({ v })}
               >
                 {label}
               </button>

@@ -17,6 +17,8 @@
 @import './theme.css';
 @import './glass.css';
 @import './detail.css';
+@import './quote-cards.css';
+@import './tabbar.css';
 
 /* Utilitaires Tailwind branchés sur les variables du thème : bg-paper, bg-card, text-tx, text-mut,
    border-line, text-accent, bg-accent, text-accent-tx, bg-brick, font-display, font-ui, font-lyrics, font-mono… */

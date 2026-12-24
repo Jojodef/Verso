@@ -1,47 +1,47 @@
 /* Fenêtre « Poster mon edit » : lien TikTok / Instagram (Reels) / YouTube (Shorts) rattaché à un album et à un son. */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AL, S, XP } from '../../data/index.js';
+import { editLink } from '../../lib/edit-link.js';
+import { oembed } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useModalFocus } from './useModalFocus.js';
 
-const BAD_LINK = 'Ce lien ne marche pas : il doit commencer par https://';
-
-/** Plateforme d'après le lien, ou null si non reconnue. */
-const platform = u => {
-  const h = u.hostname.replace(/^www\./, '');
-  return /(^|\.)tiktok\.com$/.test(h)
-    ? 'TikTok'
-    : /(^|\.)instagram\.com$/.test(h)
-      ? 'Reels'
-      : /(^|\.)(youtube\.com|youtu\.be)$/.test(h)
-        ? 'Shorts'
-        : null;
-};
+const BAD_LINK = 'Lien non reconnu : colle un lien TikTok, Instagram (Reels) ou YouTube (Shorts).';
 
 function PostBody({ init }) {
   const { dispatch } = useApp();
   const [f, setF] = useState(() => ({ p: 'TikTok', al: init.al, s: init.s || AL[init.al].tr[0], u: '', h: '' }));
   const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
   const set = patch => setF(x => ({ ...x, ...patch }));
+  // fenêtre fermée pendant la vérification : on ne publie rien
+  const ouvert = useRef(true);
+  useEffect(() => {
+    ouvert.current = true;
+    return () => {
+      ouvert.current = false;
+    };
+  }, []);
 
-  const submit = () => {
-    let u;
-    try {
-      u = new URL(f.u.trim());
-    } catch {
-      return setErr(BAD_LINK);
+  const submit = async () => {
+    const link = editLink(f.u);
+    if (!link) return setErr(BAD_LINK);
+    if (!link.url)
+      return setErr('Ce lien TikTok n’est pas celui d’une vidéo : ouvre-la, puis Partager → Copier le lien.');
+    setErr('');
+    let { vid } = link;
+    if (link.p === 'TikTok') {
+      setBusy(true);
+      const o = await oembed(link.url);
+      if (!ouvert.current) return;
+      setBusy(false);
+      // TikTok ne répond pas : on publie quand même. Les photos ne sont pas toujours connues de l'oEmbed.
+      if (o?.missing && !link.url.includes('/photo/'))
+        return setErr('TikTok ne trouve pas cette vidéo : est-elle publique et toujours en ligne ?');
+      vid = vid || o?.vid || null;
     }
-    if (!/^https?:$/.test(u.protocol)) return setErr(BAD_LINK);
-    const p = platform(u);
-    if (!p) return setErr('Lien non reconnu : colle un lien TikTok, Instagram (Reels) ou YouTube (Shorts).');
-    dispatch({
-      type: 'postEdit',
-      f: { al: f.al, s: f.s },
-      p,
-      h: f.h.trim(),
-      d: '0:' + String(14 + Math.floor(Math.random() * 20)).padStart(2, '0'),
-    });
+    dispatch({ type: 'postEdit', f: { al: f.al, s: f.s }, url: link.url, vid, h: f.h.trim() });
   };
 
   return (
@@ -76,7 +76,10 @@ function PostBody({ init }) {
         inputMode="url"
         placeholder="https://www.tiktok.com/@toi/video/…"
         value={f.u}
-        onChange={e => set({ u: e.target.value })}
+        onChange={e => {
+          const l = editLink(e.target.value); // la plateforme suit le lien collé
+          set({ u: e.target.value, ...(l && { p: l.p }) });
+        }}
       />
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div className="min-w-0">
@@ -121,11 +124,11 @@ function PostBody({ init }) {
         onChange={e => set({ h: e.target.value })}
       />
       <p className="xpl mt-3">
-        Tu gagnes <b>+{XP.ed} XP</b> (une fois par son) et le badge <b>Monteur</b>. Pour l’instant, le lien n’est pas
-        vérifié en ligne.
+        Tu gagnes <b>+{XP.ed} XP</b> (une fois par son) et le badge <b>Monteur</b>. Avec un lien TikTok, ta vraie vidéo
+        s’affiche et se lit ici.
       </p>
-      <button className="btn mt-3 w-full justify-center" onClick={submit}>
-        Publier l’edit
+      <button className="btn mt-3 w-full justify-center" onClick={submit} disabled={busy} aria-busy={busy}>
+        {busy ? 'Vérification sur TikTok…' : 'Publier l’edit'}
       </button>
       {err ? (
         <p className="mt-2 text-sm" style={{ color: 'var(--err)' }} role="alert">

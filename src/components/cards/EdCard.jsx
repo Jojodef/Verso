@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { AL, S } from '../../data/index.js';
 import { fk } from '../../lib/format.js';
+import { useTikTok } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { edLk, nu } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
@@ -11,9 +13,14 @@ export default function EdCard({ e, list }) {
     s = S[e.s],
     fr = al.cl[e.fr] || al.cl[0],
     open = () => dispatch({ type: 'edo', id: e.id, list });
+  // TikTok : la miniature de la vidéo remplace la pochette ; si elle ne vient pas, la pochette reste
+  const [box, tt] = useTikTok(e.p === 'TikTok' ? e.url : null);
+  const [casse, setCasse] = useState(null);
+  const thumb = tt?.thumb && tt.thumb !== casse ? tt.thumb : null;
   return (
     <div
-      className="edc"
+      ref={box}
+      className={thumb ? 'edc vrai' : 'edc'}
       role="button"
       tabIndex={0}
       aria-label={`Voir l’edit : ${e.h}`}
@@ -26,10 +33,16 @@ export default function EdCard({ e, list }) {
         }
       }}
     >
-      <img src={fr} alt="" loading="lazy" decoding="async" />
-      <i className={`gr ${e.am}`} />
+      <img
+        src={thumb || fr}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        referrerPolicy={thumb ? 'no-referrer' : undefined}
+        onError={() => thumb && setCasse(thumb)}
+      />
+      {thumb ? null : <i className={`gr ${e.am}`} />}
       <span className="pt">{e.p}</span>
-      <span className="du">{e.d}</span>
       <span className="pl2">
         <Icon n="p" fill size={20} />
       </span>

@@ -1,12 +1,12 @@
 /* Propositions : annotations de lignes et punchlines proposées, les siennes et celles de la communauté (fiche d'un son), avec leurs votes ▲. */
 import { useState } from 'react';
-import { O, P, hc } from '../data/index.js';
+import { O, P, S, hc } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { PER_SONG, VALID_AT, isPropKey, kindLabel, propKey } from '../store/proposals.js';
 import { explList, isHidden, isValid, propOf, propVotes, songOthers } from '../store/selectors.js';
-import ArtistLink from './ArtistLink.jsx';
-import { Pcd, Pcw } from './cards/StoryCard.jsx';
+import { Pcw } from './cards/StoryCard.jsx';
+import QuoteCard from './cards/QuoteCard.jsx';
 import Icon from './ui/Icon.jsx';
 import { SpecBadge } from './Prestige.jsx';
 import { Empty } from './ui/Media.jsx';
@@ -85,39 +85,30 @@ function Valid({ id }) {
   ) : null;
 }
 
-/** Punchline proposée montée dans « Les 3 meilleures punchlines » : même carte que le catalogue, n = son rang. */
+/** Punchline proposée en carte : même carte que le catalogue, n = son rang. */
 export function PropCard({ k, n }) {
-  const { st, dispatch } = useApp();
+  const { st } = useApp();
   const p = propOf(st, k),
     top = explList(st, k)[0];
   return (
-    <article className="pcw">
-      <span className="rkn">{n}</span>
-      <button
-        className="pch"
-        onClick={() => dispatch({ type: 'sty', k })}
-        aria-label={`Créer un visuel de « ${p.line} »`}
-      >
-        <Pcd k={k} />
-      </button>
-      <div className="pca">
-        <PropVote p={p} />
-        <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
-          <Icon n={top ? 'e' : 'pl'} size={15} />
-          {top ? 'Explication' : 'Expliquer'}
-        </button>
-      </div>
-      <p className="pcm">
-        {p.title} · <ArtistLink name={p.artist} />
-      </p>
-      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+    <QuoteCard
+      k={k}
+      n={n}
+      line={p.line}
+      al={S[p.s]?.al}
+      title={p.title}
+      artist={p.artist}
+      vote={<PropVote p={p} />}
+      explique={!!top}
+    >
+      <p className="qc-meta">
         <Valid id={p.id} />
         <span className="mut">
           par <b>@{p.u || st.me}</b>
         </span>
         {p.u ? <Report id={p.id} /> : null}
       </p>
-    </article>
+    </QuoteCard>
   );
 }
 

@@ -329,7 +329,7 @@ button:hover .lift {
 #toast {
   position: fixed;
   left: 50%;
-  bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(1.1rem + var(--tabbar, 0px) + env(safe-area-inset-bottom, 0px));
   transform: translate(-50%, calc(100% + 3rem + env(safe-area-inset-bottom, 0px)));
   visibility: hidden;
   z-index: 95;
