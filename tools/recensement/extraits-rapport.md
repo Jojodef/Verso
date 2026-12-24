@@ -173,19 +173,46 @@ L'app essaie encore Apple Music à la lecture.
 
 ## Derniers albums importés
 
-34 album(s), 450 son(s) avec extrait.
+50 album(s), 744 son(s) avec extrait.
 
-### Sans extrait Deezer (21)
+### Sans extrait Deezer (61)
 
 L'app essaie encore Apple Music à la lecture.
 
-- Dinos · Hiver à Paris · CRTL + V (3:16) : titre absent de l’album Deezer `rd3bccafb-67dd8260`
-- Freeze Corleone · THC · R.N.T (2:00) : titre absent de l’album Deezer `rf5ca1197-7a5a76dd`
-- Freeze Corleone · Projet Blue Beam · So Congo Part 2 (3:48) : sur Deezer, mais sans extrait `rb191121a-366bf562`
-- Freeze Corleone · Projet Blue Beam · Baton Rouge (3:34) : sur Deezer, mais sans extrait `rb191121a-62c4d249`
-- Freeze Corleone · ADC · Cash Money (2:17) : titre absent de l’album Deezer `r92cde637-dcd8505c`
-- Freeze Corleone · ADC · Eclipse (3:07) : titre absent de l’album Deezer `r92cde637-4853ed2e`
-- Hamza · Santa Sauce · Sans fin (4:08) : titre absent de l’album Deezer `r60368704-192afd26`
+- H JeuneCrack · 3e Division · Tony Montagne (2:11) : album absent de Deezer `rc73abb69-b4a274c1`
+- H JeuneCrack · 3e Division · Anne Hidalhoe (1:42) : album absent de Deezer `rc73abb69-0bf2c33f`
+- H JeuneCrack · 3e Division · Finesse & Ferb (3:01) : album absent de Deezer `rc73abb69-30625d5a`
+- H JeuneCrack · 3e Division · Lebronx James (1:58) : album absent de Deezer `rc73abb69-f5f9ec8e`
+- H JeuneCrack · 3e Division · Inspecteur Gachette (2:31) : album absent de Deezer `rc73abb69-b580deb5`
+- H JeuneCrack · 3e Division · Djibril Brisé (2:18) : album absent de Deezer `rc73abb69-7dac54eb`
+- H JeuneCrack · Cactus Musique · Les Lois du Karma (0:00) : album absent de Deezer `rd9aecae4-de923432`
+- H JeuneCrack · Cactus Musique · Igloo (0:00) : album absent de Deezer `rd9aecae4-1eefcccc`
+- H JeuneCrack · Cactus Musique · Pamela Anderson (0:00) : album absent de Deezer `rd9aecae4-3bcfedd1`
+- H JeuneCrack · Cactus Musique · Pirlo (0:00) : album absent de Deezer `rd9aecae4-e027038e`
+- H JeuneCrack · Cactus Musique · Cactus (0:00) : album absent de Deezer `rd9aecae4-600edec4`
+- Jul · Lacrizeomic · Ça me dégoûte (3:00) : titre absent de l’album Deezer `r409daf5e-06157e4b`
+- Jul · Lacrizeomic · Dans ma paranoïa (version instrumentale) (2:42) : titre absent de l’album Deezer `r409daf5e-fa1f20e4`
+- Jul · Émotions · Mon bijou (2:00) : titre absent de l’album Deezer `r5c132a22-e7110d6e`
+- Jul · Album gratuit · Je sais que tu m’aimes pas (3:04) : titre absent de l’album Deezer `r1f7ae33f-cf7a24ae`
+- Jul · C’est pas des lol · Oh maman (3:00) : titre absent de l’album Deezer `r631daa13-714c7378`
+- Jul · Demain ça ira · Assassinat (2:59) : album absent de Deezer `r50de066a-81f89704`
+- Jul · Indépendance · Chemin de Morgiou (2:00) : titre absent de l’album Deezer `r9ea45068-c019495d`
+- Jul · Demain ça ira · Je kill au mic (4:45) : album absent de Deezer `r50de066a-cee2ea50`
+- Jul · Demain ça ira · Pic et pic, alcool et drame (3:17) : album absent de Deezer `r50de066a-5a3d55d8`
+- Jul · Demain ça ira · Rosé jetski playa (2:51) : album absent de Deezer `r50de066a-13a21d4c`
+- Jul · Demain ça ira · Tragique (2:38) : album absent de Deezer `r50de066a-882785c4`
+- Jul · Demain ça ira · Transporteur (3:30) : album absent de Deezer `r50de066a-a7bcd8e7`
+- Jul · Demain ça ira · Tereza (3:06) : album absent de Deezer `r50de066a-f189c2fc`
+- Jul · Demain ça ira · Je m’endors mal luné (2:21) : album absent de Deezer `r50de066a-770ca413`
+- Jul · Demain ça ira · Limitless (3:25) : album absent de Deezer `r50de066a-8fe161c7`
+- Jul · Demain ça ira · G-shock (3:14) : album absent de Deezer `r50de066a-c0b6788a`
+- Jul · Demain ça ira · C’est la cité (3:44) : album absent de Deezer `r50de066a-dba2483d`
+- Jul · Demain ça ira · Tchyco (3:32) : album absent de Deezer `r50de066a-fb8d4b30`
+- Jul · Demain ça ira · Mental d’or et de platine (2:38) : album absent de Deezer `r50de066a-4606068b`
+- Jul · Demain ça ira · Cassage de nuques, pt. 4 (2:59) : album absent de Deezer `r50de066a-958bb675`
+- Jul · Demain ça ira · Finito (7:57) : album absent de Deezer `r50de066a-fe2135b2`
+- Jul · Cœur blanc · Première league (2:41) : titre absent de l’album Deezer `r07207552-42294580`
+- Jul · La route est longue · Dans ma mama (2:00) : titre absent de l’album Deezer `re9fdf75b-d882f6c7`
 - Kaaris · 43ème Bima · Intro (Bugsy) (1:10) : album absent de Deezer `r66b0a5a1-ec3aec4b`
 - Kaaris · 43ème Bima · Aides moi, tues moi (3:54) : album absent de Deezer `r66b0a5a1-4922f7cc`
 - Kaaris · 43ème Bima · Déjà vu (4:09) : album absent de Deezer `r66b0a5a1-d7462aab`
@@ -198,12 +225,30 @@ L'app essaie encore Apple Music à la lecture.
 - Kaaris · 43ème Bima · On est chez nous partout (3:53) : album absent de Deezer `r66b0a5a1-64decdc8`
 - Kaaris · 43ème Bima · Mes pulsions (remix) (4:04) : album absent de Deezer `r66b0a5a1-eabe02cc`
 - Kaaris · 43ème Bima · Outro (2:34) : album absent de Deezer `r66b0a5a1-860bc709`
-- Tiakola · Mélo · Interlude (3:23) : titre absent de l’album Deezer `rf7c8f02f-9b5f19d0`
-- Tiakola · Mélo · M4rio de Kin (3:37) : titre absent de l’album Deezer `rf7c8f02f-8600be5d`
+- Limsa d’Aulnay · CBT · Seul (3:40) : album absent de Deezer `r304b1e2e-ddc93473`
+- Limsa d’Aulnay · CBT · J’rappe (3:02) : album absent de Deezer `r304b1e2e-9bc793eb`
+- Limsa d’Aulnay · CBT · Lead Showers Remix (3:53) : album absent de Deezer `r304b1e2e-da9d23f3`
+- Limsa d’Aulnay · CBT · MTSM (Aulnay-sous) (3:15) : album absent de Deezer `r304b1e2e-6653f94e`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Prologue (4:51) : album absent de Deezer `ra5f4363d-4298421e`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Les Fleurs de Limsa (2:45) : album absent de Deezer `ra5f4363d-5b4f4c71`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Le Roi (3:02) : album absent de Deezer `ra5f4363d-061565bd`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Ail & fines herbes (4:34) : album absent de Deezer `ra5f4363d-3e977a45`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Cette (3:43) : album absent de Deezer `ra5f4363d-f1c8e1e9`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Espoir 2000 (2:56) : album absent de Deezer `ra5f4363d-5475739e`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Légendes d’automne (2:09) : album absent de Deezer `ra5f4363d-765098f1`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Quotidien (3:16) : album absent de Deezer `ra5f4363d-4769de8b`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Ronces (3:17) : album absent de Deezer `ra5f4363d-4c024a9f`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Shinta remix (3:08) : album absent de Deezer `ra5f4363d-7d505365`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Seul remix (3:52) : album absent de Deezer `ra5f4363d-a33936fc`
 
-### Titre écrit autrement sur Deezer (2), à relire
+### Titre écrit autrement sur Deezer (7), à relire
 
-- Hamza · H-24 · « Police Ass Nigga » (3:35) → « Police Ass N**** » (3:35) https://www.deezer.com/track/3271035871
-- Hamza · Zombie Life · « Tu me donnes des idées » (3:37) → « Tu Me Donne Des Idées » (3:37) https://www.deezer.com/track/4386555111
+- H JeuneCrack · 3ème Cycle · « Mr. Le Prouveur » (2:21) → « Mr le Prouveur (fin alternative) » (2:21) https://www.deezer.com/track/1937142817
+- Jul · Je tourne en rond · « Je peux pas me les blairer » (3:47) → « Je peux pas » (3:47) https://www.deezer.com/track/102333192
+- Jul · Je tourne en rond · « Je finis seul » (2:25) → « J'ai fini seul » (2:25) https://www.deezer.com/track/102333212
+- Jul · C’est pas des lol · « Ibiza » (3:13) → « Ibiza (Edit) » (3:13) https://www.deezer.com/track/823093342
+- Jul · Loin du monde · « Feu » (3:14) → « Feux » (3:14) https://www.deezer.com/track/1198263872
+- Jul · Oubliez moi · « La calle Jul » (2:29) → « La calle » (2:29) https://www.deezer.com/track/4013762781
+- Jul · Oubliez moi · « Ils sont pas carrés » (3:14) → « Ils sont pas carré » (3:14) https://www.deezer.com/track/4013762811
 
 ### Corrigés à la main (0, extraits-corriges.json)

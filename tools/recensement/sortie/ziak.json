@@ -1,0 +1,564 @@
+{
+  "id": "ziak",
+  "nom": "Ziak",
+  "mbid": "51e4cbfd-4484-4e15-933c-f89ae74cb962",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1997-07",
+  "fin": null,
+  "genres": [
+    "drill",
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Ziak est un rappeur et chanteur français, né en juillet 1997 à Évry-Courcouronnes dans l’Essonne, l’un des principaux représentants de la drill francophone avec Gazo, Freeze Corleone ou ASHE 22.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Ziak",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Akimbo",
+      "mbid": "70277f43-e8c5-4fe3-bafa-fea025ca0599",
+      "type": "Album",
+      "date": "2021-11-12",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "62c55f60-7bf7-4ed7-ad2c-8d21539626f1",
+        "date": "2021-11-12",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-11-12",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2021-11-12",
+          "pays": "FR",
+          "titres": 19
+        },
+        {
+          "date": "2022-05-12",
+          "pays": "XW",
+          "titres": 19
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/70277f43-e8c5-4fe3-bafa-fea025ca0599/front-250",
+        "url_500": "https://coverartarchive.org/release-group/70277f43-e8c5-4fe3-bafa-fea025ca0599/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Parasite",
+          "duree": "2:44",
+          "duree_ms": 164133,
+          "mbid": "4232b851-2853-4920-9e9a-54bac2873fe1"
+        },
+        {
+          "n": 2,
+          "titre": "La zalousie (Interlude)",
+          "duree": "0:48",
+          "duree_ms": 47893,
+          "mbid": "1e91eb6a-d384-4814-83ed-4fc9b2b152c3"
+        },
+        {
+          "n": 3,
+          "titre": "Akimbo",
+          "duree": "2:31",
+          "duree_ms": 150973,
+          "mbid": "fc2c4ad0-4c6f-4a04-a1ff-40d76c76164f"
+        },
+        {
+          "n": 4,
+          "titre": "Galerie",
+          "duree": "2:45",
+          "duree_ms": 165360,
+          "mbid": "00df0f8d-6f31-49d9-97ef-363b824ce056"
+        },
+        {
+          "n": 5,
+          "titre": "Espace",
+          "duree": "3:12",
+          "duree_ms": 192200,
+          "mbid": "daeac7e6-20f4-4b00-8361-325b66908442"
+        },
+        {
+          "n": 6,
+          "titre": "Vrai / Faux",
+          "duree": "2:55",
+          "duree_ms": 175400,
+          "mbid": "5bccfe55-d66c-4d36-b95a-896d1e21d581"
+        },
+        {
+          "n": 7,
+          "titre": "Gros lot",
+          "duree": "2:45",
+          "duree_ms": 165320,
+          "mbid": "1345ae79-986e-42c1-aa06-f35c139b6efb"
+        },
+        {
+          "n": 8,
+          "titre": "Rhum & machette",
+          "duree": "2:47",
+          "duree_ms": 167267,
+          "mbid": "1c643b07-2d08-41d9-904b-db70c3bb5654"
+        },
+        {
+          "n": 9,
+          "titre": "Shonen",
+          "duree": "2:44",
+          "duree_ms": 163853,
+          "mbid": "c46ea6da-0ca2-4e57-acb6-089ea3934d34"
+        },
+        {
+          "n": 10,
+          "titre": "S.P.S",
+          "duree": "2:34",
+          "duree_ms": 153667,
+          "mbid": "2413fbc1-70ec-442b-8592-e689339a1259"
+        },
+        {
+          "n": 11,
+          "titre": "Badman Trip",
+          "duree": "2:12",
+          "duree_ms": 131893,
+          "mbid": "bf2ba238-3714-4b49-b7ef-92118c997c7c"
+        },
+        {
+          "n": 12,
+          "titre": "Coffre",
+          "duree": "2:33",
+          "duree_ms": 152867,
+          "mbid": "06035936-b184-4154-a274-cf79355cee34"
+        },
+        {
+          "n": 13,
+          "titre": "Lloret de Mar",
+          "duree": "3:01",
+          "duree_ms": 180587,
+          "mbid": "8f23a6e1-5a92-4898-967d-9991d1077428"
+        },
+        {
+          "n": 14,
+          "titre": "Lauiss",
+          "duree": "3:02",
+          "duree_ms": 182333,
+          "mbid": "afb0b9ae-15a3-4399-aa75-f24f5a73dcf6"
+        },
+        {
+          "n": 15,
+          "titre": "Le pacte",
+          "duree": "2:47",
+          "duree_ms": 167173,
+          "mbid": "d2a1fd9a-231c-428a-a5bb-c6590505ae5c"
+        },
+        {
+          "n": 16,
+          "titre": "Prière",
+          "duree": "3:31",
+          "duree_ms": 211187,
+          "mbid": "2b3ac6b1-1d4b-4a1f-999a-85a22a2f59e9"
+        }
+      ]
+    },
+    {
+      "titre": "Chrome",
+      "mbid": "7090cbff-b744-4839-8db4-0e751c8280f3",
+      "type": "Album",
+      "date": "2023-02-23",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "329f6611-784a-4203-a86b-e8947f536d65",
+        "date": "2023-02-23",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2023-02-23",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2023-03-21",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2023-05-24",
+          "pays": "XW",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7090cbff-b744-4839-8db4-0e751c8280f3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7090cbff-b744-4839-8db4-0e751c8280f3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Démonstration",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "mbid": "58db7e82-026c-4b2a-a2af-03138935106e"
+        },
+        {
+          "n": 2,
+          "titre": "Chrome",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "33b01d01-9bd0-43f1-a269-94045bdb5127"
+        },
+        {
+          "n": 3,
+          "titre": "Tomb Raider",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "b1d161bf-2dc6-4790-af11-f4827e63ce00"
+        },
+        {
+          "n": 4,
+          "titre": "Même pas un grincement",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "ee05ecd4-5ebe-4872-9dd0-89abf6b01cc3"
+        },
+        {
+          "n": 5,
+          "titre": "Op Ganté",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "b6eec146-8e06-4d6e-90b4-2df5a08fc2fe"
+        },
+        {
+          "n": 6,
+          "titre": "Seinen",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "6c5c6429-fb76-43b4-8063-f1884246b8d4"
+        },
+        {
+          "n": 7,
+          "titre": "Ambiance vandale",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "09affe22-955d-40c2-b840-504385cfe5ba"
+        },
+        {
+          "n": 8,
+          "titre": "Pourquoi",
+          "duree": "1:46",
+          "duree_ms": 106000,
+          "mbid": "fd94c818-bd8a-43a7-b287-0865d031163a"
+        },
+        {
+          "n": 9,
+          "titre": "Le crime parfait",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "f7e4c649-fc39-4d11-8db1-cc75a578a4f7"
+        },
+        {
+          "n": 10,
+          "titre": "Mauvais jour",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "3b494022-d539-4576-8c88-1ccf85851873"
+        },
+        {
+          "n": 11,
+          "titre": "La plage",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "191f85cd-fa04-46dd-ba35-30ffb677e9ff"
+        },
+        {
+          "n": 12,
+          "titre": "Pour une fois",
+          "duree": "1:30",
+          "duree_ms": 90000,
+          "mbid": "3060b076-5575-47c3-aea1-f7af94e34ebd"
+        },
+        {
+          "n": 13,
+          "titre": "Rappel des faits",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "01911021-2446-4410-b983-40b11b3581c1"
+        },
+        {
+          "n": 14,
+          "titre": "Désolé",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "ba7988f1-cf27-40ae-8b5f-9003ead356a8"
+        }
+      ]
+    },
+    {
+      "titre": "Essonne History X",
+      "mbid": "ed8fb996-5fb5-46fb-b734-0d2a1fdb6f7c",
+      "type": "Album",
+      "date": "2025-01-09",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "ed6878ea-f5b2-4889-860e-4d6b2957e57b",
+        "date": "2025-01-09",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-01-09",
+          "pays": "XW",
+          "titres": 17
+        },
+        {
+          "date": "2025-01-10",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2025-06-29",
+          "pays": "XW",
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ed8fb996-5fb5-46fb-b734-0d2a1fdb6f7c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ed8fb996-5fb5-46fb-b734-0d2a1fdb6f7c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Capitale risque",
+          "duree": "2:12",
+          "duree_ms": 131600,
+          "mbid": "d6618c33-f76c-4a0d-aa15-e65214942dc0"
+        },
+        {
+          "n": 2,
+          "titre": "Grabba",
+          "duree": "2:21",
+          "duree_ms": 140613,
+          "mbid": "d87246db-6b3f-4888-b16e-6b69710b7dd9"
+        },
+        {
+          "n": 3,
+          "titre": "IOS",
+          "duree": "2:25",
+          "duree_ms": 144893,
+          "mbid": "46218c8d-2553-49fd-ae66-fcd8a37b8e31"
+        },
+        {
+          "n": 4,
+          "titre": "Solide",
+          "duree": "2:05",
+          "duree_ms": 124533,
+          "mbid": "b6c53d2b-2901-4437-808b-c0852e44aff6"
+        },
+        {
+          "n": 5,
+          "titre": "Lieu & Heure",
+          "duree": "2:06",
+          "duree_ms": 125666,
+          "mbid": "7b49166a-78f5-4ba7-9446-cf14889a531c"
+        },
+        {
+          "n": 6,
+          "titre": "Zulu",
+          "duree": "2:41",
+          "duree_ms": 161106,
+          "mbid": "2bf9f063-7c54-4d67-89e0-51febc6b6402"
+        },
+        {
+          "n": 7,
+          "titre": "Camion de glace",
+          "duree": "3:58",
+          "duree_ms": 238173,
+          "mbid": "9fb32487-cbf8-4bf4-926c-444e726c59eb"
+        },
+        {
+          "n": 8,
+          "titre": "Belle madame",
+          "duree": "2:45",
+          "duree_ms": 164533,
+          "mbid": "14a58d65-ae90-4ef9-a502-7df6f15b4193"
+        },
+        {
+          "n": 9,
+          "titre": "Canaries",
+          "duree": "2:43",
+          "duree_ms": 162520,
+          "mbid": "a151ad0b-3546-4f94-b6af-171903770233"
+        },
+        {
+          "n": 10,
+          "titre": "Grain de riz",
+          "duree": "2:19",
+          "duree_ms": 139160,
+          "mbid": "f1bb8069-52db-49c5-9a67-9632d7beda80"
+        },
+        {
+          "n": 11,
+          "titre": "Rien ne se remplace",
+          "duree": "2:45",
+          "duree_ms": 164546,
+          "mbid": "0a0f1368-b8ef-4c82-a7ed-6252892332bd"
+        },
+        {
+          "n": 12,
+          "titre": "Room",
+          "duree": "2:58",
+          "duree_ms": 178026,
+          "mbid": "46b38a9d-1889-4f2e-b3f7-9d27f5e7e4ba"
+        },
+        {
+          "n": 13,
+          "titre": "La Nuit",
+          "duree": "3:17",
+          "duree_ms": 197240,
+          "mbid": "96c2cee5-8fe8-4c77-9ed8-22b97f976411"
+        },
+        {
+          "n": 14,
+          "titre": "Le peuple de la recharge",
+          "duree": "2:19",
+          "duree_ms": 139160,
+          "mbid": "787b2342-4316-4f4c-9aa5-ea10dbe85a1b"
+        },
+        {
+          "n": 15,
+          "titre": "Chassé-croisé",
+          "duree": "2:50",
+          "duree_ms": 169520,
+          "mbid": "7a9ffe1d-55b3-48fe-b181-15823bd4e862"
+        },
+        {
+          "n": 16,
+          "titre": "Story",
+          "duree": "3:02",
+          "duree_ms": 181760,
+          "mbid": "180bf646-e310-4dfd-a6e1-bd9215a82e2a"
+        },
+        {
+          "n": 17,
+          "titre": "Garçons de café",
+          "duree": "2:57",
+          "duree_ms": 176813,
+          "mbid": "734cf373-4f32-4d42-88be-3f6238c73440"
+        }
+      ]
+    },
+    {
+      "titre": "MONSIEUR LOYAL",
+      "mbid": "e8c70c60-beeb-43aa-97ac-1817e47fe7d1",
+      "type": "Album",
+      "date": "2026-09-25",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "72135bd9-0a71-49be-82d3-7b269959a123",
+        "date": "2026-09-25",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-09-25",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/e8c70c60-beeb-43aa-97ac-1817e47fe7d1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/e8c70c60-beeb-43aa-97ac-1817e47fe7d1/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "LES Fourmis",
+          "duree": "2:13",
+          "duree_ms": 133080,
+          "mbid": "8d6dec36-fd9c-422f-8bc7-51db623c8a44"
+        },
+        {
+          "n": 2,
+          "titre": "ENFANT DU BLOCK",
+          "duree": "2:28",
+          "duree_ms": 147560,
+          "mbid": "831357f8-8052-4114-85b1-73ab084d5b6b"
+        },
+        {
+          "n": 3,
+          "titre": "FOMO",
+          "duree": "1:49",
+          "duree_ms": 108773,
+          "mbid": "a7d95c48-011f-4dac-919a-ae6f21cbe69c"
+        },
+        {
+          "n": 4,
+          "titre": "FENG SHUI",
+          "duree": "2:40",
+          "duree_ms": 160320,
+          "mbid": "c6689fc5-1579-4063-bf86-151721ad0107"
+        },
+        {
+          "n": 5,
+          "titre": "MAL NECESSAIRE",
+          "duree": "2:52",
+          "duree_ms": 172213,
+          "mbid": "b144c237-ebf4-45bb-9576-515d3e5a4884"
+        },
+        {
+          "n": 6,
+          "titre": "KRUEGER",
+          "duree": "1:50",
+          "duree_ms": 109747,
+          "mbid": "c42243c3-2731-49c2-a2f0-0cae8fb7fc5f"
+        },
+        {
+          "n": 7,
+          "titre": "L.O.V.E",
+          "duree": "2:43",
+          "duree_ms": 163040,
+          "mbid": "0979b3e5-1d22-44f3-8e9f-b09c67fb46aa"
+        },
+        {
+          "n": 8,
+          "titre": "MONSIEUR LOYAL",
+          "duree": "2:33",
+          "duree_ms": 153440,
+          "mbid": "743d58ce-4b90-4524-804e-bac64d6cbe4e"
+        },
+        {
+          "n": 9,
+          "titre": "CAMO",
+          "duree": "2:23",
+          "duree_ms": 143347,
+          "mbid": "e367f85a-ca2c-4b49-998d-0b461ff2ba82"
+        },
+        {
+          "n": 10,
+          "titre": "GGWP",
+          "duree": "2:32",
+          "duree_ms": 151853,
+          "mbid": "71669c01-f5c1-4879-b482-1413f66f00cf"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 4,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T19:26:34.741Z"
+}

@@ -1,0 +1,937 @@
+{
+  "id": "h-jeunecrack",
+  "nom": "H JeuneCrack",
+  "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "2001-11-05",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "1er Cycle",
+      "mbid": "8ce48025-6702-4bca-aac4-985ed0d3bf91",
+      "type": "Mixtape",
+      "date": "2021-03-14",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "ed6fa893-a380-4569-bb2f-b73c1c080608",
+        "date": "2021-03-14",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-03-14",
+          "pays": "FR",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8ce48025-6702-4bca-aac4-985ed0d3bf91/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8ce48025-6702-4bca-aac4-985ed0d3bf91/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Fausse cocaïne",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "7956b084-891a-475a-8c40-b3e59c28b55e"
+        },
+        {
+          "n": 2,
+          "titre": "Νεφέλαι",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "2b3d94d9-728c-40be-b629-a4a5afba392d"
+        },
+        {
+          "n": 3,
+          "titre": "Le sucre",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "3aa2f979-c666-40bd-887f-c1964d370733"
+        },
+        {
+          "n": 4,
+          "titre": "Premier porno",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "f4c6d84f-1f49-48e4-b09a-efaeab35c71d"
+        },
+        {
+          "n": 5,
+          "titre": "Shéhérazade",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "161e3839-b1fa-4241-9c9b-66d777f88ee3"
+        },
+        {
+          "n": 6,
+          "titre": "Couleurs froides (fin alternative)",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "47fc0d88-26f8-4800-ac7f-5a8e64fdb830"
+        }
+      ]
+    },
+    {
+      "titre": "Puzzle mus1que",
+      "mbid": "c4c6feac-dcfb-463e-a1be-30cd81766999",
+      "type": "EP",
+      "date": "2021-10-21",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "408f0673-4172-499a-9d47-828c36b3c757",
+        "date": "2021-10-21",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-10-21",
+          "pays": "FR",
+          "titres": 3
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c4c6feac-dcfb-463e-a1be-30cd81766999/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c4c6feac-dcfb-463e-a1be-30cd81766999/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Grand Manitou",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "74e8489f-0f92-493b-a304-f8fa550bef4f"
+        },
+        {
+          "n": 2,
+          "titre": "Vendetta",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "7b181d10-0cfc-4406-8934-217b92309dd3"
+        },
+        {
+          "n": 3,
+          "titre": "Le large",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "bb9b8ad6-26b2-4ed1-beb6-f4c68684528d"
+        }
+      ]
+    },
+    {
+      "titre": "3e Division",
+      "mbid": "c73abb69-1b86-469a-81ec-0b2a13ba88a6",
+      "type": "EP",
+      "date": "2021-11-18",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "7a306387-2c0e-4579-a9d2-ac2d6297b35a",
+        "date": "2021-11-18",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2021-11-18",
+          "pays": null,
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c73abb69-1b86-469a-81ec-0b2a13ba88a6/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c73abb69-1b86-469a-81ec-0b2a13ba88a6/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Tony Montagne",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "mbid": "b4a274c1-97ca-4f39-bee5-5014b2909fce"
+        },
+        {
+          "n": 2,
+          "titre": "Anne Hidalhoe",
+          "duree": "1:42",
+          "duree_ms": 102000,
+          "mbid": "0bf2c33f-96e9-44c7-8996-521eac42d221"
+        },
+        {
+          "n": 3,
+          "titre": "Finesse & Ferb",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "30625d5a-a847-4a13-9e1f-4d6cd8579f79"
+        },
+        {
+          "n": 4,
+          "titre": "Lebronx James",
+          "duree": "1:58",
+          "duree_ms": 118000,
+          "mbid": "f5f9ec8e-e85c-4b81-85a1-08b61e70c85b"
+        },
+        {
+          "n": 5,
+          "titre": "Inspecteur Gachette",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "b580deb5-2bb4-4cfd-8fcc-ff40da2a589d"
+        },
+        {
+          "n": 6,
+          "titre": "Djibril Brisé",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "7dac54eb-2ce1-4fa1-82e7-c75299ab1f70"
+        }
+      ]
+    },
+    {
+      "titre": "2nd Cycle",
+      "mbid": "65171f19-bc47-4944-990a-2bf04a04e1ce",
+      "type": "Mixtape",
+      "date": "2022-01-21",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "2659609e-36e5-41ca-bd2a-b29088392229",
+        "date": "2022-01-21",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2022-01-21",
+          "pays": "FR",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/65171f19-bc47-4944-990a-2bf04a04e1ce/front-250",
+        "url_500": "https://coverartarchive.org/release-group/65171f19-bc47-4944-990a-2bf04a04e1ce/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bienvenue à Gattaca",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "f124b15e-9235-498d-8b1c-31259149e7dc"
+        },
+        {
+          "n": 2,
+          "titre": "Intelligent",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "5b401ee3-18e4-49f2-b8f4-d0b8ca5e1db2"
+        },
+        {
+          "n": 3,
+          "titre": "Dromadaire",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "890f1348-6ebf-464f-bf5f-ffb314ee7183"
+        },
+        {
+          "n": 4,
+          "titre": "Metaphysique",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "74720132-8283-4915-93d1-6e31f934929b"
+        },
+        {
+          "n": 5,
+          "titre": "L’eau chaude",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "2c4f8532-26f5-4b95-9a74-bd823f7ddfe7"
+        },
+        {
+          "n": 6,
+          "titre": "Chambre 8344",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "6b966d19-af1a-49f2-877c-6ec9e5501d89"
+        },
+        {
+          "n": 7,
+          "titre": "Parle vrai",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "cf065b08-a76d-406a-974e-5b8e42677cc8"
+        }
+      ]
+    },
+    {
+      "titre": "Mauvaise musique",
+      "mbid": "13f60cde-7a14-48ce-a1a6-55a7574f475f",
+      "type": "EP",
+      "date": "2022-03-22",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "173eab77-0bc7-4101-bc97-933fb1130ac7",
+        "date": "2022-03-22",
+        "pays": "GB"
+      },
+      "editions": [
+        {
+          "date": "2022-03-22",
+          "pays": "GB",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/13f60cde-7a14-48ce-a1a6-55a7574f475f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/13f60cde-7a14-48ce-a1a6-55a7574f475f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mauvaise musique",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "6f7b8521-182c-4c26-ba78-57a300d16dab"
+        },
+        {
+          "n": 2,
+          "titre": "Dérapages",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "7f05a827-314f-48ab-8388-7b12fe033b27"
+        },
+        {
+          "n": 3,
+          "titre": "Freestyle Disco",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "14753130-416b-426c-9011-3af0701daa0e"
+        },
+        {
+          "n": 4,
+          "titre": "Julian Assange",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "7eb64d7d-0cdd-4e1a-8deb-52214b387b79"
+        },
+        {
+          "n": 5,
+          "titre": "Demi tour",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "cb2112db-1e0d-4d54-a488-cf9f410728cf"
+        }
+      ]
+    },
+    {
+      "titre": "Cactus Musique",
+      "mbid": "d9aecae4-0822-4790-a8b1-e06ffae51ad4",
+      "type": "EP",
+      "date": "2022-05-31",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "1376d3cb-69c4-455a-bef6-3970961bf19f",
+        "date": "2022-05-31",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-05-31",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d9aecae4-0822-4790-a8b1-e06ffae51ad4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d9aecae4-0822-4790-a8b1-e06ffae51ad4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Les Lois du Karma",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "de923432-62df-4388-9cf4-88a2c592fca8"
+        },
+        {
+          "n": 2,
+          "titre": "Igloo",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "1eefcccc-d6af-403d-8dd2-317b84705b6b"
+        },
+        {
+          "n": 3,
+          "titre": "Pamela Anderson",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "3bcfedd1-2fe6-4d06-996b-afa1a65c1f96"
+        },
+        {
+          "n": 4,
+          "titre": "Pirlo",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "e027038e-cc1d-4432-86bc-29da89a299ac"
+        },
+        {
+          "n": 5,
+          "titre": "Cactus",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "600edec4-28fc-493e-a395-2e95e724a90a"
+        }
+      ]
+    },
+    {
+      "titre": "3ème Cycle",
+      "mbid": "05b1dfad-c640-4d81-8dbb-e62631eba337",
+      "type": "Mixtape",
+      "date": "2022-10-20",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "b0ba7190-cc65-41a6-bb0b-5ba49ed221f7",
+        "date": "2022-10-20",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-10-20",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/05b1dfad-c640-4d81-8dbb-e62631eba337/front-250",
+        "url_500": "https://coverartarchive.org/release-group/05b1dfad-c640-4d81-8dbb-e62631eba337/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La Trinité",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "28485ac9-4795-41f8-85cf-7e4f222b8396"
+        },
+        {
+          "n": 2,
+          "titre": "Musée",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "f67804e1-f2f7-4e7c-a894-96b6848fff70"
+        },
+        {
+          "n": 3,
+          "titre": "3 Meufs",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "52bc3958-8b62-4161-bb62-eb30b5b91f6f"
+        },
+        {
+          "n": 4,
+          "titre": "Vrai Crack",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "36cbd8cc-c693-4778-9110-aa9461b814f5"
+        },
+        {
+          "n": 5,
+          "titre": "La Cantine",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "37847e15-11ee-4a85-9488-b544dcb0b44c"
+        },
+        {
+          "n": 6,
+          "titre": "L’Éther",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "83dca989-6dea-4605-8fa3-6a46dde82804"
+        },
+        {
+          "n": 7,
+          "titre": "Le Joueur le plus précieux",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "c8a3f318-03e9-4ca5-86ee-ed6e55dec53f"
+        },
+        {
+          "n": 8,
+          "titre": "Mr. Le Prouveur",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "82296a22-7394-4282-b894-26ca9a5f44d3"
+        }
+      ]
+    },
+    {
+      "titre": "MATIÈRE PREMIÈRE",
+      "mbid": "40bf02bc-7d60-42e6-bee8-85add6e76253",
+      "type": "Mixtape",
+      "date": "2023-05-26",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "6abba83b-73ea-4de8-a181-c1c5d1ddec99",
+        "date": "2023-05-26",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-05-26",
+          "pays": "XW",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/40bf02bc-7d60-42e6-bee8-85add6e76253/front-250",
+        "url_500": "https://coverartarchive.org/release-group/40bf02bc-7d60-42e6-bee8-85add6e76253/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Comment ça s’passe ?",
+          "duree": "2:11",
+          "duree_ms": 131413,
+          "mbid": "b713403d-d7d1-4254-a925-aae19e375d0d"
+        },
+        {
+          "n": 2,
+          "titre": "Aquarelle",
+          "duree": "2:53",
+          "duree_ms": 173080,
+          "mbid": "172a99c9-f15a-4ea7-9b97-22c50c123a80"
+        },
+        {
+          "n": 3,
+          "titre": "Présidentiel flow",
+          "duree": "2:37",
+          "duree_ms": 156627,
+          "mbid": "12ab3f16-aa65-45be-bd55-88f35691094b"
+        },
+        {
+          "n": 4,
+          "titre": "Gamberge FM",
+          "duree": "2:58",
+          "duree_ms": 177533,
+          "mbid": "a0a711fe-13a7-4278-b5cf-640cc207a71e"
+        },
+        {
+          "n": 5,
+          "titre": "Au max",
+          "duree": "2:30",
+          "duree_ms": 150413,
+          "mbid": "09e99029-302e-4214-86ca-0fcd1077584a"
+        },
+        {
+          "n": 6,
+          "titre": "Dièses",
+          "duree": "2:46",
+          "duree_ms": 165813,
+          "mbid": "a1654d26-57a4-4e47-a85c-57559ed8535e"
+        },
+        {
+          "n": 7,
+          "titre": "Wazinc",
+          "duree": "2:33",
+          "duree_ms": 153107,
+          "mbid": "5a0edc42-f8a0-4888-b0fb-d434e5eb439a"
+        },
+        {
+          "n": 8,
+          "titre": "Les Cristaux",
+          "duree": "1:23",
+          "duree_ms": 82587,
+          "mbid": "04203b24-09d6-4e4a-9679-7bf5f0966697"
+        },
+        {
+          "n": 9,
+          "titre": "Pshiitt…",
+          "duree": "3:08",
+          "duree_ms": 188267,
+          "mbid": "c176db5a-d01e-4d73-acf1-b71b2fde73f9"
+        },
+        {
+          "n": 10,
+          "titre": "Opale Système",
+          "duree": "3:07",
+          "duree_ms": 186813,
+          "mbid": "f4dee30e-b8a5-44ae-9986-907acaf1c80e"
+        },
+        {
+          "n": 11,
+          "titre": "Google Maps",
+          "duree": "2:32",
+          "duree_ms": 151893,
+          "mbid": "2ffa9375-edca-4892-9fd5-5250f32cbd59"
+        }
+      ]
+    },
+    {
+      "titre": "La pieuvre",
+      "mbid": "4e1dde32-03de-4d5e-897d-cf989819d6bd",
+      "type": "EP",
+      "date": "2023-09-27",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "a1543413-0046-4ec4-8815-b7fea02a8ed4",
+        "date": "2023-09-27",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-09-27",
+          "pays": "XW",
+          "titres": 3
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4e1dde32-03de-4d5e-897d-cf989819d6bd/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4e1dde32-03de-4d5e-897d-cf989819d6bd/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La preuve",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "dc623b29-48f7-4c31-80c8-9e519c2b6622"
+        },
+        {
+          "n": 2,
+          "titre": "Bah oui",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "997f5c15-9653-488f-bed1-e02743237385"
+        },
+        {
+          "n": 3,
+          "titre": "Joue la comme",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "3118cd72-555d-45b3-8fa0-92d84ec6fcd6"
+        }
+      ]
+    },
+    {
+      "titre": "La solution",
+      "mbid": "3371bfda-422c-46d5-8e1d-25aed73d7874",
+      "type": "EP",
+      "date": "2024-02-15",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "a63f856f-c04d-4a5d-b2bf-7b142e1cffb8",
+        "date": "2024-02-15",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-02-15",
+          "pays": "FR",
+          "titres": 3
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3371bfda-422c-46d5-8e1d-25aed73d7874/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3371bfda-422c-46d5-8e1d-25aed73d7874/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Catenaccio",
+          "duree": "3:05",
+          "duree_ms": 185442,
+          "mbid": "cf0d70ae-11fb-440d-abd9-87cccd882955"
+        },
+        {
+          "n": 2,
+          "titre": "Fast Learner",
+          "duree": "3:08",
+          "duree_ms": 188203,
+          "mbid": "c0fa0a0a-c1b5-45e8-b7d2-87064c97536f"
+        },
+        {
+          "n": 3,
+          "titre": "L’acide et la base",
+          "duree": "3:03",
+          "duree_ms": 183423,
+          "mbid": "0f76ec27-3748-4f27-9f4f-3c7b8d9860b9"
+        }
+      ]
+    },
+    {
+      "titre": "1er Mouvement",
+      "mbid": "5e6eb302-f0f4-4ad3-916f-a47b18aebad2",
+      "type": "EP",
+      "date": "2025-02-07",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "1efd1e6b-9faa-48b9-a5de-56f1ebfa4515",
+        "date": "2025-02-07",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-02-07",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5e6eb302-f0f4-4ad3-916f-a47b18aebad2/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5e6eb302-f0f4-4ad3-916f-a47b18aebad2/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Kaboul Kitchen",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "2951db71-436e-4039-bad1-55687872d7ea"
+        },
+        {
+          "n": 2,
+          "titre": "Sade",
+          "duree": "2:05",
+          "duree_ms": 125000,
+          "mbid": "7dbdb616-2b04-4496-a233-7fb79366177e"
+        },
+        {
+          "n": 3,
+          "titre": "Le beau geste",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "892aa4d5-3bde-42f9-980e-00d13a0c991f"
+        },
+        {
+          "n": 4,
+          "titre": "Le gros caillou",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "22272d78-8a7a-427b-9cd4-a8056d7f2a36"
+        },
+        {
+          "n": 5,
+          "titre": "Manita",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "6fd904fa-e0e8-4af7-837d-3943c05d4ac7"
+        },
+        {
+          "n": 6,
+          "titre": "Hustleuse",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "33a74bfb-1491-4033-8ecc-94b3e9f20ab2"
+        },
+        {
+          "n": 7,
+          "titre": "Deuxième peau",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "19120ee4-876a-41f2-b5f7-27e5e219bb6a"
+        },
+        {
+          "n": 8,
+          "titre": "Kassded",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "ea074fbb-dd68-42b7-a9fb-e7fdd6f9963e"
+        }
+      ]
+    },
+    {
+      "titre": "2ème Mouvement",
+      "mbid": "162fdaed-5a4a-42e8-9c43-7d1e42f3978f",
+      "type": "EP",
+      "date": "2026-03-05",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "c8398653-563e-43e9-8bb4-d210138cf1cc",
+        "date": "2026-03-05",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-03-05",
+          "pays": "XW",
+          "titres": 8,
+          "precision": "Deezer + Tidal Release"
+        },
+        {
+          "date": "2026-03-06",
+          "pays": "XW",
+          "titres": 8,
+          "precision": "Without Deezer"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/162fdaed-5a4a-42e8-9c43-7d1e42f3978f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/162fdaed-5a4a-42e8-9c43-7d1e42f3978f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Piscine intérieure",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "6e9ca1cb-8400-4cc6-bad9-4ee982b2a052"
+        },
+        {
+          "n": 2,
+          "titre": "Frida skrilla",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "3421ae6a-baf8-46e5-bed0-50cac4595d7e"
+        },
+        {
+          "n": 3,
+          "titre": "Dogme95",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "93da5097-dcc7-400e-8ef6-c2200aa31cf5"
+        },
+        {
+          "n": 4,
+          "titre": "Mathématiques",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "f30ff5e5-efde-472f-b852-a734f7735a34"
+        },
+        {
+          "n": 5,
+          "titre": "Jordan4",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "78189054-f257-4fd5-8cca-5c966f22bbf5"
+        },
+        {
+          "n": 6,
+          "titre": "Kodak Black",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "3c3c06d9-abe8-45d9-8420-6a223df80751"
+        },
+        {
+          "n": 7,
+          "titre": "37degrés",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "1c307048-7c6f-4a86-a29e-ec69c9ffccb9"
+        },
+        {
+          "n": 8,
+          "titre": "L’Origine",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "5f835c03-3569-418e-ae99-c4bdb5bf2664"
+        }
+      ]
+    },
+    {
+      "titre": "3ème Mouvement",
+      "mbid": "3d401e32-f2b5-482f-999e-8d72b6f30bd3",
+      "type": "EP",
+      "date": "2026-11-13",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "d49efd22-ed4f-4db3-bdd8-47b873f3e8b8",
+        "date": "2026-11-13",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-11-13",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3d401e32-f2b5-482f-999e-8d72b6f30bd3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3d401e32-f2b5-482f-999e-8d72b6f30bd3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Todo bem",
+          "duree": "2:43",
+          "duree_ms": 163154,
+          "mbid": "b0d011be-9889-4171-8acc-15b550769cfb"
+        },
+        {
+          "n": 2,
+          "titre": "L’Oued",
+          "duree": "2:29",
+          "duree_ms": 149297,
+          "mbid": "e21869ae-3965-456c-9bfb-81780745abb4"
+        },
+        {
+          "n": 3,
+          "titre": "Le Plavon",
+          "duree": "2:22",
+          "duree_ms": 142077,
+          "mbid": "2cf25e61-a31f-4cb1-9e03-03288aacd663"
+        },
+        {
+          "n": 4,
+          "titre": "4k",
+          "duree": "3:09",
+          "duree_ms": 189051,
+          "mbid": "493ea680-f5c7-47f3-8801-da75f21d1fd6"
+        },
+        {
+          "n": 5,
+          "titre": "Dope musique",
+          "duree": "2:16",
+          "duree_ms": 135798,
+          "mbid": "7da8229c-a015-4898-bf4d-7a9caf402783"
+        },
+        {
+          "n": 6,
+          "titre": "Rec",
+          "duree": "3:09",
+          "duree_ms": 189444,
+          "mbid": "e98ac9ab-6a60-45bc-b939-86f1021622d7"
+        },
+        {
+          "n": 7,
+          "titre": "Guanabana",
+          "duree": "2:36",
+          "duree_ms": 156325,
+          "mbid": "b6fcdb48-cdd6-416a-9568-ff781ba8e608"
+        },
+        {
+          "n": 8,
+          "titre": "Namedrop",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "58abdda0-d065-4ee2-b74c-20bb72e72023"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 13,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T19:26:35.528Z"
+}

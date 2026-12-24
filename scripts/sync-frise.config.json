@@ -7,7 +7,9 @@
     "r6f0b2fb5": ["LES ÉTOILES VAGABONDES EXPANSION"],
     "r78589cd8": ["QALF INFINITY"],
     "r2ce43dc0": ["PYRAMIDE 2"],
-    "rbbbe872a": ["STAMINA, MEMENTO"]
+    "rbbbe872a": ["STAMINA, MEMENTO"],
+    "r66fc6d80": ["MEGA BBL"],
+    "rbc6ff0ac": ["DESTINÉE SUPREMACY"]
   },
   "decouverte": {
     "fansMin": 50000,
@@ -61,6 +63,12 @@
     "tiakola": { "deezer": 13918545, "snep": ["TIAKOLA"] },
     "hamza": { "deezer": 171998, "snep": ["HAMZA"] },
     "freeze-corleone": { "deezer": 13755123, "snep": ["FREEZE CORLEONE"] },
-    "dinos": { "deezer": 292949, "snep": ["DINOS"] }
+    "dinos": { "deezer": 292949, "snep": ["DINOS"] },
+    "limsa-d-aulnay": { "deezer": 14659541, "snep": ["LIMSA D’AULNAY"] },
+    "aya-nakamura": { "deezer": 8909272, "snep": ["AYA NAKAMURA"] },
+    "theodora": { "deezer": 13820325, "snep": ["THEODORA"] },
+    "ziak": { "deezer": 7668530, "snep": ["ZIAK"] },
+    "isha": { "deezer": 1236609, "snep": ["ISHA"] },
+    "h-jeunecrack": { "deezer": 104543062, "snep": ["H JEUNECRACK"] }
   }
 }

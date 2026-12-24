@@ -247,6 +247,11 @@ export const SNEP_ALBUMS = {
     constat: '2025-12-11',
     src: 'https://snepmusique.com/les-certifications/?interprete=HAMZA&titre=MANIA',
   }, // Hamza, MANIA
+  rdeec6738: {
+    certification: 'diamant',
+    constat: '2026-06-11',
+    src: 'https://snepmusique.com/les-certifications/?interprete=jul',
+  }, // Jul, Dans ma paranoïa
   r38cae64d: {
     certification: 'diamant',
     constat: '2017-06-06',
@@ -257,6 +262,11 @@ export const SNEP_ALBUMS = {
     constat: '2022-07-07',
     src: 'https://snepmusique.com/les-certifications/?interprete=jul',
   }, // Jul, L’ovni
+  re9fdf75b: {
+    certification: 'triple-platine',
+    constat: '2026-11-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LA%20ROUTE%20EST%20LONGUE',
+  }, // Jul, La route est longue
   r0aff7021: {
     certification: 'double-platine',
     constat: '2024-01-11',

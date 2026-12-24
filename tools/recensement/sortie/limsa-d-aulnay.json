@@ -1,0 +1,383 @@
+{
+  "id": "limsa-d-aulnay",
+  "nom": "Limsa d’Aulnay",
+  "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "Aulnay-sous-Bois",
+  "debut": "1986-12-04",
+  "fin": null,
+  "genres": [
+    "conscious hip hop",
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Limsa d’Aulnay, parfois dit Limsa, de son nom complet Salim Ghebache, né le 4 décembre 1986 à Aulnay-sous-Bois en Seine-Saint-Denis est un rappeur (auteur-compositeur-interprète) français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Limsa_d'Aulnay",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "CBT",
+      "mbid": "304b1e2e-3a9f-4848-b3be-66d48123d666",
+      "type": "EP",
+      "date": "2015-05-02",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "dfe07aaa-0fd2-41c5-ada9-90ee8a13f22e",
+        "date": "2015-05-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-05-02",
+          "pays": "FR",
+          "titres": 4
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/304b1e2e-3a9f-4848-b3be-66d48123d666/front-250",
+        "url_500": "https://coverartarchive.org/release-group/304b1e2e-3a9f-4848-b3be-66d48123d666/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Seul",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "ddc93473-1506-41e2-bd2c-1b6d57e5ec6c"
+        },
+        {
+          "n": 2,
+          "titre": "J’rappe",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "9bc793eb-06f1-4c66-90f5-6c9420f54c23"
+        },
+        {
+          "n": 3,
+          "titre": "Lead Showers Remix",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "da9d23f3-4cb9-4113-8f77-80e0be71f3d2"
+        },
+        {
+          "n": 4,
+          "titre": "MTSM (Aulnay-sous)",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "6653f94e-09fc-4b97-b5ff-d5229cb56db1"
+        }
+      ]
+    },
+    {
+      "titre": "Les Fleurs de Limsa",
+      "mbid": "a5f4363d-8c93-4888-b764-1d3704a7db25",
+      "type": "Album",
+      "date": "2015-12-22",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "2dd95e91-060c-4770-952b-6118d644e569",
+        "date": "2015-12-22",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2015-12-22",
+          "pays": "XW",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a5f4363d-8c93-4888-b764-1d3704a7db25/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a5f4363d-8c93-4888-b764-1d3704a7db25/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Prologue",
+          "duree": "4:51",
+          "duree_ms": 291000,
+          "mbid": "4298421e-69fb-4d90-b707-f4d0cdf4a166"
+        },
+        {
+          "n": 2,
+          "titre": "Les Fleurs de Limsa",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "5b4f4c71-2af9-44a3-b638-33bd62d9cc9e"
+        },
+        {
+          "n": 3,
+          "titre": "Le Roi",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "061565bd-6c1c-4c41-b0ae-e371ccf405fa"
+        },
+        {
+          "n": 4,
+          "titre": "Ail & fines herbes",
+          "duree": "4:34",
+          "duree_ms": 274000,
+          "mbid": "3e977a45-879a-4375-8b6b-7deda680de7d"
+        },
+        {
+          "n": 5,
+          "titre": "Cette",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "f1c8e1e9-a38b-4f7b-b0f8-bcb34b531d15"
+        },
+        {
+          "n": 6,
+          "titre": "Espoir 2000",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "5475739e-770e-4f4c-b5c8-f61e0ed178d8"
+        },
+        {
+          "n": 7,
+          "titre": "Légendes d’automne",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "765098f1-0727-4058-80a2-65060a884ed1"
+        },
+        {
+          "n": 8,
+          "titre": "Quotidien",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "4769de8b-9e4d-46e0-b4b8-0a4bca9aa419"
+        },
+        {
+          "n": 9,
+          "titre": "Ronces",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "4c024a9f-99de-4f64-a9ac-600e1e5ef0ec"
+        },
+        {
+          "n": 10,
+          "titre": "Shinta remix",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "7d505365-05b1-44fa-9f06-9dcc277cd861"
+        },
+        {
+          "n": 11,
+          "titre": "Seul remix",
+          "duree": "3:52",
+          "duree_ms": 232000,
+          "mbid": "a33936fc-00e5-491f-ba80-a5d8923dd281"
+        }
+      ]
+    },
+    {
+      "titre": "Logique, Pt. 1",
+      "mbid": "854e4d2f-5fc8-4ea9-ae36-0cf120184617",
+      "type": "EP",
+      "date": "2020-07-03",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "a49ce75a-2421-4786-b3fb-ebc02700d522",
+        "date": "2020-07-03",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-07-03",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/854e4d2f-5fc8-4ea9-ae36-0cf120184617/front-250",
+        "url_500": "https://coverartarchive.org/release-group/854e4d2f-5fc8-4ea9-ae36-0cf120184617/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "4 décembre",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "c6942711-fa8a-496c-b1e3-0e87039a5309"
+        },
+        {
+          "n": 2,
+          "titre": "Attiré par la night",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "a67264ba-b63b-48da-932f-c0fd550119a0"
+        },
+        {
+          "n": 3,
+          "titre": "Lost Highway",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "46485382-7665-4406-8eeb-464577317795"
+        },
+        {
+          "n": 4,
+          "titre": "Avec moi",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "e5140ceb-2d66-42f1-a1f8-09e50dc70c39"
+        },
+        {
+          "n": 5,
+          "titre": "Duper",
+          "duree": "4:00",
+          "duree_ms": 240000,
+          "mbid": "80612f54-3e50-49de-8264-bf0dca989975"
+        }
+      ]
+    },
+    {
+      "titre": "Logique, Pt. 2",
+      "mbid": "8e1bd0d2-8a11-4a71-910c-626c43a35b08",
+      "type": "EP",
+      "date": "2020-12-04",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "5cd18228-1a4a-4e05-8716-6906d4c6c548",
+        "date": "2020-12-04",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-12-04",
+          "pays": "XW",
+          "titres": 5
+        },
+        {
+          "date": "2020-12-04",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8e1bd0d2-8a11-4a71-910c-626c43a35b08/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8e1bd0d2-8a11-4a71-910c-626c43a35b08/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Seul Two",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "39c3da1e-bcda-4c12-ab60-20686d04d93c"
+        },
+        {
+          "n": 2,
+          "titre": "Starting Block",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "d4b26377-a599-4931-93a0-5e850d53d352"
+        },
+        {
+          "n": 3,
+          "titre": "ASB",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "956de4b1-b173-4492-b0cb-4467369739ea"
+        },
+        {
+          "n": 4,
+          "titre": "Ça m’arrange",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "26559c39-38cf-4130-a372-f51a449cbdb1"
+        },
+        {
+          "n": 5,
+          "titre": "Le petit Limsa",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "14936a0b-b8e7-4dff-957a-926e3d95e110"
+        }
+      ]
+    },
+    {
+      "titre": "Logique, Pt. 3",
+      "mbid": "c88af9e0-d1cb-4af5-9e06-b4490a92bae0",
+      "type": "EP",
+      "date": "2022-02-18",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "3ff5f43f-d26a-46a7-b653-9786874b664a",
+        "date": "2022-02-18",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2022-02-18",
+          "pays": "FR",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c88af9e0-d1cb-4af5-9e06-b4490a92bae0/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c88af9e0-d1cb-4af5-9e06-b4490a92bae0/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Faux Départ",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "e10dbd9d-3229-42ba-a980-00dcdb8ca352"
+        },
+        {
+          "n": 2,
+          "titre": "J’me sens Fou ce Soir",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "05d4cc5b-5ffd-4f3f-a918-cbcaf9bf9441"
+        },
+        {
+          "n": 3,
+          "titre": "Paradis Vide",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "d57345e0-e5ee-4dbc-ac37-909e8046c4ad"
+        },
+        {
+          "n": 4,
+          "titre": "Footballeur",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "f90a5682-d80b-42cb-8373-76cee5b9a0f6"
+        },
+        {
+          "n": 5,
+          "titre": "Comme la Lune",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "fc765d36-36fc-440d-8491-41c189e084fc"
+        },
+        {
+          "n": 6,
+          "titre": "Black Room - Bonus Track",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "ecfbb09d-a433-4e07-9a01-8dfb5045f319"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T19:26:34.724Z"
+}
