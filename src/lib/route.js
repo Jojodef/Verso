@@ -1,5 +1,5 @@
-/* Adresses du site ⇄ état de navigation (v, al, tk, ar). Une adresse inconnue donne null (on reste sur l'accueil).
-   /  /punchlines  /edits  /profil  /album/:id  /son/:id  /artiste/:id */
+/* Adresses du site ⇄ état de navigation (v, al, tk, ar, cat). Une adresse inconnue donne null (on reste sur l'accueil).
+   /  /punchlines  /edits  /profil  /albums  /sons  /album/:id  /son/:id  /artiste/:id */
 import { AL, S } from '../data/index.js';
 import { artistId, artistInfo } from '../store/artists.js';
 
@@ -10,15 +10,17 @@ const PATH = { home: '/', pl: '/punchlines', ed: '/edits', prof: '/profil' };
 export function toPath(st) {
   if (st.v === 'al') return '/album/' + encodeURIComponent(st.al);
   if (st.v === 'tr') return '/son/' + encodeURIComponent(st.tk);
+  if (st.v === 'cat') return st.cat === 'sons' ? '/sons' : '/albums';
   if (st.v === 'ar' && st.ar) return '/artiste/' + encodeURIComponent(st.ar);
   return PATH[st.v] || '/';
 }
 
-/** Morceau d'état (v, al, tk, ar) pour une adresse, ou null si elle ne correspond à aucune page. */
+/** Morceau d'état (v, al, tk, ar, cat) pour une adresse, ou null si elle ne correspond à aucune page. */
 export function fromPath(pathname) {
   const p = pathname.replace(/\/+$/, '') || '/';
   if (p === '/') return { v: 'home' };
   if (TOP[p]) return { v: TOP[p] };
+  if (p === '/albums' || p === '/sons') return { v: 'cat', cat: p.slice(1) };
   let m, id;
   try {
     m = p.match(/^\/(album|son|artiste)\/([^/]+)$/);
@@ -43,6 +45,10 @@ export function toTitle(st) {
         ? S[st.tk]?.t
         : st.v === 'ar'
           ? artistInfo(st.ar)?.nom
-          : { pl: 'Punchlines', ed: 'Edits', prof: 'Profil' }[st.v];
+          : st.v === 'cat'
+            ? st.cat === 'sons'
+              ? 'Sons à noter'
+              : 'Albums'
+            : { pl: 'Punchlines', ed: 'Edits', prof: 'Profil' }[st.v];
   return n ? n + ' · Verso' : TITLE;
 }

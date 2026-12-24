@@ -151,7 +151,11 @@ export default function Search({ variant }) {
         <input
           id="hq"
           placeholder={
-            window.innerWidth < 520 ? 'Un son, un album, un artiste…' : 'Cherche un son, un album ou un artiste…'
+            window.innerWidth < 360
+              ? 'Son, album, artiste…'
+              : window.innerWidth < 520
+                ? 'Un son, un album, un artiste…'
+                : 'Cherche un son, un album ou un artiste…'
           }
           aria-label="Rechercher un son, un album ou un artiste"
           {...common}

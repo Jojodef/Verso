@@ -11,7 +11,7 @@ const NAV = [
   ['pl', 'Punchlines', 'pl'],
   ['ed', 'Edits', 'ed'],
 ];
-const navOn = (st, n) => (n === 'home' ? ['home', 'al', 'tr', 'ar'].includes(st.v) : st.v === n);
+const navOn = (st, n) => (n === 'home' ? ['home', 'al', 'tr', 'ar', 'cat'].includes(st.v) : st.v === n);
 
 export default function Header() {
   const { st } = useApp();
