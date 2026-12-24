@@ -14,6 +14,7 @@
  * { titre, edition } : identifiant MusicBrainz de l'édition à prendre quand la plus ancienne a des titres
  * bonus ou pas de durées. Sans `albums`, on prend les plus
  * anciens. Un titre demandé et absent de MusicBrainz est signalé (`albums_introuvables`), jamais inventé ni remplacé.
+ * Les compilations sont écartées, sauf si leur titre est demandé.
  *
  * Sources (toutes gratuites, sans clé) :
  *   - MusicBrainz           : artistes, albums, pistes, genres (données libres, 1 requête / seconde)
@@ -207,11 +208,13 @@ async function resume(relations) {
   return null;
 }
 
-async function albumsDe(mbid) {
+/** `voulus` : clés des titres demandés dans artistes.json. Un disque classé « compilation » n'est pris que s'il en fait
+ *  partie (les « Album gratuit » de Jul sont des albums inédits, que MusicBrainz range ainsi). */
+async function albumsDe(mbid, voulus) {
   const rep = await mb('release-group', { artist: mbid, type: 'album|ep', limit: 100 });
-  const gardes = (rep['release-groups'] || []).filter(
-    g => ['Album', 'EP'].includes(g['primary-type']) && !(g['secondary-types'] || []).some(t => EXCLUS.has(t))
-  );
+  const ecarte = g =>
+    (g['secondary-types'] || []).some(t => EXCLUS.has(t) && !(t === 'Compilation' && voulus.has(cle(g.title))));
+  const gardes = (rep['release-groups'] || []).filter(g => ['Album', 'EP'].includes(g['primary-type']) && !ecarte(g));
   const parTitre = new Map(); // doublons de titre : on garde la première sortie
   for (const g of gardes.sort((a, b) =>
     (a['first-release-date'] || '9999').localeCompare(b['first-release-date'] || '9999')
@@ -287,7 +290,7 @@ async function detailAlbum(g) {
 async function recenser(entree) {
   const { id, alternatives } = await trouverArtiste(entree);
   const a = await mb(`artist/${id}`, { inc: 'url-rels+genres' });
-  const tous = await albumsDe(id);
+  const tous = await albumsDe(id, new Set((entree.albums || []).map(x => cle(typeof x === 'string' ? x : x.titre))));
   const { gardes, manquants } = entree.albums
     ? choisir(tous, entree.albums)
     : { gardes: tous.slice(0, MAX_ALBUMS), manquants: [] };
