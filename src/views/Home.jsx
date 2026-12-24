@@ -1,9 +1,9 @@
 /* Accueil : recherche, albums à noter, sons à noter, top punchlines, edits, punchlines à décrypter. */
 import { useMemo } from 'react';
-import { AL, S } from '../data/index.js';
+import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { isClassic, releaseOf } from '../store/artists.js';
+import { FL, albumsOf, soundsOf } from '../store/selection.js';
 import { isPropKey } from '../store/proposals.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import EdCard from '../components/cards/EdCard.jsx';
@@ -14,41 +14,26 @@ import Icon from '../components/ui/Icon.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
 import { Arrows, Row } from '../components/ui/Row.jsx';
 
-const FL = { all: 'Rap FR', cl: 'Classiques', new: 'Sorties récentes' };
-/** Sorties des 12 derniers mois ; une date incomplète (année seule) compte à partir de son premier jour. */
-const isNew = al => Date.now() - Date.parse(releaseOf(al)) < 365 * 864e5;
-const IN = { all: () => true, cl: isClassic, new: isNew };
+const SOUNDS = 24; // tuiles de « Sons à noter » ; la page « Voir tout » les montre tous
 
-/**
- * Alterne les artistes : un album de chacun, puis un deuxième de chacun… L'ordre vient des identifiants d'albums, donc du
- * hasard, mais il ne change jamais.
- */
-const alternate = ids => {
-  const by = {};
-  [...ids].sort().forEach(i => (by[AL[i].ar] ||= []).push(i));
-  const out = [],
-    groups = Object.values(by);
-  for (let n = 0; groups.some(g => n < g.length); n++) out.push(...groups.filter(g => n < g.length).map(g => g[n]));
-  return out;
-};
-
-const SOUNDS = 24; // tuiles de « Sons à noter »
-const secs = d => d.split(':').reduce((t, x) => t * 60 + +x, 0);
-/** Le titre à proposer pour un album : une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
-const pickSong = al => {
-  const l = [...AL[al].tr].sort();
-  const real = t =>
-    secs(S[t].d) >= 120 && secs(S[t].d) <= 360 && !/\b(intro|outro|interlude|skit|instrumental)\b/i.test(S[t].t);
-  return l.find(real) || l[0];
-};
-/** Sons à noter : d'abord ceux qui ont des punchlines (`known`), puis un titre par album (`ids`, déjà alternés) pour compléter. */
-const songsOf = (ids, known) => {
-  const inside = new Set(ids);
-  return [...new Set([...known.filter(s => inside.has(S[s].al)), ...ids.map(pickSong).filter(Boolean)])].slice(
-    0,
-    SOUNDS
+/** Titre d'une rangée : le raccourci actif, un lien « Voir tout » à droite et les flèches (grand écran). */
+function ShelfHead({ id, row, title, filter, onAll }) {
+  return (
+    <div className="mb-1 flex items-center gap-3">
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+        <h2 id={id} className="sec-t scroll-mt-28">
+          {title}
+        </h2>
+        {filter ? <span className="mut text-sm">{filter}</span> : null}
+      </div>
+      <button className="voir ml-auto" onClick={onAll} aria-label={`Voir tout : ${title}`}>
+        Voir tout
+        <Icon n="r" size={14} />
+      </button>
+      <Arrows target={row} />
+    </div>
   );
-};
+}
 
 /** Punchline proposée que personne n'a encore expliquée. */
 function Decode({ k }) {
@@ -76,12 +61,13 @@ export default function Home() {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const f = st.hf;
-  const ids = useMemo(() => alternate(Object.keys(AL).filter(IN[f])), [f]);
+  const ids = useMemo(() => albumsOf(f), [f]);
+  const filter = f === 'all' ? '' : FL[f];
   const songs = songsWithPl(st),
-    sons = songsOf(
+    sons = soundsOf(
       ids,
       songs.map(x => x.s)
-    ),
+    ).slice(0, SOUNDS),
     ranked = rankPl(st, songs),
     tops = ranked.slice(0, 8),
     dq = ranked.filter(k => isPropKey(k) && !explList(st, k).length).slice(0, 5),
@@ -96,11 +82,16 @@ export default function Home() {
   return (
     <>
       <section className="hero2">
+        <div className="hero-deco" aria-hidden="true" />
         <h1 className="dp">
           Note un album ou un son. Partage la <span className="hero-hl">punchline.</span>
         </h1>
         <Search variant="hero" />
-        <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Raccourcis">
+        <div
+          className="mt-4 flex flex-wrap justify-center gap-2 max-sm:mt-2.5 max-sm:gap-1.5"
+          role="group"
+          aria-label="Raccourcis"
+        >
           {Object.entries(FL).map(([k, t]) => (
             <button
               key={k}
@@ -114,17 +105,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-4">
-        <div className="mb-1 flex items-end gap-3">
-          <h2 id="une-t" className="sec-t scroll-mt-28">
-            Albums à la une
-          </h2>
-          <span className="mut pb-1 text-sm">{f === 'all' ? '' : FL[f]}</span>
-          <div className="ml-auto">
-            <Arrows target="une" />
-          </div>
-        </div>
-        <p className="mut text-sm">Note un album d’un clic, directement sur sa pochette.</p>
+      <section className="py-4 max-sm:pt-1">
+        <ShelfHead
+          id="une-t"
+          row="une"
+          title="Albums à la une"
+          filter={filter}
+          onAll={() => nav({ v: 'cat', cat: 'albums' })}
+        />
         <Row key={f} id="une" list>
           {ids.map(i => (
             <AlbumTile key={i} id={i} />
@@ -133,19 +121,13 @@ export default function Home() {
       </section>
 
       <section className="py-4">
-        <div className="mb-1 flex items-end gap-3">
-          <h2 id="sons-t" className="sec-t scroll-mt-28">
-            Sons à noter
-          </h2>
-          <span className="mut pb-1 text-sm">{f === 'all' ? '' : FL[f]}</span>
-          <div className="ml-auto">
-            <Arrows target="sons" />
-          </div>
-        </div>
-        <p className="mut text-sm">
-          Note un son d’un clic, ou ouvre sa fiche pour écouter l’extrait de 30 secondes et lire ou proposer des
-          punchlines.
-        </p>
+        <ShelfHead
+          id="sons-t"
+          row="sons"
+          title="Sons à noter"
+          filter={filter}
+          onAll={() => nav({ v: 'cat', cat: 'sons' })}
+        />
         <Row key={f} id="sons" list>
           {sons.length ? (
             sons.map(i => <SoundTile key={i} id={i} />)

@@ -131,6 +131,7 @@ body[data-v='home'].hs .srchw {
 
 /* accueil : héros */
 .hero2 {
+  z-index: 10; /* la liste de recherche passe devant les pochettes des rangées, sous l'en-tête (50) */
   text-align: center;
   padding: 1.4rem 0 2.2rem;
 }
@@ -163,6 +164,7 @@ body[data-v='home'].hs .srchw {
 }
 .hq > svg {
   position: absolute;
+  z-index: 1;
   left: 1.3rem;
   top: 2rem;
   transform: translateY(-50%);
@@ -252,6 +254,179 @@ body[data-v='home'].hs .srchw {
 }
 .hrt.on {
   color: var(--brick-text);
+}
+
+/* carte d'album : un seul bouton discret sur la pochette, le favori */
+.hrt.hrt-top {
+  position: absolute;
+  z-index: 4;
+  top: 0.35rem;
+  right: 0.35rem;
+  color: var(--tx);
+  background: color-mix(in srgb, var(--paper) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tx) 16%, transparent);
+}
+.hrt.hrt-top::after {
+  content: '';
+  position: absolute;
+  inset: -0.4rem; /* zone tactile de 44 px */
+}
+.hrt.hrt-top:hover {
+  background: var(--paper);
+}
+.hrt.hrt-top.on {
+  color: var(--brick-text);
+}
+/* sous le titre : « artiste · année · type », puis la note */
+.tl-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+  margin-top: 0.15rem;
+  font: 500 0.82rem/1.5 var(--fu);
+  color: var(--mut);
+}
+.tl-ar {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tx);
+}
+/* le nom est un bouton : les points de suspension se posent sur lui */
+.tl-ar .alk {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tl-rate {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+}
+.tl-rate .vr {
+  --vg: 0.15rem;
+}
+.tl-rate .vd::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem -0.07rem; /* plus facile à toucher au doigt */
+}
+
+/* « Voir tout » et retour : discrets, mais faciles à toucher */
+.voir {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ot);
+  white-space: nowrap;
+}
+.voir:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* pages « Voir tout » : les mêmes cartes, en grille ; les disques dépassent moins pour tenir entre deux colonnes */
+.tlg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 1.3rem 1.2rem;
+  /* un disque survolé ou touché pivote : il ne doit pas élargir la page */
+  overflow-x: clip;
+  margin-inline: -0.3rem;
+  padding-inline: 0.3rem 1rem;
+}
+.tlg .tl,
+.tlg .tl.has-disc {
+  width: auto;
+  margin-right: 0;
+}
+.tlg .cdisc {
+  left: 17%;
+}
+.tlg .cdisc-back {
+  left: 13%;
+}
+.tlg .tl-rate .vd,
+.tlg .snd .vd {
+  --z: 1rem;
+}
+.tlg .snd .ov .vd {
+  --z: 0.82rem;
+}
+.tlg .snd .ov {
+  padding-left: 0.3rem;
+}
+@media (max-width: 639px) {
+  .tlg h3 {
+    font-size: 1rem;
+  }
+  .tlg .tl-meta {
+    gap: 0.25rem;
+    font-size: 0.74rem;
+  }
+}
+@media (min-width: 640px) {
+  .tlg {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 1.6rem 1.6rem;
+  }
+  .tlg .tl-rate .vd,
+  .tlg .snd .vd,
+  .tlg .snd .ov .vd {
+    --z: 1.1rem;
+  }
+}
+
+/* haut de l'accueil resserré sur téléphone : les pochettes remontent */
+@media (max-width: 639px) {
+  body[data-v='home'] #app {
+    padding-top: 0.5rem;
+  }
+  /* pleine largeur : le vinyle et sa lueur se coupent au bord de l'écran, pas à la marge */
+  .hero2 {
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding: 0.6rem max(16px, env(safe-area-inset-right, 0px)) 0.8rem max(16px, env(safe-area-inset-left, 0px));
+  }
+  .hero2 h1 {
+    font-size: clamp(1.6rem, 7.4vw, 1.9rem);
+    line-height: 1.16;
+  }
+  .hq {
+    margin-top: 0.8rem;
+  }
+  /* 16 px au moins : en dessous, Safari iPhone zoome sur le champ */
+  .hq input {
+    height: 3rem;
+    padding: 0 0.6rem 0 2.45rem;
+    font-size: 1rem;
+  }
+  .hq > svg {
+    left: 0.9rem;
+    top: 1.5rem;
+    width: 19px;
+    height: 19px;
+  }
+  .hero2 .chip.big {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.82rem;
+  }
+}
+/* très petit écran : les trois raccourcis tiennent sur une ligne */
+@media (max-width: 359px) {
+  .hero2 .chip.big {
+    padding-inline: 0.55rem;
+    font-size: 0.78rem;
+  }
 }
 
 /* punchlines du jour */

@@ -1,6 +1,7 @@
 import { AL, S } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
+import { note } from '../../lib/format.js';
 import { avg } from '../../store/selectors.js';
 import ArtistLink from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -8,12 +9,12 @@ import { Cover } from '../ui/Media.jsx';
 import { CertBadge, CertDisc } from '../Certification.jsx';
 import { Mini, Vin } from '../ui/Vinyl.jsx';
 
-function Heart({ k }) {
+function Heart({ k, className = '' }) {
   const { st, dispatch } = useApp();
   const f = !!st.f[k];
   return (
     <button
-      className={'hrt' + (f ? ' on' : '')}
+      className={'hrt ' + className + (f ? ' on' : '')}
       onClick={() => dispatch({ type: 'tg', m: 'f', key: k })}
       aria-pressed={f}
       aria-label={f ? 'Retirer des favoris' : 'Ajouter aux favoris'}
@@ -23,12 +24,13 @@ function Heart({ k }) {
   );
 }
 
-/** Pochette d'album à noter d'un clic (accueil). */
+/** Carte d'album : pochette nue (favori en haut à droite), et une seule note cliquable sous le titre. */
 export function AlbumTile({ id, noArtist = false }) {
   const { st } = useApp();
   const nav = useNav();
   const a = AL[id],
-    k = 'a:' + id;
+    k = 'a:' + id,
+    v = avg(st, a, k);
   return (
     <article className="tl has-disc" role="listitem">
       <div className="tlc">
@@ -37,22 +39,27 @@ export function AlbumTile({ id, noArtist = false }) {
           <Cover a={id} className="lift" />
         </button>
         <CertBadge c={a.certification} />
-        {st.f[k] ? <span className="sticker">Favori</span> : null}
-        <div className="ov">
-          <Vin v={st.r[k] || 0} z="1.1rem" k={k} act="rate" />
-          <Heart k={k} />
-        </div>
+        <Heart k={k} className="hrt-top" />
       </div>
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {a.t}
       </h3>
-      <p className="mut meta truncate text-sm">
-        {noArtist ? null : <ArtistLink name={a.ar} />}
-        {noArtist ? '' : ' · '}
-        {a.y} · {a.kd}
+      <p className="tl-meta">
+        {noArtist ? null : (
+          <>
+            <span className="tl-ar">
+              <ArtistLink name={a.ar} />
+            </span>
+            <span aria-hidden="true">·</span>
+          </>
+        )}
+        <span className="shrink-0">
+          {a.y} · {a.kd}
+        </span>
       </p>
-      <p className="mt-1">
-        <Mini v={avg(st, a, k)} />
+      <p className="tl-rate">
+        <Vin v={v} z="1.25rem" k={k} act="rate" />
+        <b className="num">{note(v)}</b>
       </p>
     </article>
   );
@@ -91,8 +98,12 @@ export function SoundTile({ id }) {
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {s.t}
       </h3>
-      <p className="mut meta truncate text-sm">
-        <ArtistLink name={a.ar} /> · {a.t}
+      <p className="tl-meta">
+        <span className="tl-ar">
+          <ArtistLink name={a.ar} />
+        </span>
+        <span aria-hidden="true">·</span>
+        <span className="truncate">{a.t}</span>
       </p>
       <p className="mt-1 flex flex-wrap items-center gap-x-3">
         <Mini v={avg(st, s, k)} />

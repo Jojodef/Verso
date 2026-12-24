@@ -17,13 +17,23 @@ import { AppProvider, useApp } from './store/AppContext.jsx';
 import { PlayerProvider } from './store/PlayerContext.jsx';
 import Album from './views/Album.jsx';
 import Artist from './views/Artist.jsx';
+import Catalogue from './views/Catalogue.jsx';
 import Edits from './views/Edits.jsx';
 import Home from './views/Home.jsx';
 import Profile from './views/Profile.jsx';
 import Punchlines from './views/Punchlines.jsx';
 import Track from './views/Track.jsx';
 
-const VIEWS = { home: Home, pl: Punchlines, ed: Edits, prof: Profile, al: Album, tr: Track, ar: Artist };
+const VIEWS = {
+  home: Home,
+  pl: Punchlines,
+  ed: Edits,
+  prof: Profile,
+  al: Album,
+  tr: Track,
+  ar: Artist,
+  cat: Catalogue,
+};
 const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */

@@ -33,10 +33,11 @@ const blank = () => ({
 });
 
 export const initialState = () => ({
-  // navigation : v = vue (home, pl, ed, prof, al, tr, ar), tab = onglet du profil, tb = onglet de l'album, ar = artiste affiché
+  // navigation : v = vue (home, pl, ed, prof, al, tr, ar, cat), tab = onglet du profil, tb = onglet de l'album, ar = artiste affiché
   v: 'home',
   al: Object.keys(AL)[0],
   ar: null,
+  cat: 'albums',
   tk: Object.keys(S)[0],
   tab: 'a',
   tb: 't',
@@ -153,6 +154,7 @@ export function reducer(st, a) {
       };
       if (al) n.al = al;
       if (v === 'ar') n.ar = a.ar; // page d'un artiste : identifiant (voir lib/slug.js)
+      if (v === 'cat') n.cat = a.cat; // « Voir tout » de l'accueil : 'albums' ou 'sons'
       if (tab) n.tab = tab;
       if (v === 'tr') {
         n.tk = s;

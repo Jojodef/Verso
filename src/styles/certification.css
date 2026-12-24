@@ -177,10 +177,21 @@
   isolation: isolate;
   overflow-x: clip;
 }
-.hero2::before {
-  content: '';
+/* le décor est rogné et fondu aux bords du héros : il ne passe plus sur les titres en dessous (la liste de recherche,
+   elle, doit pouvoir dépasser : on ne rogne pas le héros entier) */
+.hero-deco {
   position: absolute;
   z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#0000, #000 14%, #000 82%, #0000);
+  mask-image: linear-gradient(#0000, #000 14%, #000 82%, #0000);
+}
+.hero-deco::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
   top: 50%;
   right: clamp(-9rem, -12vw, -3rem);
   width: clamp(18rem, 48vw, 36rem);
@@ -197,9 +208,21 @@
     inset 0 0 0 2px #ffffff14,
     0 0 60px -10px #c47a4422;
 }
+/* lueur chaude derrière le vinyle */
+.hero-deco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(18% 50% at 82% 50%, color-mix(in srgb, var(--or) 20%, transparent), transparent 100%);
+}
 @media (max-width: 640px) {
-  .hero2::before {
-    opacity: 0.5;
+  .hero-deco::before {
+    width: 15rem;
+    right: -4.5rem;
+    opacity: 0.55;
+  }
+  .hero-deco::after {
+    background: radial-gradient(68% 50% at 84% 50%, color-mix(in srgb, var(--or) 26%, transparent), transparent 100%);
   }
 }
 /* « punchline. » du titre */
