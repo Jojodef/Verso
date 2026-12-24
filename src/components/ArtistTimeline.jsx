@@ -29,6 +29,16 @@ function jour(date) {
     year: 'numeric',
   });
 }
+/** Hauteur d'écran stable : `innerHeight` change quand la barre d'adresse du téléphone se replie, et la frise passait alors
+ *  de la bande au mode collé en pleine lecture (la page sautait). 100lvh, la hauteur barre repliée, ne bouge pas. */
+function hauteurStable() {
+  const sonde = document.createElement('div');
+  sonde.style.cssText = 'position:fixed;top:0;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(sonde);
+  const h = sonde.offsetHeight;
+  sonde.remove();
+  return h || window.innerHeight; // navigateur sans lvh
+}
 const site = url => new URL(url).hostname.replace(/^(www|fr|en|leclaireur)\./, '');
 
 /** Petit disque de certification, à la couleur du métal. Décoratif : le niveau est écrit à côté. */
@@ -51,15 +61,34 @@ export default function ArtistTimeline({ items }) {
   const end = useRef(null);
   const geo = useRef({ len: 0, top: 0, dist: 0 });
   const [pin, setPin] = useState(false);
+  const [court, setCourt] = useState(false); // toute la frise tient à l'écran : rien à faire défiler
   const long = items.length > LONG;
+
+  // une carte doit tenir dans une demi-hauteur : la frise grandit si la plus haute en demande plus (avant de choisir le mode)
+  useLayoutEffect(() => {
+    const w = wrap.current,
+      g = stage.current,
+      t = track.current;
+    const cartes = [...t.querySelectorAll('.hz-c')];
+    const ajuster = () => {
+      const haute = Math.max(0, ...cartes.map(c => c.offsetHeight));
+      w.style.setProperty('--hz-h', `max(30rem, ${2 * Math.ceil(haute + 1.6 * rem())}px)`); // 1.6rem : écart au rail
+      setCourt(t.offsetWidth <= g.clientWidth);
+    };
+    ajuster();
+    const ro = new ResizeObserver(ajuster); // polices chargées, largeur d'écran changée
+    [t, g, ...cartes].forEach(e => ro.observe(e));
+    return () => ro.disconnect();
+  }, [items]);
 
   // mode : collé si l'écran est assez haut et que les animations sont permises
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const decide = () => {
       const pinned = wrap.current.classList.contains('pin');
-      const need = sticky.current.offsetHeight + (pinned ? 0 : PIN_REM * rem()) + headerH() + 12;
-      setPin(!mq.matches && window.innerHeight >= need);
+      const aide = sticky.current.querySelector('.hz-aide')?.offsetHeight || 0; // présente seulement en bande
+      const need = sticky.current.offsetHeight - aide + (pinned ? 0 : PIN_REM * rem()) + headerH() + 12;
+      setPin(!mq.matches && hauteurStable() >= need);
     };
     decide();
     window.addEventListener('resize', decide);
@@ -115,7 +144,7 @@ export default function ArtistTimeline({ items }) {
       cancelAnimationFrame(raf);
       reset();
     };
-  }, [pin, items, long]);
+  }, [pin, items, long, court]);
 
   // clavier : quand un lien de la frise prend le focus hors champ, on défile la page jusqu'à lui
   const onFocus = e => {
@@ -140,7 +169,7 @@ export default function ArtistTimeline({ items }) {
   };
 
   return (
-    <div ref={wrap} className={'hz' + (pin ? ' pin' : '')}>
+    <div ref={wrap} className={'hz' + (pin ? ' pin' : '') + (court ? ' court' : '')}>
       <div ref={sticky} className="hz-s">
         <div className="hz-h">
           <h2 className="sec-t" id="ar-frise">
@@ -148,10 +177,10 @@ export default function ArtistTimeline({ items }) {
           </h2>
           <span className="mut pb-1 text-sm">
             Albums, projets et moments clés
-            {pin ? <span className="max-sm:hidden"> · défile la page pour avancer dans le temps</span> : null}
+            {pin && !court ? <span className="max-sm:hidden"> · défile la page pour avancer dans le temps</span> : null}
           </span>
           {pin && long ? (
-            <button className="lnk pb-1 text-sm" onClick={passer}>
+            <button className="lnk hz-hit pb-1 text-sm" onClick={passer}>
               Passer la frise
             </button>
           ) : null}
@@ -173,6 +202,7 @@ export default function ArtistTimeline({ items }) {
               const k = a ? 'a:' + it.al : '';
               const cert = certOf(it.certification);
               const quand = [it.lieu, a ? '' : jour(it.date)].filter(Boolean).join(' · ');
+              const titre = it.titre.replaceAll('&', '&\u200B'); // « A&B » très long : retour à la ligne permis après le &
               return (
                 <li key={it.key} className={'hz-i ' + it.type + (i % 2 ? ' dn' : ' up')}>
                   <span className="hz-n" style={a ? { '--lab': a.lab } : undefined} aria-hidden="true">
@@ -201,8 +231,11 @@ export default function ArtistTimeline({ items }) {
                         </button>
                         <div className="min-w-0">
                           <h3 className="dp text-lg" style={{ lineHeight: 1.2 }}>
-                            <button className="text-left hover:underline" onClick={() => nav({ v: 'al', al: it.al })}>
-                              {it.titre}
+                            <button
+                              className="hz-hit text-left hover:underline"
+                              onClick={() => nav({ v: 'al', al: it.al })}
+                            >
+                              {titre}
                             </button>
                           </h3>
                           <p className="mut meta text-xs">{a.tr.length} titres</p>
@@ -212,7 +245,7 @@ export default function ArtistTimeline({ items }) {
                         </div>
                       </div>
                     ) : (
-                      <h3 className="mt-2 font-semibold">{it.titre}</h3>
+                      <h3 className="mt-2 font-semibold">{titre}</h3>
                     )}
                     {quand || it.src ? (
                       <p className="mut mt-1 text-xs">
@@ -220,7 +253,7 @@ export default function ArtistTimeline({ items }) {
                         {quand && it.src ? ' · ' : ''}
                         {it.src ? (
                           <a
-                            className="hz-src"
+                            className="hz-src hz-hit"
                             href={it.src}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -234,7 +267,7 @@ export default function ArtistTimeline({ items }) {
                     ) : null}
                     {it.texte ? <p className="hz-t">{it.texte}</p> : null}
                     {a ? (
-                      <button className="lnk mt-1 text-sm" onClick={() => nav({ v: 'al', al: it.al })}>
+                      <button className="lnk hz-hit hz-voir mt-1 text-sm" onClick={() => nav({ v: 'al', al: it.al })}>
                         Voir l’album →
                       </button>
                     ) : it.type === 'projet' ? (
@@ -246,6 +279,7 @@ export default function ArtistTimeline({ items }) {
             })}
           </ol>
         </div>
+        {pin || court ? null : <p className="hz-aide mut">Glisse sur le côté pour avancer dans le temps →</p>}
       </div>
       <span ref={end} tabIndex={-1} className="hz-end" />
     </div>

@@ -201,7 +201,7 @@ async function resume(relations) {
       texte: propre(page.extract).replace(/,(\s*,)+/g, ','), // virgules laissées par un passage retiré du résumé
       langue: lang,
       source: page.content_urls?.desktop?.page || null,
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
     };
   }
   return null;

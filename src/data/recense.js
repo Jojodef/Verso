@@ -14638,7 +14638,7 @@ export const ARTISTES = {
       texte:
         'Alonzo, de son vrai nom Kassim Djae, est un rappeur et chanteur franco-comorien, né le 25 juillet 1982 à Marseille dans les Bouches-du-Rhône.',
       source: 'https://fr.wikipedia.org/wiki/Alonzo_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14653,7 +14653,7 @@ export const ARTISTES = {
       texte:
         'Bigflo et Oli est un duo français de rap originaire de Toulouse (Haute-Garonne). Il est composé des frères Ordoñez : Florian « Bigflo » né le 22 janvier 1993 et Olivio « Oli » né le 19 avril 1996.',
       source: 'https://fr.wikipedia.org/wiki/Bigflo_et_Oli',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14668,7 +14668,7 @@ export const ARTISTES = {
       texte:
         'Booba, nom d’artiste d’Élie Yaffa, né le 9 décembre 1976 à Sèvres (Hauts-de-Seine), est un rappeur, chanteur, entrepreneur et acteur français.',
       source: 'https://fr.wikipedia.org/wiki/Booba',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14683,7 +14683,7 @@ export const ARTISTES = {
       texte:
         'Damso est un rappeur, chanteur, acteur et réalisateur congolais naturalisé belge, né le 10 mai 1992 à Kinshasa.',
       source: 'https://fr.wikipedia.org/wiki/Damso',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14698,7 +14698,7 @@ export const ARTISTES = {
       texte:
         'Dinos, ou parfois Dinos Punchlinovic, de son vrai nom Jules Jomby, né le 30 novembre 1993 à Douala (Cameroun), est un rappeur et chanteur français.',
       source: 'https://fr.wikipedia.org/wiki/Dinos_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14713,7 +14713,7 @@ export const ARTISTES = {
       texte:
         'Djadja & Dinaz est un duo de rap français composé de Gianni « Djadja » Bellou et Azzedine « Dinaz » Hedhli, deux amis d’enfance originaires de la cité de La Pierre-Collinet à Meaux, en Seine-et-Marne.',
       source: 'https://fr.wikipedia.org/wiki/Djadja_et_Dinaz',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14728,7 +14728,7 @@ export const ARTISTES = {
       texte:
         'La Fonky Family est un groupe de hip-hop français, originaire de Marseille, qui a marqué les débuts du rap français dans les années 1990 et 2000.',
       source: 'https://fr.wikipedia.org/wiki/Fonky_Family',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14743,7 +14743,7 @@ export const ARTISTES = {
       texte:
         'Issa Lorenzo Diakhaté, dit Freeze Corleone, est un rappeur et producteur franco-sénégalais, né le 6 juin 1992 aux Lilas (Seine-Saint-Denis). Il est l’un des fondateurs du collectif 667 anciennement FFG et du trio CFR avec Norsacce et Osirus Jack.',
       source: 'https://fr.wikipedia.org/wiki/Freeze_Corleone',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14758,7 +14758,7 @@ export const ARTISTES = {
       texte:
         'Gazo, nom de scène d’Ibrahima Diakité, né le 5 août 1994 à Châteauroux (Indre), est un rappeur français. Il commence la musique en solo sous le nom de Bramsou ainsi qu’avec un groupe nommé Barrodeur Music.',
       source: 'https://fr.wikipedia.org/wiki/Gazo',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14773,7 +14773,7 @@ export const ARTISTES = {
       texte:
         'Gradur, de son vrai nom Wanani Gradi-Mariadi, né le 28 novembre 1990 à Roubaix, est un rappeur, chanteur et ancien militaire franco-congolais qui fait partie, avec les rappeurs Cahiips, Nyda et Brabra, du collectif Sheguey Squaad.',
       source: 'https://fr.wikipedia.org/wiki/Gradur',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14787,7 +14787,7 @@ export const ARTISTES = {
     bio: {
       texte: 'Hamza Al-Farissi, dit Hamza, est un rappeur, chanteur et beatmaker belge, né le 1er août 1994 à Laeken.',
       source: 'https://fr.wikipedia.org/wiki/Hamza_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14802,7 +14802,7 @@ export const ARTISTES = {
       texte:
         'IAM est un groupe de hip-hop français originaire de Marseille, composé d’Akhenaton, Shurik’n, Kheops, Imhotep, Kephren, et anciennement de Freeman. Actif sans discontinuité depuis sa formation en 1988, le groupe est considéré comme l’un des « pères fondateurs » du rap français aux côtés de MC Solaar et Suprême NTM. Leur album L’École du micro d’argent (1997), immense succès commercial, est souvent cité comme l’un des meilleurs de l’histoire du rap français. Le groupe contribue à la popularisation du rap en France dans les années 1990 avec le morceau Je danse le mia.',
       source: 'https://fr.wikipedia.org/wiki/IAM',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14832,7 +14832,7 @@ export const ARTISTES = {
       texte:
         'Julien Mari, dit Jul stylisé en JuL ou JUL, né le 14 janvier 1990 dans le 5e arrondissement de Marseille (Bouches-du-Rhône), est un rappeur et chanteur français.',
       source: 'https://fr.wikipedia.org/wiki/Jul_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14847,7 +14847,7 @@ export const ARTISTES = {
       texte:
         'Kaaris, né Armand-Gnakouri Okou le 30 janvier 1980 à Abidjan, est un rappeur, parolier, producteur et acteur français.',
       source: 'https://fr.wikipedia.org/wiki/Kaaris',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14862,7 +14862,7 @@ export const ARTISTES = {
       texte:
         'Kery James, né Alix Mathurin le 28 décembre 1977 aux Abymes en Guadeloupe, est un rappeur, chanteur, acteur, réalisateur et scénariste franco-haïtien.',
       source: 'https://fr.wikipedia.org/wiki/Kery_James',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14877,7 +14877,7 @@ export const ARTISTES = {
       texte:
         'Koba LaD, nom de scène de Marcel Loutarila, né le 3 avril 2000 à Saint-Denis (Seine-Saint-Denis), est un rappeur, chanteur, producteur et mannequin français originaire d’Évry-Courcouronnes dans l’Essonne.',
       source: 'https://fr.wikipedia.org/wiki/Koba_LaD',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14892,7 +14892,7 @@ export const ARTISTES = {
       texte:
         'La Fouine, de son vrai nom Laouni Mouhid, né le 25 décembre 1981 à Trappes (Yvelines), est un rappeur, chanteur, producteur, acteur, entrepreneur, écrivain et styliste français.',
       source: 'https://fr.wikipedia.org/wiki/La_Fouine',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14907,7 +14907,7 @@ export const ARTISTES = {
       texte:
         'La Mano 1.9, ou simplement La Mano, nom de scène d’Ulrich Zie, est un rappeur, chanteur et acteur français, né le 20 août 2001 à Paris.',
       source: 'https://fr.wikipedia.org/wiki/La_Mano_1.9',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14922,7 +14922,7 @@ export const ARTISTES = {
       texte:
         'Lacrim, de son vrai nom Karim Zenoud, est un rappeur, acteur et entrepreneur franco-algérien, né le 19 avril 1985 dans le 20e arrondissement de Paris. Son nom de scène est une contraction de la brigade de police criminelle, surnommée « la Crim’ » par apocope.',
       source: 'https://fr.wikipedia.org/wiki/Lacrim',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14937,7 +14937,7 @@ export const ARTISTES = {
       texte:
         'Lunatic est un groupe de hip-hop français, originaire des Hauts-de-Seine. Le groupe se forme en 1994 et se dissout en 2003 par Booba (Boulogne-Billancourt) et Ali (Issy-les-Moulineaux) y débute avec Coup d’État Phonique. À la suite de problèmes internes, Lunatic rejoint le collectif Beat de Boul et affinent leur style lors des freestyles en compagnie du collectif. Il quitte le collectif pour se joindre à celui de Time Bomb en compagnie des X-Men, d’Oxmo Puccino, Pit Baccardi et des Ghetto Diplomats.',
       source: 'https://fr.wikipedia.org/wiki/Lunatic',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14952,7 +14952,7 @@ export const ARTISTES = {
       texte:
         'Maes, de son vrai nom Walid Georgey, né le 10 janvier 1995 à Villepinte (Seine-Saint-Denis), est un rappeur et chanteur français, originaire de Sevran.',
       source: 'https://fr.wikipedia.org/wiki/Maes_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14967,7 +14967,7 @@ export const ARTISTES = {
       texte:
         'Claude M’Barali, dit MC Solaar, parfois surnommé « Claude MC », est un rappeur, chanteur, acteur et poète franco-tchadien, né le 5 mars 1969 à Dakar au Sénégal.',
       source: 'https://fr.wikipedia.org/wiki/MC_Solaar',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14981,7 +14981,7 @@ export const ARTISTES = {
     bio: {
       texte: 'Mister You, de son vrai nom Younes Latifi, est un rappeur franco-marocain, né le 5 février 1984 à Paris.',
       source: 'https://fr.wikipedia.org/wiki/Mister_You',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -14996,7 +14996,7 @@ export const ARTISTES = {
       texte:
         'Nekfeu, de son vrai nom Ken Samaras, né le 3 avril 1990 à La Trinité (Alpes-Maritimes), est un rappeur (auteur-interprète), chanteur et acteur français d’origine gréco-écossaise. Il est aussi, dans une moindre mesure, réalisateur et directeur de la photographie.',
       source: 'https://fr.wikipedia.org/wiki/Nekfeu',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15011,7 +15011,7 @@ export const ARTISTES = {
       texte:
         'Ninho, de son vrai nom William Nzobazola, est un rappeur, chanteur, auteur-compositeur et entrepreneur français, né le 2 avril 1996 à Longjumeau dans l’Essonne.',
       source: 'https://fr.wikipedia.org/wiki/Ninho',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15026,7 +15026,7 @@ export const ARTISTES = {
       texte:
         'Niro, né le 9 juillet 1987 à Orléans, est un rappeur et auteur-compositeur-interprète franco-marocain. Il publie son premier street album, Paraplégique, en juin 2012, mais commence la musique en 2009.',
       source: 'https://fr.wikipedia.org/wiki/Niro_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15041,7 +15041,7 @@ export const ARTISTES = {
       texte:
         'Niska, de son vrai nom Stanislas Dinga-Pinto, est un rappeur et compositeur français, né le 6 avril 1994 à Villeneuve-Saint-Georges (Val-de-Marne).',
       source: 'https://fr.wikipedia.org/wiki/Niska',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15056,7 +15056,7 @@ export const ARTISTES = {
       texte:
         'Aurélien Cotentin, dit Orelsan, est un rappeur, chanteur, compositeur, acteur, réalisateur et scénariste français, né le 1er août 1982 à Alençon (Orne).',
       source: 'https://fr.wikipedia.org/wiki/Orelsan',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15071,7 +15071,7 @@ export const ARTISTES = {
       texte:
         'Oxmo Puccino, nom de scène d’Abdoulaye Diarra, est un rappeur, acteur, écrivain et poète malien, naturalisé français en 2025, né le 4 août 1974 à Ségou (Mali).',
       source: 'https://fr.wikipedia.org/wiki/Oxmo_Puccino',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15086,7 +15086,7 @@ export const ARTISTES = {
       texte:
         'PLK, de son vrai nom Mathieu Pruski, est un rappeur et chanteur français, né le 15 avril 1997 dans le 14e arrondissement de Paris. Il est membre du groupe Panama Bende et du collectif La Confrérie, ce dernier étant composé de trois membres de Panama Bende.',
       source: 'https://fr.wikipedia.org/wiki/PLK_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15101,7 +15101,7 @@ export const ARTISTES = {
       texte:
         'PNL est un duo de cloud rap français créé en 2008 et composé par les frères Andrieu : Ademo et N.O.S, de leurs vrais noms Tarik et Nabil Andrieu, nés respectivement le 26 décembre 1986 et le 25 avril 1989, originaires de la cité des Tarterêts à Corbeil-Essonnes.',
       source: 'https://fr.wikipedia.org/wiki/PNL_(groupe)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15116,7 +15116,7 @@ export const ARTISTES = {
       texte:
         'Rohff, de son vrai nom Housni Mkouboi, né le 15 décembre 1977 à Antananarivo à Madagascar, est un rappeur, producteur, acteur et réalisateur franco-comorien. Il est l’un des fondateurs du collectif Mafia K’1 Fry, regroupant initialement des rappeurs issus du Val-de-Marne, tels que Kery James, Karlito, Manu Key, Rim’K, Mokobé, AP, et le groupe Intouchable.',
       source: 'https://fr.wikipedia.org/wiki/Rohff',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15131,7 +15131,7 @@ export const ARTISTES = {
       texte:
         'SCH, de son vrai nom Julien Schwarzer, est un rappeur et chanteur français, né le 6 avril 1993 dans le 12e arrondissement de Marseille (Bouches-du-Rhône).',
       source: 'https://fr.wikipedia.org/wiki/SCH_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15145,7 +15145,7 @@ export const ARTISTES = {
     bio: {
       texte: 'SDM né le 28 novembre 1995 à Meudon (Hauts-de-Seine), est un rappeur français.',
       source: 'https://fr.wikipedia.org/wiki/SDM_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15160,7 +15160,7 @@ export const ARTISTES = {
       texte:
         'Suprême NTM, ou simplement NTM, est un groupe de rap français, originaire de Saint-Denis en Seine-Saint-Denis, actif entre 1988 et 2001. Composé principalement de deux rappeurs, JoeyStarr et de Kool Shen, le groupe marque les débuts du rap des années 1990 en France. Il se reforme en 2008 et en 2018, sans annoncer de nouvel album et pour une tournée événement nationale. Le groupe est considéré, avec IAM, comme le premier groupe de rap français ayant marqué le hip-hop français avec un succès à portée nationale et une large médiatisation.',
       source: 'https://fr.wikipedia.org/wiki/Supr%C3%AAme_NTM',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15175,7 +15175,7 @@ export const ARTISTES = {
       texte:
         'Tiakola né le 4 décembre 1999 à Bondy (Seine-Saint-Denis), est un rappeur, chanteur et producteur de musique français.',
       source: 'https://fr.wikipedia.org/wiki/Tiakola',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15190,7 +15190,7 @@ export const ARTISTES = {
       texte:
         'Mehdi Benafa, connu sous le nom de scène TK et également sous les surnoms de TK13 ou encore TK13002 est un rappeur et chanteur français. Connu pour son style festif et mélancolique, ainsi que pour son apparence masquée. Il apparaît toujours avec un masque de Guy Fawkes, noir ou blanc. Il s’est fait connaître grâce au soutien du rappeur Jul.',
       source: 'https://fr.wikipedia.org/wiki/TK_(rappeur)',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15205,7 +15205,7 @@ export const ARTISTES = {
       texte:
         'Vald, de son vrai nom Valentin Le Du, né le 15 juillet 1992 à Aulnay-sous-Bois, en Seine-Saint-Denis, est un rappeur et chanteur français.',
       source: 'https://fr.wikipedia.org/wiki/Vald',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },
@@ -15220,7 +15220,7 @@ export const ARTISTES = {
       texte:
         'Werenoi, nom d’artiste de Jérémy Bana Owona, né le 30 janvier 1994 à Melun (Seine-et-Marne) et mort le 17 mai 2025 à l’âge de 31 ans dans le 13e arrondissement de Paris, est un rappeur et chanteur français originaire de Montreuil en Seine-Saint-Denis.',
       source: 'https://fr.wikipedia.org/wiki/Werenoi',
-      licence: 'CC BY-SA 4.0 (Wikipedia) : citer la source',
+      licence: 'CC BY-SA 4.0',
       langue: 'fr',
     },
   },

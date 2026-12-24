@@ -53,7 +53,7 @@ export function AlbumTile({ id, noArtist = false }) {
         <Heart k={k} className="hrt-top" />
       </div>
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
-        {a.t}
+        {a.t.replaceAll('&', '&\u200B')}
       </h3>
       <p className="tl-meta">
         {noArtist ? null : (

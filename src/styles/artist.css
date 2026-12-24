@@ -1,4 +1,5 @@
-/* Verso · src/styles/artist.css   Pages d'artistes : lien d'un nom, en-tête avec pile de pochettes, chiffres, thèmes, frise.
+/* Verso · src/styles/artist.css   Pages d'artistes : lien d'un nom, en-tête avec pile de pochettes ou portrait, rangée
+   d'albums, chiffres, frise.
    Couleurs : uniquement les variables du thème (--pn, --line, --tx, --mut, --or, --ot, --b1…, --u1…). */
 
 /* nom d'artiste cliquable, discret : souligné en orange au survol */
@@ -29,10 +30,11 @@
   font-size: clamp(2.6rem, 8vw, 5.2rem);
   line-height: 1;
 }
+/* les pochettes inclinées débordent de leur boîte : la largeur et les décalages leur laissent la place */
 .ar-stk {
   position: relative;
   flex: none;
-  width: 12.5rem;
+  width: 13rem;
   height: 11.5rem;
 }
 .ar-stk-i {
@@ -41,22 +43,51 @@
   filter: drop-shadow(0 10px 14px var(--shadow));
 }
 .ar-stk-i.i0 {
-  left: 3.5rem;
+  left: 4.25rem;
   top: 1.5rem;
   z-index: 3;
   transform: rotate(2deg);
 }
 .ar-stk-i.i1 {
-  left: 1.2rem;
+  left: 1.95rem;
   top: 0.6rem;
   z-index: 2;
   transform: rotate(-5deg);
 }
 .ar-stk-i.i2 {
-  left: 0;
+  left: 0.75rem;
   top: 0;
   z-index: 1;
   transform: rotate(-11deg);
+}
+
+@media (max-width: 639px) {
+  .ar-stk {
+    margin-inline: auto;
+  }
+}
+
+/* fil d'Ariane : zone tactile agrandie sans changer la mise en page */
+.ar-crumb button {
+  position: relative;
+}
+.ar-crumb button::after {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.4rem;
+}
+
+/* rangée d'albums : titres sur deux lignes (une seule les coupait), première pochette alignée sur la marge */
+.ar-albums .row {
+  scroll-padding-inline: 0.3rem;
+}
+.ar-albums .tl h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 2.6em;
 }
 
 /* photo fournie (data/photos-maison.js) : portrait détouré sur une lueur ambre, centré sur petit écran */
@@ -115,70 +146,10 @@
   margin-top: 0.2rem;
 }
 
-/* thèmes : barres « feutre » (les couleurs .pe .sk .mi posent --b et --u) */
-.ar-th {
-  display: grid;
-  gap: 0.8rem;
-}
-.ar-th-l {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.92rem;
-}
-.ar-th-b {
-  height: 0.7rem;
-  margin-top: 0.3rem;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--line) 55%, transparent);
-}
-.ar-th-b i {
-  display: block;
-  height: 100%;
-  background: var(--b);
-  border-bottom: 2px solid var(--u);
-  border-radius: 2px;
-}
-.ar-mots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.8rem;
-  font-size: 1.3rem;
-}
+/* genres (les couleurs .pe .sk .mi posent --b et --u) */
 .ar-g {
   font-size: 0.95rem;
   padding: 0.1rem 0.4rem;
-}
-
-/* single : pochette typographique (même gabarit carré que les pochettes d'album) ; .pe .sk .mi posent --b */
-.ar-sg {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.3rem;
-  aspect-ratio: 1;
-  padding: 0.8rem;
-  border-radius: 4px;
-  background: var(--b);
-  border-bottom: 3px solid var(--u);
-  color: var(--tx);
-  box-shadow: 0 8px 16px -10px var(--shadow);
-}
-.ar-sg .bdg {
-  position: absolute;
-  top: 0.6rem;
-  left: 0.6rem;
-  background: var(--pn);
-}
-.ar-sg b {
-  font-size: 1.5rem;
-  line-height: 1.05;
-  overflow-wrap: anywhere;
-}
-.ar-sg small {
-  font-size: 0.72rem;
-  opacity: 0.75;
 }
 
 /* ===== frise HORIZONTALE (voir components/ArtistTimeline.jsx) =====
@@ -218,6 +189,9 @@
 .hz.pin .hz-prog {
   display: block;
 }
+.hz.court .hz-prog {
+  display: none;
+}
 .hz-prog i {
   display: block;
   height: 100%;
@@ -233,6 +207,11 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 1.5rem, #000 calc(100% - 1.5rem), transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 1.5rem, #000 calc(100% - 1.5rem), transparent 100%);
 }
+/* au clavier, le fondu des bords effacerait le contour de focus */
+.hz-stage:focus-visible {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
 .hz:not(.pin) .hz-stage {
   overflow-x: auto;
   overflow-y: hidden;
@@ -243,7 +222,7 @@
   display: flex;
   width: max-content;
   height: 100%;
-  margin: 0;
+  margin: 0 auto; /* une frise courte est centrée */
   padding: 0 calc(var(--hz-cw) - var(--hz-iw) + 2rem) 0 1.6rem;
   list-style: none;
   will-change: transform;
@@ -301,6 +280,7 @@
   --kt: var(--fz-moment-t);
 }
 .hz-y .bdg {
+  font-size: 0.75rem;
   border-color: var(--k);
   color: var(--kt);
   background: color-mix(in srgb, var(--k) 14%, transparent);
@@ -311,7 +291,7 @@
 }
 .hz-d circle {
   fill: var(--c);
-  stroke: #1e1c18;
+  stroke: var(--on);
   stroke-width: 1;
 }
 .hz-d circle + circle {
@@ -319,7 +299,7 @@
   stroke-opacity: 0.45;
 }
 .hz-d circle:last-child {
-  fill: #1e1c18;
+  fill: var(--on);
 }
 .hz-m {
   font: 600 0.75rem/1.4 var(--fu);
@@ -388,9 +368,30 @@
   line-height: 1.1;
   color: var(--ot);
 }
+/* titres très longs : ils passent à la ligne au lieu de sortir de la carte */
+.hz-c h3 {
+  overflow-wrap: anywhere;
+}
+/* zones tactiles agrandies sans changer la hauteur des cartes */
+.hz-hit {
+  position: relative;
+}
+.hz-hit::after {
+  content: '';
+  position: absolute;
+  inset: -0.6rem -0.4rem;
+}
+.hz-voir::after {
+  inset: -0.2rem -0.4rem -0.8rem; /* vers le bas, pour ne pas recouvrir « Source » */
+}
+.hz-aide {
+  margin-top: 0.4rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
 .hz-t {
   margin-top: 0.4rem;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 @media (max-width: 639px) {

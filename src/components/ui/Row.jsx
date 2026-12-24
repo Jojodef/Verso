@@ -1,3 +1,4 @@
+import { Children, useEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 
 const scrollRow = (id, d) => {
@@ -5,11 +6,22 @@ const scrollRow = (id, d) => {
   if (el) el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' });
 };
 
-/** Rangée horizontale défilante ; les flèches ← → du clavier la font défiler quand le focus est dedans. */
+/** Rangée horizontale défilante ; les flèches ← → du clavier la font défiler quand le focus est dedans.
+ *  Les boutons fléchés n'apparaissent que si la rangée déborde. */
 export function Row({ id, list = false, children }) {
+  const ref = useRef(null);
+  const [deborde, setDeborde] = useState(false);
+  const n = Children.count(children);
+  useEffect(() => {
+    const el = ref.current;
+    const ro = new ResizeObserver(() => setDeborde(el.scrollWidth > el.clientWidth + 1));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [n]);
   return (
     <div className="rowx">
       <div
+        ref={ref}
         id={id}
         className="row"
         role={list ? 'list' : undefined}
@@ -22,12 +34,26 @@ export function Row({ id, list = false, children }) {
       >
         {children}
       </div>
-      <button className="rowx-b l" onClick={() => scrollRow(id, -1)} aria-label="Défiler vers la gauche" tabIndex={-1}>
-        <Icon n="l" />
-      </button>
-      <button className="rowx-b r" onClick={() => scrollRow(id, 1)} aria-label="Défiler vers la droite" tabIndex={-1}>
-        <Icon n="r" />
-      </button>
+      {deborde ? (
+        <>
+          <button
+            className="rowx-b l"
+            onClick={() => scrollRow(id, -1)}
+            aria-label="Défiler vers la gauche"
+            tabIndex={-1}
+          >
+            <Icon n="l" />
+          </button>
+          <button
+            className="rowx-b r"
+            onClick={() => scrollRow(id, 1)}
+            aria-label="Défiler vers la droite"
+            tabIndex={-1}
+          >
+            <Icon n="r" />
+          </button>
+        </>
+      ) : null}
     </div>
   );
 }

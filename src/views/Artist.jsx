@@ -12,6 +12,7 @@ import { PlCard } from '../components/Proposals.jsx';
 import { AlbumTile } from '../components/cards/Tiles.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
+import { Row } from '../components/ui/Row.jsx';
 
 const FELT = ['pe', 'sk', 'mi']; // feutres : pêche, bleu ciel, menthe
 
@@ -78,6 +79,14 @@ function RealGenres({ info }) {
   );
 }
 
+/** « Paris, France », « Belgique » : pays en français, sans répéter la zone quand c'est le pays lui-même. */
+function lieuDe(zone, pays) {
+  if (!/^[A-Z]{2}$/.test(pays || '')) return zone || '';
+  const nom = langue => new Intl.DisplayNames([langue], { type: 'region' }).of(pays);
+  const fr = nom('fr');
+  return !zone || zone === fr || zone === nom('en') ? fr : `${zone}, ${fr}`;
+}
+
 export default function Artist() {
   const { st, dispatch } = useApp();
   const nav = useNav();
@@ -106,11 +115,11 @@ export default function Artist() {
   const votes = plKeys.reduce((t, k) => t + plVotes(st, k), 0);
   const top = plKeys.slice(0, 6);
   const ans = (fin || new Date().getFullYear()) - debut;
-  const lieu = [reel?.zone, reel?.pays].filter((v, i, t) => v && t.indexOf(v) === i).join(', ');
+  const lieu = lieuDe(reel?.zone, reel?.pays);
 
   return (
     <>
-      <nav className="pcrumb mb-5" aria-label="Fil d’Ariane">
+      <nav className="pcrumb ar-crumb mb-5" aria-label="Fil d’Ariane">
         <button onClick={() => nav({ v: 'home' })}>Découvrir</button> › <span>{nom}</span>
       </nav>
 
@@ -173,10 +182,12 @@ export default function Artist() {
           </h2>
           <span className="mut pb-1 text-sm">{albums.length} sur Verso</span>
         </div>
-        <div className="row" role="list">
-          {[...albums].reverse().map(id => (
-            <AlbumTile key={id} id={id} noArtist />
-          ))}
+        <div className="ar-albums">
+          <Row id="ar-albums" list>
+            {[...albums].reverse().map(id => (
+              <AlbumTile key={id} id={id} noArtist />
+            ))}
+          </Row>
         </div>
       </section>
 
@@ -195,8 +206,11 @@ export default function Artist() {
           <Stat n={note(moy)} label="note moyenne sur 5">
             {moy ? <Vin v={moy} z="0.9rem" /> : null}
           </Stat>
-          <Stat n={nTot ? fk(nTot) : '–'} label="notes reçues" />
-          <Stat n={votes ? fk(votes) : '–'} label="votes sur ses punchlines" />
+          <Stat n={nTot ? fk(nTot) : '–'} label={nTot === 1 ? 'note reçue' : 'notes reçues'} />
+          <Stat
+            n={votes ? fk(votes) : '–'}
+            label={votes === 1 ? 'vote sur ses punchlines' : 'votes sur ses punchlines'}
+          />
         </div>
         {best ? (
           <p className="mut mt-3 text-sm">
