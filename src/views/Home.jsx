@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { FL, albumsOf, soundsOf } from '../store/selection.js';
+import { FL, albumsOf, sansSingles, soundsOf } from '../store/selection.js';
 import { isPropKey } from '../store/proposals.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import EdCard from '../components/cards/EdCard.jsx';
@@ -114,7 +114,7 @@ export default function Home() {
           onAll={() => nav({ v: 'cat', cat: 'albums' })}
         />
         <Row key={f} id="une" list>
-          {ids.map(i => (
+          {sansSingles(ids).map(i => (
             <AlbumTile key={i} id={i} />
           ))}
         </Row>

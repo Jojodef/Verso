@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { AL, S } from '../../data/index.js';
 import { dsec, fk } from '../../lib/format.js';
+import { duDisque } from '../../lib/kind.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import ArtistLink from '../ArtistLink.jsx';
@@ -94,7 +95,7 @@ function PlayerBody({ id }) {
           onClick={() => nav({ v: 'al', al: e.al, s: e.s })}
           style={{ justifyContent: 'center' }}
         >
-          Voir la fiche de l’album
+          Voir la fiche {duDisque(al.kd)}
         </button>
         <button className="lnk text-center text-sm" onClick={() => nav({ v: 'tr', s: e.s })}>
           Ouvrir la fiche du son →

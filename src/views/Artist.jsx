@@ -79,6 +79,23 @@ function RealGenres({ info }) {
   );
 }
 
+/** D'où viennent les infos : MusicBrainz, et Deezer quand la discographie y a été lue (ou seulement Deezer). */
+function Sources({ reel }) {
+  const lien = (href, texte) => (
+    <a className="lnk" href={href} target="_blank" rel="noopener noreferrer">
+      {texte}
+    </a>
+  );
+  const mb = reel.mbid && lien('https://musicbrainz.org/artist/' + reel.mbid, 'MusicBrainz');
+  const dz = reel.deezer && lien('https://www.deezer.com/artist/' + reel.deezer, 'Deezer');
+  return (
+    <span className="mut mt-2 block text-xs">
+      Infos issues de {mb || dz}
+      {mb && dz ? <> ; discographie lue sur {dz}</> : null}.
+    </span>
+  );
+}
+
 /** « Paris, France », « Belgique » : pays en français, sans répéter la zone quand c'est le pays lui-même. */
 function lieuDe(zone, pays) {
   if (!/^[A-Z]{2}$/.test(pays || '')) return zone || '';
@@ -114,6 +131,19 @@ export default function Artist() {
   const plKeys = rankPl(st, songsWithPl(st, new Set(songs)));
   const votes = plKeys.reduce((t, k) => t + plVotes(st, k), 0);
   const top = plKeys.slice(0, 6);
+  // des albums, des singles (artistes recensés sur Deezer) ou les deux : les titres de section suivent
+  const nS = albums.filter(al => AL[al].kd === 'Single').length,
+    singles = nS === albums.length,
+    disco = !nS ? 'Albums' : singles ? 'Singles' : 'Albums et singles',
+    s = albums.length > 1 ? 's' : '',
+    surVerso = singles
+      ? `single${s} sur Verso`
+      : nS
+        ? 'sorties sur Verso'
+        : s
+          ? 'albums et EP sur Verso'
+          : 'album sur Verso',
+    bestKd = best && AL[best.al].kd;
   const ans = (fin || new Date().getFullYear()) - debut;
   const lieu = lieuDe(reel?.zone, reel?.pays);
 
@@ -158,18 +188,7 @@ export default function Artist() {
               ) : (
                 <span className="mut">Pas de présentation trouvée pour cet artiste.</span>
               )}
-              <span className="mut mt-2 block text-xs">
-                Infos issues de{' '}
-                <a
-                  className="lnk"
-                  href={'https://musicbrainz.org/artist/' + reel.mbid}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  MusicBrainz
-                </a>
-                .
-              </span>
+              <Sources reel={reel} />
             </p>
           ) : null}
         </div>
@@ -178,7 +197,7 @@ export default function Artist() {
       <section className="mt-10" aria-labelledby="ar-disco">
         <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-1">
           <h2 className="sec-t" id="ar-disco">
-            Albums
+            {disco}
           </h2>
           <span className="mut pb-1 text-sm">{albums.length} sur Verso</span>
         </div>
@@ -200,7 +219,7 @@ export default function Artist() {
           En chiffres
         </h2>
         <div className="ar-stats mt-4">
-          <Stat n={albums.length} label={albums.length > 1 ? 'albums et EP sur Verso' : 'album sur Verso'} />
+          <Stat n={albums.length} label={surVerso} />
           <Stat n={songs.length} label="sons" />
           <Stat n={plKeys.length} label={plKeys.length > 1 ? 'punchlines proposées' : 'punchline proposée'} />
           <Stat n={note(moy)} label="note moyenne sur 5">
@@ -214,7 +233,7 @@ export default function Artist() {
         </div>
         {best ? (
           <p className="mut mt-3 text-sm">
-            Son album le mieux noté :{' '}
+            Son {bestKd === 'Single' ? 'single' : bestKd === 'EP' ? 'EP' : 'album'} le mieux noté :{' '}
             <button className="lnk" onClick={() => nav({ v: 'al', al: best.al })}>
               {AL[best.al].t}
             </button>{' '}

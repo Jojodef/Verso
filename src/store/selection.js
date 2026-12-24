@@ -24,6 +24,9 @@ export const albumsOf = f => {
   return out;
 };
 
+/** Les rangées d’albums ne montrent pas les singles (leurs titres restent dans « Sons à noter »). */
+export const sansSingles = ids => ids.filter(i => AL[i].kd !== 'Single');
+
 const secs = d => d.split(':').reduce((t, x) => t * 60 + +x, 0);
 /** Le titre à proposer pour un album : une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
 const pickSong = al => {

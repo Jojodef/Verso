@@ -165,7 +165,8 @@ async function principal() {
   let lus = 0,
     pannes = 0;
   for (const id of seuls.length ? seuls : Object.keys(ARTISTES)) {
-    const albums = Object.entries(AL).filter(([al, a]) => a.reel?.artiste === id && !refuse(al));
+    // un single n'est pas un album : une certification d'album au même titre ne doit pas s'y poser
+    const albums = Object.entries(AL).filter(([al, a]) => a.reel?.artiste === id && a.kd !== 'Single' && !refuse(al));
     if (!albums.length) continue;
     const nom = ARTISTES[id].nom;
     const f = depuisFrise(FRISE[id] || [], albums, cfg.reeditions);

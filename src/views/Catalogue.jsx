@@ -5,7 +5,7 @@ import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import { useApp } from '../store/AppContext.jsx';
 import { songsWithPl } from '../store/selectors.js';
-import { FL, albumsOf, soundsOf } from '../store/selection.js';
+import { FL, albumsOf, sansSingles, soundsOf } from '../store/selection.js';
 import { useNav } from '../store/useNav.js';
 
 export default function Catalogue() {
@@ -18,7 +18,7 @@ export default function Catalogue() {
         ids,
         songsWithPl(st).map(x => x.s)
       )
-    : ids;
+    : sansSingles(ids);
 
   return (
     <section>

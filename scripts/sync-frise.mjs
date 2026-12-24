@@ -55,7 +55,7 @@ export const base = t =>
       .replace(/\s+[-–:]\s+[^-–:]*(edition|édition|réédition|deluxe|remaster|anniversaire)[^-–:]*$/i, '')
   );
 const EDITION = t => base(t) !== slug(texte(t).replace(/[([]\s*(feat|ft|avec|with)\b[^)\]]*[)\]]/gi, ''));
-const DERIVE =
+export const DERIVE =
   /\b(instrumentals?|karaok[eé]|sped up|slowed|live|remix(es)?|radio edit|a ?cappella|acoustique|commentaires?)\b/i;
 
 export const dateValide = d => {
@@ -263,7 +263,7 @@ export async function lire(url, pause, client = CLIENT) {
   }
   throw erreur;
 }
-async function deezer(chemin) {
+export async function deezer(chemin) {
   for (let essai = 0; ; essai++) {
     const j = JSON.parse(await lire('https://api.deezer.com/' + chemin, PAUSE.deezer));
     if (!j.error) return j;
@@ -271,7 +271,7 @@ async function deezer(chemin) {
     await attendre(5000);
   }
 }
-async function parutions(id) {
+export async function parutions(id) {
   const out = [];
   for (let index = 0; index < 2000;) {
     const j = await deezer(`artist/${id}/albums?limit=100&index=${index}`);
@@ -375,6 +375,8 @@ async function principal() {
     ...cfg.ignorer,
     ...Object.keys(suggeres).map(id => 'artiste:' + id),
     ...Object.keys(D.albums).map(id => 'deezer:' + id.slice(1)),
+    // les disques et singles recensés depuis Deezer sont déjà au catalogue
+    ...Object.values(AL).flatMap(x => (x.reel?.deezer ? ['deezer:' + x.reel.deezer] : [])),
     ...Object.values(D.evenements).flatMap(l => l.map(e => e.cle)),
   ]);
   const ajouts = [],
@@ -402,7 +404,7 @@ async function principal() {
 
     if (source !== 'snep') {
       try {
-        const connus = new Set(siens.map(([, x]) => 'album|' + base(x.t)));
+        const connus = new Set(siens.map(([, x]) => (x.kd === 'Single' ? 'single|' : 'album|') + base(x.t)));
         for (const e of FRISE[id] || []) if (e.k === 'sortie') connus.add('single|' + base(e.t));
         const tri = trierParutions(await parutions(a.deezer), { depuis, jusqua, connus, vus });
         for (const p of tri.ecartees) ecarts.push(`${nom} · ${texte(p.title)} (${p.release_date}) : ${p.raison}`);
@@ -530,7 +532,8 @@ async function principal() {
                     .filter(c => base(c.son.t) === b)
                 );
           const son = choisirSon(sons, l.sortie);
-          const objet = l.type === 'album' ? siens.find(([, x]) => base(x.t) === b) : son && [son.id, son.son];
+          const objet =
+            l.type === 'album' ? siens.find(([, x]) => x.kd !== 'Single' && base(x.t) === b) : son && [son.id, son.son];
           if (sons.length > 1 && !son)
             ecarts.push(
               `${nom} · ${l.titre} : ${sons.length} sons portent ce titre, aucun badge posé (à faire à la main)`

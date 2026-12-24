@@ -43,6 +43,7 @@ for (const f of fichiers) {
   ARTISTES[a.id] = {
     nom: a.nom,
     mbid: a.mbid,
+    ...(a.deezer ? { deezer: a.deezer } : {}),
     pays: a.pays,
     zone: a.zone,
     debut: a.debut,
@@ -50,16 +51,18 @@ for (const f of fichiers) {
     bio: a.bio ? { texte: a.bio.texte, source: a.bio.source, licence: a.bio.licence, langue: a.bio.langue } : null,
   };
   for (const al of a.albums) {
-    const id = 'r' + al.mbid.slice(0, 8);
-    const couleurs = PALETTE[hash(al.mbid) % PALETTE.length];
+    // disque venu de Deezer (repli du recensement) : mêmes identifiants que la synchronisation
+    const id = al.deezer ? 'd' + al.deezer : 'r' + al.mbid.slice(0, 8);
+    const couleurs = PALETTE[hash(al.deezer ? id : al.mbid) % PALETTE.length];
     const placeholder = pochette(al.titre, a.nom, al.annee, couleurs);
     const vraie = VRAIES_POCHETTES && al.pochette.existe === true;
     const img = vraie ? al.pochette.url_500 : placeholder;
     const tr = al.titres.map(t => {
       // identifiant stable : album + enregistrement MusicBrainz, jamais le numéro de piste. Si la tracklist change
       // (titre ajouté, ordre corrigé), les notes, favoris et avis restent sur le bon morceau.
-      if (!t.mbid) throw new Error(`${a.nom}, « ${al.titre} » : « ${t.titre} » n'a pas d'identifiant MusicBrainz`);
-      const sid = id + '-' + t.mbid.slice(0, 8);
+      const piste = al.deezer ? t.deezer : t.mbid?.slice(0, 8);
+      if (!piste) throw new Error(`${a.nom}, « ${al.titre} » : « ${t.titre} » n'a pas d'identifiant`);
+      const sid = id + '-' + piste;
       if (S[sid]) throw new Error(`${a.nom}, « ${al.titre} » : identifiant ${sid} en double (« ${t.titre} »)`);
       if (!t.duree) sansDuree++;
       S[sid] = { t: t.titre, al: id, d: t.duree || '0:00', avg: 0, n: 0, l: '', a: {}, reel: true };
@@ -69,7 +72,8 @@ for (const f of fichiers) {
       t: al.titre,
       ar: a.nom,
       y: al.annee || 0,
-      kd: al.type === 'EP' ? 'EP' : 'Album',
+      ...(al.deezer ? { sortie: al.date } : {}), // Deezer donne le jour : la frise et « Sorties récentes » s'en servent
+      kd: ['EP', 'Single', 'Compilation'].includes(al.type) ? al.type : 'Album',
       gn: a.genres.slice(0, 3).join(', ') || 'Rap',
       img,
       ...(vraie ? { fb: placeholder } : {}), // pochette générée de secours si l'image distante ne se charge pas
@@ -80,7 +84,12 @@ for (const f of fichiers) {
       n: 0,
       tg: 'reel',
       tr,
-      reel: { artiste: a.id, mbid: al.mbid, vraiePochette: vraie, type: al.type },
+      reel: {
+        artiste: a.id,
+        ...(al.deezer ? { deezer: al.deezer } : { mbid: al.mbid }),
+        vraiePochette: vraie,
+        type: al.type,
+      },
     };
     // lecteur Spotify : l'album si on le connaît, sinon l'artiste
     const sp = SPOTIFY[a.id];

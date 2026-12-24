@@ -26,7 +26,7 @@ const vus = new Map(); // son → album : un son n'appartient qu'à une tracklis
 for (const [id, a] of Object.entries(AL)) {
   if (!texte(a.t) || !texte(a.ar)) err(id, 'titre ou artiste manquant');
   if (!(Number.isInteger(a.y) && a.y >= 1950 && a.y <= anneeMax)) err(id, `année invalide (${a.y})`);
-  if (!['Album', 'EP', 'Single'].includes(a.kd)) err(id, `type inconnu (${a.kd})`);
+  if (!['Album', 'EP', 'Single', 'Compilation'].includes(a.kd)) err(id, `type inconnu (${a.kd})`);
   if (!/^(https:\/\/|\/|data:image\/)/.test(a.img || '')) err(id, 'pochette (img) absente ou non https');
   if (/^https:/.test(a.img || '') && !a.fb) err(id, 'pochette distante sans pochette de secours (fb)');
   if (!/^#[0-9a-f]{6}$/i.test(a.dom || '') || !/^#[0-9a-f]{6}$/i.test(a.lab || ''))
@@ -47,7 +47,8 @@ for (const [id, a] of Object.entries(AL)) {
 }
 for (const [id, s] of Object.entries(S)) {
   if (!texte(s.t)) err(id, 'titre manquant');
-  if (s.reel && !(SONS_AUTO[id] ? /^d\d+-\d+$/ : /^r[0-9a-f]{8}-[0-9a-f]{8}$/).test(id))
+  const dz = SONS_AUTO[id] || AL[s.al]?.reel?.deezer; // venu de Deezer (synchronisation ou repli du recensement)
+  if (s.reel && !(dz ? /^d\d+-\d+$/ : /^r[0-9a-f]{8}-[0-9a-f]{8}$/).test(id))
     err(
       id,
       'identifiant instable (attendu : r + album MusicBrainz + - + enregistrement, ou d + album Deezer + - + piste)'

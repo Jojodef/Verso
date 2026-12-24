@@ -10,6 +10,7 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { avg } from '../store/selectors.js';
 import { CERTIFS, CERT_HUE, certOf } from '../lib/certif.js';
+import { leDisque, titres } from '../lib/kind.js';
 import { Cover } from './ui/Media.jsx';
 import { Mini } from './ui/Vinyl.jsx';
 
@@ -238,7 +239,7 @@ export default function ArtistTimeline({ items }) {
                               {titre}
                             </button>
                           </h3>
-                          <p className="mut meta text-xs">{a.tr.length} titres</p>
+                          <p className="mut meta text-xs">{titres(a.tr.length)}</p>
                           <p className="mt-1">
                             <Mini v={avg(st, a, k)} />
                           </p>
@@ -268,7 +269,7 @@ export default function ArtistTimeline({ items }) {
                     {it.texte ? <p className="hz-t">{it.texte}</p> : null}
                     {a ? (
                       <button className="lnk hz-hit hz-voir mt-1 text-sm" onClick={() => nav({ v: 'al', al: it.al })}>
-                        Voir l’album →
+                        Voir {leDisque(a.kd)} →
                       </button>
                     ) : it.type === 'projet' ? (
                       <p className="mut mt-1 text-xs">Hors catalogue Verso.</p>

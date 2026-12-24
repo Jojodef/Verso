@@ -12,6 +12,11 @@ import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from './sync-au
 export const AL = { ...ALR };
 export const S = { ...SR };
 
+/* Disques recensés depuis Deezer : leur jour de sortie est connu. */
+const SORTIES_RECENSEES = Object.fromEntries(
+  Object.entries(ALR).flatMap(([id, a]) => (a.sortie ? [[id, a.sortie]] : []))
+);
+
 /* Nouveautés trouvées par scripts/sync-frise.mjs (Deezer, SNEP) : fichier généré, jamais mélangé aux données saisies à la main. */
 Object.entries(ALBUMS_AUTO).forEach(([id, { sortie, ...a }]) => (AL[id] = a));
 Object.assign(S, SONS_AUTO);
@@ -38,14 +43,18 @@ export { EVENEMENTS } from './frise-evenements.js';
 export { EF } from './edits.js';
 export { CAP, RK, XP } from './community.js';
 
+/** La carte « Single » d'un titre entré depuis au catalogue ferait doublon avec lui sur la frise. */
+const auCatalogue = e => e.k === 'sortie' && !!AL['d' + /^deezer:(\d+)$/.exec(e.cle)?.[1]];
+
 /** Frise et dates de sortie : saisies à la main + synchronisation. L'ordre est refait par store/artists.js. */
 export const FRISE = Object.fromEntries(
   [...new Set([...Object.keys(FRISE_MAIN), ...Object.keys(EVENEMENTS_AUTO)])].map(id => [
     id,
-    [...(FRISE_MAIN[id] || []), ...(EVENEMENTS_AUTO[id] || [])],
+    [...(FRISE_MAIN[id] || []), ...(EVENEMENTS_AUTO[id] || []).filter(e => !auCatalogue(e))],
   ])
 );
 export const SORTIES = {
+  ...SORTIES_RECENSEES,
   ...SORTIES_MAIN,
   ...Object.fromEntries(Object.entries(ALBUMS_AUTO).map(([id, a]) => [id, a.sortie])),
 };

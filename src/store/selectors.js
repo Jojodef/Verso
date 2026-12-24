@@ -1,6 +1,7 @@
 /* Sélecteurs : tout ce qui se calcule à partir de l'état (st) et du catalogue statique. */
 import { AL, S, RK, P, O, ks } from '../data/index.js';
 import { PER_SONG, VALID_AT, isPropKey, propKey, same } from './proposals.js';
+import { ceDisque } from '../lib/kind.js';
 
 /** Punchlines proposées par les autres et pas signalées par l'utilisateur. */
 const others = st => st.pc.filter(p => p.uid !== st.user?.id && !st.rep[p.id]);
@@ -216,7 +217,7 @@ export const badges = st => {
     o.push({
       t: 'Top annotateur · ' + AL[a].t,
       ok: n >= 2,
-      h: 'Explique 2 punchlines de cet ' + (AL[a].kd === 'EP' ? 'EP' : 'album'),
+      h: 'Explique 2 punchlines de ' + ceDisque(AL[a].kd),
       p: Math.min(n, 2) + '/2',
     })
   );

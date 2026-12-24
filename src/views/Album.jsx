@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { AL, ARTISTES, S, P, XP, ks } from '../data/index.js';
 import { cap, cut, durT, fmt } from '../lib/format.js';
+import { ceDisque, leDisque, titres } from '../lib/kind.js';
 import ArtistLink from '../components/ArtistLink.jsx';
 import { MediaBadges } from '../components/Listen.jsx';
 import { mediaOf } from '../lib/media.js';
@@ -241,7 +242,9 @@ function AlbumEdits({ id }) {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <p className="mut min-w-0 flex-1 text-sm">Les edits TikTok, Reels et Shorts de la communauté sur cet album.</p>
+        <p className="mut min-w-0 flex-1 text-sm">
+          Les edits TikTok, Reels et Shorts de la communauté sur {ceDisque(AL[id].kd)}.
+        </p>
         <button className="btn s" onClick={() => dispatch({ type: 'npo', al: id })}>
           <Icon n="pl" size={14} />
           Poster mon edit
@@ -250,7 +253,7 @@ function AlbumEdits({ id }) {
       {es.length ? (
         <EdGrid edits={es} />
       ) : (
-        <Empty title="Aucun edit pour l’instant">Sois le premier à poster un edit sur cet album.</Empty>
+        <Empty title="Aucun edit pour l’instant">Sois le premier à poster un edit sur {ceDisque(AL[id].kd)}.</Empty>
       )}
     </>
   );
@@ -308,7 +311,7 @@ function AlbumReviews({ id }) {
         <div className="pn rc">
           <p className="font-semibold">Écris ton avis</p>
           <p className="mut mb-2 text-xs">
-            {st.r[k] ? 'Ta note : ' + cap(st.r[k]) : 'Note l’album plus haut pour l’ajouter à ton avis.'}
+            {st.r[k] ? 'Ta note : ' + cap(st.r[k]) : `Note ${leDisque(AL[id].kd)} plus haut pour l’ajouter à ton avis.`}
           </p>
           <label className="sr-only" htmlFor="rvt">
             Ton avis
@@ -442,7 +445,7 @@ export default function Album() {
           <ArtistLink name={a.ar} />
         </p>
         <p className="mut meta text-sm">
-          {a.tr.length} titres · {durT(id)}
+          {titres(a.tr.length)} · {durT(id)}
         </p>
       </DetailHero>
 

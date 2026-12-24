@@ -85,7 +85,8 @@ const ressemble = (s, x) => {
 const strict = (s, x) => bare(x.title) === bare(s.t) && closeEnough(secs(s.d), x.duration * 1000);
 const parDuree = s => (a, b) => Math.abs(a.duration - secs(s.d)) - Math.abs(b.duration - secs(s.d));
 
-const reels = Object.entries(AL).filter(([, a]) => a.reel);
+// les disques venus de Deezer portent déjà l'identifiant de leurs titres dans celui de leurs sons
+const reels = Object.entries(AL).filter(([, a]) => a.reel && !a.reel.deezer);
 const albums = reels.filter(([, a]) => !NOUVEAUX || a.tr.every(id => /^d/.test(id) || !deja[id]));
 if (NOUVEAUX && !albums.length) {
   console.log('Aucun nouvel album : extraits et rapport inchangés.');
