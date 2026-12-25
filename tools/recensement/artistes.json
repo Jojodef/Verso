@@ -427,7 +427,11 @@
       "La Vie Augmente, Vol. 3",
       "FAITES PAS CHIER J’PREPARE UN ALBUM",
       "Labrador bleu",
-      { "titre": "Bitume Caviar, Vol. 01", "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70" },
+      {
+        "titre": "Bitume Caviar, Vol. 01",
+        "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
+        "ajouts": { "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66", "titres": ["Dans la tête", "CR600"] }
+      },
       "Drôle d’oiseau",
       "Bitume Caviar, Vol. 2"
     ]
@@ -441,7 +445,11 @@
       "Logique, Pt. 1",
       "Logique, Pt. 2",
       "Logique, Pt. 3",
-      { "titre": "Bitume Caviar, Vol. 01", "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70" },
+      {
+        "titre": "Bitume Caviar, Vol. 01",
+        "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
+        "ajouts": { "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66", "titres": ["Dans la tête", "CR600"] }
+      },
       "Bitume Caviar, Vol. 2"
     ]
   },
@@ -487,5 +495,6 @@
   {
     "nom": "Nala Una",
     "deezer": 323923981
-  }
+  },
+  { "nom": "Vzo", "source": "deezer", "deezer": 270940212 }
 ]

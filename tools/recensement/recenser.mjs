@@ -12,13 +12,14 @@
  *   bio: { texte, source, licence } (facultatif : bio écrite à la main d'après une source, elle passe devant la bio lue) }.
  * Un album peut s'écrire { titre, date } : date de sortie vérifiée, quand celle de MusicBrainz est fausse ; ou
  * { titre, edition } : identifiant MusicBrainz de l'édition à prendre quand la plus ancienne a des titres
- * bonus ou pas de durées. Sans `albums`, on prend les plus
+ * bonus ou pas de durées ; `ajouts: { edition, titres }` met à la suite quelques titres pris dans une autre édition (des
+ * bonus), sans toucher aux autres. Sans `albums`, on prend les plus
  * anciens. Un titre demandé et absent de MusicBrainz est signalé (`albums_introuvables`), jamais inventé ni remplacé.
  * Les compilations sont écartées, sauf si leur titre est demandé.
  *
  * Repli Deezer : un artiste absent de MusicBrainz, ou qui n'y a ni album ni EP, est lu sur api.deezer.com
  * (discographie-deezer.mjs : albums, EP, singles et compilations). `deezer: <id>` lève un homonyme ; `source: 'deezer'`
- * force le repli. Une fois recensé ainsi, un artiste le reste : changer de source changerait les identifiants de ses sons.
+ * force le repli, et sans `mbid` MusicBrainz n'est alors pas consulté du tout. Une fois recensé ainsi, un artiste le reste : changer de source changerait les identifiants de ses sons.
  *
  * Sources (toutes gratuites, sans clé) :
  *   - MusicBrainz           : artistes, albums, pistes, genres (données libres, 1 requête / seconde)
@@ -238,9 +239,9 @@ function choisir(tous, titres) {
   const gardes = [],
     manquants = [];
   for (const x of titres) {
-    const { titre: t, edition, date } = typeof x === 'string' ? { titre: x } : x;
+    const { titre: t, edition, date, ajouts } = typeof x === 'string' ? { titre: x } : x;
     const g = tous.find(y => cle(y.title) === cle(t));
-    if (g) gardes.push({ ...g, edition, 'first-release-date': date || g['first-release-date'] });
+    if (g) gardes.push({ ...g, edition, ajouts, 'first-release-date': date || g['first-release-date'] });
     else manquants.push({ titre: t, proches: tous.map(x => `${x.title} (${annee(x['first-release-date']) || '?'})`) });
   }
   return { gardes, manquants };
@@ -257,13 +258,12 @@ async function detailAlbum(g) {
   // l'édition la plus ancienne = l'originale (pas la deluxe), sauf choix explicite dans artistes.json
   const choix = g.edition ? releases.find(x => x.id === g.edition) : releases[0];
   if (g.edition && !choix) throw new Error(`« ${g.title} » : édition ${g.edition} introuvable`);
-  let titres = [];
   // plusieurs artistes : ceux du disque, et ceux d'un titre quand il en crédite un de plus (vers-catalogue.mjs les relie)
   const duDisque = credit(g['artist-credit']);
-  if (choix) {
-    const det = await mb(`release/${choix.id}`, { inc: 'recordings+artist-credits' });
+  const pistesDe = async edition => {
+    const det = await mb(`release/${edition}`, { inc: 'recordings+artist-credits' });
     const disques = (det.media || []).filter(m => !video(m));
-    titres = disques.flatMap(m =>
+    return disques.flatMap(m =>
       (m.tracks || []).map(t => {
         const c = credit(t['artist-credit'] || t.recording?.['artist-credit']);
         const plus = c.some(x => !duDisque.some(y => y.mbid === x.mbid));
@@ -278,6 +278,15 @@ async function detailAlbum(g) {
         };
       })
     );
+  };
+  const titres = choix ? await pistesDe(choix.id) : [];
+  if (g.ajouts) {
+    const autre = await pistesDe(g.ajouts.edition);
+    for (const voulu of g.ajouts.titres) {
+      const t = autre.find(x => cle(x.titre) === cle(voulu));
+      if (!t) throw new Error(`« ${g.title} » : « ${voulu} » introuvable dans l'édition ${g.ajouts.edition}`);
+      titres.push({ ...t, disque: undefined, n: titres.length + 1 });
+    }
   }
   const base = `https://coverartarchive.org/release-group/${g.id}`;
   return {
@@ -328,7 +337,12 @@ async function repliDeezer(entree, nom, raison) {
 }
 
 async function recenser(entree) {
-  const { id, alternatives, inconnu } = await trouverArtiste(entree);
+  // Deezer imposé sans identifiant MusicBrainz : on ne l'y cherche pas par son nom, un homonyme y prêterait à l'artiste
+  // son pays, ses genres et sa fiche
+  const { id, alternatives, inconnu } =
+    entree.source === 'deezer' && !entree.mbid
+      ? { id: null, inconnu: 'source Deezer demandée' }
+      : await trouverArtiste(entree);
   if (!id) {
     const d = await repliDeezer(
       { ...entree, deezer: entree.deezer || (await dejaDeezer(slug(entree.nom))) },

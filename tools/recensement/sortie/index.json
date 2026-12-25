@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-25T01:02:33.219Z",
+  "genere_le": "2026-12-25T10:08:26.684Z",
   "artistes": [
     {
       "id": "iam",
@@ -303,18 +303,25 @@
       "titres": 9
     },
     {
+      "id": "vzo",
+      "nom": "Vzo",
+      "mbid": null,
+      "albums": 7,
+      "titres": 7
+    },
+    {
       "id": "isha",
       "nom": "ISHA",
       "mbid": "785498ee-99f4-4699-8caf-2c742e996559",
       "albums": 8,
-      "titres": 83
+      "titres": 85
     },
     {
       "id": "limsa-d-aulnay",
       "nom": "Limsa d’Aulnay",
       "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed",
       "albums": 7,
-      "titres": 52
+      "titres": 54
     }
   ]
 }

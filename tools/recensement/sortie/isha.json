@@ -777,6 +777,20 @@
           "duree": "2:42",
           "duree_ms": 161854,
           "mbid": "b4d841e1-a88b-4ac8-841c-e0398768b2ec"
+        },
+        {
+          "n": 12,
+          "titre": "Dans la tête",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "7f8f1ba9-72ae-4f68-b82c-4b1513d874b4"
+        },
+        {
+          "n": 13,
+          "titre": "CR600",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "f9c43b65-9efd-4d23-9e1d-e0da1bd1055a"
         }
       ]
     },
@@ -1014,5 +1028,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-25T01:02:33.206Z"
+  "recupere_le": "2026-12-25T10:08:26.675Z"
 }

@@ -1,0 +1,198 @@
+{
+  "id": "vzo",
+  "nom": "Vzo",
+  "mbid": null,
+  "deezer": 270940212,
+  "type": null,
+  "pays": null,
+  "zone": null,
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Train D’Vie",
+      "deezer": 768247371,
+      "type": "Single",
+      "date": "2025-06-14",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/6e16f1b2f4b52a8bb5baee22012cb08b/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Train D’Vie",
+          "duree": "1:42",
+          "duree_ms": 102000,
+          "deezer": 3401810181,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "On Partira (feat. IMRO)",
+      "deezer": 802761631,
+      "type": "Single",
+      "date": "2025-08-13",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/59da9f221dbb127db7e9631b19b2b34f/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "On Partira (feat. IMRO)",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "deezer": 3502015391,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Vzo",
+              "deezer": 270940212
+            },
+            {
+              "nom": "IMRO",
+              "deezer": 6189296
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Passe Dé",
+      "deezer": 833452701,
+      "type": "Single",
+      "date": "2025-10-11",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/89c68418ce2af57f3c6292365a176ae8/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Passe Dé",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "deezer": 3589328761,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Erreur 404",
+      "deezer": 897635382,
+      "type": "Single",
+      "date": "2026-01-16",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/d4c88165c1a5cb633095eb87ae81ec91/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Erreur 404",
+          "duree": "1:46",
+          "duree_ms": 106000,
+          "deezer": 3774729732,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "SeeYou (feat. Noopy)",
+      "deezer": 1045613262,
+      "type": "Single",
+      "date": "2026-08-06",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/3eabf6d0611dcc89864ca545349ffc8b/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "SeeYou (feat. Noopy)",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "deezer": 4200199492,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Vzo",
+              "deezer": 270940212
+            },
+            {
+              "nom": "Noopy",
+              "deezer": 15189679
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Caprices de Beuh",
+      "deezer": 1128621701,
+      "artistes": [
+        {
+          "nom": "Bouzbor",
+          "deezer": 292083081
+        },
+        {
+          "nom": "Vzo",
+          "deezer": 270940212
+        }
+      ],
+      "type": "Single",
+      "date": "2026-11-13",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/a44e0cf33dd7ec0ec4a80f4442f615a4/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Caprices de Beuh",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "deezer": 4366296961,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Foksamarch",
+      "deezer": 1174982671,
+      "type": "Single",
+      "date": "2026-12-23",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/5e73fae74b7235c7b7b019ab80de34b0/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Foksamarch",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "deezer": 4492722761,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "Deezer"
+  ],
+  "recupere_le": "2026-12-25T10:07:34.748Z"
+}
