@@ -204,7 +204,16 @@ body[data-v='home']::before {
   scroll-snap-type: x mandatory;
   padding: 0.6rem 0.3rem 1.4rem;
   margin: 0 -0.3rem;
+  scroll-padding-inline: 0.3rem; /* sans lui, l'aimantation avale la marge : la 1re carte sort de l'alignement des titres */
   scrollbar-width: thin;
+}
+/* la note en bas de carte : au même niveau chez les voisines, même sous deux lignes de noms */
+.row > .tl {
+  display: flex;
+  flex-direction: column;
+}
+.row > .tl .tl-rate {
+  margin-top: auto;
 }
 /* « Albums à la une » : avec plus de cent albums, le curseur de la barre de défilement n'est plus qu'un point gris.
    On ne le dessine pas (on fait défiler au doigt, aux flèches ou au clavier). La barre reste transparente sur
@@ -378,6 +387,11 @@ body[data-v='home']::before {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--tx);
+}
+/* carte de son : c'est le titre de l'album qui s'abrège en premier, pas le nom de l'artiste */
+.tl-meta.son:not(.co) .tl-ar {
+  flex-shrink: 0;
+  max-width: 70%;
 }
 /* le nom est un bouton : les points de suspension se posent sur lui */
 .tl-ar .alk {
@@ -603,6 +617,19 @@ body[data-v='home']::before {
 .dec .cv {
   width: 3.4rem;
   flex: none;
+}
+/* téléphone : le bouton passe sous la phrase, qui garde toute la largeur à côté de la pochette */
+@media (max-width: 639px) {
+  .dec {
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+  }
+  .dec-tx {
+    flex: 1 1 calc(100% - 4.4rem);
+  }
+  .dec .btn {
+    margin-left: 4.4rem;
+  }
 }
 .btn.s {
   padding: 0.4rem 0.95rem;

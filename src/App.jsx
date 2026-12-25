@@ -134,7 +134,8 @@ function Shell() {
       <SvgDefs />
       <Header />
       <main id="app" className="wrap py-6 sm:py-8">
-        <View />
+        {/* d’un artiste à l’autre la page repart de zéro (frise et rangées au début, mode de la frise recalculé) */}
+        <View key={st.v === 'ar' ? st.ar : undefined} />
       </main>
       <footer className="wrap mut py-10 text-center text-xs">
         Discographies : MusicBrainz et Deezer. Pochettes : Cover Art Archive et Deezer. Présentations : Wikipedia (CC

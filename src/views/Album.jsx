@@ -1,6 +1,6 @@
 /* Fiche album : note, lecteur 30 s, tracklist avec punchlines, edits de la communauté, avis. */
 import { useState } from 'react';
-import { AL, ARTISTES, S, P, XP, ks, artistIdsOf, artistLine, artistNamesOf, isSolo } from '../data/index.js';
+import { AL, ARTISTES, S, P, XP, artistIdsOf, artistLine, artistNamesOf, isSolo } from '../data/index.js';
 import { cap, cut, durT, fmt } from '../lib/format.js';
 import { ceDisque, leDisque, titres } from '../lib/kind.js';
 import { ArtistLinks } from '../components/ArtistLink.jsx';
@@ -10,9 +10,11 @@ import { albumAccent } from '../lib/accent.js';
 import { useApp } from '../store/AppContext.jsx';
 import { usePlayer, useTime } from '../store/PlayerContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { EDA, avg, getA, myReview, songsWithPl, top3 } from '../store/selectors.js';
+import { isPropKey } from '../store/proposals.js';
+import { EDA, avg, explList, getA, myReview, propOf, songsWithPl } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Upvote } from '../components/cards/StoryCard.jsx';
+import { PropVote, Report, Valid } from '../components/Proposals.jsx';
 import { SpecBadge } from '../components/Prestige.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
@@ -20,7 +22,42 @@ import Icon from '../components/ui/Icon.jsx';
 import { Avatar, Bdg, Empty, Hb, Wf } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
 
-/** Aperçu d'une punchline dans la tracklist. */
+/** Aperçu d'une punchline proposée dans la tracklist. */
+function TpiProp({ k, j }) {
+  const { st, dispatch } = useApp();
+  const p = propOf(st, k),
+    top = explList(st, k)[0];
+  return (
+    <div className="tpi">
+      <span className="n">{j + 1}</span>
+      <div className="min-w-0">
+        <p className="q">{p.line}</p>
+        <p className="e">{top ? cut(top.text, 130) : 'Pas encore d’explication : dis ce que la ligne veut dire.'}</p>
+        <p className="e flex flex-wrap items-center gap-x-2">
+          <Valid id={p.id} />
+          <span>
+            par <b>@{p.u || st.me}</b>
+          </span>
+          {p.u ? <Report id={p.id} /> : null}
+        </p>
+        <div className="ac">
+          {/* pas de vote tant qu'elle n'est pas publiée : sans compte, la sienne reste sur l'appareil */}
+          {p.u || st.user ? <PropVote p={p} /> : null}
+          <button className="sb" onClick={() => dispatch({ type: 'openDr', k })}>
+            <Icon n={top ? 'e' : 'pl'} size={15} />
+            {top ? 'Lire l’explication' : 'Expliquer'}
+          </button>
+          <button className="sb hot" onClick={() => dispatch({ type: 'sty', k })}>
+            <Icon n="im" size={15} />
+            Créer un visuel
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Aperçu d'une punchline du catalogue dans la tracklist. */
 function Tpi({ k, j }) {
   const { st, dispatch } = useApp();
   const A = getA(st, k);
@@ -90,14 +127,15 @@ const splitTitle = t => {
   return m && m[1] ? [m[1], m[2]] : [t, ''];
 };
 
-function TrackRow({ t, i }) {
+/** keys : les punchlines du son (catalogue et proposées, 3 au plus). */
+function TrackRow({ t, i, keys }) {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const { p, toggle } = usePlayer();
   const s = S[t],
     k = 's:' + t,
     cur = p.s === t,
-    n = ks(t).length,
+    n = keys.length,
     media = mediaOf(s),
     r = st.r[k] || 0,
     review = !!st.sr[k]?.text,
@@ -228,9 +266,11 @@ function TrackRow({ t, i }) {
       </div>
       {open ? (
         <div className="tx" id={`x-${t}`}>
-          {top3(st, t).map((k2, j) => (
-            <Tpi key={k2} k={k2} j={j} />
-          ))}
+          {keys.map((k2, j) => (isPropKey(k2) ? <TpiProp key={k2} k={k2} j={j} /> : <Tpi key={k2} k={k2} j={j} />))}
+          <button className="sb" onClick={() => dispatch({ type: 'pfo', s: t })}>
+            <Icon n="pl" size={15} />
+            Proposer une punchline
+          </button>
         </div>
       ) : null}
     </li>
@@ -412,10 +452,22 @@ export default function Album() {
     n = a.n + (r ? 1 : 0),
     nE = EDA(st).filter(e => e.al === id).length,
     nR = myReview(st, id) ? 1 : 0,
-    nP = songsWithPl(st, new Set(a.tr)).reduce((t, x) => t + x.keys.length, 0),
+    plParSon = Object.fromEntries(songsWithPl(st, new Set(a.tr)).map(x => [x.s, x.keys])),
+    nP = Object.values(plParSon).reduce((t, keys) => t + keys.length, 0),
     tabs = [
-      ['t', 'Tracklist & Punchlines'],
-      ['e', 'Edits (communauté)', nE],
+      [
+        't',
+        <>
+          Tracklist<span className="max-sm:hidden"> &amp; Punchlines</span>
+        </>,
+      ],
+      [
+        'e',
+        <>
+          Edits<span className="max-sm:hidden"> (communauté)</span>
+        </>,
+        nE,
+      ],
       ['a', 'Avis', nR],
     ];
   return (
@@ -485,7 +537,7 @@ export default function Album() {
           </p>
           <ol className="m-0 list-none p-0">
             {a.tr.map((t, i) => (
-              <TrackRow key={t} t={t} i={i} />
+              <TrackRow key={t} t={t} i={i} keys={plParSon[t] || []} />
             ))}
           </ol>
         </>

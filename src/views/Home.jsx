@@ -48,8 +48,8 @@ function Decode({ k }) {
     <li>
       <button className="dec" onClick={() => dispatch({ type: 'openDr', k })}>
         <Cover a={S[p.s].al} alt={false} />
-        <span className="min-w-0 flex-1">
-          <span className="lyr block" style={{ fontSize: '1.15rem', lineHeight: 1.8 }}>
+        <span className="dec-tx min-w-0 flex-1">
+          <span className="lyr block" style={{ fontSize: '1.15rem', lineHeight: 1.5 }}>
             {p.line}
           </span>
           <span className="mut mt-1 block truncate text-sm">

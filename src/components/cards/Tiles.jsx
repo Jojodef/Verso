@@ -102,7 +102,7 @@ export function SoundTile({ id, leaving = false }) {
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {s.t}
       </h3>
-      <p className={artistIdsOf(id).length > 1 ? 'tl-meta co' : 'tl-meta'}>
+      <p className={artistIdsOf(id).length > 1 ? 'tl-meta son co' : 'tl-meta son'}>
         <span className="tl-ar">
           <ArtistLinks id={id} />
         </span>

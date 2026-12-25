@@ -230,6 +230,8 @@ export const SORTIES = {
   rbbbe872a: '2020-11-27', // Stamina, : Wikipédia (MusicBrainz : la veille)
   rd3bccafb: '2022-11-04', // Hiver à Paris
   rbc51e11f: '2024-11-29', // KINTSUGI
+  rb5490899: '2024-10-25', // GOAT, Ninho et Niska : Wikipédia
+  reb8c7154: '2023-09-22', // Telegram 2 : Wikipédia
 };
 
 const snep = q => 'https://snepmusique.com/les-certifications/?interprete=' + q;
@@ -1873,13 +1875,6 @@ export const FRISE = {
       src: wiki('Niska'),
     },
     {
-      date: '2024-10-25',
-      k: 'moment',
-      t: '« GOAT », avec Ninho',
-      d: 'Un album commun de quinze titres, avec Koba LaD en invité.',
-      src: wiki('GOAT_(album)'),
-    },
-    {
       date: '2024-12-02',
       k: 'certif',
       certification: 'diamant',
@@ -2366,13 +2361,6 @@ export const FRISE = {
       t: '« Carré » disque de platine',
       d: 'Trois mois après la sortie de l’album.',
       src: wiki('Carré_(album)'),
-    },
-    {
-      date: '2023-09-22',
-      k: 'moment',
-      t: '« Telegram 2 »',
-      d: 'Un EP de huit titres, avec SCH en invité, annoncé la veille.',
-      src: wiki('Werenoi'),
     },
     {
       date: '2023-09-23',

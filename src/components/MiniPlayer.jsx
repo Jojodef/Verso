@@ -91,10 +91,10 @@ export default function MiniPlayer({ a }) {
             {mmss(t)} / {mmss(d)}
           </span>
           <span className="mpl" role="status">
-            {status}
+            <span className="mst">{status}</span>
             {mine && p.st === 'ok' && p.link ? (
               <>
-                {' · '}
+                <span className="msep"> · </span>
                 <a className="lnk" href={p.link} target="_blank" rel="noopener noreferrer">
                   {p.from}
                 </a>
