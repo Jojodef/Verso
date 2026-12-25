@@ -61,6 +61,18 @@ test('album : ponctuation à part et rééditions déclarées, jamais une suite'
   assert.equal(trouverAlbum(d, 'FUTUR 2.0'), null);
   assert.equal(trouverAlbum(d, 'TELEGRAM 2', undefined, r), null);
 });
+test('album : le zéro devant un numéro ne compte pas, les autres chiffres si', () => {
+  const d = [
+    ['v1', { t: 'Bitume Caviar, Vol. 01', y: 2023 }],
+    ['v2', { t: 'Bitume Caviar, Vol. 2', y: 2025 }],
+    ['z', { t: '0.9', y: 2008 }],
+  ];
+  assert.equal(trouverAlbum(d, 'BITUME CAVIAR, VOL.1'), 'v1');
+  assert.equal(trouverAlbum(d, 'BITUME CAVIAR, VOL.02'), 'v2');
+  assert.equal(trouverAlbum(d, 'BITUME CAVIAR, VOL.10'), null);
+  assert.equal(trouverAlbum(d, '0.9'), 'z');
+  assert.equal(trouverAlbum(d, '9'), null);
+});
 test('réglages : chaque réédition déclarée vise un album du catalogue', async () => {
   const { AL } = await import('../../src/data/index.js');
   const cfg = JSON.parse(readFileSync(new URL('../../scripts/sync-frise.config.json', import.meta.url), 'utf8'));
