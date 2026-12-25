@@ -21,9 +21,10 @@ function serviceWorker() {
     apply: 'build',
     enforce: 'post', // après qu'index.html a reçu les noms des fichiers
     generateBundle(_, bundle) {
-      // le détourage (des dizaines de Mo, chargé au clic) reste hors de la liste
+      // le détourage (des dizaines de Mo, chargé au clic) et la scène 3D du Disquaire (la pièce dessinée la remplace
+      // hors ligne) restent hors de la liste
       const faits = Object.keys(bundle)
-        .filter(f => /^assets\/.*\.(js|css|woff2|png)$/.test(f) && !/cutout|ort[.-]/.test(f))
+        .filter(f => /^assets\/.*\.(js|css|woff2|png)$/.test(f) && !/cutout|ort[.-]|World3D/.test(f))
         .sort();
       const fichiers = ['/', ...[...faits, ...PUBLICS].map(f => '/' + f)];
       const version = createHash('sha256').update(fichiers.join()).update(String(bundle['index.html'].source));

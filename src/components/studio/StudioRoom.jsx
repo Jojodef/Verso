@@ -1,4 +1,4 @@
-/* La pièce du Studio d'écoute : un diorama isométrique posé au milieu de son cadre (deux murs épais, une dalle, de l'air
+/* La pièce dessinée du Studio d'écoute, montrée quand la vraie 3D n'est pas possible (StudioStage.jsx) : un diorama isométrique posé au milieu de son cadre (deux murs épais, une dalle, de l'air
    tout autour), qu'on incline en glissant (useTilt.js) : les murs, le sol et la suspension, puis les pochettes, puis les
    meubles sont sur trois plans à des profondeurs différentes. Mur de gauche, la galerie : trois étagères de trois
    pochettes, et à leur pied le bac de réserve et une plante. Mur de droite, le coin hi-fi : la console (deux enceintes,
@@ -7,10 +7,10 @@
    Le décor est en SVG (lumière, ombres, matières) ; les pochettes, le disque qui tourne, l'écran et les boutons sont du
    HTML posé dessus, en pourcentages, dans les mêmes coordonnées. Rien n'est jamais dessiné sur une pochette. Styles et
    ambiances : studio.css. */
-import { useEffect, useRef, useState } from 'react';
 import { albumOf, placeOf } from '../../store/studio.js';
 import { nm } from '../../store/selectors.js';
 import Sleeve from './Sleeve.jsx';
+import { usePop } from './usePop.js';
 import { useTilt } from './useTilt.js';
 
 const W = 452,
@@ -555,39 +555,6 @@ function Layer({ children }) {
   );
 }
 
-const POP = 230; // ms : la pochette ressort avant que l'inspecteur s'ouvre (durée de st-pop, studio.css)
-
-/** [l'emplacement en train de ressortir, ouvrir(i)]. Avec « réduire les animations », l'inspecteur s'ouvre tout de suite.
-    `shown` : les disques exposés ; s'ils changent avant l'ouverture, on n'ouvre pas sur l'ancien. */
-function usePop(open, inspecting, shown) {
-  const [pop, setPop] = useState(null);
-  const timer = useRef(0);
-  useEffect(
-    () => () => {
-      clearTimeout(timer.current);
-      timer.current = 0;
-      setPop(null);
-    },
-    [shown]
-  );
-  // la fenêtre refermée, la pochette reprend sa place
-  useEffect(() => {
-    if (!inspecting) setPop(null);
-  }, [inspecting]);
-  return [
-    pop,
-    i => {
-      if (timer.current) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return open(i);
-      setPop(i);
-      timer.current = setTimeout(() => {
-        timer.current = 0;
-        open(i);
-      }, POP);
-    },
-  ];
-}
-
 /**
  * slots : les dix clés (platine, puis les étagères) ; on : l'extrait joue ; tv : { kind, label } ; osd : ce qu'affiche
  * l'écran ; onFill : ouvrir le choix depuis un emplacement vide (sinon il ne se dessine pas) ; onCover(i) : une pochette
@@ -609,10 +576,14 @@ export default function StudioRoom({
   deckOff,
   onTv,
   onFill,
+  picked,
+  onPick,
 }) {
   const deck = slots[0];
   const tilt = useTilt();
-  const [pop, open] = usePop(onCover, inspecting, slots.join());
+  const [pop, popOut] = usePop(onCover, inspecting, slots.join()),
+    open = onPick || popOut,
+    fill = onPick || onFill;
   return (
     <div className={on ? 'st-room lp on' : 'st-room lp'} data-room={theme} {...tilt.handlers}>
       <div className="st-cam">
@@ -640,13 +611,13 @@ export default function StudioRoom({
                 style = at(spot.point, spot.w);
               // une place vide ne se dessine que si on peut y mettre un disque
               if (!key)
-                return onFill ? (
+                return fill ? (
                   <button
                     key={i}
                     type="button"
-                    className={cls + ' st-void'}
+                    className={cls + (picked === i ? ' st-void st-here' : ' st-void')}
                     style={style}
-                    onClick={onFill}
+                    onClick={() => fill(i)}
                     aria-label={`${placeOf(i)} : emplacement libre, choisir un disque`}
                   >
                     <span aria-hidden="true">+</span>
@@ -656,7 +627,7 @@ export default function StudioRoom({
                 <button
                   key={i}
                   type="button"
-                  className={pop === i ? cls + ' pop' : cls}
+                  className={cls + (pop === i ? ' pop' : '') + (picked === i ? ' st-here' : '')}
                   style={style}
                   onClick={() => open(i)}
                   aria-haspopup="dialog"

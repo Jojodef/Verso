@@ -123,6 +123,8 @@ export function swap(slots, i) {
 
 /** La pièce telle qu'on la voit : la source choisie, le disque posé à la main venu sur la platine. */
 export function slotsOf(st) {
+  const draft = st.studioEdit;
+  if (draft) return { source: 'draft', slots: draft.slots || starter() };
   const room = roomOf(st, st.dq),
     i = st.deck ? room.slots.indexOf(st.deck) : -1;
   return i > 0 ? { source: room.source, slots: swap(room.slots, i) } : room;
@@ -164,4 +166,14 @@ export function tvOf(st, key) {
     .filter(e => e.al === al)
     .sort((a, b) => (b.s === track) - (a.s === track));
   return list.length ? { kind: 'edit', edit: list[0], list: list.map(e => e.id) } : { kind: 'none', al, s: track };
+}
+
+/** Pose un album à la place `at` du brouillon (sinon à la première libre) : { slots, at } avec la place suivante à
+    remplir, ou la même quand on en remplace un (on peut en essayer plusieurs d'affilée). Null s'il n'y a pas de place. */
+export function place(slots, al, at) {
+  const i = at ?? slots.indexOf(null);
+  if (i < 0 || slots.some(k => k && albumOf(k) === al)) return null;
+  const next = slots.map((k, j) => (j === i ? 'a:' + al : k)),
+    free = next.indexOf(null);
+  return { slots: next, at: at === null || at === undefined ? null : slots[i] ? i : free < 0 ? i : free };
 }

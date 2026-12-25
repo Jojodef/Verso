@@ -9,6 +9,7 @@ import {
   albumOf,
   bestOf,
   cleanStudio,
+  place,
   platterTrack,
   roomOf,
   slotsOf,
@@ -127,4 +128,29 @@ test('disquaire : des notes qui arrivent pendant l’écoute ne changent pas le 
   assert.equal(platterTrack(st, 'a:' + a1, AL[a2].tr[0]), autre); // un titre d'un autre disque ne compte pas
   assert.equal(platterTrack(st, 's:' + tr[2], avant), tr[2]);
   assert.equal(platterTrack(st, null, avant), null);
+});
+
+test('studio : « Modifier » montre le brouillon en direct, et « Annuler » rend la pièce', () => {
+  let s = { ...initialState(), studio: { theme: 'charbon', slots: ['a:' + a1, ...Array(9).fill(null)] }, dq: 'f' };
+  s = reducer(s, { type: 'roomo', at: 3 });
+  assert.equal(s.studioEdit.at, 3);
+  s = reducer(s, { type: 'roomd', patch: { theme: 'neon', slots: ['a:' + a2, ...Array(9).fill(null)] } });
+  assert.deepEqual(slotsOf(s).slots[0], 'a:' + a2);
+  assert.equal(s.studio.theme, 'charbon'); // rien n'est gardé
+  const off = reducer(s, { type: 'roomx' });
+  assert.equal(off.studioEdit, null);
+  assert.equal(off.studio.slots[0], 'a:' + a1);
+  const saved = reducer(s, { type: 'roomSave', studio: s.studioEdit });
+  assert.deepEqual([saved.studio.theme, saved.studio.slots[0], saved.dq], ['neon', 'a:' + a2, 'a']);
+  assert.equal(reducer(saved, { type: 'roomd', patch: { theme: 'beton' } }).studio.theme, 'neon'); // fenêtre fermée
+});
+
+test('studio : poser un disque remplit la première place libre, ou remplace celle qu’on a choisie', () => {
+  const slots = ['a:' + a1, null, 'a:' + a2, ...Array(7).fill(null)];
+  assert.deepEqual(place(slots, a3, null), { slots: slots.with(1, 'a:' + a3), at: null });
+  assert.equal(place(slots, a3, 1).at, 3); // la place était libre : on passe à la suivante
+  assert.equal(place(slots, a3, 2).at, 2); // remplacée : on peut en essayer un autre
+  assert.equal(place(slots, a1, 5), null); // déjà exposé
+  const full = Array.from({ length: SLOTS }, (_, i) => 'a:' + Object.keys(AL)[i + 20]);
+  assert.equal(place(full, a1, null), null);
 });

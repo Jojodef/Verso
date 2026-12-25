@@ -12,7 +12,7 @@
     "verifier": "node tools/verifier-catalogue.mjs",
     "sync:frise": "node scripts/sync-frise.mjs",
     "test:sync": "node --test scripts/sync-frise.test.mjs tools/recensement/certifications.test.mjs tools/recensement/importer.test.mjs tools/recensement/discographie-deezer.test.mjs tools/recensement/credits.test.mjs tools/recensement/pochette.test.mjs tools/recensement/labels.test.mjs",
-    "test": "npm run test:sync && node --test src/lib/*.test.mjs src/store/*.test.mjs",
+    "test": "npm run test:sync && node --test src/lib/*.test.mjs src/world/*.test.mjs src/store/*.test.mjs",
     "recenser": "node tools/recensement/recenser.mjs",
     "recenser:spotify": "node tools/recensement/spotify.mjs",
     "recenser:extraits": "node tools/recensement/extraits.mjs && prettier --write src/data/extraits.js",
@@ -29,7 +29,8 @@
     "@supabase/supabase-js": "2.120.1",
     "onnxruntime-web": "1.31.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

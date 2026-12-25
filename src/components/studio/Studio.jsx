@@ -7,14 +7,16 @@ import { canPreview } from '../../lib/preview.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { vinylOf } from '../../store/prestige.js';
-import { nm } from '../../store/selectors.js';
+import { modalOpen, nm } from '../../store/selectors.js';
 import { albumOf, platterTrack, slotsOf, tvOf } from '../../store/studio.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
-import StudioRoom from './StudioRoom.jsx';
+import StudioEditor from './StudioEditor.jsx';
+import StudioStage from './StudioStage.jsx';
 
 const SOURCES = {
   mine: 'Ma vitrine',
+  draft: 'Aperçu',
   classics: 'Sélection de départ : les classiques',
   f: 'Mes favoris',
   l: 'Derniers écoutés',
@@ -34,7 +36,8 @@ const EMPTY = {
 export default function Studio({ head }) {
   const { st, dispatch } = useApp();
   const { p, toggle, release } = usePlayer();
-  const { source, slots } = slotsOf(st);
+  const { source, slots } = slotsOf(st),
+    draft = st.studioEdit; // « Modifier » est ouvert : la pièce montre le brouillon
 
   const key = slots[0],
     track = platterTrack(st, key, p.s),
@@ -43,7 +46,7 @@ export default function Studio({ head }) {
     heard = !!track && canPreview(track),
     tv = tvOf(st, key),
     { tier, next, xp } = vinylOf(st),
-    choose = source === 'mine' || source === 'classics';
+    choose = source === 'mine' || source === 'classics' || source === 'draft';
 
   // l'extrait se coupe quand le disque change, quand la pièce montre autre chose et quand on quitte le Disquaire
   useEffect(() => (track ? () => release(track, 'dq') : undefined), [track, st.dq, release]);
@@ -107,11 +110,11 @@ export default function Studio({ head }) {
         : `Écouter l’extrait de « ${S[track].t} »`;
 
   return (
-    <section ref={section} className="st" aria-label="Studio d’écoute">
+    <section ref={section} className={draft ? 'st editing' : 'st'} aria-label="Studio d’écoute">
       <div className="st-head">{head}</div>
       <div className="st-view">
-        <StudioRoom
-          theme={st.studio.theme}
+        <StudioStage
+          theme={(draft || st.studio).theme}
           slots={slots}
           on={on}
           tier={tier[1]}
@@ -124,9 +127,13 @@ export default function Studio({ head }) {
           onDeck={deck}
           deckOff={!heard}
           onTv={watch}
-          onFill={choose ? () => dispatch({ type: 'roomo' }) : null}
+          onFill={choose ? i => dispatch({ type: 'roomo', at: i }) : null}
+          picked={draft?.at ?? null}
+          onPick={draft ? i => dispatch({ type: 'roomd', patch: { at: i === draft.at ? null : i } }) : undefined}
+          paused={modalOpen(st)}
         />
       </div>
+      {draft ? <StudioEditor /> : null}
       <div className="st-info">
         <div className="flex items-center gap-3">
           <button
@@ -190,12 +197,13 @@ export default function Studio({ head }) {
               Inspecter
             </button>
           ) : null}
-          <button type="button" className="chip" onClick={() => dispatch({ type: 'roomo' })} aria-haspopup="dialog">
+          <button type="button" className="chip" onClick={() => dispatch({ type: 'roomo' })} data-edit>
             Modifier
           </button>
         </div>
         <p className="mut mt-2 text-xs">
-          {slots.some(Boolean) ? 'Touche une pochette pour la voir en 3D. ' : ''}Glisse de côté pour incliner la pièce.
+          {slots.some(Boolean) ? 'Touche une pochette pour la voir en 3D. ' : ''}Fais glisser pour tourner autour, pince
+          ou utilise la molette pour zoomer.
         </p>
         <p className="mut mt-1 text-xs">
           <b className="text-tx">{tier[2]}</b> au mur

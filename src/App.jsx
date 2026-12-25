@@ -12,11 +12,11 @@ import PostEdit from './components/overlays/PostEdit.jsx';
 import ListenPanel from './components/overlays/ListenPanel.jsx';
 import ProposePunchline from './components/overlays/ProposePunchline.jsx';
 import StoryModal from './components/overlays/StoryModal.jsx';
-import StudioEditor from './components/studio/StudioEditor.jsx';
 import Toast from './components/overlays/Toast.jsx';
 import SvgDefs from './components/SvgDefs.jsx';
 import { fromPath, toPath, toTitle } from './lib/route.js';
 import { AppProvider, useApp } from './store/AppContext.jsx';
+import { modalOpen } from './store/selectors.js';
 import { PlayerProvider } from './store/PlayerContext.jsx';
 import Album from './views/Album.jsx';
 import Artist from './views/Artist.jsx';
@@ -43,7 +43,7 @@ const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */
 function useBodyState(st) {
-  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc || st.studioEdit || st.vi);
+  const modal = modalOpen(st);
   // avant le premier calcul des styles de la nouvelle vue : posé après, tout serait calculé deux fois à chaque navigation
   useLayoutEffect(() => {
     document.body.dataset.v = st.v;
@@ -51,6 +51,11 @@ function useBodyState(st) {
   useEffect(() => {
     document.body.classList.toggle('mo', modal);
   }, [modal]);
+  // « Modifier mon studio » : sur téléphone, la pièce est épinglée en haut et le réglage dessous (studio.css)
+  const editing = !!st.studioEdit;
+  useEffect(() => {
+    document.body.classList.toggle('ste', editing);
+  }, [editing]);
   // panneau d'écoute ouvert : sur grand écran, la page lui laisse sa place (voir listen-panel.css)
   const listening = !!st.lp;
   useEffect(() => {
@@ -156,7 +161,6 @@ function Shell() {
       <ProposePunchline />
       <AuthModal />
       <RateModal />
-      <StudioEditor />
       <Inspector />
       <CollectorCard />
       <ListenPanel />

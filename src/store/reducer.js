@@ -115,7 +115,7 @@ export const initialState = () => ({
   ...loadLocal(), // prop + my (explications des punchlines proposées), gardés dans ce navigateur
   ...loadLocalEdits(), // ned + el, de même
   studio: loadStudio(), // Studio d'écoute du profil : disques exposés et thème, gardés sur l'appareil (studio.js)
-  studioEdit: false, // fenêtre « Modifier » du studio
+  studioEdit: null, // « Modifier » : le brouillon montré en direct dans la pièce, { theme, slots, at } (at : la place choisie)
   vi: null, // inspecteur 3D d'une pochette : { al, s, keep, deck }
   dq: 'a', // Disquaire : ce que la pièce montre (SHELVES_OF, studio.js)
   deck: null, // Disquaire : le disque posé à la main sur la platine (clé 'a:…' ou 's:…'), oublié au rechargement
@@ -194,7 +194,7 @@ export function reducer(st, a) {
         pf: null,
         rm: null,
         cc: false,
-        studioEdit: false,
+        studioEdit: null,
         vi: null,
         nav: st.nav + 1,
         target: null,
@@ -227,7 +227,7 @@ export function reducer(st, a) {
         pf: null,
         rm: null,
         cc: false,
-        studioEdit: false,
+        studioEdit: null,
         vi: null,
         au: false,
         nav: st.nav + 1,
@@ -641,12 +641,19 @@ export function reducer(st, a) {
     case 'vix':
       return { ...st, vi: null };
     case 'roomo': // Studio d'écoute : fenêtre « Modifier »
-      return { ...st, studioEdit: true };
+      return {
+        ...st,
+        studioEdit: { ...st.studio, at: Number.isInteger(a.at) ? a.at : null },
+        vi: null,
+        lp: null, // la pièce et le panneau de réglage ont besoin de toute la largeur
+      };
+    case 'roomd': // un réglage du brouillon : la pièce le montre tout de suite, rien n'est gardé avant « Enregistrer »
+      return st.studioEdit ? { ...st, studioEdit: { ...st.studioEdit, ...a.patch } } : st;
     case 'roomx':
-      return { ...st, studioEdit: false };
+      return { ...st, studioEdit: null };
     case 'roomSave': // on revient sur la vitrine : sinon, depuis « Favoris » par exemple, on ne verrait pas ses choix
       return toast(
-        { ...st, studio: cleanStudio(a.studio), studioEdit: false, dq: 'a', deck: null },
+        { ...st, studio: cleanStudio(a.studio), studioEdit: null, dq: 'a', deck: null },
         'Studio enregistré sur cet appareil'
       );
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
