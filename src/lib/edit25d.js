@@ -723,7 +723,12 @@ function finish(ctx, da, s, h, f) {
 
 /* ───────── image fixe ───────── */
 /** Mise en page par format : milieu et côté du visuel, haut du bandeau de crédits. Le texte prend la place entre les deux. */
-const POSTER = { story: [520, 600, 1530], post: [300, 460, 1122], carre: [212, 320, 858] };
+const POSTER = { post: [300, 460, 1122], carre: [212, 320, 858] };
+/**
+ * 9:16 : Stories, TikTok et Reels recouvrent le haut (environ 250 px sur 1920) et le bas (environ 420 px). Tout ce qui se lit
+ * reprend la mise en page 4:5, posée `y` plus bas : entre les deux, donc. Le décor, lui, remplit toute l'image.
+ */
+export const STORY = { y: 180, h: 1350 };
 /**
  * Décor d'un format plus court que 9:16. Le fond est centré sur le visuel ; pour le premier plan : 'low' = calé en bas, sinon le haut reste en haut et le bas en bas.
  */
@@ -738,7 +743,9 @@ export function drawPoster(ctx, board, look, meta, format) {
   setPalette(pal);
   const h = FORMATS.find(x => x[0] === format)[2],
     s = Math.round((ctx.canvas.width / W) * 1000) / 1000,
-    [py, size, foot] = POSTER[format],
+    story = format === 'story',
+    [py, size, foot] = POSTER[story ? 'post' : format],
+    down = story ? STORY.y : 0,
     style = STYLES[da],
     bg = style?.bg ? style.bg(0) : null,
     last = board.scenes.at(-1),
@@ -761,11 +768,19 @@ export function drawPoster(ctx, board, look, meta, format) {
   ctx.fillStyle = bg || C.ink;
   ctx.fillRect(0, 0, W, h);
   // le décor déborde de MARGE : on ne le décale jamais plus
-  const dy = style?.comp ? 0 : Math.min(MARGE, Math.max(h - H - MARGE, (meta.bare ? zone.y : py) - 690));
+  const dy = style?.comp ? 0 : Math.min(MARGE, Math.max(h - H - MARGE, (meta.bare ? zone.y : py) + down - 690));
   layers.filter(l => !l.front).forEach(l => part(l, dy, 0, h));
-  const subject = () => meta.bare || drawObject(ctx, { ...look, pic: meta.pic }, s, last.img, false, 540, py, size, 1);
+  /** Ce qui se lit (visuel, phrase, crédits), dans la zone que les applis laissent libre. */
+  const inside = draw => {
+    ctx.save();
+    ctx.translate(0, down);
+    draw();
+    ctx.restore();
+  };
+  const subject = () =>
+    meta.bare || inside(() => drawObject(ctx, { ...look, pic: meta.pic }, s, last.img, false, 540, py, size, 1));
   if (style?.comp) {
-    stage(ctx, look, meta, last, { h, s, t: 9, n: 0, total: 0, img: last.img });
+    inside(() => stage(ctx, look, meta, last, { h: story ? STORY.h : h, s, t: 9, n: 0, total: 0, img: last.img }));
     finish(ctx, da, s, h, 0);
     return ctx.restore();
   }
@@ -781,17 +796,20 @@ export function drawPoster(ctx, board, look, meta, format) {
       part(decor()[i], h - H, h / 2, h);
     });
   if (da === 'noir') subject(); // devant les câbles et le lampadaire, qui le barreraient
-  drawText(ctx, last, da, 'net', 9, bg, zone);
-  drawCredits(ctx, da, meta, 9, foot);
+  inside(() => {
+    drawText(ctx, last, da, 'net', 9, bg, zone);
+    drawCredits(ctx, da, meta, 9, foot);
+  });
   finish(ctx, da, s, h, 0);
   ctx.restore();
 }
 
-/** Image PNG en 2160 de large (1080 si l'appareil manque de mémoire). Renvoie { blob, w, h }. */
-export async function exportPoster(board, look, meta, format) {
+/** Image PNG en 2160 de large (1080 si l'appareil manque de mémoire, ou avec `scale` = 1 : la taille d'une Story, prête
+ * à partager, et plus vite faite). Renvoie { blob, w, h }. */
+export async function exportPoster(board, look, meta, format, scale = 2) {
   await editFonts();
   const h = FORMATS.find(x => x[0] === format)[2];
-  for (const k of [2, 1]) {
+  for (const k of scale === 1 ? [1] : [2, 1]) {
     const c = canvas(W * k, h * k);
     try {
       drawPoster(c.getContext('2d', { alpha: false }), board, look, meta, format);

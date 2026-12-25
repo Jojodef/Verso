@@ -357,7 +357,7 @@ const profondeur = {
       g.fillText(text, x + 11, 1);
       return w + 22;
     };
-    const long = clamp(h * 0.46, 420, 760);
+    const long = clamp(h * 0.56, 420, 760);
     edge(54, Math.PI / 2, () => {
       const w = stamp(total ? `N° ${two(n + 1)}` : 'N° 01', 0);
       g.font = sans(25, 700);
