@@ -1,4 +1,4 @@
-import { AL, S, artistIdsOf } from '../../data/index.js';
+import { AL, S, artistIdsOf, typeOf } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import { note } from '../../lib/format.js';
@@ -38,13 +38,13 @@ function TileRate({ k, o, children }) {
 }
 
 /** Carte d'album : pochette nue (favori en haut à droite), et une seule note sous le titre. */
-export function AlbumTile({ id, noArtist = false }) {
+export function AlbumTile({ id, noArtist = false, leaving = false }) {
   const nav = useNav();
   const a = AL[id],
     co = artistIdsOf(id).length > 1, // projet commun : les noms se lisent aussi sur la page d'un de ses artistes
     k = 'a:' + id;
   return (
-    <article className="tl has-disc" role="listitem">
+    <article className={leaving ? 'tl has-disc part' : 'tl has-disc'} role="listitem">
       <div className="tlc">
         <CertDisc c={a.certification} />
         <button className="block w-full" onClick={() => nav({ v: 'al', al: id })} aria-label={`Ouvrir ${a.t}`}>
@@ -66,7 +66,7 @@ export function AlbumTile({ id, noArtist = false }) {
           </>
         )}
         <span className="shrink-0">
-          {a.y} · {a.kd}
+          {a.y} · {typeOf(id)}
         </span>
       </p>
       <TileRate k={k} o={a} />

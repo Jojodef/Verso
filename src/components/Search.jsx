@@ -1,6 +1,6 @@
 /* Recherche de sons, d'albums et de punchlines : champ de l'en-tête et grand champ de l'accueil. */
 import { useEffect, useRef, useState } from 'react';
-import { AL, S, P, O, artistLine } from '../data/index.js';
+import { AL, S, P, O, artistLine, typeOf } from '../data/index.js';
 import { nz } from '../lib/format.js';
 import { pick } from '../lib/find.js';
 import { allArtists } from '../store/artists.js';
@@ -40,7 +40,7 @@ function find(q) {
       g: 'Albums',
       cover: i,
       t: AL[i].t,
-      s: `${AL[i].kd} de ${artistLine(i)}`,
+      s: `${typeOf(i)} de ${artistLine(i)}`,
       go: { v: 'al', al: i },
     })),
     ...pl.map(k => ({ g: 'Punchlines', cover: S[O[k]].al, t: P[k], s: S[O[k]].t, go: { v: 'tr', s: O[k], k } })),

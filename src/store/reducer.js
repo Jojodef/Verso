@@ -20,6 +20,7 @@ import {
 } from './selectors.js';
 import { isClassic } from './artists.js';
 import { cleanEdit, loadLocalEdits } from './edits.js';
+import { NOFILTER } from './filters.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
 /** Profil vide : sans compte, ou compte tout neuf. */
@@ -81,6 +82,7 @@ export const initialState = () => ({
   sf: 'todo', // « Voir tout » des sons : 'todo' (à noter) ou 'done' (notés)
   ef: 'all',
   pk: 'all',
+  fi: NOFILTER, // filtres de « Découvrir » et « Voir tout » (voir filters.js)
   // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil
   ...(typeof window !== 'undefined' ? fromPath(window.location.pathname) : null),
   // données de l'utilisateur

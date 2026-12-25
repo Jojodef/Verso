@@ -7,11 +7,12 @@ const LINGER = 700;
 const ATTENTE_MAX = 10000;
 
 /**
- * Pour « Sons à noter » : `hidden(id)` dit si ce son, noté, doit en sortir. Celui qu'on vient de noter ici reste un instant
+ * Pour « Sons à noter » (ou les albums, `kind` = 'a', sous le filtre « Pas noté ») : `hidden(id)` dit si ce titre, noté,
+ * doit en sortir. Celui qu'on vient de noter ici reste un instant
  * (`leaving`) : on voit sa note, et un deuxième appui ne tombe pas sur la carte suivante.
  * `attente` : une session est ouverte mais ses notes ne sont pas encore lues, on ne sait pas quoi cacher.
  */
-export function useHideRated() {
+export function useHideRated(kind = 's') {
   const { st } = useApp();
   const last = st.fx; // la dernière note posée : un nouvel objet à chaque fois, null après une navigation
   const [seen, setSeen] = useState(last); // la dernière dont le sursis est fini
@@ -32,9 +33,9 @@ export function useHideRated() {
   }, [lecture]);
   // stables tant que les notes ne bougent pas : les listes filtrées avec `hidden` ne se recalculent pas pour rien
   const leaving = useCallback(
-    id => !!st.r['s:' + id] && !!last && last !== seen && last.key === 's:' + id,
-    [st.r, last, seen]
+    id => !!st.r[kind + ':' + id] && !!last && last !== seen && last.key === kind + ':' + id,
+    [st.r, last, seen, kind]
   );
-  const hidden = useCallback(id => !!st.r['s:' + id] && !leaving(id), [st.r, leaving]);
+  const hidden = useCallback(id => !!st.r[kind + ':' + id] && !leaving(id), [st.r, leaving, kind]);
   return { hidden, leaving, attente: lecture && !trop };
 }
