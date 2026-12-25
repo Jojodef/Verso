@@ -116,6 +116,7 @@ export const initialState = () => ({
   ...loadLocalEdits(), // ned + el, de même
   studio: loadStudio(), // Studio d'écoute du profil : disques exposés et thème, gardés sur l'appareil (studio.js)
   studioEdit: null, // « Modifier » : le brouillon montré en direct dans la pièce, { theme, slots, at } (at : la place choisie)
+  studioKept: null, // le brouillon laissé en changeant de page : « Modifier » le reprend
   vi: null, // inspecteur 3D d'une pochette : { al, s, keep, deck }
   dq: 'a', // Disquaire : ce que la pièce montre (SHELVES_OF, studio.js)
   deck: null, // Disquaire : le disque posé à la main sur la platine (clé 'a:…' ou 's:…'), oublié au rechargement
@@ -178,6 +179,12 @@ const TG_LOG = { f: 'Tu as ajouté aux favoris', l: 'Tu as écouté', q: 'Tu as 
 const TG_TOAST = { f: 'Ajouté à tes favoris', l: 'Marqué comme écouté', q: 'Ajouté à ta liste' };
 const TG_LINK = { f: 'Voir mes favoris', l: 'Voir mes écoutes', q: 'Voir ma liste' };
 
+/** Le brouillon du studio diffère-t-il de ce qui est enregistré ? */
+const studioChanged = ({ studioEdit: d, studio }) =>
+  !!d && (d.theme !== studio.theme || String(d.slots) !== String(studio.slots));
+/** On change de page pendant « Modifier » : le brouillon commencé est gardé pour y revenir. */
+const leaveStudio = st => ({ studioEdit: null, studioKept: studioChanged(st) ? st.studioEdit : st.studioKept });
+
 export function reducer(st, a) {
   switch (a.type) {
     case 'go': {
@@ -194,7 +201,7 @@ export function reducer(st, a) {
         pf: null,
         rm: null,
         cc: false,
-        studioEdit: null,
+        ...leaveStudio(st),
         vi: null,
         nav: st.nav + 1,
         target: null,
@@ -227,7 +234,7 @@ export function reducer(st, a) {
         pf: null,
         rm: null,
         cc: false,
-        studioEdit: null,
+        ...leaveStudio(st),
         vi: null,
         au: false,
         nav: st.nav + 1,
@@ -643,17 +650,20 @@ export function reducer(st, a) {
     case 'roomo': // Studio d'écoute : fenêtre « Modifier »
       return {
         ...st,
-        studioEdit: { ...st.studio, at: Number.isInteger(a.at) ? a.at : null },
+        studioEdit: { ...(st.studioKept || st.studio), at: Number.isInteger(a.at) ? a.at : null },
         vi: null,
         lp: null, // la pièce et le panneau de réglage ont besoin de toute la largeur
       };
     case 'roomd': // un réglage du brouillon : la pièce le montre tout de suite, rien n'est gardé avant « Enregistrer »
       return st.studioEdit ? { ...st, studioEdit: { ...st.studioEdit, ...a.patch } } : st;
     case 'roomx':
-      return { ...st, studioEdit: null };
+      // Échap ne jette pas un réglage commencé
+      return a.esc && studioChanged(st)
+        ? toast(st, 'Tes changements ne sont pas enregistrés : « Enregistrer » ou « Annuler »')
+        : { ...st, studioEdit: null, studioKept: null };
     case 'roomSave': // on revient sur la vitrine : sinon, depuis « Favoris » par exemple, on ne verrait pas ses choix
       return toast(
-        { ...st, studio: cleanStudio(a.studio), studioEdit: null, dq: 'a', deck: null },
+        { ...st, studio: cleanStudio(a.studio), studioEdit: null, studioKept: null, dq: 'a', deck: null },
         'Studio enregistré sur cet appareil'
       );
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son

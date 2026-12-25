@@ -15,7 +15,7 @@ const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
 
 /** Les gestes. Un doigt (ou la souris) tourne, deux doigts ou la molette zooment ; dans la page, un doigt qui part vers le
     haut ou le bas la fait défiler (touch-action), en plein écran il incline. */
-function useGestures(world, big, onTap) {
+function useGestures(world, free, onTap) {
   const s = useRef({ p: new Map(), moved: false, turning: false, vx: 0, vy: 0, t: 0, span: 0, mid: null }).current;
   const at = e => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -27,6 +27,7 @@ function useGestures(world, big, onTap) {
   };
   const up = e => {
     if (!s.p.delete(e.pointerId)) return;
+    if (s.p.size > 1) return void Object.assign(s, pair(at(e)[2]));
     if (s.p.size) {
       s.turning = true; // il reste un doigt : il reprend la rotation d'où il est
       s.vx = s.vy = 0;
@@ -66,7 +67,7 @@ function useGestures(world, big, onTap) {
           const gx = x - p.x0,
             gy = y - p.y0;
           if (Math.hypot(gx, gy) < (e.pointerType === 'mouse' ? SLOP.mouse : SLOP.other)) return;
-          if (!big && e.pointerType !== 'mouse' && Math.abs(gy) > Math.abs(gx)) return; // c'est la page qui défile
+          if (!free && e.pointerType !== 'mouse' && Math.abs(gy) > Math.abs(gx)) return; // c'est la page qui défile
           s.turning = s.moved = true;
           s.t = e.timeStamp;
           p.x = x;
@@ -90,6 +91,9 @@ function useGestures(world, big, onTap) {
         if (s.span > 20) world.current?.zoom(s.span / Math.max(now.span, 20), now.mid);
         world.current?.pan(now.mid[0] - s.mid[0], now.mid[1] - s.mid[1]);
         Object.assign(s, now);
+      } else {
+        p.x = x;
+        p.y = y;
       }
     },
     onPointerUp: up,
@@ -136,7 +140,8 @@ function useWheel(canvas, world, big) {
 
 /**
  * Comme StudioRoom, plus : `picked` = la place choisie dans « Modifier » ; `onPick(i)` : on y choisit une place en la
- * touchant (au lieu d'ouvrir la pochette) ; `paused` : une fenêtre est ouverte ; `onFail()` : pas de 3D ici.
+ * touchant (au lieu d'ouvrir la pochette) ; `paused` : une fenêtre est ouverte ; `note` : où en est
+ * l'extrait (écrit dans la pièce en plein écran seulement) ; `onFail()` : pas de 3D ici.
  */
 export default function World3D({
   theme,
@@ -156,13 +161,14 @@ export default function World3D({
   picked = null,
   onPick,
   paused,
+  note,
   onFail,
 }) {
   const box = useRef(null),
     canvas = useRef(null),
     world = useRef(null);
   const [big, setBig] = useState(false);
-  const [pop, open] = usePop(onCover, inspecting, slots.join());
+  const [pop, open] = usePop(onCover, inspecting, slots.join() + !!onPick);
   const fail = useRef(onFail);
   fail.current = onFail;
 
@@ -232,9 +238,12 @@ export default function World3D({
     else if (hit.kind === 'deck') {
       if (onPick) onPick(0);
       else if (!deckOff) onDeck();
-    } else if (tv.kind !== 'off' && !onPick) onTv();
+    } else if (tv.kind !== 'off' && !onPick) {
+      setBig(false); // le lecteur s'ouvre dans la page
+      onTv();
+    }
   };
-  const gestures = useGestures(world, big, tap);
+  const gestures = useGestures(world, big || !!onPick, tap);
   useWheel(canvas, world, big);
 
   // plein écran : Échap et le défilement de la page
@@ -265,7 +274,11 @@ export default function World3D({
     '-': () => world.current?.zoom(1.25),
   };
   return (
-    <div ref={box} className={'st-room w3' + (on ? ' on' : '') + (big ? ' big' : '')} data-room={theme}>
+    <div
+      ref={box}
+      className={'st-room w3' + (on ? ' on' : '') + (onPick ? ' free' : '') + (big ? ' big' : '')}
+      data-room={theme}
+    >
       <canvas
         ref={canvas}
         className="w3-c"
@@ -299,6 +312,11 @@ export default function World3D({
           </>
         )}
       </div>
+      {big && note ? (
+        <p className="w3-note" role="status">
+          {note}
+        </p>
+      ) : null}
       <div className="w3-bar" role="group" aria-label="Vue">
         <button type="button" onClick={() => world.current?.zoom(0.75)} aria-label="Zoomer">
           <Icon n="pl" size={18} />

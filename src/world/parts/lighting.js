@@ -6,10 +6,10 @@ import { openCone, sphere } from '../lib.js';
 
 /* ce que chaque ambiance demande : force du ciel, de la lampe, du contre-jour */
 const LEVELS = {
-  charbon: [2.5, 1.25, 1.1],
+  charbon: [1.7, 1.55, 0.7],
   neon: [2.9, 1.1, 1.2],
-  warm: [2, 0.78, 0.55],
-  beton: [2.1, 0.8, 0.6],
+  warm: [1.9, 0.68, 0.5],
+  beton: [2, 0.72, 0.55],
 };
 
 /** at = [x, z] de la suspension, y = sa hauteur. */
@@ -64,10 +64,12 @@ export function lighting(ctx, { at: [x, z], y = 1.72 }) {
       k = 1 + s.on * 0.16;
     sky.intensity = level[0];
     back.intensity = level[2];
-    lamp.color.set(p.light).lerp(white, 0.35);
+    lamp.color.set(p.light).lerp(white, 0.12);
     halo.color.set(p.light);
     lamp.intensity = 9 * level[1] * k;
-    halo.intensity = 3.2 * p.glow * level[1] * k;
+    halo.intensity = 6.5 * p.glow * level[1] * k;
+    shade.material.emissive.set(p.light); // l'abat-jour laisse passer la lumière
+    shade.material.emissiveIntensity = 0.3;
     wash.intensity = neon;
     if (p['neon-2']) wash.color.set(p['neon-2']);
   };

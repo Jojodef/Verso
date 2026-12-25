@@ -116,13 +116,13 @@
   --rm-cap-r: #8a7657;
   --rm-floor: #986a45;
   --rm-floor-line: #3a24134d;
-  --rm-rug: #93423a;
+  --rm-rug: #7f4034;
   --rm-rug-line: #e7b48ea6;
   --rm-wood-top: #c08c58;
   --rm-wood-front: #a26a3c;
   --rm-wood-side: #7d4e2a;
   --rm-leg: #6b4022;
-  --rm-pouf: #86362f;
+  --rm-pouf: #743429;
   --rm-pouf-side: #662621;
   --rm-grain: #4a2a1057;
   --rm-deck-top: #efe5cf;
@@ -1228,7 +1228,7 @@ button.st-rec:hover .st-in {
     padding: 0.75rem 0.5rem 1rem 0.2rem;
   }
 }
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-height: 480px) and (orientation: landscape) {
   body.ste {
     overflow: hidden;
   }
@@ -1242,7 +1242,7 @@ button.st-rec:hover .st-in {
     z-index: 80;
     height: 42svh;
     margin: 0;
-    padding-top: env(safe-area-inset-top, 0px);
+    padding: env(safe-area-inset-top, 0px) 0 var(--r-card);
     background: var(--paper);
   }
   body.ste .st-view .st-room {
@@ -1253,14 +1253,21 @@ button.st-rec:hover .st-in {
     border-radius: 0;
   }
   /* la pièce est petite : les doigts suffisent pour zoomer, on ne garde que le retour à la vue de départ */
+  /* la pièce dessinée garde ses proportions : ses boutons sont en pourcentages */
+  body.ste .st-view .st-room:not(.w3) {
+    width: auto;
+    aspect-ratio: 452 / 520;
+  }
   .st.editing .w3-bar {
-    bottom: calc(var(--r-card) + 0.5rem);
+    bottom: 0.5rem;
   }
   .st.editing .w3-bar button:not(:last-child) {
     display: none;
   }
-  .se {
+  .st.editing .se {
     position: fixed;
+    height: auto;
+    min-height: 0;
     inset: 42svh 0 0;
     z-index: 81;
     padding: 0.7rem max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
@@ -1286,13 +1293,14 @@ button.st-rec:hover .st-in {
   }
 }
 /* téléphone couché : la pièce à gauche, le réglage à droite */
-@media (max-width: 899px) and (max-height: 480px) {
+@media (max-height: 480px) and (orientation: landscape) {
   body.ste .st.editing > .st-view,
   .st.editing:has(.se.typing) > .st-view {
     inset: 0 50% 0 0;
     height: 100% !important;
+    padding-bottom: 0;
   }
-  .se,
+  .st.editing .se,
   .st.editing .se.typing {
     inset: 0 0 0 50%;
     margin-top: 0;
@@ -1336,6 +1344,30 @@ button.st-rec:hover .st-in {
   border-radius: 50%;
   background: color-mix(in srgb, var(--pn) 82%, transparent);
   color: var(--tx);
+}
+@media (max-width: 639px) {
+  /* de part et d'autre de la pointe de la pièce ; entre les deux, le doigt reste sur elle */
+  .w3-bar {
+    left: 0.6rem;
+    pointer-events: none;
+  }
+  .w3-bar button {
+    pointer-events: auto;
+  }
+  .w3-bar button:nth-child(2) {
+    margin-right: auto;
+  }
+  .st.editing .w3-bar {
+    left: auto;
+  }
+}
+@media (max-width: 359px) {
+  .se-h h2 {
+    font-size: 1rem;
+  }
+  .se-h .btn {
+    padding-inline: 0.65rem;
+  }
 }
 .w3-keys button {
   position: absolute;
@@ -1383,6 +1415,16 @@ body.w3-big #app {
   border: 0;
   border-radius: 0;
 }
+.w3-note {
+  position: absolute;
+  left: 1rem;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--pn) 88%, transparent);
+  font-size: 0.8rem;
+}
+.free .w3-c,
 .big .w3-c {
   touch-action: none;
 }

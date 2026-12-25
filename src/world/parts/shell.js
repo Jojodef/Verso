@@ -145,7 +145,7 @@ export function shell(ctx) {
     g.position.set(nx < 0 || nz < 0 ? W : 0, 0, nx > 0 || nz < 0 ? D : 0);
     ctx.add(g);
     // le pied du mur reste quand le mur se couche : on garde le dessin de la pièce
-    const foot = box(len + 2 * T, 0.045, T, mat('wall-top'), [len / 2, 0, -T / 2], 0);
+    const foot = box(len + 2 * T, 0.045, T, mat('cap-l'), [len / 2, 0, -T / 2], 0);
     const base = group(foot);
     base.rotation.copy(g.rotation);
     base.position.copy(g.position);

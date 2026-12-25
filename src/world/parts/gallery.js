@@ -31,7 +31,10 @@ export function gallery(ctx, { wall, from, rows, cols, size = 0.47 }) {
     set.add(
       box(x1 - x0, 0.045, 0.15, mat('wood-front'), [mid, h - 0.045, 0.075], 0.01),
       box(x1 - x0, 0.028, 0.012, mat('wood-top'), [mid, h - 0.006, 0.148], 0.004), // le rebord qui retient les disques
-      ...[x0 + 0.14, x1 - 0.14].map(x => box(0.022, 0.1, 0.1, mat('metal'), [x, h - 0.145, 0.05], 0.004))
+      // les équerres, entre les pochettes du dessous : rien ne passe devant une image
+      ...cols
+        .slice(1)
+        .map((x, i) => box(0.02, 0.06, 0.1, mat('wood-side'), [(x + cols[i]) / 2, h - 0.105, 0.05], 0.004))
     );
     const t = box(x1 - x0 - 0.04, 0.009, 0.009, glow('neon-1'), [mid, h - 0.058, 0.13], 0, {
       cast: false,

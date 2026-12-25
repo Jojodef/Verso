@@ -85,6 +85,8 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     shown = true,
     dead = false,
     fit = 8;
+  // vue de plus haut, la pièce s'étale : on recule un peu pour qu'elle tienne
+  const distance = () => fit * orbit.zoom * (1 + 0.12 * Math.max(0, orbit.pitch - here.place.view.pitch));
   const wake = () => {
     dirty = true;
     if (!raf && shown && !dead) {
@@ -226,7 +228,7 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     }
     if (last && more) watchSpeed(now - last);
     last = now;
-    aim(fit * orbit.zoom, orbit);
+    aim(distance(), orbit);
     renderer.render(scene, camera);
     dirty = false;
     if (more || slow) {
@@ -255,7 +257,7 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
   /** Le point du lieu sous le doigt : on zoome vers lui. */
   const pointAt = (x, y) => {
     cast(x, y);
-    const p = ray.ray.at(fit * orbit.zoom, new Vector3()).sub(centre),
+    const p = ray.ray.at(distance(), new Vector3()).sub(centre),
       r = here.place.size[0] / 2;
     return { x: Math.max(-r, Math.min(r, p.x)), y: Math.max(-1, Math.min(1, p.y)), z: Math.max(-r, Math.min(r, p.z)) };
   };
@@ -299,7 +301,7 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
       return ok;
     },
     pan(dx, dy) {
-      const h = 2 * fit * orbit.zoom * Math.tan((FOV * Math.PI) / 360);
+      const h = 2 * distance() * Math.tan((FOV * Math.PI) / 360);
       right.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(-dx * h * camera.aspect);
       up.setFromMatrixColumn(camera.matrixWorld, 1).multiplyScalar(dy * h);
       pan(orbit, right.add(up), here.place.size[0] / 2);
@@ -370,7 +372,10 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
       kit.dispose();
       for (const g of baked) g.dispose();
       renderer.dispose();
-      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss(); // rend la place tout de suite
+      // rend la mémoire tout de suite, sauf si le même canvas est repris (React le remonte en développement)
+      setTimeout(() => {
+        if (!canvas.isConnected && !renderer.getContext().isContextLost()) renderer.forceContextLoss();
+      });
     },
   };
 }

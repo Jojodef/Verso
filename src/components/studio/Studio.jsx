@@ -35,7 +35,7 @@ const EMPTY = {
 /** head : le titre de la page et le choix de ce que la pièce montre (au-dessus d'elle, ou à côté sur grand écran). */
 export default function Studio({ head }) {
   const { st, dispatch } = useApp();
-  const { p, toggle, release } = usePlayer();
+  const { p, toggle, release, hush } = usePlayer();
   const { source, slots } = slotsOf(st),
     draft = st.studioEdit; // « Modifier » est ouvert : la pièce montre le brouillon
 
@@ -50,6 +50,12 @@ export default function Studio({ head }) {
 
   // l'extrait se coupe quand le disque change, quand la pièce montre autre chose et quand on quitte le Disquaire
   useEffect(() => (track ? () => release(track, 'dq') : undefined), [track, st.dq, release]);
+
+  // pendant « Modifier », la platine ne sert qu'à choisir une place : l'extrait se tait
+  const editing = !!draft;
+  useEffect(() => {
+    if (editing) hush();
+  }, [editing, hush]);
 
   // au clavier : la pochette d'où l'on venait a pu disparaître (posée sur une platine libre), on reprend à la platine
   const section = useRef(null),
@@ -131,6 +137,7 @@ export default function Studio({ head }) {
           picked={draft?.at ?? null}
           onPick={draft ? i => dispatch({ type: 'roomd', patch: { at: i === draft.at ? null : i } }) : undefined}
           paused={modalOpen(st)}
+          note={status}
         />
       </div>
       {draft ? <StudioEditor /> : null}

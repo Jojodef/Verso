@@ -581,7 +581,7 @@ export default function StudioRoom({
 }) {
   const deck = slots[0];
   const tilt = useTilt();
-  const [pop, popOut] = usePop(onCover, inspecting, slots.join()),
+  const [pop, popOut] = usePop(onCover, inspecting, slots.join() + !!onPick),
     open = onPick || popOut,
     fill = onPick || onFill;
   return (

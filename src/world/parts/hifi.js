@@ -42,7 +42,7 @@ const grooves = (x, w, h, p) => {
 
 /* le métal du disque de palier : les mêmes teintes que certification.css */
 const TIERS = {
-  none: [['#1b1b1a', '#3a3a37', '#111110', '#2c2c2a'], '#5a4a3c'],
+  none: [['#1b1b1a', '#3a3a37', '#111110', '#2c2c2a'], '#3a332c'],
   or: [['#a97a22', '#f0d27a', '#9a6e1e', '#e8c765'], '#7a5516'],
   platine: [['#8d9399', '#e6e9ec', '#7e848a', '#d5d9dd'], '#6a7076'],
   diamant: [['#dff4ff', '#a9d8f0', '#f4fbff', '#b9c8ff'], '#7fa6bd'],
@@ -310,6 +310,8 @@ function trophy(ctx, w, x, y) {
     if (st.tier === tier) return;
     tier = st.tier;
     medal(tier)(c.getContext('2d'), 256);
+    m.metalness = tier === 'none' ? 0 : 0.35; // le vinyle noir ne doit pas passer pour du bronze
+    m.roughness = tier === 'none' ? 0.55 : 0.34;
     map.needsUpdate = true;
   });
 }

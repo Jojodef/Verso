@@ -158,6 +158,11 @@ export default function StudioEditor() {
           enterKeyHint="search"
           value={q}
           onChange={e => setQ(e.target.value)}
+          onKeyDown={e => {
+            if (e.key !== 'Escape' || !q) return;
+            e.stopPropagation(); // Échap vide la recherche, sans fermer le réglage
+            setQ('');
+          }}
           {...field}
         />
         {full && at === null ? (

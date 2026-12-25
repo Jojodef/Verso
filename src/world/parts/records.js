@@ -28,14 +28,14 @@ export function record(ctx, i, { wall, at: [x, y], size, lean = 0.1, d = 0.05 })
     {
       map: draw('libre', 256, 256, (c, w) => {
         c.strokeStyle = c.fillStyle = '#fff';
-        c.lineWidth = 6;
+        c.lineWidth = 9;
         c.setLineDash([18, 14]);
         c.strokeRect(8, 8, w - 16, w - 16);
         c.fillRect(w / 2 - 22, w / 2 - 3, 44, 6);
         c.fillRect(w / 2 - 3, w / 2 - 22, 6, 44);
       }),
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.9,
       depthWrite: false,
     },
     'libre'

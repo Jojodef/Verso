@@ -112,7 +112,6 @@ function useGlobalKeys(st, dispatch) {
         if (st.cc) dispatch({ type: 'ccx' });
         else if (st.vi) dispatch({ type: 'vix' });
         else if (st.rm) dispatch({ type: 'rvx' });
-        else if (st.studioEdit) dispatch({ type: 'roomx' });
         else if (st.au) dispatch({ type: 'aux' });
         else if (st.af) dispatch({ type: 'afx' });
         else if (st.pf) dispatch({ type: 'pfx' });
@@ -120,6 +119,7 @@ function useGlobalKeys(st, dispatch) {
         else if (st.ed) dispatch({ type: 'edx' });
         else if (st.nf) dispatch({ type: 'npx' });
         else if (st.k) dispatch({ type: 'closeDr' });
+        else if (st.studioEdit) dispatch({ type: 'roomx', esc: true });
         else if (st.lp) dispatch({ type: 'lpx' });
         return;
       }
