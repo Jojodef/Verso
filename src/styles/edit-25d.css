@@ -7,7 +7,7 @@
   container-type: inline-size;
   aspect-ratio: 9/16;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--r-card);
   background: #181918;
   text-align: left;
 }
@@ -55,7 +55,7 @@
   width: 2.1rem;
   height: 1.2rem;
   border: 1px solid var(--ctl-soft);
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: var(--pn);
   cursor: inherit;
   transition: background-color 0.15s;
@@ -141,7 +141,7 @@
   overflow: hidden;
   scroll-snap-align: start;
   border: 2px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--r-ctl);
   background: var(--paper);
   text-align: left;
 }
@@ -189,7 +189,7 @@
   min-height: 1.9rem;
   padding: 0 0.55rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r-pill);
   white-space: nowrap;
 }
 .opt button:hover {
@@ -239,7 +239,7 @@
   min-height: 2rem;
   padding: 0.15rem 0.7rem;
   border: 1px solid var(--line);
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   overflow-wrap: anywhere;
 }
 .words div button:hover {
@@ -361,7 +361,7 @@
   width: 2.7rem;
   height: 1.7rem;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--r-ctl);
   background: var(--paper);
   text-align: center;
 }

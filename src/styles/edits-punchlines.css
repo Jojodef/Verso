@@ -15,7 +15,7 @@
   position: relative;
   display: block;
   aspect-ratio: 9/16;
-  border-radius: 12px;
+  border-radius: var(--r-card);
   overflow: hidden;
   background: #111;
   color: #fff;
@@ -78,7 +78,7 @@
   z-index: 3;
   top: 0.55rem;
   padding: 0.1rem 0.45rem;
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: #000a;
   font: 700 0.64rem/1.5 var(--fu);
   letter-spacing: 0.05em;
@@ -221,7 +221,7 @@
   flex: none;
   width: min(100%, calc(min(84vh, 48rem) * 0.5625));
   aspect-ratio: 9/16;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   overflow: hidden;
   background: #000;
   container-type: inline-size;
@@ -272,7 +272,7 @@
   top: 4cqw;
   left: 4.5cqw;
   padding: 0.1rem 0.55rem;
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: #000a;
   font: 700 0.7rem/1.5 var(--fu);
   letter-spacing: 0.05em;
@@ -323,7 +323,7 @@
   bottom: 5cqw;
   height: 1.2cqw;
   min-height: 3px;
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: #ffffff40;
   overflow: hidden;
 }
@@ -421,7 +421,7 @@
     left: 0;
     width: auto;
     max-height: 88vh;
-    border-radius: 14px 14px 0 0;
+    border-radius: var(--r-card) var(--r-card) 0 0;
     padding: 1.25rem max(1.25rem, env(safe-area-inset-right, 0px)) calc(1.25rem + env(safe-area-inset-bottom, 0px))
       max(1.25rem, env(safe-area-inset-left, 0px));
     transform: translateY(105%);

@@ -36,6 +36,11 @@
   --ot: var(--amber-text);
   --on: #181918;
   --lab: #c47a44; /* étiquette des vinyles */
+  /* arrondis : quatre rayons, et 50 % pour les vinyles, avatars et boutons ronds */
+  --r-cover: 3px; /* pochettes et étiquettes de disquaire */
+  --r-ctl: 8px; /* champs, vignettes, blocs dans une carte */
+  --r-card: 14px; /* cartes, panneaux, fenêtres */
+  --r-pill: 99px; /* boutons, pastilles, filtres */
   /* feutres : ambre, bleu ardoise, vert sauge, en transparence sur le charbon (fond, soulignement, survol) */
   --b1: #c47a4440;
   --u1: #c47a44;
@@ -120,13 +125,13 @@ button {
 }
 .pn {
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: var(--r-card);
 }
 .srch {
   width: 100%;
   padding: 0.62rem 0.9rem 0.62rem 2.4rem;
   font-size: 0.95rem;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   outline: none;
   border: 1.5px solid var(--line);
   color: var(--tx);
@@ -185,7 +190,7 @@ button {
   align-items: center;
   gap: 0.5rem;
   padding: 0.7rem 1.2rem;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-weight: 700;
   transition: transform 0.15s;
   border: 1px solid color-mix(in srgb, var(--accent-amber) 70%, #fff 18%);
@@ -212,7 +217,7 @@ button {
   gap: 0.5rem;
   padding: 0.55rem 0.95rem;
   border: 1.5px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r-pill);
   font-weight: 600;
   background: var(--pn);
   transition: border-color 0.15s;
@@ -233,7 +238,7 @@ button {
   align-items: center;
   gap: 0.3rem;
   padding: 0.3rem 0.8rem;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   border: 1.5px solid var(--line);
   background: var(--pn);
   font-size: 0.85rem;
@@ -258,7 +263,7 @@ button {
   display: inline-block;
   margin-bottom: 1rem;
   padding: 0.15rem 0.7rem;
-  border-radius: 3px;
+  border-radius: var(--r-cover);
   text-transform: uppercase;
   border: 1px solid var(--accent-brick);
   color: var(--brick-text);
@@ -278,7 +283,7 @@ button {
   right: 0.5rem;
   transform: none;
   padding: 0.1rem 0.55rem;
-  border-radius: 3px;
+  border-radius: var(--r-cover);
   background: var(--accent-brick);
   color: #fff9f0;
   font: 700 0.66rem/1.5 var(--f-inter);

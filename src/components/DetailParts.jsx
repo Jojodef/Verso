@@ -49,8 +49,8 @@ export function CertTag({ c }) {
  * À zéro, une invitation remplace le chiffre : `invite` = [texte du bouton, action], `first` pour le nombre de notes. */
 export function DetailStats({ v, n, first, items }) {
   const fr = x => Number(x).toLocaleString('fr-FR');
-  // une pastille de couleur par carte (teintes des feutres du site)
-  const TONES = ['sk', 'mi', 'pe', 'sk'];
+  // une pastille par carte, aux couleurs de la charte : ivoire, brique, ambre clair
+  const TONES = ['iv', 'br', 'am'];
   return (
     <dl className="dstats" style={{ '--n': items.length + 1 }}>
       <div className="dst main t-or">
