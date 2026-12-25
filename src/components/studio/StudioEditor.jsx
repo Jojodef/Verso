@@ -31,8 +31,9 @@ export default function StudioEditor() {
   const { st, dispatch } = useApp();
   const { theme, slots: mine, at } = st.studioEdit;
   const [q, setQ] = useState(''),
-    [share, setShare] = useState(st.so.share);
-  const online = !!st.user && !!st.so.rel;
+    [choice, setChoice] = useState(null); // la case, seulement si on y a touché
+  const online = !!st.user && !!st.so.rel && st.so.share !== null,
+    share = choice ?? st.so.share;
   // la pièce se rapetisse pendant la saisie (clavier ouvert). Elle ne regrandit qu'un peu après : sinon le bouton qu'on
   // touche en quittant le champ se déplacerait sous le doigt, et le clic serait perdu
   const [typing, setTyping] = useState(false),
@@ -104,6 +105,18 @@ export default function StudioEditor() {
             </button>
           ))}
         </div>
+
+        {online ? (
+          <label className="se-share">
+            <input type="checkbox" checked={share} onChange={e => setChoice(e.target.checked)} />
+            <span>
+              Mes amis peuvent visiter mon studio
+              <span className="mut block text-xs">
+                Ils voient l’ambiance et les disques, jamais tes favoris ni ta liste.
+              </span>
+            </span>
+          </label>
+        ) : null}
 
         <h3 className="se-t">
           Places{' '}
@@ -203,17 +216,6 @@ export default function StudioEditor() {
           })}
         </ul>
         {needle && !found.length ? <p className="mut mt-2 text-sm">Aucun disque à ce nom.</p> : null}
-        {online ? (
-          <label className="se-share">
-            <input type="checkbox" checked={share} onChange={e => setShare(e.target.checked)} />
-            <span>
-              Mes amis peuvent visiter mon studio
-              <span className="mut block text-xs">
-                Ils voient l’ambiance et les disques, jamais tes favoris ni ta liste.
-              </span>
-            </span>
-          </label>
-        ) : null}
         {mine ? (
           <button type="button" className="lnk mt-3 text-sm" onClick={() => set({ slots: null, at: null })}>
             Revenir à la sélection de départ (les classiques)

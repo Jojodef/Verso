@@ -236,8 +236,8 @@ export default function Friends() {
   const { refresh } = useSocial();
   // une demande a pu arriver depuis : on relit en ouvrant la page
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    if (st.so.rel || st.so.err) refresh(); // sinon la connexion est déjà en train de les lire
+  }, [refresh]); // eslint-disable-line react-hooks/exhaustive-deps
   const n = receivedOf(st).length;
   const go = am => dispatch({ type: 'set', patch: { am } });
   const gate = Gate({ st, dispatch, refresh });

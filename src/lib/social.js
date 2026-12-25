@@ -2,7 +2,7 @@
    Les droits sont dans supabase-schema.sql (« VOLET SOCIAL »). Chaque lecture lance une erreur si elle échoue ; chaque
    écriture attend la réponse et lance une erreur dont `message` se montre tel quel. */
 import { anciensDe } from '../data/fusions.js';
-import { likePattern, toFeed, toMember, toRelation, toReview } from '../store/social.js';
+import { likePattern, sansDoublon, toMember, toRelation, toReview } from '../store/social.js';
 import { cleanStudio } from '../store/studio.js';
 import { supabase } from './supabase.js';
 
@@ -28,9 +28,9 @@ async function run(query, messages = {}) {
 
 /* ── amis ── */
 
-/** Mes relations et mes blocages : { rel, bl }. */
+/** Mes relations, mes blocages et ce que j'ai signalé (identifiants d'avis et de commentaires) : { rel, bl, sig }. */
 export async function fetchRelations(uid) {
-  const [rel, bl] = await Promise.all([
+  const [rel, bl, sig] = await Promise.all([
     run(
       supabase
         .from('friendships')
@@ -41,19 +41,33 @@ export async function fetchRelations(uid) {
         .limit(1000)
     ),
     run(supabase.from('blocks').select('p:profiles!blocks_blocked_fkey(id, username, xp)').limit(1000)),
+    run(
+      supabase
+        .from('social_reports')
+        .select('rating_id, comment_id')
+        .order('created_at', { ascending: false })
+        .limit(1000)
+    ),
   ]);
-  return { rel: rel.map(x => toRelation(x, uid)).filter(Boolean), bl: bl.map(x => toMember(x.p)).filter(Boolean) };
+  return {
+    rel: rel.map(x => toRelation(x, uid)).filter(Boolean),
+    bl: bl.map(x => toMember(x.p)).filter(Boolean),
+    sig: sig.map(x => x.rating_id || x.comment_id),
+  };
 }
 
 /** Membres dont le pseudo contient `q` (12 au plus, ceux qui commencent pareil d'abord). */
 export async function searchMembers(q, uid) {
   const p = likePattern(q);
   if (!p) return [];
-  const rows = await run(
-    supabase.from('profiles').select('id, username, xp').ilike('username', p).neq('id', uid).order('username').limit(40)
-  );
-  const start = p.slice(1, -1).replaceAll('\\', '');
-  return rows
+  const start = p.slice(1, -1).replaceAll('\\', ''),
+    from = () => supabase.from('profiles').select('id, username, xp').neq('id', uid);
+  // le pseudo exact à part : il pourrait manquer aux 40 premiers
+  const [exact, rows] = await Promise.all([
+    run(from().eq('username', start)),
+    run(from().ilike('username', p).neq('username', start).order('username').limit(40)),
+  ]);
+  return [...exact, ...rows]
     .map(toMember)
     .filter(Boolean)
     .sort((a, b) => b.u.startsWith(start) - a.u.startsWith(start) || a.u.length - b.u.length)
@@ -93,8 +107,9 @@ async function ownFires(uid, ids) {
   return Object.fromEntries(rows.map(x => [x.rating_id, true]));
 }
 
-/** Notes et avis de tous sur un album ou un son (`k` = 'a:…' ou 's:…') : { reviews: avis écrits, notes: [notes sur 5] }. */
-export async function fetchReviews(k, uid) {
+/** Notes et avis de tous sur un album ou un son (`k` = 'a:…' ou 's:…') : { reviews: avis écrits, notes: [notes sur 5],
+ *  seulement si `all` }. */
+export async function fetchReviews(k, uid, all) {
   const type = k[0] === 'a' ? 'album' : 'single',
     ids = [k.slice(2), ...anciensDe(k.slice(2))]; // un disque fusionné garde ses anciens avis
   const [rows, notes] = await Promise.all([
@@ -108,23 +123,26 @@ export async function fetchReviews(k, uid) {
         .order('reviewed_at', { ascending: false })
         .limit(50)
     ),
-    run(
-      supabase
-        .from('ratings')
-        .select('user_id, score')
-        .eq('item_type', type)
-        .in('item_id', ids)
-        .not('score', 'is', null)
-        .limit(1000)
-    ),
+    all &&
+      run(
+        supabase
+          .from('ratings')
+          .select('user_id, item_type, item_id, score')
+          .eq('item_type', type)
+          .in('item_id', ids)
+          .not('score', 'is', null)
+          .limit(1000)
+      ),
   ]);
   const own = await ownFires(
     uid,
     rows.map(x => x.id)
   );
   return {
-    reviews: rows.map(x => toReview(x, own)).filter(Boolean),
-    notes: notes.map(x => ({ uid: x.user_id, v: Number(x.score) })),
+    reviews: sansDoublon(rows)
+      .map(x => toReview(x, own))
+      .filter(Boolean),
+    notes: sansDoublon(notes || []).map(x => ({ uid: x.user_id, v: Number(x.score) })),
   };
 }
 
@@ -136,7 +154,12 @@ export async function fetchMember(pseudo, uid) {
   if (!who) return null;
   const [rows, studio] = await Promise.all([
     run(
-      supabase.from('ratings').select(RATING).eq('user_id', who.id).order('created_at', { ascending: false }).limit(500)
+      supabase
+        .from('ratings')
+        .select(RATING)
+        .eq('user_id', who.id)
+        .order('created_at', { ascending: false })
+        .limit(1000)
     ),
     uid ? fetchStudio(who.id) : null,
   ]);
@@ -150,7 +173,9 @@ export async function fetchMember(pseudo, uid) {
   return {
     who,
     studio,
-    reviews: rows.map(x => toReview({ ...x, user_id: who.id, profiles: p }, own)).filter(Boolean),
+    reviews: sansDoublon(rows)
+      .map(x => toReview({ ...x, user_id: who.id, profiles: p }, own))
+      .filter(Boolean),
   };
 }
 
@@ -206,7 +231,8 @@ export async function saveStudioOnline(uid, studio, share) {
   try {
     // pas d'upsert : il réécrirait user_id, que la base n'autorise pas à modifier
     const rows = await run(supabase.from('studios').update(values).eq('user_id', uid).select('user_id'));
-    if (!rows.length && share) await run(supabase.from('studios').insert({ user_id: uid, ...values }));
+    // un refus s'enregistre aussi : sinon il serait oublié à la visite suivante
+    if (!rows.length) await run(supabase.from('studios').insert({ user_id: uid, ...values }));
     return null;
   } catch (e) {
     return e.message;
@@ -214,8 +240,9 @@ export async function saveStudioOnline(uid, studio, share) {
 }
 
 export const FEED_PAGE = 40;
-/** L'activité de mes amis : { items, next: date à passer dans `before` pour la suite, ou null }. */
-export async function fetchFeed(uid, before) {
+/** L'activité de mes amis : { rows, own } pour toFeed, et `next` : date à passer dans `before` pour la suite, ou null. La
+ *  suite reprend à cette date comprise (des disques posés ensemble ont la même) : écarte les lignes déjà lues. */
+export async function fetchFeed(uid, before, n = FEED_PAGE) {
   let q = supabase
     .from('activities')
     .select(
@@ -224,9 +251,9 @@ export async function fetchFeed(uid, before) {
     .neq('user_id', uid)
     .order('created_at', { ascending: false })
     .order('id', { ascending: false })
-    .limit(FEED_PAGE);
-  if (before) q = q.lt('created_at', before);
+    .limit(n);
+  if (before) q = q.lte('created_at', before);
   const rows = await run(q);
   const own = await ownFires(uid, rows.map(x => x.ratings?.id).filter(Boolean));
-  return { items: toFeed(rows, own), next: rows.length === FEED_PAGE ? rows.at(-1).created_at : null };
+  return { rows, own, next: rows.length === n ? rows.at(-1).created_at : null };
 }

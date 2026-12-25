@@ -6,7 +6,7 @@ import { addComment, fetchComments, removeComment, report, setFire } from '../..
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import { nm } from '../../store/selectors.js';
-import { MAX_COMMENT, ago, isBlocked } from '../../store/social.js';
+import { MAX_COMMENT, ago, isHidden } from '../../store/social.js';
 import { useSocial } from '../../store/useSocial.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -14,12 +14,13 @@ import { Avatar, Cover } from '../ui/Media.jsx';
 import { Vin } from '../ui/Vinyl.jsx';
 import { Confirm, MemberLink } from './parts.jsx';
 
-function Comments({ review, onCount }) {
+const SIGNALE = 'Signalé, merci : tu ne le verras plus';
+
+function Comments({ review, onCount, text, setText }) {
   const { st, dispatch } = useApp();
   const { uid, act, busy } = useSocial();
   const [list, setList] = useState(null),
-    [err, setErr] = useState(''),
-    [text, setText] = useState('');
+    [err, setErr] = useState('');
   const field = useId();
   useEffect(() => {
     let here = true;
@@ -49,7 +50,7 @@ function Comments({ review, onCount }) {
       setText('');
     }
   };
-  const shown = (list || []).filter(c => !isBlocked(st, c.who.id));
+  const shown = (list || []).filter(c => !isHidden(st, c.who.id, c.id));
   return (
     <div className="so-com">
       {err ? (
@@ -89,8 +90,8 @@ function Comments({ review, onCount }) {
                         ask="Signaler ce commentaire ?"
                         disabled={busy}
                         onDo={async () => {
-                          if (await act(id => report(id, { comment_id: c.id }), { done: 'Signalé, merci' }))
-                            setList(list.filter(x => x.id !== c.id));
+                          if (await act(id => report(id, { comment_id: c.id }), { done: SIGNALE }))
+                            dispatch({ type: 'so', uid, patch: { sig: [...st.so.sig, c.id] } });
                         }}
                       >
                         Signaler
@@ -133,23 +134,18 @@ function Comments({ review, onCount }) {
 }
 
 export default function ReviewCard({ review: r, subject = false, flat = false }) {
+  const { st, dispatch } = useApp();
   const { act, uid, busy } = useSocial();
   const nav = useNav();
   const [on, setOn] = useState(r.on),
     [n, setN] = useState(r.n),
     [open, setOpen] = useState(false),
-    [gone, setGone] = useState(false);
+    [draft, setDraft] = useState(''); // le commentaire commencé, gardé si on referme
   const mine = r.uid === uid,
     son = r.k[0] === 's',
     id = r.k.slice(2),
     fires = r.fire + (on ? 1 : 0);
-  if (gone)
-    return (
-      <li className="rvw">
-        <span />
-        <p className="mut text-sm">Avis signalé : tu ne le verras plus ici.</p>
-      </li>
-    );
+  if (isHidden(st, r.uid, r.id)) return null;
   const goTo = () => nav(son ? { v: 'tr', s: id } : { v: 'al', al: id });
   return (
     <li className={flat ? 'so-card' : 'rvw'}>
@@ -204,14 +200,15 @@ export default function ReviewCard({ review: r, subject = false, flat = false })
               ask="Signaler cet avis ?"
               disabled={busy}
               onDo={async () => {
-                if (await act(me => report(me, { rating_id: r.id }), { done: 'Signalé, merci' })) setGone(true);
+                if (await act(me => report(me, { rating_id: r.id }), { done: SIGNALE }))
+                  dispatch({ type: 'so', uid, patch: { sig: [...st.so.sig, r.id] } });
               }}
             >
               Signaler
             </Confirm>
           ) : null}
         </div>
-        {open ? <Comments review={r} onCount={setN} /> : null}
+        {open ? <Comments review={r} onCount={setN} text={draft} setText={setDraft} /> : null}
       </div>
     </li>
   );

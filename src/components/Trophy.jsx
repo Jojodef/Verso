@@ -65,6 +65,7 @@ export default function Trophy({ tier, name, className = '' }) {
   const move = e => {
     const d = m.drag;
     if (!d || d.id !== e.pointerId) return;
+    if (e.pointerType === 'mouse' && !e.buttons) return up({ type: 'perdu', pointerId: d.id }); // relâchée hors du disque
     const dx = e.clientX - d.x,
       dy = e.clientY - d.y,
       dt = Math.max(e.timeStamp - d.t, 1) / 1000;
@@ -84,7 +85,7 @@ export default function Trophy({ tier, name, className = '' }) {
     const d = m.drag;
     if (!d || d.id !== e.pointerId) return;
     m.drag = null;
-    if (!d.moved) return; // un simple appui : voir onClick
+    if (!d.moved) return run(); // un simple appui (voir onClick), ou un défilement : il finit de se poser
     if (e.type !== 'pointerup' || e.timeStamp - d.t > 80) m.vy = 0;
     m.vy = Math.max(-1400, Math.min(1400, m.vy));
     m.to = landing(m.ry, m.vy);

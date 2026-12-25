@@ -1,10 +1,10 @@
 /* Le fil : ce que font mes amis (notes, avis, disques posés dans leur Disquaire, paliers). `max` : un aperçu court. */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchFeed } from '../../lib/social.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import { nm } from '../../store/selectors.js';
-import { ago, friendsOf } from '../../store/social.js';
+import { ago, friendsOf, toFeed } from '../../store/social.js';
 import { albumOf } from '../../store/studio.js';
 import { Avatar, Cover, Empty } from '../ui/Media.jsx';
 import ReviewCard from './ReviewCard.jsx';
@@ -72,15 +72,24 @@ export default function Feed({ max, none }) {
     [more, setMore] = useState(false);
   const read = useCallback(
     before =>
-      fetchFeed(uid, before).then(
+      fetchFeed(uid, before, max ? max * 5 : undefined).then(
         x => {
           setErr('');
-          setD(o => ({ items: before && o ? [...o.items, ...x.items] : x.items, next: x.next }));
+          setD(o => {
+            if (!before || !o) return x;
+            const seen = new Set(o.rows.map(r => r.id));
+            return {
+              rows: [...o.rows, ...x.rows.filter(r => !seen.has(r.id))],
+              own: { ...o.own, ...x.own },
+              next: x.next,
+            };
+          });
         },
         e => setErr(e.message)
       ),
-    [uid]
+    [uid, max]
   );
+  const items = useMemo(() => (d ? toFeed(d.rows, d.own) : []), [d]);
   useEffect(() => {
     if (uid && friends) read();
   }, [uid, friends, read]);
@@ -104,7 +113,7 @@ export default function Feed({ max, none }) {
         Lecture du fil…
       </p>
     );
-  if (!d.items.length)
+  if (!items.length)
     return max ? (
       <p className="mut text-sm">Tes amis n’ont encore rien noté.</p>
     ) : (
@@ -113,10 +122,15 @@ export default function Feed({ max, none }) {
   return (
     <>
       <ul className="so-feed">
-        {(max ? d.items.slice(0, max) : d.items).map(x => (
+        {(max ? items.slice(0, max) : items).map(x => (
           <Item key={x.id} x={x} />
         ))}
       </ul>
+      {err && !max ? (
+        <p className="mt-4 text-center text-sm" role="alert">
+          {err}
+        </p>
+      ) : null}
       {d.next && !max ? (
         <p className="mt-4 text-center">
           <button

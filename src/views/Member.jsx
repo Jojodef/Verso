@@ -77,7 +77,8 @@ function Page({ d }) {
   const { act, busy } = useSocial();
   const { who, reviews, studio } = d;
   const rel = relationWith(st, who.id),
-    friend = rel?.st === 'ami',
+    me = who.id === st.user?.id,
+    friend = me || rel?.st === 'ami',
     blocked = isBlocked(st, who.id),
     tier = tierOf(who.xp);
   const avis = reviews.filter(r => r.text),
@@ -122,6 +123,8 @@ function Page({ d }) {
                 >
                   Débloquer
                 </button>
+              ) : me ? (
+                <span className="so-ami">C’est toi, vu par les autres</span>
               ) : (
                 <FriendButton who={who} />
               )}
@@ -176,7 +179,9 @@ function Page({ d }) {
             ) : studio?.slots ? (
               <Room who={who} studio={studio} />
             ) : (
-              <Empty title="Porte fermée">@{who.u} n’a pas encore partagé son Disquaire.</Empty>
+              <Empty title="Porte fermée">
+                {me ? 'Tu n’as pas partagé ton Disquaire.' : `@${who.u} n’a pas encore partagé son Disquaire.`}
+              </Empty>
             )
           ) : tab === 't' ? (
             top.length ? (
@@ -218,7 +223,7 @@ function Page({ d }) {
           ) : (
             <Empty title={tab === 'v' ? 'Aucun avis' : 'Aucune note'}>@{who.u} n’a encore rien publié ici.</Empty>
           )}
-          {st.user && st.so.rel ? (
+          {st.user && st.so.rel && !me ? (
             <p className="so-acts mt-10 justify-center">
               {friend ? (
                 <Confirm
@@ -252,8 +257,9 @@ export default function Member() {
     // une amitié acceptée ouvre son Disquaire : on relit
     friend = (st.so.rel || []).some(r => r.who.u === mb && r.st === 'ami');
   const [got, setGot] = useState(null);
+  const wait = st.cpt === 'lecture' || (!!uid && !st.so.rel && !st.so.err); // sinon tout serait lu deux fois
   useEffect(() => {
-    if (!supabase || st.cpt === 'lecture') return;
+    if (!supabase || wait) return;
     let here = true;
     fetchMember(mb, uid).then(
       d => here && setGot({ d }),
@@ -263,7 +269,7 @@ export default function Member() {
     return () => {
       here = false;
     };
-  }, [mb, uid, friend, st.cpt]);
+  }, [mb, uid, friend, wait]);
   const back = (
     <button type="button" className="so-act mb-3" onClick={() => nav({ v: 'am', am: 'amis' })}>
       <Icon n="l" size={16} />
@@ -274,7 +280,7 @@ export default function Member() {
   return (
     <>
       {back}
-      {!got || (uid && !st.so.rel && !st.so.err) ? (
+      {!got || wait ? (
         <p className="mut text-sm" role="status">
           Lecture du profil…
         </p>

@@ -9,6 +9,8 @@ import { EDA, keysOf } from './selectors.js';
 import { albumsOf, isRealSong } from './selection.js';
 
 export const STUDIO_KEY = 'verso-studio';
+/** Un studio par compte sur le même appareil : celui d'un membre ne doit pas passer au suivant. */
+const keyFor = uid => (uid ? STUDIO_KEY + ':' + uid : STUDIO_KEY);
 const VERSION = 1;
 export const SLOTS = 10;
 /** Place de l'emplacement i : la platine, puis les étagères de haut en bas, trois disques chacune. */
@@ -57,18 +59,27 @@ export function cleanStudio(x) {
   return { theme, slots };
 }
 
-export function loadStudio() {
+export function loadStudio(uid) {
   try {
-    const d = JSON.parse(localStorage.getItem(STUDIO_KEY));
+    // chaque compte a le sien ; à sa première connexion ici, il part de celui fait sans compte
+    const d = JSON.parse((uid && localStorage.getItem(keyFor(uid))) || localStorage.getItem(STUDIO_KEY));
     return d?.v === VERSION ? cleanStudio(d) : defaultStudio();
   } catch {
     return defaultStudio();
   }
 }
-/** true si l'écriture a réussi. */
-export function saveStudio(studio) {
+/** Le studio de ce compte a-t-il été enregistré ici sans arriver sur le compte ? */
+export function studioWaits(uid) {
   try {
-    localStorage.setItem(STUDIO_KEY, JSON.stringify({ v: VERSION, ...studio }));
+    return JSON.parse(localStorage.getItem(keyFor(uid)))?.wait === true;
+  } catch {
+    return false;
+  }
+}
+/** true si l'écriture a réussi. `wait` : pas encore arrivé sur le compte. */
+export function saveStudio(studio, uid, wait = false) {
+  try {
+    localStorage.setItem(keyFor(uid), JSON.stringify({ v: VERSION, ...studio, wait }));
     return true;
   } catch {
     return false;

@@ -9,6 +9,7 @@ import {
   likePattern,
   receivedOf,
   relationWith,
+  sansDoublon,
   toFeed,
   toRelation,
   toReview,
@@ -99,4 +100,16 @@ test('dates et goûts communs', () => {
   assert.equal(ago('?', now), '');
   assert.deepEqual(commun({ ['a:' + al]: 4 }, [toReview(row())]), { n: 1, ecart: 0.5 });
   assert.equal(commun({}, [toReview(row())]), null);
+});
+
+test('disque fusionné : une ligne par personne, celle du nouvel identifiant', () => {
+  const x = (user_id, item_id) => ({ user_id, item_type: 'album', item_id });
+  const [vieux, neuf, autre, seul] = [
+    x('u1', 'd1136878371'),
+    x('u1', 'rea859f86'),
+    x('u1', 'ra475a63d'),
+    x('u2', 'd1136878371'),
+  ];
+  assert.deepEqual(sansDoublon([vieux, neuf, autre, seul]), [neuf, autre, seul]);
+  assert.deepEqual(sansDoublon([neuf, vieux]), [neuf]);
 });

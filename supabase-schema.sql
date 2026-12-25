@@ -534,9 +534,9 @@ alter table public.edit_likes enable row level security;
 drop policy if exists "profiles_read" on public.profiles;
 create policy "profiles_read" on public.profiles for select to anon, authenticated using (true);
 drop policy if exists "ratings_read" on public.ratings;
--- un avis signalé par trois personnes n'est plus visible que par son auteur
+-- un avis signalé par trois personnes n'est plus visible que par son auteur, comme une ligne qui n'a qu'une date d'écoute
 create policy "ratings_read" on public.ratings for select to anon, authenticated
-  using (reports_count < 3 or (select auth.uid()) = user_id);
+  using ((reports_count < 3 and (score is not null or review is not null)) or (select auth.uid()) = user_id);
 drop policy if exists "punchlines_read" on public.punchlines;
 create policy "punchlines_read" on public.punchlines for select to anon, authenticated
   using (reports_count < 3 or (select auth.uid()) = user_id);
@@ -853,8 +853,8 @@ drop trigger if exists friendships_guard on public.friendships;
 create trigger friendships_guard before insert or update on public.friendships
   for each row execute function public.friendships_guard();
 
--- bloquer quelqu'un met fin à l'amitié ou à la demande, et retire ses commentaires et ses « feu » de mes avis (sinon, je ne
--- les verrais plus et ne pourrais plus les supprimer, alors que tout le monde les lirait)
+-- bloquer quelqu'un met fin à l'amitié ou à la demande, et retire les commentaires et « feu » de chacun sous les
+-- avis de l'autre (sinon, on ne les verrait plus et on ne pourrait plus les supprimer, alors que tout le monde les lirait)
 create or replace function public.blocks_end_friendship()
 returns trigger
 language plpgsql
@@ -866,9 +866,11 @@ begin
   delete from public.friendships
   where (asker = new.blocker and target = new.blocked) or (asker = new.blocked and target = new.blocker);
   delete from public.rating_comments c using public.ratings r
-  where r.id = c.rating_id and r.user_id = new.blocker and c.user_id = new.blocked;
+  where r.id = c.rating_id and ((r.user_id = new.blocker and c.user_id = new.blocked)
+    or (r.user_id = new.blocked and c.user_id = new.blocker));
   delete from public.rating_likes l using public.ratings r
-  where r.id = l.rating_id and r.user_id = new.blocker and l.user_id = new.blocked;
+  where r.id = l.rating_id and ((r.user_id = new.blocker and l.user_id = new.blocked)
+    or (r.user_id = new.blocked and l.user_id = new.blocker));
   return null;
 end;
 $$;

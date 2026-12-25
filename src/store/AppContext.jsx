@@ -21,7 +21,7 @@ import { fetchRelations, fetchStudio, isOld, saveStudioOnline } from '../lib/soc
 import { sessionGardee, supabase } from '../lib/supabase.js';
 import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
-import { saveStudio } from './studio.js';
+import { saveStudio, studioWaits } from './studio.js';
 import { initialState, reducer } from './reducer.js';
 
 const AppContext = createContext(null);
@@ -50,16 +50,21 @@ export function AppProvider({ children }) {
     el: {},
   });
 
+  const wanted = useRef(null); // le compte en cours de lecture ou affiché
   /** Lit le compte dans Supabase et remplace le profil affiché. */
   const load = useCallback(async u => {
+    wanted.current = u.id;
     dispatch({ type: 'account', cpt: 'lecture' });
     try {
       const d = await fetchAccount(u.id);
+      if (wanted.current !== u.id) return; // déconnexion ou autre compte entre-temps
       user.current = u;
       const { username, xp, ...data } = d;
       last.current = { ...data, gone: {} };
       dispatch({ type: 'session', user: { id: u.id, email: u.email || '' }, username, xp, ...data });
     } catch (e) {
+      if (wanted.current !== u.id) return;
+      wanted.current = user.current?.id ?? null;
       // table, colonne ou fonction absente : la base n'a pas reçu la dernière version de supabase-schema.sql
       const old = ['PGRST205', 'PGRST204', 'PGRST200', '42P01', '42703'].includes(e?.code);
       dispatch({ type: 'account', cpt: dbError(e) }); // gardé à l'écran, voir « Poster mon edit »
@@ -92,8 +97,8 @@ export function AppProvider({ children }) {
       .then(d => dispatch({ type: 'so', uid, patch: { ...d, err: null } }))
       .catch(e => dispatch({ type: 'so', uid, patch: { err: isOld(e) ? 'maj' : e.message } }));
     fetchStudio(uid)
-      .then(studio => studio && dispatch({ type: 'studioOnline', uid, studio }))
-      .catch(() => {}); // celui de l'appareil reste affiché
+      .then(studio => dispatch({ type: 'studioOnline', uid, studio, keep: studioWaits(uid) }))
+      .catch(() => {}); // celui de l'appareil reste affiché, et rien ne part sur le compte
   }, [uid]);
 
   // edits de tout le monde (lecture publique) : au démarrage, à chaque connexion ou déconnexion, puis à chaque retour sur
@@ -118,9 +123,10 @@ export function AppProvider({ children }) {
       const u = session?.user || null;
       // pas d'appel Supabase directement dans ce rappel (verrou interne) : on sort du rappel d'abord
       setTimeout(() => {
-        if (u && user.current?.id !== u.id) load(u);
-        else if (!u && user.current) {
+        if (u && wanted.current !== u.id) load(u);
+        else if (!u && (user.current || wanted.current)) {
           user.current = null;
+          wanted.current = null;
           dispatch({ type: 'session', user: null });
         } else if (!u) dispatch({ type: 'account', cpt: null });
       }, 0);
@@ -278,26 +284,29 @@ export function AppProvider({ children }) {
       });
   }, [st.ned, st.el, st.user]);
 
-  // le studio d'écoute (disques exposés, thème) est toujours gardé sur l'appareil
-  const studio = useRef(st.studio);
+  // le studio d'écoute (disques exposés, thème) est toujours gardé sur l'appareil. Avec un compte, « Enregistrer » l'envoie
+  // aussi sur le compte, où mes amis le lisent (sauf si je ne le partage pas) ; tant qu'il n'y est pas arrivé, il est marqué
+  // en attente (`wait`), et la version du compte ne le remplacera pas. Base pas à jour : il reste sur l'appareil
+  const studio = useRef(st.studio),
+    saved = useRef(0);
   useEffect(() => {
-    if (studio.current === st.studio) return;
+    const sent = saved.current !== st.studioSaved,
+      id = st.user?.id;
+    if (studio.current === st.studio && !sent) return;
     studio.current = st.studio;
-    if (!saveStudio(st.studio))
+    saved.current = st.studioSaved;
+    if (!saveStudio(st.studio, id, sent && !!id) && sent)
       dispatch({
         type: 'toast',
         m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Ton studio reste tel quel jusqu’à la fermeture de la page.',
       });
-  }, [st.studio]);
-
-  // « Enregistrer » avec un compte : le studio part aussi sur le compte, où mes amis le lisent (sauf si je ne le partage pas).
-  // Tant que la base n'a pas la table, il reste sur l'appareil, sans message
-  const saved = useRef(0);
-  useEffect(() => {
-    if (saved.current === st.studioSaved) return;
-    saved.current = st.studioSaved;
-    if (user.current && st.so.rel) enqueue(uid => saveStudioOnline(uid, st.studio, st.so.share));
-  }, [st.studioSaved, st.studio, st.so, enqueue]);
+    if (sent && user.current && st.so.rel && st.so.share !== null)
+      enqueue(async uid => {
+        const err = await saveStudioOnline(uid, st.studio, st.so.share);
+        if (!err && studio.current === st.studio) saveStudio(st.studio, uid);
+        return err;
+      });
+  }, [st.studioSaved, st.studio, st.so, st.user, enqueue]);
 
   /** Publie un edit sur le compte et attend la réponse : null, ou { aide, brut } à montrer dans le formulaire. */
   const publishEdit = useCallback(async edit => {

@@ -48,9 +48,11 @@ const blank = () => ({
   sa: { ann: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} },
   val: {},
   rq: {},
-  // amis (lib/social.js) : rel = mes relations (null : pas encore lues), bl = les membres que j'ai bloqués, err = 'maj' si la
-  // base n'a pas encore les tables, share = mes amis voient mon studio
-  so: { rel: null, bl: [], err: null, share: true },
+  // amis (lib/social.js) : rel = mes relations (null : pas encore lues), bl = les membres que j'ai bloqués, sig = ce que j'ai
+  // signalé, err = 'maj' si la
+  // base n'a pas encore les tables, share = mes amis voient mon studio (null : pas
+  // encore lu, alors on n'envoie rien ; jamais vrai sans que je l'aie coché)
+  so: { rel: null, bl: [], sig: [], err: null, share: null },
 });
 
 /** L'edit tel qu'il sera publié ou gardé sur l'appareil ; null si le lien ou le son ne passent pas. */
@@ -746,10 +748,15 @@ export function reducer(st, a) {
     case 'so': // mes relations relues ; ignorées si on a changé de compte entre-temps
       return st.user?.id === a.uid ? { ...st, so: { ...st.so, ...a.patch } } : st;
     case 'studioOnline': // le studio du compte passe devant celui de l'appareil ; sans disques : je ne le partage pas
-      if (st.user?.id !== a.uid || st.studioEdit) return st;
-      return a.studio.slots
-        ? { ...st, studio: cleanStudio(a.studio), so: { ...st.so, share: true } }
-        : { ...st, so: { ...st.so, share: false } };
+      if (st.user?.id !== a.uid) return st;
+      return {
+        ...st,
+        // un « Enregistrer » jamais arrivé sur le compte : celui de l'appareil est le bon, et il repart si je le partage
+        studioSaved: st.studioSaved + (a.keep && a.studio?.slots ? 1 : 0),
+        so: { ...st.so, share: !!a.studio?.slots },
+        // « Modifier » ouvert : le brouillon et ce qu'il remplace ne bougent pas
+        studio: a.studio?.slots && !st.studioEdit && !a.keep ? cleanStudio(a.studio) : st.studio,
+      };
     case 'auo':
       return { ...st, au: true };
     case 'aux':
@@ -760,6 +767,14 @@ export function reducer(st, a) {
         return {
           ...st,
           ...blank(),
+          // le même compte relu garde ses amis et son studio ; un autre compte ne reprend rien du précédent
+          ...(st.user?.id === a.user.id
+            ? { so: st.so }
+            : {
+                studio: loadStudio(a.user.id),
+                deck: null,
+                ...(st.user ? { studioEdit: null, studioKept: null } : null),
+              }),
           ann: {},
           user: a.user,
           cpt: null,
@@ -799,6 +814,10 @@ export function reducer(st, a) {
         user: null,
         cpt: null,
         me: 'toi',
+        studio: loadStudio(),
+        studioEdit: null,
+        studioKept: null,
+        deck: null,
         ...loadLocal(),
         ...loadLocalEdits(),
         fx: null,

@@ -1,5 +1,6 @@
 /* Amis, avis des membres et fil d'activité : la part pure (sans réseau ni React). Tout vient de la base, donc d'autres
    personnes : chaque ligne est revérifiée ici avant d'être montrée. Réseau : lib/social.js. */
+import { actuel } from '../data/fusions.js';
 import { cleanKey } from './studio.js';
 import { TIERS } from './prestige.js';
 
@@ -36,6 +37,8 @@ export const sentOf = st => some(st, 'envoyee');
 /** La relation avec une personne, ou undefined. */
 export const relationWith = (st, id) => (st.so.rel || []).find(r => r.who.id === id);
 export const isBlocked = (st, id) => st.so.bl.some(b => b.id === id);
+/** À ne plus me montrer : d'un membre bloqué, ou déjà signalé par moi. */
+export const isHidden = (st, who, id) => isBlocked(st, who) || st.so.sig.includes(id);
 
 const TYPE = { album: 'a:', single: 's:' };
 /** Ligne `ratings` d'un membre → { id, uid, u, xp, k: 'a:…' | 's:…', v: note ou 0, text, at, n: commentaires, fire }. */
@@ -106,4 +109,13 @@ export function ago(iso, now = Date.now()) {
 export function commun(mine, reviews) {
   const l = reviews.filter(x => x.v && mine[x.k]);
   return l.length ? { n: l.length, ecart: l.reduce((t, x) => t + Math.abs(x.v - mine[x.k]), 0) / l.length } : null;
+}
+
+/** Une seule ligne par personne et par titre : sur un disque fusionné (data/fusions.js), un membre peut en avoir une sous
+ *  l'ancien identifiant et une sous le nouveau, qui l'emporte. L'ordre reçu est gardé. */
+export function sansDoublon(rows) {
+  const by = new Map(),
+    key = x => [x.user_id, x.item_type, actuel(x.item_id)].join();
+  for (const x of rows) if (!by.has(key(x)) || x.item_id === actuel(x.item_id)) by.set(key(x), x);
+  return rows.filter(x => by.get(key(x)) === x);
 }

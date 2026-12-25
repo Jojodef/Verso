@@ -11,7 +11,7 @@ import { useApp } from '../store/AppContext.jsx';
 import { usePlayer, useTime } from '../store/PlayerContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { isPropKey } from '../store/proposals.js';
-import { EDA, avg, explList, getA, myReview, propOf, songsWithPl } from '../store/selectors.js';
+import { EDA, explList, getA, myReview, propOf, songsWithPl } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { Upvote } from '../components/cards/StoryCard.jsx';
 import { PropVote, Report, Valid } from '../components/Proposals.jsx';
@@ -322,18 +322,24 @@ function MyReview({ me, id }) {
   );
 }
 
-function AlbumReviews({ id }) {
+/** Toutes les notes d'un album : celles des membres, et la mienne telle qu'elle est à l'écran. */
+const allNotes = (st, k, got) => [
+  ...(got?.notes || []).filter(x => !st.user || x.uid !== st.user.id).map(x => x.v),
+  ...(st.r[k] ? [st.r[k]] : []),
+];
+const othersOf = (st, got) => (got?.reviews || []).filter(r => !st.user || r.uid !== st.user.id);
+
+function AlbumReviews({ id, got }) {
   const { st, dispatch } = useApp();
   const [text, setText] = useState('');
   const [err, setErr] = useState('');
   const k = 'a:' + id;
   const me = myReview(st, id),
-    got = useReviews(k),
     uid = st.user?.id,
     // le mien, tel qu'il est à l'écran : la base peut avoir une seconde de retard
-    others = (got?.reviews || []).filter(r => !uid || r.uid !== uid),
+    others = othersOf(st, got),
     mine = me && uid && got?.reviews.find(r => r.uid === uid),
-    all = [...(got?.notes || []).filter(x => !uid || x.uid !== uid).map(x => x.v), ...(st.r[k] ? [st.r[k]] : [])],
+    all = allNotes(st, k, got),
     cnt = n => all.filter(x => Math.ceil(x) === n).length,
     mx = Math.max(1, ...[1, 2, 3, 4, 5].map(cnt));
   const publish = () => {
@@ -377,12 +383,12 @@ function AlbumReviews({ id }) {
         </div>
         <ul className="mt-4 list-none p-0">
           {mine ? (
-            <ReviewCard key={mine.id} review={{ ...mine, text: me.t, v: st.r[k] || 0 }} />
+            <ReviewCard key={mine.id + uid} review={{ ...mine, text: me.t, v: st.r[k] || 0 }} />
           ) : me ? (
             <MyReview me={me} id={id} />
           ) : null}
           {others.map(r => (
-            <ReviewCard key={r.id} review={r} />
+            <ReviewCard key={r.id + uid} review={r} />
           ))}
         </ul>
       </div>
@@ -455,10 +461,12 @@ export default function Album() {
     a = AL[id],
     k = 'a:' + id,
     r = st.r[k] || 0,
-    v = avg(st, a, k),
-    n = a.n + (r ? 1 : 0),
+    got = useReviews(k, true),
+    notes = allNotes(st, k, got),
+    n = notes.length,
+    v = n ? notes.reduce((t, x) => t + x, 0) / n : 0,
     nE = EDA(st).filter(e => e.al === id).length,
-    nR = myReview(st, id) ? 1 : 0,
+    nR = othersOf(st, got).length + (myReview(st, id) ? 1 : 0),
     plParSon = Object.fromEntries(songsWithPl(st, new Set(a.tr)).map(x => [x.s, x.keys])),
     nP = Object.values(plParSon).reduce((t, keys) => t + keys.length, 0),
     tabs = [
@@ -562,7 +570,7 @@ export default function Album() {
       ) : st.tb === 'e' ? (
         <AlbumEdits id={id} />
       ) : (
-        <AlbumReviews id={id} />
+        <AlbumReviews id={id} got={got} />
       )}
 
       {/* sources et bio après le contenu : la tracklist remonte juste sous le lecteur */}
