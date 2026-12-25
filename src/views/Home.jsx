@@ -4,7 +4,9 @@ import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { useHideRated } from '../store/useHideRated.js';
-import { FL, albumsOf, ratedOf, sansSingles, soundsOf } from '../store/selection.js';
+import { FL, albumsOf, ratedOf } from '../store/selection.js';
+import { activeCount, albumsFiltered, soundsRated, soundsToRate, wantsRated } from '../store/filters.js';
+import { FilterButton, FilterPanel, NoMatch, useFilterPanel } from '../components/Filters.jsx';
 import { isPropKey } from '../store/proposals.js';
 import { supabase } from '../lib/supabase.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
@@ -71,13 +73,21 @@ export default function Home() {
   const ids = useMemo(() => albumsOf(f), [f]);
   const filter = f === 'all' ? '' : FL[f];
   const { hidden, leaving, attente } = useHideRated();
-  const albums = useMemo(() => sansSingles(ids), [ids]);
+  const disque = useHideRated('a');
+  const panel = useFilterPanel();
+  const fi = st.fi,
+    rated = wantsRated(fi), // « note ≥ … » : la rangée des sons montre ceux que j'ai notés
+    filtre = activeCount(fi) > 0;
+  const albums = useMemo(() => albumsFiltered(ids, fi, st.r, disque.hidden), [ids, fi, st.r, disque.hidden]);
   const songs = songsWithPl(st),
     connus = songs.map(x => x.s).join(); // en texte : ne change que si la liste change
-  const sons = useMemo(
-    () => soundsOf(ids, connus ? connus.split(',') : [], hidden).slice(0, SOUNDS),
-    [ids, connus, hidden]
+  const aNoter = useMemo(
+    () => (rated ? [] : soundsToRate(ids, connus ? connus.split(',') : [], fi, hidden)),
+    [rated, ids, connus, fi, hidden]
   );
+  const notes = useMemo(() => (rated ? soundsRated(ids, st.r, fi) : []), [rated, ids, st.r, fi]);
+  const sons = (rated ? notes : aNoter).slice(0, SOUNDS),
+    rangee = f + Object.values(fi).join(); // change avec les filtres : la rangée repart du début
   const ranked = rankPl(st, songs),
     tops = ranked.slice(0, 8),
     dq = ranked.filter(k => isPropKey(k) && !explList(st, k).length).slice(0, 5),
@@ -112,7 +122,9 @@ export default function Home() {
               {t}
             </button>
           ))}
+          <FilterButton {...panel} className="chip big" />
         </div>
+        {panel.open ? <FilterPanel className="mx-auto mt-3" /> : null}
       </section>
 
       <section className="py-4 max-sm:pt-1">
@@ -123,26 +135,30 @@ export default function Home() {
           filter={filter}
           onAll={() => nav({ v: 'cat', cat: 'albums' })}
         />
-        <Row key={f} id="une" list>
-          {albums.slice(0, tout ? ALBUMS : DABORD).map(i => (
-            <AlbumTile key={i} id={i} />
-          ))}
-          {tout && albums.length > ALBUMS ? (
-            <MoreTile key="tous" onClick={() => nav({ v: 'cat', cat: 'albums' })}>
-              Voir les {albums.length} albums
-            </MoreTile>
-          ) : null}
-        </Row>
+        {filtre && !albums.length ? (
+          <NoMatch quoi="album" />
+        ) : (
+          <Row key={rangee} id="une" list>
+            {albums.slice(0, tout ? ALBUMS : DABORD).map(i => (
+              <AlbumTile key={i} id={i} leaving={fi.note === 'none' && disque.leaving(i)} />
+            ))}
+            {tout && albums.length > ALBUMS ? (
+              <MoreTile key="tous" onClick={() => nav({ v: 'cat', cat: 'albums' })}>
+                Voir les {albums.length} albums
+              </MoreTile>
+            ) : null}
+          </Row>
+        )}
       </section>
 
       <section className="py-4">
         <ShelfHead
           id="sons-t"
           row="sons"
-          title="Sons à noter"
+          title={rated ? 'Sons notés' : 'Sons à noter'}
           filter={filter}
           onAll={() => {
-            dispatch({ type: 'set', patch: { sf: 'todo' } });
+            dispatch({ type: 'set', patch: { sf: rated ? 'done' : 'todo' } });
             nav({ v: 'cat', cat: 'sons' });
           }}
         />
@@ -151,17 +167,23 @@ export default function Home() {
             Lecture de tes notes…
           </p>
         ) : null}
-        <Row key={f} id="sons" list>
-          {attente ? (
-            [1, 2, 3].map(n => <SoundSkeleton key={'sq' + n} />)
-          ) : sons.length ? (
-            sons.slice(0, tout ? SOUNDS : DABORD).map(i => <SoundTile key={i} id={i} leaving={leaving(i)} />)
-          ) : ratedOf(ids, st.r).length ? (
-            <Empty title="Tout est noté ici">Tes notes sont dans « Voir tout », filtre « Notés ».</Empty>
-          ) : (
-            <Empty title="Aucun son ici">Change de raccourci pour en voir d’autres.</Empty>
-          )}
-        </Row>
+        {filtre && !attente && !sons.length ? (
+          <NoMatch quoi="son" />
+        ) : (
+          <Row key={rangee} id="sons" list>
+            {attente ? (
+              [1, 2, 3].map(n => <SoundSkeleton key={'sq' + n} />)
+            ) : sons.length ? (
+              sons
+                .slice(0, tout ? SOUNDS : DABORD)
+                .map(i => <SoundTile key={i} id={i} leaving={!rated && leaving(i)} />)
+            ) : ratedOf(ids, st.r).length ? (
+              <Empty title="Tout est noté ici">Tes notes sont dans « Voir tout », filtre « Notés ».</Empty>
+            ) : (
+              <Empty title="Aucun son ici">Change de raccourci pour en voir d’autres.</Empty>
+            )}
+          </Row>
+        )}
       </section>
 
       {tout ? (

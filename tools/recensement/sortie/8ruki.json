@@ -1102,6 +1102,37 @@
           "mbid": "83756a90-11c5-4a62-96af-e969c74131bc"
         }
       ]
+    },
+    {
+      "titre": "R.E.P",
+      "deezer": 598186952,
+      "artistes": [
+        {
+          "nom": "Myth Syzer",
+          "deezer": 4133659
+        },
+        {
+          "nom": "8ruki",
+          "deezer": 14954881
+        }
+      ],
+      "type": "EP",
+      "date": "2024-06-27",
+      "annee": 2024,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/e9e446769ce9981833c0ac5fcc07901b/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "R.E.P",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "deezer": 2836962482,
+          "extrait": true
+        }
+      ]
     }
   ],
   "albums_au_total": 9,
@@ -1112,5 +1143,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-25T13:00:04.070Z"
+  "recupere_le": "2026-12-25T15:21:11.989Z"
 }

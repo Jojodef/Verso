@@ -110,6 +110,10 @@ export function completer(album, disque) {
   return { ...album, titres, pochette };
 }
 
+/** `nom` est-il un des artistes principaux de ce disque ? Contrôle d'un identifiant saisi à la main (`deezerSeul`). */
+export const estSien = (disque, nom) =>
+  creditDeezer(disque.contributors, disque.artist?.id).some(c => slug(c.nom) === slug(nom));
+
 /** Une parution Deezer au format des fichiers de sortie/ (lu par vers-catalogue.mjs). */
 export function fiche(p) {
   const img = POCHETTE.test(p.cover_big || '') ? p.cover_big : null;
@@ -158,6 +162,27 @@ async function trouver({ nom, deezer: fixe }) {
   return choisi ? { id: choisi.id, nom: propre(choisi.name), autres } : null;
 }
 
+/** Une parution avec ses pistes, et les crédits de chacune (donnés par leur fiche seulement : une demande par titre). */
+async function pistesEtCredits(disque) {
+  for (const t of disque.pistes) t.contributors = (await deezer(`track/${Number(t.id)}`)).contributors;
+  return disque;
+}
+const lireDisque = async id => ({
+  ...(await deezer(`album/${Number(id)}`)),
+  pistes: (await deezer(`album/${Number(id)}/tracks?limit=500`)).data || [],
+});
+
+/**
+ * Un disque que MusicBrainz n'a pas (`{ titre, deezerSeul: <id d'album Deezer> }` dans artistes.json) : tout vient de
+ * Deezer, avec les mêmes identifiants que le repli. Refusé si l'artiste n'en est pas un des principaux.
+ */
+export async function disqueDeezer(id, nom) {
+  const disque = await lireDisque(id);
+  if (!estSien(disque, nom) || !disque.pistes.length)
+    throw new Error(`disque Deezer ${id} : « ${texte(disque.title)} » n’est pas un disque de ${nom}`);
+  return fiche(await pistesEtCredits(disque));
+}
+
 /**
  * La discographie d'une entrée d'artistes.json : { id, nom, albums, ecartees, autres, introuvables }, ou null si Deezer ne
  * connaît pas ce nom. `albums` de l'entrée (facultatif) : les titres choisis ; un titre absent est signalé, jamais remplacé.
@@ -166,17 +191,11 @@ export async function discographieDeezer(entree) {
   const a = await trouver(entree);
   if (!a) return null;
   const disques = [];
-  for (const p of await parutions(a.id)) {
-    const x = await deezer(`album/${Number(p.id)}`);
-    const pistes = (await deezer(`album/${Number(p.id)}/tracks?limit=500`)).data || [];
-    disques.push({ ...x, pistes });
-  }
+  for (const p of await parutions(a.id)) disques.push(await lireDisque(p.id));
   const { gardees, ecartees } = trierDisques(disques, a.id);
   const voulus = entree.albums?.map(x => (typeof x === 'string' ? x : x.titre));
   const choisies = voulus ? gardees.filter(p => voulus.some(t => base(t) === base(p.title))) : gardees;
-  // les crédits d'un titre ne sont donnés que par sa fiche : une demande par titre gardé
-  for (const p of choisies)
-    for (const t of p.pistes) t.contributors = (await deezer(`track/${Number(t.id)}`)).contributors;
+  for (const p of choisies) await pistesEtCredits(p);
   return {
     id: a.id,
     nom: a.nom,

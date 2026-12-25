@@ -387,3 +387,57 @@ body[data-v='tr'] #toast {
 .dec:hover {
   background: color-mix(in srgb, var(--tx) 5%, transparent);
 }
+
+/* filtres de Découvrir et « Voir tout » : quatre listes natives, deux par ligne sur téléphone */
+.chip.fbtn.act {
+  border-color: var(--or);
+  color: var(--ot);
+}
+.fpan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 34rem;
+  text-align: left;
+}
+@media (min-width: 640px) {
+  .fpan {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 40rem;
+  }
+}
+.fsel {
+  position: relative;
+}
+.fsel select {
+  appearance: none;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.4rem 1.9rem 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--pn);
+  color: var(--tx);
+  font-size: 1rem; /* plus petit, iOS agrandit la page à l'ouverture */
+  text-overflow: ellipsis;
+}
+.fsel option {
+  background: var(--paper);
+  color: var(--tx);
+}
+.fsel svg {
+  position: absolute;
+  top: 50%;
+  right: 0.65rem;
+  translate: 0 -50%;
+  color: var(--mut);
+  pointer-events: none;
+}
+.fsel.on select {
+  border-color: var(--or);
+  color: var(--ot);
+}
+.fclear {
+  grid-column: 1 / -1;
+  justify-self: center;
+}

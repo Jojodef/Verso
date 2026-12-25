@@ -55,6 +55,14 @@ const download = (blob, name) => {
   Object.assign(document.createElement('a'), { href: url, download: name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 };
+/** Le navigateur sait-il envoyer une image à une autre appli (feuille de partage du téléphone) ? */
+const canShareImage = () => {
+  try {
+    return !!navigator.canShare?.({ files: [new File([''], 'verso.png', { type: 'image/png' })] });
+  } catch {
+    return false;
+  }
+};
 
 /** Durée d'un plan : − / + de 0,1 s, ou saisie directe (Entrée ou sortie du champ pour valider). */
 function Dur({ value, n, onChange, disabled }) {
@@ -399,6 +407,34 @@ function StoryBody({ k }) {
       if (gone.current) return;
       setPhase('idle');
       dispatch({ type: 'toast', m: 'L’export a échoué. Réessaie dans un instant.' });
+    }
+  };
+
+  // l'image à partager, gardée tant qu'aucun réglage ne change : si le navigateur refuse le partage parce que le calcul a
+  // trop duré (Safari), un second appui l'envoie tout de suite
+  const shot = useMemo(() => ({ file: null }), [board, look, meta, format]);
+  const [ready, setReady] = useState(null); // le `shot` qui attend ce second appui
+  const [shareable] = useState(canShareImage);
+  const shareImage = async () => {
+    if (phase !== 'idle') return;
+    try {
+      if (!shot.file) {
+        setPhase('render');
+        await new Promise(ok => setTimeout(ok, 60)); // laisse le bouton changer avant le calcul
+        const { blob } = await exportPoster(board, look, meta, format, 1);
+        if (gone.current) return;
+        shot.file = new File([blob], `verso-${slug(meta.title)}-${da}-${format}.png`, { type: 'image/png' });
+        setPhase('idle');
+      }
+      await navigator.share({ files: [shot.file] });
+      setReady(null);
+      dispatch({ type: 'styLog', k, image: true, shared: true });
+    } catch (e) {
+      if (gone.current) return;
+      setPhase('idle');
+      if (e?.name === 'AbortError') return; // feuille de partage refermée
+      if (e?.name === 'NotAllowedError' && shot.file) return setReady(shot);
+      dispatch({ type: 'toast', m: 'Le partage a échoué : télécharge plutôt l’image.' });
     }
   };
 
@@ -867,6 +903,12 @@ function StoryBody({ k }) {
           </span>
         </button>
         <div className="mt-3 flex flex-wrap justify-center gap-2">
+          {image && shareable ? (
+            <button className="sb" onClick={shareImage} disabled={busy || picLoading}>
+              <Icon n="sh" size={15} />
+              {ready === shot ? 'Image prête : touche pour partager' : 'Partager l’image'}
+            </button>
+          ) : null}
           {image ? null : (
             <button
               className="sb"
@@ -900,7 +942,9 @@ function StoryBody({ k }) {
         </div>
         <p className="mut mt-3 text-center text-xs">
           {image
-            ? `2160 × ${2160 * ratio}, PNG.`
+            ? format === 'story'
+              ? '2160 × 3840, PNG. Marges prévues pour les boutons des Stories, de TikTok et de Reels.'
+              : `2160 × ${2160 * ratio}, PNG.`
             : track && inc
               ? '1080 × 1920, avec ton audio.'
               : '1080 × 1920, sans son : ajoute la musique dans TikTok, Reels ou Shorts.'}

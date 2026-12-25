@@ -1,9 +1,12 @@
-/* Profil et favoris : albums et sons ensemble ; onglets Aperçu, Favoris, Écoutés, Ma liste, Punchlines, Edits, Propositions, Références, Journal. */
+/* Profil et favoris : albums et sons ensemble ; onglets Aperçu, Récap, Favoris, Écoutés, Ma liste, Punchlines, Edits, Propositions, Références, Journal. */
 import { useState } from 'react';
 import { AL, S, O, RK, XP, artistLine } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, badges, keysOf, nm, rk } from '../store/selectors.js';
+import { recapOf } from '../store/recap.js';
+import { fmt } from '../lib/format.js';
+import ArtistLink from '../components/ArtistLink.jsx';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { PrestigePanel } from '../components/Prestige.jsx';
 import { ProposalsTab } from '../components/Proposals.jsx';
@@ -303,6 +306,75 @@ function Overview({ rt, fv }) {
   );
 }
 
+/** Mon récap, façon « Wrapped » : calculé à partir de mes notes. */
+function Recap() {
+  const { st } = useApp();
+  const R = recapOf(st.r);
+  if (!R.total)
+    return <Empty title="Pas encore de récap">Note un album ou un son : ton récap se remplit tout seul.</Empty>;
+  const chiffres = [
+    [R.albums, R.albums > 1 ? 'albums notés' : 'album noté'],
+    [R.sons, R.sons > 1 ? 'sons notés' : 'son noté'],
+    [fmt(R.moyenne), 'moyenne sur 5'],
+  ];
+  return (
+    <div className="max-w-2xl space-y-8">
+      <dl className="pn rc grid grid-cols-3 gap-2 text-center">
+        {chiffres.map(([n, t]) => (
+          <div key={t} className="flex flex-col-reverse justify-end">
+            <dt className="mut text-xs sm:text-sm">{t}</dt>
+            <dd className="dp num" style={{ fontSize: '2.4rem', lineHeight: 1.15, color: 'var(--ot)' }}>
+              {n}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <section>
+        <h3 className="mb-1 text-lg font-bold">
+          {R.artistes.length > 1 ? 'Tes artistes les plus notés' : 'Ton artiste le plus noté'}
+        </h3>
+        <ol>
+          {R.artistes.map((x, i) => (
+            <li key={x.id} className="rkr">
+              <span className="n">{i + 1}</span>
+              <span className="min-w-0 truncate font-semibold">
+                <ArtistLink name={x.nom} />
+              </span>
+              <span className="mut text-right text-xs">
+                <span className="meta">{x.n}</span> {x.n > 1 ? 'notes' : 'note'} ·{' '}
+                <span className="meta">{fmt(x.moyenne)}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section>
+        <h3 className="mb-3 text-lg font-bold">
+          {R.meilleurs.length > 1 ? 'Tes meilleurs albums' : 'Ton meilleur album'}
+        </h3>
+        {R.meilleurs.length ? (
+          <div className="grid grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-5">
+            {R.meilleurs.map(k => (
+              <KeyTile
+                key={k}
+                k={k}
+                noFav
+                extra={
+                  <div className="mt-1">
+                    <Vin v={st.r[k]} z=".85rem" />
+                  </div>
+                }
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="mut text-sm">Tu n’as noté que des sons : note un album pour le voir ici.</p>
+        )}
+      </section>
+    </div>
+  );
+}
+
 /** Pseudo modifiable : validé à la sortie du champ ou avec Entrée. */
 function Pseudo() {
   const { st, dispatch } = useApp();
@@ -340,6 +412,7 @@ export default function Profile() {
     le = EDA(st).filter(e => st.el[e.id] || e.u === '*'),
     T = [
       ['a', 'Aperçu'],
+      ['w', 'Récap'],
       ['f', 'Favoris', fv.length],
       ['l', 'Écoutés', ls.length],
       ['q', 'Ma liste', qs.length],
@@ -351,6 +424,7 @@ export default function Profile() {
     ];
   let body = null;
   if (st.tab === 'a') body = <Overview rt={rt} fv={fv} />;
+  if (st.tab === 'w') body = <Recap />;
   if (st.tab === 'f')
     body = (
       <KeyList

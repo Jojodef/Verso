@@ -81,6 +81,8 @@ export const artistIdsOf = id => {
     a = AL[s ? s.al : id];
   return s?.artistIds || a.artistIds || [slug(a.ar)];
 };
+/** Type de projet tel qu'on l'écrit : le recensement distingue la mixtape (`reel.type`), que `kd` range avec les albums. */
+export const typeOf = al => AL[al].reel?.type || AL[al].kd;
 /** Leurs noms, dans le même ordre. */
 export const artistNamesOf = id => {
   const main = AL[S[id] ? S[id].al : id].ar,

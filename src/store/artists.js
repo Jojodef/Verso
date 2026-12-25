@@ -1,6 +1,6 @@
 /* Artistes : index et données dérivées du catalogue (statiques). Un artiste = le nom qui figure sur ses albums (AL[…].ar),
    ou parmi les artistes crédités d'un projet commun (`artistIds`). Infos : MusicBrainz / Wikipedia (ARTISTES) ; frise : data/frise-evenements.js et la synchronisation. */
-import { AL, ARTISTES, EVENEMENTS, FRISE, S, SORTIES, artistIdsOf, artistNamesOf } from '../data/index.js';
+import { AL, ARTISTES, EVENEMENTS, FRISE, S, SORTIES, artistIdsOf, artistNamesOf, typeOf } from '../data/index.js';
 import { joinNames } from '../lib/names.js';
 import { slug } from '../lib/slug.js';
 
@@ -79,7 +79,7 @@ function timeline(id, albums, reel, moments) {
       date: releaseOf(al),
       type: 'album',
       al,
-      kind: a.kd,
+      kind: typeOf(al),
       titre: a.t,
       texte: others.length ? `Avec ${joinNames(others)}.` : '',
       genres: a.gn,
