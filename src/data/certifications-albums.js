@@ -32,6 +32,31 @@ export const SNEP_ALBUMS = {
     constat: '2026-02-19',
     src: 'https://snepmusique.com/les-certifications/?interprete=ALONZO&titre=LONGUE%20VIE%20%C3%80%20NOUS',
   }, // Alonzo, Longue Vie à Nous
+  r5987dabc: {
+    certification: 'double-platine',
+    constat: '2025-12-25',
+    src: 'https://snepmusique.com/les-certifications/?interprete=AYA%20NAKAMURA&titre=JOURNAL%20INTIME',
+  }, // Aya Nakamura, Journal intime
+  r4470c8d4: {
+    certification: 'diamant',
+    constat: '2020-10-02',
+    src: 'https://snepmusique.com/les-certifications/?interprete=AYA%20NAKAMURA&titre=NAKAMURA',
+  }, // Aya Nakamura, Nakamura
+  rbcee64ed: {
+    certification: 'triple-platine',
+    constat: '2025-11-06',
+    src: 'https://snepmusique.com/les-certifications/?interprete=AYA%20NAKAMURA&titre=AYA',
+  }, // Aya Nakamura, AYA
+  r0e65a491: {
+    certification: 'double-platine',
+    constat: '2026-01-08',
+    src: 'https://snepmusique.com/les-certifications/?interprete=AYA%20NAKAMURA&titre=DNK',
+  }, // Aya Nakamura, DNK
+  rbc6ff0ac: {
+    certification: 'double-platine',
+    constat: '2026-11-20',
+    src: 'https://snepmusique.com/les-certifications/?interprete=AYA%20NAKAMURA&titre=DESTIN%C3%89E',
+  }, // Aya Nakamura, Destinée
   reac0c874: {
     certification: 'or',
     constat: '2015-12-23',
@@ -92,6 +117,16 @@ export const SNEP_ALBUMS = {
     constat: '2022-07-21',
     src: 'https://snepmusique.com/les-certifications/?interprete=booba',
   }, // Booba, Trône
+  rb85bbb8a: {
+    certification: 'triple-platine',
+    constat: '2026-07-02',
+    src: "https://snepmusique.com/les-certifications/?interprete=BOUSS&titre=ET%20SI%20J'%C3%89CHOUE",
+  }, // Bouss, Et si j’échoue ?
+  rb9b033a3: {
+    certification: 'triple-platine',
+    constat: '2026-06-25',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BOUSS&titre=DEPUIS%20LE%20TEMPS',
+  }, // Bouss, Depuis le temps
   r1fd02a81: {
     certification: 'triple-platine',
     constat: '2023-10-26',
@@ -207,6 +242,16 @@ export const SNEP_ALBUMS = {
     constat: '2026-07-23',
     src: 'https://snepmusique.com/les-certifications/?interprete=GAZO&titre=APOCALYPSE',
   }, // Gazo, APOCALYPSE
+  r08940870: {
+    certification: 'triple-diamant',
+    constat: '2026-03-12',
+    src: 'https://snepmusique.com/les-certifications/?interprete=GIMS&titre=CEINTURE%20NOIRE',
+  }, // GIMS, Ceinture noire
+  r7652b4c7: {
+    certification: 'platine',
+    constat: '2024-07-18',
+    src: 'https://snepmusique.com/les-certifications/?interprete=GIMS&titre=LES%20DERNI%C3%88RES%20VOLONT%C3%89S%20DE%20MOZART%20(SYMPHONY)',
+  }, // GIMS, Les dernières volontés de mozart (Symphony)
   r37f69b20: {
     certification: 'double-platine',
     constat: '2023-09-28',
@@ -247,6 +292,21 @@ export const SNEP_ALBUMS = {
     constat: '2025-12-11',
     src: 'https://snepmusique.com/les-certifications/?interprete=HAMZA&titre=MANIA',
   }, // Hamza, MANIA
+  d82487832: {
+    certification: 'or',
+    constat: '2022-05-05',
+    src: 'https://snepmusique.com/les-certifications/?interprete=CABALLERO%20%26%20JEANJASS&titre=DOUBLE%20H%C3%89LICE%203',
+  }, // JeanJass, Double hélice 3
+  r1a852378: {
+    certification: 'triple-platine',
+    constat: '2026-01-08',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=JE%20TROUVE%20PAS%20LE%20SOMMEIL',
+  }, // Jul, Je trouve pas le sommeil
+  r409daf5e: {
+    certification: 'platine',
+    constat: '2018-12-01',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LACRIZEOMIC',
+  }, // Jul, Lacrizeomic
   rdeec6738: {
     certification: 'diamant',
     constat: '2026-06-11',
@@ -257,16 +317,131 @@ export const SNEP_ALBUMS = {
     constat: '2017-06-06',
     src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=MY%20WORLD',
   }, // Jul, My World
+  rd9e6bad2: {
+    certification: 'double-platine',
+    constat: '2020-11-01',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=JE%20TOURNE%20EN%20ROND',
+  }, // Jul, Je tourne en rond
+  r1f7ae33f: {
+    certification: 'double-platine',
+    constat: '2025-05-01',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=ALBUM%20GRATUIT',
+  }, // Jul, Album gratuit
   r3bc752fe: {
     certification: 'diamant',
     constat: '2022-07-07',
     src: 'https://snepmusique.com/les-certifications/?interprete=jul',
   }, // Jul, L’ovni
+  r5c132a22: {
+    certification: 'diamant',
+    constat: '2023-10-05',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=EMOTIONS',
+  }, // Jul, Émotions
+  r62daef15: {
+    certification: 'triple-platine',
+    constat: '2022-05-19',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=JE%20NE%20ME%20VOIS%20PAS%20BRILLER',
+  }, // Jul, Je ne me vois pas briller
+  r6b142c55: {
+    certification: 'triple-platine',
+    constat: '2022-08-04',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LA%20T%C3%8ATE%20DANS%20LES%20NUAGES',
+  }, // Jul, La Tête dans les nuages
+  r0ca279fc: {
+    certification: 'diamant',
+    constat: '2026-01-29',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LA%20ZONE%20EN%20PERSONNE',
+  }, // Jul, La Zone en personne
+  rb0e8d5dc: {
+    certification: 'triple-platine',
+    constat: '2024-12-19',
+    src: "https://snepmusique.com/les-certifications/?interprete=JUL&titre=INSPI%20D'AILLEURS",
+  }, // Jul, Inspi d’ailleurs
+  r631daa13: {
+    certification: 'triple-platine',
+    constat: '2024-03-28',
+    src: "https://snepmusique.com/les-certifications/?interprete=JUL&titre=C'EST%20PAS%20DES%20LOL",
+  }, // Jul, C’est pas des lol
+  r70e1e0b1: {
+    certification: 'diamant',
+    constat: '2025-07-10',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=RIEN%20100%20RIEN',
+  }, // Jul, Rien 100 rien
+  r35d50b63: {
+    certification: 'triple-platine',
+    constat: '2024-06-06',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LA%20MACHINE',
+  }, // Jul, La machine
+  r6d462cd4: {
+    certification: 'double-platine',
+    constat: '2023-02-16',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LOIN%20DU%20MONDE',
+  }, // Jul, Loin du monde
+  r50de066a: {
+    certification: 'triple-platine',
+    constat: '2025-04-03',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=DEMAIN%20%C3%87A%20IRA',
+  }, // Jul, Demain ça ira
+  r5c76f85e: {
+    certification: 'or',
+    constat: '2022-09-29',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=ALBUM%20GRATUIT%2C%20VOL.%206',
+  }, // Jul, Album gratuit, vol. 6
+  r9ea45068: {
+    certification: 'triple-platine',
+    constat: '2026-10-22',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=IND%C3%89PENDANCE',
+  }, // Jul, Indépendance
+  r07207552: {
+    certification: 'triple-platine',
+    constat: '2025-10-09',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=C%C5%92UR%20BLANC',
+  }, // Jul, Cœur blanc
+  r9912c0e6: {
+    certification: 'triple-platine',
+    constat: '2025-03-20',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=EXTRATERRESTRE',
+  }, // Jul, Extraterrestre
+  r7d0c3138: {
+    certification: 'double-platine',
+    constat: '2025-02-06',
+    src: "https://snepmusique.com/les-certifications/?interprete=JUL&titre=C'EST%20QUAND%20QU'IL%20S'%C3%89TEINT%20%3F",
+  }, // Jul, C’est quand qu’il s’éteint ?
   re9fdf75b: {
     certification: 'triple-platine',
     constat: '2026-11-27',
     src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LA%20ROUTE%20EST%20LONGUE',
   }, // Jul, La route est longue
+  r581ef83d: {
+    certification: 'platine',
+    constat: '2024-08-08',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=MISE%20%C3%80%20JOUR',
+  }, // Jul, Mise à jour
+  r6c32ef9a: {
+    certification: 'platine',
+    constat: '2024-07-25',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=D%C3%89CENNIE',
+  }, // Jul, Décennie
+  r6cd7e56b: {
+    certification: 'platine',
+    constat: '2025-02-06',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=INARR%C3%8ATABLE',
+  }, // Jul, Inarrêtable
+  ra74d4086: {
+    certification: 'triple-platine',
+    constat: '2025-10-09',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=D%26P%20%C3%80%20VIE',
+  }, // Jul, D&P à vie
+  rb394a5f3: {
+    certification: 'double-platine',
+    constat: '2026-01-29',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=TP%20SUR%20TP',
+  }, // Jul, TP sur TP
+  r9b617b18: {
+    certification: 'platine',
+    constat: '2026-07-09',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=OUBLIEZ-MOI',
+  }, // Jul, Oubliez moi
   r0aff7021: {
     certification: 'double-platine',
     constat: '2024-01-11',
@@ -312,6 +487,16 @@ export const SNEP_ALBUMS = {
     constat: '2022-08-11',
     src: 'https://snepmusique.com/les-certifications/?interprete=KOBA%20LAD&titre=D%C3%89TAIL',
   }, // Koba LaD, Détail
+  ref948664: {
+    certification: 'platine',
+    constat: '2025-04-10',
+    src: 'https://snepmusique.com/les-certifications/?interprete=LA%20FEVE&titre=ERRR',
+  }, // La Fève, ERRR
+  rd7bea120: {
+    certification: 'or',
+    constat: '2024-06-13',
+    src: 'https://snepmusique.com/les-certifications/?interprete=LA%20F%C3%88VE&titre=24',
+  }, // La Fève, 24
   rf596f07f: {
     certification: 'platine',
     constat: '2025-05-01',
@@ -322,6 +507,11 @@ export const SNEP_ALBUMS = {
     constat: '2026-09-10',
     src: 'https://snepmusique.com/les-certifications/?interprete=LA%20FOUINE&titre=CAPITALE%20DU%20CRIME%20RADIO',
   }, // La Fouine, CAPITALE DU CRIME RADIO
+  r01738df7: {
+    certification: 'platine',
+    constat: '2026-06-25',
+    src: "https://snepmusique.com/les-certifications/?interprete=LA%20RVFLEUZE&titre=NUM%C3%89RO%20D'%C3%89CROU",
+  }, // La Rvfleuze, Numéro d’écrou
   rbbc296e7: {
     certification: 'double-platine',
     constat: '2022-03-11',
@@ -442,6 +632,16 @@ export const SNEP_ALBUMS = {
     constat: '2025-09-04',
     src: 'https://snepmusique.com/les-certifications/?interprete=NINHO&titre=NI',
   }, // Ninho, NI
+  rb5490899: {
+    certification: 'double-platine',
+    constat: '2026-03-05',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NINHO%20%26%20NISKA&titre=GOAT',
+  }, // Ninho, GOAT
+  r4ef963ff: {
+    certification: 'double-platine',
+    constat: '2026-12-11',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NINHO&titre=M.I.L.S%204',
+  }, // Ninho, M.I.L.S 4
   r384016fa: {
     certification: 'platine',
     constat: '2023-05-11',
@@ -512,6 +712,11 @@ export const SNEP_ALBUMS = {
     constat: '2026-02-05',
     src: 'https://snepmusique.com/les-certifications/?interprete=ORELSAN&titre=CIVILISATION',
   }, // Orelsan, Civilisation
+  r04fa8a67: {
+    certification: 'or',
+    constat: '2023-02-02',
+    src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=T%C3%89N%C3%89BREUX',
+  }, // PLK, Ténébreux
   rac23e602: {
     certification: 'platine',
     constat: '2024-07-25',
@@ -532,6 +737,11 @@ export const SNEP_ALBUMS = {
     constat: '2024-05-23',
     src: 'https://snepmusique.com/les-certifications/?interprete=PLK&titre=ENNA',
   }, // PLK, Enna
+  r76fe5ec3: {
+    certification: 'double-platine',
+    constat: '2026-05-21',
+    src: "https://snepmusique.com/les-certifications/?interprete=PLK&titre=2069'",
+  }, // PLK, 2069’
   r75f958c2: {
     certification: 'triple-platine',
     constat: '2025-06-26',
@@ -562,6 +772,11 @@ export const SNEP_ALBUMS = {
     constat: '2023-09-21',
     src: 'https://snepmusique.com/les-certifications/?interprete=pnl',
   }, // PNL, Deux frères
+  r6beba2a2: {
+    certification: 'platine',
+    constat: '2026-09-17',
+    src: 'https://snepmusique.com/les-certifications/?interprete=R2&titre=7%2F7%20%3A%2024%2F24',
+  }, // R2, 7/7 : 24/24
   r961908c1: {
     certification: 'or',
     constat: '2001-12-18',
@@ -572,6 +787,11 @@ export const SNEP_ALBUMS = {
     constat: '2004-08-24',
     src: 'https://snepmusique.com/les-certifications/?interprete=rohff',
   }, // Rohff, La Fierté des nôtres
+  r1bcfeecf: {
+    certification: 'or',
+    constat: '2026-02-26',
+    src: "https://snepmusique.com/les-certifications/?interprete=SA%C3%8FF&titre=L'HIVER",
+  }, // Saïf, L’hiver
   r72371166: {
     certification: 'diamant',
     constat: '2025-08-31',
@@ -617,6 +837,11 @@ export const SNEP_ALBUMS = {
     constat: '1997-05-27',
     src: 'https://snepmusique.com/les-certifications/?interprete=ntm',
   }, // Suprême NTM, Paris sous les bombes
+  r66fc6d80: {
+    certification: 'triple-platine',
+    constat: '2026-02-05',
+    src: 'https://snepmusique.com/les-certifications/?interprete=THEODORA&titre=MEGA%20BBL',
+  }, // Theodora, BAD BOY LOVESTORY
   rf7c8f02f: {
     certification: 'diamant',
     constat: '2025-09-04',
@@ -657,6 +882,11 @@ export const SNEP_ALBUMS = {
     constat: '2026-05-21',
     src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=CARR%C3%89',
   }, // WeRenoi, Carré
+  reb8c7154: {
+    certification: 'platine',
+    constat: '2025-01-23',
+    src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=TELEGRAM%202',
+  }, // WeRenoi, Telegram 2
   r2ce43dc0: {
     certification: 'diamant',
     constat: '2026-01-01',
@@ -667,4 +897,14 @@ export const SNEP_ALBUMS = {
     constat: '2026-03-19',
     src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=DIAMANT%20NOIR',
   }, // WeRenoi, Diamant Noir
+  r70277f43: {
+    certification: 'double-platine',
+    constat: '2026-05-14',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ZIAK&titre=AKIMBO',
+  }, // Ziak, Akimbo
+  r7090cbff: {
+    certification: 'or',
+    constat: '2023-11-30',
+    src: 'https://snepmusique.com/les-certifications/?interprete=ZIAK&titre=CHROME',
+  }, // Ziak, Chrome
 };
