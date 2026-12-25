@@ -729,7 +729,8 @@ create unique index if not exists friendships_pair on public.friendships (least(
 create index if not exists friendships_asker_idx on public.friendships (asker);
 create index if not exists friendships_target_idx on public.friendships (target);
 
--- « Bloquer » : l'autre ne peut plus demander, commenter ni réagir chez soi. Seul celui qui bloque le voit.
+-- « Bloquer » : l'autre ne peut plus demander, commenter ni réagir chez soi, et ce
+-- qu'il avait laissé sous mes avis disparaît. La liste n'est lue que par celui qui bloque (l'autre voit seulement un refus).
 create table if not exists public.blocks (
   blocker     uuid not null default auth.uid() references public.profiles (id) on delete cascade,
   blocked     uuid not null references public.profiles (id) on delete cascade,
@@ -778,8 +779,32 @@ as $$
       and not private.blocked_with(x.user_id)
   );
 $$;
-revoke execute on function private.friend_ids(), private.blocked_with(uuid), private.can_react(uuid) from public;
-grant execute on function private.friend_ids(), private.blocked_with(uuid), private.can_react(uuid) to anon, authenticated;
+-- les personnes qu'un blocage sépare de moi, dans un sens ou dans l'autre : lue une seule fois par requête
+create or replace function private.blocked_ids()
+returns setof uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select case when blocker = auth.uid() then blocked else blocker end
+  from public.blocks
+  where auth.uid() in (blocker, blocked);
+$$;
+-- « bloquer », « demander » et « commenter » passent l'un après l'autre pour une même paire de personnes
+create or replace function private.lock_pair(a uuid, b uuid)
+returns void
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  select pg_advisory_xact_lock(hashtextextended('duo:' || least(a, b)::text || greatest(a, b)::text, 0));
+$$;
+revoke execute on function private.friend_ids(), private.blocked_with(uuid), private.can_react(uuid),
+  private.blocked_ids(), private.lock_pair(uuid, uuid) from public;
+grant execute on function private.friend_ids(), private.blocked_with(uuid), private.can_react(uuid),
+  private.blocked_ids() to anon, authenticated;
 
 -- Demandes envoyées, gardées même après un refus : pas plus de 30 par jour, ni deux à la même personne en 7 jours.
 create table if not exists private.friend_asks (
@@ -801,8 +826,16 @@ begin
     new.answered_at := now();
     return new;
   end if;
+  -- ce déclencheur passe avant les règles RLS : sans ce contrôle, ses messages diraient qui a demandé qui
+  if new.asker is distinct from auth.uid() then
+    raise exception 'Demande impossible' using errcode = '42501';
+  end if;
   -- une demande à la fois par personne : deux envois simultanés ne passent pas ensemble sous la limite
   perform pg_advisory_xact_lock(hashtextextended('ami:' || new.asker::text, 0));
+  perform private.lock_pair(new.asker, new.target);
+  if private.blocked_with(new.target) then
+    raise exception 'Demande impossible' using errcode = '42501';
+  end if;
   if exists (select 1 from private.friend_asks
              where asker = new.asker and target = new.target and at > now() - interval '7 days') then
     raise exception 'Tu as déjà fait une demande à cette personne cette semaine';
@@ -820,7 +853,8 @@ drop trigger if exists friendships_guard on public.friendships;
 create trigger friendships_guard before insert or update on public.friendships
   for each row execute function public.friendships_guard();
 
--- bloquer quelqu'un met fin à l'amitié ou à la demande
+-- bloquer quelqu'un met fin à l'amitié ou à la demande, et retire ses commentaires et ses « feu » de mes avis (sinon, je ne
+-- les verrais plus et ne pourrais plus les supprimer, alors que tout le monde les lirait)
 create or replace function public.blocks_end_friendship()
 returns trigger
 language plpgsql
@@ -828,8 +862,13 @@ security definer
 set search_path = ''
 as $$
 begin
+  perform private.lock_pair(new.blocker, new.blocked);
   delete from public.friendships
   where (asker = new.blocker and target = new.blocked) or (asker = new.blocked and target = new.blocker);
+  delete from public.rating_comments c using public.ratings r
+  where r.id = c.rating_id and r.user_id = new.blocker and c.user_id = new.blocked;
+  delete from public.rating_likes l using public.ratings r
+  where r.id = l.rating_id and r.user_id = new.blocker and l.user_id = new.blocked;
   return null;
 end;
 $$;
@@ -844,7 +883,9 @@ create table if not exists public.rating_comments (
   id             uuid primary key default gen_random_uuid(),
   rating_id      uuid not null references public.ratings (id) on delete cascade,
   user_id        uuid not null default auth.uid() references public.profiles (id) on delete cascade,
-  text           text not null check (char_length(btrim(text)) between 1 and 400 and char_length(text) <= 400),
+  -- au moins un caractère qui se voit : ni espaces, ni caractères de largeur nulle seuls
+  text           text not null check (char_length(text) <= 400
+                   and regexp_replace(text, '[\s\u00AD\u200B-\u200F\u2060\uFEFF]', '', 'g') <> ''),
   reports_count  integer not null default 0 check (reports_count >= 0),
   created_at     timestamptz not null default now()
 );
@@ -859,22 +900,43 @@ create table if not exists public.rating_likes (
 );
 create index if not exists rating_likes_rating_idx on public.rating_likes (rating_id);
 
+-- commentaires envoyés, gardés un jour même s'ils sont supprimés : 6 par minute et 100 par jour
+create table if not exists private.comment_log (
+  user_id  uuid not null references public.profiles (id) on delete cascade,
+  at       timestamptz not null default now()
+);
+create index if not exists comment_log_idx on private.comment_log (user_id, at);
+revoke all on private.comment_log from public, anon, authenticated;
+
 create or replace function public.rating_comments_limit()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  owner uuid;
 begin
+  if new.user_id is distinct from auth.uid() then
+    raise exception 'Commentaire impossible' using errcode = '42501';
+  end if;
   perform pg_advisory_xact_lock(hashtextextended('com:' || new.user_id::text, 0));
-  if (select count(*) from public.rating_comments
-      where user_id = new.user_id and created_at > now() - interval '1 minute') >= 6 then
+  select user_id into owner from public.ratings where id = new.rating_id;
+  if owner <> new.user_id then
+    perform private.lock_pair(owner, new.user_id);
+    if private.blocked_with(owner) then
+      raise exception 'Commentaire impossible' using errcode = '42501';
+    end if;
+  end if;
+  delete from private.comment_log where user_id = new.user_id and at < now() - interval '1 day';
+  if (select count(*) from private.comment_log
+      where user_id = new.user_id and at > now() - interval '1 minute') >= 6 then
     raise exception 'Doucement : attends une minute avant de recommenter';
   end if;
-  if (select count(*) from public.rating_comments
-      where user_id = new.user_id and created_at > now() - interval '1 day') >= 100 then
+  if (select count(*) from private.comment_log where user_id = new.user_id) >= 100 then
     raise exception 'Limite de 100 commentaires par jour atteinte';
   end if;
+  insert into private.comment_log (user_id) values (new.user_id);
   return new;
 end;
 $$;
@@ -966,6 +1028,43 @@ drop trigger if exists social_reports_count on public.social_reports;
 create trigger social_reports_count after insert or delete on public.social_reports
   for each row execute function public.social_reports_count();
 
+-- Un avis signalé, supprimé puis republié garde ses signalements : sinon il suffirait de le reposter pour qu'il réapparaisse.
+create table if not exists private.reported_ratings (
+  user_id    uuid not null references public.profiles (id) on delete cascade,
+  item_type  text not null,
+  item_id    text not null,
+  n          integer not null,
+  primary key (user_id, item_type, item_id)
+);
+revoke all on private.reported_ratings from public, anon, authenticated;
+create or replace function public.ratings_keep_reports()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'INSERT' then
+    delete from private.reported_ratings
+    where user_id = new.user_id and item_type = new.item_type and item_id = new.item_id
+    returning n into new.reports_count;
+    new.reports_count := coalesce(new.reports_count, 0);
+    return new;
+  end if;
+  -- (compte en cours de suppression : le profil n'est déjà plus là, rien à garder)
+  if old.reports_count > 0 and exists (select 1 from public.profiles where id = old.user_id) then
+    insert into private.reported_ratings (user_id, item_type, item_id, n)
+    values (old.user_id, old.item_type, old.item_id, old.reports_count)
+    on conflict (user_id, item_type, item_id) do update set n = excluded.n;
+  end if;
+  return old;
+end;
+$$;
+revoke execute on function public.ratings_keep_reports() from public, anon, authenticated;
+drop trigger if exists ratings_keep_reports on public.ratings;
+create trigger ratings_keep_reports before insert or delete on public.ratings
+  for each row execute function public.ratings_keep_reports();
+
 -- ───────────────────────── studios ─────────────────────────
 -- Le Disquaire d'un membre : l'ambiance et dix emplacements ('a:<album>', 's:<son>' ou vide). Lu par lui et ses amis.
 create table if not exists public.studios (
@@ -1009,7 +1108,9 @@ begin
     delete from public.activities where rating_id = new.id;
   elsif tg_op = 'INSERT' or (old.score is null and old.review is null) or (old.review is null and new.review is not null) then
     insert into public.activities (user_id, kind, rating_id) values (new.user_id, 'note', new.id)
-      on conflict (rating_id) where kind = 'note' do update set created_at = now();
+      -- une fois par jour au plus : on ne remonte pas en tête en effaçant puis remettant son avis
+      on conflict (rating_id) where kind = 'note' do update set created_at = now()
+        where public.activities.created_at < now() - interval '1 day';
   end if;
   return null;
 end;
@@ -1027,6 +1128,7 @@ set search_path = ''
 as $$
 begin
   if tg_when = 'BEFORE' then
+    new.slots := array_replace(new.slots, '', null);
     new.updated_at := now();
     return new;
   end if;
@@ -1080,6 +1182,8 @@ alter table public.social_reports  enable row level security;
 alter table public.studios         enable row level security;
 alter table public.activities      enable row level security;
 alter table private.friend_asks    enable row level security;
+alter table private.comment_log    enable row level security;
+alter table private.reported_ratings enable row level security;
 
 -- amis : seules les deux personnes voient la ligne ; on demande en son nom, seul celui qui reçoit accepte, chacun peut y mettre fin
 drop policy if exists "friendships_read_own" on public.friendships;
@@ -1090,7 +1194,7 @@ create policy "friendships_ask" on public.friendships for insert to authenticate
   with check ((select auth.uid()) = asker and status = 'pending' and not private.blocked_with(target));
 drop policy if exists "friendships_accept" on public.friendships;
 create policy "friendships_accept" on public.friendships for update to authenticated
-  using ((select auth.uid()) = target and status = 'pending')
+  using ((select auth.uid()) = target and status = 'pending' and not private.blocked_with(asker))
   with check ((select auth.uid()) = target and status = 'accepted');
 drop policy if exists "friendships_end" on public.friendships;
 create policy "friendships_end" on public.friendships for delete to authenticated
@@ -1106,7 +1210,7 @@ drop policy if exists "rating_comments_read" on public.rating_comments;
 create policy "rating_comments_read" on public.rating_comments for select to anon, authenticated
   using ((select auth.uid()) = user_id
     or (reports_count < 3 and exists (select 1 from public.ratings r where r.id = rating_id)
-        and not private.blocked_with(user_id)));
+        and user_id not in (select private.blocked_ids())));
 drop policy if exists "rating_comments_insert" on public.rating_comments;
 create policy "rating_comments_insert" on public.rating_comments for insert to authenticated
   with check ((select auth.uid()) = user_id and private.can_react(rating_id));
