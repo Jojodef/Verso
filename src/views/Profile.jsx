@@ -1,5 +1,5 @@
-/* Profil et favoris : le Studio d'écoute en haut, qui suit l'onglet ouvert, puis les onglets Aperçu, Récap, Favoris, Écoutés, Ma
-   liste, Punchlines, Edits, Propositions, Références, Journal. */
+/* Profil et favoris : l'identité, puis les onglets Aperçu, Récap, Favoris, Écoutés, Ma liste, Punchlines, Edits,
+   Propositions, Références, Journal. */
 import { useState } from 'react';
 import { S, O, RK, XP, typeOf } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
@@ -13,7 +13,6 @@ import { EdGrid } from '../components/cards/EdCard.jsx';
 import { PrestigePanel } from '../components/Prestige.jsx';
 import { NoteRow } from '../components/cards/SongRow.jsx';
 import ScrollTabs from '../components/ScrollTabs.jsx';
-import Studio from '../components/studio/Studio.jsx';
 import { ProposalsTab } from '../components/Proposals.jsx';
 import { Bdg, Cover, Empty, Hb } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -537,7 +536,6 @@ export default function Profile() {
           </p>
         </div>
       </section>
-      <Studio />
       <ScrollTabs
         label="Rubriques du profil"
         tabs={T}

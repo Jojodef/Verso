@@ -44,7 +44,7 @@ export default function Inspector() {
       onBackdrop={() => dispatch({ type: 'vix' })}
     >
       {!v ? null : Scene ? (
-        <Scene key={v.al} al={v.al} s={v.s} keep={v.keep} />
+        <Scene key={v.al} al={v.al} s={v.s} keep={v.keep} deck={v.deck} />
       ) : (
         <p className="mut text-sm" role="status">
           Chargement…

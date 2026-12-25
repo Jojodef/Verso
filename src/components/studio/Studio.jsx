@@ -1,14 +1,14 @@
-/* Studio d'écoute, en haut du profil : la pièce suit l'onglet ouvert (voir roomOf). La platine lance l'extrait officiel de
-   30 s, la télé ouvre le clip ou un edit du disque posé, un disque des étagères vient sur la platine. */
-import { useEffect, useState } from 'react';
+/* Studio d'écoute du Disquaire : la pièce montre ce qu'on a choisi (`st.dq`, voir roomOf). La platine lance l'extrait
+   officiel de 30 s, la télé ouvre le clip ou un edit du disque posé, une pochette s'ouvre dans l'inspecteur 3D, d'où on
+   peut la poser sur la platine. */
+import { useEffect } from 'react';
 import { S, artistLine } from '../../data/index.js';
 import { canPreview } from '../../lib/preview.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { vinylOf } from '../../store/prestige.js';
 import { nm } from '../../store/selectors.js';
-import { albumOf, roomOf, swap, trackFor, tvOf } from '../../store/studio.js';
-import { useNav } from '../../store/useNav.js';
+import { albumOf, slotsOf, trackFor, tvOf } from '../../store/studio.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import StudioRoom from './StudioRoom.jsx';
@@ -30,15 +30,11 @@ const EMPTY = {
   w: 'Note un album ou un son : tes mieux notés viennent ici.',
 };
 
-export default function Studio() {
+/** head : le titre de la page et le choix de ce que la pièce montre (au-dessus d'elle, ou à côté sur grand écran). */
+export default function Studio({ head }) {
   const { st, dispatch } = useApp();
-  const nav = useNav();
   const { p, toggle, release } = usePlayer();
-  const room = roomOf(st, st.tab);
-  // les disques déplacés à la main, oubliés dès que la pièce change
-  const sig = room.source + room.slots.join();
-  const [moved, setMoved] = useState(null);
-  const slots = moved?.sig === sig ? moved.slots : room.slots;
+  const { source, slots } = slotsOf(st);
 
   const key = slots[0],
     track = trackFor(st, key),
@@ -47,19 +43,15 @@ export default function Studio() {
     heard = !!track && canPreview(track),
     tv = tvOf(st, key),
     { tier, next, xp } = vinylOf(st),
-    choose = room.source === 'mine' || room.source === 'classics';
+    choose = source === 'mine' || source === 'classics';
 
-  // l'extrait se coupe quand le disque change, quand on change d'onglet et quand on quitte le profil
-  useEffect(() => (track ? () => release(track, 'prof') : undefined), [track, st.tab, release]);
+  // l'extrait se coupe quand le disque change, quand la pièce montre autre chose et quand on quitte le Disquaire
+  useEffect(() => (track ? () => release(track, 'dq') : undefined), [track, st.dq, release]);
 
-  // l'inspecteur 3D : `keep` = le titre que la platine sait déjà arrêter
+  // l'inspecteur 3D : `keep` = le titre que la platine sait déjà arrêter, `deck` = le disque qu'on pourra y poser
   const inspect = i => {
     const k = slots[i];
-    if (k) dispatch({ type: 'vio', al: albumOf(k), s: k[0] === 's' ? k.slice(2) : null, keep: track });
-  };
-  const open = () => {
-    if (!key) return;
-    nav(key[0] === 's' ? { v: 'tr', s: key.slice(2) } : { v: 'al', al: key.slice(2) });
+    if (k) dispatch({ type: 'vio', al: albumOf(k), s: k[0] === 's' ? k.slice(2) : null, keep: track, deck: k });
   };
   const deck = () => {
     if (heard) toggle(track);
@@ -100,22 +92,24 @@ export default function Studio() {
 
   return (
     <section className="st" aria-label="Studio d’écoute">
-      <StudioRoom
-        theme={st.studio.theme}
-        slots={slots}
-        on={on}
-        tier={tier[1]}
-        tierLabel={`${tier[2]} au mur : ${xp} XP`}
-        tv={{ kind: tv.kind, label: tvLabel }}
-        osd={osd}
-        deckLabel={deckLabel}
-        onPick={i => setMoved({ sig, slots: swap(slots, i) })}
-        onSleeve={open}
-        onDeck={deck}
-        onTv={watch}
-        onFill={choose ? () => dispatch({ type: 'roomo' }) : null}
-        onInspect={inspect}
-      />
+      <div className="st-head">{head}</div>
+      <div className="st-view">
+        <StudioRoom
+          theme={st.studio.theme}
+          slots={slots}
+          on={on}
+          tier={tier[1]}
+          tierLabel={`${tier[2]} au mur : ${xp} XP`}
+          tv={{ kind: tv.kind, label: tvLabel }}
+          osd={osd}
+          deckLabel={deckLabel}
+          onCover={inspect}
+          inspecting={!!st.vi}
+          onDeck={deck}
+          onTv={watch}
+          onFill={choose ? () => dispatch({ type: 'roomo' }) : null}
+        />
+      </div>
       <div className="st-info">
         <div className="flex items-center gap-3">
           <button
@@ -129,7 +123,7 @@ export default function Studio() {
             <Icon n={on ? 'q' : 'p'} fill size={20} />
           </button>
           <div className="min-w-0">
-            <p className="mut text-xs">{SOURCES[room.source]}</p>
+            <p className="mut text-xs">{SOURCES[source]}</p>
             {key ? (
               <>
                 <p className="font-bold break-words">{nm(key)}</p>
@@ -140,10 +134,10 @@ export default function Studio() {
             ) : (
               <p className="text-sm">
                 {slots.some(Boolean)
-                  ? 'Choisis un disque sur les étagères pour le poser sur la platine.'
+                  ? 'Touche une pochette des étagères : tu pourras la poser sur la platine.'
                   : st.cpt === 'lecture'
                     ? 'Lecture de ton compte…'
-                    : EMPTY[room.source]}
+                    : EMPTY[source]}
               </p>
             )}
           </div>
@@ -183,7 +177,9 @@ export default function Studio() {
             Modifier
           </button>
         </div>
-        {slots.some(Boolean) ? <p className="mut mt-2 text-xs">Appui long sur une pochette : la voir en 3D.</p> : null}
+        <p className="mut mt-2 text-xs">
+          {slots.some(Boolean) ? 'Touche une pochette pour la voir en 3D. ' : ''}Glisse de côté pour incliner la pièce.
+        </p>
         <p className="mut mt-1 text-xs">
           <b className="text-tx">{tier[2]}</b> au mur
           {next ? (

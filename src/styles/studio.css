@@ -1,6 +1,6 @@
-/* Verso · src/styles/studio.css : le Studio d'écoute du profil (components/studio/). La pièce garde le rapport 464 × 530 et
-   ses tailles sont en cqw : tout suit sa largeur. Rien n'est posé sur les pochettes : ni reflet, ni filtre, ni fond flou, et
-   seuls le disque et l'écran bougent (transformations, donc sans redessiner la pièce). */
+/* Verso · src/styles/studio.css : le Studio d'écoute du Disquaire (components/studio/). La pièce garde le rapport 452 × 520
+   et ses tailles sont en cqw : tout suit sa largeur. Rien n'est posé sur les pochettes : ni reflet, ni filtre, ni fond flou.
+   Ne bougent que le disque, l'écran et l'inclinaison (des transformations, donc sans redessiner la pièce). */
 
 /* ambiances : cadre, murs, sol, bois, lumière, pochettes de secours ([data-room] sert aussi à la fenêtre « Modifier »).
    « Charbon & Ambre » est la base ; les trois autres ne redisent que ce qu'elles changent. */
@@ -202,42 +202,111 @@
   --rm-i4: #efede5;
 }
 
-/* la section : la vignette et sa légende ; sur grand écran, la légende passe à côté */
-.st {
-  margin: 1.25rem -8px 0.5rem;
+/* la page : le titre et le choix, la pièce, puis la platine et ses commandes ; sur grand écran, la pièce à gauche */
+body[data-v='dq'] #app {
+  padding-top: 0.75rem;
 }
+.st {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.st-head h1 {
+  margin-bottom: 0.25rem;
+}
+.st-view {
+  margin-inline: -10px;
+}
+/* aussi grande que la largeur le permet, sans dépasser la hauteur de l'écran (téléphone couché) */
 .st-room {
   position: relative;
-  aspect-ratio: 464 / 530;
+  width: min(100%, max(18rem, calc((100svh - 9rem) * 452 / 520)));
+  margin-inline: auto;
+  aspect-ratio: 452 / 520;
   overflow: hidden;
   container-type: inline-size;
   border: 1px solid var(--line);
   border-radius: var(--r-card);
   background: radial-gradient(115% 90% at 34% 36%, var(--rm-bg-1), var(--rm-bg-2) 78%);
+  cursor: grab;
+}
+/* au doigt, le glissement vertical reste le défilement de la page */
+.st-room.lp {
+  touch-action: pan-y pinch-zoom;
+}
+.st-room.turning,
+.st-room.turning button {
+  cursor: grabbing;
 }
 .st-info {
-  padding: 0.75rem 8px 0;
+  padding-top: 0.75rem;
 }
 @media (min-width: 640px) {
   .st {
-    margin-inline: 0;
-    max-width: 32rem;
+    max-width: 40rem;
+    margin-inline: auto;
   }
-  .st-info {
-    padding-inline: 0;
+  .st-view {
+    margin-inline: 0;
   }
 }
 @media (min-width: 900px) {
   .st {
-    display: grid;
-    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-    gap: 2rem;
-    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
     max-width: none;
   }
+  .st-view {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .st-room {
+    width: min(40rem, max(22rem, calc((100svh - 8rem) * 452 / 520)), 100vw - 24rem);
+  }
+  .st-head {
+    grid-area: 1 / 2;
+  }
   .st-info {
+    grid-area: 2 / 2;
     padding-top: 0;
   }
+}
+
+/* La pièce pivote dans son cadre, qui reste droit (useTilt.js). Chaque plan est à plat : ils sont parallèles, le
+   navigateur les range par profondeur et ils ne se croisent jamais (pas de scintillement). L'échelle compense la
+   perspective : à plat, tout tombe exactement à sa place. */
+.st-cam {
+  position: absolute;
+  inset: 0;
+  perspective: 240cqw;
+}
+.st-dio {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.st-lay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateZ(calc(var(--z) * 1cqw)) scale(calc(1 - var(--z) / 240));
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.st-lay button {
+  pointer-events: auto;
+}
+.st-z0 {
+  --z: 0;
+}
+.st-z1 {
+  --z: 3.5;
+}
+.st-z2 {
+  --z: 6;
+}
+/* le fil de la suspension dépasse le dessin vers le haut : c'est le cadre qui le coupe */
+.st-z2 > .st-decor {
+  overflow: visible;
 }
 
 /* décor : la coque */
@@ -603,6 +672,21 @@
 }
 button.st-rec:hover .st-in {
   translate: 0 -5%;
+}
+/* touchée, la pochette sort du mur avant que l'inspecteur s'ouvre (POP, StudioRoom.jsx) */
+.st-rec.pop {
+  z-index: 1;
+}
+.st-rec.pop .st-in {
+  animation: st-pop 0.23s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.st-room .st-rec.pop .cv {
+  box-shadow: 4px 12px 18px -6px var(--rm-drop);
+}
+@keyframes st-pop {
+  to {
+    transform: perspective(460px) translate3d(0, -7%, 60px) rotateY(-18deg);
+  }
 }
 .st-room .cv {
   width: 100%;

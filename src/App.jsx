@@ -21,6 +21,7 @@ import { PlayerProvider } from './store/PlayerContext.jsx';
 import Album from './views/Album.jsx';
 import Artist from './views/Artist.jsx';
 import Catalogue from './views/Catalogue.jsx';
+import Disquaire from './views/Disquaire.jsx';
 import Edits from './views/Edits.jsx';
 import Home from './views/Home.jsx';
 import Profile from './views/Profile.jsx';
@@ -31,6 +32,7 @@ const VIEWS = {
   home: Home,
   pl: Punchlines,
   ed: Edits,
+  dq: Disquaire,
   prof: Profile,
   al: Album,
   tr: Track,

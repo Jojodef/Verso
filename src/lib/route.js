@@ -1,11 +1,11 @@
 /* Adresses du site ⇄ état de navigation (v, al, tk, ar, cat). Une adresse inconnue donne null (on reste sur l'accueil).
-   /  /punchlines  /edits  /profil  /albums  /sons  /album/:id  /son/:id  /artiste/:id */
+   /  /punchlines  /edits  /disquaire  /profil  /albums  /sons  /album/:id  /son/:id  /artiste/:id */
 import { AL, S } from '../data/index.js';
 import { actuel } from '../data/fusions.js';
 import { artistId, artistInfo } from '../store/artists.js';
 
-const TOP = { '/punchlines': 'pl', '/edits': 'ed', '/profil': 'prof' };
-const PATH = { home: '/', pl: '/punchlines', ed: '/edits', prof: '/profil' };
+const TOP = { '/punchlines': 'pl', '/edits': 'ed', '/disquaire': 'dq', '/profil': 'prof' };
+const PATH = { home: '/', pl: '/punchlines', ed: '/edits', dq: '/disquaire', prof: '/profil' };
 
 /** Adresse d'un état de navigation. */
 export function toPath(st) {
@@ -50,6 +50,6 @@ export function toTitle(st) {
             ? st.cat === 'sons'
               ? 'Sons à noter'
               : 'Albums'
-            : { pl: 'Punchlines', ed: 'Edits', prof: 'Profil' }[st.v];
+            : { pl: 'Punchlines', ed: 'Edits', dq: 'Disquaire', prof: 'Profil' }[st.v];
   return n ? n + ' · Verso' : TITLE;
 }

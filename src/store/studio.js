@@ -1,6 +1,6 @@
-/* Studio d'écoute du profil : les 10 disques exposés (1 sur la platine, 9 sur les trois étagères), le thème de la
-   pièce, et ce que la pièce montre selon l'onglet. Le choix et le thème sont gardés sur l'appareil (aucune table Supabase
-   pour eux) ; ce qu'on relit est revérifié. */
+/* Studio d'écoute du Disquaire : les 10 disques exposés (1 sur la platine, 9 sur les trois étagères), le thème de la
+   pièce, ce que la pièce montre (`st.dq`) et le disque qu'on a posé sur la platine (`st.deck`). Le choix des disques et le
+   thème sont gardés sur l'appareil (aucune table Supabase pour eux) ; ce qu'on relit est revérifié. */
 import { AL, S } from '../data/index.js';
 import { CLASSIQUES } from '../data/classiques.js';
 import { actuel } from '../data/fusions.js';
@@ -92,8 +92,17 @@ export const bestOf = st =>
     .sort((a, b) => (a[0][0] === 'a' ? 0 : 1) - (b[0][0] === 'a' ? 0 : 1) || b[1] - a[1])
     .map(x => x[0]);
 
+/** Ce que la pièce peut montrer : [clé de `st.dq`, nom]. */
+export const SHELVES_OF = [
+  ['a', 'Vitrine'],
+  ['f', 'Favoris'],
+  ['l', 'Écoutés'],
+  ['q', 'Ma liste'],
+  ['w', 'Mon top'],
+];
+
 /**
- * Ce que la pièce montre pour l'onglet `tab` du profil : { source, slots }.
+ * Ce que la pièce montre pour `tab` (une clé de SHELVES_OF) : { source, slots }.
  * Favoris et Écoutés : les plus récents, le dernier sur la platine. Ma liste : sur les étagères, la platine reste libre. Récap : mes mieux notés, albums puis sons. Ailleurs : ma vitrine (source 'mine', ou 'classics').
  */
 export function roomOf(st, tab) {
@@ -110,6 +119,13 @@ export function swap(slots, i) {
   const out = [...slots];
   [out[0], out[i]] = [out[i], out[0]];
   return out;
+}
+
+/** La pièce telle qu'on la voit : la source choisie, le disque posé à la main venu sur la platine. */
+export function slotsOf(st) {
+  const room = roomOf(st, st.dq),
+    i = st.deck ? room.slots.indexOf(st.deck) : -1;
+  return i > 0 ? { source: room.source, slots: swap(room.slots, i) } : room;
 }
 
 /** Le titre qu'on écoute pour un disque : le son lui-même, sinon de l'album mon favori, mon mieux noté, son classique. */

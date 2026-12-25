@@ -20,7 +20,7 @@ import {
 } from './selectors.js';
 import { isClassic } from './artists.js';
 import { cleanEdit, loadLocalEdits } from './edits.js';
-import { cleanStudio, loadStudio } from './studio.js';
+import { cleanKey, cleanStudio, loadStudio } from './studio.js';
 import { NOFILTER } from './filters.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
@@ -116,7 +116,9 @@ export const initialState = () => ({
   ...loadLocalEdits(), // ned + el, de même
   studio: loadStudio(), // Studio d'écoute du profil : disques exposés et thème, gardés sur l'appareil (studio.js)
   studioEdit: false, // fenêtre « Modifier » du studio
-  vi: null, // inspecteur 3D d'une pochette : { al, s, keep }
+  vi: null, // inspecteur 3D d'une pochette : { al, s, keep, deck }
+  dq: 'a', // Disquaire : ce que la pièce montre (SHELVES_OF, studio.js)
+  deck: null, // Disquaire : le disque posé à la main sur la platine (clé 'a:…' ou 's:…'), oublié au rechargement
   // prop : propositions de l'utilisateur, gardées dans le localStorage : { ann: [], pl: [] }
   // retours visuels
   toast: null,
@@ -629,22 +631,24 @@ export function reducer(st, a) {
         };
       return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »', 'Avis publié');
     }
-    case 'vio': // inspecteur 3D : `s` si le disque est un son, `keep` = l'extrait que la page sait déjà arrêter
-      return AL[a.al] ? { ...st, vi: { al: a.al, s: a.s || null, keep: a.keep || null } } : st;
+    case 'vio': // inspecteur 3D : `s` si le disque est un son, `keep` = l'extrait que la page sait déjà arrêter,
+      // `deck` = la clé du disque quand on vient du Disquaire : on peut alors le poser sur la platine
+      return AL[a.al] ? { ...st, vi: { al: a.al, s: a.s || null, keep: a.keep || null, deck: cleanKey(a.deck) } } : st;
+    case 'deck': {
+      const key = cleanKey(a.key);
+      return key ? { ...st, deck: key } : st;
+    }
     case 'vix':
       return { ...st, vi: null };
     case 'roomo': // Studio d'écoute : fenêtre « Modifier »
       return { ...st, studioEdit: true };
     case 'roomx':
       return { ...st, studioEdit: false };
-    case 'roomSave': {
-      // sur Favoris, Écoutés, Ma liste et Récap, la pièce montre le contenu de l'onglet (studio.js, roomOf) : le dire
-      const hidden = ['f', 'l', 'q', 'w'].includes(st.tab);
+    case 'roomSave': // on revient sur la vitrine : sinon, depuis « Favoris » par exemple, on ne verrait pas ses choix
       return toast(
-        { ...st, studio: cleanStudio(a.studio), studioEdit: false },
-        hidden ? 'Studio enregistré : tes disques s’affichent sur l’Aperçu' : 'Studio enregistré sur cet appareil'
+        { ...st, studio: cleanStudio(a.studio), studioEdit: false, dq: 'a', deck: null },
+        'Studio enregistré sur cet appareil'
       );
-    }
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
       return S[a.s] ? { ...st, rm: { s: a.s } } : st;
     case 'rvx':

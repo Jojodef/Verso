@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AL, S } from '../data/index.js';
-import { initialState } from './reducer.js';
-import { SLOTS, albumOf, bestOf, cleanStudio, roomOf, swap, trackFor, tvOf } from './studio.js';
+import { fromPath, toPath } from '../lib/route.js';
+import { initialState, reducer } from './reducer.js';
+import { SHELVES_OF, SLOTS, albumOf, bestOf, cleanStudio, roomOf, slotsOf, swap, trackFor, tvOf } from './studio.js';
 
 const [a1, a2, a3, a4] = Object.keys(AL).filter(i => AL[i].tr.length > 3);
 const vide = () => ({ ...initialState(), studio: { theme: 'charbon', slots: null } });
@@ -73,4 +74,32 @@ test('studio : la télé n’ouvre que ce qui existe', () => {
   const edit = { id: 'e1', s, al: S[s].al, p: 'TikTok', t: [], l: 0, u: '*', uid: null };
   const tv = tvOf({ ...vide(), ned: [edit] }, 'a:' + a1);
   assert.deepEqual([tv.kind, tv.edit.id, tv.list], ['edit', 'e1', ['e1']]);
+});
+
+test('disquaire : un disque posé à la main vient sur la platine, et un seul échange à la fois', () => {
+  const slots = cleanStudio({ slots: ['a:' + a1, 'a:' + a2, 'a:' + a3, 'a:' + a4] }).slots;
+  let st = { ...vide(), studio: { theme: 'charbon', slots } };
+  assert.equal(slotsOf(st).slots, slots); // rien de posé : la vitrine telle quelle
+  st = reducer(st, { type: 'deck', key: 'a:' + a3 });
+  assert.deepEqual(slotsOf(st).slots.slice(0, 4), ['a:' + a3, 'a:' + a2, 'a:' + a1, 'a:' + a4]);
+  st = reducer(st, { type: 'deck', key: 'a:' + a4 }); // le précédent retourne à sa place
+  assert.deepEqual(slotsOf(st).slots.slice(0, 4), ['a:' + a4, 'a:' + a2, 'a:' + a3, 'a:' + a1]);
+  assert.equal(reducer(st, { type: 'deck', key: 'a:parti' }), st);
+  // un disque que la pièce ne montre pas n'y change rien
+  assert.deepEqual(slotsOf({ ...st, dq: 'f' }), roomOf(st, 'f'));
+});
+
+test('disquaire : l’inspecteur sait d’où il vient, et enregistrer ramène à la vitrine', () => {
+  const ouvert = reducer(vide(), { type: 'vio', al: a1, deck: 'a:' + a1 });
+  assert.equal(ouvert.vi.deck, 'a:' + a1);
+  assert.equal(reducer(vide(), { type: 'vio', al: a1 }).vi.deck, null); // fiche album
+  assert.equal(reducer(vide(), { type: 'vio', al: a1, deck: 'x' }).vi.deck, null);
+  const st = reducer({ ...vide(), dq: 'q', deck: 'a:' + a2 }, { type: 'roomSave', studio: { theme: 'warm' } });
+  assert.deepEqual([st.dq, st.deck, st.studio.theme], ['a', null, 'warm']);
+  assert.ok(SHELVES_OF.some(([k]) => k === vide().dq));
+});
+
+test('disquaire : son adresse', () => {
+  assert.equal(toPath({ v: 'dq' }), '/disquaire');
+  assert.deepEqual(fromPath('/disquaire/'), { v: 'dq' });
 });
