@@ -174,3 +174,23 @@ test('TikTok n’est chargé qu’après un clic annoncé : sa carte, ou le bout
   assert.deepEqual([suivant.ed, suivant.edtt], ['tk', false]);
   assert.equal(reducer(suivant, { type: 'edtt' }).edtt, true);
 });
+
+test('lecteur : « précédent / suivant » redemande avant de charger TikTok', () => {
+  const list = [row('e1'), row('e2')].map(cleanEdit);
+  const base = reducer(initialState(), { type: 'edits', list });
+  // toucher la carte vaut pour cet edit
+  let st = reducer(base, { type: 'edo', id: 'e1', list: ['e1', 'e2'] });
+  assert.equal(st.edtt, true);
+  for (const [d, id] of [
+    [1, 'e2'],
+    [-1, 'e1'],
+  ]) {
+    st = reducer(st, { type: 'edv', d });
+    assert.deepEqual([st.ed, st.edtt], [id, false]);
+    st = reducer(st, { type: 'edtt' }); // « Charger la vidéo »
+    assert.equal(st.edtt, true);
+  }
+  // un seul edit : « suivant » reste sur la même vidéo, qui n'est pas coupée
+  const seul = reducer(reducer(base, { type: 'edo', id: 'e1', list: ['e1'] }), { type: 'edv', d: 1 });
+  assert.deepEqual([seul.ed, seul.edtt], ['e1', true]);
+});
