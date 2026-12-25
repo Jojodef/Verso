@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { choisirArtiste, completer, creditDeezer, dureeMs, fiche, trierDisques } from './discographie-deezer.mjs';
+import {
+  choisirArtiste,
+  completer,
+  creditDeezer,
+  dureeMs,
+  estSien,
+  fiche,
+  trierDisques,
+} from './discographie-deezer.mjs';
 
 const disque = (id, record_type, title, release_date, titres = [title], artiste = 7) => ({
   id,
@@ -166,4 +174,13 @@ test('durée : les secondes arrondies à 60 font avancer la minute', () => {
   assert.equal(dureeMs(59600), '1:00');
   assert.equal(dureeMs(228346), '3:48');
   assert.equal(dureeMs(0), null);
+});
+
+test('un disque désigné à la main doit être un disque de l’artiste', () => {
+  const c = (id, name, role = 'Main') => ({ id, name, role });
+  const disque = { artist: { id: 1 }, contributors: [c(1, 'Myth Syzer'), c(2, '8ruki'), c(3, 'Invité', 'Featured')] };
+  assert.ok(estSien(disque, '8ruki'));
+  assert.ok(estSien(disque, 'Myth Syzer'));
+  assert.ok(!estSien(disque, 'Invité'));
+  assert.ok(!estSien(disque, 'Jul'));
 });

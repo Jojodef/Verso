@@ -19,6 +19,7 @@
  *
  * `{ titre, complement: <id d’album Deezer> }` désigne le même disque sur Deezer : on en prend la pochette que Cover Art
  * Archive n’a pas et les durées que MusicBrainz ne donne pas (`completer`, discographie-deezer.mjs).
+ * `{ titre, deezerSeul: <id d’album Deezer> }` ajoute un disque absent de MusicBrainz, lu entièrement sur Deezer.
  *
  * `wikidata: 'Q…'` : la fiche de l’artiste quand MusicBrainz ne la relie pas (bio, photo).
  *
@@ -38,7 +39,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { completer, discographieDeezer, dureeMs } from './discographie-deezer.mjs';
+import { completer, discographieDeezer, disqueDeezer, dureeMs } from './discographie-deezer.mjs';
 import { deezer } from '../../scripts/sync-frise.mjs';
 import { pochetteRepond } from './pochette.mjs';
 
@@ -393,9 +394,16 @@ async function recenser(entree) {
     albums = repli.albums;
     manquants = repli.introuvables.map(titre => ({ titre, proches: [] }));
   } else {
-    const choix = entree.albums ? choisir(tous, entree.albums) : { gardes: tous.slice(0, MAX_ALBUMS), manquants: [] };
+    const seulsDeezer = (entree.albums || []).filter(x => x.deezerSeul); // disques que MusicBrainz n'a pas
+    const choix = entree.albums
+      ? choisir(
+          tous,
+          entree.albums.filter(x => !x.deezerSeul)
+        )
+      : { gardes: tous.slice(0, MAX_ALBUMS), manquants: [] };
     manquants = choix.manquants;
     for (const g of choix.gardes) albums.push(await detailAlbum(g));
+    for (const x of seulsDeezer) albums.push(await disqueDeezer(x.deezerSeul, propre(a.name)));
   }
   return {
     id: slug(a.name),

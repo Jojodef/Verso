@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-25T13:00:04.073Z",
+  "genere_le": "2026-12-25T15:21:11.991Z",
   "artistes": [
     {
       "id": "iam",
@@ -397,8 +397,8 @@
       "id": "8ruki",
       "nom": "8ruki",
       "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
-      "albums": 6,
-      "titres": 89
+      "albums": 7,
+      "titres": 90
     }
   ]
 }
