@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "verifier": "node tools/verifier-catalogue.mjs",
     "sync:frise": "node scripts/sync-frise.mjs",
-    "test:sync": "node --test scripts/sync-frise.test.mjs tools/recensement/certifications.test.mjs tools/recensement/importer.test.mjs tools/recensement/discographie-deezer.test.mjs tools/recensement/credits.test.mjs",
+    "test:sync": "node --test scripts/sync-frise.test.mjs tools/recensement/certifications.test.mjs tools/recensement/importer.test.mjs tools/recensement/discographie-deezer.test.mjs tools/recensement/credits.test.mjs tools/recensement/pochette.test.mjs",
     "test": "npm run test:sync && node --test src/lib/*.test.mjs src/store/*.test.mjs",
     "recenser": "node tools/recensement/recenser.mjs",
     "recenser:spotify": "node tools/recensement/spotify.mjs",
@@ -20,6 +20,7 @@
     "importer": "node tools/recensement/importer.mjs",
     "recenser:photos": "node tools/recensement/photos.mjs && prettier --write src/data/photos.js",
     "recenser:catalogue": "node tools/recensement/vers-catalogue.mjs && prettier --write src/data/recense.js",
+    "recenser:reverifier-pochettes": "node tools/recensement/reverifier-pochettes.mjs",
     "recenser:pochettes": "node tools/recensement/vers-catalogue.mjs --pochettes && prettier --write src/data/recense.js"
   },
   "dependencies": {

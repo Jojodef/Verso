@@ -196,7 +196,7 @@
       "pochette": {
         "url_250": "https://coverartarchive.org/release-group/37f69b20-50ac-4589-bb81-68a014367d74/front-250",
         "url_500": "https://coverartarchive.org/release-group/37f69b20-50ac-4589-bb81-68a014367d74/front-500",
-        "existe": null
+        "existe": true
       },
       "titres": [
         {

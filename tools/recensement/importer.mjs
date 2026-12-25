@@ -119,6 +119,7 @@ async function principal() {
     if (regles.length) writeFileSync(CONFIG, ajouterReglages(readFileSync(CONFIG, 'utf8'), regles));
     if (!ids.length) throw new Error(`aucun artiste recensé : ${rates.join(', ')}`);
 
+    lancer('tools/recensement/reverifier-pochettes.mjs'); // une pochette restée « inconnue » lors d'une panne
     lancer('tools/recensement/vers-catalogue.mjs', '--pochettes');
     mettreEnForme(['src/data/recense.js']);
     lancer('tools/recensement/extraits.mjs', '--nouveaux');

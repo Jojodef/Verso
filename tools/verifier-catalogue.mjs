@@ -178,6 +178,11 @@ for (const k of Object.keys(P)) {
 }
 
 const reels = Object.values(AL).filter(a => a.reel);
+// une vraie pochette qui manque se voit à l'écran : qu'elle ne passe pas inaperçue
+if (reels.some(a => a.reel.vraiePochette))
+  for (const [id, a] of Object.entries(AL))
+    if (a.reel && a.img.startsWith('data:'))
+      notes.push(`${id} « ${a.t} » (${a.ar}) : pochette de secours, voir npm run recenser:reverifier-pochettes`);
 console.log(
   `${Object.keys(AL).length} albums (${reels.length} vrais, ${reels.filter(a => a.certification).length} certifiés), ${Object.keys(S).length} sons`
 );

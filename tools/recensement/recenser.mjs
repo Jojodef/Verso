@@ -33,6 +33,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discographieDeezer } from './discographie-deezer.mjs';
+import { pochetteRepond } from './pochette.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SORTIE = join(HERE, 'sortie');
@@ -132,17 +133,13 @@ async function pochetteExiste(url) {
     }
   }
   await sleep(150);
-  try {
-    // la pochette existe quand Cover Art Archive redirige vers son hébergeur : inutile de suivre la redirection
-    const res = await fetch(url, { method: 'HEAD', headers: { 'User-Agent': UA }, redirect: 'manual' });
-    if (!res.ok && ![301, 302, 307, 308, 404].includes(res.status)) return null; // panne : inconnu, pas « non »
-    const ok = res.status !== 404;
+  const ok = await pochetteRepond(url, { ua: UA });
+  // « inconnu » n'est pas mis en cache : le prochain passage redemandera
+  if (ok !== null) {
     await mkdir(CACHE, { recursive: true });
     await writeFile(fichier, JSON.stringify({ ok }));
-    return ok;
-  } catch {
-    return null; // inconnu : réseau en échec, on ne le met pas en cache
   }
+  return ok;
 }
 
 /* ---------- nettoyage (règles simples, sans IA) ---------- */

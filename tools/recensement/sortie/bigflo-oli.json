@@ -539,7 +539,7 @@
       "pochette": {
         "url_250": "https://coverartarchive.org/release-group/832fe3b6-2fe3-406f-b9e5-22c6fa797548/front-250",
         "url_500": "https://coverartarchive.org/release-group/832fe3b6-2fe3-406f-b9e5-22c6fa797548/front-500",
-        "existe": null
+        "existe": true
       },
       "titres": [
         {
@@ -712,7 +712,7 @@
       "pochette": {
         "url_250": "https://coverartarchive.org/release-group/946c11a5-e7b8-4fc9-a5c5-5559524329f1/front-250",
         "url_500": "https://coverartarchive.org/release-group/946c11a5-e7b8-4fc9-a5c5-5559524329f1/front-500",
-        "existe": null
+        "existe": true
       },
       "titres": [
         {

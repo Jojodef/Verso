@@ -762,7 +762,7 @@
       "pochette": {
         "url_250": "https://coverartarchive.org/release-group/41f2d1fe-1d51-46f7-b5a0-09dc0fd4101b/front-250",
         "url_500": "https://coverartarchive.org/release-group/41f2d1fe-1d51-46f7-b5a0-09dc0fd4101b/front-500",
-        "existe": null
+        "existe": true
       },
       "titres": [
         {
