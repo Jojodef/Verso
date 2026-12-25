@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AL, S, P, O } from '../data/index.js';
 import { nz } from '../lib/format.js';
+import { pick } from '../lib/find.js';
 import { allArtists } from '../store/artists.js';
 import { useNav } from '../store/useNav.js';
 import { Cover } from './ui/Media.jsx';
@@ -10,9 +11,7 @@ const SUGGEST = ['Kaaris', 'Or noir', 'Booba', 'Deux frères'];
 
 /** Résultats pour une requête déjà normalisée (sans accents, en minuscules). */
 function find(q) {
-  const so = Object.keys(S)
-      .filter(i => nz(S[i].t + ' ' + AL[S[i].al].ar + ' ' + AL[S[i].al].t).includes(q))
-      .slice(0, 4),
+  const so = pick(Object.keys(S), i => nz(S[i].t + ' ' + AL[S[i].al].ar + ' ' + AL[S[i].al].t), q),
     al = Object.keys(AL)
       .filter(i => nz(AL[i].t + ' ' + AL[i].ar).includes(q))
       .slice(0, 4),

@@ -2,6 +2,7 @@
    AL : albums, S : sons. */
 import { ALR, SR } from './recense.js';
 import { MEDIAS } from './medias.js';
+import { INVITES } from './invites.js';
 import { SNEP } from './certifications.js';
 import { SNEP_ALBUMS } from './certifications-albums.js';
 import { CERTIFS } from '../lib/certif.js';
@@ -20,6 +21,11 @@ const SORTIES_RECENSEES = Object.fromEntries(
 /* Nouveautés trouvées par scripts/sync-frise.mjs (Deezer, SNEP) : fichier généré, jamais mélangé aux données saisies à la main. */
 Object.entries(ALBUMS_AUTO).forEach(([id, { sortie, ...a }]) => (AL[id] = a));
 Object.assign(S, SONS_AUTO);
+
+/* Invités ajoutés au titre (voir invites.js). */
+Object.entries(INVITES).forEach(([id, nom]) => {
+  if (S[id]) S[id] = { ...S[id], t: `${S[id].t} (feat. ${nom})` };
+});
 
 /* Clips YouTube et exclus SoundCloud : champs youtubeUrl / soundcloudUrl ajoutés aux sons (voir medias.js). */
 Object.entries(MEDIAS).forEach(([id, m]) => {

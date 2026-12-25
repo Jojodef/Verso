@@ -7,6 +7,7 @@ import { PHOTOS } from '../src/data/photos.js';
 import { PHOTOS_MAISON } from '../src/data/photos-maison.js';
 import { EXTRAITS } from '../src/data/extraits.js';
 import { MEDIAS } from '../src/data/medias.js';
+import { INVITES } from '../src/data/invites.js';
 import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from '../src/data/sync-auto.js';
 import { slug } from '../src/lib/slug.js';
@@ -75,6 +76,8 @@ for (const [id, m] of Object.entries(MEDIAS)) {
   else if ((m.youtubeUrl && !mediaOf(S[id]).yt) || (m.soundcloudUrl && !mediaOf(S[id]).sc))
     err(id, 'adresse YouTube ou SoundCloud invalide');
 }
+
+for (const id of Object.keys(INVITES)) if (!S[id]) err(id, 'invité d’un identifiant inconnu (invites.js)');
 
 // frise des vrais artistes : rien sans date valide ni source
 const slugsReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [slug(a.ar)] : [])));

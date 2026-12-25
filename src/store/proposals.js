@@ -39,7 +39,9 @@ export function matchSong(title, artist) {
   const t = same(title),
     a = same(artist);
   if (!t || !a) return null;
-  return Object.keys(S).find(id => same(S[id].t) === t && same(AL[S[id].al].ar) === a) || null;
+  // « 7 Vies » retrouve « 7 Vies (feat. …) » : on tape rarement l'invité
+  const named = id => same(S[id].t) === t || same(S[id].t.replace(/\s*\(feat\.[^)]*\)/i, '')) === t;
+  return Object.keys(S).find(id => named(id) && same(AL[S[id].al].ar) === a) || null;
 }
 
 /** Message d'erreur pour une annotation, ou '' si elle est correcte. */
