@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { choisirArtiste, completer, creditDeezer, fiche, trierDisques } from './discographie-deezer.mjs';
+import { choisirArtiste, completer, creditDeezer, dureeMs, fiche, trierDisques } from './discographie-deezer.mjs';
 
 const disque = (id, record_type, title, release_date, titres = [title], artiste = 7) => ({
   id,
@@ -158,4 +158,12 @@ test('complément : la pochette absente et les durées manquantes, rien d’autr
   const rallonge = completer(album, { pistes: [{ title: 'Un - La suite', duration: 30 }, pistes[1]] });
   assert.equal(rallonge.titres[0].duree, '0:30');
   assert.throws(() => completer(album, { title: 'Autre', pistes: [{ title: 'Rien', duration: 1 }] }), /même disque/);
+});
+
+test('durée : les secondes arrondies à 60 font avancer la minute', () => {
+  assert.equal(dureeMs(239653), '4:00');
+  assert.equal(dureeMs(179499), '2:59');
+  assert.equal(dureeMs(59600), '1:00');
+  assert.equal(dureeMs(228346), '3:48');
+  assert.equal(dureeMs(0), null);
 });

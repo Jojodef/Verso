@@ -81,7 +81,11 @@ export function trierDisques(disques, artiste, aujourdhui = new Date().toISOStri
   return { gardees, ecartees };
 }
 
+/** « 3:07 », à partir d'un nombre entier de secondes. */
 const duree = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/** Durée d'un titre donnée en millisecondes (MusicBrainz), null si inconnue. On arrondit à la seconde avant de découper,
+ * sinon les 59,6 s de 3 min 59,6 s deviennent « 00 » sans que la minute avance (« 3:00 » au lieu de « 4:00 »). */
+export const dureeMs = ms => (ms ? duree(Math.round(ms / 1000)) : null);
 
 /**
  * Complète un disque recensé sur MusicBrainz avec le même disque sur Deezer (`complement` dans artistes.json) : sa pochette

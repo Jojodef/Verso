@@ -1461,7 +1461,7 @@
         {
           "n": 7,
           "titre": "Mon bijou",
-          "duree": "2:00",
+          "duree": "3:00",
           "duree_ms": 179781,
           "mbid": "e7110d6e-4e27-4e33-874f-d8512b5fea98"
         },
@@ -3300,7 +3300,7 @@
           "disque": 1,
           "n": 5,
           "titre": "Oh maman",
-          "duree": "3:00",
+          "duree": "4:00",
           "duree_ms": 239800,
           "mbid": "714c7378-9490-4463-89c2-230daac82a1c"
         },
@@ -4807,7 +4807,7 @@
         {
           "n": 22,
           "titre": "Chemin de Morgiou",
-          "duree": "2:00",
+          "duree": "3:00",
           "duree_ms": 179547,
           "mbid": "c019495d-9470-4691-8828-dd66dd16175a"
         },
@@ -5827,7 +5827,7 @@
         {
           "n": 3,
           "titre": "Dans ma mama",
-          "duree": "2:00",
+          "duree": "3:00",
           "duree_ms": 179920,
           "mbid": "d882f6c7-344c-4826-9dd0-ba3e0d51d571"
         },
