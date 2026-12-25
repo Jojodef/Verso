@@ -3,7 +3,7 @@
 import { Fragment } from 'react';
 import { note } from '../lib/format.js';
 import { CERTIFS, CERT_HUE, certOf } from '../lib/certif.js';
-import { CertBadge, CertDisc } from './Certification.jsx';
+import { CertDisc } from './Certification.jsx';
 import { useApp } from '../store/AppContext.jsx';
 import Acts from './ui/Acts.jsx';
 import Icon from './ui/Icon.jsx';
@@ -11,11 +11,12 @@ import { Cover } from './ui/Media.jsx';
 import { RateRow, Vin } from './ui/Vinyl.jsx';
 
 /**
- * En-tête : pochette `cover` (identifiant d'album) avec, derrière, le vinyle de sa certification (comme sur l'accueil)
- * et le badge en haut à gauche. Le halo prend `--album-accent` (voir lib/accent.js). `children` : titre et métadonnées.
+ * En-tête : pochette `cover` (identifiant d'album), nue, avec derrière le vinyle de sa certification (comme sur
+ * l'accueil) ; la certification et « Favori » sont écrits dans le texte (`CertTag`, `FavTag`). Le halo prend
+ * `--album-accent` (voir lib/accent.js). `children` : titre et métadonnées.
  * `footer` : bloc sous la pochette et le titre, sur toute la largeur (statistiques).
  */
-export function DetailHero({ cover, cert, fav, children, footer }) {
+export function DetailHero({ cover, cert, children, footer }) {
   const t = certOf(cert);
   return (
     <section className="dh alh">
@@ -24,8 +25,6 @@ export function DetailHero({ cover, cert, fav, children, footer }) {
       <div className="dh-cover tlc">
         <CertDisc c={cert} />
         <Cover a={cover} />
-        <CertBadge c={cert} />
-        {fav ? <span className="sticker">Favori</span> : null}
       </div>
       <div className="dh-body">{children}</div>
       {footer ? <div className="dh-foot">{footer}</div> : null}
@@ -57,6 +56,10 @@ export function CertTag({ c }) {
     </>
   ) : null;
 }
+
+/** Repère « Favori » dans la dernière ligne d'infos. Sa place est gardée quand il est caché : la page ne saute pas quand
+ * on appuie sur le cœur, juste en dessous. */
+export const FavTag = ({ on }) => <span className={on ? 'favtag' : 'favtag invisible'}>Favori</span>;
 
 /** Mini-cartes de statistiques : la note moyenne en grand, le nombre de notes, puis `items` = [[libellé, valeur, invite], …].
  * À zéro, une invitation remplace le chiffre : `invite` = [texte du bouton, action], `first` pour le nombre de notes. */

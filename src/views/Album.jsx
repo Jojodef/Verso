@@ -17,7 +17,7 @@ import { Upvote } from '../components/cards/StoryCard.jsx';
 import { PropVote, Report, Valid } from '../components/Proposals.jsx';
 import { SpecBadge } from '../components/Prestige.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
-import { CertTag, DetailHero, DetailStats, DetailTitle, RateBar } from '../components/DetailParts.jsx';
+import { CertTag, DetailHero, DetailStats, DetailTitle, FavTag, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Avatar, Bdg, Empty, Hb, Wf } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
@@ -478,7 +478,6 @@ export default function Album() {
       <DetailHero
         cover={id}
         cert={a.certification}
-        fav={!!st.f[k]}
         footer={
           <DetailStats
             v={v}
@@ -499,7 +498,7 @@ export default function Album() {
           <ArtistLinks id={id} />
         </p>
         <p className="mut meta text-sm">
-          {titres(a.tr.length)} · {durT(id)}
+          {titres(a.tr.length)} · {durT(id)} <FavTag on={!!st.f[k]} />
         </p>
       </DetailHero>
 
