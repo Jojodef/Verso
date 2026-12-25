@@ -18,7 +18,11 @@ const RATIO = 1.25; // pixels de page défilés pour 1 pixel de frise : un peu p
 const LONG = 12; // au-delà, la frise avance plus vite (1 pour 1) et on peut la passer d'un bouton
 const PIN_REM = 3; // ce que le bloc gagne en hauteur une fois collé (barre de progression, bouton « Passer la frise »)
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-const headerH = () => document.querySelector('.hd')?.offsetHeight || 70;
+// bas de l'en-tête collé : app installée, il commence sous la barre d'état
+const headerH = () => {
+  const h = document.querySelector('.hd');
+  return h ? h.offsetHeight + (parseFloat(getComputedStyle(h).top) || 0) : 70;
+};
 const tabbarH = () => document.querySelector('.tabbar')?.offsetHeight || 0; // barre d'onglets du téléphone
 
 /** « 2018-12-06 » → « 6 décembre 2018 », « 2012-03 » → « mars 2012 » ; rien pour une année seule (déjà affichée en grand). */

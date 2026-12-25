@@ -11,7 +11,7 @@
   width: min(24rem, 100vw);
   display: flex;
   flex-direction: column;
-  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
   background: var(--pn);
   color: var(--tx);
@@ -79,6 +79,7 @@
 @media (max-width: 639px) {
   .lpn {
     top: auto;
+    padding-top: 1rem;
     width: 100%;
     max-height: 85dvh;
     border-left: 0;
