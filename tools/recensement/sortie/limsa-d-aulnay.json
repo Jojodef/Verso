@@ -61,7 +61,21 @@
           "titre": "Lead Showers Remix",
           "duree": "3:53",
           "duree_ms": 233000,
-          "mbid": "da9d23f3-4cb9-4113-8f77-80e0be71f3d2"
+          "mbid": "da9d23f3-4cb9-4113-8f77-80e0be71f3d2",
+          "artistes": [
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "Ormaz",
+              "mbid": "69a8c677-716c-4f30-b5e0-da54bf093721"
+            },
+            {
+              "nom": "D6",
+              "mbid": "c72b03de-037d-48b0-a0d8-5156a8a7a71a"
+            }
+          ]
         },
         {
           "n": 4,
@@ -122,7 +136,21 @@
           "titre": "Ail & fines herbes",
           "duree": "4:34",
           "duree_ms": 274000,
-          "mbid": "3e977a45-879a-4375-8b6b-7deda680de7d"
+          "mbid": "3e977a45-879a-4375-8b6b-7deda680de7d",
+          "artistes": [
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "JeanJass",
+              "mbid": "5ab77d5d-f95f-4d95-b6bf-286ea3bd1a64"
+            },
+            {
+              "nom": "RAF",
+              "mbid": "c181d49e-173d-40c6-8766-127db864b070"
+            }
+          ]
         },
         {
           "n": 5,
@@ -157,7 +185,17 @@
           "titre": "Ronces",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "4c024a9f-99de-4f64-a9ac-600e1e5ef0ec"
+          "mbid": "4c024a9f-99de-4f64-a9ac-600e1e5ef0ec",
+          "artistes": [
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "Bohemian Club",
+              "mbid": "5bb4dc14-57b6-4d2d-8718-936b589f813e"
+            }
+          ]
         },
         {
           "n": 10,
@@ -277,7 +315,17 @@
           "titre": "Starting Block",
           "duree": null,
           "duree_ms": null,
-          "mbid": "d4b26377-a599-4931-93a0-5e850d53d352"
+          "mbid": "d4b26377-a599-4931-93a0-5e850d53d352",
+          "artistes": [
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            }
+          ]
         },
         {
           "n": 3,
@@ -291,7 +339,17 @@
           "titre": "Ça m’arrange",
           "duree": null,
           "duree_ms": null,
-          "mbid": "26559c39-38cf-4130-a372-f51a449cbdb1"
+          "mbid": "26559c39-38cf-4130-a372-f51a449cbdb1",
+          "artistes": [
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "JeanJass",
+              "mbid": "5ab77d5d-f95f-4d95-b6bf-286ea3bd1a64"
+            }
+          ]
         },
         {
           "n": 5,
@@ -369,6 +427,269 @@
           "mbid": "ecfbb09d-a433-4e07-9a01-8dfb5045f319"
         }
       ]
+    },
+    {
+      "titre": "Bitume Caviar, Vol. 01",
+      "mbid": "19374775-d958-4115-b9af-8f7563152e9b",
+      "artistes": [
+        {
+          "nom": "ISHA",
+          "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+        },
+        {
+          "nom": "Limsa d’Aulnay",
+          "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+        }
+      ],
+      "type": "Album",
+      "date": "2023-12-01",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
+        "date": "2023-12",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2023-12-01",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2023-12",
+          "pays": "FR",
+          "titres": 11
+        },
+        {
+          "date": "2024-04-26",
+          "pays": "XW",
+          "titres": 13
+        },
+        {
+          "date": "2024-12-01",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2024-12-01",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/19374775-d958-4115-b9af-8f7563152e9b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/19374775-d958-4115-b9af-8f7563152e9b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Clio 4",
+          "duree": "2:37",
+          "duree_ms": 157074,
+          "mbid": "534d5850-99a1-4f9d-9e74-d0f92041f418"
+        },
+        {
+          "n": 2,
+          "titre": "Le Chant des cigales",
+          "duree": "2:31",
+          "duree_ms": 151275,
+          "mbid": "b46cc5af-920b-4539-a273-2da057b763e7"
+        },
+        {
+          "n": 3,
+          "titre": "Inna di Club",
+          "duree": "2:25",
+          "duree_ms": 145449,
+          "mbid": "4c376c71-cbdc-4437-90b2-82f32181cae2"
+        },
+        {
+          "n": 4,
+          "titre": "Lotissement",
+          "duree": "2:38",
+          "duree_ms": 158458,
+          "mbid": "628c8386-28ce-42b6-b35a-1e4810263c51"
+        },
+        {
+          "n": 5,
+          "titre": "Le Plan A",
+          "duree": "2:59",
+          "duree_ms": 178625,
+          "mbid": "2d8a88eb-f24c-4f67-9b3b-41614d414f4e"
+        },
+        {
+          "n": 6,
+          "titre": "Le Plan B",
+          "duree": "2:42",
+          "duree_ms": 161515,
+          "mbid": "322cec22-06cf-44e1-a09d-40aa883858ac"
+        },
+        {
+          "n": 7,
+          "titre": "Tard le soir",
+          "duree": "2:08",
+          "duree_ms": 127738,
+          "mbid": "32a30012-9139-4be5-a88c-f3fb9d6f8b23"
+        },
+        {
+          "n": 8,
+          "titre": "Jimmy Fallon",
+          "duree": "2:16",
+          "duree_ms": 136463,
+          "mbid": "c692d8f7-9236-4fc5-80ac-9d5835564ffc"
+        },
+        {
+          "n": 9,
+          "titre": "A mes yeux",
+          "duree": "2:33",
+          "duree_ms": 152999,
+          "mbid": "dddc2a49-cc68-4597-88ed-e76c0f68ca61"
+        },
+        {
+          "n": 10,
+          "titre": "Flûtes recyclables",
+          "duree": "2:57",
+          "duree_ms": 176796,
+          "mbid": "953aacc5-96a4-4a6f-aa48-b6f01e3e70d5",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "Caballero & JeanJass",
+              "mbid": "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "SRSD",
+          "duree": "2:42",
+          "duree_ms": 161854,
+          "mbid": "b4d841e1-a88b-4ac8-841c-e0398768b2ec"
+        }
+      ]
+    },
+    {
+      "titre": "Bitume Caviar, Vol. 2",
+      "mbid": "46c3977f-198e-410b-8a8c-d1cc206761bf",
+      "artistes": [
+        {
+          "nom": "ISHA",
+          "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+        },
+        {
+          "nom": "Limsa d’Aulnay",
+          "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+        }
+      ],
+      "type": "Album",
+      "date": "2025-12-05",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "7132ee45-b6b9-422e-9f8a-894d88e3367e",
+        "date": "2025-12-05",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2025-12-05",
+          "pays": "FR",
+          "titres": 10
+        },
+        {
+          "date": "2025",
+          "pays": "FR",
+          "titres": 10
+        },
+        {
+          "date": "2026-10-07",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/46c3977f-198e-410b-8a8c-d1cc206761bf/front-250",
+        "url_500": "https://coverartarchive.org/release-group/46c3977f-198e-410b-8a8c-d1cc206761bf/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Berlingo",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "1e32b3ab-5db9-4e78-b3be-1b067a197b8f"
+        },
+        {
+          "n": 2,
+          "titre": "15K",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "258c9c4c-20de-4ef1-87d0-b6a77236b038"
+        },
+        {
+          "n": 3,
+          "titre": "Visiblement",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "66e9910d-31dd-45b1-84ea-e254c7cdbfd6"
+        },
+        {
+          "n": 4,
+          "titre": "Fin de ce monde",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "56a531b1-6e99-4544-9ec1-dbf515b8de60"
+        },
+        {
+          "n": 5,
+          "titre": "Maître-nageur",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "32cd2a63-ab5e-494b-800a-197a149b1f0e"
+        },
+        {
+          "n": 6,
+          "titre": "Pommeau de douche",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "62ce3301-e936-4df6-80bc-c9f639b89642"
+        },
+        {
+          "n": 7,
+          "titre": "Abd al Malik & Wallen",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "2d2de570-ecea-40ed-9b44-97521d9c79d7"
+        },
+        {
+          "n": 8,
+          "titre": "Trafics locaux",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "5362e9b9-5db9-4ef1-8e6b-695e8c5d9f8c"
+        },
+        {
+          "n": 9,
+          "titre": "La vie qu’on mène",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "b6674f3b-6887-4eac-bdfa-44ff912a7a1a"
+        },
+        {
+          "n": 10,
+          "titre": "Ça suffit pas",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "9f3b5152-83b2-4684-a71d-5a94bd3b49ce"
+        }
+      ]
     }
   ],
   "albums_au_total": 7,
@@ -379,5 +700,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-24T19:26:34.724Z"
+  "recupere_le": "2026-12-25T01:02:33.217Z"
 }

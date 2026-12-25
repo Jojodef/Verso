@@ -399,7 +399,7 @@ async function principal() {
     if (source === 'artistes' || (seul && seul !== id) || !ARTISTES[id]) continue;
     const nom = ARTISTES[id].nom;
     const siens = Object.entries(AL)
-      .filter(([, x]) => x.reel?.artiste === id)
+      .filter(([, x]) => (x.artistIds || [x.reel?.artiste]).includes(id)) // les projets communs sont aussi les siens
       .map(([al, x]) => [al, D.albums[al] || x]); // la version synchronisée porte sa date de sortie
 
     if (source !== 'snep') {
@@ -462,9 +462,15 @@ async function principal() {
             ecarts.push(`${nom} · ${titre} : aucune piste sur Deezer`);
             continue;
           }
+          // projet commun : les co-principaux qui sont au catalogue (le disque reste classé chez celui-ci)
+          const autres = (x.contributors || [])
+            .filter(c => c.role === 'Main' && c.id !== a.deezer)
+            .map(c => Object.keys(cfg.artistes).find(k => ARTISTES[k] && cfg.artistes[k].deezer === c.id))
+            .filter(Boolean);
           D.albums[al] = {
             t: titre,
             ar: nom,
+            ...(autres.length ? { artistIds: [id, ...autres] } : {}),
             y,
             sortie: p.release_date,
             kd: x.record_type === 'ep' ? 'EP' : 'Album',

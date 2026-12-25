@@ -128,9 +128,10 @@ const suisse = {
     g.textAlign = 'left';
     g.font = sans(28, 700);
     line(g, total ? `${two(n + 1)}/${two(total)}` : '01', 60, 82, 110);
-    line(g, meta.artist, 190, 82, 250);
+    // un nom long (deux artistes) pousse le titre, qui garde sa place tant qu'il y en a
+    const titre = Math.max(460, 220 + line(g, meta.artist, 190, 82, 420));
     g.font = sans(28, 500);
-    line(g, meta.title, 460, 82, 300);
+    line(g, meta.title, titre, 82, 760 - titre);
     if (meta.year) line(g, meta.year, 780, 82, 80);
     verso(g, 1020, 82, 38);
     photoCredit(g, meta, 60, h - 42);
@@ -249,7 +250,14 @@ const planche = {
     g.textAlign = 'left';
     g.fillStyle = C.ink;
     g.font = hand(54);
-    line(g, [meta.artist, meta.title, meta.year].filter(Boolean).join(', '), 136, h - 112, 620);
+    const tout = [meta.artist, meta.title, meta.year].filter(Boolean).join(', ');
+    if (g.measureText(tout).width <= 620) line(g, tout, 136, h - 112, 620);
+    else {
+      // trop long pour une ligne : l'artiste, puis le titre
+      g.font = hand(46);
+      line(g, meta.artist, 136, h - 138, 620);
+      line(g, [meta.title, meta.year].filter(Boolean).join(', '), 136, h - 92, 620);
+    }
     verso(g, 944, h - 112, 50);
     photoCredit(g, meta, 146, h - 50);
   },

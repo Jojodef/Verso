@@ -14,7 +14,9 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { regrouper } from './credits.mjs';
 import { PALETTE, hash, pochette } from './pochette.mjs';
+import { joinNames } from '../../src/lib/names.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SORTIE = join(HERE, 'sortie');
@@ -38,8 +40,10 @@ try {
 const idSpotify = v => (typeof v === 'string' && /^[A-Za-z0-9]{22}$/.test(v) ? v : null);
 let avecSpotify = 0;
 
+const fiches = [];
 for (const f of fichiers) {
   const a = JSON.parse(await readFile(join(SORTIE, f), 'utf8'));
+  fiches.push(a);
   ARTISTES[a.id] = {
     nom: a.nom,
     mbid: a.mbid,
@@ -50,56 +54,76 @@ for (const f of fichiers) {
     genres: a.genres,
     bio: a.bio ? { texte: a.bio.texte, source: a.bio.source, licence: a.bio.licence, langue: a.bio.langue } : null,
   };
-  for (const al of a.albums) {
-    // disque venu de Deezer (repli du recensement) : mêmes identifiants que la synchronisation
-    const id = al.deezer ? 'd' + al.deezer : 'r' + al.mbid.slice(0, 8);
-    const couleurs = PALETTE[hash(al.deezer ? id : al.mbid) % PALETTE.length];
-    const placeholder = pochette(al.titre, a.nom, al.annee, couleurs);
-    const vraie = VRAIES_POCHETTES && al.pochette.existe === true;
-    const img = vraie ? al.pochette.url_500 : placeholder;
-    const tr = al.titres.map(t => {
-      // identifiant stable : album + enregistrement MusicBrainz, jamais le numéro de piste. Si la tracklist change
-      // (titre ajouté, ordre corrigé), les notes, favoris et avis restent sur le bon morceau.
-      const piste = al.deezer ? t.deezer : t.mbid?.slice(0, 8);
-      if (!piste) throw new Error(`${a.nom}, « ${al.titre} » : « ${t.titre} » n'a pas d'identifiant`);
-      const sid = id + '-' + piste;
-      if (S[sid]) throw new Error(`${a.nom}, « ${al.titre} » : identifiant ${sid} en double (« ${t.titre} »)`);
-      if (!t.duree) sansDuree++;
-      S[sid] = { t: t.titre, al: id, d: t.duree || '0:00', avg: 0, n: 0, l: '', a: {}, reel: true };
-      return sid;
-    });
-    AL[id] = {
-      t: al.titre,
-      ar: a.nom,
-      y: al.annee || 0,
-      ...(al.deezer ? { sortie: al.date } : {}), // Deezer donne le jour : la frise et « Sorties récentes » s'en servent
-      kd: ['EP', 'Single', 'Compilation'].includes(al.type) ? al.type : 'Album',
-      gn: a.genres.slice(0, 3).join(', ') || 'Rap',
-      img,
-      ...(vraie ? { fb: placeholder } : {}), // pochette générée de secours si l'image distante ne se charge pas
-      cl: [img, img], // pas de clip : on réutilise la pochette là où l'app attend des images de clip
-      lab: couleurs[1],
-      dom: couleurs[0],
+}
+
+// pour reconnaître un crédit Deezer : les identifiants des réglages de la synchronisation complètent ceux du recensement
+const reglages = JSON.parse(await readFile(join(HERE, '..', '..', 'scripts', 'sync-frise.config.json'), 'utf8'));
+const annuaire = Object.fromEntries(
+  Object.entries(ARTISTES).map(([id, a]) => [id, { ...a, deezer: a.deezer || reglages.artistes[id]?.deezer }])
+);
+// disque venu de Deezer (repli du recensement) : mêmes identifiants que la synchronisation
+const idDe = al => (al.deezer ? 'd' + al.deezer : 'r' + al.mbid.slice(0, 8));
+const { disques, inconnus } = regrouper(fiches, annuaire, idDe);
+
+for (const { id, artistes, album: al, titres } of disques) {
+  const a = ARTISTES[artistes[0]]; // le principal
+  const couleurs = PALETTE[hash(al.deezer ? id : al.mbid) % PALETTE.length];
+  const placeholder = pochette(al.titre, joinNames(artistes.map(x => ARTISTES[x].nom)), al.annee, couleurs);
+  const vraie = VRAIES_POCHETTES && al.pochette.existe === true;
+  const img = vraie ? al.pochette.url_500 : placeholder;
+  const tr = titres.map(t => {
+    // identifiant stable : album + enregistrement MusicBrainz, jamais le numéro de piste. Si la tracklist change
+    // (titre ajouté, ordre corrigé), les notes, favoris et avis restent sur le bon morceau.
+    const piste = al.deezer ? t.deezer : t.mbid?.slice(0, 8);
+    if (!piste) throw new Error(`${a.nom}, « ${al.titre} » : « ${t.titre} » n'a pas d'identifiant`);
+    const sid = id + '-' + piste;
+    if (S[sid]) throw new Error(`${a.nom}, « ${al.titre} » : identifiant ${sid} en double (« ${t.titre} »)`);
+    if (!t.duree) sansDuree++;
+    S[sid] = {
+      t: t.titre,
+      al: id,
+      d: t.duree || '0:00',
       avg: 0,
       n: 0,
-      tg: 'reel',
-      tr,
-      reel: {
-        artiste: a.id,
-        ...(al.deezer ? { deezer: al.deezer } : { mbid: al.mbid }),
-        vraiePochette: vraie,
-        type: al.type,
-      },
+      l: '',
+      a: {},
+      reel: true,
+      ...(t.artistIds ? { artistIds: t.artistIds } : {}),
     };
-    // lecteur Spotify : l'album si on le connaît, sinon l'artiste
-    const sp = SPOTIFY[a.id];
-    const alb = idSpotify(sp?.albums?.[al.mbid]);
-    const art = idSpotify(sp?.artiste);
-    const spotify = alb ? { k: 'album', id: alb } : art ? { k: 'artist', id: art } : null;
-    if (spotify) {
-      AL[id].reel.spotify = spotify;
-      avecSpotify++;
-    }
+    return sid;
+  });
+  AL[id] = {
+    t: al.titre,
+    ar: a.nom,
+    ...(artistes.length > 1 ? { artistIds: artistes } : {}),
+    y: al.annee || 0,
+    ...(al.deezer ? { sortie: al.date } : {}), // Deezer donne le jour : la frise et « Sorties récentes » s'en servent
+    kd: ['EP', 'Single', 'Compilation'].includes(al.type) ? al.type : 'Album',
+    gn: a.genres.slice(0, 3).join(', ') || 'Rap',
+    img,
+    ...(vraie ? { fb: placeholder } : {}), // pochette générée de secours si l'image distante ne se charge pas
+    cl: [img, img], // pas de clip : on réutilise la pochette là où l'app attend des images de clip
+    lab: couleurs[1],
+    dom: couleurs[0],
+    avg: 0,
+    n: 0,
+    tg: 'reel',
+    tr,
+    reel: {
+      artiste: artistes[0],
+      ...(al.deezer ? { deezer: al.deezer } : { mbid: al.mbid }),
+      vraiePochette: vraie,
+      type: al.type,
+    },
+  };
+  // lecteur Spotify : l'album si on le connaît, sinon l'artiste
+  const sp = SPOTIFY[artistes[0]];
+  const alb = idSpotify(sp?.albums?.[al.mbid]);
+  const art = idSpotify(sp?.artiste);
+  const spotify = alb ? { k: 'album', id: alb } : art ? { k: 'artist', id: art } : null;
+  if (spotify) {
+    AL[id].reel.spotify = spotify;
+    avecSpotify++;
   }
 }
 
@@ -117,3 +141,7 @@ console.log(
     `\nPochettes : ${VRAIES_POCHETTES ? 'vraies' : 'typographiques neutres'}${sansDuree ? ` · ${sansDuree} titre(s) sans durée (affichés 0:00)` : ''}` +
     `\nLecteur Spotify : ${avecSpotify}/${Object.keys(AL).length} albums`
 );
+const communs = Object.values(AL).filter(a => a.artistIds).length;
+const invites = Object.values(S).filter(x => x.artistIds).length;
+console.log(`Plusieurs artistes : ${communs} disque(s), ${invites} son(s) avec un invité du catalogue`);
+for (const x of inconnus) console.log(`  – crédité sur « ${x.disque} » mais pas au catalogue : ${x.nom}`);

@@ -1,5 +1,5 @@
 /* État de l'app : un seul reducer, aucune mutation (l'ancienne maquette modifiait `st` et les données en place). */
-import { AL, S, CAP, XP, P, O, ks } from '../data/index.js';
+import { AL, S, CAP, XP, P, O, ks, artistNamesOf } from '../data/index.js';
 import { fmt } from '../lib/format.js';
 import { fromPath } from '../lib/route.js';
 import { mediaOf } from '../lib/media.js';
@@ -321,7 +321,7 @@ export function reducer(st, a) {
               ...Z,
               ann: Z.ann + 1,
               ans: Z.ans + (b ? 1 : 0),
-              art: { ...Z.art, [al.ar]: (Z.art[al.ar] || 0) + 1 },
+              art: artistNamesOf(O[k]).reduce((o, n) => ({ ...o, [n]: (o[n] || 0) + 1 }), Z.art),
               alb: { ...Z.alb, [s.al]: (Z.alb[s.al] || 0) + 1 },
             }
           : Z,
@@ -368,11 +368,16 @@ export function reducer(st, a) {
         { ['txt:' + k]: txt, ['bty:' + k]: bty, ...xe } = st.xe,
         n = (txt ? XP.txt : 0) + (bty ? XP.bty : 0),
         al = S[O[k]].al,
-        ar = AL[al].ar,
         Z = st.sa,
         less = (o, key) => ({ ...o, [key]: Math.max(0, (o[key] || 0) - 1) });
       const sa = txt
-        ? { ...Z, ann: Z.ann - 1, ans: Z.ans - (bty ? 1 : 0), art: less(Z.art, ar), alb: less(Z.alb, al) }
+        ? {
+            ...Z,
+            ann: Z.ann - 1,
+            ans: Z.ans - (bty ? 1 : 0),
+            art: artistNamesOf(O[k]).reduce(less, Z.art),
+            alb: less(Z.alb, al),
+          }
         : Z;
       return toast(
         lg({ ...st, my, xe, sa, xp: Math.max(0, st.xp - n) }, 'Tu as supprimé une explication'),

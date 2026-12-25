@@ -143,7 +143,7 @@ async function principal() {
   const horsLigne = args.includes('--hors-ligne');
 
   const cfg = JSON.parse(readFileSync(new URL('scripts/sync-frise.config.json', RACINE), 'utf8'));
-  const { AL, ARTISTES, FRISE } = await import('../../src/data/index.js');
+  const { AL, ARTISTES, FRISE, artistIdsOf, artistLine } = await import('../../src/data/index.js');
   const { SNEP } = await import('../../src/data/certifications.js');
   const { SNEP_ALBUMS } = await import('../../src/data/certifications-albums.js');
 
@@ -166,7 +166,10 @@ async function principal() {
     pannes = 0;
   for (const id of seuls.length ? seuls : Object.keys(ARTISTES)) {
     // un single n'est pas un album : une certification d'album au même titre ne doit pas s'y poser
-    const albums = Object.entries(AL).filter(([al, a]) => a.reel?.artiste === id && a.kd !== 'Single' && !refuse(al));
+    // un projet commun se cherche chez chacun de ses artistes
+    const albums = Object.entries(AL).filter(
+      ([al, a]) => a.reel && artistIdsOf(al).includes(id) && a.kd !== 'Single' && !refuse(al)
+    );
     if (!albums.length) continue;
     const nom = ARTISTES[id].nom;
     const f = depuisFrise(FRISE[id] || [], albums, cfg.reeditions);
@@ -199,7 +202,7 @@ async function principal() {
   );
 
   const parArtiste = ([a], [b]) => AL[a].ar.localeCompare(AL[b].ar, 'fr') || AL[a].y - AL[b].y || a.localeCompare(b);
-  const disque = id => `**${AL[id].ar}** · ${AL[id].t} (${AL[id].y})`;
+  const disque = id => `**${artistLine(id)}** · ${AL[id].t} (${AL[id].y})`;
   const changes = Object.entries(apres)
     .filter(([id, c]) => rang(c.certification) > rang(AL[id].certification))
     .sort(parArtiste)

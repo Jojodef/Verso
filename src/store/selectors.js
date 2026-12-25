@@ -1,5 +1,5 @@
 /* Sélecteurs : tout ce qui se calcule à partir de l'état (st) et du catalogue statique. */
-import { AL, S, RK, P, O, ks } from '../data/index.js';
+import { AL, S, RK, P, O, ks, artistNamesOf } from '../data/index.js';
 import { PER_SONG, VALID_AT, isPropKey, propKey, same } from './proposals.js';
 import { ceDisque } from '../lib/kind.js';
 
@@ -190,9 +190,8 @@ export const statsOf = xe => {
     if (kind !== 'txt') continue;
     sa.ann++;
     if (!O[ref]) continue; // punchline retirée du catalogue
-    const al = S[O[ref]].al,
-      ar = AL[al].ar;
-    sa.art[ar] = (sa.art[ar] || 0) + 1;
+    const al = S[O[ref]].al;
+    for (const ar of artistNamesOf(O[ref])) sa.art[ar] = (sa.art[ar] || 0) + 1;
     sa.alb[al] = (sa.alb[al] || 0) + 1;
   }
   return sa;

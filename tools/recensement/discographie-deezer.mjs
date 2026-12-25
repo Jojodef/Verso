@@ -16,6 +16,23 @@ const mention = t => base(t) !== slug(texte(t).replace(/[([]\s*(feat|ft|avec|wit
 
 /* ---------- outils purs (testés par discographie-deezer.test.mjs) ---------- */
 
+/** Crédit Deezer (`contributors`) : [{ nom, deezer }], `principal` en tête ; `roles` retenus. */
+export const creditDeezer = (contributors, principal, roles = ['Main']) =>
+  (contributors || [])
+    .filter(c => roles.includes(c.role) && Number.isInteger(c.id) && texte(c.name))
+    .sort((a, b) => (b.id === principal) - (a.id === principal))
+    .map(c => ({ nom: propre(c.name), deezer: c.id }));
+
+/** Projet commun : `artiste` est co-principal d'un disque classé au nom d'un autre, et n'y est pas cité en invité. */
+function commun(p, artiste) {
+  const principaux = creditDeezer(p.contributors, p.artist?.id);
+  const moi = principaux.find(c => c.deezer === artiste);
+  if (!moi || principaux.length > 4) return false; // au-delà de quatre : une compilation
+  const invite = t =>
+    (String(t).match(/[([]\s*(feat|ft|avec|with)\b[^)\]]*/gi) || []).some(m => slug(m).includes(slug(moi.nom)));
+  return !invite(p.title) && !(p.pistes || []).some(t => invite(t.title));
+}
+
 /** L'artiste Deezer de ce nom, exactement. À plusieurs, le plus suivi ; les autres sont rendus pour être signalés. */
 export function choisirArtiste(candidats, nom) {
   const memes = candidats
@@ -39,7 +56,7 @@ export function trierDisques(disques, artiste, aujourdhui = new Date().toISOStri
   const siens = disques
     .filter(p => {
       if (!TYPES[p.record_type] || !dateValide(p.release_date)) return refuser(p, 'type ou date illisible');
-      if (p.artist?.id !== artiste) return refuser(p, 'simple participation');
+      if (p.artist?.id !== artiste && !commun(p, artiste)) return refuser(p, 'simple participation');
       if (p.release_date > aujourdhui) return refuser(p, 'pas encore sorti');
       if (DERIVE.test(p.title)) return refuser(p, 'version dérivée (live, remix, instrumental…)');
       if (!p.pistes?.length) return refuser(p, 'aucune piste sur Deezer');
@@ -68,9 +85,16 @@ export function trierDisques(disques, artiste, aujourdhui = new Date().toISOStri
 export function fiche(p) {
   const img = POCHETTE.test(p.cover_big || '') ? p.cover_big : null;
   const disques = new Set(p.pistes.map(t => t.disk_number || 1)).size;
+  const duDisque = creditDeezer(p.contributors, p.artist?.id);
+  /** Le crédit d'un titre, gardé quand il nomme quelqu'un de plus que le disque. */
+  const enPlus = t => {
+    const c = creditDeezer(t.contributors, p.artist?.id, ['Main', 'Featured']);
+    return c.length > 1 && c.some(x => !duDisque.some(y => y.deezer === x.deezer)) ? { artistes: c } : {};
+  };
   return {
     titre: propre(p.title),
     deezer: p.id,
+    ...(duDisque.length > 1 ? { artistes: duDisque } : {}),
     type: TYPES[p.record_type],
     date: p.release_date,
     annee: Number(p.release_date.slice(0, 4)),
@@ -87,6 +111,7 @@ export function fiche(p) {
           duree_ms: s ? s * 1000 : null,
           deezer: t.id,
           extrait: !!t.preview,
+          ...enPlus(t),
         };
       }),
   };
@@ -120,6 +145,9 @@ export async function discographieDeezer(entree) {
   const { gardees, ecartees } = trierDisques(disques, a.id);
   const voulus = entree.albums?.map(x => (typeof x === 'string' ? x : x.titre));
   const choisies = voulus ? gardees.filter(p => voulus.some(t => base(t) === base(p.title))) : gardees;
+  // les crédits d'un titre ne sont donnés que par sa fiche : une demande par titre gardé
+  for (const p of choisies)
+    for (const t of p.pistes) t.contributors = (await deezer(`track/${Number(t.id)}`)).contributors;
   return {
     id: a.id,
     nom: a.nom,

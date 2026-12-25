@@ -1,7 +1,7 @@
 {
   "fenetreJours": 60,
   "singlesDansLaFrise": ["diamant", "double-diamant", "triple-diamant", "quadruple-diamant"],
-  "ignorer": [],
+  "ignorer": ["deezer:497335311", "deezer:673500551", "deezer:834670632", "deezer:1103673522"],
   "reeditions": {
     "raafdf79f": ["FUTUR 2.0"],
     "r6f0b2fb5": ["LES ÉTOILES VAGABONDES EXPANSION"],

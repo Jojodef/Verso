@@ -12,12 +12,17 @@ import {
 } from '../store/prestige.js';
 import Icon from './ui/Icon.jsx';
 
-/** Badge discret à côté d'un pseudo : spécialité de `u` sur l'artiste `ar` ; rien s'il n'en a pas. */
+/** Badge discret à côté d'un pseudo : spécialité de `u` sur l'artiste `ar` (un nom, ou plusieurs : la meilleure) ; rien
+ *  s'il n'en a pas. */
 export function SpecBadge({ u, ar }) {
   const { st } = useApp();
-  const x = specialty(st, u, ar);
+  const x = [ar]
+    .flat()
+    .map(n => specialty(st, u, n))
+    .filter(Boolean)
+    .sort((a, b) => (a.top || 100) - (b.top || 100) || b.votes - a.votes)[0];
   return x ? (
-    <span className="spb" title={`${x.votes} votes reçus sur ${ar}`}>
+    <span className="spb" title={`${x.votes} votes reçus sur ${x.ar}`}>
       {specLabel(x)}
     </span>
   ) : null;

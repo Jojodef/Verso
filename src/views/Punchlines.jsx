@@ -1,7 +1,7 @@
 /* Page Punchlines : les 3 meilleures de chaque morceau, puis le top par votes de la communauté. */
 import { AL, S, O } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
-import ArtistLink from '../components/ArtistLink.jsx';
+import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { useNav } from '../store/useNav.js';
 import { avg, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import { PlCard, PropVote } from '../components/Proposals.jsx';
@@ -28,7 +28,7 @@ function SongHead({ id }) {
           </button>
         </h3>
         <p className="mut meta text-sm">
-          <ArtistLink name={al.ar} /> · {al.t} · {s.d}
+          <ArtistLinks id={id} /> · {al.t} · {s.d}
         </p>
       </div>
       <div className="hidden shrink-0 sm:block">
@@ -49,7 +49,7 @@ function RankRow({ k, n }) {
       <div className="min-w-0">
         <p className="q">{p ? p.line : <Hb k={k} />}</p>
         <p className="mut meta text-xs">
-          {s.t} · <ArtistLink name={AL[s.al].ar} />
+          {s.t} · <ArtistLinks id={p ? p.s : O[k]} />
         </p>
       </div>
       <div className="flex items-center gap-2">

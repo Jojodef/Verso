@@ -1,6 +1,6 @@
 /* Lecture et écriture des données d'un compte (profil, notes, avis, favoris, liste, écoutes, explications, XP, punchlines, edits) dans Supabase.
    Chaque fonction d'écriture renvoie null si tout va bien, sinon un message d'erreur. */
-import { AL, P, S } from '../data/index.js';
+import { AL, P, S, artistLine } from '../data/index.js';
 import { cleanEdit } from '../store/edits.js';
 import { cleanAnn, cleanPl, isPropKey, propKey } from '../store/proposals.js';
 import { supabase } from './supabase.js';
@@ -357,11 +357,11 @@ export async function fetchCommunity(uid) {
     .filter(x => x.profiles && Object.hasOwn(S, x.item_id))
     .map(x => {
       // texte écrit par un autre : mêmes contrôles qu'à la relecture du stockage ; titre et artiste viennent du catalogue
-      const { t, al } = S[x.item_id];
+      const { t } = S[x.item_id];
       const p = cleanPl({
         id: x.id,
         title: t,
-        artist: AL[al].ar,
+        artist: artistLine(x.item_id),
         line: x.text,
         tag: x.tag,
         s: x.item_id,

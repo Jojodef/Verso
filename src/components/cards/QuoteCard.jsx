@@ -2,7 +2,7 @@
    explication. Toucher la carte monte l'edit 2.5D (le bouton de la citation s'étend à toute la carte, quote-cards.css). */
 import { AL } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
-import ArtistLink from '../ArtistLink.jsx';
+import ArtistLink, { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
 
@@ -10,10 +10,11 @@ import { Cover } from '../ui/Media.jsx';
 const taille = t => (t.length > 95 ? 'qc long' : t.length > 55 ? 'qc mid' : 'qc');
 
 /**
- * k : clé de la punchline ; n : rang (facultatif) ; al : album du catalogue (ou undefined) ; vote : bouton de vote ;
+ * k : clé de la punchline ; n : rang (facultatif) ; al : album du catalogue (ou undefined) ; son : son du catalogue (ses
+ * artistes passent alors devant `artist`) ; vote : bouton de vote ;
  * explique : une explication existe déjà ; video : une vidéo lui est associée ; children : mentions sous les boutons.
  */
-export default function QuoteCard({ k, n, line, al, title, artist, vote, explique, video, children }) {
+export default function QuoteCard({ k, n, line, al, son, title, artist, vote, explique, video, children }) {
   const { dispatch } = useApp();
   return (
     <article className={taille(line)}>
@@ -50,9 +51,7 @@ export default function QuoteCard({ k, n, line, al, title, artist, vote, expliqu
         )}
         <p className="min-w-0">
           <b>{title}</b>
-          <span>
-            <ArtistLink name={artist} />
-          </span>
+          <span>{son ? <ArtistLinks id={son} /> : <ArtistLink name={artist} />}</span>
         </p>
       </div>
       <div className="qc-act">

@@ -308,6 +308,21 @@ body[data-v='home']::before {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* plusieurs artistes : tous les noms se lisent, sur leur propre ligne, deux au besoin */
+.tl-meta.co {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.tl-meta.co .tl-ar {
+  flex-basis: 100%;
+  white-space: normal;
+}
+.tl-meta.co .tl-ar .alk {
+  display: inline;
+}
+.tl-meta.co > [aria-hidden] {
+  display: none;
+}
 .tl-rate {
   display: flex;
   flex-wrap: wrap;

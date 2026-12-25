@@ -1,6 +1,6 @@
 /* Propositions : annotations de lignes et punchlines proposées, les siennes et celles de la communauté (fiche d'un son), avec leurs votes ▲. */
 import { useState } from 'react';
-import { O, P, S, hc } from '../data/index.js';
+import { O, P, S, hc, artistNamesOf } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { PER_SONG, VALID_AT, isPropKey, kindLabel, propKey } from '../store/proposals.js';
@@ -96,6 +96,7 @@ export function PropCard({ k, n }) {
       n={n}
       line={p.line}
       al={S[p.s]?.al}
+      son={p.s}
       title={p.title}
       artist={p.artist}
       vote={<PropVote p={p} />}
@@ -172,7 +173,7 @@ export function PlItem({ p, link }) {
             `${day(p.d)} · sur ${st.user ? 'ton compte' : 'cet appareil'}`
           )}
         </span>
-        {p.u ? <SpecBadge u={p.u} ar={p.artist} /> : null}
+        {p.u ? <SpecBadge u={p.u} ar={p.s ? artistNamesOf(p.s) : p.artist} /> : null}
         <Valid id={p.id} />
       </p>
       <blockquote

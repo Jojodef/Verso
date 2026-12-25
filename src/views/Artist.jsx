@@ -9,7 +9,7 @@ import { artistInfo } from '../store/artists.js';
 import { avg, plVotes, rankPl, songsWithPl } from '../store/selectors.js';
 import ArtistTimeline from '../components/ArtistTimeline.jsx';
 import { PlCard } from '../components/Proposals.jsx';
-import { AlbumTile } from '../components/cards/Tiles.jsx';
+import { AlbumTile, SoundTile } from '../components/cards/Tiles.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
 import { Row } from '../components/ui/Row.jsx';
@@ -116,7 +116,7 @@ export default function Artist() {
         </button>
       </Empty>
     );
-  const { nom, albums, songs, reel, genres, debut, fin, timeline } = info;
+  const { nom, albums, songs, guest, reel, genres, debut, fin, timeline } = info;
 
   // chiffres : ils suivent tes propres notes, comme sur les fiches d'album
   const rated = albums.map(al => {
@@ -209,6 +209,26 @@ export default function Artist() {
           </Row>
         </div>
       </section>
+
+      {guest.length ? (
+        <section className="mt-8" aria-labelledby="ar-invite">
+          <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-1">
+            <h2 className="sec-t" id="ar-invite">
+              En invité
+            </h2>
+            <span className="mut pb-1 text-sm">
+              {guest.length} {guest.length > 1 ? 'sons' : 'son'} sur les disques d’autres artistes
+            </span>
+          </div>
+          <div className="ar-albums">
+            <Row id="ar-invite-row" list>
+              {guest.map(id => (
+                <SoundTile key={id} id={id} />
+              ))}
+            </Row>
+          </div>
+        </section>
+      ) : null}
 
       <section className="mt-6" aria-labelledby="ar-frise">
         <ArtistTimeline items={timeline} />

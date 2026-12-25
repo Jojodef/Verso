@@ -1,6 +1,6 @@
 /* Recherche de sons, d'albums et de punchlines : champ de l'en-tête et grand champ de l'accueil. */
 import { useEffect, useRef, useState } from 'react';
-import { AL, S, P, O } from '../data/index.js';
+import { AL, S, P, O, artistLine } from '../data/index.js';
 import { nz } from '../lib/format.js';
 import { pick } from '../lib/find.js';
 import { allArtists } from '../store/artists.js';
@@ -11,9 +11,9 @@ const SUGGEST = ['Kaaris', 'Or noir', 'Booba', 'Deux frères'];
 
 /** Résultats pour une requête déjà normalisée (sans accents, en minuscules). */
 function find(q) {
-  const so = pick(Object.keys(S), i => nz(S[i].t + ' ' + AL[S[i].al].ar + ' ' + AL[S[i].al].t), q),
+  const so = pick(Object.keys(S), i => nz(S[i].t + ' ' + artistLine(i) + ' ' + AL[S[i].al].t), q),
     al = Object.keys(AL)
-      .filter(i => nz(AL[i].t + ' ' + AL[i].ar).includes(q))
+      .filter(i => nz(AL[i].t + ' ' + artistLine(i)).includes(q))
       .slice(0, 4),
     pl = Object.keys(P)
       .filter(k => nz(P[k]).includes(q))
@@ -33,10 +33,16 @@ function find(q) {
       g: 'Sons',
       cover: S[i].al,
       t: S[i].t,
-      s: `Son · ${AL[S[i].al].ar} · ${AL[S[i].al].t}`,
+      s: `Son · ${artistLine(i)} · ${AL[S[i].al].t}`,
       go: { v: 'tr', s: i },
     })),
-    ...al.map(i => ({ g: 'Albums', cover: i, t: AL[i].t, s: `${AL[i].kd} de ${AL[i].ar}`, go: { v: 'al', al: i } })),
+    ...al.map(i => ({
+      g: 'Albums',
+      cover: i,
+      t: AL[i].t,
+      s: `${AL[i].kd} de ${artistLine(i)}`,
+      go: { v: 'al', al: i },
+    })),
     ...pl.map(k => ({ g: 'Punchlines', cover: S[O[k]].al, t: P[k], s: S[O[k]].t, go: { v: 'tr', s: O[k], k } })),
   ];
 }

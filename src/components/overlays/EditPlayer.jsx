@@ -9,7 +9,7 @@ import { tiktokPlayer, usePlayerState } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { useNav } from '../../store/useNav.js';
-import ArtistLink from '../ArtistLink.jsx';
+import { ArtistLinks } from '../ArtistLink.jsx';
 import { EDA, edLk, nu } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Bdg } from '../ui/Media.jsx';
@@ -123,7 +123,7 @@ function PlayerBody({ id }) {
           </button>
         </div>
         <p className="text-sm">
-          {s.t} · <b>{al.t}</b>, <ArtistLink name={al.ar} />
+          {s.t} · <b>{al.t}</b>, <ArtistLinks id={e.s} />
         </p>
         {tiktok && !vid ? (
           <p className="mut text-sm" role="status">

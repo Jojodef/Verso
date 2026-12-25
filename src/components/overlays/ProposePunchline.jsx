@@ -1,12 +1,13 @@
 /* Formulaire « Proposer une punchline » : morceau, artiste, phrase, thème, explication facultative, avec aperçu avant envoi. */
 import { useState } from 'react';
-import { AL, S } from '../../data/index.js';
+import { S, artistLine } from '../../data/index.js';
+import { allArtists } from '../../store/artists.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { MAX, PER_SONG, TAGS, checkPunchline, matchSong, newId, oneLine } from '../../store/proposals.js';
 import { Err, Field, FormBox, FormModal, PreviewNote } from './forms.jsx';
 
 const TITLES = [...new Set(Object.values(S).map(s => s.t))];
-const ARTISTS = [...new Set(Object.values(AL).map(a => a.ar))];
+const ARTISTS = allArtists().map(x => x.nom);
 
 function Body({ init }) {
   const { st, dispatch } = useApp();
@@ -16,7 +17,7 @@ function Body({ init }) {
   const [f, setF] = useState({
     s: son,
     title: son ? S[son].t : init.title,
-    artist: son ? AL[S[son].al].ar : init.artist,
+    artist: son ? artistLine(son) : init.artist,
     line: '',
     tag: '',
     why: '',

@@ -144,12 +144,51 @@
           "extrait": true
         }
       ]
+    },
+    {
+      "titre": "FOXEN - HO",
+      "deezer": 1115733172,
+      "artistes": [
+        {
+          "nom": "Bouzbor",
+          "deezer": 292083081
+        },
+        {
+          "nom": "Nala Una",
+          "deezer": 323923981
+        }
+      ],
+      "type": "Single",
+      "date": "2026-10-16",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/ca948305eec707bcabef4c3f30079e2d/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Tourne MGL",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "deezer": 4332989772,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "7 Vies",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "deezer": 4332989782,
+          "extrait": true
+        }
+      ]
     }
   ],
-  "albums_au_total": 6,
+  "albums_au_total": 7,
   "alternatives_homonymes": [],
   "sources": [
     "Deezer"
   ],
-  "recupere_le": "2026-12-25T00:38:22.973Z"
+  "recupere_le": "2026-12-25T00:57:46.887Z"
 }

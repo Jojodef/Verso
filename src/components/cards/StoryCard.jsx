@@ -1,5 +1,5 @@
 /* Carte d'une punchline du catalogue et son bouton « Bien vu ». */
-import { AL, S, P, O } from '../../data/index.js';
+import { S, P, O } from '../../data/index.js';
 import { fk } from '../../lib/format.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { explList, getA, vts } from '../../store/selectors.js';
@@ -28,8 +28,8 @@ export function Pcw({ k, n }) {
       n={n}
       line={P[k]}
       al={s.al}
+      son={O[k]}
       title={s.t}
-      artist={AL[s.al].ar}
       vote={<Upvote k={k} />}
       explique={!!explList(st, k)[0]}
       video={!!getA(st, k).vid}

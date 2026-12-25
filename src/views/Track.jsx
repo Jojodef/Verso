@@ -6,7 +6,7 @@ import { EDA, avg, propOf, songOthers, songTop } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { albumAccent } from '../lib/accent.js';
 import { duDisque, leDisque } from '../lib/kind.js';
-import ArtistLink from '../components/ArtistLink.jsx';
+import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { PlCard, SongProposals } from '../components/Proposals.jsx';
@@ -64,7 +64,7 @@ export default function Track() {
         </p>
         <h1 className="dp">{s.t}</h1>
         <p className="text-lg">
-          <ArtistLink name={al.ar} />
+          <ArtistLinks id={id} />
         </p>
         <MediaBadges id={id} className="mt-1" />
         <p className="mut meta text-sm">

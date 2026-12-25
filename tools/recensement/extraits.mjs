@@ -13,9 +13,8 @@
  * `--nouveaux` (utilisé par l'import) : seulement les albums dont aucun son n'a encore d'identifiant ; les autres ne bougent pas.
  * Deezer répond selon le pays de la machine : une passe complète hors de France peut changer ou perdre des identifiants. */
 import { readFile, writeFile } from 'node:fs/promises';
-import { AL, S } from '../../src/data/index.js';
+import { AL, S, artistIdsOf, artistNamesOf } from '../../src/data/index.js';
 import { bare, closeEnough, credited, key, secs, spoken } from '../../src/lib/match.js';
-import { slug } from '../../src/lib/slug.js';
 
 const ICI = new URL('.', import.meta.url);
 const cfg = JSON.parse(await readFile(new URL('../../scripts/sync-frise.config.json', ICI), 'utf8')).artistes;
@@ -93,7 +92,7 @@ if (NOUVEAUX && !albums.length) {
   process.exit(0);
 }
 const discographies = {};
-for (const ar of new Set(albums.map(([, a]) => slug(a.ar)))) {
+for (const ar of new Set(albums.flatMap(([id]) => artistIdsOf(id)))) {
   if (cfg[ar]?.deezer) discographies[ar] = await liste(`artist/${cfg[ar].deezer}/albums`);
   else console.warn(`! ${ar} : pas d'identifiant Deezer dans sync-frise.config.json`);
 }
@@ -105,7 +104,15 @@ const extraits = { ...deja },
 let i = 0;
 async function traiter([ida, a]) {
   const t = bare(a.t),
-    memes = (discographies[slug(a.ar)] || []).filter(x => {
+    // projet commun : Deezer peut le classer chez l'un ou l'autre
+    noms = artistNamesOf(ida),
+    memes = [
+      ...new Map(
+        artistIdsOf(ida)
+          .flatMap(x => discographies[x] || [])
+          .map(x => [x.id, x])
+      ).values(),
+    ].filter(x => {
       const b = bare(x.title);
       return (
         b === t || key(x.title) === key(a.t) || (t.length >= 5 && b.startsWith(t)) || (b.length >= 5 && t.startsWith(b))
@@ -117,7 +124,7 @@ async function traiter([ida, a]) {
     if (/^d/.test(id)) continue; // son venu de Deezer : son identifiant est dans l'id
     if (corriges[id]) {
       const y = await dz('track/' + corriges[id]);
-      if (y.preview && (y.contributors || [y.artist]).some(c => credited(c?.name, a.ar))) {
+      if (y.preview && (y.contributors || [y.artist]).some(c => noms.some(n => credited(c?.name, n)))) {
         extraits[id] = y.id;
         main.push([a, S[id], y]);
         continue;
@@ -132,9 +139,9 @@ async function traiter([ida, a]) {
     if (!x) {
       const q = spoken(s.t).replace(/["«»“”]/g, ' ');
       const vus = [];
-      for (const r of [`artist:"${a.ar}" track:"${q}"`, `${a.ar} ${q}`]) {
+      for (const r of noms.flatMap(n => [`artist:"${n}" track:"${q}"`, `${n} ${q}`])) {
         const res = (await dz('search?limit=25&q=' + encodeURIComponent(r))).data || [];
-        vus.push(...res.filter(y => y.preview && credited(y.artist?.name, a.ar)));
+        vus.push(...res.filter(y => y.preview && noms.some(n => credited(y.artist?.name, n))));
         x = vus.filter(y => strict(s, y)).find(y => bare(y.album?.title) === t) || vus.find(y => strict(s, y));
         if (x) break;
       }

@@ -1,9 +1,9 @@
 /* Fiche album : note, lecteur 30 s, tracklist avec punchlines, edits de la communauté, avis. */
 import { useState } from 'react';
-import { AL, ARTISTES, S, P, XP, ks } from '../data/index.js';
+import { AL, ARTISTES, S, P, XP, ks, artistIdsOf, artistNamesOf } from '../data/index.js';
 import { cap, cut, durT, fmt } from '../lib/format.js';
 import { ceDisque, leDisque, titres } from '../lib/kind.js';
-import ArtistLink from '../components/ArtistLink.jsx';
+import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { MediaBadges } from '../components/Listen.jsx';
 import { mediaOf } from '../lib/media.js';
 import { albumAccent } from '../lib/accent.js';
@@ -273,7 +273,7 @@ function ReviewList({ id }) {
             <div className="min-w-0">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                 <b>@{who}</b> <Bdg u={u} />
-                {u === '*' ? <SpecBadge u="*" ar={AL[id].ar} /> : null}
+                {u === '*' ? <SpecBadge u="*" ar={artistNamesOf(id)} /> : null}
                 {n ? <Vin v={n} z=".85rem" /> : null}
                 <span className="mut meta text-xs">{d}</span>
               </p>
@@ -357,9 +357,10 @@ function AlbumReviews({ id }) {
   );
 }
 
-/** Album recensé (vrai artiste) : d'où viennent les infos, résumé de l'artiste avec sa source et sa licence. */
-function ReelNote({ a }) {
-  const ar = ARTISTES[a.reel.artiste];
+/** Album recensé (vrai artiste) : d'où viennent les infos, résumé de chacun de ses artistes avec sa source et sa licence. */
+function ReelNote({ id }) {
+  const a = AL[id];
+  const bios = artistIdsOf(id).filter(x => ARTISTES[x]?.bio);
   return (
     <section className="pn rc mt-6" aria-label="Source des informations">
       <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
@@ -377,18 +378,18 @@ function ReelNote({ a }) {
           {a.reel.deezer ? 'Deezer' : 'MusicBrainz'}
         </a>
       </p>
-      {ar?.bio ? (
-        <p className="mt-2 text-sm leading-relaxed">
-          {ar.bio.texte}{' '}
+      {bios.map(x => (
+        <p key={x} className="mt-2 text-sm leading-relaxed">
+          {ARTISTES[x].bio.texte}{' '}
           <span className="mut text-xs">
             Source :{' '}
-            <a className="lnk" href={ar.bio.source} target="_blank" rel="noopener noreferrer">
+            <a className="lnk" href={ARTISTES[x].bio.source} target="_blank" rel="noopener noreferrer">
               Wikipedia
             </a>
-            , {ar.bio.licence}.
+            , {ARTISTES[x].bio.licence}.
           </span>
         </p>
-      ) : null}
+      ))}
       <p className="mut mt-2 text-xs">
         {a.reel.vraiePochette
           ? `Pochette : ${a.reel.deezer ? 'Deezer' : 'Cover Art Archive'}.`
@@ -442,7 +443,7 @@ export default function Album() {
         </p>
         <h1 className="dp">{a.t}</h1>
         <p className="text-lg">
-          <ArtistLink name={a.ar} />
+          <ArtistLinks id={id} />
         </p>
         <p className="mut meta text-sm">
           {titres(a.tr.length)} · {durT(id)}
@@ -494,7 +495,7 @@ export default function Album() {
       )}
 
       {/* sources et bio après le contenu : la tracklist remonte juste sous le lecteur */}
-      {a.reel ? <ReelNote a={a} /> : null}
+      {a.reel ? <ReelNote id={id} /> : null}
     </div>
   );
 }

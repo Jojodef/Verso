@@ -1,6 +1,6 @@
 /* Fenêtre « Poster mon edit » : lien TikTok / Instagram (Reels) / YouTube (Shorts) rattaché à un album et à un son. */
 import { useEffect, useRef, useState } from 'react';
-import { AL, S, XP } from '../../data/index.js';
+import { AL, S, XP, artistLine } from '../../data/index.js';
 import { editLink, shortCode } from '../../lib/edit-link.js';
 import { supabase } from '../../lib/supabase.js';
 import { resolveShort } from '../../lib/tiktok.js';
@@ -101,7 +101,7 @@ function PostBody({ init }) {
           >
             {Object.keys(AL).map(i => (
               <option key={i} value={i}>
-                {AL[i].ar} · {AL[i].t}
+                {artistLine(i)} · {AL[i].t}
               </option>
             ))}
           </select>

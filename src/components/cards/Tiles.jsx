@@ -1,9 +1,9 @@
-import { AL, S } from '../../data/index.js';
+import { AL, S, artistIdsOf } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import { note } from '../../lib/format.js';
 import { avg } from '../../store/selectors.js';
-import ArtistLink from '../ArtistLink.jsx';
+import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
 import { CertBadge, CertDisc } from '../Certification.jsx';
@@ -41,6 +41,7 @@ function TileRate({ k, o, children }) {
 export function AlbumTile({ id, noArtist = false }) {
   const nav = useNav();
   const a = AL[id],
+    co = artistIdsOf(id).length > 1, // projet commun : les noms se lisent aussi sur la page d'un de ses artistes
     k = 'a:' + id;
   return (
     <article className="tl has-disc" role="listitem">
@@ -55,11 +56,11 @@ export function AlbumTile({ id, noArtist = false }) {
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {a.t.replaceAll('&', '&\u200B')}
       </h3>
-      <p className="tl-meta">
-        {noArtist ? null : (
+      <p className={co ? 'tl-meta co' : 'tl-meta'}>
+        {noArtist && !co ? null : (
           <>
             <span className="tl-ar">
-              <ArtistLink name={a.ar} />
+              <ArtistLinks id={id} />
             </span>
             <span aria-hidden="true">·</span>
           </>
@@ -101,9 +102,9 @@ export function SoundTile({ id, leaving = false }) {
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {s.t}
       </h3>
-      <p className="tl-meta">
+      <p className={artistIdsOf(id).length > 1 ? 'tl-meta co' : 'tl-meta'}>
         <span className="tl-ar">
-          <ArtistLink name={a.ar} />
+          <ArtistLinks id={id} />
         </span>
         <span aria-hidden="true">·</span>
         <span className="truncate">{a.t}</span>

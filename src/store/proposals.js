@@ -1,6 +1,6 @@
 /* Propositions de l'utilisateur (annotations de paroles, nouvelles punchlines) : règles de saisie et stockage localStorage.
    Pour l'instant tout reste dans le navigateur ; plus tard, ces objets partiront vers un serveur tel quels. */
-import { AL, P, S } from '../data/index.js';
+import { P, S, artistLine, artistNamesOf } from '../data/index.js';
 import { nz } from '../lib/format.js';
 
 export const PROP_KEY = 'verso-propositions';
@@ -41,7 +41,9 @@ export function matchSong(title, artist) {
   if (!t || !a) return null;
   // « 7 Vies » retrouve « 7 Vies (feat. …) » : on tape rarement l'invité
   const named = id => same(S[id].t) === t || same(S[id].t.replace(/\s*\(feat\.[^)]*\)/i, '')) === t;
-  return Object.keys(S).find(id => named(id) && same(AL[S[id].al].ar) === a) || null;
+  // un projet commun se retrouve par l'un de ses artistes, ou par leurs noms joints
+  const by = id => [artistLine(id), ...artistNamesOf(id)].some(n => same(n) === a);
+  return Object.keys(S).find(id => named(id) && by(id)) || null;
 }
 
 /** Message d'erreur pour une annotation, ou '' si elle est correcte. */

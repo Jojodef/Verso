@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { AL, P, hc } from '../../data/index.js';
+import { AL, P, hc, artistLine } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { ce, rk, xo } from '../../store/selectors.js';
 import Icon from './Icon.jsx';
@@ -11,7 +11,7 @@ export function Cover({ a, className = '', alt = true }) {
     <div className={`cv ${className}`}>
       <img
         src={al.img}
-        alt={alt ? `Pochette de ${al.t}, ${al.ar}` : ''}
+        alt={alt ? `Pochette de ${al.t}, ${artistLine(a)}` : ''}
         loading="lazy" // les pochettes hors écran (rangées de l'accueil) attendent leur tour
         decoding="async"
         // pochette distante introuvable : on montre la pochette générée (champ `fb`, albums recensés)

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { choisirArtiste, fiche, trierDisques } from './discographie-deezer.mjs';
+import { choisirArtiste, creditDeezer, fiche, trierDisques } from './discographie-deezer.mjs';
 
 const disque = (id, record_type, title, release_date, titres = [title], artiste = 7) => ({
   id,
@@ -96,4 +96,42 @@ test('fiche : identifiants Deezer, durées, pochette officielle seulement', () =
     deezer: 50,
     extrait: true,
   });
+});
+
+const qui = (id, name, role = 'Main') => ({ id, name, role });
+
+test('projet commun : gardé chez le co-principal, avec son crédit ; un invité reste une participation', () => {
+  const commun = {
+    ...disque(5, 'single', 'FOXEN', '2026-01-05', ['Tourne', 'Vies'], 99),
+    contributors: [qui(99, 'Bouzbor'), qui(7, 'Nala Una')],
+  };
+  const cite = {
+    ...disque(6, 'single', 'Nuit (feat. Nala Una)', '2026-01-06', ['Nuit (feat. Nala Una)'], 99),
+    contributors: [qui(99, 'Bouzbor'), qui(7, 'Nala Una')],
+  };
+  const invite = {
+    ...disque(8, 'single', 'Jour', '2026-01-07', ['Jour'], 99),
+    contributors: [qui(99, 'Bouzbor'), qui(7, 'Nala Una', 'Featured')],
+  };
+  const { gardees, ecartees } = trierDisques([commun, cite, invite], 7);
+  assert.deepEqual(
+    gardees.map(p => p.id),
+    [5]
+  );
+  assert.equal(ecartees.length, 2);
+  commun.pistes[1].contributors = [qui(99, 'Bouzbor'), qui(7, 'Nala Una'), qui(12, 'Vzo', 'Featured')];
+  const f = fiche(commun);
+  assert.deepEqual(f.artistes, [
+    { nom: 'Bouzbor', deezer: 99 },
+    { nom: 'Nala Una', deezer: 7 },
+  ]);
+  assert.equal(f.titres[0].artistes, undefined); // rien de plus que le disque
+  assert.deepEqual(
+    f.titres[1].artistes.map(c => c.nom),
+    ['Bouzbor', 'Nala Una', 'Vzo']
+  );
+  assert.deepEqual(
+    creditDeezer(commun.contributors, 7).map(c => c.deezer),
+    [7, 99]
+  ); // le principal en tête
 });

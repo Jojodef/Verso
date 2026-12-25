@@ -2,12 +2,11 @@
 /* Contrôle la structure du catalogue (hors ligne, instantané) : npm run verifier
    À lancer après chaque import. Code de sortie 1 s'il y a une erreur ; les « à compléter » ne bloquent pas. */
 import { existsSync, readFileSync } from 'node:fs';
-import { AL, O, P, S } from '../src/data/index.js';
+import { AL, ARTISTES, O, P, S, artistIdsOf } from '../src/data/index.js';
 import { PHOTOS } from '../src/data/photos.js';
 import { PHOTOS_MAISON } from '../src/data/photos-maison.js';
 import { EXTRAITS } from '../src/data/extraits.js';
 import { MEDIAS } from '../src/data/medias.js';
-import { INVITES } from '../src/data/invites.js';
 import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from '../src/data/sync-auto.js';
 import { slug } from '../src/lib/slug.js';
@@ -77,10 +76,23 @@ for (const [id, m] of Object.entries(MEDIAS)) {
     err(id, 'adresse YouTube ou SoundCloud invalide');
 }
 
-for (const id of Object.keys(INVITES)) if (!S[id]) err(id, 'invité d’un identifiant inconnu (invites.js)');
+// plusieurs artistes : au moins deux, connus, sans doublon, le principal en tête ; un son garde ceux de son album
+const plusieurs = (id, ids, principal) => {
+  if (!Array.isArray(ids) || ids.length < 2 || new Set(ids).size !== ids.length)
+    err(id, 'artistIds : il faut au moins deux artistes différents');
+  else if (ids.some(x => !ARTISTES[x] || slug(ARTISTES[x].nom) !== x)) err(id, `artistIds : artiste inconnu (${ids})`);
+  else if (ids[0] !== principal) err(id, `artistIds : l’artiste principal doit être en tête (${principal})`);
+};
+for (const [id, a] of Object.entries(AL)) if (a.artistIds !== undefined) plusieurs(id, a.artistIds, slug(a.ar));
+for (const [id, s] of Object.entries(S)) {
+  if (s.artistIds === undefined || !AL[s.al]) continue;
+  const album = artistIdsOf(s.al);
+  plusieurs(id, s.artistIds, album[0]);
+  if (!album.every(x => s.artistIds.includes(x))) err(id, 'artistIds : il manque un artiste de l’album');
+}
 
 // frise des vrais artistes : rien sans date valide ni source
-const slugsReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [slug(a.ar)] : [])));
+const slugsReels = new Set(Object.keys(AL).flatMap(id => (AL[id].reel ? artistIdsOf(id) : [])));
 const aujourdhui = new Date().toISOString().slice(0, 10);
 const dateOk = d => {
   if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(d || '')) return false;
@@ -120,10 +132,12 @@ for (const [id, d] of Object.entries(SORTIES))
 const parTitre = new Map();
 for (const [id, a] of Object.entries(AL)) {
   if (!a.reel) continue;
-  const cle = slug(a.ar) + '|' + slug(a.t);
-  if (parTitre.has(cle) && (ALBUMS_AUTO[id] || ALBUMS_AUTO[parTitre.get(cle)]))
-    err(id, `« ${a.t} » existe déjà (${parTitre.get(cle)}) : retire l’un des deux`);
-  parTitre.set(cle, id);
+  for (const ar of artistIdsOf(id)) {
+    const cle = ar + '|' + slug(a.t);
+    if (parTitre.has(cle) && (ALBUMS_AUTO[id] || ALBUMS_AUTO[parTitre.get(cle)]))
+      err(id, `« ${a.t} » existe déjà (${parTitre.get(cle)}) : retire l’un des deux`);
+    parTitre.set(cle, id);
+  }
 }
 for (const [id, a] of Object.entries(ALBUMS_AUTO))
   if (!/^d\d+$/.test(id) || !dateOk(a.sortie) || Number(a.sortie.slice(0, 4)) !== a.y || a.sortie > aujourdhui)
@@ -132,7 +146,7 @@ const cles = Object.values(EVENEMENTS_AUTO).flatMap(l => l.map(e => e.cle));
 for (const c of new Set(cles.filter((c, i) => !c || cles.indexOf(c) !== i)))
   err(c || '?', 'événement en double ou sans clé (sync-auto.js)');
 
-const artistesReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [a.reel.artiste] : [])));
+const artistesReels = new Set(Object.keys(AL).flatMap(id => (AL[id].reel ? artistIdsOf(id) : [])));
 // photos fournies à la main : un artiste du catalogue, et le fichier doit être là
 for (const [id, p] of Object.entries(PHOTOS_MAISON)) {
   if (!slugsReels.has(id)) err('photos-maison', `${id} n'est pas un artiste du catalogue`);

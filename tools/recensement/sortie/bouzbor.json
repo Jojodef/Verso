@@ -77,6 +77,16 @@
     {
       "titre": "FOXEN - HO",
       "deezer": 1115733172,
+      "artistes": [
+        {
+          "nom": "Bouzbor",
+          "deezer": 292083081
+        },
+        {
+          "nom": "Nala Una",
+          "deezer": 323923981
+        }
+      ],
       "type": "Single",
       "date": "2026-10-16",
       "annee": 2026,
@@ -106,6 +116,16 @@
     {
       "titre": "Caprices de Beuh",
       "deezer": 1128621701,
+      "artistes": [
+        {
+          "nom": "Bouzbor",
+          "deezer": 292083081
+        },
+        {
+          "nom": "Vzo",
+          "deezer": 270940212
+        }
+      ],
       "type": "Single",
       "date": "2026-11-13",
       "annee": 2026,
@@ -131,5 +151,5 @@
     "MusicBrainz",
     "Deezer"
   ],
-  "recupere_le": "2026-12-24T20:14:39.042Z"
+  "recupere_le": "2026-12-25T00:57:39.423Z"
 }

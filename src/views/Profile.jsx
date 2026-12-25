@@ -1,6 +1,6 @@
 /* Profil et favoris : albums et sons ensemble ; onglets Aperçu, Favoris, Écoutés, Ma liste, Punchlines, Edits, Propositions, Références, Journal. */
 import { useState } from 'react';
-import { AL, S, O, RK, XP } from '../data/index.js';
+import { AL, S, O, RK, XP, artistLine } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, badges, keysOf, nm, rk } from '../store/selectors.js';
@@ -32,7 +32,9 @@ function KeyTile({ k, extra, noFav }) {
           {st.f[k] && !noFav ? <span className="sticker">Favori</span> : null}
         </div>
         <p className="mt-2 truncate text-sm font-semibold">{nm(k)}</p>
-        <p className="mut truncate text-xs">{sn ? `Son · ${AL[a].ar} · ${AL[a].t}` : `Album · ${AL[a].ar}`}</p>
+        <p className="mut truncate text-xs">
+          {sn ? `Son · ${artistLine(k.slice(2))} · ${AL[a].t}` : `Album · ${artistLine(a)}`}
+        </p>
       </button>
       {extra}
     </div>

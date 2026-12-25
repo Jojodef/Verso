@@ -165,6 +165,9 @@ const duree = ms =>
   ms ? Math.floor(ms / 60000) + ':' + String(Math.round((ms % 60000) / 1000) % 60).padStart(2, '0') : null;
 const annee = d => (d && /^\d{4}/.test(d) ? parseInt(d.slice(0, 4), 10) : null);
 
+/** Crédit MusicBrainz (« artist-credit ») : [{ nom, mbid }]. */
+const credit = ac => (ac || []).filter(c => c.artist?.id).map(c => ({ nom: propre(c.artist.name), mbid: c.artist.id }));
+
 /* ---------- une étape par source ---------- */
 async function trouverArtiste({ nom, mbid }) {
   if (mbid) return { id: mbid, alternatives: [] };
@@ -220,7 +223,7 @@ async function resume(relations) {
 /** `voulus` : clés des titres demandés dans artistes.json. Un disque classé « compilation » n'est pris que s'il en fait
  *  partie (les « Album gratuit » de Jul sont des albums inédits, que MusicBrainz range ainsi). */
 async function albumsDe(mbid, voulus) {
-  const rep = await mb('release-group', { artist: mbid, type: 'album|ep', limit: 100 });
+  const rep = await mb('release-group', { artist: mbid, type: 'album|ep', limit: 100, inc: 'artist-credits' });
   const ecarte = g =>
     (g['secondary-types'] || []).some(t => EXCLUS.has(t) && !(t === 'Compilation' && voulus.has(cle(g.title))));
   const gardes = (rep['release-groups'] || []).filter(g => ['Album', 'EP'].includes(g['primary-type']) && !ecarte(g));
@@ -258,24 +261,32 @@ async function detailAlbum(g) {
   const choix = g.edition ? releases.find(x => x.id === g.edition) : releases[0];
   if (g.edition && !choix) throw new Error(`« ${g.title} » : édition ${g.edition} introuvable`);
   let titres = [];
+  // plusieurs artistes : ceux du disque, et ceux d'un titre quand il en crédite un de plus (vers-catalogue.mjs les relie)
+  const duDisque = credit(g['artist-credit']);
   if (choix) {
-    const det = await mb(`release/${choix.id}`, { inc: 'recordings' });
+    const det = await mb(`release/${choix.id}`, { inc: 'recordings+artist-credits' });
     const disques = (det.media || []).filter(m => !video(m));
     titres = disques.flatMap(m =>
-      (m.tracks || []).map(t => ({
-        disque: disques.length > 1 ? m.position : undefined,
-        n: parseInt(t.number, 10) || t.position,
-        titre: propre(t.title),
-        duree: duree(t.length),
-        duree_ms: t.length || null,
-        mbid: t.recording?.id || null,
-      }))
+      (m.tracks || []).map(t => {
+        const c = credit(t['artist-credit'] || t.recording?.['artist-credit']);
+        const plus = c.some(x => !duDisque.some(y => y.mbid === x.mbid));
+        return {
+          disque: disques.length > 1 ? m.position : undefined,
+          n: parseInt(t.number, 10) || t.position,
+          titre: propre(t.title),
+          duree: duree(t.length),
+          duree_ms: t.length || null,
+          mbid: t.recording?.id || null,
+          ...(plus && c.length > 1 ? { artistes: c } : {}),
+        };
+      })
     );
   }
   const base = `https://coverartarchive.org/release-group/${g.id}`;
   return {
     titre: propre(g.title),
     mbid: g.id,
+    ...(duDisque.length > 1 ? { artistes: duDisque } : {}),
     type: (g['secondary-types'] || []).includes('Mixtape/Street') ? 'Mixtape' : g['primary-type'],
     date: g['first-release-date'] || null,
     annee: annee(g['first-release-date']),

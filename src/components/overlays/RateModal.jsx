@@ -1,7 +1,7 @@
 /* « Noter / Donner mon avis » : note (demi-points), date d'écoute, avis écrit et coup de cœur d'un son, tout facultatif.
    Ouverte par la pastille de note d'une ligne de tracklist (action `rvo`) ; se ferme avec la croix, Échap ou un clic à côté. */
 import { useState } from 'react';
-import { AL, S } from '../../data/index.js';
+import { AL, S, artistLine } from '../../data/index.js';
 import { cap, fmt } from '../../lib/format.js';
 import { useApp } from '../../store/AppContext.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -55,7 +55,7 @@ function Body({ s }) {
         </div>
         <div className="min-w-0">
           <p className="truncate font-semibold">{song.t}</p>
-          <p className="mut truncate text-sm">{al.ar}</p>
+          <p className="mut truncate text-sm">{artistLine(s)}</p>
         </div>
       </div>
       <p className="mut mt-2 text-xs">Tout est facultatif : renseigne seulement ce que tu veux.</p>

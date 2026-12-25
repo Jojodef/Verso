@@ -1,11 +1,12 @@
 /* Catalogue de Verso, uniquement de vrais artistes : point d'entrée unique des données statiques (jamais modifiées à l'exécution).
    AL : albums, S : sons. */
-import { ALR, SR } from './recense.js';
+import { ALR, SR, ARTISTES } from './recense.js';
 import { MEDIAS } from './medias.js';
-import { INVITES } from './invites.js';
 import { SNEP } from './certifications.js';
 import { SNEP_ALBUMS } from './certifications-albums.js';
 import { CERTIFS } from '../lib/certif.js';
+import { joinNames } from '../lib/names.js';
+import { slug } from '../lib/slug.js';
 import { FRISE as FRISE_MAIN, SORTIES as SORTIES_MAIN } from './frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from './sync-auto.js';
 
@@ -21,11 +22,6 @@ const SORTIES_RECENSEES = Object.fromEntries(
 /* Nouveautés trouvées par scripts/sync-frise.mjs (Deezer, SNEP) : fichier généré, jamais mélangé aux données saisies à la main. */
 Object.entries(ALBUMS_AUTO).forEach(([id, { sortie, ...a }]) => (AL[id] = a));
 Object.assign(S, SONS_AUTO);
-
-/* Invités ajoutés au titre (voir invites.js). */
-Object.entries(INVITES).forEach(([id, nom]) => {
-  if (S[id]) S[id] = { ...S[id], t: `${S[id].t} (feat. ${nom})` };
-});
 
 /* Clips YouTube et exclus SoundCloud : champs youtubeUrl / soundcloudUrl ajoutés aux sons (voir medias.js). */
 Object.entries(MEDIAS).forEach(([id, m]) => {
@@ -44,7 +40,7 @@ const RANGS = Object.keys(CERTIFS);
   if (o && !(RANGS.indexOf(o.certification) > RANGS.indexOf(c.certification))) o.certification = c.certification;
 });
 
-export { ARTISTES } from './recense.js';
+export { ARTISTES };
 export { EVENEMENTS } from './frise-evenements.js';
 export { EF } from './edits.js';
 export { CAP, RK, XP } from './community.js';
@@ -64,6 +60,22 @@ export const SORTIES = {
   ...SORTIES_MAIN,
   ...Object.fromEntries(Object.entries(ALBUMS_AUTO).map(([id, a]) => [id, a.sortie])),
 };
+
+/* Plusieurs artistes crédités. `ar` (et `reel.artiste`) reste l'artiste principal ; `artistIds`, facultatif, les donne tous,
+   le principal en tête : sur un album (projet commun), ou sur un son qui en a un de plus que son album. */
+/** Identifiants des artistes d'un album ou d'un son. */
+export const artistIdsOf = id => {
+  const s = S[id],
+    a = AL[s ? s.al : id];
+  return s?.artistIds || a.artistIds || [slug(a.ar)];
+};
+/** Leurs noms, dans le même ordre. */
+export const artistNamesOf = id => {
+  const main = AL[S[id] ? S[id].al : id].ar;
+  return artistIdsOf(id).map((x, i) => (i ? ARTISTES[x].nom : main));
+};
+/** « A », « A & B », « A, B & C ». */
+export const artistLine = id => joinNames(artistNamesOf(id));
 
 /* Punchlines du catalogue, écrites dans le champ `l` d'un son ([[clé|texte]]) : aucune pour l'instant, celles qu'on lit sur Verso sont
    proposées par les membres (st.prop.pl, st.pc). P : texte par clé, O : identifiant du son. */

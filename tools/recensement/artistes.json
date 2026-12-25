@@ -427,13 +427,23 @@
       "La Vie Augmente, Vol. 3",
       "FAITES PAS CHIER J’PREPARE UN ALBUM",
       "Labrador bleu",
-      "Drôle d’oiseau"
+      { "titre": "Bitume Caviar, Vol. 01", "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70" },
+      "Drôle d’oiseau",
+      "Bitume Caviar, Vol. 2"
     ]
   },
   {
     "nom": "Limsa d’Aulnay",
     "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed",
-    "albums": ["CBT", "Les Fleurs de Limsa", "Logique, Pt. 1", "Logique, Pt. 2", "Logique, Pt. 3"]
+    "albums": [
+      "CBT",
+      "Les Fleurs de Limsa",
+      "Logique, Pt. 1",
+      "Logique, Pt. 2",
+      "Logique, Pt. 3",
+      { "titre": "Bitume Caviar, Vol. 01", "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70" },
+      "Bitume Caviar, Vol. 2"
+    ]
   },
   {
     "nom": "Aya Nakamura",
