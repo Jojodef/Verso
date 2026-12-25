@@ -1,11 +1,13 @@
 /* Adresses du site ⇄ état de navigation (v, al, tk, ar, cat). Une adresse inconnue donne null (on reste sur l'accueil).
-   /  /punchlines  /edits  /disquaire  /profil  /albums  /sons  /album/:id  /son/:id  /artiste/:id */
+   /  /punchlines  /edits  /disquaire  /profil  /albums  /sons  /album/:id  /son/:id  /artiste/:id
+   /amis  /membre/:pseudo */
 import { AL, S } from '../data/index.js';
 import { actuel } from '../data/fusions.js';
+import { PSEUDO } from '../store/social.js';
 import { artistId, artistInfo } from '../store/artists.js';
 
-const TOP = { '/punchlines': 'pl', '/edits': 'ed', '/disquaire': 'dq', '/profil': 'prof' };
-const PATH = { home: '/', pl: '/punchlines', ed: '/edits', dq: '/disquaire', prof: '/profil' };
+const TOP = { '/punchlines': 'pl', '/edits': 'ed', '/disquaire': 'dq', '/profil': 'prof', '/amis': 'am' };
+const PATH = { home: '/', pl: '/punchlines', ed: '/edits', dq: '/disquaire', prof: '/profil', am: '/amis' };
 
 /** Adresse d'un état de navigation. */
 export function toPath(st) {
@@ -13,6 +15,7 @@ export function toPath(st) {
   if (st.v === 'tr') return '/son/' + encodeURIComponent(st.tk);
   if (st.v === 'cat') return st.cat === 'sons' ? '/sons' : '/albums';
   if (st.v === 'ar' && st.ar) return '/artiste/' + encodeURIComponent(st.ar);
+  if (st.v === 'mb' && st.mb) return '/membre/' + encodeURIComponent(st.mb);
   return PATH[st.v] || '/';
 }
 
@@ -24,12 +27,13 @@ export function fromPath(pathname) {
   if (p === '/albums' || p === '/sons') return { v: 'cat', cat: p.slice(1) };
   let m, id;
   try {
-    m = p.match(/^\/(album|son|artiste)\/([^/]+)$/);
+    m = p.match(/^\/(album|son|artiste|membre)\/([^/]+)$/);
     id = m && actuel(decodeURIComponent(m[2])); // un ancien lien vers un disque fusionné reste bon
   } catch {
     return null; // % mal formé
   }
   if (!m) return null;
+  if (m[1] === 'membre') return PSEUDO.test(m[2]) ? { v: 'mb', mb: m[2] } : null;
   if (m[1] === 'album' && Object.hasOwn(AL, id)) return { v: 'al', al: id };
   if (m[1] === 'son' && Object.hasOwn(S, id)) return { v: 'tr', tk: id, al: S[id].al };
   if (m[1] === 'artiste' && artistId(id) === id) return { v: 'ar', ar: id };
@@ -50,6 +54,8 @@ export function toTitle(st) {
             ? st.cat === 'sons'
               ? 'Sons à noter'
               : 'Albums'
-            : { pl: 'Punchlines', ed: 'Edits', dq: 'Disquaire', prof: 'Profil' }[st.v];
+            : st.v === 'mb'
+              ? '@' + st.mb
+              : { pl: 'Punchlines', ed: 'Edits', dq: 'Disquaire', prof: 'Profil', am: 'Amis' }[st.v];
   return n ? n + ' · Verso' : TITLE;
 }

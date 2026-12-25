@@ -24,7 +24,7 @@ export default function Header() {
           o.offsetWidth / 2 -
           nv.clientWidth / 2
       );
-  }, [st.v, st.tab]);
+  }, [st.v]);
 
   return (
     <header className="hd">

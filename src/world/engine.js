@@ -170,16 +170,26 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     fit = b;
   };
   const maxRatio = () => Math.min(window.devicePixelRatio || 1, 2);
-  let ratio = maxRatio();
+  let ratio = maxRatio(), // baisse si l'appareil peine (watchSpeed) : seulement pendant le mouvement
+    sharp = 0,
+    size = '';
+  const draw = () => {
+    aim(distance(), orbit);
+    renderer.render(scene, camera);
+  };
   const resize = () => {
     const w = canvas.clientWidth,
-      h = canvas.clientHeight;
-    if (!w || !h) return;
+      h = canvas.clientHeight,
+      now = w + ' ' + h;
+    if (!w || !h || now === size) return;
+    const first = !size;
+    size = now;
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     measure();
+    if (!first) draw(); // changer de taille vide le canvas : on redessine avant qu'il s'affiche
     wake();
   };
 
@@ -201,6 +211,11 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
   function frame(now) {
     raf = 0;
     if (dead || !shown) return;
+    if (sharp) {
+      clearTimeout(sharp);
+      sharp = 0;
+      if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
+    }
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60;
     if (skip) {
       skip = false; // une image sur deux quand seul le disque tourne
@@ -228,13 +243,21 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     }
     if (last && more) watchSpeed(now - last);
     last = now;
-    aim(distance(), orbit);
-    renderer.render(scene, camera);
+    draw();
     dirty = false;
     if (more || slow) {
       skip = !more;
       raf = requestAnimationFrame(frame);
-    } else last = 0;
+    } else {
+      last = 0;
+      // à l'arrêt, une dernière image à pleine définition
+      if (ratio < maxRatio())
+        sharp = setTimeout(() => {
+          if (dead || raf) return;
+          renderer.setPixelRatio(maxRatio());
+          draw();
+        }, 160);
+    }
   }
 
   /* --- ce qu'on touche --- */
@@ -365,6 +388,7 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
       };
     },
     dispose() {
+      clearTimeout(sharp);
       dead = true;
       cancelAnimationFrame(raf);
       canvas.removeEventListener('webglcontextlost', lost);

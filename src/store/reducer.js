@@ -48,6 +48,9 @@ const blank = () => ({
   sa: { ann: 0, ans: 0, req: 0, ed: 0, rv: 0, art: {}, alb: {} },
   val: {},
   rq: {},
+  // amis (lib/social.js) : rel = mes relations (null : pas encore lues), bl = les membres que j'ai bloqués, err = 'maj' si la
+  // base n'a pas encore les tables, share = mes amis voient mon studio
+  so: { rel: null, bl: [], err: null, share: true },
 });
 
 /** L'edit tel qu'il sera publié ou gardé sur l'appareil ; null si le lien ou le son ne passent pas. */
@@ -74,6 +77,9 @@ export const initialState = () => ({
   cat: 'albums',
   tk: Object.keys(S)[0],
   tab: 'a',
+  am: 'fil', // page Amis : 'fil', 'amis' ou 'demandes'
+  mb: null, // page d'un membre : son pseudo
+  mbv: false, // sa page s'ouvre sur son Disquaire
   tb: 't',
   ex: {}, // morceaux dépliés dans la tracklist
   nav: 0, // compteur : change à chaque navigation (scroll, fermeture de la recherche…)
@@ -117,6 +123,7 @@ export const initialState = () => ({
   studio: loadStudio(), // Studio d'écoute du profil : disques exposés et thème, gardés sur l'appareil (studio.js)
   studioEdit: null, // « Modifier » : le brouillon montré en direct dans la pièce, { theme, slots, at } (at : la place choisie)
   studioKept: null, // le brouillon laissé en changeant de page : « Modifier » le reprend
+  studioSaved: 0, // compteur : « Enregistrer » vient d'être touché (voir AppContext)
   vi: null, // inspecteur 3D d'une pochette : { al, s, keep, deck }
   dq: 'a', // Disquaire : ce que la pièce montre (SHELVES_OF, studio.js)
   deck: null, // Disquaire : le disque posé à la main sur la platine (clé 'a:…' ou 's:…'), oublié au rechargement
@@ -211,6 +218,8 @@ export function reducer(st, a) {
       if (v === 'ar') n.ar = a.ar; // page d'un artiste : identifiant (voir lib/slug.js)
       if (v === 'cat') n.cat = a.cat; // « Voir tout » de l'accueil : 'albums' ou 'sons'
       if (tab) n.tab = tab;
+      if (v === 'am') n.am = a.am || 'fil';
+      if (v === 'mb') Object.assign(n, { mb: a.mb, mbv: !!a.visit });
       if (v === 'tr') {
         n.tk = s;
         n.al = S[s].al;
@@ -663,8 +672,21 @@ export function reducer(st, a) {
         : { ...st, studioEdit: null, studioKept: null };
     case 'roomSave': // on revient sur la vitrine : sinon, depuis « Favoris » par exemple, on ne verrait pas ses choix
       return toast(
-        { ...st, studio: cleanStudio(a.studio), studioEdit: null, studioKept: null, dq: 'a', deck: null },
-        'Studio enregistré sur cet appareil'
+        {
+          ...st,
+          studio: cleanStudio(a.studio),
+          studioEdit: null,
+          studioKept: null,
+          studioSaved: st.studioSaved + 1,
+          so: { ...st.so, share: a.share ?? st.so.share },
+          dq: 'a',
+          deck: null,
+        },
+        a.share === undefined
+          ? 'Studio enregistré sur cet appareil'
+          : a.share
+            ? 'Studio enregistré, tes amis peuvent le visiter'
+            : 'Studio enregistré, pour toi seulement'
       );
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
       return S[a.s] ? { ...st, rm: { s: a.s } } : st;
@@ -721,6 +743,13 @@ export function reducer(st, a) {
       return { ...st, cc: true };
     case 'ccx':
       return { ...st, cc: false };
+    case 'so': // mes relations relues ; ignorées si on a changé de compte entre-temps
+      return st.user?.id === a.uid ? { ...st, so: { ...st.so, ...a.patch } } : st;
+    case 'studioOnline': // le studio du compte passe devant celui de l'appareil ; sans disques : je ne le partage pas
+      if (st.user?.id !== a.uid || st.studioEdit) return st;
+      return a.studio.slots
+        ? { ...st, studio: cleanStudio(a.studio), so: { ...st.so, share: true } }
+        : { ...st, so: { ...st.so, share: false } };
     case 'auo':
       return { ...st, au: true };
     case 'aux':

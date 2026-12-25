@@ -1,43 +1,5 @@
-/* Verso · src/styles/prestige.css   Vinyle de collection, spécialités et défricheur (profil), carte Collector. */
-.prs {
-  margin-top: 1.5rem;
-}
-.prs-f {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 1.1rem;
-  margin-top: 0.75rem;
-}
-.prs-i {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.25rem;
-  font-size: 0.85rem;
-}
-.prs-r {
-  margin-top: 0.6rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--line);
-}
-.prs-a {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-}
-.pdisc {
-  position: relative;
-  isolation: isolate;
-  flex: none;
-  width: 7rem;
-  aspect-ratio: 1;
-}
-.pdisc .cdisc {
-  inset: 0;
-  width: 100%;
-}
-.prs .lad {
+/* Verso · src/styles/prestige.css   Paliers, spécialités et défricheur (profil, « XP & badges »), carte Collector. */
+.lad.pal {
   padding: 0;
   list-style: none;
 }
@@ -80,32 +42,10 @@
   border-radius: var(--r-card);
 }
 @media (max-width: 639px) {
-  .prs .lad {
+  .lad.pal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .prs-d {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .prs {
-    margin-top: 0.75rem;
-  }
-  .prs.rc {
-    padding: 0.8rem 0.9rem 0.55rem;
-  }
-  .prs-a {
-    gap: 0.9rem;
-  }
-  .pdisc {
-    width: 4.2rem;
-  }
-  .prs-f {
-    margin-top: 0.55rem;
-  }
-}
-/* très petit écran : l'icône ⓘ seule, à côté de « Partager ma carte » (le texte reste lu par les lecteurs d'écran) */
-@media (max-width: 359px) {
-  .prs-i {
-    justify-content: center;
-    min-width: 2.25rem;
   }
 }

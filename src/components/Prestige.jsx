@@ -1,5 +1,4 @@
 /* Prestige communautaire : vinyle de collection, spécialités par artiste, badges de défricheur (calcul : store/prestige.js). */
-import { useState } from 'react';
 import { useApp } from '../store/AppContext.jsx';
 import { MIN_VOTES, TIERS, pioneer, specLabel, specialties, specialty, vinylOf } from '../store/prestige.js';
 import Icon from './ui/Icon.jsx';
@@ -20,84 +19,15 @@ export function SpecBadge({ u, ar }) {
   ) : null;
 }
 
-/** Carte du profil, courte : vinyle, palier, progression et partage. Règles, paliers, spécialités et défricheur sont
- *  dans un volet fermé par défaut. */
-export function PrestigePanel() {
-  const { st, dispatch } = useApp();
-  const [open, setOpen] = useState(false);
-  const r = vinylOf(st);
-  return (
-    <section className="pn rc prs" aria-label="Vinyle de collection et badges">
-      <div className="prs-a">
-        <span className="pdisc" aria-hidden="true">
-          <span className={'cdisc c-' + r.tier[1]} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="mut text-xs font-semibold">Vinyle de collection</p>
-          <h2 className="dp text-xl sm:text-2xl">{r.tier[2]}</h2>
-          <div
-            className="bar mt-1.5"
-            role="progressbar"
-            aria-valuenow={r.xp}
-            aria-valuemin={r.tier[0]}
-            aria-valuemax={r.next ? r.next[0] : r.xp}
-            aria-label={r.next ? 'Progression vers ' + r.next[2] : 'Dernier palier atteint'}
-          >
-            <i style={{ width: r.pct + '%' }} />
-          </div>
-          <p className="mt-1.5 text-sm">
-            {r.next ? (
-              <>
-                <b>
-                  <span className="num">{r.xp}</span> / <span className="num">{r.next[0]}</span>
-                </b>{' '}
-                XP → {r.next[2]}
-              </>
-            ) : (
-              <>
-                <b className="num">{r.xp}</b> XP · dernier palier atteint
-              </>
-            )}
-          </p>
-        </div>
-      </div>
-      <div className="prs-f">
-        <button className="btn s" onClick={() => dispatch({ type: 'cco' })}>
-          <Icon n="sh" size={15} />
-          Partager ma carte
-        </button>
-        <button className="lnk prs-i" aria-expanded={open} aria-controls="prs-regles" onClick={() => setOpen(!open)}>
-          <Icon n="i" size={16} />
-          <span className="max-[359px]:sr-only">Règles &amp; badges</span>
-        </button>
-      </div>
-      <div id="prs-regles" className="prs-r" hidden={!open}>
-        {open ? <Rules /> : null}
-      </div>
-    </section>
-  );
-}
-
-/** Contenu du volet : ce qui fait avancer le vinyle, les paliers, les spécialités et le défricheur. */
-function Rules() {
+/** Ce qui fait avancer le vinyle, les paliers, les spécialités et le défricheur. */
+export function Rules() {
   const { st } = useApp();
   const r = vinylOf(st),
     specs = specialties(st);
   return (
     <>
-      <p className="text-sm">
-        <b className="num">{r.xp}</b> XP
-        {r.next ? (
-          <>
-            {' '}
-            · encore <b>{r.next[0] - r.xp}</b> pour <b>{r.next[2]}</b>
-          </>
-        ) : null}
-      </p>
-      <p className="mut mt-1 text-xs">
-        Le vinyle suit tes XP, le même compteur qu’en haut du profil. Comment en gagner : onglet « Références ».
-      </p>
-      <ol className="lad" aria-label="Paliers">
+      <p className="mut mt-1 text-sm">Il suit tes XP, le même compteur qu’en haut du profil.</p>
+      <ol className="lad pal" aria-label="Paliers">
         {TIERS.map(t => (
           <li key={t[1]} className={(r.xp >= t[0] ? 'd' : '') + (t === r.tier ? ' c' : '')}>
             <b className="block">{t[2]}</b>

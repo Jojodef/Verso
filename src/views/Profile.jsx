@@ -1,57 +1,80 @@
-/* Profil et favoris : l'identité, puis les onglets Aperçu, Récap, Favoris, Écoutés, Ma liste, Punchlines, Edits,
-   Propositions, Références, Journal. */
+/* Profil : l'identité, le disque de palier en 3D et les chiffres clés, puis cinq rubriques. `st.tab` dit laquelle, et
+   laquelle de ses pages (GROUPS) : toute l'app peut y mener par `nav({ v: 'prof', tab: 'f' })`. */
 import { useState } from 'react';
-import { S, O, RK, XP, typeOf } from '../data/index.js';
+import { S, O, RK, XP } from '../data/index.js';
+import { rename } from '../lib/social.js';
+import { fmt } from '../lib/format.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { EDA, badges, keysOf, nm, rk } from '../store/selectors.js';
+import { useSocial } from '../store/useSocial.js';
+import { EDA, badges, keysOf, rk } from '../store/selectors.js';
+import { vinylOf } from '../store/prestige.js';
 import { recapOf } from '../store/recap.js';
+import { PSEUDO, ago, cleanPseudo, friendsOf, receivedOf } from '../store/social.js';
 import { SLOTS, bestOf } from '../store/studio.js';
-import { fmt } from '../lib/format.js';
-import ArtistLink, { ArtistLinks } from '../components/ArtistLink.jsx';
+import ArtistLink from '../components/ArtistLink.jsx';
 import { EdGrid } from '../components/cards/EdCard.jsx';
-import { PrestigePanel } from '../components/Prestige.jsx';
+import KeyTile from '../components/cards/KeyTile.jsx';
 import { NoteRow } from '../components/cards/SongRow.jsx';
-import ScrollTabs from '../components/ScrollTabs.jsx';
+import { Rules } from '../components/Prestige.jsx';
 import { ProposalsTab } from '../components/Proposals.jsx';
-import { Bdg, Cover, Empty, Hb } from '../components/ui/Media.jsx';
+import ScrollTabs from '../components/ScrollTabs.jsx';
+import Trophy from '../components/Trophy.jsx';
+import Feed from '../components/social/Feed.jsx';
+import { Avatar, Bdg, Empty, Hb } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { RateRow, Vin } from '../components/ui/Vinyl.jsx';
 
-const isSong = k => k[0] === 's';
 const nbAlbums = a => a.filter(k => k[0] === 'a').length;
 
-/** Pochette nue d'un album ou d'un son (rien sur l'image), titre en entier et artistes. */
-function KeyTile({ k }) {
-  const nav = useNav();
-  const sn = isSong(k),
-    id = k.slice(2),
-    a = sn ? S[id].al : id;
-  return (
-    <div className="min-w-0">
-      <button className="block w-full text-left" onClick={() => nav(sn ? { v: 'tr', s: id } : { v: 'al', al: id })}>
-        <Cover a={a} className="lift" />
-        <span className="mt-2 block text-sm font-semibold break-words">{nm(k).replaceAll('&', '&\u200B')}</span>
-      </button>
-      <p className="srow-s">
-        <span className={sn ? 'kmark son' : 'kmark'}>{sn ? 'Son' : typeOf(a)}</span>
-        <span className="srow-ar">
-          <ArtistLinks id={id} />
-        </span>
-      </p>
-    </div>
-  );
-}
+/** Les cinq rubriques et leurs pages : [clé, nom, [[clé de st.tab, nom], …]]. */
+const GROUPS = [
+  ['a', 'Aperçu', [['a', 'Aperçu']]],
+  [
+    'n',
+    'Notes & avis',
+    [
+      ['r', 'Notes'],
+      ['v', 'Avis'],
+    ],
+  ],
+  [
+    'c',
+    'Collections',
+    [
+      ['f', 'Favoris'],
+      ['q', 'Ma liste'],
+      ['l', 'Écoutés'],
+      ['e', 'Edits'],
+    ],
+  ],
+  [
+    'u',
+    'Punchlines',
+    [
+      ['p', 'Notées'],
+      ['z', 'Proposées'],
+    ],
+  ],
+  [
+    'w',
+    'Récap',
+    [
+      ['w', 'Récap'],
+      ['x', 'XP & badges'],
+      ['j', 'Journal'],
+    ],
+  ],
+];
 
-/** Favoris, écoutés ou liste d'envies en liste compacte, filtrable Tout / Albums / Sons. */
-function KeyList({ title, keys, none, extra }) {
+/** Notes, favoris, écoutés ou liste d'envies en liste compacte, filtrable Tout / Albums / Sons. */
+function KeyList({ keys, none, extra }) {
   const { st, dispatch } = useApp();
   if (!keys.length) return none;
   const L = st.pk === 'all' ? keys : keys.filter(k => k[0] === st.pk);
   return (
     <>
-      <h3 className="mb-3 text-lg font-bold">{title}</h3>
-      <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Albums ou sons">
+      <div className="pf-fs" role="group" aria-label="Albums ou sons">
         {[
           ['all', 'Tout', keys.length],
           ['a', 'Albums', nbAlbums(keys)],
@@ -59,7 +82,7 @@ function KeyList({ title, keys, none, extra }) {
         ].map(([f, t, n]) => (
           <button
             key={f}
-            className={'chip' + (st.pk === f ? ' on' : '')}
+            className={'pf-f' + (st.pk === f ? ' on' : '')}
             onClick={() => dispatch({ type: 'set', patch: { pk: f } })}
             aria-pressed={st.pk === f}
           >
@@ -189,122 +212,10 @@ function Refs() {
           {s.ed > 1 ? 's' : ''} · {s.rv} avis · {s.req} demande{s.req > 1 ? 's' : ''} d’explication
         </p>
       </section>
-    </div>
-  );
-}
-
-function Overview({ rt, fv, stats }) {
-  const { st, dispatch } = useApp();
-  const x = st.xp,
-    nx = RK.find(q => q[0] > x),
-    B = badges(st).filter(b => b.ok),
-    tab = t => dispatch({ type: 'set', patch: { tab: t } });
-  const section = (title, keys, to, none, list) => (
-    <section className="min-w-0">
-      <div className="mb-3 flex items-end gap-3">
-        <h3 className="text-lg font-bold">{title}</h3>
-        <button className="lnk ml-auto text-sm" onClick={() => tab(to)}>
-          Tout voir →
-        </button>
-      </div>
-      {keys.length ? list : none}
-    </section>
-  );
-  return (
-    <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem]">
-      <div className="min-w-0 space-y-10">
-        {section(
-          'Mes dernières notes',
-          rt,
-          'l',
-          <Empty title="Aucune note pour l’instant">Note un album ou un son : il apparaît ici.</Empty>,
-          <ul className="slist">
-            {rt.slice(0, 6).map(k => (
-              <NoteRow key={k} k={k} />
-            ))}
-          </ul>
-        )}
-        <div>
-          <PrestigePanel />
-          <dl className="pfs">
-            {stats.map(([k, n, label]) => (
-              <div key={k}>
-                <dt>{label}</dt>
-                <dd className="num">{n}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        {section(
-          'Mes favoris',
-          fv,
-          'f',
-          <Empty title="Aucun favori pour l’instant">Appuie sur le cœur d’un album ou d’un son.</Empty>,
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 min-[360px]:grid-cols-3 sm:grid-cols-6">
-            {fv.slice(0, 6).map(k => (
-              <KeyTile key={k} k={k} />
-            ))}
-          </div>
-        )}
-      </div>
-      <div className="min-w-0 space-y-8">
-        <aside className="pn rc">
-          <p className="font-semibold">Ma progression</p>
-          <div className="mt-1 flex items-end gap-2">
-            <span className="dp num" style={{ fontSize: '3rem', lineHeight: 1.1, color: 'var(--ot)' }}>
-              {x}
-            </span>
-            <span className="dp pb-2 text-xl">XP</span>
-            <span className="ml-1 pb-2">
-              <RankBadge />
-            </span>
-          </div>
-          <XpBar />
-          <p className="mt-2 text-sm">
-            {nx ? (
-              <>
-                Encore <b>{nx[0] - x} XP</b> pour devenir <b>{nx[1]}</b>.
-              </>
-            ) : (
-              'Tu es Certifié.'
-            )}
-          </p>
-          {B.length ? (
-            <>
-              <p className="mut mt-4 mb-1.5 text-xs">Badges obtenus : {B.length}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {B.slice(0, 6).map(b => (
-                  <span key={b.t} className="bdg">
-                    {b.t}
-                  </span>
-                ))}
-              </div>
-            </>
-          ) : null}
-          <button className="lnk mt-3 text-sm" onClick={() => tab('x')}>
-            Voir mes références →
-          </button>
-        </aside>
-        <section>
-          <h3 className="mb-1 text-lg font-bold">Activité récente</h3>
-          <ul>
-            {st.g.slice(0, 4).map(([d, t], i) => (
-              <li key={i} className="py-2.5 text-sm" style={{ borderBottom: '1px solid var(--line)' }}>
-                <time className="mut meta block text-xs">{d}</time>
-                {t}
-              </li>
-            ))}
-            {st.g.length ? null : (
-              <li className="mut py-3 text-sm">
-                Rien pour l’instant. Écoute, note ou commente pour remplir ton journal.
-              </li>
-            )}
-          </ul>
-          <button className="lnk mt-3 text-sm" onClick={() => tab('j')}>
-            Tout le journal →
-          </button>
-        </section>
-      </div>
+      <section className="min-w-0 md:col-span-2">
+        <h3 className="font-bold">Ton disque de collection</h3>
+        <Rules />
+      </section>
     </div>
   );
 }
@@ -365,29 +276,274 @@ function Recap() {
   );
 }
 
-/** Pseudo modifiable : validé à la sortie du champ ou avec Entrée. */
+/** Mes avis écrits, le plus récent d'abord. */
+function MyReviews() {
+  const { st, dispatch } = useApp();
+  const nav = useNav();
+  const L = Object.entries(st.sr)
+    .filter(([, x]) => x.text)
+    .sort((a, b) => (b[1].at || '9').localeCompare(a[1].at || '9')); // sans date : il vient d'être écrit
+  if (!L.length)
+    return (
+      <Empty title="Aucun avis pour l’instant">
+        Écris-en un depuis la page d’un album, ou en notant un son : les autres membres pourront y réagir.
+      </Empty>
+    );
+  return (
+    <ul className="slist un max-w-3xl">
+      {L.map(([k, x]) => (
+        <NoteRow key={k} k={k}>
+          {st.r[k] ? (
+            <span className="mt-1 block">
+              <Vin v={st.r[k]} z=".9rem" />
+            </span>
+          ) : null}
+          <p className="so-txt mt-1.5 text-sm">{x.text}</p>
+          <p className="so-acts">
+            {x.at ? <time className="mut text-xs">{ago(x.at)}</time> : null}
+            <button
+              type="button"
+              className="so-act"
+              onClick={() =>
+                k[0] === 's' ? dispatch({ type: 'rvo', s: k.slice(2) }) : nav({ v: 'al', al: k.slice(2), tb: 'a' })
+              }
+            >
+              {k[0] === 's' ? 'Modifier' : 'Voir les réactions'}
+            </button>
+          </p>
+        </NoteRow>
+      ))}
+    </ul>
+  );
+}
+
+/** Un bloc de l'aperçu : titre, contenu, et le lien vers la suite. */
+function Block({ title, to, onTo, children }) {
+  return (
+    <section className="min-w-0">
+      <div className="mb-3 flex items-end gap-3">
+        <h2 className="sec-h">{title}</h2>
+        <button type="button" className="lnk ml-auto text-sm" onClick={onTo}>
+          {to}
+        </button>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Overview({ rt, fv }) {
+  const { st, dispatch } = useApp();
+  const nav = useNav();
+  const tab = t => dispatch({ type: 'set', patch: { tab: t } });
+  return (
+    <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+      <Block title="Dernières notes" to="Toutes mes notes" onTo={() => tab('r')}>
+        {rt.length ? (
+          <ul className="slist un">
+            {rt.slice(0, 5).map(k => (
+              <NoteRow key={k} k={k} />
+            ))}
+          </ul>
+        ) : (
+          <Empty
+            title="Aucune note pour l’instant"
+            action={
+              <button className="btn s" onClick={() => nav({ v: 'home' })}>
+                Trouver un disque
+              </button>
+            }
+          >
+            Note un album ou un son : il apparaît ici.
+          </Empty>
+        )}
+      </Block>
+      <Block title="Favoris" to="Tous mes favoris" onTo={() => tab('f')}>
+        {fv.length ? (
+          <div className="grid grid-cols-3 gap-x-4 gap-y-6">
+            {fv.slice(0, 6).map(k => (
+              <KeyTile key={k} k={k} />
+            ))}
+          </div>
+        ) : (
+          <Empty title="Aucun favori">Appuie sur le cœur d’un album ou d’un son.</Empty>
+        )}
+      </Block>
+      {st.user && st.so.rel ? (
+        <div className="min-w-0 lg:col-span-2">
+          <Block title="Chez tes amis" to="Tout le fil" onTo={() => nav({ v: 'am', am: 'fil' })}>
+            <div className="max-w-2xl">
+              <Feed
+                max={3}
+                none={
+                  <p className="mut text-sm">
+                    Pas encore d’ami ici.{' '}
+                    <button className="lnk" onClick={() => nav({ v: 'am', am: 'amis' })}>
+                      Chercher un membre
+                    </button>
+                  </p>
+                }
+              />
+            </div>
+          </Block>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Pseudo : lu, puis modifiable avec le crayon. Avec un compte, il change pour tout le monde. */
 function Pseudo() {
   const { st, dispatch } = useApp();
-  const [v, setV] = useState(st.me);
-  const commit = () => {
-    const name = v.replace(/^@/, '').trim().slice(0, 14) || 'toi';
-    setV(name);
+  const { act, busy } = useSocial();
+  const [v, setV] = useState(null), // null : on ne modifie pas
+    [err, setErr] = useState('');
+  const save = async e => {
+    e.preventDefault();
+    const name = cleanPseudo(v);
+    if (name === st.me || !name) return setV(null);
+    if (!PSEUDO.test(name)) return setErr('Entre 3 et 20 caractères : lettres sans accent, chiffres ou _.');
+    if (st.user && !(await act(uid => rename(uid, name), { done: 'Pseudo changé' }))) return;
     dispatch({ type: 'setMe', name });
+    setV(null);
   };
+  if (v === null)
+    return (
+      <h1 className="pf-me">
+        <span>@{st.me}</span>
+        <button
+          type="button"
+          className="so-act"
+          aria-label="Modifier mon pseudo"
+          onClick={() => {
+            setErr('');
+            setV(st.me);
+          }}
+        >
+          <Icon n="cr" size={16} />
+        </button>
+      </h1>
+    );
   return (
-    <div className="flex w-60 max-w-full items-center">
-      <span className="dp text-3xl sm:text-4xl">@</span>
+    <form onSubmit={save} className="pf-ed">
+      <label htmlFor="ps" className="sr-only">
+        Mon pseudo
+      </label>
       <input
         id="ps"
+        className="fi"
         value={v}
-        maxLength={14}
-        onChange={e => setV(e.target.value)}
-        onBlur={commit}
-        onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
-        className="dp min-w-0 flex-1 bg-transparent text-3xl outline-none sm:text-4xl"
-        style={{ color: 'inherit' }}
+        maxLength={20}
+        autoFocus
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        onChange={e => {
+          setV(e.target.value);
+          setErr('');
+        }}
+        onKeyDown={e => {
+          if (e.key !== 'Escape') return;
+          e.stopPropagation();
+          setV(null);
+        }}
       />
-    </div>
+      <button className="btn s" disabled={busy}>
+        OK
+      </button>
+      {err ? (
+        <p className="w-full text-xs text-err" role="alert">
+          {err}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
+/** En-tête : qui je suis, où j'en suis, et les deux endroits où aller. */
+function Head({ rt, fv }) {
+  const { st, dispatch } = useApp();
+  const nav = useNav();
+  const r = vinylOf(st),
+    asks = receivedOf(st).length,
+    avis = Object.values(st.sr).filter(x => x.text).length,
+    tab = t => dispatch({ type: 'set', patch: { tab: t } });
+  const s = n => (n > 1 ? 's' : '');
+  const stats = [
+    ['r', rt.length, 'note' + s(rt.length)],
+    ['v', avis, 'avis'],
+    ['f', fv.length, 'favori' + s(fv.length)],
+    ['am', st.so.rel ? friendsOf(st).length : '–', 'ami' + s(friendsOf(st).length)],
+  ];
+  return (
+    <section className="pn pf-h" aria-label="Mon profil">
+      <div className="pf-id">
+        <Avatar u={st.me} z="3.25rem" />
+        <div className="min-w-0 flex-1">
+          <Pseudo />
+          <p className="mut text-sm">{st.user ? <RankBadge /> : 'Sans compte : rien n’est gardé'}</p>
+        </div>
+      </div>
+
+      <div className="pf-tr">
+        <Trophy key={r.tier[1]} tier={r.tier} name={'@' + st.me} />
+        <div className="min-w-0 flex-1">
+          <h2 className="pf-ti">{r.tier[2]}</h2>
+          <div
+            className="bar mt-2"
+            role="progressbar"
+            aria-valuenow={r.xp}
+            aria-valuemin={r.tier[0]}
+            aria-valuemax={r.next ? r.next[0] : r.xp}
+            aria-label={r.next ? 'Progression vers ' + r.next[2] : 'Dernier palier atteint'}
+          >
+            <i style={{ width: r.pct + '%' }} />
+          </div>
+          <p className="mt-2 text-sm">
+            <b className="num">{r.xp}</b> XP
+            <span className="mut">
+              {r.next ? ` · encore ${r.next[0] - r.xp} pour le ${r.next[2]}` : ' · dernier palier atteint'}
+            </span>
+          </p>
+          <p className="so-acts">
+            <button type="button" className="so-act" onClick={() => dispatch({ type: 'cco' })}>
+              <Icon n="sh" size={15} />
+              Partager
+            </button>
+            <button type="button" className="so-act" onClick={() => tab('x')}>
+              Comment ça marche
+            </button>
+          </p>
+        </div>
+      </div>
+
+      <ul className="pf-st">
+        {stats.map(([k, n, label]) => (
+          <li key={k}>
+            <button type="button" onClick={() => (k === 'am' ? nav({ v: 'am', am: 'amis' }) : tab(k))}>
+              <b className="num">{n}</b>
+              <span>{label}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="pf-go">
+        <button type="button" className="btn" onClick={() => nav({ v: 'am', am: asks ? 'demandes' : 'fil' })}>
+          <Icon n="am" size={17} />
+          Mes amis
+          {asks ? (
+            <span className="so-nb" aria-label={`${asks} demande${s(asks)} en attente`}>
+              {asks}
+            </span>
+          ) : null}
+        </button>
+        <button type="button" className="btn o" onClick={() => nav({ v: 'dq' })}>
+          <Icon n="tt" size={17} />
+          Mon Disquaire
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -395,29 +551,24 @@ export default function Profile() {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const fv = keysOf(st, 'f').reverse(),
-    qs = keysOf(st, 'q').reverse(),
-    ls = keysOf(st, 'l').reverse(),
     rt = keysOf(st, 'r').reverse(),
     pk = keysOf(st, 'pr'),
-    le = EDA(st).filter(e => st.el[e.id] || e.u === '*'),
-    // sans compteurs : les chiffres sont juste au-dessus, et chaque onglet montre les siens
-    T = [
-      ['a', 'Aperçu'],
-      ['w', 'Récap'],
-      ['f', 'Favoris'],
-      ['l', 'Écoutés'],
-      ['q', 'Ma liste'],
-      ['p', 'Punchlines'],
-      ['e', 'Edits'],
-      ['z', 'Propositions'],
-      ['x', 'Références'],
-      ['j', 'Journal'],
-    ];
-  let body = null;
-  if (st.tab === 'f')
-    body = (
+    le = EDA(st).filter(e => st.el[e.id] || e.u === '*');
+  const g = GROUPS.find(x => x[2].some(p => p[0] === st.tab)) || GROUPS[0],
+    page = g[2].some(p => p[0] === st.tab) ? st.tab : 'a';
+  const go = tab => dispatch({ type: 'set', patch: { tab } });
+
+  const body = {
+    a: () => <Overview rt={rt} fv={fv} />,
+    r: () => (
       <KeyList
-        title="Mes favoris"
+        keys={rt}
+        none={<Empty title="Aucune note pour l’instant">Note un album ou un son : il apparaît ici.</Empty>}
+      />
+    ),
+    v: () => <MyReviews />,
+    f: () => (
+      <KeyList
         keys={fv}
         none={
           <Empty title="Aucun favori pour l’instant">
@@ -425,12 +576,10 @@ export default function Profile() {
           </Empty>
         }
       />
-    );
-  if (st.tab === 'l')
-    body = (
+    ),
+    l: () => (
       <KeyList
-        title="Derniers écoutés"
-        keys={ls}
+        keys={keysOf(st, 'l').reverse()}
         none={
           <Empty title="Rien d’écouté pour l’instant">
             Note un album ou un son, ou marque-le « écouté » pour le retrouver ici.
@@ -442,52 +591,50 @@ export default function Profile() {
           </div>
         )}
       />
-    );
-  if (st.tab === 'q')
-    body = (
+    ),
+    q: () => (
       <KeyList
-        title="Ma liste"
-        keys={qs}
+        keys={keysOf(st, 'q').reverse()}
         none={
           <Empty title="Ta liste est vide">
             Appuie sur « Liste » sur la page d’un album ou d’un son pour le garder de côté.
           </Empty>
         }
       />
-    );
-  if (st.tab === 'p')
-    body = pk.length ? (
-      <ul className="max-w-2xl space-y-5">
-        {pk.map(k => (
-          <li key={k}>
-            <button
-              className="lyr block text-left"
-              style={{ fontSize: '1.1rem', lineHeight: 1.6 }}
-              onClick={() => nav({ v: 'tr', s: O[k], k })}
-            >
-              <Hb k={k} />
-            </button>
-            <span className="mut mt-1 block text-xs">{S[O[k]].t}</span>
-            <Vin v={st.pr[k]} z="1.2rem" />
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <Empty title="Aucune punchline notée">Ouvre une punchline et mets-lui une note avec les vinyles.</Empty>
-    );
-  if (st.tab === 'e')
-    body = le.length ? (
-      <EdGrid edits={le} />
-    ) : (
-      <Empty title="Aucun edit">Aime un edit ou poste le tien : il apparaît ici.</Empty>
-    );
-  if (st.tab === 'z') body = <ProposalsTab />;
-  if (st.tab === 'x') body = <Refs />;
-  if (st.tab === 'j')
-    body = (
+    ),
+    e: () =>
+      le.length ? (
+        <EdGrid edits={le} />
+      ) : (
+        <Empty title="Aucun edit">Aime un edit ou poste le tien : il apparaît ici.</Empty>
+      ),
+    p: () =>
+      pk.length ? (
+        <ul className="max-w-2xl space-y-5">
+          {pk.map(k => (
+            <li key={k}>
+              <button
+                className="lyr block text-left"
+                style={{ fontSize: '1.1rem', lineHeight: 1.6 }}
+                onClick={() => nav({ v: 'tr', s: O[k], k })}
+              >
+                <Hb k={k} />
+              </button>
+              <span className="mut mt-1 block text-xs">{S[O[k]].t}</span>
+              <Vin v={st.pr[k]} z="1.2rem" />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Empty title="Aucune punchline notée">Ouvre une punchline et mets-lui une note avec les vinyles.</Empty>
+      ),
+    z: () => <ProposalsTab />,
+    w: () => <Recap />,
+    x: () => <Refs />,
+    j: () => (
       <ul className="max-w-2xl">
         {st.g.map(([d, t], i) => (
-          <li key={i} className="flex gap-4 py-2.5 text-sm" style={{ borderBottom: '1px solid var(--line)' }}>
+          <li key={i} className="flex gap-4 border-b border-line py-2.5 text-sm">
             <time className="mut w-24 shrink-0">{d}</time>
             <span className="min-w-0">{t}</span>
           </li>
@@ -496,53 +643,36 @@ export default function Profile() {
           <li className="mut py-3 text-sm">Ton journal est vide. Écoute, note ou commente pour le remplir.</li>
         )}
       </ul>
-    );
-
-  const s = n => (n > 1 ? 's' : '');
-  const albums = nbAlbums(ls),
-    sons = ls.length - albums;
-  const stats = [
-    ['al', albums, `album${s(albums)} écouté${s(albums)}`],
-    ['so', sons, `son${s(sons)} écouté${s(sons)}`],
-    ['no', rt.length, `note${s(rt.length)}`],
-    ['fa', fv.length, `favori${s(fv.length)}`],
-    // sur un très petit écran, « notées » ne tient pas sur la ligne : il reste lu à voix haute
-    [
-      'pl',
-      pk.length,
-      <>
-        punchline{s(pk.length)}
-        <span className="max-[359px]:sr-only"> notée{s(pk.length)}</span>
-      </>,
-    ],
-    ['ed', le.length, `edit${s(le.length)}`],
-  ];
-  if (st.tab === 'a') body = <Overview rt={rt} fv={fv} stats={stats} />;
-  if (st.tab === 'w') body = <Recap />;
+    ),
+  };
   return (
     <>
-      <section className="flex items-center gap-4 sm:gap-5">
-        <div className="av pfa">{st.me.slice(0, 2).toUpperCase()}</div>
-        <div className="min-w-0">
-          <label htmlFor="ps" className="mut text-sm max-sm:sr-only">
-            Pseudo
-          </label>
-          <Pseudo key={st.me} />
-          <p className="flex flex-wrap items-center gap-2 sm:mt-1">
-            <RankBadge />
-            <button className="lnk text-sm" onClick={() => dispatch({ type: 'set', patch: { tab: 'x' } })}>
-              {st.xp} XP
-            </button>
-          </p>
-        </div>
-      </section>
+      <Head rt={rt} fv={fv} />
       <ScrollTabs
         label="Rubriques du profil"
-        tabs={T}
-        current={st.tab}
-        onPick={k => dispatch({ type: 'set', patch: { tab: k } })}
+        tabs={GROUPS.map(([k, t]) => [
+          k,
+          k === 'n' ? (
+            <>
+              Notes<span className="max-[359px]:sr-only"> &amp; avis</span>
+            </>
+          ) : (
+            t
+          ),
+        ])}
+        current={g[0]}
+        onPick={k => k !== g[0] && go(GROUPS.find(x => x[0] === k)[2][0][0])}
       />
-      {body}
+      {g[2].length > 1 ? (
+        <div className="pf-sub" role="group" aria-label={g[1]}>
+          {g[2].map(([k, t]) => (
+            <button key={k} type="button" aria-pressed={page === k} onClick={() => go(k)}>
+              {t}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {body[page]()}
     </>
   );
 }

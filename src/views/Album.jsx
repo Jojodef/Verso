@@ -17,6 +17,8 @@ import { Upvote } from '../components/cards/StoryCard.jsx';
 import { PropVote, Report, Valid } from '../components/Proposals.jsx';
 import { SpecBadge } from '../components/Prestige.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
+import { useReviews } from '../components/social/MemberReviews.jsx';
+import ReviewCard from '../components/social/ReviewCard.jsx';
 import { useLongPress } from '../components/inspector/useLongPress.js';
 import { CertTag, DetailHero, DetailStats, DetailTitle, FavTag, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -301,33 +303,22 @@ function AlbumEdits({ id }) {
   );
 }
 
-function ReviewList({ id }) {
+/** Mon avis tant que la base ne l'a pas rendu (sans compte, ou juste écrit) : sans « feu » ni commentaires. */
+function MyReview({ me, id }) {
   const { st } = useApp();
-  const me = myReview(st, id),
-    all = me ? [['*', me.n, me.t, 0, me.d]] : [];
   return (
-    <ul className="mt-4 list-none p-0">
-      {all.map(([u, n, t, l, d], i) => {
-        const who = u === '*' ? st.me : u;
-        return (
-          <li key={i} className="rvw">
-            <Avatar u={who} z="2.4rem" />
-            <div className="min-w-0">
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                <b>@{who}</b> <Bdg u={u} />
-                {u === '*' ? <SpecBadge u="*" ar={artistNamesOf(id)} /> : null}
-                {n ? <Vin v={n} z=".85rem" /> : null}
-                <span className="mut meta text-xs">{d}</span>
-              </p>
-              <p className="mt-1">{t}</p>
-              <p className="mut mt-1 text-xs">
-                <Icon n="h" size={12} /> {l}
-              </p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <li className="rvw">
+      <Avatar u={st.me} z="2.4rem" />
+      <div className="min-w-0">
+        <p className="so-line">
+          <b>@{st.me}</b> <Bdg u="*" />
+          <SpecBadge u="*" ar={artistNamesOf(id)} />
+          {me.n ? <Vin v={me.n} z=".85rem" /> : null}
+          <span className="mut text-xs">{me.d}</span>
+        </p>
+        <p className="so-txt mt-1.5">{me.t}</p>
+      </div>
+    </li>
   );
 }
 
@@ -337,7 +328,12 @@ function AlbumReviews({ id }) {
   const [err, setErr] = useState('');
   const k = 'a:' + id;
   const me = myReview(st, id),
-    all = me ? [me.n] : [],
+    got = useReviews(k),
+    uid = st.user?.id,
+    // le mien, tel qu'il est à l'écran : la base peut avoir une seconde de retard
+    others = (got?.reviews || []).filter(r => !uid || r.uid !== uid),
+    mine = me && uid && got?.reviews.find(r => r.uid === uid),
+    all = [...(got?.notes || []).filter(x => !uid || x.uid !== uid).map(x => x.v), ...(st.r[k] ? [st.r[k]] : [])],
     cnt = n => all.filter(x => Math.ceil(x) === n).length,
     mx = Math.max(1, ...[1, 2, 3, 4, 5].map(cnt));
   const publish = () => {
@@ -379,7 +375,16 @@ function AlbumReviews({ id }) {
             ) : null}
           </div>
         </div>
-        <ReviewList id={id} />
+        <ul className="mt-4 list-none p-0">
+          {mine ? (
+            <ReviewCard key={mine.id} review={{ ...mine, text: me.t, v: st.r[k] || 0 }} />
+          ) : me ? (
+            <MyReview me={me} id={id} />
+          ) : null}
+          {others.map(r => (
+            <ReviewCard key={r.id} review={r} />
+          ))}
+        </ul>
       </div>
       <aside className="dist" aria-label="Répartition des notes">
         <p className="text-sm font-semibold" style={{ color: 'var(--tx)' }}>

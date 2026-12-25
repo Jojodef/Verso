@@ -17,6 +17,7 @@ import {
   syncXp,
 } from '../lib/cloud.js';
 import { dbError } from '../lib/db-error.js';
+import { fetchRelations, fetchStudio, isOld, saveStudioOnline } from '../lib/social.js';
 import { sessionGardee, supabase } from '../lib/supabase.js';
 import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
@@ -82,6 +83,17 @@ export function AppProvider({ children }) {
     return () => {
       off = true;
     };
+  }, [uid]);
+
+  // amis et studio du compte, à chaque connexion : facultatifs, le reste du compte n'en dépend pas
+  useEffect(() => {
+    if (!uid) return;
+    fetchRelations(uid)
+      .then(d => dispatch({ type: 'so', uid, patch: { ...d, err: null } }))
+      .catch(e => dispatch({ type: 'so', uid, patch: { err: isOld(e) ? 'maj' : e.message } }));
+    fetchStudio(uid)
+      .then(studio => studio && dispatch({ type: 'studioOnline', uid, studio }))
+      .catch(() => {}); // celui de l'appareil reste affiché
   }, [uid]);
 
   // edits de tout le monde (lecture publique) : au démarrage, à chaque connexion ou déconnexion, puis à chaque retour sur
@@ -266,7 +278,7 @@ export function AppProvider({ children }) {
       });
   }, [st.ned, st.el, st.user]);
 
-  // le studio d'écoute (disques exposés, thème) reste sur l'appareil, avec ou sans compte
+  // le studio d'écoute (disques exposés, thème) est toujours gardé sur l'appareil
   const studio = useRef(st.studio);
   useEffect(() => {
     if (studio.current === st.studio) return;
@@ -277,6 +289,15 @@ export function AppProvider({ children }) {
         m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Ton studio reste tel quel jusqu’à la fermeture de la page.',
       });
   }, [st.studio]);
+
+  // « Enregistrer » avec un compte : le studio part aussi sur le compte, où mes amis le lisent (sauf si je ne le partage pas).
+  // Tant que la base n'a pas la table, il reste sur l'appareil, sans message
+  const saved = useRef(0);
+  useEffect(() => {
+    if (saved.current === st.studioSaved) return;
+    saved.current = st.studioSaved;
+    if (user.current && st.so.rel) enqueue(uid => saveStudioOnline(uid, st.studio, st.so.share));
+  }, [st.studioSaved, st.studio, st.so, enqueue]);
 
   /** Publie un edit sur le compte et attend la réponse : null, ou { aide, brut } à montrer dans le formulaire. */
   const publishEdit = useCallback(async edit => {
