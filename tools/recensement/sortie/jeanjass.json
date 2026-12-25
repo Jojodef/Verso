@@ -1,0 +1,1941 @@
+{
+  "id": "jeanjass",
+  "nom": "JeanJass",
+  "mbid": "5ab77d5d-f95f-4d95-b6bf-286ea3bd1a64",
+  "deezer": 5838830,
+  "type": "Person",
+  "pays": "BE",
+  "zone": "Belgium",
+  "debut": "1988-05-10",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "JeanJass, de son vrai nom Jassim Jean Ramdani, est un rappeur et beatmaker belge d’origine belgo-marocaine, né le 10 mai 1988 à Bruxelles. Il est principalement connu pour ses multiples collaborations avec le rappeur hispano-belge Caballero.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/JeanJass",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Goldman",
+      "deezer": 834953022,
+      "type": "Album",
+      "date": "2014-11-03",
+      "annee": 2014,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/3f93a3a442c5e507ac277b2a0b1f4067/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Goldman",
+          "duree": "4:07",
+          "duree_ms": 247000,
+          "deezer": 3593769412,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "NPQ",
+          "duree": "4:24",
+          "duree_ms": 264000,
+          "deezer": 3593769422,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Mes jambes",
+          "duree": "1:57",
+          "duree_ms": 117000,
+          "deezer": 3593769432,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Pas ton problème",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "deezer": 3593769442,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Vivre autrement",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "deezer": 3593769452,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Pippo inzaghi",
+          "duree": "4:01",
+          "duree_ms": 241000,
+          "deezer": 3593769462,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Viande grillée",
+          "duree": "4:37",
+          "duree_ms": 277000,
+          "deezer": 3593769472,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Exodarap",
+              "deezer": 9634922
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Un truc",
+          "duree": "5:38",
+          "duree_ms": 338000,
+          "deezer": 3593769482,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Le pont de la reine",
+      "deezer": 837733572,
+      "artistes": [
+        {
+          "nom": "Caballero",
+          "deezer": 315030
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        },
+        {
+          "nom": "Le Seize",
+          "deezer": 7104063
+        }
+      ],
+      "type": "Album",
+      "date": "2014-12-01",
+      "annee": 2014,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/7c79ff5f323604e877a715ad2aa1215a/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pont de la reine",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "deezer": 3601578602,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Le plus fin",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "deezer": 3601578622,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Ne m’en voulez pas",
+          "duree": "4:32",
+          "duree_ms": 272000,
+          "deezer": 3601578642,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Mérité",
+          "duree": "4:04",
+          "duree_ms": 244000,
+          "deezer": 3601578672,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Longue vie",
+          "duree": "5:09",
+          "duree_ms": 309000,
+          "deezer": 3601578682,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Pas de refrain",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "deezer": 3601578702,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Relax",
+          "duree": "5:08",
+          "duree_ms": 308000,
+          "deezer": 3601578722,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Toute bonne chose",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "deezer": 3601578742,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "Magiciens",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "deezer": 3601578762,
+          "extrait": true
+        },
+        {
+          "n": 10,
+          "titre": "Le plus fin (Remix)",
+          "duree": "4:17",
+          "duree_ms": 257000,
+          "deezer": 3601578782,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Double hélice",
+      "deezer": 12801380,
+      "artistes": [
+        {
+          "nom": "Caballero",
+          "deezer": 315030
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "Album",
+      "date": "2016-04-22",
+      "annee": 2016,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/9a8a1df5f35c7bc95fa9e4cfd7a8f76c/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Repeat",
+          "duree": "4:23",
+          "duree_ms": 263000,
+          "deezer": 122360784,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Yessaï",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "deezer": 122360786,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Double hélice",
+          "duree": "3:58",
+          "duree_ms": 238000,
+          "deezer": 122360788,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Verygolo",
+          "duree": "4:27",
+          "duree_ms": 267000,
+          "deezer": 122360790,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Rien de grave",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "deezer": 122360792,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Elle me veut",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "deezer": 122360794,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Merci beaucoup",
+          "duree": "4:24",
+          "duree_ms": 264000,
+          "deezer": 122360796,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Oh merde",
+          "duree": "4:42",
+          "duree_ms": 282000,
+          "deezer": 122360798,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "Motivé",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "deezer": 122360800,
+          "extrait": true
+        },
+        {
+          "n": 10,
+          "titre": "Pharaon blanc",
+          "duree": "4:05",
+          "duree_ms": 245000,
+          "deezer": 122360802,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Double hélice 3",
+      "deezer": 82487832,
+      "artistes": [
+        {
+          "nom": "Caballero & JeanJass",
+          "deezer": 10147346
+        },
+        {
+          "nom": "Caballero",
+          "deezer": 315030
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "Album",
+      "date": "2018-06-01",
+      "annee": 2018,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/a9b62c8f77bb3c29a3ee25bb21d803af/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Forcing",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "deezer": 608163292,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Le monde a changé",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "deezer": 608163302,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Incroyaux",
+          "duree": "4:20",
+          "duree_ms": 260000,
+          "deezer": 608163312,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Caballero & JeanJass",
+              "deezer": 10147346
+            },
+            {
+              "nom": "Roméo Elvis",
+              "deezer": 7961408
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Clonez-moi",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "deezer": 608163322,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "A2",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "deezer": 608163332,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Californie",
+          "duree": "4:18",
+          "duree_ms": 258000,
+          "deezer": 608163342,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "ALZ",
+          "duree": "4:03",
+          "duree_ms": 243000,
+          "deezer": 608163352,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Caballero & JeanJass",
+              "deezer": 10147346
+            },
+            {
+              "nom": "Sofiane",
+              "deezer": 89657
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Pepsi",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "deezer": 608163362,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "Toujours les mêmes",
+          "duree": "4:20",
+          "duree_ms": 260000,
+          "deezer": 608163372,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Caballero & JeanJass",
+              "deezer": 10147346
+            },
+            {
+              "nom": "Krisy",
+              "deezer": 216991425
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Dégueulasse",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "deezer": 608163382,
+          "extrait": true
+        },
+        {
+          "n": 11,
+          "titre": "Bae",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "deezer": 608163392,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Caballero & JeanJass",
+              "deezer": 10147346
+            },
+            {
+              "nom": "Hamza",
+              "deezer": 171998
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Bonne chance",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "deezer": 608163402,
+          "extrait": true
+        },
+        {
+          "n": 13,
+          "titre": "La lettre (Pt. 2)",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "deezer": 608163412,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Hat Trick",
+      "deezer": 222706202,
+      "type": "Album",
+      "date": "2021-04-15",
+      "annee": 2021,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/aa590aca26c445d2e7dac69851c10f44/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Hat Trick",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "deezer": 1342983292,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Billet de 100",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "deezer": 1342983302,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "GOJJ",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "deezer": 1342983312,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Ovni",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "deezer": 1342983322,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Oh que si",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "deezer": 1342983332,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Mari de Kim",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "deezer": 1342983342,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Mari de Kim (Interlude)",
+          "duree": "1:29",
+          "duree_ms": 89000,
+          "deezer": 1342983352,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Raf",
+              "deezer": 85269572
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Qu’est ce qui m’arrive",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "deezer": 1342983362,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "Roulez Jeunesse",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "deezer": 1342983372,
+          "extrait": true
+        },
+        {
+          "n": 10,
+          "titre": "Berkane",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "deezer": 1342983382,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Nemir",
+              "deezer": 898748
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Président",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 1342983392,
+          "extrait": true
+        },
+        {
+          "n": 12,
+          "titre": "Fatigué",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "deezer": 1342983402,
+          "extrait": true
+        },
+        {
+          "n": 13,
+          "titre": "Mains qui prient",
+          "duree": "4:02",
+          "duree_ms": 242000,
+          "deezer": 1342983412,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Akhenaton",
+              "deezer": 49
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Meilleure vie",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "deezer": 1342983422,
+          "extrait": true
+        },
+        {
+          "n": 15,
+          "titre": "Derrière ses oreilles",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "deezer": 1342983432,
+          "extrait": true
+        },
+        {
+          "n": 16,
+          "titre": "Climax (Interlude)",
+          "duree": "1:36",
+          "duree_ms": 96000,
+          "deezer": 1342983442,
+          "extrait": true
+        },
+        {
+          "n": 17,
+          "titre": "Déconseillé",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "deezer": 1342983452,
+          "extrait": true
+        },
+        {
+          "n": 18,
+          "titre": "Classico",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "deezer": 1342983462,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Doudoune en été – Temps additionnel",
+      "deezer": 359440297,
+      "type": "Album",
+      "date": "2022-09-29",
+      "annee": 2022,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/5d28d9d182449ff7d2042b9c1240664b/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "Dans le mur",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "deezer": 1926659417,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "Roberto Baggio",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "deezer": 1926659427,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Youssoupha",
+              "deezer": 13020
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "Inconvénients",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "deezer": 1926659437,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "Je glisse",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "deezer": 1926659447,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "Gratuitement",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 1926659457,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 6,
+          "titre": "Grammy",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "deezer": 1926659467,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Tuerie",
+              "deezer": 87813262
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 7,
+          "titre": "Le Six",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "deezer": 1926659477,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "FUKU",
+              "deezer": 1445235
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 8,
+          "titre": "S&L",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "deezer": 1926659487,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 9,
+          "titre": "Truman Show",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 1926659497,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Jazzy Bazz",
+              "deezer": 4409884
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 10,
+          "titre": "Premier jour",
+          "duree": "4:13",
+          "duree_ms": 253000,
+          "deezer": 1926659507,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "24H",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 1926659517,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "Orly Love",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "deezer": 1926659527,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Benjamin Vndredi",
+              "deezer": 165284117
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Déjeuner en paix",
+      "deezer": 481830905,
+      "artistes": [
+        {
+          "nom": "Mairo",
+          "deezer": 6933055
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "EP",
+      "date": "2023-09-22",
+      "annee": 2023,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/41f095d7c2efd5a1edae8d43fff746df/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Belly Ratchet",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "deezer": 2431297295,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Obsèques",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "deezer": 2431297305,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Cléopâtre",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "deezer": 2431297315,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Mairo",
+              "deezer": 6933055
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Haile Supreme",
+              "deezer": 5262403
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Coiffure afro",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "deezer": 2431297325,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Déjeuner en guerre",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "deezer": 2431297335,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Mairo",
+              "deezer": 6933055
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Caballero",
+              "deezer": 315030
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Phoenix",
+      "deezer": 519080432,
+      "artistes": [
+        {
+          "nom": "FUKU",
+          "deezer": 1445235
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "EP",
+      "date": "2023-12-01",
+      "annee": 2023,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/ab2fb8c01c4ff87368c659a4f10c8e83/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Astroboy",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "deezer": 2567548632,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Phoenix",
+          "duree": "2:01",
+          "duree_ms": 121000,
+          "deezer": 2567548642,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Guap (feat. thaHomey)",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "deezer": 2567548652,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "FUKU",
+              "deezer": 1445235
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "ThaHomey",
+              "deezer": 13337035
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Run x2",
+          "duree": "1:43",
+          "duree_ms": 103000,
+          "deezer": 2567548662,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "S/O Big Slime (feat. Kosa)",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "deezer": 2567548672,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "FUKU",
+              "deezer": 1445235
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Kosa",
+              "deezer": 1177538
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Hiver (feat. Kosa & Meso)",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "deezer": 2567548682,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "FUKU",
+              "deezer": 1445235
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Kosa",
+              "deezer": 1177538
+            },
+            {
+              "nom": "Meso",
+              "deezer": 321678011
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "SCOPE",
+      "deezer": 545118412,
+      "artistes": [
+        {
+          "nom": "Keroué",
+          "deezer": 5288874
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "EP",
+      "date": "2024-04-05",
+      "annee": 2024,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/9c0d1191ba144263976d7c505d0ea61e/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Damn",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "deezer": 2653289672,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "La clim",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "deezer": 2653289682,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Comme vous",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "deezer": 2653289692,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Skit rangefinder",
+          "duree": "0:51",
+          "duree_ms": 51000,
+          "deezer": 2653289702,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Mme chante",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "deezer": 2653289712,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Keroué",
+              "deezer": 5288874
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Caballero",
+              "deezer": 315030
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Deathnote",
+          "duree": "2:04",
+          "duree_ms": 124000,
+          "deezer": 2653289722,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Okocha",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 2653289732,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Skit short game",
+          "duree": "0:41",
+          "duree_ms": 41000,
+          "deezer": 2653289742,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "L’averse",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "deezer": 2653289752,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Tous ces ongles rongés",
+      "deezer": 638378151,
+      "type": "Album",
+      "date": "2024-09-03",
+      "annee": 2024,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/196ee1a2f2f7bcdeda17cc45c0e561e8/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "FLEX3X",
+          "duree": "1:55",
+          "duree_ms": 115000,
+          "deezer": 2978706451,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "intro",
+          "duree": "0:44",
+          "duree_ms": 44000,
+          "deezer": 2978706461,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Olympien",
+          "duree": "1:47",
+          "duree_ms": 107000,
+          "deezer": 2978706471,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "GRADUATION",
+          "duree": "2:10",
+          "duree_ms": 130000,
+          "deezer": 2978706481,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Honolulu",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "deezer": 2978706491,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Emily blunt",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "deezer": 2978706501,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "TEMA",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "deezer": 2978706511,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Un frère",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "deezer": 2978706521,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "Tous ces ongles rongés",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "deezer": 2978706531,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Cognacs & Cigarettes",
+      "deezer": 704584711,
+      "artistes": [
+        {
+          "nom": "Jungle Jack",
+          "deezer": 51382132
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "Album",
+      "date": "2025-03-21",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/7af4295d8171e24026b6fe4527202634/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Dyonysos",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "deezer": 3207293071,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Dictons égyptiens",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "deezer": 3207293081,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Châteldon",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "deezer": 3207293091,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Rougon-Macquart",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "deezer": 3207293101,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Miyazaki",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "deezer": 3207293111,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Huile de mort (Interlude)",
+          "duree": "1:06",
+          "duree_ms": 66000,
+          "deezer": 3207293121,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Champagne violet",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "deezer": 3207293131,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Göbekli Tepe",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "deezer": 3207293141,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "Le bruit et l’odeur",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "deezer": 3207293151,
+          "extrait": true
+        },
+        {
+          "n": 10,
+          "titre": "L’ère du Verseau",
+          "duree": "4:19",
+          "duree_ms": 259000,
+          "deezer": 3207293161,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Jungle Jack",
+              "deezer": 51382132
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Caballero",
+              "deezer": 315030
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Peintures rupestres",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "deezer": 3207293171,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Double Impact",
+      "deezer": 742264281,
+      "artistes": [
+        {
+          "nom": "Absolem",
+          "deezer": 11047402
+        },
+        {
+          "nom": "Kurdy",
+          "deezer": 5619298
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "EP",
+      "date": "2025-05-16",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/858fdeba964c86f849f77dd3663092c4/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Le Dragon et l’Homme Loup",
+          "duree": "2:10",
+          "duree_ms": 130000,
+          "deezer": 3324063511,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Siamois",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "deezer": 3324063521,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Vin Rouge",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "deezer": 3324063531,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Life changeur",
+          "duree": "4:14",
+          "duree_ms": 254000,
+          "deezer": 3324063541,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Absolem",
+              "deezer": 11047402
+            },
+            {
+              "nom": "Kurdy",
+              "deezer": 5619298
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Caballero",
+              "deezer": 315030
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Une femme enceinte qui fume",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "deezer": 3324063551,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Revenants",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "deezer": 3324063561,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Bootleg",
+      "deezer": 828342261,
+      "artistes": [
+        {
+          "nom": "STI",
+          "deezer": 169410177
+        },
+        {
+          "nom": "JeanJass",
+          "deezer": 5838830
+        }
+      ],
+      "type": "EP",
+      "date": "2025-10-10",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/05303a60238d588f0fae538eb03de508/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pay dollar bill",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "deezer": 3575431391,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Aaliyah & Biggie",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "deezer": 3575431401,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Concentré",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "deezer": 3575431411,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "STI",
+              "deezer": 169410177
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Absolem",
+              "deezer": 11047402
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Bobby Schmurda",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "deezer": 3575431421,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "STI",
+              "deezer": 169410177
+            },
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Caballero",
+              "deezer": 315030
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Monologue",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "deezer": 3575431431,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Aaliyah & Biggie (a capella)",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "deezer": 3575431441,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Grünt #71",
+      "deezer": 841550642,
+      "type": "EP",
+      "date": "2025-11-07",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/7eb77a943c41a6b65e840bad7f22d602/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Vongole",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "deezer": 3612579462,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Toilettes japonaises",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "deezer": 3612579472,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Les gens qui m’écoutent",
+          "duree": "1:41",
+          "duree_ms": 101000,
+          "deezer": 3612579482,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Journée sans voiture",
+          "duree": "1:34",
+          "duree_ms": 94000,
+          "deezer": 3612579492,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Tenerife et Lanzarote",
+          "duree": "1:45",
+          "duree_ms": 105000,
+          "deezer": 3612579502,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Grünt 8 part 2",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "deezer": 3612579512,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Les champs de sacs plastique",
+      "deezer": 925462881,
+      "type": "Album",
+      "date": "2026-05-22",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/83cad1d3bcea7e2af9205935a6935a5f/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "IMAX",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "deezer": 3862037041,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "deezer": 455121
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "Faune marine",
+          "duree": "1:07",
+          "duree_ms": 67000,
+          "deezer": 3862037051,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "CRL NDR",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "deezer": 3862037061,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Le pays de mon père",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "deezer": 3862037071,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "H JeuneCrack",
+              "deezer": 104543062
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "El Guerrouj",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "deezer": 3862037081,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Karma Bangers",
+              "deezer": 134881152
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Saisonnier",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "deezer": 3862037091,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "deezer": 455121
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Pourvu qu’ça dure",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "deezer": 3862037101,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Karma Bangers",
+              "deezer": 134881152
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "EUROGOD",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "deezer": 3862037111,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Mike Shabb",
+              "deezer": 279683121
+            },
+            {
+              "nom": "Eskondo",
+              "deezer": 90564402
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "1xpas+",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "deezer": 3862037121,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Dee Eye",
+              "deezer": 7961406
+            },
+            {
+              "nom": "Karma Bangers",
+              "deezer": 134881152
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "métastases",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "deezer": 3862037131,
+          "extrait": true
+        },
+        {
+          "n": 11,
+          "titre": "baggy era 2",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "deezer": 3862037141,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Agusta",
+              "deezer": 382645
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "BOOMBAP MI AMOR",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "deezer": 3862037151,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "KOUL",
+      "deezer": 1132016551,
+      "type": "Album",
+      "date": "2026-11-13",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/0930815f6f81e34d10abfc5e9891c7e6/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "J’ai perdu mes AirPods",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "deezer": 4374722001,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Anne et Brahim",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "deezer": 4374722011,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Oreall",
+              "deezer": 161987822
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Bleu d’enfer",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "deezer": 4374722021,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Des fois",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "deezer": 4374722031,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "deezer": 455121
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Mont Sinaï skit",
+          "duree": "1:28",
+          "duree_ms": 88000,
+          "deezer": 4374722041,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "RWA",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "deezer": 4374722051,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "Karma Bangers",
+              "deezer": 134881152
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Comme si j’étais la mer",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "deezer": 4374722061,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "JeanJass",
+              "deezer": 5838830
+            },
+            {
+              "nom": "GAL",
+              "deezer": 1311570
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 16,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Deezer"
+  ],
+  "recupere_le": "2026-12-25T10:55:04.738Z"
+}

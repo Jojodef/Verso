@@ -234,6 +234,97 @@ body[data-v='home']::before {
 .tlc {
   position: relative;
 }
+/* dernière carte d'une rangée écourtée : mène à la page « Voir tout » (MoreTile) */
+.tl-fin > button {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  font-weight: 600;
+  color: var(--ot);
+  text-align: center;
+}
+/* un son qu'on vient de noter s'efface avant de laisser sa place (voir useHideRated) */
+@media (prefers-reduced-motion: no-preference) {
+  .tl.part {
+    animation: tl-part 0.25s ease 0.45s forwards;
+  }
+  @keyframes tl-part {
+    to {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}
+/* carte de son en attente des notes du compte (SoundSkeleton) : mêmes hauteurs que la vraie, des blocs de fumée
+   traversés par un reflet ambre ; sur l'accueil, la plaque de verre vient de glass.css comme pour les autres */
+.sq-b {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tx) 8%, var(--pn));
+}
+.sq-cv {
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+.sq .tlc::before {
+  background: color-mix(in srgb, var(--tx) 4%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tx) 9%, transparent);
+}
+.sq-l {
+  display: flex;
+  align-items: center;
+}
+.sq-t {
+  height: 1.625rem;
+  margin-top: 0.75rem;
+}
+.sq-t > .sq-b {
+  width: 78%;
+  height: 1rem;
+}
+.sq-m {
+  height: 1.23rem;
+  margin-top: 0.15rem;
+}
+.sq-m > .sq-b {
+  width: 56%;
+  height: 0.7rem;
+}
+.sq-r {
+  height: 2.25rem;
+}
+.sq-r > .sq-b {
+  width: 6.5rem;
+  height: 1.1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sq-b::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      color-mix(in srgb, var(--ot) 16%, transparent) 50%,
+      transparent 75%
+    );
+    transform: translateX(-100%);
+    animation: sq-reflet 1.6s ease-in-out infinite;
+  }
+  @keyframes sq-reflet {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
 .hrt {
   width: 2rem;
   height: 2rem;
@@ -295,6 +386,21 @@ body[data-v='home']::before {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* plusieurs artistes : tous les noms se lisent, sur leur propre ligne, deux au besoin */
+.tl-meta.co {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.tl-meta.co .tl-ar {
+  flex-basis: 100%;
+  white-space: normal;
+}
+.tl-meta.co .tl-ar .alk {
+  display: inline;
+}
+.tl-meta.co > [aria-hidden] {
+  display: none;
 }
 .tl-rate {
   display: flex;
@@ -360,6 +466,12 @@ body[data-v='home']::before {
   .tlg .tl-meta {
     gap: 0.25rem;
     font-size: 0.74rem;
+  }
+  .tlg .sq-t {
+    height: 1.3rem;
+  }
+  .tlg .sq-m {
+    height: 1.11rem;
   }
 }
 @media (min-width: 640px) {

@@ -75,22 +75,10 @@
   z-index: 2;
 }
 
-/* en-tête : cinq onglets, resserrés sur petit écran pour tenir sur une seule ligne */
+/* en-tête : onglets (sur téléphone, ils sont en bas : tabbar.css) */
 @media (min-width: 640px) {
   #nav .tab {
     margin-right: 1rem;
-  }
-  #nav .tab:last-child {
-    margin-right: 0;
-  }
-}
-@media (max-width: 639px) {
-  #nav {
-    font-size: clamp(0.78rem, 3.8vw, 0.95rem);
-  }
-  #nav .tab {
-    margin-right: clamp(0.3rem, 3vw, 1.15rem);
-    padding-inline: 0.1rem;
   }
   #nav .tab:last-child {
     margin-right: 0;
@@ -148,5 +136,22 @@
   }
   .oth .rt {
     display: none;
+  }
+}
+
+/* avatar en tête du profil, plus petit sur téléphone pour remonter la carte et les notes */
+.av.pfa {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.8rem;
+}
+@media (max-width: 639px) {
+  .av.pfa {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.3rem;
+  }
+  .num.pfn {
+    font-size: 1.25rem;
   }
 }

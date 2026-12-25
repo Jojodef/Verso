@@ -100,7 +100,17 @@
           "titre": "Sale histoire",
           "duree": "3:01",
           "duree_ms": 181000,
-          "mbid": "58ccff93-7776-44fd-99ef-a6bb2b3fe558"
+          "mbid": "58ccff93-7776-44fd-99ef-a6bb2b3fe558",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Rimkus",
+              "mbid": "b1cd7604-5eef-4db5-af4a-0c9ca0efc6d5"
+            }
+          ]
         },
         {
           "n": 9,
@@ -121,7 +131,17 @@
           "titre": "Selfie",
           "duree": "2:36",
           "duree_ms": 156000,
-          "mbid": "c81c7539-0d2f-4d6c-a32c-8ad4478b1e97"
+          "mbid": "c81c7539-0d2f-4d6c-a32c-8ad4478b1e97",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            }
+          ]
         },
         {
           "n": 12,
@@ -142,7 +162,17 @@
           "titre": "3 singes",
           "duree": "3:02",
           "duree_ms": 182000,
-          "mbid": "f651e405-98d8-4f40-ac86-577ad5c3eef5"
+          "mbid": "f651e405-98d8-4f40-ac86-577ad5c3eef5",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         }
       ]
     },
@@ -199,7 +229,17 @@
           "titre": "Ciao",
           "duree": "3:36",
           "duree_ms": 216000,
-          "mbid": "c9f87971-c132-4960-9373-40f59c8bc815"
+          "mbid": "c9f87971-c132-4960-9373-40f59c8bc815",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 4,
@@ -227,7 +267,17 @@
           "titre": "Tout seul",
           "duree": "2:46",
           "duree_ms": 166000,
-          "mbid": "803ea544-057d-4f81-8714-433e1e564387"
+          "mbid": "803ea544-057d-4f81-8714-433e1e564387",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 8,
@@ -255,7 +305,17 @@
           "titre": "Nos labels c’est du papel",
           "duree": "2:37",
           "duree_ms": 157000,
-          "mbid": "6a66e967-9d28-4e03-bfd3-776d872ecf15"
+          "mbid": "6a66e967-9d28-4e03-bfd3-776d872ecf15",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -269,7 +329,17 @@
           "titre": "Escorte",
           "duree": "3:14",
           "duree_ms": 194000,
-          "mbid": "753d4aeb-4269-49f4-b847-e7e12203fd13"
+          "mbid": "753d4aeb-4269-49f4-b847-e7e12203fd13",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
         },
         {
           "n": 14,
@@ -305,6 +375,108 @@
           "duree": "2:17",
           "duree_ms": 137000,
           "mbid": "542598de-ec7b-4914-9e1e-866eef9378b4"
+        }
+      ]
+    },
+    {
+      "titre": "Telegram 2",
+      "mbid": "eb8c7154-28e8-47aa-8d43-09458e151d28",
+      "type": "EP",
+      "date": "2023-09-22",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "c60ed7d8-02cc-4041-a399-e5653a1d0190",
+        "date": "2023-09-22",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-09-22",
+          "pays": "XW",
+          "titres": 8
+        },
+        {
+          "date": "2023-09-22",
+          "pays": "XW",
+          "titres": 7
+        },
+        {
+          "date": "2023",
+          "pays": "FR",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/eb8c7154-28e8-47aa-8d43-09458e151d28/front-250",
+        "url_500": "https://coverartarchive.org/release-group/eb8c7154-28e8-47aa-8d43-09458e151d28/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Rolls Royce",
+          "duree": "0:59",
+          "duree_ms": 59129,
+          "mbid": "c46b4dde-3392-4481-a7c2-f871fd0bacbd"
+        },
+        {
+          "n": 2,
+          "titre": "Magot",
+          "duree": "3:16",
+          "duree_ms": 196089,
+          "mbid": "e21832d9-11ff-4431-bfda-e3ca8a6be16b",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Bang",
+          "duree": "2:43",
+          "duree_ms": 163245,
+          "mbid": "a52ed5ee-5d62-4d0e-9391-b882d2a64241"
+        },
+        {
+          "n": 4,
+          "titre": "CR",
+          "duree": "3:09",
+          "duree_ms": 188905,
+          "mbid": "a8132d89-42aa-405c-b48b-d412e0637dae"
+        },
+        {
+          "n": 5,
+          "titre": "Mauvaise",
+          "duree": "3:00",
+          "duree_ms": 180050,
+          "mbid": "45fca30d-fa5a-4c09-bd4d-9594ca991954"
+        },
+        {
+          "n": 6,
+          "titre": "Les codes",
+          "duree": "2:52",
+          "duree_ms": 171743,
+          "mbid": "17cb749b-d006-40c8-868e-94b4ac6835c8"
+        },
+        {
+          "n": 7,
+          "titre": "Tu connais",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "76f176e9-2ff1-4756-b01b-d17663fda4fc"
+        },
+        {
+          "n": 8,
+          "titre": "3x filtré",
+          "duree": "3:00",
+          "duree_ms": 180050,
+          "mbid": "f181660f-aa19-4a8e-9c23-df0123f108a0"
         }
       ]
     },
@@ -356,7 +528,17 @@
           "titre": "Pyramide",
           "duree": "3:28",
           "duree_ms": 208000,
-          "mbid": "bcfbb61d-9546-406d-ad9a-2db812f9f915"
+          "mbid": "bcfbb61d-9546-406d-ad9a-2db812f9f915",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
         },
         {
           "n": 4,
@@ -370,7 +552,17 @@
           "titre": "Dans un verre",
           "duree": "2:57",
           "duree_ms": 177000,
-          "mbid": "0bcae442-1ca9-4710-bb4c-f1093ad7fbdc"
+          "mbid": "0bcae442-1ca9-4710-bb4c-f1093ad7fbdc",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         },
         {
           "n": 6,
@@ -391,7 +583,17 @@
           "titre": "Chaleur",
           "duree": "2:39",
           "duree_ms": 159000,
-          "mbid": "86922583-5317-43f2-8278-a2fddb34eb84"
+          "mbid": "86922583-5317-43f2-8278-a2fddb34eb84",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            }
+          ]
         },
         {
           "n": 9,
@@ -405,7 +607,17 @@
           "titre": "Maudit",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "d9c77f4d-60af-450e-937b-942ecd2e623b"
+          "mbid": "d9c77f4d-60af-450e-937b-942ecd2e623b",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 11,
@@ -433,7 +645,21 @@
           "titre": "La vie de star",
           "duree": "3:16",
           "duree_ms": 196000,
-          "mbid": "473e1adc-74fc-4ec5-9170-8826640de609"
+          "mbid": "473e1adc-74fc-4ec5-9170-8826640de609",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 15,
@@ -525,7 +751,21 @@
           "titre": "Triple V",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "8f00e5d0-cb07-4fd8-ba08-814cf4caac27"
+          "mbid": "8f00e5d0-cb07-4fd8-ba08-814cf4caac27",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 5,
@@ -539,7 +779,17 @@
           "titre": "BOSS",
           "duree": "3:15",
           "duree_ms": 195000,
-          "mbid": "198bc164-5f2c-4972-a323-3ac907eb5951"
+          "mbid": "198bc164-5f2c-4972-a323-3ac907eb5951",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Dystinct",
+              "mbid": "f9613bbd-3007-4c8d-84f3-6fb366d4e90d"
+            }
+          ]
         },
         {
           "n": 7,
@@ -553,7 +803,21 @@
           "titre": "Jalouse",
           "duree": "3:11",
           "duree_ms": 191000,
-          "mbid": "bcbbdf62-3349-4fcd-9b14-9d949fc811dd"
+          "mbid": "bcbbdf62-3349-4fcd-9b14-9d949fc811dd",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Vacra",
+              "mbid": "1a22b304-afa9-4d5c-ab0d-c6d717534af7"
+            }
+          ]
         },
         {
           "n": 9,
@@ -574,7 +838,17 @@
           "titre": "Gulfstream",
           "duree": "3:26",
           "duree_ms": 206000,
-          "mbid": "68987eff-530f-436b-b1e6-da4d0ec9c7f5"
+          "mbid": "68987eff-530f-436b-b1e6-da4d0ec9c7f5",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Gunna",
+              "mbid": "100b8734-f4f0-4536-9960-47f7c59d1b4c"
+            }
+          ]
         },
         {
           "n": 12,
@@ -588,7 +862,17 @@
           "titre": "FTR",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "3bfb7fcc-1ccd-4404-8963-3a5b86a604d3"
+          "mbid": "3bfb7fcc-1ccd-4404-8963-3a5b86a604d3",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Lil Tjay",
+              "mbid": "d44b92db-dd49-4636-abe8-7c381f90b7aa"
+            }
+          ]
         },
         {
           "n": 14,
@@ -602,7 +886,17 @@
           "titre": "Clair de Lune",
           "duree": "3:41",
           "duree_ms": 221000,
-          "mbid": "72fffe9b-18be-4b85-8c64-cde6a431948f"
+          "mbid": "72fffe9b-18be-4b85-8c64-cde6a431948f",
+          "artistes": [
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            },
+            {
+              "nom": "Kalash",
+              "mbid": "14bd08f4-9b4b-4535-b7b3-9da685455d6d"
+            }
+          ]
         },
         {
           "n": 16,
@@ -629,5 +923,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-23T11:10:07.005Z"
+  "recupere_le": "2026-12-25T10:53:03.238Z"
 }

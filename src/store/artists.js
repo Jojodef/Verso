@@ -1,15 +1,25 @@
-/* Artistes : index et données dérivées du catalogue (statiques). Un artiste = le nom qui figure sur ses albums (AL[…].ar).
-   Infos : MusicBrainz / Wikipedia (ARTISTES) ; frise : data/frise-evenements.js et la synchronisation. */
-import { AL, ARTISTES, EVENEMENTS, FRISE, SORTIES } from '../data/index.js';
+/* Artistes : index et données dérivées du catalogue (statiques). Un artiste = le nom qui figure sur ses albums (AL[…].ar),
+   ou parmi les artistes crédités d'un projet commun (`artistIds`). Infos : MusicBrainz / Wikipedia (ARTISTES) ; frise : data/frise-evenements.js et la synchronisation. */
+import { AL, ARTISTES, EVENEMENTS, FRISE, S, SORTIES, artistIdsOf, artistNamesOf } from '../data/index.js';
+import { joinNames } from '../lib/names.js';
 import { slug } from '../lib/slug.js';
 
-const index = new Map(); // id d'artiste → { id, nom, albums: [ids d'albums, du plus ancien au plus récent] }
-Object.entries(AL).forEach(([al, a]) => {
-  const id = slug(a.ar);
-  if (!index.has(id)) index.set(id, { id, nom: a.ar, albums: [] });
-  index.get(id).albums.push(al);
+// id d'artiste → { id, nom, albums: [ids, du plus ancien au plus récent ; les projets communs y sont], guest: [sons des
+// disques des autres où il est crédité] }
+const index = new Map();
+Object.keys(AL).forEach(al => {
+  const names = artistNamesOf(al);
+  artistIdsOf(al).forEach((id, i) => {
+    if (!index.has(id)) index.set(id, { id, nom: names[i], albums: [], guest: [] });
+    index.get(id).albums.push(al);
+  });
 });
 index.forEach(x => x.albums.sort((a, b) => AL[a].y - AL[b].y));
+Object.keys(S).forEach(s => {
+  if (!S[s].artistIds) return;
+  const own = artistIdsOf(S[s].al);
+  artistIdsOf(s).forEach(id => !own.includes(id) && index.get(id)?.guest.push(s));
+});
 
 /** Identifiant d'artiste d'un nom affiché, ou null s'il n'a pas de page. */
 export const artistId = name => {
@@ -28,15 +38,16 @@ const cache = new Map();
 export function artistInfo(id) {
   if (!index.has(id)) return null;
   if (cache.has(id)) return cache.get(id);
-  const { nom, albums } = index.get(id);
+  const { nom, albums, guest } = index.get(id);
   const reel = ARTISTES[id] || null;
   const moments = (reel && FRISE[id]) || [];
-  const songs = albums.flatMap(a => AL[a].tr);
+  const songs = [...albums.flatMap(a => AL[a].tr), ...guest];
   const info = {
     id,
     nom,
     albums,
     songs,
+    guest,
     reel,
     // année de départ de la carrière
     debut: Number(moments.find(m => m.k === 'debut')?.date.slice(0, 4)) || Number(reel?.debut) || AL[albums[0]].y,
@@ -45,7 +56,7 @@ export function artistInfo(id) {
     genres: reel?.genres?.length
       ? reel.genres
       : [...new Set(albums.flatMap(a => AL[a].gn.split(',').map(g => g.trim())).filter(Boolean))].slice(0, 4),
-    timeline: timeline(albums, reel, moments),
+    timeline: timeline(id, albums, reel, moments),
   };
   cache.set(id, info);
   return info;
@@ -53,10 +64,12 @@ export function artistInfo(id) {
 
 /** Frise, du plus ancien au plus récent : albums de Verso + événements sourcés de
     data/frise-evenements.js (sans eux, seulement ses débuts s'ils sont connus). `date` : AAAA, AAAA-MM ou AAAA-MM-JJ. */
-function timeline(albums, reel, moments) {
+function timeline(id, albums, reel, moments) {
   const items = [];
   for (const al of albums) {
-    const a = AL[al];
+    const a = AL[al],
+      ids = artistIdsOf(al),
+      others = artistNamesOf(al).filter((_, i) => ids[i] !== id);
     items.push({
       key: 'a' + al,
       y: a.y,
@@ -65,7 +78,7 @@ function timeline(albums, reel, moments) {
       al,
       kind: a.kd,
       titre: a.t,
-      texte: '',
+      texte: others.length ? `Avec ${joinNames(others)}.` : '',
       genres: a.gn,
     });
   }

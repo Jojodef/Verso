@@ -1,0 +1,990 @@
+{
+  "id": "aya-nakamura",
+  "nom": "Aya Nakamura",
+  "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1995-05-10",
+  "fin": null,
+  "genres": [
+    "afrobeats",
+    "alternative r&b",
+    "r&b"
+  ],
+  "bio": {
+    "texte": "Aya Danioko, dite Aya Nakamura, est une chanteuse et rappeuse malienne naturalisée française, née le 10 mai 1995 à Bamako (Mali).",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Aya_Nakamura",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Journal intime",
+      "mbid": "5987dabc-2827-44f2-a53a-a5b4b0ebc596",
+      "type": "Album",
+      "date": "2017-08-25",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "6985f966-a6cc-4d4e-9182-20e75adfceb0",
+        "date": "2017-08-25",
+        "pays": "CH"
+      },
+      "editions": [
+        {
+          "date": "2017-08-25",
+          "pays": "CH",
+          "titres": 19
+        },
+        {
+          "date": "2017-08-25",
+          "pays": "FR",
+          "titres": 19
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5987dabc-2827-44f2-a53a-a5b4b0ebc596/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5987dabc-2827-44f2-a53a-a5b4b0ebc596/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Angela",
+          "duree": "2:48",
+          "duree_ms": 168347,
+          "mbid": "ae6e8365-e5d4-4b3d-8457-d899efa3a243"
+        },
+        {
+          "n": 2,
+          "titre": "Oumou Sangaré",
+          "duree": "3:13",
+          "duree_ms": 192625,
+          "mbid": "f2d440ee-1057-4631-b877-e4c6d0469c8d"
+        },
+        {
+          "n": 3,
+          "titre": "Debout",
+          "duree": "2:36",
+          "duree_ms": 155947,
+          "mbid": "507c6c42-c377-408d-8576-bd7e22b6edb5"
+        },
+        {
+          "n": 4,
+          "titre": "Karma",
+          "duree": "3:06",
+          "duree_ms": 186427,
+          "mbid": "2e69b356-340e-420b-af71-703308e352d3"
+        },
+        {
+          "n": 5,
+          "titre": "Problèmes",
+          "duree": "3:20",
+          "duree_ms": 199760,
+          "mbid": "8f5ed7d7-445e-4416-9762-837e205ed32d",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "MHD",
+              "mbid": "923b5d99-4020-40d8-9db5-1390986bb4cf"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Réponds",
+          "duree": "2:49",
+          "duree_ms": 169360,
+          "mbid": "b5dd5b99-79d6-4867-97d6-ac50dfe4656d"
+        },
+        {
+          "n": 7,
+          "titre": "Brisé",
+          "duree": "3:42",
+          "duree_ms": 221587,
+          "mbid": "dd83872a-c575-42ac-913e-e34e4afaaae4"
+        },
+        {
+          "n": 8,
+          "titre": "Fuego",
+          "duree": "3:47",
+          "duree_ms": 226733,
+          "mbid": "f8fb8c4d-75bb-4948-9baa-0fa543c370e5",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Je n’ai pas besoin de toi",
+          "duree": "3:05",
+          "duree_ms": 185307,
+          "mbid": "fbb422a3-8edc-40fd-803c-b6e6cc275060"
+        },
+        {
+          "n": 10,
+          "titre": "Comportement",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "441d15bb-8f30-48fb-bd81-3dc629833898"
+        },
+        {
+          "n": 11,
+          "titre": "Soirée parisienne",
+          "duree": "5:58",
+          "duree_ms": 357973,
+          "mbid": "7a27e22c-78bc-41cf-ab7f-4d3a0f92a669",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Jizo Djohn.P",
+              "mbid": "10eeed5c-4e84-4c8b-bde0-20857d143c94"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Jalousie",
+          "duree": "2:00",
+          "duree_ms": 179880,
+          "mbid": "b97ef772-d386-4902-a29f-4ebf43685053",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Lartiste",
+              "mbid": "507ccf29-0d49-4219-a1a2-1b98f8e91ad0"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Papys",
+          "duree": "2:49",
+          "duree_ms": 168613,
+          "mbid": "583b76c8-7903-42fe-8416-ad1a7d5fb548"
+        },
+        {
+          "n": 14,
+          "titre": "Si tu savais",
+          "duree": "2:56",
+          "duree_ms": 176133,
+          "mbid": "790d63f3-85a7-458f-bdb8-7dc63ab60335"
+        },
+        {
+          "n": 15,
+          "titre": "Orphelin",
+          "duree": "3:35",
+          "duree_ms": 215467,
+          "mbid": "ff0b9aca-204c-461e-b27f-adfd50074b31",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "KeBlack",
+              "mbid": "d03d13ab-c055-4028-80a1-c1329abf8550"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Super héros",
+          "duree": "3:33",
+          "duree_ms": 212960,
+          "mbid": "2b04fd72-4ffd-4f0f-b411-9123d5aa3878",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "Oublier",
+          "duree": "3:30",
+          "duree_ms": 210227,
+          "mbid": "0e69fe66-cb9a-48f0-a9b6-7da3edd29c75"
+        },
+        {
+          "n": 18,
+          "titre": "J’ai mal (Part 2)",
+          "duree": "3:10",
+          "duree_ms": 189907,
+          "mbid": "ca58f252-0aca-4f11-843a-7ccec11bb944"
+        },
+        {
+          "n": 19,
+          "titre": "Moi",
+          "duree": "2:36",
+          "duree_ms": 155720,
+          "mbid": "bf61a5bf-f830-4cc3-83b0-2c6da2a97db0"
+        }
+      ]
+    },
+    {
+      "titre": "Nakamura",
+      "mbid": "4470c8d4-f41b-445d-b8d3-b53857b88dea",
+      "type": "Album",
+      "date": "2018-11-02",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "130f0cf1-23cf-47ee-a86a-812874afd99d",
+        "date": "2018-11-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-11-02",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2018-11-02",
+          "pays": "AT",
+          "titres": 14
+        },
+        {
+          "date": "2018-11-02",
+          "pays": null,
+          "titres": 13,
+          "precision": "worldwide outside DACH area"
+        },
+        {
+          "date": "2018",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2019-10-25",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2019-10-25",
+          "pays": "AT",
+          "titres": 20
+        },
+        {
+          "date": "2019-10-25",
+          "pays": "FR",
+          "titres": 18,
+          "precision": "Deluxe Edition"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4470c8d4-f41b-445d-b8d3-b53857b88dea/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4470c8d4-f41b-445d-b8d3-b53857b88dea/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La Dot",
+          "duree": "3:22",
+          "duree_ms": 201720,
+          "mbid": "cfc0afbf-0744-4af5-9832-9e53287644e5"
+        },
+        {
+          "n": 2,
+          "titre": "Djadja",
+          "duree": "2:51",
+          "duree_ms": 171133,
+          "mbid": "c03f39a0-c875-445c-a5f8-03b0be6adab0"
+        },
+        {
+          "n": 3,
+          "titre": "Pompom",
+          "duree": "3:11",
+          "duree_ms": 190693,
+          "mbid": "63bd21b3-44b9-459a-bc01-e0b7e188fcc0"
+        },
+        {
+          "n": 4,
+          "titre": "Copines",
+          "duree": "2:52",
+          "duree_ms": 171720,
+          "mbid": "96026367-7546-4a38-88cb-7000ba0d469d"
+        },
+        {
+          "n": 5,
+          "titre": "Pookie",
+          "duree": "3:01",
+          "duree_ms": 180840,
+          "mbid": "d0830722-38ed-4a1c-8979-005caffa7812"
+        },
+        {
+          "n": 6,
+          "titre": "Ça fait mal",
+          "duree": "2:34",
+          "duree_ms": 153680,
+          "mbid": "88b68d19-36bf-40bf-911f-459638231750"
+        },
+        {
+          "n": 7,
+          "titre": "Faya",
+          "duree": "2:47",
+          "duree_ms": 166933,
+          "mbid": "ceda158c-3c58-428c-abdb-2c5e4eb174cd"
+        },
+        {
+          "n": 8,
+          "titre": "Gangster",
+          "duree": "3:09",
+          "duree_ms": 188813,
+          "mbid": "29817e67-e36b-49fe-9d75-1b4a363ae182"
+        },
+        {
+          "n": 9,
+          "titre": "Sucette",
+          "duree": "2:47",
+          "duree_ms": 167066,
+          "mbid": "67adc7cc-9c0e-48ce-87b3-f2e942714b13",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Whine Up",
+          "duree": "3:19",
+          "duree_ms": 198946,
+          "mbid": "d1cbe78f-3bb5-46c5-a657-7d8e39911202"
+        },
+        {
+          "n": 11,
+          "titre": "Gang",
+          "duree": "3:31",
+          "duree_ms": 210786,
+          "mbid": "aa77c247-75ae-4fa8-885e-4b171bd2934c",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Davido",
+              "mbid": "a9ae7d4b-10f0-4da8-8b8c-21722a074a54"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Dans ma bulle",
+          "duree": "2:38",
+          "duree_ms": 157733,
+          "mbid": "f45d42e7-ddc8-4f19-9c0b-022b06888e2a"
+        },
+        {
+          "n": 13,
+          "titre": "Oula",
+          "duree": "2:39",
+          "duree_ms": 158813,
+          "mbid": "dce94c6c-73b9-42b4-87b6-73b2bf029a54"
+        }
+      ]
+    },
+    {
+      "titre": "AYA",
+      "mbid": "bcee64ed-0c2a-4139-bf89-8d8a63fb6a35",
+      "type": "Album",
+      "date": "2020-11-13",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "3a1c46f2-b20a-405e-ac31-da8f04dcb616",
+        "date": "2020-11-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-11-13",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2020-11-13",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2020",
+          "pays": null,
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/bcee64ed-0c2a-4139-bf89-8d8a63fb6a35/front-250",
+        "url_500": "https://coverartarchive.org/release-group/bcee64ed-0c2a-4139-bf89-8d8a63fb6a35/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Plus jamais",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "a8e1a8b5-1f9d-4bec-b0ab-749f8ae0d11f",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Stormzy",
+              "mbid": "67fd5116-7a49-4abf-a34f-b08774128a7a"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "Tchop",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "bc19dfdd-dacb-4d21-8654-f1be7c7651f3"
+        },
+        {
+          "n": 3,
+          "titre": "Doudou",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "8d6eace3-738c-4aaf-89bf-1baf4f679075"
+        },
+        {
+          "n": 4,
+          "titre": "Jolie nana",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "5b5d7333-d120-4d95-95f2-de75c3481332"
+        },
+        {
+          "n": 5,
+          "titre": "Fly",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "b8b3a5bb-84b5-48f1-a66e-74320bc0159c"
+        },
+        {
+          "n": 6,
+          "titre": "Biff",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "dc4b2fb5-aea6-4f8c-8b1f-45d812a44d5b"
+        },
+        {
+          "n": 7,
+          "titre": "Sentiments grandissants",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "0d684523-b526-4c34-bd86-3c69f08bd962"
+        },
+        {
+          "n": 8,
+          "titre": "Love de moi",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "8269442f-d912-4b89-aebf-35682d86fc60"
+        },
+        {
+          "n": 9,
+          "titre": "Ça blesse",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "cf8edc8b-178a-40b2-b9ea-cad4f254f915"
+        },
+        {
+          "n": 10,
+          "titre": "Mon chéri",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "90c72898-cb92-435a-bfe2-d634ed7fd21b"
+        },
+        {
+          "n": 11,
+          "titre": "Hot",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "94285bfb-99ed-4b1f-a2a6-11a16447d09f"
+        },
+        {
+          "n": 12,
+          "titre": "Nirvana",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "61799c08-17c8-481a-8661-535b3e3ef276"
+        },
+        {
+          "n": 13,
+          "titre": "La Machine",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "78bff245-dc9c-4640-b5bb-233fe93b3b5e"
+        },
+        {
+          "n": 14,
+          "titre": "Mon Lossa",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "2575188e-7b9c-427f-9e5e-272961da8927",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Ms Banks",
+              "mbid": "3d148db3-7d8c-43f5-9b9f-4b2903cd3c3a"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Préféré",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "c3ff0159-82bf-44a2-a21d-7109009b81e1",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "OBOY",
+              "mbid": "66ffca84-c76f-416b-9371-89ccb7bb9da6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "DNK",
+      "mbid": "0e65a491-fc5f-4e90-881a-1b8aca3967c4",
+      "type": "Album",
+      "date": "2023-01-26",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "2a604916-9b40-4b14-ba66-8635eecc89d1",
+        "date": "2023-01-26",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-01-26",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2023-01-27",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2023-08-17",
+          "pays": "XW",
+          "titres": 18,
+          "precision": "Bonus Track Edition"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0e65a491-fc5f-4e90-881a-1b8aca3967c4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0e65a491-fc5f-4e90-881a-1b8aca3967c4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Corazon",
+          "duree": "2:46",
+          "duree_ms": 165933,
+          "mbid": "5e987783-0365-44e1-87a3-a661112a2027"
+        },
+        {
+          "n": 2,
+          "titre": "Baby",
+          "duree": "2:42",
+          "duree_ms": 162373,
+          "mbid": "c2b86207-897d-447b-aae1-381c88e633f1"
+        },
+        {
+          "n": 3,
+          "titre": "Daddy",
+          "duree": "3:17",
+          "duree_ms": 197387,
+          "mbid": "c2573344-2504-4e66-aa05-4b14ca5bd564",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "SMS",
+          "duree": "2:33",
+          "duree_ms": 153288,
+          "mbid": "592e6097-e7c3-4a55-9c97-a35559ea0283"
+        },
+        {
+          "n": 5,
+          "titre": "Tous les jours",
+          "duree": "2:51",
+          "duree_ms": 170587,
+          "mbid": "f3f04e9b-6a16-4fe4-9e8d-297433c9821f"
+        },
+        {
+          "n": 6,
+          "titre": "T’as peur",
+          "duree": "3:35",
+          "duree_ms": 215284,
+          "mbid": "66cba63a-6b27-42a9-96bf-6aed4bc4859f",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Myke Towers",
+              "mbid": "d2945137-b01d-4195-9f82-64d20f8ba657"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Beleck",
+          "duree": "2:20",
+          "duree_ms": 139613,
+          "mbid": "2a466545-55db-4e74-89c1-9e903a097ad9"
+        },
+        {
+          "n": 8,
+          "titre": "Cadeau",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "1a77b955-451c-4b59-81ac-70b8edb3694e",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "J’ai mal",
+          "duree": "2:33",
+          "duree_ms": 153013,
+          "mbid": "dc886c68-d0d2-4694-8207-e43f9c539c68"
+        },
+        {
+          "n": 10,
+          "titre": "Coller",
+          "duree": "2:52",
+          "duree_ms": 171653,
+          "mbid": "de8bddfc-2f0b-4350-b911-f52edddc4284"
+        },
+        {
+          "n": 11,
+          "titre": "Le goût",
+          "duree": "2:48",
+          "duree_ms": 167907,
+          "mbid": "84de148b-cfab-464a-a7f8-8b55f2498dea"
+        },
+        {
+          "n": 12,
+          "titre": "Chacun",
+          "duree": "3:05",
+          "duree_ms": 185053,
+          "mbid": "7ec4fc2b-bf01-4c5e-b5cd-07e9e0e49b70",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Kim",
+              "mbid": "62af0c91-16a6-4233-afc0-9594ae61ee7f"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Haut niveau",
+          "duree": "3:03",
+          "duree_ms": 182693,
+          "mbid": "2abd0c76-d162-4a64-ac0d-1c9f41397551"
+        },
+        {
+          "n": 14,
+          "titre": "Bloqué",
+          "duree": "2:35",
+          "duree_ms": 154800,
+          "mbid": "41a0264a-02e5-42ed-a9a2-a758ce0ff88d"
+        },
+        {
+          "n": 15,
+          "titre": "Fin",
+          "duree": "2:24",
+          "duree_ms": 144280,
+          "mbid": "4c0d3bd3-2942-4e91-a012-657c6035f341"
+        }
+      ]
+    },
+    {
+      "titre": "Destinée",
+      "mbid": "bc6ff0ac-0306-40fa-98bb-dd5d5e2e0904",
+      "type": "Album",
+      "date": "2025-11-21",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "8cdc95e8-7914-4266-bb7b-6183923422ec",
+        "date": "2025-11-21",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-11-21",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2025-11-21",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2025-11-21",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/bc6ff0ac-0306-40fa-98bb-dd5d5e2e0904/front-250",
+        "url_500": "https://coverartarchive.org/release-group/bc6ff0ac-0306-40fa-98bb-dd5d5e2e0904/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Anesthésie",
+          "duree": "2:50",
+          "duree_ms": 170426,
+          "mbid": "369fbbf4-30cb-44de-8a4b-d1eaf22740a2"
+        },
+        {
+          "n": 2,
+          "titre": "No Stress",
+          "duree": "2:27",
+          "duree_ms": 146626,
+          "mbid": "822e4735-08a1-4427-9600-bfa1a4491477"
+        },
+        {
+          "n": 3,
+          "titre": "Baby Boy",
+          "duree": "3:07",
+          "duree_ms": 187080,
+          "mbid": "5fbd595b-0b5e-44c3-9d0c-42e80f92b07b",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Kali Uchis",
+              "mbid": "d0c7656d-8169-4f77-9dbe-b8f24e40105d"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Alien",
+          "duree": "2:59",
+          "duree_ms": 178546,
+          "mbid": "be71c5d0-15e1-465c-8045-10cd36cfc3f0"
+        },
+        {
+          "n": 5,
+          "titre": "Il veut",
+          "duree": "2:16",
+          "duree_ms": 136173,
+          "mbid": "6e4b3abc-87d3-4e9a-af84-24cf032901cf"
+        },
+        {
+          "n": 6,
+          "titre": "Summum",
+          "duree": "2:33",
+          "duree_ms": 153333,
+          "mbid": "abeb5c2e-58a1-450d-ad39-d9de7deb7750"
+        },
+        {
+          "n": 7,
+          "titre": "Dis-moi",
+          "duree": "2:26",
+          "duree_ms": 146488,
+          "mbid": "e765e772-674e-4e35-afcf-fa9566a14869",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Shenseea",
+              "mbid": "c99aa692-67a6-468f-9d97-b6e36c401f6b"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Bueno",
+          "duree": "2:38",
+          "duree_ms": 157880,
+          "mbid": "f6962da7-51b0-49dd-a15f-ce9267217fa5"
+        },
+        {
+          "n": 9,
+          "titre": "Carnet d’adresses",
+          "duree": "2:42",
+          "duree_ms": 162360,
+          "mbid": "035757b0-8462-4499-908d-641f024218fb"
+        },
+        {
+          "n": 10,
+          "titre": "Blues",
+          "duree": "3:45",
+          "duree_ms": 224600,
+          "mbid": "6ddb1a13-0ee9-480e-9c9a-4205f8a5b4a0"
+        },
+        {
+          "n": 11,
+          "titre": "Obsession",
+          "duree": "2:30",
+          "duree_ms": 150013,
+          "mbid": "f8e4815e-d77f-4100-b8cf-0bd0fe421ce8"
+        },
+        {
+          "n": 12,
+          "titre": "Pamela",
+          "duree": "2:38",
+          "duree_ms": 158426,
+          "mbid": "822aba43-6637-446d-814d-ad27ac9d6c82",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Kany",
+              "mbid": "f8dd186a-681f-454c-a6d5-c8fe6a8afe94"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Désarmer",
+          "duree": "2:38",
+          "duree_ms": 158263,
+          "mbid": "aee62697-65a5-43fd-a9ad-c1df5ca0d336"
+        },
+        {
+          "n": 14,
+          "titre": "Débrancher",
+          "duree": "2:37",
+          "duree_ms": 157480,
+          "mbid": "6c7af88a-6663-4236-9cf0-1848ed43c70a"
+        },
+        {
+          "n": 15,
+          "titre": "Tralala",
+          "duree": "2:49",
+          "duree_ms": 168520,
+          "mbid": "8a82f65f-7f50-4ba5-a156-96f64364829d",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "JayO",
+              "mbid": "f671b074-753e-4ba9-9d17-b8e6adaa0b27"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Kata",
+          "duree": "2:22",
+          "duree_ms": 141986,
+          "mbid": "1eea4949-c585-4a60-9d28-64142a71b5eb"
+        },
+        {
+          "n": 17,
+          "titre": "Baddies",
+          "duree": "3:27",
+          "duree_ms": 207403,
+          "mbid": "4513a0ff-6b65-4965-8b0d-1b5f1d460754",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Joé Dwèt Filé",
+              "mbid": "2c907ae4-162f-4b02-b86a-0aa8fec45c49"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "titre": "Kouma",
+          "duree": "2:45",
+          "duree_ms": 164973,
+          "mbid": "5ea423bb-db55-4d2b-8ece-fa28e3ff1fce"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T19:26:34.731Z"
+}

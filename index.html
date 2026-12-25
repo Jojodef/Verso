@@ -12,6 +12,13 @@
     <!-- le navigateur peint tout de suite un fond sombre, avant même les styles -->
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#181918" />
+    <!-- installable sur téléphone (service worker : src/pwa/sw.js) ; en plein écran sur iPhone, l'heure se pose sur le fond -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Verso" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   </head>
   <body>
     <noscript

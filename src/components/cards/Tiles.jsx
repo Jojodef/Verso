@@ -1,9 +1,9 @@
-import { AL, S } from '../../data/index.js';
+import { AL, S, artistIdsOf } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import { note } from '../../lib/format.js';
 import { avg } from '../../store/selectors.js';
-import ArtistLink from '../ArtistLink.jsx';
+import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
 import { CertBadge, CertDisc } from '../Certification.jsx';
@@ -41,6 +41,7 @@ function TileRate({ k, o, children }) {
 export function AlbumTile({ id, noArtist = false }) {
   const nav = useNav();
   const a = AL[id],
+    co = artistIdsOf(id).length > 1, // projet commun : les noms se lisent aussi sur la page d'un de ses artistes
     k = 'a:' + id;
   return (
     <article className="tl has-disc" role="listitem">
@@ -55,11 +56,11 @@ export function AlbumTile({ id, noArtist = false }) {
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {a.t.replaceAll('&', '&\u200B')}
       </h3>
-      <p className="tl-meta">
-        {noArtist ? null : (
+      <p className={co ? 'tl-meta co' : 'tl-meta'}>
+        {noArtist && !co ? null : (
           <>
             <span className="tl-ar">
-              <ArtistLink name={a.ar} />
+              <ArtistLinks id={id} />
             </span>
             <span aria-hidden="true">·</span>
           </>
@@ -74,13 +75,13 @@ export function AlbumTile({ id, noArtist = false }) {
 }
 
 /** Carte de son : comme un album, avec ▶ sur la pochette pour écouter l'extrait sur sa fiche. */
-export function SoundTile({ id }) {
+export function SoundTile({ id, leaving = false }) {
   const nav = useNav();
   const s = S[id],
     a = AL[s.al],
     k = 's:' + id;
   return (
-    <article className="tl" role="listitem">
+    <article className={leaving ? 'tl part' : 'tl'} role="listitem">
       <div className="tlc">
         <button
           className="block w-full"
@@ -101,9 +102,9 @@ export function SoundTile({ id }) {
       <h3 className="dp mt-3 truncate text-xl" style={{ lineHeight: 1.3 }}>
         {s.t}
       </h3>
-      <p className="tl-meta">
+      <p className={artistIdsOf(id).length > 1 ? 'tl-meta co' : 'tl-meta'}>
         <span className="tl-ar">
-          <ArtistLink name={a.ar} />
+          <ArtistLinks id={id} />
         </span>
         <span aria-hidden="true">·</span>
         <span className="truncate">{a.t}</span>
@@ -111,6 +112,38 @@ export function SoundTile({ id }) {
       <TileRate k={k} o={s}>
         <span className="mut meta hidden text-xs sm:inline">{s.d}</span>
       </TileRate>
+    </article>
+  );
+}
+
+/** Dernière carte d'une rangée écourtée : mène à la page « Voir tout ». */
+export function MoreTile({ onClick, children }) {
+  return (
+    <div className="tl tl-fin" role="listitem">
+      <button onClick={onClick}>
+        {children}
+        <Icon n="r" size={20} />
+      </button>
+    </div>
+  );
+}
+
+/** Place d'une carte de son tant que les notes du compte ne sont pas lues : même gabarit que SoundTile, sans contenu. */
+export function SoundSkeleton() {
+  return (
+    <article className="tl sq" aria-hidden="true">
+      <div className="tlc">
+        <span className="sq-b sq-cv" />
+      </div>
+      <div className="sq-l sq-t">
+        <span className="sq-b" />
+      </div>
+      <div className="sq-l sq-m">
+        <span className="sq-b" />
+      </div>
+      <div className="sq-l sq-r">
+        <span className="sq-b" />
+      </div>
     </article>
   );
 }

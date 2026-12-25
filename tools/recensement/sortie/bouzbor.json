@@ -1,0 +1,155 @@
+{
+  "id": "bouzbor",
+  "nom": "Bouzbor",
+  "mbid": "bd02deef-4eb5-494a-b4f2-2084c2b86787",
+  "deezer": 292083081,
+  "type": "Person",
+  "pays": null,
+  "zone": null,
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Pay Gorn",
+      "deezer": 857149352,
+      "type": "Single",
+      "date": "2025-11-14",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/db73cd6be2f5565285b865a629186b60/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pay Gorn",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "deezer": 3658068392,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Sard Hex",
+      "deezer": 900184222,
+      "type": "Single",
+      "date": "2026-02-14",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/6a8ea3922d66a758dca2c430d51d468f/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Sard Hex",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "deezer": 3781839302,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Low du Verse",
+      "deezer": 1010384671,
+      "type": "Single",
+      "date": "2026-07-10",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/ac119b8a14e11f9c6cf6d6507cf72b79/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Low du Verse",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "deezer": 4101506601,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "FOXEN - HO",
+      "deezer": 1115733172,
+      "artistes": [
+        {
+          "nom": "Bouzbor",
+          "deezer": 292083081
+        },
+        {
+          "nom": "Nala Una",
+          "deezer": 323923981
+        }
+      ],
+      "type": "Single",
+      "date": "2026-10-16",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/ca948305eec707bcabef4c3f30079e2d/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Tourne MGL",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "deezer": 4332989772,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "7 Vies",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "deezer": 4332989782,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Caprices de Beuh",
+      "deezer": 1128621701,
+      "artistes": [
+        {
+          "nom": "Bouzbor",
+          "deezer": 292083081
+        },
+        {
+          "nom": "Vzo",
+          "deezer": 270940212
+        }
+      ],
+      "type": "Single",
+      "date": "2026-11-13",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/a44e0cf33dd7ec0ec4a80f4442f615a4/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Caprices de Beuh",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "deezer": 4366296961,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 5,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Deezer"
+  ],
+  "recupere_le": "2026-12-25T00:57:39.423Z"
+}

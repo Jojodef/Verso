@@ -10,6 +10,7 @@ import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { avg } from '../store/selectors.js';
 import { CERTIFS, CERT_HUE, certOf } from '../lib/certif.js';
+import { leDisque, titres } from '../lib/kind.js';
 import { Cover } from './ui/Media.jsx';
 import { Mini } from './ui/Vinyl.jsx';
 
@@ -17,7 +18,12 @@ const RATIO = 1.25; // pixels de page défilés pour 1 pixel de frise : un peu p
 const LONG = 12; // au-delà, la frise avance plus vite (1 pour 1) et on peut la passer d'un bouton
 const PIN_REM = 3; // ce que le bloc gagne en hauteur une fois collé (barre de progression, bouton « Passer la frise »)
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-const headerH = () => document.querySelector('.hd')?.offsetHeight || 70;
+// bas de l'en-tête collé : app installée, il commence sous la barre d'état
+const headerH = () => {
+  const h = document.querySelector('.hd');
+  return h ? h.offsetHeight + (parseFloat(getComputedStyle(h).top) || 0) : 70;
+};
+const tabbarH = () => document.querySelector('.tabbar')?.offsetHeight || 0; // barre d'onglets du téléphone
 
 /** « 2018-12-06 » → « 6 décembre 2018 », « 2012-03 » → « mars 2012 » ; rien pour une année seule (déjà affichée en grand). */
 function jour(date) {
@@ -87,7 +93,7 @@ export default function ArtistTimeline({ items }) {
     const decide = () => {
       const pinned = wrap.current.classList.contains('pin');
       const aide = sticky.current.querySelector('.hz-aide')?.offsetHeight || 0; // présente seulement en bande
-      const need = sticky.current.offsetHeight - aide + (pinned ? 0 : PIN_REM * rem()) + headerH() + 12;
+      const need = sticky.current.offsetHeight - aide + (pinned ? 0 : PIN_REM * rem()) + headerH() + 12 + tabbarH();
       setPin(!mq.matches && hauteurStable() >= need);
     };
     decide();
@@ -238,7 +244,7 @@ export default function ArtistTimeline({ items }) {
                               {titre}
                             </button>
                           </h3>
-                          <p className="mut meta text-xs">{a.tr.length} titres</p>
+                          <p className="mut meta text-xs">{titres(a.tr.length)}</p>
                           <p className="mt-1">
                             <Mini v={avg(st, a, k)} />
                           </p>
@@ -268,7 +274,7 @@ export default function ArtistTimeline({ items }) {
                     {it.texte ? <p className="hz-t">{it.texte}</p> : null}
                     {a ? (
                       <button className="lnk hz-hit hz-voir mt-1 text-sm" onClick={() => nav({ v: 'al', al: it.al })}>
-                        Voir l’album →
+                        Voir {leDisque(a.kd)} →
                       </button>
                     ) : it.type === 'projet' ? (
                       <p className="mut mt-1 text-xs">Hors catalogue Verso.</p>

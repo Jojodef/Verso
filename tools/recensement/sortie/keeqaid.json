@@ -1,0 +1,1491 @@
+{
+  "id": "keeqaid",
+  "nom": "Keeqaid",
+  "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Qui est Kee",
+      "mbid": "45c87ed4-6bc3-4390-a294-6eebbe4d3424",
+      "type": "Album",
+      "date": "2022-02-25",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "0498a71e-1b9a-475f-be93-85d64fc2800b",
+        "date": "2022-02-25",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2022-02-25",
+          "pays": null,
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/45c87ed4-6bc3-4390-a294-6eebbe4d3424/front-250",
+        "url_500": "https://coverartarchive.org/release-group/45c87ed4-6bc3-4390-a294-6eebbe4d3424/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Cru la rue",
+          "duree": "2:52",
+          "duree_ms": 172449,
+          "mbid": "b2f8c9fb-1846-431b-9e10-e4827a6d7d5e"
+        },
+        {
+          "n": 2,
+          "titre": "Milli",
+          "duree": "3:16",
+          "duree_ms": 195673,
+          "mbid": "1e511e54-56b2-42fc-aa9a-8d40c6cf0b06"
+        },
+        {
+          "n": 3,
+          "titre": "Fais les sous",
+          "duree": "3:19",
+          "duree_ms": 198653,
+          "mbid": "ed7aefd5-f3e9-4321-9218-7a97e53e9894"
+        },
+        {
+          "n": 4,
+          "titre": "L’échec",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "e3a90dc9-fa4f-4e43-9963-85c0ba2308c7",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "Kadir",
+              "mbid": "9aba35aa-126a-4f6d-b635-f1f81daa36c7"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Ils le savent",
+          "duree": "3:31",
+          "duree_ms": 210811,
+          "mbid": "cc0b2220-383d-45f0-9ea2-93999b235e6b"
+        },
+        {
+          "n": 6,
+          "titre": "Héro Zéro",
+          "duree": "2:45",
+          "duree_ms": 165195,
+          "mbid": "195437c8-b3d9-4a02-b89e-7643f1640550"
+        },
+        {
+          "n": 7,
+          "titre": "Louis V",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "f6ffcfcd-e844-4cd8-8b8f-ec986f871d11"
+        },
+        {
+          "n": 8,
+          "titre": "Qui est Kee",
+          "duree": "2:08",
+          "duree_ms": 127595,
+          "mbid": "c7565c58-dbd4-477a-a26f-18ce69caa702"
+        },
+        {
+          "n": 9,
+          "titre": "Cette authenticité",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "c570c3d3-1bea-4630-a85f-6c164c377c39"
+        },
+        {
+          "n": 10,
+          "titre": "Balade 2",
+          "duree": "2:54",
+          "duree_ms": 174069,
+          "mbid": "b120174d-80ad-4db9-97db-495849e14f31"
+        },
+        {
+          "n": 11,
+          "titre": "Là-bas",
+          "duree": "2:58",
+          "duree_ms": 178286,
+          "mbid": "a492c74f-fe32-4e11-8c91-5231da839aa1"
+        },
+        {
+          "n": 12,
+          "titre": "Dior",
+          "duree": "2:57",
+          "duree_ms": 176516,
+          "mbid": "4313bbbc-7ea8-4f6c-bd7d-d1186adc2da3",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Askip",
+          "duree": "2:59",
+          "duree_ms": 179104,
+          "mbid": "577c580a-65f7-4b1a-8db9-eb70a1573ba0"
+        }
+      ]
+    },
+    {
+      "titre": "ANTICIPE",
+      "mbid": "a784be70-c62b-4569-b466-eaf05eded032",
+      "type": "EP",
+      "date": "2023-07-21",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "6b81b1e1-96e8-407a-a28b-898cbade7a20",
+        "date": "2023-07-21",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-07-21",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a784be70-c62b-4569-b466-eaf05eded032/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a784be70-c62b-4569-b466-eaf05eded032/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mars 12",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "mbid": "c12bd38e-3af5-49f8-9efb-39a5e4e0f39f"
+        },
+        {
+          "n": 2,
+          "titre": "Mele",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "79144811-c6aa-4cf8-be65-17711883b621"
+        },
+        {
+          "n": 3,
+          "titre": "C1Rat",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "825422ca-ec1c-4b8e-b2bc-ce458e6f7154",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "ThatsARat",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "f4177991-653a-42bc-9324-a024f939e6d9",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Peine des rues",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "22d8a30c-dbdd-4f31-803b-ee2c4569e473"
+        },
+        {
+          "n": 6,
+          "titre": "Tech",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "985b3df3-281a-49d8-b740-d77159d51c5f"
+        },
+        {
+          "n": 7,
+          "titre": "Bah ouai",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "a353df24-30b7-4438-b3be-807bd846ed2e"
+        },
+        {
+          "n": 8,
+          "titre": "Javel",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "0734a1ba-be63-4824-91bf-ecbc2d4b6c1b"
+        }
+      ]
+    },
+    {
+      "titre": "GENRE",
+      "mbid": "5c5a9039-fbb3-4839-94a5-2836dce6672b",
+      "type": "EP",
+      "date": "2023-11-24",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "4c3ffc9d-ca36-4277-8929-8b2db08b469d",
+        "date": "2023-11-24",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-11-24",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5c5a9039-fbb3-4839-94a5-2836dce6672b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5c5a9039-fbb3-4839-94a5-2836dce6672b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "FOCUS",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "ce7032ec-fd1f-4c15-9f53-b4752ae61ba6"
+        },
+        {
+          "n": 2,
+          "titre": "SNITCHS",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "618ef525-fa7c-46f6-a38c-2f450b067322"
+        },
+        {
+          "n": 3,
+          "titre": "FLAMMES FLEMME",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "11a52042-6221-464b-af89-b5c5a2b6dcab"
+        },
+        {
+          "n": 4,
+          "titre": "TUE OU PAS [Penthouse]",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "8d69e3d8-8f10-4d96-8e4f-2b6e55ee3adf",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "OH NO",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "mbid": "1530cee4-43bb-414a-b5d7-bb94089a28b4"
+        }
+      ]
+    },
+    {
+      "titre": "PARTICIPE",
+      "mbid": "3b459cf9-a227-4167-903e-fcb58004b1d8",
+      "type": "Album",
+      "date": "2024-06-14",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "08a21cae-be73-4120-a866-22fb713cf3cb",
+        "date": "2024-06-14",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-06-14",
+          "pays": "XW",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3b459cf9-a227-4167-903e-fcb58004b1d8/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3b459cf9-a227-4167-903e-fcb58004b1d8/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "ATLP",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "e409ce3c-d8e6-40f6-be41-1283a7e982ec"
+        },
+        {
+          "n": 2,
+          "titre": "Mixé",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "mbid": "7e1a25f9-f85b-48a3-b535-b6952b9a8066"
+        },
+        {
+          "n": 3,
+          "titre": "Ohlala",
+          "duree": "2:04",
+          "duree_ms": 124000,
+          "mbid": "d4cddc5b-70fd-4c28-aecc-7c8e6995260f"
+        },
+        {
+          "n": 4,
+          "titre": "Bronx",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "mbid": "4bb75745-c273-420e-951f-1922e1056d08",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "Gapman",
+              "mbid": "8f17c209-d755-47bc-a597-a445086205c4"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "GTA",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "7346ed94-5772-4c2c-bbbb-73e117b63003"
+        },
+        {
+          "n": 6,
+          "titre": "Too much",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "e2f906bc-96ad-4190-90d0-a47b1ccfbd69"
+        },
+        {
+          "n": 7,
+          "titre": "J’brille",
+          "duree": "1:54",
+          "duree_ms": 114000,
+          "mbid": "79bd3521-d20b-4dc2-b233-e990ed825c0c",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Bien",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "7a77ddc2-d4d9-4457-9dd8-8d8488632126",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Baoulé",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "58bdb1a0-b867-4041-aa80-05fa343b1929"
+        },
+        {
+          "n": 10,
+          "titre": "MSJP",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "9c49a9b9-e96d-47c0-a5d5-a684073d5419"
+        },
+        {
+          "n": 11,
+          "titre": "OffWhite",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "093f6e23-d71f-40ef-9ac5-49d572b6320c"
+        },
+        {
+          "n": 12,
+          "titre": "Coachella",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "9c219c84-a7cd-4852-a4ed-112035d61f6c",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "Sherifflazone",
+              "mbid": "4846d110-7a9d-473b-99ef-cbdf63212c69"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "T’exagère",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "61529b46-aa9d-4375-9993-82d9ec07d6a0"
+        },
+        {
+          "n": 14,
+          "titre": "Piano",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "5f5581bd-006c-4bbb-be50-6867e374c544"
+        }
+      ]
+    },
+    {
+      "titre": "PURIZÉ",
+      "mbid": "bdef4277-3433-4226-98fb-219081abed60",
+      "artistes": [
+        {
+          "nom": "Keeqaid",
+          "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+        },
+        {
+          "nom": "DaFliky",
+          "mbid": "eb0ab3ac-f012-4d7d-8d6a-e6e3364213df"
+        }
+      ],
+      "type": "Album",
+      "date": "2024-11-01",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "45bb06ec-6778-4f9e-82a2-e515e613ce5a",
+        "date": "2024-11-01",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2024-11-01",
+          "pays": null,
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/bdef4277-3433-4226-98fb-219081abed60/front-250",
+        "url_500": "https://coverartarchive.org/release-group/bdef4277-3433-4226-98fb-219081abed60/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "GANG",
+          "duree": "2:29",
+          "duree_ms": 149231,
+          "mbid": "51ebbcda-b60f-443c-ac57-64d5d829d686"
+        },
+        {
+          "n": 2,
+          "titre": "PRISE ÉLECTRIQUE",
+          "duree": "2:31",
+          "duree_ms": 150857,
+          "mbid": "a03f7831-b61a-483e-a477-36572b1227e1"
+        },
+        {
+          "n": 3,
+          "titre": "MERCEDES",
+          "duree": "2:51",
+          "duree_ms": 171176,
+          "mbid": "d7ff9f3d-6d40-4f81-8af5-b27f6c5b5f12"
+        },
+        {
+          "n": 4,
+          "titre": "BOOM",
+          "duree": "2:08",
+          "duree_ms": 127852,
+          "mbid": "d0514307-8875-496b-81cc-808946cc8229"
+        },
+        {
+          "n": 5,
+          "titre": "OUH OUH",
+          "duree": "2:47",
+          "duree_ms": 167442,
+          "mbid": "dbeec69c-30a1-4c05-8af1-b29d8f31576a"
+        },
+        {
+          "n": 6,
+          "titre": "MENTEUR",
+          "duree": "2:36",
+          "duree_ms": 155676,
+          "mbid": "87821277-9997-409c-a6bd-e0d3021cc770"
+        },
+        {
+          "n": 7,
+          "titre": "EH",
+          "duree": "2:46",
+          "duree_ms": 165755,
+          "mbid": "ef024382-4a1a-4538-8104-77c178b3b118"
+        },
+        {
+          "n": 8,
+          "titre": "PARTY",
+          "duree": "2:05",
+          "duree_ms": 125455,
+          "mbid": "092c26d7-889a-4128-be19-137bce477e04"
+        },
+        {
+          "n": 9,
+          "titre": "SHAWTY",
+          "duree": "2:34",
+          "duree_ms": 153600,
+          "mbid": "2a1ada56-5c3d-4981-9a9c-c11ec1e0f8ba"
+        },
+        {
+          "n": 10,
+          "titre": "KEEFLIKY",
+          "duree": "2:53",
+          "duree_ms": 173333,
+          "mbid": "2d68d486-cdd3-48bb-8e53-c36620f52e74"
+        },
+        {
+          "n": 11,
+          "titre": "MARGINAL",
+          "duree": "2:13",
+          "duree_ms": 132800,
+          "mbid": "63a83177-bce3-4026-83f0-d9dab9dcd56e"
+        }
+      ]
+    },
+    {
+      "titre": "TATASS MUSIC 9",
+      "mbid": "a1db0326-08ac-4a39-b6a2-db1e1ff28270",
+      "artistes": [
+        {
+          "nom": "ATLP",
+          "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+        },
+        {
+          "nom": "Keeqaid",
+          "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+        }
+      ],
+      "type": "EP",
+      "date": "2025-05-07",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "8f8345ed-d400-4077-b9eb-7c6f973bc3f4",
+        "date": "2025-05-07",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2025-05-07",
+          "pays": null,
+          "titres": 4
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a1db0326-08ac-4a39-b6a2-db1e1ff28270/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a1db0326-08ac-4a39-b6a2-db1e1ff28270/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Le Crew",
+          "duree": "2:13",
+          "duree_ms": 133333,
+          "mbid": "afba9605-5e89-4713-8f36-e8fcac3624db",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "Goulag",
+          "duree": "2:45",
+          "duree_ms": 164571,
+          "mbid": "7ebaaf5a-951d-45dc-a619-fffb0e3b95f3",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Chipeur",
+          "duree": "2:43",
+          "duree_ms": 163088,
+          "mbid": "01ef361e-f20f-468e-a405-9029c53350a5",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "SahBabii",
+          "duree": "3:13",
+          "duree_ms": 192821,
+          "mbid": "81a5d63a-7451-4197-87cc-6f5176cfa0f3",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "Scotty NL",
+              "mbid": "e3dba3d8-dac3-4968-945d-37cf6c4a41d7"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "TATASS MUSIC 3",
+      "mbid": "58324130-ed86-46bd-9173-737c7abcf65b",
+      "artistes": [
+        {
+          "nom": "ATLP",
+          "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+        },
+        {
+          "nom": "Keeqaid",
+          "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+        }
+      ],
+      "type": "EP",
+      "date": "2025-07-04",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "76c634ba-3be7-49eb-a55a-2f25e8fbff0d",
+        "date": "2025-07-04",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2025-07-04",
+          "pays": null,
+          "titres": 4
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/58324130-ed86-46bd-9173-737c7abcf65b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/58324130-ed86-46bd-9173-737c7abcf65b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mougouli",
+          "duree": "3:18",
+          "duree_ms": 198337,
+          "mbid": "5885aeb9-486d-4c68-86ff-fe04cb1f9202",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "Babyboo",
+          "duree": "2:05",
+          "duree_ms": 124878,
+          "mbid": "89a9cd55-a64d-4162-abc7-72af13a271ad",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "2 Mi-temps",
+          "duree": "2:17",
+          "duree_ms": 136714,
+          "mbid": "521ce4d8-a9c3-47b9-846b-d2fceaebe977",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Porc",
+          "duree": "2:24",
+          "duree_ms": 143526,
+          "mbid": "6138bbde-02fe-4b03-ad03-ecc002f33ae8",
+          "artistes": [
+            {
+              "nom": "ATLP",
+              "mbid": "776f3794-baff-44cf-a2c9-ab43ac7c079f"
+            },
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "R100R",
+              "mbid": "f7b5eebc-847d-4366-bf39-c0fe55fbbbb8"
+            },
+            {
+              "nom": "KAADiR",
+              "mbid": "fbeb1b88-5a07-4902-81d0-e4e4b2debcdc"
+            },
+            {
+              "nom": "Djvck",
+              "mbid": "1470fffa-590a-4d62-99ae-80f1f730d1a6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "AVANT PATRON",
+      "mbid": "73cd9d7d-e867-4a8f-82cd-553b4b17a626",
+      "type": "EP",
+      "date": "2025-09-01",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "cce8ee83-7822-402b-9dc8-ca9849e38d01",
+        "date": "2025-09-01",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2025-09-01",
+          "pays": null,
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/73cd9d7d-e867-4a8f-82cd-553b4b17a626/front-250",
+        "url_500": "https://coverartarchive.org/release-group/73cd9d7d-e867-4a8f-82cd-553b4b17a626/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Démon",
+          "duree": "2:57",
+          "duree_ms": 177231,
+          "mbid": "7d677143-30b8-4dc2-b6c1-d18a56cf4dd0"
+        },
+        {
+          "n": 2,
+          "titre": "Bails",
+          "duree": "2:26",
+          "duree_ms": 145714,
+          "mbid": "0c7004b7-853d-4a84-9202-17711dd1fce9"
+        },
+        {
+          "n": 3,
+          "titre": "Un verre",
+          "duree": "2:18",
+          "duree_ms": 137712,
+          "mbid": "6055ed25-d311-46b7-9f1d-c148d8ed69ea"
+        },
+        {
+          "n": 4,
+          "titre": "Monsieur",
+          "duree": "2:22",
+          "duree_ms": 141573,
+          "mbid": "f0711e5c-a1d1-48b3-a021-234650ee4c29"
+        },
+        {
+          "n": 5,
+          "titre": "Saignant",
+          "duree": "1:48",
+          "duree_ms": 107586,
+          "mbid": "b4fc4f46-5b31-4636-9ccf-7a0538a19c14"
+        }
+      ]
+    },
+    {
+      "titre": "PATRON",
+      "mbid": "1a323e8f-d8af-490b-8156-7934af2bf11c",
+      "type": "Album",
+      "date": "2025-10-10",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "c4842176-199b-46b5-858d-414ef6dce772",
+        "date": "2025-10-10",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2025-10-10",
+          "pays": null,
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/1a323e8f-d8af-490b-8156-7934af2bf11c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/1a323e8f-d8af-490b-8156-7934af2bf11c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Patron",
+          "duree": "2:44",
+          "duree_ms": 163721,
+          "mbid": "adcca2ac-afd6-4512-b2b2-123c044b6707"
+        },
+        {
+          "n": 2,
+          "titre": "Cinéma",
+          "duree": "2:34",
+          "duree_ms": 153600,
+          "mbid": "2fe569b6-6920-457f-a09f-14b068e7075d"
+        },
+        {
+          "n": 3,
+          "titre": "Normal",
+          "duree": "2:01",
+          "duree_ms": 120945,
+          "mbid": "2eb29342-14eb-4c67-a4ad-6befe4de9d44"
+        },
+        {
+          "n": 4,
+          "titre": "Tana",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "b91e523e-7d0d-49a5-8b5f-11dc20e85f92"
+        },
+        {
+          "n": 5,
+          "titre": "Parano",
+          "duree": "2:17",
+          "duree_ms": 136667,
+          "mbid": "e3305a98-78ff-4efa-8e99-6cd457e10029"
+        },
+        {
+          "n": 6,
+          "titre": "Tache",
+          "duree": "2:48",
+          "duree_ms": 168023,
+          "mbid": "368dad98-7813-4881-9d99-b4806d113475"
+        },
+        {
+          "n": 7,
+          "titre": "Instablegram",
+          "duree": "2:57",
+          "duree_ms": 176842,
+          "mbid": "5d6416d6-90d4-4448-84b9-945968fdaff7"
+        },
+        {
+          "n": 8,
+          "titre": "Location",
+          "duree": "2:58",
+          "duree_ms": 177818,
+          "mbid": "37772363-7545-4a55-b670-46736940d40e",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Pardon my bad",
+          "duree": "3:31",
+          "duree_ms": 210786,
+          "mbid": "08fb8082-69de-43ff-aa94-000f00f27fec"
+        },
+        {
+          "n": 10,
+          "titre": "I know",
+          "duree": "2:50",
+          "duree_ms": 170005,
+          "mbid": "c5e63e30-27b4-44b0-a62d-ead7bc7c66ba"
+        },
+        {
+          "n": 11,
+          "titre": "Barzante",
+          "duree": "2:56",
+          "duree_ms": 175908,
+          "mbid": "0464a5d8-2b48-4938-8e27-7c757c891b11"
+        },
+        {
+          "n": 12,
+          "titre": "Bébé",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "70393571-819f-4146-94af-835ac7cf4a77"
+        },
+        {
+          "n": 13,
+          "titre": "Supporter",
+          "duree": "2:37",
+          "duree_ms": 157403,
+          "mbid": "3a20c435-e52a-4075-8fd9-0d4a30ca8251"
+        },
+        {
+          "n": 14,
+          "titre": "Foumasse",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "71d8d2e0-07b5-4428-8a8c-16449ccbfcd5"
+        },
+        {
+          "n": 15,
+          "titre": "Bénéfices",
+          "duree": "2:56",
+          "duree_ms": 176490,
+          "mbid": "49de56a0-63c0-4ca6-adb2-48e0820edecb",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Pression",
+          "duree": "2:41",
+          "duree_ms": 160926,
+          "mbid": "27f7d446-2141-4fcd-89b3-4c6d06779dba",
+          "artistes": [
+            {
+              "nom": "Keeqaid",
+              "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792"
+            },
+            {
+              "nom": "Lesky",
+              "mbid": "2c1b4b49-2993-4552-bcca-8789582a099d"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "J’recommence",
+          "duree": "2:55",
+          "duree_ms": 175082,
+          "mbid": "35328bee-e726-46b7-b778-508ac92a7aa4"
+        },
+        {
+          "n": 18,
+          "titre": "Montre",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "e23aebfc-10bc-4c8b-881f-9a2af65170e5"
+        }
+      ]
+    },
+    {
+      "titre": "TATASANDO",
+      "mbid": "cfb53e46-b0e4-4974-a7f4-ee10cdf2cb83",
+      "type": "EP",
+      "date": "2026-02-09",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "9b61d25c-4bad-4b19-841e-3c20066df678",
+        "date": "2026-02-09",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-02-09",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/cfb53e46-b0e4-4974-a7f4-ee10cdf2cb83/front-250",
+        "url_500": "https://coverartarchive.org/release-group/cfb53e46-b0e4-4974-a7f4-ee10cdf2cb83/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Sur mon tel",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "417525a4-912b-4c3c-8012-f426c4fd23f2"
+        },
+        {
+          "n": 2,
+          "titre": "Vamos",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "6dd851f6-b1c7-4b31-a04d-20803820b946"
+        },
+        {
+          "n": 3,
+          "titre": "Miami",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "mbid": "28e5bb43-6b7c-4a1d-91d3-406168a09bd3"
+        },
+        {
+          "n": 4,
+          "titre": "BNB",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "c51cfb25-f720-4b95-9ad1-129e67bf5688"
+        },
+        {
+          "n": 5,
+          "titre": "Balafres",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "5bbb5f8a-9ffb-484a-beb6-56aea156ebe9"
+        },
+        {
+          "n": 6,
+          "titre": "Chayo",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "7fbc5008-457b-43cd-a04a-63ef355751ed"
+        },
+        {
+          "n": 7,
+          "titre": "Nicki Minaj",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "7e9abf86-5507-426e-b8d6-fa493175fcfd"
+        },
+        {
+          "n": 8,
+          "titre": "Liquide",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "108ec6b6-d53a-42ed-8d31-9772f7a038d4"
+        },
+        {
+          "n": 9,
+          "titre": "Asics ou TN",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "46c0e01f-83e2-4fe6-bcfe-aa680603ca24"
+        },
+        {
+          "n": 10,
+          "titre": "Amoureuse",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "d21ec161-27c3-4f03-a1d6-4eabf8e25405"
+        }
+      ]
+    },
+    {
+      "titre": "MONOKEE",
+      "mbid": "d47fb764-fab8-445a-914a-20a4e207ac46",
+      "type": "Mixtape",
+      "date": "2026-04-17",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "30868557-85e2-4b16-92c6-679622b8c75c",
+        "date": "2026-04-17",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-04-17",
+          "pays": "XW",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d47fb764-fab8-445a-914a-20a4e207ac46/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d47fb764-fab8-445a-914a-20a4e207ac46/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Machine",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "mbid": "901f9ef3-bc1c-4c06-9823-e7c01d1600a5"
+        },
+        {
+          "n": 2,
+          "titre": "Quand tu vois",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "f5c73686-f5fc-482e-875e-43a61915598c"
+        },
+        {
+          "n": 3,
+          "titre": "Imagine",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "2f1aa439-e5ab-4b99-945f-4fdc6c2ab0f5"
+        },
+        {
+          "n": 4,
+          "titre": "225 Tambour",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "eee9eb3c-03fd-4c40-8ca8-89407d90e4fe"
+        },
+        {
+          "n": 5,
+          "titre": "Trap",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "mbid": "0abc3f28-4cda-4c97-8342-6959bff99311"
+        },
+        {
+          "n": 6,
+          "titre": "Faut respecter",
+          "duree": "1:51",
+          "duree_ms": 111000,
+          "mbid": "5f73eecc-c4e7-4133-b2d7-e55cc9a1e714"
+        },
+        {
+          "n": 7,
+          "titre": "Sois pas",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "7c82b32c-ca16-45b7-b403-c862b8b1e1b1"
+        },
+        {
+          "n": 8,
+          "titre": "Boite de Nike",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "3f0a9da6-ad4b-4ed7-b778-565780418a84"
+        },
+        {
+          "n": 9,
+          "titre": "Dans le club",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "c88fb298-428b-4176-905c-d783d41b1488"
+        },
+        {
+          "n": 10,
+          "titre": "Le soleil se cache",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "8cd78aeb-6e6a-4056-9de8-3b949e6d9457"
+        },
+        {
+          "n": 11,
+          "titre": "Nuit",
+          "duree": "1:25",
+          "duree_ms": 85000,
+          "mbid": "303aff20-b419-4c2e-a76d-f0b2876d957f"
+        },
+        {
+          "n": 12,
+          "titre": "Yeah une fois",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "ea614634-99d8-4aaa-a86d-7b6c95829919"
+        },
+        {
+          "n": 13,
+          "titre": "Compliqué",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "b2703b28-4ab5-424c-8f56-f5aa337da194"
+        }
+      ]
+    },
+    {
+      "titre": "TATASANDO 2",
+      "mbid": "309b14c9-2052-46ac-a7ac-461169a3043b",
+      "type": "Mixtape",
+      "date": "2026-07-17",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "bfaec561-eb23-491c-af13-2154b994685d",
+        "date": "2026-07-17",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-07-17",
+          "pays": "XW",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/309b14c9-2052-46ac-a7ac-461169a3043b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/309b14c9-2052-46ac-a7ac-461169a3043b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Abana",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "b123a591-42a9-41f1-bdfd-906868ddf601"
+        },
+        {
+          "n": 2,
+          "titre": "Comme le vent",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "7bc7be6a-dded-4c9c-b22a-5b86b48b1a5b"
+        },
+        {
+          "n": 3,
+          "titre": "Dead ça",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "mbid": "e64acf61-1028-4448-8483-8a90ffc9e152"
+        },
+        {
+          "n": 4,
+          "titre": "Andale",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "b9882bf6-5163-4e57-8cf6-f262af7691aa"
+        },
+        {
+          "n": 5,
+          "titre": "Awkward",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "adae2371-3019-4309-bd1d-ee3bd9d9fe55"
+        },
+        {
+          "n": 6,
+          "titre": "Souba",
+          "duree": "1:54",
+          "duree_ms": 114000,
+          "mbid": "636d8d83-1866-4add-a6cc-ca5ddc3b96d8"
+        },
+        {
+          "n": 7,
+          "titre": "Validé",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "6e442591-bbc8-4c30-9a0e-5d2384186c61"
+        },
+        {
+          "n": 8,
+          "titre": "Comme les autres",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "0ada631d-ced9-4c18-8f4d-ebcf0a929bbd"
+        },
+        {
+          "n": 9,
+          "titre": "Massa",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "bebbabb4-e592-41d0-8634-73601084f3fb"
+        },
+        {
+          "n": 10,
+          "titre": "Tout droit",
+          "duree": "2:05",
+          "duree_ms": 125000,
+          "mbid": "3f910cd7-6f40-4ac0-a37a-2edf2a35f67d"
+        },
+        {
+          "n": 11,
+          "titre": "Sandwich",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "8a4e9bce-1707-431f-987a-cebd7a1f21b0"
+        },
+        {
+          "n": 12,
+          "titre": "J’les connais",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "e736f5ce-3de8-48e6-aef8-0562aeab6d29"
+        },
+        {
+          "n": 13,
+          "titre": "Man",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "39443ce5-c64b-4653-bcad-d61b44d706c0"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 12,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:42:19.233Z"
+}

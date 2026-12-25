@@ -102,21 +102,55 @@
           "titre": "Animals",
           "duree": "4:33",
           "duree_ms": 273320,
-          "mbid": "48cda195-d472-4e72-a6f6-bae165d6ddf0"
+          "mbid": "48cda195-d472-4e72-a6f6-bae165d6ddf0",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "LIM",
+              "mbid": "3b1263a9-da8c-4c14-8877-15f5b47ca34e"
+            },
+            {
+              "nom": "Moussa",
+              "mbid": "c68048ca-aa26-4560-8585-91074f53e9dd"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Sans ratures",
           "duree": "6:41",
           "duree_ms": 401293,
-          "mbid": "83ffa615-de52-436e-a86e-f9611f8b48ce"
+          "mbid": "83ffa615-de52-436e-a86e-f9611f8b48ce",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "100-8 zoo",
           "duree": "4:35",
           "duree_ms": 275466,
-          "mbid": "2ed8ab87-5ad5-4755-8326-3f6e51eeacd9"
+          "mbid": "2ed8ab87-5ad5-4755-8326-3f6e51eeacd9",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Malekal Morte",
+              "mbid": "247a2d07-cfe2-4448-b822-2d09b51c79dc"
+            }
+          ]
         },
         {
           "n": 11,
@@ -130,7 +164,17 @@
           "titre": "Nouvelle école",
           "duree": "4:17",
           "duree_ms": 256800,
-          "mbid": "42de0808-b7e4-45cc-9347-84aa3a787f5b"
+          "mbid": "42de0808-b7e4-45cc-9347-84aa3a787f5b",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Mala",
+              "mbid": "34810c3f-e6c4-4462-b91d-dc9fe4d8f1a0"
+            }
+          ]
         },
         {
           "n": 13,
@@ -144,7 +188,17 @@
           "titre": "Strass et paillettes",
           "duree": "4:49",
           "duree_ms": 288520,
-          "mbid": "32caf16e-af2c-4b72-a4d1-77b8b6783c16"
+          "mbid": "32caf16e-af2c-4b72-a4d1-77b8b6783c16",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Ali",
+              "mbid": "f12c52ad-6a95-4d48-bdb5-71bc31235cab"
+            }
+          ]
         }
       ]
     },
@@ -201,7 +255,17 @@
           "titre": "Commis d’office",
           "duree": "5:09",
           "duree_ms": 309106,
-          "mbid": "743d3d6c-95bd-4fb9-8083-7d69ea6ba8f7"
+          "mbid": "743d3d6c-95bd-4fb9-8083-7d69ea6ba8f7",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Mala",
+              "mbid": "34810c3f-e6c4-4462-b91d-dc9fe4d8f1a0"
+            }
+          ]
         },
         {
           "n": 4,
@@ -222,14 +286,34 @@
           "titre": "R.A.P.",
           "duree": "3:56",
           "duree_ms": 236160,
-          "mbid": "1cef270c-5b48-4de6-8511-5718fa37e1cf"
+          "mbid": "1cef270c-5b48-4de6-8511-5718fa37e1cf",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Sir Doum’s",
+              "mbid": "7db73046-9d73-49cc-a8c5-5d24d711f6c7"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Baby",
           "duree": "4:31",
           "duree_ms": 271453,
-          "mbid": "7498055c-d5de-4167-a628-e94af2d28877"
+          "mbid": "7498055c-d5de-4167-a628-e94af2d28877",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            }
+          ]
         },
         {
           "n": 8,
@@ -250,14 +334,38 @@
           "titre": "Alter ego",
           "duree": "4:15",
           "duree_ms": 254933,
-          "mbid": "1e32135b-5cfd-43ab-910d-64ca2c0e4a67"
+          "mbid": "1e32135b-5cfd-43ab-910d-64ca2c0e4a67",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Wayne Wonder",
+              "mbid": "fa5ecc27-10f6-41eb-90ac-9498a2bf6b43"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Pazalaza pour sazamuser",
           "duree": "2:45",
           "duree_ms": 165333,
-          "mbid": "61fcb521-6c9a-44ee-b056-851deb5a1cfc"
+          "mbid": "61fcb521-6c9a-44ee-b056-851deb5a1cfc",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "I2S",
+              "mbid": "2f82a9b6-690b-46ac-a927-7c558d24221c"
+            },
+            {
+              "nom": "Bram’s",
+              "mbid": "5a84faef-7ad7-4730-9cf6-ad07facc43f6"
+            }
+          ]
         },
         {
           "n": 12,
@@ -271,7 +379,17 @@
           "titre": "Avant de partir",
           "duree": "5:24",
           "duree_ms": 324000,
-          "mbid": "709268d6-0003-4e12-9fe7-789e3f45cc0c"
+          "mbid": "709268d6-0003-4e12-9fe7-789e3f45cc0c",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Léya Mesry",
+              "mbid": "be622674-83a4-4d1f-8ec1-510869915858"
+            }
+          ]
         }
       ]
     },
@@ -346,14 +464,34 @@
           "titre": "92 Izi",
           "duree": "5:05",
           "duree_ms": 304746,
-          "mbid": "da720a2f-b457-484a-ac89-c4986bec57c2"
+          "mbid": "da720a2f-b457-484a-ac89-c4986bec57c2",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Malekal Morte",
+              "mbid": "247a2d07-cfe2-4448-b822-2d09b51c79dc"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Ouais ouais",
           "duree": "4:37",
           "duree_ms": 276533,
-          "mbid": "091193c2-09f2-4fed-b1d7-b83a385c21b8"
+          "mbid": "091193c2-09f2-4fed-b1d7-b83a385c21b8",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Mac Tyer",
+              "mbid": "861dd48e-3a61-4734-8a44-42c16a444969"
+            }
+          ]
         },
         {
           "n": 9,
@@ -367,7 +505,17 @@
           "titre": "Je me souviens",
           "duree": "3:32",
           "duree_ms": 212400,
-          "mbid": "dfe03e01-d8f0-43fe-8ce2-82f87022a55e"
+          "mbid": "dfe03e01-d8f0-43fe-8ce2-82f87022a55e",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Kennedy",
+              "mbid": "3ac1a8eb-b411-4b50-9dba-f7fa9b57b0b6"
+            }
+          ]
         },
         {
           "n": 11,
@@ -381,21 +529,55 @@
           "titre": "Au bout des rêves",
           "duree": "4:27",
           "duree_ms": 266893,
-          "mbid": "babb7fcf-6cf9-4f92-93e1-6f0a0670dec4"
+          "mbid": "babb7fcf-6cf9-4f92-93e1-6f0a0670dec4",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Trade Union",
+              "mbid": "1bf8d4e2-b2a1-41d4-b9f2-bd208e0bbce9"
+            },
+            {
+              "nom": "Rudy",
+              "mbid": "c8ca2395-6bf1-45ac-a2f2-e9f66483688d"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Gun in Hand",
           "duree": "4:44",
           "duree_ms": 284466,
-          "mbid": "a9550a7a-55cb-4277-9b10-6dab3b8dc245"
+          "mbid": "a9550a7a-55cb-4277-9b10-6dab3b8dc245",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Akon",
+              "mbid": "1138a764-2212-4d0a-b02d-0dc14df91e08"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Au fond d’la classe",
           "duree": "3:58",
           "duree_ms": 237946,
-          "mbid": "c81f8aff-f66f-4b11-9808-427eb165f46e"
+          "mbid": "c81f8aff-f66f-4b11-9808-427eb165f46e",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Intouchable",
+              "mbid": "e1172e95-bc91-4815-be5e-a083a9359628"
+            }
+          ]
         },
         {
           "n": 15,
@@ -459,7 +641,17 @@
           "titre": "Caesar Palace",
           "duree": "4:10",
           "duree_ms": 250000,
-          "mbid": "6a5b48d9-aaa7-46fb-9c94-01d71a4cd694"
+          "mbid": "6a5b48d9-aaa7-46fb-9c94-01d71a4cd694",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Diddy",
+              "mbid": "cabb4fcf-4067-4ba5-908d-76ee66fcf0c6"
+            }
+          ]
         },
         {
           "n": 3,
@@ -501,7 +693,17 @@
           "titre": "Lunatic",
           "duree": "3:34",
           "duree_ms": 214000,
-          "mbid": "c371c083-ea22-403c-81c5-0ac77bb01cf0"
+          "mbid": "c371c083-ea22-403c-81c5-0ac77bb01cf0",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Akon",
+              "mbid": "1138a764-2212-4d0a-b02d-0dc14df91e08"
+            }
+          ]
         },
         {
           "n": 9,
@@ -515,7 +717,17 @@
           "titre": "Si tu savais",
           "duree": "4:18",
           "duree_ms": 258000,
-          "mbid": "054faaa6-3609-465e-9878-93548f5c8a6a"
+          "mbid": "054faaa6-3609-465e-9878-93548f5c8a6a",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "92i",
+              "mbid": "4a453cfb-41dd-4311-b822-6ce89aec6cf7"
+            }
+          ]
         },
         {
           "n": 11,
@@ -536,28 +748,68 @@
           "titre": "45 Scientific",
           "duree": "4:21",
           "duree_ms": 261000,
-          "mbid": "65a5bba2-a84a-4dc1-9b65-47285aca266c"
+          "mbid": "65a5bba2-a84a-4dc1-9b65-47285aca266c",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Dosseh",
+              "mbid": "1d69ce47-7ec6-4fac-a82e-40e66dfd34f6"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Top niveau",
           "duree": "3:36",
           "duree_ms": 216000,
-          "mbid": "a64f7d91-4042-4543-8e8d-d9144d1fc654"
+          "mbid": "a64f7d91-4042-4543-8e8d-d9144d1fc654",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Nick BZ",
+              "mbid": "62d24300-341b-45fc-a88a-bdc94748ad24"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Réel",
           "duree": "3:49",
           "duree_ms": 229000,
-          "mbid": "094af7db-fdab-48cd-be30-52b40530844d"
+          "mbid": "094af7db-fdab-48cd-be30-52b40530844d",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "T‐Pain",
+              "mbid": "ce55e49a-32f4-4757-9849-bf04d06d5fcc"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Me-ca",
           "duree": "4:35",
           "duree_ms": 275000,
-          "mbid": "d657711d-ef1e-4fe7-89e2-d8dce2c1c6e4"
+          "mbid": "d657711d-ef1e-4fe7-89e2-d8dce2c1c6e4",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Djé",
+              "mbid": "add6b83a-f26f-497b-a566-8a15c9c398cf"
+            }
+          ]
         },
         {
           "n": 17,
@@ -571,7 +823,17 @@
           "titre": "Fast Life",
           "duree": "4:54",
           "duree_ms": 294000,
-          "mbid": "22314c78-b44d-4592-8a34-9c99080048e0"
+          "mbid": "22314c78-b44d-4592-8a34-9c99080048e0",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Ryan Leslie",
+              "mbid": "4bbc8087-548d-4484-abd2-5b1f4c1a7940"
+            }
+          ]
         }
       ]
     },
@@ -647,7 +909,17 @@
           "titre": "C’est la vie",
           "duree": "4:27",
           "duree_ms": 267000,
-          "mbid": "8f924ced-0812-4949-a6e9-defeff0de887"
+          "mbid": "8f924ced-0812-4949-a6e9-defeff0de887",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "2 Chainz",
+              "mbid": "dff0d392-4cd5-4052-9fbb-f485df3891e5"
+            }
+          ]
         },
         {
           "n": 6,
@@ -668,21 +940,51 @@
           "titre": "Kalash",
           "duree": "3:49",
           "duree_ms": 229000,
-          "mbid": "933140cd-3efb-4bae-8d50-b7e0edb0ebbb"
+          "mbid": "933140cd-3efb-4bae-8d50-b7e0edb0ebbb",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "1.8.7",
           "duree": "4:30",
           "duree_ms": 270000,
-          "mbid": "706f5f05-0769-4d71-b640-86a8d9802006"
+          "mbid": "706f5f05-0769-4d71-b640-86a8d9802006",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Rick Ross",
+              "mbid": "13bcb2bb-db37-4397-baf5-e0f085be2d64"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "O.G.",
           "duree": "3:48",
           "duree_ms": 228000,
-          "mbid": "911114e4-3717-4e44-a5c6-a721b8a3c006"
+          "mbid": "911114e4-3717-4e44-a5c6-a721b8a3c006",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Mala",
+              "mbid": "34810c3f-e6c4-4462-b91d-dc9fe4d8f1a0"
+            }
+          ]
         },
         {
           "n": 11,
@@ -703,7 +1005,17 @@
           "titre": "Rolex",
           "duree": "4:19",
           "duree_ms": 259000,
-          "mbid": "6b6fcddf-7796-4333-9061-9a65cc54463e"
+          "mbid": "6b6fcddf-7796-4333-9061-9a65cc54463e",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Gato",
+              "mbid": "be237c7e-0434-4a94-89a4-0824cc613dca"
+            }
+          ]
         },
         {
           "n": 14,
@@ -776,7 +1088,21 @@
           "titre": "Zer",
           "duree": "4:40",
           "duree_ms": 280000,
-          "mbid": "d8739413-612f-4d41-89aa-14aff89689f4"
+          "mbid": "d8739413-612f-4d41-89aa-14aff89689f4",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Siboy",
+              "mbid": "72606edb-f2e5-4a30-be77-5c98d891f9dc"
+            },
+            {
+              "nom": "Benash",
+              "mbid": "f4fdde1f-d1c7-46fd-8b01-451af64ad964"
+            }
+          ]
         },
         {
           "n": 4,
@@ -790,7 +1116,17 @@
           "titre": "Validée",
           "duree": "3:26",
           "duree_ms": 205893,
-          "mbid": "39919017-cb82-49e6-9005-e60e37509f3e"
+          "mbid": "39919017-cb82-49e6-9005-e60e37509f3e",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Benash",
+              "mbid": "f4fdde1f-d1c7-46fd-8b01-451af64ad964"
+            }
+          ]
         },
         {
           "n": 6,
@@ -811,7 +1147,17 @@
           "titre": "U2K",
           "duree": "4:06",
           "duree_ms": 246133,
-          "mbid": "cc6187fa-345d-4731-afcb-ee752ff3c127"
+          "mbid": "cc6187fa-345d-4731-afcb-ee752ff3c127",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "twinsmatic",
+              "mbid": "5ca67ba6-79d8-4985-a9d2-57c75e67b620"
+            }
+          ]
         },
         {
           "n": 9,
@@ -825,7 +1171,21 @@
           "titre": "Pinocchio",
           "duree": "4:21",
           "duree_ms": 260907,
-          "mbid": "f6e2028e-e727-4298-8f2a-e8e6347460c8"
+          "mbid": "f6e2028e-e727-4298-8f2a-e8e6347460c8",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            },
+            {
+              "nom": "Gato",
+              "mbid": "be237c7e-0434-4a94-89a4-0824cc613dca"
+            }
+          ]
         },
         {
           "n": 11,
@@ -912,7 +1272,17 @@
           "titre": "Bouyon",
           "duree": "3:20",
           "duree_ms": 200000,
-          "mbid": "fa92b68c-185f-48cd-9652-68b7f80e3ef3"
+          "mbid": "fa92b68c-185f-48cd-9652-68b7f80e3ef3",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Gato",
+              "mbid": "be237c7e-0434-4a94-89a4-0824cc613dca"
+            }
+          ]
         },
         {
           "n": 6,
@@ -926,7 +1296,21 @@
           "titre": "Ça va aller",
           "duree": "2:43",
           "duree_ms": 163000,
-          "mbid": "684502d3-d5c6-47be-8352-f221a239ed21"
+          "mbid": "684502d3-d5c6-47be-8352-f221a239ed21",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Sidiki Diabaté",
+              "mbid": "279a62ed-0b0e-4d2d-834d-7abe276434a5"
+            }
+          ]
         },
         {
           "n": 8,
@@ -954,7 +1338,17 @@
           "titre": "113",
           "duree": "2:33",
           "duree_ms": 153000,
-          "mbid": "b3e4b24e-af56-4b22-9eca-e5fb0e2d42cc"
+          "mbid": "b3e4b24e-af56-4b22-9eca-e5fb0e2d42cc",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
         },
         {
           "n": 12,

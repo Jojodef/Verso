@@ -11,18 +11,19 @@
  * différent ; l'artiste et la présence d'un extrait y sont quand même contrôlés.
  * Sinon il est signalé : l'app essaiera encore Apple Music. Aucune correspondance devinée.
  * `--nouveaux` (utilisé par l'import) : seulement les albums dont aucun son n'a encore d'identifiant ; les autres ne bougent pas.
+ * `--album <id>` : seulement les sons de ce disque qui n'en ont pas (des bonus ajoutés après coup) ; le rapport ne change pas.
  * Deezer répond selon le pays de la machine : une passe complète hors de France peut changer ou perdre des identifiants. */
 import { readFile, writeFile } from 'node:fs/promises';
-import { AL, S } from '../../src/data/index.js';
+import { AL, S, artistIdsOf, artistNamesOf } from '../../src/data/index.js';
 import { bare, closeEnough, credited, key, secs, spoken } from '../../src/lib/match.js';
-import { slug } from '../../src/lib/slug.js';
 
 const ICI = new URL('.', import.meta.url);
 const cfg = JSON.parse(await readFile(new URL('../../scripts/sync-frise.config.json', ICI), 'utf8')).artistes;
 
 const corriges = JSON.parse(await readFile(new URL('extraits-corriges.json', ICI), 'utf8'));
 const NOUVEAUX = process.argv.includes('--nouveaux');
-const deja = NOUVEAUX ? (await import('../../src/data/extraits.js')).EXTRAITS : {};
+const DISQUE = process.argv.includes('--album') ? process.argv[process.argv.indexOf('--album') + 1] : null;
+const deja = NOUVEAUX || DISQUE ? (await import('../../src/data/extraits.js')).EXTRAITS : {};
 
 // 8 demandes par seconde au plus (Deezer en accepte 50 en 5 s)
 let prochain = 0;
@@ -85,14 +86,18 @@ const ressemble = (s, x) => {
 const strict = (s, x) => bare(x.title) === bare(s.t) && closeEnough(secs(s.d), x.duration * 1000);
 const parDuree = s => (a, b) => Math.abs(a.duration - secs(s.d)) - Math.abs(b.duration - secs(s.d));
 
-const reels = Object.entries(AL).filter(([, a]) => a.reel);
-const albums = reels.filter(([, a]) => !NOUVEAUX || a.tr.every(id => /^d/.test(id) || !deja[id]));
+// les disques venus de Deezer portent déjà l'identifiant de leurs titres dans celui de leurs sons
+const reels = Object.entries(AL).filter(([, a]) => a.reel && !a.reel.deezer);
+const albums = reels.filter(([ida, a]) =>
+  DISQUE ? ida === DISQUE : !NOUVEAUX || a.tr.every(id => /^d/.test(id) || !deja[id])
+);
+if (DISQUE && !albums.length) throw new Error(`disque inconnu (ou venu de Deezer, déjà identifié) : ${DISQUE}`);
 if (NOUVEAUX && !albums.length) {
   console.log('Aucun nouvel album : extraits et rapport inchangés.');
   process.exit(0);
 }
 const discographies = {};
-for (const ar of new Set(albums.map(([, a]) => slug(a.ar)))) {
+for (const ar of new Set(albums.flatMap(([id]) => artistIdsOf(id)))) {
   if (cfg[ar]?.deezer) discographies[ar] = await liste(`artist/${cfg[ar].deezer}/albums`);
   else console.warn(`! ${ar} : pas d'identifiant Deezer dans sync-frise.config.json`);
 }
@@ -104,19 +109,30 @@ const extraits = { ...deja },
 let i = 0;
 async function traiter([ida, a]) {
   const t = bare(a.t),
-    memes = (discographies[slug(a.ar)] || []).filter(x => {
+    // projet commun : Deezer peut le classer chez l'un ou l'autre
+    noms = artistNamesOf(ida),
+    memes = [
+      ...new Map(
+        artistIdsOf(ida)
+          .flatMap(x => discographies[x] || [])
+          .map(x => [x.id, x])
+      ).values(),
+    ].filter(x => {
       const b = bare(x.title);
       return (
         b === t || key(x.title) === key(a.t) || (t.length >= 5 && b.startsWith(t)) || (b.length >= 5 && t.startsWith(b))
       );
     });
+  // le disque au titre exact d'abord : sans durée pour trancher, « Intro » ne doit pas venir d'un autre volume
+  memes.sort((x, y) => (bare(y.title) === t) - (bare(x.title) === t));
   const pistes = [];
   for (const x of memes.slice(0, 6)) pistes.push(...(await liste(`album/${x.id}/tracks`)));
   for (const id of a.tr) {
     if (/^d/.test(id)) continue; // son venu de Deezer : son identifiant est dans l'id
+    if (DISQUE && deja[id]) continue; // on ne complète que ce qui manque
     if (corriges[id]) {
       const y = await dz('track/' + corriges[id]);
-      if (y.preview && (y.contributors || [y.artist]).some(c => credited(c?.name, a.ar))) {
+      if (y.preview && (y.contributors || [y.artist]).some(c => noms.some(n => credited(c?.name, n)))) {
         extraits[id] = y.id;
         main.push([a, S[id], y]);
         continue;
@@ -131,9 +147,9 @@ async function traiter([ida, a]) {
     if (!x) {
       const q = spoken(s.t).replace(/["«»“”]/g, ' ');
       const vus = [];
-      for (const r of [`artist:"${a.ar}" track:"${q}"`, `${a.ar} ${q}`]) {
+      for (const r of noms.flatMap(n => [`artist:"${n}" track:"${q}"`, `${n} ${q}`])) {
         const res = (await dz('search?limit=25&q=' + encodeURIComponent(r))).data || [];
-        vus.push(...res.filter(y => y.preview && credited(y.artist?.name, a.ar)));
+        vus.push(...res.filter(y => y.preview && noms.some(n => credited(y.artist?.name, n))));
         x = vus.filter(y => strict(s, y)).find(y => bare(y.album?.title) === t) || vus.find(y => strict(s, y));
         if (x) break;
       }
@@ -205,6 +221,12 @@ ${lignes(adaptes)}
 
 ${lignes(main)}
 `;
+if (DISQUE) {
+  const ajoutes = albums[0][1].tr.filter(id => extraits[id] && !deja[id]);
+  console.log(`${ajoutes.length} extrait(s) ajouté(s) : ${ajoutes.map(id => S[id].t).join(', ') || 'aucun'}`);
+  for (const x of sans) console.log(`  – sans extrait : « ${x[3].t} » (${x[4]})`);
+  process.exit(0);
+}
 await writeFile(
   RAPPORT,
   NOUVEAUX

@@ -2,7 +2,7 @@
    Tout vient de la validation des autres : votes reçus (explications, punchlines validées) et explications élues, jamais du volume publié. Rien n'est envoyé ni
    stocké : on recalcule à partir de tables publiques que l'utilisateur ne peut pas falsifier (votes_count tenu par
    déclencheur, vote pour soi refusé, created_at posé par le serveur ; voir supabase-schema.sql). */
-import { AL, O, S } from '../data/index.js';
+import { AL, O, S, artistNamesOf } from '../data/index.js';
 import { propKey } from './proposals.js';
 import { explList, hasBest, isValid, propVotes } from './selectors.js';
 
@@ -24,7 +24,6 @@ const FIRST = 3;
 const MIN_TRACKS = 4;
 
 const blank = () => ({ art: {}, votes: 0, ok: 0, best: 0 });
-const artistOf = s => AL[S[s].al].ar;
 
 let memo = null;
 /** Votes et élections par auteur ('*' = l'utilisateur), et ordre des contributeurs de chaque album. */
@@ -36,10 +35,9 @@ function community(st) {
   const me = st.user?.id;
   const credit = (u, song, v) => {
     if (!by.has(u)) by.set(u, blank());
-    const a = by.get(u),
-      ar = artistOf(song);
+    const a = by.get(u);
     if (!v) return a;
-    a.art[ar] = (a.art[ar] || 0) + v;
+    for (const ar of artistNamesOf(song)) a.art[ar] = (a.art[ar] || 0) + v;
     a.votes += v;
     a.ok++;
     return a;

@@ -522,14 +522,34 @@
           "titre": "Ma Benz",
           "duree": "4:07",
           "duree_ms": 247200,
-          "mbid": "b023c26d-bdf5-491c-85f6-5bf90ef06f92"
+          "mbid": "b023c26d-bdf5-491c-85f6-5bf90ef06f92",
+          "artistes": [
+            {
+              "nom": "Suprême NTM",
+              "mbid": "0135e5ec-4ffd-46e5-9c3c-566b3df46a8d"
+            },
+            {
+              "nom": "Lord Kossity",
+              "mbid": "e7c166f4-5965-4109-9b12-67e4e37d1e72"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "C’est arrivé près d’chez toi",
           "duree": "4:02",
           "duree_ms": 242200,
-          "mbid": "b1057b70-244c-44ee-af63-43dc94a91b70"
+          "mbid": "b1057b70-244c-44ee-af63-43dc94a91b70",
+          "artistes": [
+            {
+              "nom": "Suprême NTM",
+              "mbid": "0135e5ec-4ffd-46e5-9c3c-566b3df46a8d"
+            },
+            {
+              "nom": "Jaeyez",
+              "mbid": "b1588efd-430b-40d2-9cdb-ffda6ff9df5e"
+            }
+          ]
         },
         {
           "n": 9,

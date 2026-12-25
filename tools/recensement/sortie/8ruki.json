@@ -1,0 +1,1111 @@
+{
+  "id": "8ruki",
+  "nom": "8ruki",
+  "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1994-09-26",
+  "fin": null,
+  "genres": [
+    "cloud rap",
+    "hip hop",
+    "trap",
+    "plugg"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Steam",
+      "mbid": "f59b758d-adab-43d6-a06e-187efa3acdd3",
+      "type": "Mixtape",
+      "date": "2019-05-17",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "7bf4d8b4-5c56-4cb0-b77c-b5381d8bbee0",
+        "date": "2019-05-17",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-05-17",
+          "pays": "FR",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f59b758d-adab-43d6-a06e-187efa3acdd3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f59b758d-adab-43d6-a06e-187efa3acdd3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Forza",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "7bde1779-8945-4967-b14d-318238ca73c8"
+        },
+        {
+          "n": 2,
+          "titre": "Max steel",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "966bd8f5-e921-4814-a892-8db4cbd67a43"
+        },
+        {
+          "n": 3,
+          "titre": "Kenan et kel",
+          "duree": "2:02",
+          "duree_ms": 122000,
+          "mbid": "0b82cca3-c653-4971-a12f-f07b46167e0b"
+        },
+        {
+          "n": 4,
+          "titre": "Sous le soleil (interlude)",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "08762c15-6e65-4402-bbe0-19e9e56721b7"
+        },
+        {
+          "n": 5,
+          "titre": "Dans le noir",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "d4d7c0b3-af21-43cd-8943-8534a0b9c1f7"
+        },
+        {
+          "n": 6,
+          "titre": "Roule un shit",
+          "duree": "1:56",
+          "duree_ms": 116000,
+          "mbid": "52c62a57-dee4-44b5-9e01-a843a50349b9"
+        },
+        {
+          "n": 7,
+          "titre": "Phœnix",
+          "duree": "2:01",
+          "duree_ms": 121000,
+          "mbid": "44abe02e-c63c-4b3f-8db9-dd54d08f43bd"
+        }
+      ]
+    },
+    {
+      "titre": "Green Lobby",
+      "mbid": "d58a9e0b-bfd8-40d7-9b48-ee93d417db8d",
+      "type": "Mixtape",
+      "date": "2020-03-04",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "cfa68223-4bc0-4be1-98ba-a5b22181e89c",
+        "date": "2020-03-04",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-03-04",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d58a9e0b-bfd8-40d7-9b48-ee93d417db8d/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d58a9e0b-bfd8-40d7-9b48-ee93d417db8d/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Lameshit",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "06665631-e61b-4887-b8ac-2fe5a5aeec16"
+        },
+        {
+          "n": 2,
+          "titre": "Final Boss",
+          "duree": "1:45",
+          "duree_ms": 105000,
+          "mbid": "aec635f0-c815-4141-9a32-9ccde0ec80b9"
+        },
+        {
+          "n": 3,
+          "titre": "33R",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "bcafc507-f551-4379-a7c8-63d71b239a85",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Kasper 939",
+              "mbid": "fe3f25b4-a091-4f5d-bee7-a216f4582868"
+            },
+            {
+              "nom": "Yuri Online",
+              "mbid": "ad0aea7b-d475-4f2b-a8a4-f2102c91d4d6"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Blueface",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "17647f68-1f2d-484f-bf18-05256eea0576",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "JMK$",
+              "mbid": "0bdf196d-6e3b-4b7e-82e6-9b813198be9b"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Rukidonmaj",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "945afd34-2be7-486c-95d0-6c2f9d28bdf8",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Majdon Co.",
+              "mbid": "52cffd4f-e0c8-44a9-b487-e1eb68e0ccc0"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "STFU",
+          "duree": "1:30",
+          "duree_ms": 90000,
+          "mbid": "4b6d48c4-8654-4666-9b29-9ca7be4d6596"
+        },
+        {
+          "n": 7,
+          "titre": "Juul",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "c2c134e0-85d4-4bc0-aea8-9025483e7fb1"
+        },
+        {
+          "n": 8,
+          "titre": "Fafa",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "mbid": "c428bbf8-424a-40c6-9c70-d9d492fdadc2"
+        },
+        {
+          "n": 9,
+          "titre": "Univ8rs (maman)",
+          "duree": "1:51",
+          "duree_ms": 111000,
+          "mbid": "609ff931-72d9-4a41-82b1-65526f14f38e"
+        },
+        {
+          "n": 10,
+          "titre": "Biff",
+          "duree": "2:16",
+          "duree_ms": 136000,
+          "mbid": "e7daf1e1-75e8-47a4-89e7-b29ae7e07317"
+        }
+      ]
+    },
+    {
+      "titre": "8GANG",
+      "mbid": "0bebaa00-c3aa-4ede-8779-770a6525b87f",
+      "artistes": [
+        {
+          "nom": "JMK$",
+          "mbid": "0bdf196d-6e3b-4b7e-82e6-9b813198be9b"
+        },
+        {
+          "nom": "8ruki",
+          "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+        }
+      ],
+      "type": "Mixtape",
+      "date": "2021-09-15",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "78b37a34-01b8-4533-8dec-63ea5d0b32e5",
+        "date": "2021-09-15",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2021-09-15",
+          "pays": null,
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0bebaa00-c3aa-4ede-8779-770a6525b87f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0bebaa00-c3aa-4ede-8779-770a6525b87f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "7ddac969-db7c-4f53-b880-b74b888c6d4f"
+        },
+        {
+          "n": 2,
+          "titre": "Miami Vice",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "33887c41-cf5b-4c77-8f0f-b92350fb87bd"
+        },
+        {
+          "n": 3,
+          "titre": "Barcelone",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "2161f5e5-11da-4dac-81ed-efc816eb9680"
+        },
+        {
+          "n": 4,
+          "titre": "Alone",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "f0cfd5dc-203c-4a1e-b90e-9d08cbbe1d1f"
+        },
+        {
+          "n": 5,
+          "titre": "Toi Et Moi",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "7e7d33a2-b281-4ff4-b47b-c20550786752"
+        },
+        {
+          "n": 6,
+          "titre": "Secur",
+          "duree": "3:51",
+          "duree_ms": 231000,
+          "mbid": "adf31f30-1e4a-4d33-9e51-e31c5d8ce9af",
+          "artistes": [
+            {
+              "nom": "JMK$",
+              "mbid": "0bdf196d-6e3b-4b7e-82e6-9b813198be9b"
+            },
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Decimo",
+              "mbid": "45db7ba1-9ad7-4190-811f-b8ec464a96e4"
+            },
+            {
+              "nom": "Steban",
+              "mbid": "09e987d7-f768-4fa8-af1f-1c8fe5398db0"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Sykov",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "bf6b73ff-51b0-4cd1-90fc-70b19ed14262",
+          "artistes": [
+            {
+              "nom": "JMK$",
+              "mbid": "0bdf196d-6e3b-4b7e-82e6-9b813198be9b"
+            },
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Afro S",
+              "mbid": "b9e779c7-05a1-4dcb-ae7c-7b5b5b13e0b4"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "8 Symphony",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "53d2dbce-9319-44f4-a5df-9bf88f3d7efc"
+        },
+        {
+          "n": 9,
+          "titre": "Encore",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "2b7d3561-fb0f-4516-9e5c-60b5f8556407"
+        },
+        {
+          "n": 10,
+          "titre": "Takeoff",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "mbid": "733c15ad-edcc-47c7-a7d1-40d4329c9b87",
+          "artistes": [
+            {
+              "nom": "JMK$",
+              "mbid": "0bdf196d-6e3b-4b7e-82e6-9b813198be9b"
+            },
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Rowjay",
+              "mbid": "c1c1b0d3-19db-46ed-8b08-24ade91d0057"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Thriller",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "4a3da889-2edf-4a1e-8d89-538b34cce798"
+        },
+        {
+          "n": 12,
+          "titre": "Party Freestyle",
+          "duree": "1:34",
+          "duree_ms": 94000,
+          "mbid": "fbdb2df5-c785-4dda-9336-a4877bab6136"
+        },
+        {
+          "n": 13,
+          "titre": "Three Bags",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "71c9d994-f208-4d27-a3bb-c9a4c4e7acd4",
+          "artistes": [
+            {
+              "nom": "JMK$",
+              "mbid": "0bdf196d-6e3b-4b7e-82e6-9b813198be9b"
+            },
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Zaky",
+              "mbid": "c6c36032-cf02-46cc-9d16-dd6db050095a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "INT8TION",
+      "mbid": "69df2164-18f0-4d56-94ed-a4c9399eefd5",
+      "artistes": [
+        {
+          "nom": "8ruki",
+          "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+        },
+        {
+          "nom": "Binks Beatz",
+          "mbid": "b22f64d9-563b-4584-988c-beb43ec44be5"
+        }
+      ],
+      "type": "Album",
+      "date": "2023-02-17",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "73b26da3-365d-4607-889e-7f93736c94ea",
+        "date": "2023-02-17",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-02-17",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/69df2164-18f0-4d56-94ed-a4c9399eefd5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/69df2164-18f0-4d56-94ed-a4c9399eefd5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "WAGYU",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "20962dc4-3c0b-4af7-819f-bbc6fb603528"
+        },
+        {
+          "n": 2,
+          "titre": "LOBSTER",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "e3cccea7-e127-49c3-ad8b-074cc9d0c915"
+        },
+        {
+          "n": 3,
+          "titre": "MANY MANE",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "mbid": "b8cf7792-54e7-448a-92ce-abe8d6d87f6e"
+        },
+        {
+          "n": 4,
+          "titre": "MAKE IT RAIN",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "1cdcff34-6149-4619-9e1f-3785e8b3aa2c",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Binks Beatz",
+              "mbid": "b22f64d9-563b-4584-988c-beb43ec44be5"
+            },
+            {
+              "nom": "thaHomey",
+              "mbid": "4667a1be-3597-46f7-a2f5-69cdf3283450"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "STAY UP",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "8f282a4a-cd25-4470-88d8-2f42e79deeea"
+        },
+        {
+          "n": 6,
+          "titre": "PLUS D’ESPOIR",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "3a6ca59e-b2e0-4bf6-9de5-de312d9d58c1"
+        },
+        {
+          "n": 7,
+          "titre": "LUNE",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "34fe48bc-5d39-4f03-af4b-c655025de438",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Binks Beatz",
+              "mbid": "b22f64d9-563b-4584-988c-beb43ec44be5"
+            },
+            {
+              "nom": "So La Lune",
+              "mbid": "142b484a-599e-4009-a17d-f6107ab9b860"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "ÉLÉMENT",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "33025ecb-6f11-4f60-8e3d-726f7a71dd82"
+        },
+        {
+          "n": 9,
+          "titre": "LET IT GO",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "66dbb5c3-aade-4eda-9e59-69b4dc248c0f",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Binks Beatz",
+              "mbid": "b22f64d9-563b-4584-988c-beb43ec44be5"
+            },
+            {
+              "nom": "Jäde",
+              "mbid": "5530bf61-ca57-4fe8-bc61-b62173f158b2"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "HELL NAH",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "802d2b2d-90db-4fb7-a843-4cc9db7e122e",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Binks Beatz",
+              "mbid": "b22f64d9-563b-4584-988c-beb43ec44be5"
+            },
+            {
+              "nom": "Zaky",
+              "mbid": "c6c36032-cf02-46cc-9d16-dd6db050095a"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "PADERYL",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "86da236b-607f-4cda-a6f8-436bdbf83cf9"
+        },
+        {
+          "n": 12,
+          "titre": "MUC",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "f36696c0-5ca1-4525-b89c-d6cb20cf50a8"
+        },
+        {
+          "n": 13,
+          "titre": "LEVER TÔT",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "a89edb62-f397-4012-aa06-a7f7cd51b095",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Binks Beatz",
+              "mbid": "b22f64d9-563b-4584-988c-beb43ec44be5"
+            },
+            {
+              "nom": "Bu$hi",
+              "mbid": "100616d1-c61c-4de8-8e99-9ea2e19578db"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "PINK LEMONADE",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "c9e6d063-2fee-4792-a322-6a0933931f72"
+        },
+        {
+          "n": 15,
+          "titre": "POTS CASSÉS",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "1906cbde-2614-4ba6-a6a4-787897d09c87"
+        },
+        {
+          "n": 16,
+          "titre": "D ROSE",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "99a4d9a8-7ad1-468c-a254-07f4cc3b358b"
+        }
+      ]
+    },
+    {
+      "titre": "POURquoi!!",
+      "mbid": "8a10cbd4-cb79-4dad-8bac-3aa128a5a706",
+      "type": "Mixtape",
+      "date": "2024-01-19",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "f1fa744d-b4e8-490a-9e38-f2bb75deabd5",
+        "date": "2024-01-19",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-01-19",
+          "pays": "XW",
+          "titres": 22
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8a10cbd4-cb79-4dad-8bac-3aa128a5a706/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8a10cbd4-cb79-4dad-8bac-3aa128a5a706/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "OUh!! (SPICE BOMB)",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "ceb8be95-932a-426d-a108-d4e4e8f66e5f"
+        },
+        {
+          "n": 2,
+          "titre": "OK LET’s go!!",
+          "duree": "3:11",
+          "duree_ms": 191093,
+          "mbid": "c513cdc9-55ea-40c5-8946-52c00b866cd9"
+        },
+        {
+          "n": 3,
+          "titre": "ANDREW TATE!!",
+          "duree": "2:49",
+          "duree_ms": 168747,
+          "mbid": "c250d0b8-a4b2-4cad-b0ee-87eb1fd2d784",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "thaHomey",
+              "mbid": "4667a1be-3597-46f7-a2f5-69cdf3283450"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "SBNF8!!",
+          "duree": "1:47",
+          "duree_ms": 106747,
+          "mbid": "87e737ee-423d-4c18-a868-8a9ff4d7dc7a",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Baby Neelou",
+              "mbid": "36487973-ea9a-42c2-9b60-d1c2348696f4"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "DANS LA Ville!!",
+          "duree": "2:17",
+          "duree_ms": 137253,
+          "mbid": "14784a54-4de9-49ef-8b52-d92724d2d5ed"
+        },
+        {
+          "n": 6,
+          "titre": "NETWorker anthem!!",
+          "duree": "3:04",
+          "duree_ms": 183507,
+          "mbid": "b58f4b86-4419-4700-b462-02f8ab7c58cb",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Len",
+              "mbid": "568b6a16-352c-4341-901a-1ddf4572237d"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "EDUquer!!",
+          "duree": "2:31",
+          "duree_ms": 150747,
+          "mbid": "f2f71d39-833a-4d29-8105-9d105db5cf53",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Slimka",
+              "mbid": "6143579e-84ab-48dd-b793-969adc283bb1"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "À PROPos d’ça!!",
+          "duree": "1:56",
+          "duree_ms": 116093,
+          "mbid": "9eb01e67-27c8-479f-8b90-b81a2a6e97c9"
+        },
+        {
+          "n": 9,
+          "titre": "888233!!",
+          "duree": "2:01",
+          "duree_ms": 120840,
+          "mbid": "f8097b4a-00c1-47da-8c79-3b9b20acec1d",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "23+10!!",
+          "duree": "2:50",
+          "duree_ms": 169800,
+          "mbid": "ccc2d241-38ea-48da-84b3-7172db343479",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "VAris//PIENna",
+          "duree": "3:41",
+          "duree_ms": 221120,
+          "mbid": "1d1da1b7-5033-4162-96c7-6d536bea5549",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Gola Gianni",
+              "mbid": "901dea84-b746-4686-8264-40129844c102"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "MYTH S8Z3R",
+          "duree": "1:54",
+          "duree_ms": 113547,
+          "mbid": "d5a4db17-cd26-4a17-add0-7e405ffdb106",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Myth Syzer",
+              "mbid": "68ba9420-3a13-499b-83ad-0e01da1f0640"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "DMT!! (Speed Up)",
+          "duree": "2:11",
+          "duree_ms": 130907,
+          "mbid": "95209dee-8363-48f7-8afb-8d2e152fed4e"
+        },
+        {
+          "n": 14,
+          "titre": "CA$h!!",
+          "duree": "3:30",
+          "duree_ms": 209600,
+          "mbid": "f2e56e3e-1d6f-4507-be72-4c68fb8d29f2"
+        },
+        {
+          "n": 15,
+          "titre": "GIVENCHY MARgiela!!",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "d9c2fa15-b585-4af1-866e-c90dc063fb37"
+        },
+        {
+          "n": 16,
+          "titre": "CHOMage!!",
+          "duree": "2:07",
+          "duree_ms": 126893,
+          "mbid": "3b460d92-988a-48c1-9d32-d13acb5dce3a"
+        },
+        {
+          "n": 17,
+          "titre": "NO C.A.B",
+          "duree": "1:56",
+          "duree_ms": 116394,
+          "mbid": "011cbb4b-0bdc-47e6-a403-0d9301495b24"
+        },
+        {
+          "n": 18,
+          "titre": "CRUella!!",
+          "duree": "2:04",
+          "duree_ms": 123867,
+          "mbid": "40aef2af-8b8a-4c48-b1b1-7e2b86b38e18"
+        },
+        {
+          "n": 19,
+          "titre": "OH LAla!!",
+          "duree": "2:30",
+          "duree_ms": 150160,
+          "mbid": "74849f81-52dd-4682-a53c-6e191ba52fe4",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Mister V",
+              "mbid": "2e4ecfad-9834-46dd-8897-85314b0c79af"
+            }
+          ]
+        },
+        {
+          "n": 20,
+          "titre": "CANDY CRush!!",
+          "duree": "2:25",
+          "duree_ms": 144920,
+          "mbid": "12761014-3a27-47bd-bd89-65c674ad95f4",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "ALO",
+              "mbid": "1e64a4c1-2113-4b52-99a5-c13c0386a95a"
+            }
+          ]
+        },
+        {
+          "n": 21,
+          "titre": "ELON MUSK!! (J’suis dans l’anonymat)",
+          "duree": "2:26",
+          "duree_ms": 145893,
+          "mbid": "72561572-d2f0-4d0e-a357-a07b7355f604"
+        },
+        {
+          "n": 22,
+          "titre": "JPG &GALLiano!!",
+          "duree": "3:14",
+          "duree_ms": 194467,
+          "mbid": "2d57d871-f03a-4f42-89b1-cc317fbd09c9"
+        }
+      ]
+    },
+    {
+      "titre": "Lobby",
+      "mbid": "95126965-b5f1-483c-b3f9-2634fac1a4b8",
+      "type": "Album",
+      "date": "2026-03-06",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "2cb8ceec-3e2e-4e7e-b54d-44b4d272f8c2",
+        "date": "2026-03-06",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-03-06",
+          "pays": "XW",
+          "titres": 21
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/95126965-b5f1-483c-b3f9-2634fac1a4b8/front-250",
+        "url_500": "https://coverartarchive.org/release-group/95126965-b5f1-483c-b3f9-2634fac1a4b8/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "emmené",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "c7664913-7960-4bcf-92a6-024b42182a0a"
+        },
+        {
+          "n": 2,
+          "titre": "edhec flow",
+          "duree": "2:20",
+          "duree_ms": 139868,
+          "mbid": "383ad3c0-18f1-4bf9-9322-9007a20be89f"
+        },
+        {
+          "n": 3,
+          "titre": "caractère",
+          "duree": "2:38",
+          "duree_ms": 157808,
+          "mbid": "ca8a899d-2949-4b4c-8366-6135d34ca212"
+        },
+        {
+          "n": 4,
+          "titre": "normal",
+          "duree": "1:34",
+          "duree_ms": 94390,
+          "mbid": "d3cf2fc0-fc76-4d4b-8d0e-580d946fb5bc"
+        },
+        {
+          "n": 5,
+          "titre": "j’dormais",
+          "duree": "1:55",
+          "duree_ms": 114627,
+          "mbid": "353fc888-07bc-4854-a9f6-e44d4525b93d"
+        },
+        {
+          "n": 6,
+          "titre": "sang d’encre",
+          "duree": "1:34",
+          "duree_ms": 94000,
+          "mbid": "0171d72f-4853-4f97-a092-2ae4c4ffa1e9"
+        },
+        {
+          "n": 7,
+          "titre": "soustrait",
+          "duree": "1:31",
+          "duree_ms": 90811,
+          "mbid": "a3663821-3660-4c66-988a-0d8d184ad00e"
+        },
+        {
+          "n": 8,
+          "titre": "pressure 2",
+          "duree": "1:55",
+          "duree_ms": 114636,
+          "mbid": "71641a23-4e4c-46f5-8f69-7143b3e09d4c"
+        },
+        {
+          "n": 9,
+          "titre": "j’ai fais",
+          "duree": "2:12",
+          "duree_ms": 131765,
+          "mbid": "a32c46f4-540b-4d81-83cf-7ca22429e38a"
+        },
+        {
+          "n": 10,
+          "titre": "i got u slatty",
+          "duree": "2:26",
+          "duree_ms": 145655,
+          "mbid": "6e60b016-6aff-40ee-8900-4fc80971077b",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "63OG",
+              "mbid": "c585b926-bdda-4515-b4c4-8c0d436f72bd"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "top 3 freestyle",
+          "duree": "1:33",
+          "duree_ms": 92530,
+          "mbid": "7f6423ea-923b-4721-8063-9c2ad4df12eb"
+        },
+        {
+          "n": 12,
+          "titre": "awesome",
+          "duree": "2:02",
+          "duree_ms": 121714,
+          "mbid": "80b25917-1795-48f5-b813-d17c1fa57efd"
+        },
+        {
+          "n": 13,
+          "titre": "ferme la",
+          "duree": "1:59",
+          "duree_ms": 119084,
+          "mbid": "2daf49b0-0f4d-4c48-8128-58810cbaf218"
+        },
+        {
+          "n": 14,
+          "titre": "emic flow",
+          "duree": "1:52",
+          "duree_ms": 112208,
+          "mbid": "967e371f-6a9a-4cd2-9cd6-4c1ec745f0d2"
+        },
+        {
+          "n": 15,
+          "titre": "pas la même",
+          "duree": "1:40",
+          "duree_ms": 100392,
+          "mbid": "a5c8347c-9aa0-4703-b29b-6ca80b7eb4b7"
+        },
+        {
+          "n": 16,
+          "titre": "twerk",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "1f74e5b7-4ed7-4421-ae90-f5095f037e29"
+        },
+        {
+          "n": 17,
+          "titre": "rain",
+          "duree": "2:15",
+          "duree_ms": 134795,
+          "mbid": "733a3b14-2eb5-461c-a703-da5ee4ac535b"
+        },
+        {
+          "n": 18,
+          "titre": "vetements",
+          "duree": "2:17",
+          "duree_ms": 137143,
+          "mbid": "67066343-31f6-4a84-9b11-c672d9ebdd01"
+        },
+        {
+          "n": 19,
+          "titre": "flingue en or",
+          "duree": "2:03",
+          "duree_ms": 123429,
+          "mbid": "09f1b858-7291-4dff-b1eb-da6aaeebe8e1"
+        },
+        {
+          "n": 20,
+          "titre": "#trendy",
+          "duree": "2:13",
+          "duree_ms": 132923,
+          "mbid": "e9d309b7-27ad-42c4-9792-2a1ea1a784b7",
+          "artistes": [
+            {
+              "nom": "8ruki",
+              "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9"
+            },
+            {
+              "nom": "Serane",
+              "mbid": "807cc179-4f36-4f05-b285-21689debed47"
+            }
+          ]
+        },
+        {
+          "n": 21,
+          "titre": "lack",
+          "duree": "2:14",
+          "duree_ms": 133989,
+          "mbid": "83756a90-11c5-4a62-96af-e969c74131bc"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 9,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:52:27.461Z"
+}

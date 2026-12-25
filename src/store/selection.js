@@ -24,16 +24,38 @@ export const albumsOf = f => {
   return out;
 };
 
+/** Les rangées d’albums ne montrent pas les singles (leurs titres restent dans « Sons à noter »). */
+export const sansSingles = ids => ids.filter(i => AL[i].kd !== 'Single');
+
 const secs = d => d.split(':').reduce((t, x) => t * 60 + +x, 0);
 /** Le titre à proposer pour un album : une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
-const pickSong = al => {
-  const l = [...AL[al].tr].sort();
+const pickSong = (al, skip = () => false) => {
+  const l = [...AL[al].tr].sort().filter(t => !skip(t));
   const real = t =>
     secs(S[t].d) >= 120 && secs(S[t].d) <= 360 && !/\b(intro|outro|interlude|skit|instrumental)\b/i.test(S[t].t);
   return l.find(real) || l[0];
 };
-/** Sons à noter : d'abord ceux qui ont des punchlines (`known`), puis un titre par album (`ids`, déjà alternés). */
-export const soundsOf = (ids, known) => {
-  const inside = new Set(ids);
-  return [...new Set([...known.filter(s => inside.has(S[s].al)), ...ids.map(pickSong).filter(Boolean)])];
+
+/** Les albums qu'on voit en arrivant sur « Albums à la une » : le début de la rangée (la moitié si elle est courte). */
+export const frontOf = ids => {
+  const row = sansSingles(ids);
+  return new Set(row.slice(0, Math.min(12, Math.ceil(row.length / 2))));
 };
+
+/**
+ * Sons à noter : ceux qui ont des punchlines (`known`) puis un titre par album (`ids`, déjà alternés), sans ceux que
+ * `hidden` écarte (déjà notés). Les albums déjà visibles en tête de « à la une » passent après les autres, pour ne pas
+ * montrer deux fois la même pochette. Un album dont le titre proposé est écarté revient en bout de liste avec un autre.
+ */
+export const soundsOf = (ids, known, hidden = () => false) => {
+  const inside = new Set(ids),
+    front = frontOf(ids),
+    picks = ids.map(al => pickSong(al)).filter(Boolean),
+    pool = [...new Set([...known.filter(s => inside.has(S[s].al)), ...picks])],
+    seen = s => front.has(S[s].al),
+    spare = picks.filter(hidden).map(s => pickSong(S[s].al, hidden));
+  return [...new Set([...pool.filter(s => !seen(s)), ...pool.filter(seen), ...spare])].filter(s => s && !hidden(s));
+};
+
+/** Les sons notés du raccourci, rangés comme les albums (un ordre qui ne bouge pas quand on change une note). */
+export const ratedOf = (ids, r) => ids.flatMap(al => AL[al].tr.filter(s => r['s:' + s]));

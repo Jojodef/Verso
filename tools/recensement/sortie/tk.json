@@ -65,7 +65,17 @@
           "titre": "Du rêve",
           "duree": "3:18",
           "duree_ms": 198426,
-          "mbid": "66a55fb5-ea35-407f-9d0f-329943229fdf"
+          "mbid": "66a55fb5-ea35-407f-9d0f-329943229fdf",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Zaho",
+              "mbid": "463814cb-001d-4950-98d2-8822ff765906"
+            }
+          ]
         },
         {
           "n": 4,
@@ -86,7 +96,17 @@
           "titre": "Crush",
           "duree": "3:01",
           "duree_ms": 181426,
-          "mbid": "c07fe813-f00c-4fd0-8459-28630030942a"
+          "mbid": "c07fe813-f00c-4fd0-8459-28630030942a",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 7,
@@ -100,7 +120,17 @@
           "titre": "À qui la faute ?",
           "duree": "3:22",
           "duree_ms": 201760,
-          "mbid": "bddc274f-f8ab-449d-9e21-65ef0d557ec3"
+          "mbid": "bddc274f-f8ab-449d-9e21-65ef0d557ec3",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Lynda",
+              "mbid": "59963ad8-c10f-4503-9a0d-a303d43f7067"
+            }
+          ]
         },
         {
           "n": 9,
@@ -114,7 +144,17 @@
           "titre": "Le Crime",
           "duree": "3:45",
           "duree_ms": 225386,
-          "mbid": "9ac3d582-5d28-4513-9682-a843e8af93b2"
+          "mbid": "9ac3d582-5d28-4513-9682-a843e8af93b2",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Heuss L’enfoiré",
+              "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b"
+            }
+          ]
         },
         {
           "n": 11,
@@ -128,7 +168,17 @@
           "titre": "OK d’accord",
           "duree": "3:11",
           "duree_ms": 191120,
-          "mbid": "d6028163-012d-466a-9262-d79016a08f6b"
+          "mbid": "d6028163-012d-466a-9262-d79016a08f6b",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Gambi",
+              "mbid": "036a58a1-62f5-4d00-89fd-84767bdfa6ce"
+            }
+          ]
         },
         {
           "n": 13,
@@ -149,7 +199,17 @@
           "titre": "Reste avec moi",
           "duree": "3:13",
           "duree_ms": 192986,
-          "mbid": "ca5a52dd-7fc2-45e2-9810-45973ee8c206"
+          "mbid": "ca5a52dd-7fc2-45e2-9810-45973ee8c206",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Imen Es",
+              "mbid": "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0"
+            }
+          ]
         },
         {
           "n": 16,
@@ -210,14 +270,34 @@
           "titre": "Tu Réponds Pas",
           "duree": null,
           "duree_ms": null,
-          "mbid": "bd48307b-ea17-4031-9a1a-1737262cc9d6"
+          "mbid": "bd48307b-ea17-4031-9a1a-1737262cc9d6",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "L’Allemand",
+              "mbid": "228768d6-db68-4b0a-9c05-a2d83b859911"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Je gère",
           "duree": null,
           "duree_ms": null,
-          "mbid": "f20707a7-3822-48e9-88b4-c29cefb54640"
+          "mbid": "f20707a7-3822-48e9-88b4-c29cefb54640",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "RS4 Bad",
+              "mbid": "ec084a2f-d6c4-46c7-8c9a-919437f53cc2"
+            }
+          ]
         },
         {
           "n": 5,
@@ -311,7 +391,21 @@
           "titre": "Bisou Omri",
           "duree": "3:36",
           "duree_ms": 215512,
-          "mbid": "01040c45-281a-4d8d-9f9f-2f2acb61b580"
+          "mbid": "01040c45-281a-4d8d-9f9f-2f2acb61b580",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Aymane Serhani",
+              "mbid": "564567ef-04f8-432a-9016-f31c9c082946"
+            },
+            {
+              "nom": "Zaho",
+              "mbid": "463814cb-001d-4950-98d2-8822ff765906"
+            }
+          ]
         },
         {
           "n": 4,
@@ -339,7 +433,17 @@
           "titre": "BB BB BB",
           "duree": null,
           "duree_ms": null,
-          "mbid": "b6d2edaa-5980-47b7-91dd-d67ab69324b9"
+          "mbid": "b6d2edaa-5980-47b7-91dd-d67ab69324b9",
+          "artistes": [
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Lujipeka",
+              "mbid": "9389423b-8325-49d0-a273-952a561bf5ec"
+            }
+          ]
         },
         {
           "n": 8,

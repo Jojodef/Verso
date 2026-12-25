@@ -77,6 +77,11 @@ export const SNEP_ALBUMS = {
     constat: '2025-04-10',
     src: 'https://snepmusique.com/les-certifications/?interprete=BOOBA&titre=LUNATIC',
   }, // Booba, Lunatic
+  raafdf79f: {
+    certification: 'triple-platine',
+    constat: '2023-12-14',
+    src: 'https://snepmusique.com/les-certifications/?interprete=BOOBA&titre=FUTUR%202.0',
+  }, // Booba, Futur
   r00e2061c: {
     certification: 'triple-platine',
     constat: '2022-03-10',
@@ -117,6 +122,11 @@ export const SNEP_ALBUMS = {
     constat: '2022-11-17',
     src: 'https://snepmusique.com/les-certifications/?interprete=DINOS&titre=TACITURNE',
   }, // Dinos, Taciturne
+  rbbbe872a: {
+    certification: 'double-platine',
+    constat: '2024-06-13',
+    src: 'https://snepmusique.com/les-certifications/?interprete=DINOS&titre=STAMINA%2C%20MEMENTO',
+  }, // Dinos, Stamina,
   rd3bccafb: {
     certification: 'platine',
     constat: '2024-02-29',
@@ -237,6 +247,11 @@ export const SNEP_ALBUMS = {
     constat: '2025-12-11',
     src: 'https://snepmusique.com/les-certifications/?interprete=HAMZA&titre=MANIA',
   }, // Hamza, MANIA
+  rdeec6738: {
+    certification: 'diamant',
+    constat: '2026-06-11',
+    src: 'https://snepmusique.com/les-certifications/?interprete=jul',
+  }, // Jul, Dans ma paranoïa
   r38cae64d: {
     certification: 'diamant',
     constat: '2017-06-06',
@@ -247,6 +262,11 @@ export const SNEP_ALBUMS = {
     constat: '2022-07-07',
     src: 'https://snepmusique.com/les-certifications/?interprete=jul',
   }, // Jul, L’ovni
+  re9fdf75b: {
+    certification: 'triple-platine',
+    constat: '2026-11-27',
+    src: 'https://snepmusique.com/les-certifications/?interprete=JUL&titre=LA%20ROUTE%20EST%20LONGUE',
+  }, // Jul, La route est longue
   r0aff7021: {
     certification: 'double-platine',
     constat: '2024-01-11',
@@ -387,6 +407,16 @@ export const SNEP_ALBUMS = {
     constat: '2019-12-20',
     src: 'https://snepmusique.com/les-certifications/?interprete=nekfeu',
   }, // Nekfeu, Cyborg
+  r6f0b2fb5: {
+    certification: 'double-diamant',
+    constat: '2023-12-14',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NEKFEU&titre=LES%20%C3%89TOILES%20VAGABONDES%20EXPANSION',
+  }, // Nekfeu, Les Étoiles vagabondes
+  rbdae1fc3: {
+    certification: 'triple-platine',
+    constat: '2024-11-28',
+    src: 'https://snepmusique.com/les-certifications/?interprete=NINHO&titre=MILS',
+  }, // Ninho, M.I.L.S.
   re019a21d: {
     certification: 'diamant',
     constat: '2022-03-17',
@@ -627,6 +657,11 @@ export const SNEP_ALBUMS = {
     constat: '2026-05-21',
     src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=CARR%C3%89',
   }, // WeRenoi, Carré
+  r2ce43dc0: {
+    certification: 'diamant',
+    constat: '2026-01-01',
+    src: 'https://snepmusique.com/les-certifications/?interprete=WERENOI&titre=PYRAMIDE%202',
+  }, // WeRenoi, Pyramide
   r5551d56d: {
     certification: 'triple-platine',
     constat: '2026-03-19',

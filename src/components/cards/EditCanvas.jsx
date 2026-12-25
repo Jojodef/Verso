@@ -1,6 +1,6 @@
 /* Edit 2.5D d'une punchline : carte fixe (dernier plan, phrase entière) et aperçu animé. Dessin : lib/edit25d.js. */
 import { useEffect, useMemo, useRef } from 'react';
-import { AL, O, S } from '../../data/index.js';
+import { AL, O, S, artistLine } from '../../data/index.js';
 import { drawEdit, drawPoster, editFonts, posterTime } from '../../lib/edit25d.js';
 import { storyboard } from '../../lib/storyboard.js';
 import { useApp } from '../../store/AppContext.jsx';
@@ -14,7 +14,7 @@ export function useEdit(k) {
     line = lineOf(st, k),
     why = explList(st, k)[0]?.text || '',
     title = p ? p.title : S[O[k]].t,
-    artist = p ? p.artist : AL[S[O[k]].al].ar,
+    artist = p ? p.artist : artistLine(O[k]),
     year = AL[S[p ? p.s : O[k]]?.al]?.y,
     theme = p?.tag || '';
   return useMemo(

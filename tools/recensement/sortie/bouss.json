@@ -1,0 +1,732 @@
+{
+  "id": "bouss",
+  "nom": "Bouss",
+  "mbid": "a66ba948-aea7-47a2-94f6-5865c39d5047",
+  "type": null,
+  "pays": null,
+  "zone": null,
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Depuis le temps",
+      "mbid": "b9b033a3-6af0-4edc-b6c1-55e8d2383bd5",
+      "type": "Album",
+      "date": "2024-07-24",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "5ad45280-62c9-4e2f-855c-222d71f7fde4",
+        "date": "2024-07-24",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-07-24",
+          "pays": "XW",
+          "titres": 34
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b9b033a3-6af0-4edc-b6c1-55e8d2383bd5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b9b033a3-6af0-4edc-b6c1-55e8d2383bd5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "J’suis en indé",
+          "duree": "2:29",
+          "duree_ms": 149126,
+          "mbid": "b744e775-757b-465a-b690-7c4e8a50e512"
+        },
+        {
+          "n": 2,
+          "titre": "Ma mère",
+          "duree": "3:21",
+          "duree_ms": 201360,
+          "mbid": "b4f2a124-e8af-4005-b9f5-f2286e529933"
+        },
+        {
+          "n": 3,
+          "titre": "Je perds mon temps",
+          "duree": "1:47",
+          "duree_ms": 106983,
+          "mbid": "84db46f5-02dc-4b6f-9e85-60307ef280bb"
+        },
+        {
+          "n": 4,
+          "titre": "Dégoûté",
+          "duree": "2:40",
+          "duree_ms": 159940,
+          "mbid": "b45140c7-85fb-4059-a64f-9909e6fa6835"
+        },
+        {
+          "n": 5,
+          "titre": "Parler à moi",
+          "duree": "2:02",
+          "duree_ms": 122489,
+          "mbid": "5a8ec6a8-4749-4703-8191-dba977cacebf"
+        },
+        {
+          "n": 6,
+          "titre": "À l’eau",
+          "duree": "2:07",
+          "duree_ms": 127262,
+          "mbid": "c38e2daa-c539-415e-bf04-d633c61ca5cd"
+        },
+        {
+          "n": 7,
+          "titre": "Après minuit",
+          "duree": "3:09",
+          "duree_ms": 188689,
+          "mbid": "0095ca4f-9d96-4d6e-ac40-db98e0ee4726"
+        },
+        {
+          "n": 8,
+          "titre": "One one",
+          "duree": "2:26",
+          "duree_ms": 145741,
+          "mbid": "cb178b0b-d58c-4e25-82a1-3bb52f72a52a"
+        },
+        {
+          "n": 9,
+          "titre": "Baveux",
+          "duree": "1:41",
+          "duree_ms": 101371,
+          "mbid": "b34012ca-fd57-4899-bbe2-0f31ecec9027"
+        },
+        {
+          "n": 10,
+          "titre": "Coloré",
+          "duree": "2:27",
+          "duree_ms": 146786,
+          "mbid": "8c7460b3-c268-4934-9213-ee02a49b8755"
+        },
+        {
+          "n": 11,
+          "titre": "Ma bécane",
+          "duree": "2:58",
+          "duree_ms": 178475,
+          "mbid": "e62e6fbf-8966-495a-b96f-f3b566c56bc4"
+        },
+        {
+          "n": 12,
+          "titre": "Ca parle mal",
+          "duree": "2:56",
+          "duree_ms": 176248,
+          "mbid": "c8ee42a5-5257-4ba6-a800-0c74bcfa3feb"
+        },
+        {
+          "n": 13,
+          "titre": "Vif",
+          "duree": "2:34",
+          "duree_ms": 153844,
+          "mbid": "0f53ce1c-b7d5-4af9-a236-2ce1b07e1e27"
+        },
+        {
+          "n": 14,
+          "titre": "Les mains sales",
+          "duree": "2:59",
+          "duree_ms": 178984,
+          "mbid": "c40ba5a2-1276-4178-b6ac-14b5b7e994b1"
+        },
+        {
+          "n": 15,
+          "titre": "J’ai le cœur qui s’emballe",
+          "duree": "2:51",
+          "duree_ms": 170721,
+          "mbid": "8b62bd1d-4eaf-4081-9bf3-a1a12869ca69"
+        },
+        {
+          "n": 16,
+          "titre": "Tout je perds",
+          "duree": "2:25",
+          "duree_ms": 144558,
+          "mbid": "458899a4-35c0-4484-9a31-d5e0515b775a"
+        },
+        {
+          "n": 17,
+          "titre": "Si tu m’entends",
+          "duree": "3:08",
+          "duree_ms": 187514,
+          "mbid": "6b0f4280-0358-4e37-b290-3d065bf2997d"
+        },
+        {
+          "n": 18,
+          "titre": "Le game",
+          "duree": "3:17",
+          "duree_ms": 196500,
+          "mbid": "a78bee00-4d56-4cfd-b5b7-310d42ccd80a"
+        },
+        {
+          "n": 19,
+          "titre": "Mirage",
+          "duree": "2:50",
+          "duree_ms": 170048,
+          "mbid": "6dfc0353-61cb-4ff1-bcd7-adca5f788f97"
+        },
+        {
+          "n": 20,
+          "titre": "Les heures",
+          "duree": "2:25",
+          "duree_ms": 144950,
+          "mbid": "b8d213c4-6c65-4e7d-ac4d-fd28d81c8fd6"
+        },
+        {
+          "n": 21,
+          "titre": "Cœur cassé",
+          "duree": "2:54",
+          "duree_ms": 174117,
+          "mbid": "80b199a8-a22c-4d75-a568-ae326d0432b2"
+        },
+        {
+          "n": 22,
+          "titre": "Rafa Leao",
+          "duree": "2:52",
+          "duree_ms": 171826,
+          "mbid": "71c063dc-7822-4582-874d-28cf201fb09e"
+        },
+        {
+          "n": 23,
+          "titre": "Qui en veut",
+          "duree": "3:14",
+          "duree_ms": 193561,
+          "mbid": "e1aa67d5-4b33-4d76-bd61-8dcfad9fd071"
+        },
+        {
+          "n": 24,
+          "titre": "Pas le choix",
+          "duree": "2:48",
+          "duree_ms": 167741,
+          "mbid": "a1a2470f-9424-4386-8ab2-84335bb5da19"
+        },
+        {
+          "n": 25,
+          "titre": "J’partirais loin",
+          "duree": "2:29",
+          "duree_ms": 148732,
+          "mbid": "43cdacf5-62c8-44d0-9add-3a3c2e6f36de"
+        },
+        {
+          "n": 26,
+          "titre": "Te quiero",
+          "duree": "2:34",
+          "duree_ms": 153540,
+          "mbid": "545f3211-349b-46d5-a31a-82bc1bb66905"
+        },
+        {
+          "n": 27,
+          "titre": "Relation libre",
+          "duree": "2:06",
+          "duree_ms": 126315,
+          "mbid": "63d03229-ec7b-4866-a73f-343b7565a7f7"
+        },
+        {
+          "n": 28,
+          "titre": "Depuis le temps",
+          "duree": "2:43",
+          "duree_ms": 162666,
+          "mbid": "b9029b0c-28cb-4b92-afa5-354000f8b049"
+        },
+        {
+          "n": 29,
+          "titre": "Parler tout bas",
+          "duree": "3:22",
+          "duree_ms": 201750,
+          "mbid": "a2cbc2ce-87b3-4221-bce7-ca625ff52853"
+        },
+        {
+          "n": 30,
+          "titre": "Everest",
+          "duree": "2:40",
+          "duree_ms": 160055,
+          "mbid": "a5b9271a-73ef-4475-a2a1-1376663e163c"
+        },
+        {
+          "n": 31,
+          "titre": "One by one",
+          "duree": "2:58",
+          "duree_ms": 177509,
+          "mbid": "de3b4ee2-1049-4542-a050-92073a8ff4a1"
+        },
+        {
+          "n": 32,
+          "titre": "Tu paieras",
+          "duree": "3:01",
+          "duree_ms": 180766,
+          "mbid": "5ca99d19-b5de-4c55-9be0-4e7e9a76f9c2"
+        },
+        {
+          "n": 33,
+          "titre": "Réussir",
+          "duree": "2:51",
+          "duree_ms": 170874,
+          "mbid": "bda69056-029e-4277-aa47-c521dd5bfbcd"
+        },
+        {
+          "n": 34,
+          "titre": "Ma famille d’abord",
+          "duree": "2:52",
+          "duree_ms": 171724,
+          "mbid": "2a1fe0ad-dd18-4fdf-947c-73fd403f93f1"
+        }
+      ]
+    },
+    {
+      "titre": "Et si j’échoue ?",
+      "mbid": "b85bbb8a-8a72-472e-8afb-851d57113633",
+      "type": "Album",
+      "date": "2024-11-22",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "b23fd459-eb4f-4803-8879-5fef736821e4",
+        "date": "2024-11-22",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-11-22",
+          "pays": "FR",
+          "titres": 28
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b85bbb8a-8a72-472e-8afb-851d57113633/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b85bbb8a-8a72-472e-8afb-851d57113633/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Et si j’échoue ?",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "2d86a1c8-3ce0-4ed6-96db-37de36df784c"
+        },
+        {
+          "n": 2,
+          "titre": "Chaud",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "888326f2-e745-40b3-ac2f-3d5ab8793010"
+        },
+        {
+          "n": 3,
+          "titre": "Félicité",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "c90f5629-645e-4b9f-ad9b-b3d7f47cec65"
+        },
+        {
+          "n": 4,
+          "titre": "Encore",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "06447559-aa8f-4664-9b25-96601ebd5547"
+        },
+        {
+          "n": 5,
+          "titre": "Dans ma bulle",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "d0c2b857-c471-420c-9c1e-3837a533600d"
+        },
+        {
+          "n": 6,
+          "titre": "Un vœu",
+          "duree": "3:58",
+          "duree_ms": 238000,
+          "mbid": "13e44fad-2716-480e-b092-30675bfa33db"
+        },
+        {
+          "n": 7,
+          "titre": "Pansement",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "af4dd8ae-9f39-4051-bebd-39d21d3aad0e"
+        },
+        {
+          "n": 8,
+          "titre": "Laisse tomber",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "ffcbc652-4479-45eb-865f-a55f4e01fd62"
+        },
+        {
+          "n": 9,
+          "titre": "Cote à la hausse",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "580a5a49-b144-427b-a041-d2774218b57f"
+        },
+        {
+          "n": 10,
+          "titre": "J’fuis",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "5d6dd5fa-8381-4e66-bd2b-6a4429846dff"
+        },
+        {
+          "n": 11,
+          "titre": "J’raconte",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "9b8bb944-216f-4123-a9d8-301467e217b1"
+        },
+        {
+          "n": 12,
+          "titre": "Où je vais",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "6de3186b-514d-4dff-aef5-d8159c4d627b"
+        },
+        {
+          "n": 13,
+          "titre": "Ça m’ira",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "d28e2e12-82cb-4a61-888a-fb7b01592a92"
+        },
+        {
+          "n": 14,
+          "titre": "Ma vida",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "673ba4c4-a9cf-4d61-bce4-f37175b0567d"
+        },
+        {
+          "n": 15,
+          "titre": "Prouesse",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "83cc926f-8ad8-41e2-b81a-46d7244d66cc"
+        },
+        {
+          "n": 16,
+          "titre": "Faille",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "aac733a6-7edd-42c8-9b2f-1ddf783895f2"
+        },
+        {
+          "n": 17,
+          "titre": "Somme de bâtard",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "3c814837-bb6e-43eb-be50-4c594b0d15ed"
+        },
+        {
+          "n": 18,
+          "titre": "Angela",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "826151e0-1e62-45d4-ae53-943c36a0d117"
+        },
+        {
+          "n": 19,
+          "titre": "Pas tout perdre",
+          "duree": "3:55",
+          "duree_ms": 235000,
+          "mbid": "f658e28c-0f2a-4533-8700-ffe944665aea"
+        },
+        {
+          "n": 20,
+          "titre": "Ça vaut",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "873809d1-9671-4d3c-b325-7da9740b33e6"
+        },
+        {
+          "n": 21,
+          "titre": "Sens unique",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "946aff3e-9bbd-47fe-8e0b-b08f62497aef"
+        },
+        {
+          "n": 22,
+          "titre": "Mon nom",
+          "duree": "4:11",
+          "duree_ms": 251000,
+          "mbid": "a10ab35f-4333-4f11-8dbb-05a8f72f2d45"
+        },
+        {
+          "n": 23,
+          "titre": "Ça serait pas mal",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "08689652-2157-4b58-a14f-7d32afa0781d"
+        },
+        {
+          "n": 24,
+          "titre": "J’oublie pas",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "07a8322d-3f51-4905-a104-ec311fa0c516"
+        },
+        {
+          "n": 25,
+          "titre": "L’amour ça tue",
+          "duree": "3:52",
+          "duree_ms": 232000,
+          "mbid": "71176a95-5235-436e-8eef-c46424e39a2c"
+        },
+        {
+          "n": 26,
+          "titre": "Ma jolie",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "9f1a92db-6036-4ad3-8359-47cfcdfe8273"
+        },
+        {
+          "n": 27,
+          "titre": "Invisible",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "69de2e27-a847-44b7-a439-d290640d6052"
+        },
+        {
+          "n": 28,
+          "titre": "Majeur en l’air",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "46b319e5-e1bd-4095-818f-d43158c0e013"
+        }
+      ]
+    },
+    {
+      "titre": "J’peux pas reculer",
+      "mbid": "d85d74b2-e47c-422d-92d5-92e1ed451f43",
+      "type": "Album",
+      "date": "2026-04-12",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "67780a0d-f914-42e5-a6c2-d69e8250a9f1",
+        "date": "2026-04-12",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-04-12",
+          "pays": "XW",
+          "titres": 24
+        },
+        {
+          "date": "2026-12-04",
+          "pays": "XW",
+          "titres": 24
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d85d74b2-e47c-422d-92d5-92e1ed451f43/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d85d74b2-e47c-422d-92d5-92e1ed451f43/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "J’peux pas reculer",
+          "duree": "3:19",
+          "duree_ms": 198813,
+          "mbid": "e5bddd93-7295-4d59-a9d6-d9b417b7151c"
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "Pas de rôle",
+          "duree": "3:14",
+          "duree_ms": 194467,
+          "mbid": "cf08b53a-7f57-4d7d-b975-e2313a4dee23"
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "Maniac",
+          "duree": "2:40",
+          "duree_ms": 160440,
+          "mbid": "90f3f55d-5502-4054-a67a-56df477aefe2"
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "Tout est bon",
+          "duree": "2:43",
+          "duree_ms": 163133,
+          "mbid": "e86bb428-c62e-4566-886f-4535b80e4438"
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "Ma cause",
+          "duree": "2:24",
+          "duree_ms": 144053,
+          "mbid": "80b10381-6efd-47d7-8c8e-8e6479d742ff"
+        },
+        {
+          "disque": 1,
+          "n": 6,
+          "titre": "Piranha",
+          "duree": "2:45",
+          "duree_ms": 165013,
+          "mbid": "e57e3fc0-8036-4022-a374-6edeebf473b4"
+        },
+        {
+          "disque": 1,
+          "n": 7,
+          "titre": "Nowhere 2",
+          "duree": "2:59",
+          "duree_ms": 179301,
+          "mbid": "38dcf57f-b97f-4160-8c7d-b28330640ad9"
+        },
+        {
+          "disque": 1,
+          "n": 8,
+          "titre": "Pas prêts",
+          "duree": "3:04",
+          "duree_ms": 184227,
+          "mbid": "113f040a-184f-4c51-8e28-e1528793744a"
+        },
+        {
+          "disque": 1,
+          "n": 9,
+          "titre": "Psychologues",
+          "duree": "3:31",
+          "duree_ms": 211480,
+          "mbid": "fad6d5b3-4e3a-4b9f-90d1-ebf569dcdd0a"
+        },
+        {
+          "disque": 1,
+          "n": 10,
+          "titre": "Naomi Campbell",
+          "duree": "2:41",
+          "duree_ms": 161280,
+          "mbid": "a35808cd-4722-43cb-9cb7-883c751db410"
+        },
+        {
+          "disque": 1,
+          "n": 11,
+          "titre": "Gang shit",
+          "duree": "2:39",
+          "duree_ms": 158787,
+          "mbid": "221a8046-29b2-4f0f-a0af-eaea13dfae05"
+        },
+        {
+          "disque": 1,
+          "n": 12,
+          "titre": "Hypnotisé",
+          "duree": "2:33",
+          "duree_ms": 153173,
+          "mbid": "eb7552a4-3398-4b79-b31b-4eb15f4ff3af"
+        },
+        {
+          "disque": 1,
+          "n": 13,
+          "titre": "Ma zone",
+          "duree": "2:47",
+          "duree_ms": 167387,
+          "mbid": "5241dbfb-cfcb-4b2c-a75b-7b15505b1000"
+        },
+        {
+          "disque": 1,
+          "n": 14,
+          "titre": "Mosseba",
+          "duree": "2:43",
+          "duree_ms": 163293,
+          "mbid": "eacec075-3970-4f07-88a9-2dd34c8dfdc5"
+        },
+        {
+          "disque": 1,
+          "n": 15,
+          "titre": "Tout déballé",
+          "duree": "2:13",
+          "duree_ms": 132973,
+          "mbid": "1681a2a4-af99-472f-ba4d-299e010fd696"
+        },
+        {
+          "disque": 1,
+          "n": 16,
+          "titre": "Plus de nouvelles",
+          "duree": "3:54",
+          "duree_ms": 234387,
+          "mbid": "17d24b3a-376b-43d8-991f-c76f5cf09126"
+        },
+        {
+          "disque": 1,
+          "n": 17,
+          "titre": "Rien de nouveau",
+          "duree": "2:35",
+          "duree_ms": 155333,
+          "mbid": "94c4428b-7909-4117-bc74-659763b05ec6"
+        },
+        {
+          "disque": 1,
+          "n": 18,
+          "titre": "Pire qu’avant",
+          "duree": "3:02",
+          "duree_ms": 182093,
+          "mbid": "57ef0e49-863b-4a91-a671-9a41abd586d9"
+        },
+        {
+          "disque": 1,
+          "n": 19,
+          "titre": "Spécial",
+          "duree": "3:03",
+          "duree_ms": 182880,
+          "mbid": "a2b42ade-a88e-4a5f-9436-5b0113a788c9"
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "Tout lewé",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "7ee28300-cc78-4398-87f9-db21e6e16168"
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "Je reste pas longtemps",
+          "duree": "2:51",
+          "duree_ms": 171130,
+          "mbid": "245cedc7-a922-411d-a00e-b363dc2e8f4f"
+        },
+        {
+          "disque": 2,
+          "n": 3,
+          "titre": "Je suis encore là",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "f478c632-95f1-48b8-8f4a-d4e5fdbf5b12"
+        },
+        {
+          "disque": 2,
+          "n": 4,
+          "titre": "Différent",
+          "duree": "2:50",
+          "duree_ms": 170383,
+          "mbid": "23ac94e3-35ef-4b1c-822c-5e3d42e6d5de"
+        },
+        {
+          "disque": 2,
+          "n": 5,
+          "titre": "Merci",
+          "duree": "3:01",
+          "duree_ms": 180594,
+          "mbid": "0c8a518e-ae06-4a2c-8193-31975b00afe4"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 3,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:52:26.778Z"
+}

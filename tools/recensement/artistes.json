@@ -35,10 +35,16 @@
       "Comme prévu",
       "M.I.L.S 2.0",
       "Destin",
+      "M.I.L.S 3.0",
       "Jefe",
       {
         "titre": "NI",
         "edition": "e6495e9b-6f56-4d6e-901f-434c34a00712"
+      },
+      "GOAT",
+      {
+        "titre": "M.I.L.S 4",
+        "complement": 891336772
       }
     ]
   },
@@ -130,7 +136,37 @@
   {
     "nom": "Jul",
     "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
-    "albums": ["My World", "L’Ovni"]
+    "albums": [
+      "Dans ma paranoïa",
+      "Lacrizeomic",
+      "Je trouve pas le sommeil",
+      "Je tourne en rond",
+      "My World",
+      "Album gratuit",
+      "Émotions",
+      "L’Ovni",
+      "Je ne me vois pas briller",
+      "La Tête dans les nuages",
+      "Inspi d’ailleurs",
+      "La Zone en personne",
+      "Rien 100 rien",
+      "C’est pas des lol",
+      "La machine",
+      "Loin du monde",
+      "Album gratuit, vol. 6",
+      "Demain ça ira",
+      "Indépendance",
+      "Extraterrestre",
+      "Cœur blanc",
+      "C’est quand qu’il s’éteint ?",
+      "La route est longue",
+      "Décennie",
+      "Mise à jour",
+      "Inarrêtable",
+      "D&P à vie",
+      "TP sur TP",
+      "Oubliez moi"
+    ]
   },
   {
     "nom": "Lunatic",
@@ -142,15 +178,30 @@
     "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c",
     "albums": [
       "43ème Bima",
-      { "titre": "Z.E.R.O.", "edition": "f396ee24-71d5-4c6d-9cde-40405feed84b" },
+      {
+        "titre": "Z.E.R.O.",
+        "edition": "f396ee24-71d5-4c6d-9cde-40405feed84b"
+      },
       "Or noir",
-      { "titre": "Or noir, part II", "date": "2014" },
-      { "titre": "Le bruit de mon âme", "edition": "8ba2c6fb-96bb-4301-a2b0-2912b65db76e" },
+      {
+        "titre": "Or noir, part II",
+        "date": "2014"
+      },
+      {
+        "titre": "Le bruit de mon âme",
+        "edition": "8ba2c6fb-96bb-4301-a2b0-2912b65db76e"
+      },
       "Double F**k",
       "Okou Gnakouri",
       "Dozo",
-      { "titre": "Or noir, part 3", "edition": "6a4c4d2b-d952-4e6c-af87-957eacaac0d7" },
-      { "titre": "2.7.0", "edition": "2f406b9a-ae65-498f-8279-d410db08c872" },
+      {
+        "titre": "Or noir, part 3",
+        "edition": "6a4c4d2b-d952-4e6c-af87-957eacaac0d7"
+      },
+      {
+        "titre": "2.7.0",
+        "edition": "2f406b9a-ae65-498f-8279-d410db08c872"
+      },
       "Day One",
       "BYAKUGAN"
     ]
@@ -185,10 +236,16 @@
     "nom": "PLK",
     "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
     "albums": [
+      {
+        "titre": "Dedans",
+        "complement": 15342915
+      },
+      "Ténébreux",
       "Platinum",
       "Polak",
       "Mental",
       "Enna",
+      "2069'",
       {
         "titre": "Chambre 140",
         "edition": "5438e09c-c800-4073-ad4d-8bbb11bcdcdf"
@@ -219,6 +276,7 @@
     "albums": [
       "Telegram",
       "Carré",
+      "Telegram 2",
       "Pyramide",
       {
         "titre": "Diamant Noir",
@@ -293,9 +351,15 @@
     "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a",
     "albums": [
       "Paraplégique",
-      { "titre": "Rééducation", "date": "2013-06-10" },
+      {
+        "titre": "Rééducation",
+        "date": "2013-06-10"
+      },
       "Miraculé",
-      { "titre": "Si je me souviens", "date": "2015-11-06" },
+      {
+        "titre": "Si je me souviens",
+        "date": "2015-11-06"
+      },
       "Or Game",
       "Les Autres",
       "OX7",
@@ -332,7 +396,11 @@
       "Avant la fête"
     ]
   },
-  { "nom": "La Mano 1.9", "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c", "albums": ["R.A.T", "BLESSED"] },
+  {
+    "nom": "La Mano 1.9",
+    "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c",
+    "albums": ["R.A.T", "BLESSED"]
+  },
   {
     "nom": "Jolagreen23",
     "bio": {
@@ -362,5 +430,230 @@
     "nom": "Dinos",
     "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979",
     "albums": ["Imany", "Taciturne", "Stamina,", "Hiver à Paris", "KINTSUGI"]
+  },
+  {
+    "nom": "Isha",
+    "mbid": "785498ee-99f4-4699-8caf-2c742e996559",
+    "albums": [
+      "La Vie Augmente, Vol.1",
+      "La Vie Augmente, Vol.2",
+      "La Vie Augmente, Vol. 3",
+      "FAITES PAS CHIER J’PREPARE UN ALBUM",
+      "Labrador bleu",
+      {
+        "titre": "Bitume Caviar, Vol. 01",
+        "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
+        "ajouts": {
+          "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66",
+          "titres": ["Dans la tête", "CR600"]
+        }
+      },
+      "Drôle d’oiseau",
+      "Bitume Caviar, Vol. 2"
+    ]
+  },
+  {
+    "nom": "Limsa d’Aulnay",
+    "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed",
+    "albums": [
+      "CBT",
+      "Les Fleurs de Limsa",
+      "Logique, Pt. 1",
+      "Logique, Pt. 2",
+      "Logique, Pt. 3",
+      {
+        "titre": "Bitume Caviar, Vol. 01",
+        "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
+        "ajouts": {
+          "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66",
+          "titres": ["Dans la tête", "CR600"]
+        }
+      },
+      "Bitume Caviar, Vol. 2"
+    ]
+  },
+  {
+    "nom": "Aya Nakamura",
+    "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01",
+    "albums": ["Journal intime", "Nakamura", "AYA", "DNK", "Destinée"]
+  },
+  {
+    "nom": "Theodora",
+    "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46",
+    "albums": ["Neptune", "Lili Aux Paradis Artificiels", "Lili Aux Paradis Artificiels : Tome 2", "BAD BOY LOVESTORY"]
+  },
+  {
+    "nom": "Ziak",
+    "mbid": "51e4cbfd-4484-4e15-933c-f89ae74cb962",
+    "albums": ["Akimbo", "Chrome", "Essonne History X", "MONSIEUR LOYAL"]
+  },
+  {
+    "nom": "H JeuneCrack",
+    "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6",
+    "albums": [
+      "1er Cycle",
+      "Puzzle mus1que",
+      "3e Division",
+      "2nd Cycle",
+      "Mauvaise musique",
+      "Cactus Musique",
+      "3ème Cycle",
+      "MATIÈRE PREMIÈRE",
+      "La pieuvre",
+      "La solution",
+      "1er Mouvement",
+      "2ème Mouvement",
+      "3ème Mouvement"
+    ]
+  },
+  {
+    "nom": "Bouzbor",
+    "mbid": "bd02deef-4eb5-494a-b4f2-2084c2b86787",
+    "deezer": 292083081
+  },
+  {
+    "nom": "Nala Una",
+    "deezer": 323923981
+  },
+  {
+    "nom": "Vzo",
+    "source": "deezer",
+    "deezer": 270940212
+  },
+  {
+    "nom": "Gims",
+    "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011",
+    "albums": [
+      "Subliminal",
+      "Mon cœur avait raison",
+      "Ceinture noire",
+      "Le Fléau",
+      "Les dernières volontés de mozart (Symphony)",
+      "LE NORD SE SOUVIENT"
+    ]
+  },
+  {
+    "nom": "La Rvfleuze",
+    "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+    "albums": ["EALS", "Numéro d’écrou"]
+  },
+  {
+    "nom": "Bouss",
+    "mbid": "a66ba948-aea7-47a2-94f6-5865c39d5047",
+    "albums": [
+      "Depuis le temps",
+      {
+        "titre": "Et si j’échoue ?",
+        "complement": 850342142
+      },
+      "J’peux pas reculer"
+    ]
+  },
+  {
+    "nom": "Saïf",
+    "mbid": "face138f-6dd9-4d41-b71a-0f363eb6fff8",
+    "albums": [
+      {
+        "titre": "L’hiver",
+        "complement": 707200531
+      },
+      "Si vous saviez"
+    ]
+  },
+  {
+    "nom": "R2",
+    "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
+    "albums": ["7/7 : 24/24", "HYPERACTIF", "JEUNE&INNOCENT"]
+  },
+  {
+    "nom": "La Fève",
+    "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9",
+    "albums": ["KOLAF", "ERRR", "24", "BIGLAF", "FINIS-LES"]
+  },
+  {
+    "nom": "8ruki",
+    "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
+    "albums": [
+      {
+        "titre": "Steam",
+        "complement": 95943672
+      },
+      "Green Lobby",
+      "8GANG",
+      "INT8TION",
+      "POURquoi!!",
+      "Lobby"
+    ]
+  },
+  {
+    "nom": "Keeqaid",
+    "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792",
+    "albums": [
+      "Qui est Kee",
+      "ANTICIPE",
+      "GENRE",
+      "PARTICIPE",
+      "PURIZÉ",
+      "TATASS MUSIC 9",
+      "TATASS MUSIC 3",
+      "AVANT PATRON",
+      "PATRON",
+      "TATASANDO",
+      "MONOKEE",
+      "TATASANDO 2"
+    ]
+  },
+  {
+    "nom": "JeanJass",
+    "mbid": "5ab77d5d-f95f-4d95-b6bf-286ea3bd1a64",
+    "source": "deezer",
+    "deezer": 5838830,
+    "albums": [
+      "Goldman",
+      "Le pont de la reine",
+      "Double hélice",
+      "Double hélice 3",
+      "Hat Trick",
+      "Doudoune en été – Temps additionnel",
+      "Déjeuner en paix",
+      "Phoenix",
+      "SCOPE",
+      "Tous ces ongles rongés",
+      "Cognacs & Cigarettes",
+      "Double Impact",
+      "Bootleg",
+      "Grünt #71",
+      "Les champs de sacs plastique",
+      "KOUL"
+    ]
+  },
+  {
+    "nom": "Makala",
+    "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806",
+    "albums": [
+      "La Clef",
+      "Varaignée, Part. 1",
+      "Varaignée, Part. 2",
+      "Gun Love Fiction",
+      "Radio Suicide",
+      "Chaos Kiss",
+      "YAMOTO"
+    ]
+  },
+  {
+    "nom": "Zinée",
+    "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
+    "albums": [
+      {
+        "titre": "Futée",
+        "complement": 186140312
+      },
+      {
+        "titre": "Cobalt",
+        "complement": 239488662
+      },
+      "Osmin",
+      "bil"
+    ]
   }
 ]

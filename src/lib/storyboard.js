@@ -334,7 +334,7 @@ export function buildPrompt(board, look, theme = '', visual = 'icon') {
     `Tournure : ${name}. ${why}`,
     ...({
       cover: [
-        'Visuel : la pochette de l’album (image de référence à joindre) remplace l’objet, comme une image imprimée fixe, dans la matière du style. Ne pas la redessiner ni animer ce qu’elle montre.',
+        'Visuel : la pochette du disque (image de référence à joindre) remplace l’objet, comme une image imprimée fixe, dans la matière du style. Ne pas la redessiner ni animer ce qu’elle montre.',
       ],
       none: ['Visuel : aucun objet, composition centrée 100 % typographique.'],
     }[visual] || []),

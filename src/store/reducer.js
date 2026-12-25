@@ -1,10 +1,25 @@
 /* État de l'app : un seul reducer, aucune mutation (l'ancienne maquette modifiait `st` et les données en place). */
-import { AL, S, CAP, XP, P, O, ks } from '../data/index.js';
+import { AL, S, CAP, XP, P, O, ks, artistNamesOf } from '../data/index.js';
 import { fmt } from '../lib/format.js';
 import { fromPath } from '../lib/route.js';
 import { mediaOf } from '../lib/media.js';
-import { canValidate, explList, getA, isValid, lineOf, nm, nu, propOf, rk, ce, badges, statsOf } from './selectors.js';
+import {
+  EDA,
+  canValidate,
+  explList,
+  getA,
+  isValid,
+  lineOf,
+  nm,
+  nu,
+  propOf,
+  rk,
+  ce,
+  badges,
+  statsOf,
+} from './selectors.js';
 import { isClassic } from './artists.js';
+import { cleanEdit, loadLocalEdits } from './edits.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
 /** Profil vide : sans compte, ou compte tout neuf. */
@@ -18,8 +33,9 @@ const blank = () => ({
   vt: {},
   c: {},
   cl: {},
-  el: {},
-  ned: [],
+  el: {}, // « j'aime » posés sur des edits : { <id>: true }
+  ned: [], // mes edits : ceux du compte, ou sans compte ceux gardés dans ce navigateur
+  gone: {}, // edits que je viens de supprimer : { <id>: true }
   my: {}, // explications de l'utilisateur, une par punchline : { 'p:<id>': { id, text } }
   ev: {}, // votes pour des explications : { <id de l'explication>: true } (voir explList)
   pv: {}, // votes pour des punchlines proposées par d'autres : { <id>: true } (voir propVotes)
@@ -31,6 +47,22 @@ const blank = () => ({
   val: {},
   rq: {},
 });
+
+/** L'edit tel qu'il sera publié ou gardé sur l'appareil ; null si le lien ou le son ne passent pas. */
+export function draftEdit(st, { id, s, url, title }) {
+  if (!S[s]) return null;
+  const k0 = ks(s)[0];
+  return cleanEdit({
+    id,
+    uid: st.user?.id,
+    s,
+    url,
+    title,
+    t: [isClassic(S[s].al) ? 'cl' : 'fr'],
+    am: k0 ? getA(st, k0).am : 'neon',
+    d: new Date().toISOString(),
+  });
+}
 
 export const initialState = () => ({
   // navigation : v = vue (home, pl, ed, prof, al, tr, ar, cat), tab = onglet du profil, tb = onglet de l'album, ar = artiste affiché
@@ -46,12 +78,15 @@ export const initialState = () => ({
   target: null, // id d'une ligne vers laquelle défiler après la navigation
   // filtres
   hf: 'all',
+  sf: 'todo', // « Voir tout » des sons : 'todo' (à noter) ou 'done' (notés)
   ef: 'all',
   pk: 'all',
   // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil
   ...(typeof window !== 'undefined' ? fromPath(window.location.pathname) : null),
   // données de l'utilisateur
-  ...blank(), // ned : edits postés
+  ...blank(),
+  ec: [], // edits publiés par tous (table `edits`), voir EDA
+  ecReady: false, // leur première lecture est terminée
   ann: {}, // demandes d'explication ajoutées par l'utilisateur : { d2: { q } }
   co: {}, // explications de la communauté (publiques) : { d2: [{ id, uid, u: pseudo, text, v: votes des autres }] }, la plus ancienne d'abord
   cv: {}, // votes des autres pour l'explication du catalogue : { a1: 3 }
@@ -59,20 +94,22 @@ export const initialState = () => ({
   ux: {}, // XP des auteurs de ces explications, par pseudo
   me: 'toi',
   user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = sans compte
+  cpt: null, // session ouverte mais compte en cours de lecture ('lecture') ou illisible ({ aide, brut }) ; sinon null
   au: false, // fenêtre de connexion / inscription ouverte
   cc: false, // carte « Profil Collector » ouverte
   rm: null, // fenêtre « Noter / Donner mon avis » d'un son : { s }
-  seq: 0,
   // fenêtres ouvertes
   k: null, // tiroir d'annotation : clé de la punchline
   sy: null, // fenêtre Story : { k }
   ed: null, // lecteur d'edit : id
   edl: [], // liste d'edits parcourable dans le lecteur
+  edtt: false, // le lecteur ouvert a-t-il le droit de charger TikTok (clic annoncé)
   nf: null, // fenêtre « Poster mon edit » : { al, s }
   af: null, // formulaire d'annotation d'une ligne : { k, q } (q = passage sélectionné)
   pf: null, // formulaire « Proposer une punchline » : { title, artist } (préremplissage)
   lp: null, // panneau d'écoute (clip YouTube / exclu SoundCloud) : { s: id du son, src: 'yt' | 'sc' } ; reste ouvert quand on navigue
   ...loadLocal(), // prop + my (explications des punchlines proposées), gardés dans ce navigateur
+  ...loadLocalEdits(), // ned + el, de même
   // prop : propositions de l'utilisateur, gardées dans le localStorage : { ann: [], pl: [] }
   // retours visuels
   toast: null,
@@ -302,7 +339,7 @@ export function reducer(st, a) {
               ...Z,
               ann: Z.ann + 1,
               ans: Z.ans + (b ? 1 : 0),
-              art: { ...Z.art, [al.ar]: (Z.art[al.ar] || 0) + 1 },
+              art: artistNamesOf(O[k]).reduce((o, n) => ({ ...o, [n]: (o[n] || 0) + 1 }), Z.art),
               alb: { ...Z.alb, [s.al]: (Z.alb[s.al] || 0) + 1 },
             }
           : Z,
@@ -349,11 +386,16 @@ export function reducer(st, a) {
         { ['txt:' + k]: txt, ['bty:' + k]: bty, ...xe } = st.xe,
         n = (txt ? XP.txt : 0) + (bty ? XP.bty : 0),
         al = S[O[k]].al,
-        ar = AL[al].ar,
         Z = st.sa,
         less = (o, key) => ({ ...o, [key]: Math.max(0, (o[key] || 0) - 1) });
       const sa = txt
-        ? { ...Z, ann: Z.ann - 1, ans: Z.ans - (bty ? 1 : 0), art: less(Z.art, ar), alb: less(Z.alb, al) }
+        ? {
+            ...Z,
+            ann: Z.ann - 1,
+            ans: Z.ans - (bty ? 1 : 0),
+            art: artistNamesOf(O[k]).reduce(less, Z.art),
+            alb: less(Z.alb, al),
+          }
         : Z;
       return toast(
         lg({ ...st, my, xe, sa, xp: Math.max(0, st.xp - n) }, 'Tu as supprimé une explication'),
@@ -422,7 +464,15 @@ export function reducer(st, a) {
     case 'toast':
       return toast(st, a.m);
     case 'edo':
-      return { ...st, ed: a.id, edl: a.list.includes(a.id) ? a.list : [a.id] };
+      // toucher la carte d'un TikTok, c'est demander sa vidéo (la carte le dit) ; ouvrir un autre edit ne l'est pas
+      return {
+        ...st,
+        ed: a.id,
+        edl: a.list.includes(a.id) ? a.list : [a.id],
+        edtt: EDA(st).find(e => e.id === a.id)?.p === 'TikTok',
+      };
+    case 'edtt':
+      return { ...st, edtt: true };
     case 'edx':
       return { ...st, ed: null };
     case 'edv': {
@@ -430,7 +480,25 @@ export function reducer(st, a) {
         i = st.edl.indexOf(st.ed);
       return { ...st, ed: st.edl[(i + a.d + n) % n] };
     }
+    case 'edits': {
+      // lecture de la table, à chaque retour sur l'accueil : list null = elle a échoué, on garde ce qu'on avait. La même
+      // liste ne change rien, sinon toute la page serait reconstruite juste après s'être affichée.
+      const ec = a.list && JSON.stringify(a.list) !== JSON.stringify(st.ec) ? a.list : st.ec;
+      return st.ecReady && ec === st.ec ? st : { ...st, ecReady: true, ec };
+    }
+    case 'edd': {
+      // supprimer un de ses edits
+      if (EDA(st).find(e => e.id === a.id)?.u !== '*') return st;
+      const without = list => list.filter(e => e.id !== a.id);
+      return toast(
+        { ...st, ned: without(st.ned), ec: without(st.ec), gone: { ...st.gone, [a.id]: true }, ed: null },
+        'Edit supprimé'
+      );
+    }
     case 'edl': {
+      // un edit publié compte pour tout le monde : il faut un compte, comme pour les votes
+      if (!st.user && EDA(st).find(e => e.id === a.id)?.uid)
+        return toast(st, 'Il faut un compte pour aimer un edit', 'Se connecter', null, { type: 'auo' });
       const on = !st.el[a.id];
       let n = { ...st, el: { ...st.el, [a.id]: on } };
       if (on) n = lg(n, 'Tu as aimé l’edit « ' + short(a.h, 36) + ' »');
@@ -509,38 +577,28 @@ export function reducer(st, a) {
       return toast({ ...st, prop, my: a.kind === 'pl' ? my : st.my }, 'Proposition supprimée');
     }
     case 'postEdit': {
-      const { f, p, d, h } = a,
-        k0 = ks(f.s)[0],
-        id = 'n' + (st.seq + 1),
-        al = AL[f.al];
-      const e = {
-        id,
-        al: f.al,
-        s: f.s,
-        u: '*',
-        l: 0,
-        d,
-        p,
-        t: [isClassic(f.al) ? 'cl' : 'fr'],
-        h: h || 'Mon edit sur ' + S[f.s].t,
-        fr: 0,
-        am: k0 ? getA(st, k0).am : 'neon',
-        op: '50% 50%',
-        z: 1.25,
-      };
+      // avec un compte, le formulaire ne l'envoie qu'une fois l'edit enregistré dans la base (voir publishEdit)
+      const s = a.f?.s;
+      if (!S[s]) return st;
+      const e = draftEdit(st, { id: a.id, s, url: a.url, title: a.h });
+      if (!e) return toast(st, 'Lien non reconnu : l’edit n’a pas été publié');
+      if (EDA(st).some(x => x.u === '*' && x.url === e.url && x.id !== e.id))
+        return toast(st, 'Tu as déjà posté ce lien');
       const n = {
         ...st,
-        seq: st.seq + 1,
         ned: [e, ...st.ned],
-        sa: st.xe['ed:' + f.s] ? st.sa : { ...st.sa, ed: st.sa.ed + 1 },
+        sa: st.xe['ed:' + s] ? st.sa : { ...st.sa, ed: st.sa.ed + 1 },
         ef: 'all',
         nf: null,
         v: 'ed',
         nav: st.nav + 1,
         target: null,
       };
-      return gain(st, n, [['ed', f.s]], 'Tu as posté un edit sur « ' + S[f.s].t + ' »', 'Edit posté');
+      const fait = st.user ? 'Edit publié' : 'Edit gardé sur cet appareil';
+      return gain(st, n, [['ed', s]], 'Tu as posté un edit sur « ' + S[s].t + ' »', fait);
     }
+    case 'account':
+      return st.cpt === a.cpt ? st : { ...st, cpt: a.cpt };
     case 'postReview': {
       // un seul avis par album (le nouveau remplace l'ancien), gardé avec la note de l'album
       const key = 'a:' + st.al,
@@ -619,6 +677,7 @@ export function reducer(st, a) {
           ...blank(),
           ann: {},
           user: a.user,
+          cpt: null,
           me: a.username,
           xp: a.xp,
           r: a.r,
@@ -630,6 +689,8 @@ export function reducer(st, a) {
           ev: a.ev,
           pv: a.pv,
           rep: a.rep,
+          el: a.el,
+          ned: a.ned,
           xe: a.xe,
           sa: statsOf(a.xe),
           rq: Object.fromEntries(
@@ -651,8 +712,10 @@ export function reducer(st, a) {
         ...blank(),
         ann: {},
         user: null,
+        cpt: null,
         me: 'toi',
         ...loadLocal(),
+        ...loadLocalEdits(),
         fx: null,
       };
     }

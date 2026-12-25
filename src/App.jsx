@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import Header from './components/Header.jsx';
+import TabBar from './components/TabBar.jsx';
 import CollectorCard from './components/overlays/CollectorCard.jsx';
 import AuthModal from './components/overlays/AuthModal.jsx';
 import RateModal from './components/overlays/RateModal.jsx';
@@ -39,7 +40,8 @@ const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */
 function useBodyState(st) {
   const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc);
-  useEffect(() => {
+  // avant le premier calcul des styles de la nouvelle vue : posé après, tout serait calculé deux fois à chaque navigation
+  useLayoutEffect(() => {
     document.body.dataset.v = st.v;
   }, [st.v]);
   useEffect(() => {
@@ -138,6 +140,7 @@ function Shell() {
         Discographies : MusicBrainz et Deezer. Pochettes : Cover Art Archive et Deezer. Présentations : Wikipedia (CC
         BY-SA). Punchlines, notes et edits : proposés par les membres.
       </footer>
+      <TabBar />
       <Drawer />
       <StoryModal />
       <EditPlayer />

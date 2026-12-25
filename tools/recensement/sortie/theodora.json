@@ -1,0 +1,457 @@
+{
+  "id": "theodora",
+  "nom": "Theodora",
+  "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "2003-10-23",
+  "fin": null,
+  "genres": [
+    "pop rap",
+    "afrobeats"
+  ],
+  "bio": {
+    "texte": "Lili Théodora Mujinga, dite Theodora, également surnommée Boss Lady et Miss Kitoko, anciennement Theodorare, née le 23 octobre 2003 à Lucerne (Suisse), est une chanteuse, rappeuse et danseuse française.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Theodora_(chanteuse)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Neptune",
+      "mbid": "e1cf1d36-db72-4d83-a69c-15414b1ab5df",
+      "type": "EP",
+      "date": "2021-01-10",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "874fd0a0-798b-4cee-b94a-0ccfde3cff81",
+        "date": "2021-01-10",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-01-10",
+          "pays": "FR",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/e1cf1d36-db72-4d83-a69c-15414b1ab5df/front-250",
+        "url_500": "https://coverartarchive.org/release-group/e1cf1d36-db72-4d83-a69c-15414b1ab5df/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Respect",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "36b8f934-4638-4b38-8e98-8ea1ef7d52c3"
+        },
+        {
+          "n": 2,
+          "titre": "C’est Normal",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "b434bca2-6f4b-42a8-974e-583d191442b8"
+        },
+        {
+          "n": 3,
+          "titre": "Prendre le large",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "6f65ea50-b4d7-425e-baee-75136110463d"
+        },
+        {
+          "n": 4,
+          "titre": "Neptune",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "0edf41fd-0e64-4dd0-8e2d-03354f3be4fc"
+        },
+        {
+          "n": 5,
+          "titre": "Habiba",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "64feb4b5-58ea-408d-8152-958944e5c082"
+        },
+        {
+          "n": 6,
+          "titre": "Rockstar",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "80a18abf-da5f-4e8c-b10a-dda280dda1ad"
+        },
+        {
+          "n": 7,
+          "titre": "Koby’z piano",
+          "duree": "4:06",
+          "duree_ms": 246000,
+          "mbid": "04049ce4-aa6c-42a7-b6cd-0a4f5530afa6"
+        }
+      ]
+    },
+    {
+      "titre": "Lili Aux Paradis Artificiels",
+      "mbid": "8cbf5c09-1574-4f22-9830-01159149e567",
+      "type": "EP",
+      "date": "2023-03-15",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "e1306ed0-ab52-41b4-8598-54633bc1d9dd",
+        "date": "2023-03-15",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-03-15",
+          "pays": "XW",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8cbf5c09-1574-4f22-9830-01159149e567/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8cbf5c09-1574-4f22-9830-01159149e567/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Ici le temps est trop morose",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "e4a58218-3c10-47dd-a763-b49545ddceb3",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "C TROP LA LOOSE </3",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "c796051a-9e64-4b74-a67d-c7ec32266dc5",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Lolirock",
+          "duree": "2:01",
+          "duree_ms": 121000,
+          "mbid": "f5bc5b30-1b7e-426b-a89e-b9e4ce80dcb2",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Le Paradis se trouve dans le 93 (LPSTD93)",
+          "duree": "1:49",
+          "duree_ms": 109000,
+          "mbid": "d6276879-c939-48c6-9563-bed865a8223d",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "DANS LE PARADIS ARTIFICIEL",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "c3fe3867-d6e8-4966-b59a-ae217a4807cb",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "APRÈS L’Orage..",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "d685a298-9c9f-4520-9ce5-d95bc0e6a92e",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Lili Aux Paradis Artificiels : Tome 2",
+      "mbid": "89b0ce3c-a229-4e02-beeb-3e63fd6f4352",
+      "type": "EP",
+      "date": "2023-07-06",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "7c3705db-ae68-4d77-83e9-59380d7e9c2e",
+        "date": "2023-07-06",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-07-06",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/89b0ce3c-a229-4e02-beeb-3e63fd6f4352/front-250",
+        "url_500": "https://coverartarchive.org/release-group/89b0ce3c-a229-4e02-beeb-3e63fd6f4352/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "…Y’a deux fois plus d’oRAGE",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "d6207a97-d89d-477b-80db-917531a17c07"
+        },
+        {
+          "n": 2,
+          "titre": "BESOIN D’AIDE",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "ad7d7502-3048-4453-a24e-5025b395ace8"
+        },
+        {
+          "n": 3,
+          "titre": "J’ai retrouvé le sourire",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "mbid": "e9e72304-ada0-4a0c-9a6f-9d7a22de9c84"
+        },
+        {
+          "n": 4,
+          "titre": "BOSS LADY",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "13c19b0d-d8b3-488c-9fcb-c68a8855dd04",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Implaccable",
+              "mbid": "0d204a5b-d79c-43ef-a61c-f835f9b70853"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Love me lagadou (<3 ?)",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "251cfab9-5022-4b42-899d-40e2c1b30ec2"
+        }
+      ]
+    },
+    {
+      "titre": "BAD BOY LOVESTORY",
+      "mbid": "66fc6d80-c186-44bd-8c30-43466083f275",
+      "type": "Mixtape",
+      "date": "2024-11-01",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "55aba97f-eb81-43ac-8050-06076ab99e79",
+        "date": "2024-11-01",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-11-01",
+          "pays": "XW",
+          "titres": 13
+        },
+        {
+          "date": "2025-05-12",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/66fc6d80-c186-44bd-8c30-43466083f275/front-250",
+        "url_500": "https://coverartarchive.org/release-group/66fc6d80-c186-44bd-8c30-43466083f275/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "FNG",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "fe0aca25-bcc3-456a-80b5-9dd3d65aa084"
+        },
+        {
+          "n": 2,
+          "titre": "FASHION DESIGNA",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "b98d60be-9074-4907-ba28-ab4cad2ee399"
+        },
+        {
+          "n": 3,
+          "titre": "243 km/h",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "5f3f3cc0-91df-49ea-9d84-6a1d683156b5",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Zoomy",
+              "mbid": "2907cbb1-68ee-42bc-b320-a48af1e8454b"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "KONGOLESE SOUS BBL",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "c3496d17-9441-4eb1-858c-3c9d0a770822",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "BAD BOY LOVESTORY",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "3eba01cb-740f-4cc5-bef3-be9fdf0da6cc"
+        },
+        {
+          "n": 6,
+          "titre": "SORRY SORRY SO",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "506f2f32-7fcf-4525-a9f4-d1e1400c92f2"
+        },
+        {
+          "n": 7,
+          "titre": "Entracte : Histoire d’amour, Commérages et Chardonnay",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "54d70c55-1c0d-4cbc-93b5-283fc2dcb002"
+        },
+        {
+          "n": 8,
+          "titre": "ILS ME RIENT TOUS AU NEZ",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "194a6eb7-c323-4998-9e24-9690101ef880"
+        },
+        {
+          "n": 9,
+          "titre": "#IL",
+          "duree": "2:01",
+          "duree_ms": 121000,
+          "mbid": "f4d2d060-1f64-44a6-a5c1-f9320ee9db58"
+        },
+        {
+          "n": 10,
+          "titre": "BIG BOSS LADY",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "2ec19916-6d5f-4a4f-96ac-372568afddf6",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jahlys",
+              "mbid": "97ad1298-90d1-4ed7-9d18-296356072c90"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "UN MEILLEUR NOUS",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "d89f92ca-b2cf-4184-82d8-210ece4ed875"
+        },
+        {
+          "n": 12,
+          "titre": "MON CASQUE",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "3a4637df-96f3-4972-ad06-9764c7d9987c"
+        },
+        {
+          "n": 13,
+          "titre": "Doutes en boucle",
+          "duree": "1:58",
+          "duree_ms": 118000,
+          "mbid": "7e79bda4-c727-4aca-a268-050a34ccc4b7"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 5,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-24T19:26:34.735Z"
+}

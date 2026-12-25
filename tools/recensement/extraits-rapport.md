@@ -173,19 +173,24 @@ L'app essaie encore Apple Music à la lecture.
 
 ## Derniers albums importés
 
-34 album(s), 450 son(s) avec extrait.
+62 album(s), 781 son(s) avec extrait.
 
-### Sans extrait Deezer (21)
+### Sans extrait Deezer (40)
 
 L'app essaie encore Apple Music à la lecture.
 
-- Dinos · Hiver à Paris · CRTL + V (3:16) : titre absent de l’album Deezer `rd3bccafb-67dd8260`
-- Freeze Corleone · THC · R.N.T (2:00) : titre absent de l’album Deezer `rf5ca1197-7a5a76dd`
-- Freeze Corleone · Projet Blue Beam · So Congo Part 2 (3:48) : sur Deezer, mais sans extrait `rb191121a-366bf562`
-- Freeze Corleone · Projet Blue Beam · Baton Rouge (3:34) : sur Deezer, mais sans extrait `rb191121a-62c4d249`
-- Freeze Corleone · ADC · Cash Money (2:17) : titre absent de l’album Deezer `r92cde637-dcd8505c`
-- Freeze Corleone · ADC · Eclipse (3:07) : titre absent de l’album Deezer `r92cde637-4853ed2e`
-- Hamza · Santa Sauce · Sans fin (4:08) : titre absent de l’album Deezer `r60368704-192afd26`
+- GIMS · Subliminal · Outsider (4:00) : titre absent de l’album Deezer `rafe54039-5b20debb`
+- H JeuneCrack · 3e Division · Tony Montagne (2:11) : album absent de Deezer `rc73abb69-b4a274c1`
+- H JeuneCrack · 3e Division · Anne Hidalhoe (1:42) : album absent de Deezer `rc73abb69-0bf2c33f`
+- H JeuneCrack · 3e Division · Finesse & Ferb (3:01) : album absent de Deezer `rc73abb69-30625d5a`
+- H JeuneCrack · 3e Division · Lebronx James (1:58) : album absent de Deezer `rc73abb69-f5f9ec8e`
+- H JeuneCrack · 3e Division · Inspecteur Gachette (2:31) : album absent de Deezer `rc73abb69-b580deb5`
+- H JeuneCrack · 3e Division · Djibril Brisé (2:18) : album absent de Deezer `rc73abb69-7dac54eb`
+- H JeuneCrack · Cactus Musique · Les Lois du Karma (0:00) : album absent de Deezer `rd9aecae4-de923432`
+- H JeuneCrack · Cactus Musique · Igloo (0:00) : album absent de Deezer `rd9aecae4-1eefcccc`
+- H JeuneCrack · Cactus Musique · Pamela Anderson (0:00) : album absent de Deezer `rd9aecae4-3bcfedd1`
+- H JeuneCrack · Cactus Musique · Pirlo (0:00) : album absent de Deezer `rd9aecae4-e027038e`
+- H JeuneCrack · Cactus Musique · Cactus (0:00) : album absent de Deezer `rd9aecae4-600edec4`
 - Kaaris · 43ème Bima · Intro (Bugsy) (1:10) : album absent de Deezer `r66b0a5a1-ec3aec4b`
 - Kaaris · 43ème Bima · Aides moi, tues moi (3:54) : album absent de Deezer `r66b0a5a1-4922f7cc`
 - Kaaris · 43ème Bima · Déjà vu (4:09) : album absent de Deezer `r66b0a5a1-d7462aab`
@@ -198,12 +203,50 @@ L'app essaie encore Apple Music à la lecture.
 - Kaaris · 43ème Bima · On est chez nous partout (3:53) : album absent de Deezer `r66b0a5a1-64decdc8`
 - Kaaris · 43ème Bima · Mes pulsions (remix) (4:04) : album absent de Deezer `r66b0a5a1-eabe02cc`
 - Kaaris · 43ème Bima · Outro (2:34) : album absent de Deezer `r66b0a5a1-860bc709`
-- Tiakola · Mélo · Interlude (3:23) : titre absent de l’album Deezer `rf7c8f02f-9b5f19d0`
-- Tiakola · Mélo · M4rio de Kin (3:37) : titre absent de l’album Deezer `rf7c8f02f-8600be5d`
+- Limsa d’Aulnay · CBT · Seul (3:40) : album absent de Deezer `r304b1e2e-ddc93473`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Prologue (4:51) : album absent de Deezer `ra5f4363d-4298421e`
+- Limsa d’Aulnay · CBT · J’rappe (3:02) : album absent de Deezer `r304b1e2e-9bc793eb`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Les Fleurs de Limsa (2:45) : album absent de Deezer `ra5f4363d-5b4f4c71`
+- Limsa d’Aulnay · CBT · Lead Showers Remix (3:53) : album absent de Deezer `r304b1e2e-da9d23f3`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Le Roi (3:02) : album absent de Deezer `ra5f4363d-061565bd`
+- Limsa d’Aulnay · CBT · MTSM (Aulnay-sous) (3:15) : album absent de Deezer `r304b1e2e-6653f94e`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Ail & fines herbes (4:34) : album absent de Deezer `ra5f4363d-3e977a45`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Cette (3:43) : album absent de Deezer `ra5f4363d-f1c8e1e9`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Espoir 2000 (2:56) : album absent de Deezer `ra5f4363d-5475739e`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Légendes d’automne (2:09) : album absent de Deezer `ra5f4363d-765098f1`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Quotidien (3:16) : album absent de Deezer `ra5f4363d-4769de8b`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Ronces (3:17) : album absent de Deezer `ra5f4363d-4c024a9f`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Shinta remix (3:08) : album absent de Deezer `ra5f4363d-7d505365`
+- Limsa d’Aulnay · Les Fleurs de Limsa · Seul remix (3:52) : album absent de Deezer `ra5f4363d-a33936fc`
+- Ninho · GOAT · St Pancras (2:43) : titre absent de l’album Deezer `rb5490899-e3e4a597`
 
-### Titre écrit autrement sur Deezer (2), à relire
+### Titre écrit autrement sur Deezer (26), à relire
 
-- Hamza · H-24 · « Police Ass Nigga » (3:35) → « Police Ass N**** » (3:35) https://www.deezer.com/track/3271035871
-- Hamza · Zombie Life · « Tu me donnes des idées » (3:37) → « Tu Me Donne Des Idées » (3:37) https://www.deezer.com/track/4386555111
+- GIMS · Subliminal · « J’m tire » (4:12) → « J'me tire » (4:10) https://www.deezer.com/track/72717406
+- GIMS · Mon cœur avait raison · « Intro » (1:30) → « Intro (Pilule bleue) » (1:29) https://www.deezer.com/track/106095082
+- GIMS · Mon cœur avait raison · « Brisé » (3:38) → « Brisé (Pilule bleue) » (3:38) https://www.deezer.com/track/106095084
+- GIMS · Mon cœur avait raison · « Est-ce que tu m’aimes ? » (3:57) → « Est-ce que tu m'aimes ? (Pilule bleue) » (3:56) https://www.deezer.com/track/106095086
+- GIMS · Mon cœur avait raison · « Contradiction » (3:41) → « Contradiction (feat. Barack Adama) (Pilule bleue) » (3:41) https://www.deezer.com/track/106095088
+- GIMS · Mon cœur avait raison · « Hasta Luego » (3:28) → « Hasta Luego (Pilule bleue) » (3:28) https://www.deezer.com/track/106095090
+- GIMS · Mon cœur avait raison · « Habibi » (3:33) → « Habibi (Pilule bleue) » (3:33) https://www.deezer.com/track/106095092
+- GIMS · Mon cœur avait raison · « Je te pardonne » (4:05) → « Je te pardonne (Pilule bleue) » (4:05) https://www.deezer.com/track/106095094
+- GIMS · Mon cœur avait raison · « Laissez passer » (4:25) → « Laissez passer (Pilule bleue) » (4:25) https://www.deezer.com/track/106095096
+- GIMS · Mon cœur avait raison · « Number One » (3:39) → « Number One (feat. H Magnum) (Pilule bleue) » (3:39) https://www.deezer.com/track/106095098
+- GIMS · Mon cœur avait raison · « Mon cœur avait raison » (4:03) → « Mon coeur avait raison (Pilule bleue) » (4:02) https://www.deezer.com/track/106095100
+- GIMS · Mon cœur avait raison · « Sapés comme jamais » (3:27) → « Sapés comme jamais (feat. Niska) (Pilule bleue) » (3:27) https://www.deezer.com/track/106095102
+- GIMS · Mon cœur avait raison · « Cadeaux » (4:12) → « Cadeaux (Pilule bleue) » (4:11) https://www.deezer.com/track/106095104
+- GIMS · Mon cœur avait raison · « Sans retro » (3:58) → « Sans rétro (feat. Dadju) (Pilule bleue) » (3:58) https://www.deezer.com/track/106095106
+- GIMS · Mon cœur avait raison · « Tu vas me manquer » (4:11) → « Tu vas me manquer (Pilule bleue) » (4:11) https://www.deezer.com/track/106095108
+- GIMS · Mon cœur avait raison · « Je te pardonne » (3:33) → « Je te pardonne (feat. Sia) (Pilule bleue) » (3:33) https://www.deezer.com/track/106095110
+- GIMS · Mon cœur avait raison · « Intro » (1:44) → « Intro (Pilule rouge) » (1:44) https://www.deezer.com/track/106095112
+- GIMS · Mon cœur avait raison · « Melynda Gates » (3:20) → « Melynda Gates (Pilule rouge) » (3:19) https://www.deezer.com/track/106095116
+- GIMS · Mon cœur avait raison · « Longue vie » (4:36) → « Longue vie (feat. Lefa) (Pilule rouge) » (4:35) https://www.deezer.com/track/106095118
+- GIMS · Mon cœur avait raison · « Angelina » (3:05) → « Angelina (feat. Laurent Twins) (Pilule rouge) » (3:05) https://www.deezer.com/track/106095120
+- GIMS · Mon cœur avait raison · « Richard Mille » (2:57) → « Richard Mille (feat. Insolent) (Pilule rouge) » (2:57) https://www.deezer.com/track/108043384
+- GIMS · Mon cœur avait raison · « La main du roi » (2:31) → « La main du roi (Pilule rouge) » (2:30) https://www.deezer.com/track/106095126
+- GIMS · Mon cœur avait raison · « Sofitelo » (4:08) → « Sofitelo (Pilule rouge) » (4:08) https://www.deezer.com/track/106095128
+- GIMS · Mon cœur avait raison · « Mayweather » (4:48) → « Mayweather (feat. Djuna Family) (Pilule rouge) » (4:48) https://www.deezer.com/track/106095130
+- La Fève · BIGLAF · « Passeport » (1:33) → « PASSPORT » (1:33) https://www.deezer.com/track/2968167281
+- Makala · Varaignée, Part. 2 · « Trapzik Mumbai » (4:44) → « Mumbaï » (4:43) https://www.deezer.com/track/573663962
 
 ### Corrigés à la main (0, extraits-corriges.json)

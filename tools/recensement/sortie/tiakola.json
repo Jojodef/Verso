@@ -87,7 +87,21 @@
           "titre": "Mode AV",
           "duree": "3:13",
           "duree_ms": 192920,
-          "mbid": "7b9ec6dd-1fb7-4dd1-9bdd-f78279a187f5"
+          "mbid": "7b9ec6dd-1fb7-4dd1-9bdd-f78279a187f5",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
         },
         {
           "n": 7,
@@ -108,7 +122,17 @@
           "titre": "Gasolina",
           "duree": "3:03",
           "duree_ms": 183053,
-          "mbid": "f5ceb8d8-5bf6-40f2-830b-0ecca9accd0d"
+          "mbid": "f5ceb8d8-5bf6-40f2-830b-0ecca9accd0d",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Rsko",
+              "mbid": "0f3dd9b6-eb76-47c5-a350-4c4a70bfae1a"
+            }
+          ]
         },
         {
           "n": 10,
@@ -136,14 +160,34 @@
           "titre": "Atasanté",
           "duree": "3:35",
           "duree_ms": 214613,
-          "mbid": "fb199a38-55a5-43d9-bfc4-689fea5095d7"
+          "mbid": "fb199a38-55a5-43d9-bfc4-689fea5095d7",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Roro",
           "duree": "3:15",
           "duree_ms": 194827,
-          "mbid": "93c0b54e-6837-47d5-90ba-d214f66da95a"
+          "mbid": "93c0b54e-6837-47d5-90ba-d214f66da95a",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         },
         {
           "n": 15,
@@ -218,7 +262,17 @@
           "titre": "Solo",
           "duree": "3:20",
           "duree_ms": 200000,
-          "mbid": "2a290ef8-24ca-4641-893b-cac620b3269b"
+          "mbid": "2a290ef8-24ca-4641-893b-cac620b3269b",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            }
+          ]
         },
         {
           "n": 3,
@@ -291,28 +345,76 @@
           "titre": "PONA NINI",
           "duree": "4:06",
           "duree_ms": 246000,
-          "mbid": "279d008c-c3e6-4553-8c5b-2aa984b06946"
+          "mbid": "279d008c-c3e6-4553-8c5b-2aa984b06946",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            },
+            {
+              "nom": "Prototype",
+              "mbid": "d6b498c6-334f-4605-965e-188f70fe47b5"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "G.A.N.G",
           "duree": "3:07",
           "duree_ms": 187000,
-          "mbid": "d772d2af-194a-4a04-8109-1e236581ab5c"
+          "mbid": "d772d2af-194a-4a04-8109-1e236581ab5c",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "CABREL",
           "duree": "3:05",
           "duree_ms": 185000,
-          "mbid": "96bb5683-c9fb-454d-8ac9-f30e88c22549"
+          "mbid": "96bb5683-c9fb-454d-8ac9-f30e88c22549",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Saaro",
+              "mbid": "3ab4a3b0-2268-41d3-b956-237bc58ceccd"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "PROTECT",
           "duree": "3:00",
           "duree_ms": 180000,
-          "mbid": "71d84dd5-1014-40b4-a0bb-4c476f5a6197"
+          "mbid": "71d84dd5-1014-40b4-a0bb-4c476f5a6197",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Merveille",
+              "mbid": "018ac82c-b8c2-4d30-9878-78ba7372f525"
+            }
+          ]
         },
         {
           "n": 6,
@@ -326,7 +428,21 @@
           "titre": "PLAISIR NOCIF",
           "duree": "3:32",
           "duree_ms": 212000,
-          "mbid": "3c16daa2-ad57-4ff9-9544-398fa30a0e9e"
+          "mbid": "3c16daa2-ad57-4ff9-9544-398fa30a0e9e",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Liim’s",
+              "mbid": "fa184d0a-88f2-4c0b-bd06-079ec3c039de"
+            }
+          ]
         },
         {
           "n": 8,
@@ -340,7 +456,21 @@
           "titre": "MANON B",
           "duree": "2:49",
           "duree_ms": 169000,
-          "mbid": "57074892-1dc8-4db5-8112-1917dfbc4fe2"
+          "mbid": "57074892-1dc8-4db5-8112-1917dfbc4fe2",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Ryflo",
+              "mbid": "8666082c-e2e9-4051-875f-6ed5ca5c3bff"
+            },
+            {
+              "nom": "Oskoow",
+              "mbid": "fd40e3af-a1e4-48c2-8b9c-f04b9300b12f"
+            }
+          ]
         },
         {
           "n": 10,
@@ -354,42 +484,122 @@
           "titre": "FAST LIFE & FAMILLE",
           "duree": "4:58",
           "duree_ms": 298000,
-          "mbid": "863e354d-21b9-4476-aa7f-2d1ecd4a3831"
+          "mbid": "863e354d-21b9-4476-aa7f-2d1ecd4a3831",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "HK La Paille",
+              "mbid": "b4452f97-660c-431c-bfac-49c91af3eb6f"
+            },
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "RESTE-LÀ",
           "duree": "3:56",
           "duree_ms": 236000,
-          "mbid": "d2d1b55e-b2c2-4065-9984-7961371a9b19"
+          "mbid": "d2d1b55e-b2c2-4065-9984-7961371a9b19",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "RnBoi",
+              "mbid": "cbcf3a20-6178-4837-a37f-f4b6daaabd16"
+            },
+            {
+              "nom": "Monsieur Nov",
+              "mbid": "39b9f98b-0cde-4aee-9f9f-72098ae2e6e3"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Y.J (C’EST KO)",
           "duree": "3:38",
           "duree_ms": 218000,
-          "mbid": "3e6bfcdd-d25d-4c24-b232-1ec64008ef49"
+          "mbid": "3e6bfcdd-d25d-4c24-b232-1ec64008ef49",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Ronisia",
+              "mbid": "7713d35f-a6dd-434e-aeae-73d87a9ec68a"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "1h55",
           "duree": "3:47",
           "duree_ms": 227000,
-          "mbid": "0ae1dce7-e0c7-47a1-999a-a90d329f30c2"
+          "mbid": "0ae1dce7-e0c7-47a1-999a-a90d329f30c2",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Rsko",
+              "mbid": "0f3dd9b6-eb76-47c5-a350-4c4a70bfae1a"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "GRAND PRIX",
           "duree": "3:23",
           "duree_ms": 203000,
-          "mbid": "9347b4bf-f491-42a3-86f1-45b0af677689"
+          "mbid": "9347b4bf-f491-42a3-86f1-45b0af677689",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Jey Brownie",
+              "mbid": "07e67283-038c-4b1c-a533-aa6e3433e5f5"
+            },
+            {
+              "nom": "Sonny Rave",
+              "mbid": "791e83dc-2b4a-4168-acc0-d1e9d7aa5a1c"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "DERNIERE DANSE",
           "duree": "2:51",
           "duree_ms": 171000,
-          "mbid": "5cf9afaf-cf3b-47f9-ac9e-641ed9d63921"
+          "mbid": "5cf9afaf-cf3b-47f9-ac9e-641ed9d63921",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            },
+            {
+              "nom": "Cheu-B",
+              "mbid": "ed955e7f-eff6-4ca4-88f4-99fe4b338097"
+            }
+          ]
         }
       ]
     },
@@ -427,21 +637,55 @@
           "titre": "CODE 187",
           "duree": "2:28",
           "duree_ms": 147674,
-          "mbid": "0613fca6-8601-45d8-b7c6-fe22d0aad4d4"
+          "mbid": "0613fca6-8601-45d8-b7c6-fe22d0aad4d4",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "MBIFE",
           "duree": "3:49",
           "duree_ms": 229189,
-          "mbid": "eb2e2c5a-3d26-4067-ae7d-d82afd21657d"
+          "mbid": "eb2e2c5a-3d26-4067-ae7d-d82afd21657d",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "CATIMINI",
           "duree": "3:22",
           "duree_ms": 202426,
-          "mbid": "8fe25a98-ab6d-49aa-830c-ae44d6e5d228"
+          "mbid": "8fe25a98-ab6d-49aa-830c-ae44d6e5d228",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            },
+            {
+              "nom": "Landy",
+              "mbid": "37d9780b-f2df-4e48-b1ef-1b4f7104fb03"
+            }
+          ]
         }
       ]
     },
@@ -502,7 +746,25 @@
           "titre": "Bottega",
           "duree": "4:10",
           "duree_ms": 250040,
-          "mbid": "b792c05b-eace-48bd-9730-3764510f0927"
+          "mbid": "b792c05b-eace-48bd-9730-3764510f0927",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Kuluna",
+              "mbid": "22128cc2-b3af-4db2-8e36-09f43fe4b2f5"
+            },
+            {
+              "nom": "TVLM",
+              "mbid": "605435b2-59ee-492f-a522-eaf9d7646550"
+            },
+            {
+              "nom": "Nooche",
+              "mbid": "0d521085-d684-49c6-bdb6-1725745c9b4c"
+            }
+          ]
         },
         {
           "n": 6,
@@ -516,7 +778,17 @@
           "titre": "Best",
           "duree": "3:42",
           "duree_ms": 222493,
-          "mbid": "e6a3cd35-3062-4f00-94e1-bf057de3a0f0"
+          "mbid": "e6a3cd35-3062-4f00-94e1-bf057de3a0f0",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Rema",
+              "mbid": "720c46ba-a0e4-4b58-aee2-3bd70c70901f"
+            }
+          ]
         },
         {
           "n": 8,
@@ -537,14 +809,34 @@
           "titre": "WpointM",
           "duree": "4:30",
           "duree_ms": 269546,
-          "mbid": "6782121f-e988-4a8e-95a0-3c13f3293f6f"
+          "mbid": "6782121f-e988-4a8e-95a0-3c13f3293f6f",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Vrai OG",
           "duree": "3:38",
           "duree_ms": 217813,
-          "mbid": "274f4c28-ef89-416d-94d7-fb21f30a8d02"
+          "mbid": "274f4c28-ef89-416d-94d7-fb21f30a8d02",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Bné",
+              "mbid": "bb470918-f99e-4ad7-b5a3-4ea8ce17b79a"
+            }
+          ]
         },
         {
           "n": 12,
@@ -558,7 +850,17 @@
           "titre": "La vie d’un Homme",
           "duree": "3:44",
           "duree_ms": 223920,
-          "mbid": "ca03ed06-56b7-4c78-8811-286e5950ea97"
+          "mbid": "ca03ed06-56b7-4c78-8811-286e5950ea97",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Zaïko Langa Langa",
+              "mbid": "cf8a81b7-1c57-41fc-a890-67dc28cb9ccf"
+            }
+          ]
         },
         {
           "n": 14,
@@ -572,14 +874,34 @@
           "titre": "Jet Lag",
           "duree": "3:01",
           "duree_ms": 181000,
-          "mbid": "6df4ed74-5767-48df-9ca3-e44503d8ca55"
+          "mbid": "6df4ed74-5767-48df-9ca3-e44503d8ca55",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Jorja Smith",
+              "mbid": "d62614aa-ef2c-44cd-8a7b-91292755a1d0"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "La Nocturne",
           "duree": "3:41",
           "duree_ms": 221053,
-          "mbid": "3f857c62-1579-4fe5-af4f-578eb8ea2859"
+          "mbid": "3f857c62-1579-4fe5-af4f-578eb8ea2859",
+          "artistes": [
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            }
+          ]
         },
         {
           "n": 17,

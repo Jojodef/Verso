@@ -76,7 +76,17 @@
           "titre": "Beuh et liqueurs",
           "duree": "4:04",
           "duree_ms": 244000,
-          "mbid": "6df73f4d-0906-44ba-ad12-a2d8959b0483"
+          "mbid": "6df73f4d-0906-44ba-ad12-a2d8959b0483",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Ateyaba",
+              "mbid": "d91b0b0d-76e7-42ce-86be-1d058f479280"
+            }
+          ]
         },
         {
           "n": 4,
@@ -132,7 +142,17 @@
           "titre": "Bloody Mary",
           "duree": "3:33",
           "duree_ms": 213000,
-          "mbid": "8817331d-e466-42c2-9c58-b2bf14aa9657"
+          "mbid": "8817331d-e466-42c2-9c58-b2bf14aa9657",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Youssoupha",
+              "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f"
+            }
+          ]
         },
         {
           "n": 12,
@@ -257,7 +277,17 @@
           "titre": "No Love",
           "duree": "3:07",
           "duree_ms": 187000,
-          "mbid": "11b078cc-d532-4789-8804-721b53de7279"
+          "mbid": "11b078cc-d532-4789-8804-721b53de7279",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Marie Plassard",
+              "mbid": "6642510d-e83f-4d93-a0f5-00211b45fdfa"
+            }
+          ]
         },
         {
           "n": 7,
@@ -306,14 +336,34 @@
           "titre": "Les garçons ne pleurent pas",
           "duree": "4:35",
           "duree_ms": 275000,
-          "mbid": "5700126f-c6fc-4f76-b20a-6d30fcb0b809"
+          "mbid": "5700126f-c6fc-4f76-b20a-6d30fcb0b809",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Manu Dibango",
+              "mbid": "826b488f-5164-45ca-abc4-ab11b3c321eb"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Taciturne",
           "duree": "3:46",
           "duree_ms": 226000,
-          "mbid": "7ee5162b-6bcb-43ba-a017-61a6113c3c7f"
+          "mbid": "7ee5162b-6bcb-43ba-a017-61a6113c3c7f",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Dosseh",
+              "mbid": "1d69ce47-7ec6-4fac-a82e-40e66dfd34f6"
+            }
+          ]
         },
         {
           "n": 15,
@@ -389,7 +439,17 @@
           "titre": "Moins un",
           "duree": "3:23",
           "duree_ms": 203000,
-          "mbid": "39459d52-9f01-4da3-b572-e72522793fbb"
+          "mbid": "39459d52-9f01-4da3-b572-e72522793fbb",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
         },
         {
           "n": 3,
@@ -403,7 +463,17 @@
           "titre": "Maman m’aime",
           "duree": "2:41",
           "duree_ms": 161000,
-          "mbid": "d5d1132e-3248-4a71-bace-d7aa3418deda"
+          "mbid": "d5d1132e-3248-4a71-bace-d7aa3418deda",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "DA Uzi",
+              "mbid": "29c7887e-8d12-48a9-8cbb-19ae64f9857b"
+            }
+          ]
         },
         {
           "n": 5,
@@ -417,7 +487,17 @@
           "titre": "Je Wanda",
           "duree": "3:50",
           "duree_ms": 230000,
-          "mbid": "7e6bcafa-8763-4a70-b367-65329baf44bd"
+          "mbid": "7e6bcafa-8763-4a70-b367-65329baf44bd",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Tayc",
+              "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb"
+            }
+          ]
         },
         {
           "n": 7,
@@ -438,7 +518,17 @@
           "titre": "Le nord se souvient",
           "duree": "3:12",
           "duree_ms": 192000,
-          "mbid": "d8d180be-c46c-40e1-8a13-58fe1fa19f66"
+          "mbid": "d8d180be-c46c-40e1-8a13-58fe1fa19f66",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
         },
         {
           "n": 10,
@@ -452,14 +542,38 @@
           "titre": "Judas",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "1ab8f8bb-f347-4a51-8ec3-44954d996158"
+          "mbid": "1ab8f8bb-f347-4a51-8ec3-44954d996158",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Zefor",
+              "mbid": "b8e9808d-6594-40a1-955f-fdde01939031"
+            },
+            {
+              "nom": "Zikxo",
+              "mbid": "895f519e-0163-42e2-bd0e-77d3b6f2f362"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Ciel pleure",
           "duree": "3:18",
           "duree_ms": 198000,
-          "mbid": "fd566790-d56c-454c-8136-49dd307d1fe0"
+          "mbid": "fd566790-d56c-454c-8136-49dd307d1fe0",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            }
+          ]
         },
         {
           "n": 13,
@@ -513,14 +627,34 @@
           "titre": "AMG Performance",
           "duree": "4:19",
           "duree_ms": 259000,
-          "mbid": "5af2d93a-e6bf-421b-8c1c-f0cd76ff224e"
+          "mbid": "5af2d93a-e6bf-421b-8c1c-f0cd76ff224e",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Chrome Hearts",
           "duree": "2:49",
           "duree_ms": 169000,
-          "mbid": "cf472b31-d277-43d5-b602-b23ce01e821f"
+          "mbid": "cf472b31-d277-43d5-b602-b23ce01e821f",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 4,
@@ -534,21 +668,51 @@
           "titre": "Portes Suicide",
           "duree": "3:47",
           "duree_ms": 227000,
-          "mbid": "4c162350-a49d-4c28-a38c-40be9d96910b"
+          "mbid": "4c162350-a49d-4c28-a38c-40be9d96910b",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Pichichi Anderson",
           "duree": "1:48",
           "duree_ms": 108000,
-          "mbid": "20ae0be6-e199-4b43-af16-58e80810b9aa"
+          "mbid": "20ae0be6-e199-4b43-af16-58e80810b9aa",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Ma Baby",
           "duree": "3:18",
           "duree_ms": 198000,
-          "mbid": "28e69b8a-c768-40a2-8f80-5bcafa8d0ec3"
+          "mbid": "28e69b8a-c768-40a2-8f80-5bcafa8d0ec3",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 8,
@@ -562,7 +726,17 @@
           "titre": "L’univers Ne Nous Voit Pas Danser",
           "duree": "4:32",
           "duree_ms": 272000,
-          "mbid": "bc48e643-b563-4245-973d-7cdd2d4cc525"
+          "mbid": "bc48e643-b563-4245-973d-7cdd2d4cc525",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Akhenaton",
+              "mbid": "55808e24-5150-4abd-b86b-7c3d7a080da3"
+            }
+          ]
         },
         {
           "n": 10,
@@ -679,7 +853,17 @@
           "titre": "STACKS",
           "duree": "3:40",
           "duree_ms": 220160,
-          "mbid": "97c1f2d5-ed15-4f4c-a7fe-e762b0636333"
+          "mbid": "97c1f2d5-ed15-4f4c-a7fe-e762b0636333",
+          "artistes": [
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
         },
         {
           "n": 2,

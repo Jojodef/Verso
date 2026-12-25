@@ -1,11 +1,11 @@
 /* Tiroir d'annotation : explication d'une punchline, ou demande à décrypter. */
 import { useEffect, useRef, useState } from 'react';
-import { AL, S, P, O, XP, hc, ks } from '../../data/index.js';
+import { AL, S, P, O, XP, hc, ks, artistNamesOf } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { supabase } from '../../lib/supabase.js';
 import { isPropKey, matchSong, newId } from '../../store/proposals.js';
 import { useNav } from '../../store/useNav.js';
-import ArtistLink from '../ArtistLink.jsx';
+import { ArtistLinks } from '../ArtistLink.jsx';
 import { explList, getA, hasBest, nu, propOf, sc } from '../../store/selectors.js';
 import { SpecBadge } from '../Prestige.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -56,7 +56,7 @@ function Source({ id }) {
         {s.t}
       </button>{' '}
       <span className="mut">
-        · <ArtistLink name={al.ar} /> · {al.t}
+        · <ArtistLinks id={id} /> · {al.t}
       </span>
     </p>
   );
@@ -380,7 +380,7 @@ function Decoded({ k }) {
             ) : (
               'n’a pas noté le son'
             )}
-            {top.cat ? null : <SpecBadge u={au} ar={al.ar} />}
+            {top.cat ? null : <SpecBadge u={au} ar={artistNamesOf(id)} />}
           </p>
         </div>
         <ExplVote k={k} x={top} />
@@ -393,7 +393,7 @@ function Decoded({ k }) {
         </p>
       ) : null}
       <Explanation key={top.id} k={k} text={A.e} mine={mine} />
-      <OtherExplanations k={k} list={list.slice(1)} ar={al.ar} />
+      <OtherExplanations k={k} list={list.slice(1)} ar={artistNamesOf(id)} />
       {A.vid ? (
         <>
           <p className="mt-4 mb-2 font-semibold">Vidéo</p>
@@ -467,7 +467,7 @@ function Proposed({ k }) {
             <p className="min-w-0 flex-1 truncate font-bold">
               @{nu(st, top.u)} <Bdg u={top.u} />
             </p>
-            <SpecBadge u={top.u} ar={p.artist} />
+            <SpecBadge u={top.u} ar={p.s ? artistNamesOf(p.s) : p.artist} />
             <ExplVote k={k} x={top} />
           </div>
           {hasBest(list) ? (

@@ -2,6 +2,25 @@
 .prs {
   margin-top: 1.5rem;
 }
+.prs-f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.75rem;
+}
+.prs-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  font-size: 0.85rem;
+}
+.prs-r {
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
 .prs-a {
   display: flex;
   align-items: center;
@@ -67,11 +86,26 @@
   .prs-d {
     grid-template-columns: minmax(0, 1fr);
   }
+  .prs {
+    margin-top: 0.75rem;
+  }
+  .prs.rc {
+    padding: 0.8rem 0.9rem 0.55rem;
+  }
   .prs-a {
-    align-items: flex-start;
     gap: 0.9rem;
   }
   .pdisc {
-    width: 4.6rem;
+    width: 4.2rem;
+  }
+  .prs-f {
+    margin-top: 0.55rem;
+  }
+}
+/* très petit écran : l'icône ⓘ seule, à côté de « Partager ma carte » (le texte reste lu par les lecteurs d'écran) */
+@media (max-width: 359px) {
+  .prs-i {
+    justify-content: center;
+    min-width: 2.25rem;
   }
 }

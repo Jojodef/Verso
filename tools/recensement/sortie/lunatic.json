@@ -82,7 +82,17 @@
           "titre": "L’Effort de paix",
           "duree": "4:33",
           "duree_ms": 273466,
-          "mbid": "d8e0fdbb-762b-40e1-841e-8fa10c24dfdd"
+          "mbid": "d8e0fdbb-762b-40e1-841e-8fa10c24dfdd",
+          "artistes": [
+            {
+              "nom": "Lunatic",
+              "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9"
+            },
+            {
+              "nom": "Sir Doum’s",
+              "mbid": "7db73046-9d73-49cc-a8c5-5d24d711f6c7"
+            }
+          ]
         },
         {
           "n": 5,
@@ -103,14 +113,34 @@
           "titre": "Têtes brûlées",
           "duree": "4:18",
           "duree_ms": 258293,
-          "mbid": "0b3387d6-3b99-40ec-a75d-65e5954479d0"
+          "mbid": "0b3387d6-3b99-40ec-a75d-65e5954479d0",
+          "artistes": [
+            {
+              "nom": "45 Scientific",
+              "mbid": "6c76a0aa-49f3-45e9-892c-cc5c62d5e36b"
+            },
+            {
+              "nom": "Lunatic",
+              "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "92 I",
           "duree": "5:48",
           "duree_ms": 347800,
-          "mbid": "e07970c6-744d-407d-88eb-df8dab7325ab"
+          "mbid": "e07970c6-744d-407d-88eb-df8dab7325ab",
+          "artistes": [
+            {
+              "nom": "Lunatic",
+              "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9"
+            },
+            {
+              "nom": "Malekal Morte",
+              "mbid": "247a2d07-cfe2-4448-b822-2d09b51c79dc"
+            }
+          ]
         },
         {
           "n": 9,
@@ -138,7 +168,17 @@
           "titre": "Le silence n’est pas un oubli",
           "duree": "4:58",
           "duree_ms": 297573,
-          "mbid": "d303b32d-9a22-4149-bed3-4e365c314ae0"
+          "mbid": "d303b32d-9a22-4149-bed3-4e365c314ae0",
+          "artistes": [
+            {
+              "nom": "Lunatic",
+              "mbid": "c4dc0648-cf89-4e38-81de-28ab8a2a41b9"
+            },
+            {
+              "nom": "KeyDJ",
+              "mbid": "728126ab-034f-4891-9697-8e2f602c7aed"
+            }
+          ]
         },
         {
           "n": 13,

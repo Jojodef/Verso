@@ -236,7 +236,17 @@
           "titre": "Ι. Peur d’être père",
           "duree": "3:25",
           "duree_ms": 204907,
-          "mbid": "e3805f49-8609-43df-a232-883db677afd6"
+          "mbid": "e3805f49-8609-43df-a232-883db677afd6",
+          "artistes": [
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            },
+            {
+              "nom": "Youri Botterman",
+              "mbid": "6512f3df-f04a-4a54-a4eb-d022d1982216"
+            }
+          ]
         },
         {
           "n": 10,
@@ -342,7 +352,17 @@
           "titre": "Silence",
           "duree": "2:08",
           "duree_ms": 127653,
-          "mbid": "c9fdcf05-d606-42ce-a202-32d98c828d45"
+          "mbid": "c9fdcf05-d606-42ce-a202-32d98c828d45",
+          "artistes": [
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            },
+            {
+              "nom": "Angèle",
+              "mbid": "dcd4701d-64ec-443d-bfbf-73fc87c44bd6"
+            }
+          ]
         },
         {
           "n": 6,
@@ -541,14 +561,34 @@
           "titre": "BXL ZOO",
           "duree": "3:21",
           "duree_ms": 201333,
-          "mbid": "f0b291de-0508-49fc-91f2-91c41c8acd08"
+          "mbid": "f0b291de-0508-49fc-91f2-91c41c8acd08",
+          "artistes": [
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "CŒUR EN MIETTES",
           "duree": "3:28",
           "duree_ms": 208040,
-          "mbid": "cd4bb1b5-cfc2-4383-a63f-da8116b00c27"
+          "mbid": "cd4bb1b5-cfc2-4383-a63f-da8116b00c27",
+          "artistes": [
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            },
+            {
+              "nom": "Lous and the Yakuza",
+              "mbid": "8a33dcf0-64b8-428c-8b64-828f8d85e2bb"
+            }
+          ]
         },
         {
           "n": 8,
@@ -583,7 +623,17 @@
           "titre": "FAIS ÇA BIEN",
           "duree": "3:22",
           "duree_ms": 202360,
-          "mbid": "918f8ae7-d8f1-4953-94b3-f85b3bea8981"
+          "mbid": "918f8ae7-d8f1-4953-94b3-f85b3bea8981",
+          "artistes": [
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            },
+            {
+              "nom": "Fally Ipupa",
+              "mbid": "455a23c4-ec18-4e87-893d-db79514eb50b"
+            }
+          ]
         },
         {
           "n": 13,

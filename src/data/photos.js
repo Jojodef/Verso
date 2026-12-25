@@ -9,6 +9,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Alonzo,_lors_du_concert_du_ZEVENT_2025_-_04.jpg',
     at: [0.63, 0.5, 0.95],
   },
+  'aya-nakamura': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Aya_Nakamura_IMG_4756_%28cropped%29.jpg/960px-Aya_Nakamura_IMG_4756_%28cropped%29.jpg',
+    by: 'Mathis.aclr',
+    lic: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:Aya_Nakamura_IMG_4756_(cropped).jpg',
+  },
   'bigflo-oli': {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/P2N2019BigfloOli_16_%28cropped%29.jpg/960px-P2N2019BigfloOli_16_%28cropped%29.jpg',
     by: 'Selbymay',
@@ -49,6 +55,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:P2N2023Gazo_2.jpg',
     at: [0.48, 0.5, 1],
   },
+  gims: {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Ma%C3%AEtre_Gims_Cannes_2016.jpg',
+    by: 'Georges Biard',
+    lic: 'CC BY-SA 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Ma%C3%AEtre_Gims_Cannes_2016.jpg',
+  },
   gradur: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gradur.jpg/960px-Gradur.jpg',
     by: 'J24N',
@@ -68,6 +80,24 @@ export const PHOTOS = {
     lic: 'CC BY-SA 3.0',
     page: 'https://commons.wikimedia.org/wiki/File:IAM_-_F%C3%AAte_de_l%27Humanit%C3%A9_2014_-_003.jpg',
     at: [0.52, 0.5, 1],
+  },
+  isha: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/IshaConcert.jpg/960px-IshaConcert.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:IshaConcert.jpg',
+  },
+  jeanjass: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Huma2023CaballeroJeanJass_6.jpg/960px-Huma2023CaballeroJeanJass_6.jpg',
+    by: 'Selbymay',
+    lic: 'CC BY 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Huma2023CaballeroJeanJass_6.jpg',
+  },
+  jolagreen23: {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/4/47/Jolagreen23.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Jolagreen23.jpg',
   },
   jul: {
     img: 'https://upload.wikimedia.org/wikipedia/commons/0/08/JUL_-_Julien_Mari_2018.jpg',
@@ -97,6 +127,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:KobaLaD.jpg',
     at: [0.36, 0.32, 0.62],
   },
+  'la-feve': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/LaF%C3%A8ve.jpg/960px-LaF%C3%A8ve.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:LaF%C3%A8ve.jpg',
+  },
   'la-fouine': {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/La_Fouine.jpg/960px-La_Fouine.jpg',
     by: 'BACHELOR45',
@@ -116,6 +152,18 @@ export const PHOTOS = {
     lic: 'CC BY 3.0',
     page: 'https://commons.wikimedia.org/wiki/File:Lacrim_en_2012.png',
     at: [0.55, 0.38, 0.75],
+  },
+  'limsa-d-aulnay': {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/9/93/Limsa.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Limsa.jpg',
+  },
+  makala: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Makala_at_2026_Montreux_Jazz_Festival-6.jpg/960px-Makala_at_2026_Montreux_Jazz_Festival-6.jpg',
+    by: 'CamilaAlves.raf',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Makala_at_2026_Montreux_Jazz_Festival-6.jpg',
   },
   'mc-solaar': {
     img: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/MC_Solaar_Invit%C3%A9_du_RH_Factor.jpg',
@@ -208,6 +256,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Supreme_NTM_festivalbeauregard_jbquentin2019.jpg',
     at: [0.53, 0.5, 0.9],
   },
+  theodora: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Theodora_Cannes_Film_Festival_2026_01_%28cropped%29.jpg/960px-Theodora_Cannes_Film_Festival_2026_01_%28cropped%29.jpg',
+    by: 'Gabriel Hutchinson',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Theodora_Cannes_Film_Festival_2026_01_(cropped).jpg',
+  },
   tiakola: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/TiakolaConcert.jpg/960px-TiakolaConcert.jpg',
     by: 'J24N',
@@ -227,5 +281,11 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Werenoi.jpg',
     at: [0.5, 0.33, 0.9],
+  },
+  ziak: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/ZiakNeuchatel.jpg/960px-ZiakNeuchatel.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:ZiakNeuchatel.jpg',
   },
 };

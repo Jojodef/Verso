@@ -1,4 +1,31 @@
-/* Pochette typographique de secours (aucun visage), partagée par vers-catalogue.mjs et scripts/sync-frise.mjs. */
+/* Les pochettes : la vraie existe-t-elle sur Cover Art Archive (recenser.mjs, reverifier-pochettes.mjs), et la pochette
+   typographique de secours (aucun visage), partagée par vers-catalogue.mjs et scripts/sync-frise.mjs. */
+
+/**
+ * La pochette existe-t-elle ? true (Cover Art Archive redirige vers son hébergeur : inutile de suivre), false (404), null
+ * (pas de réponse après plusieurs essais : on ne sait pas, et ce n'est pas « non »).
+ */
+export async function pochetteRepond(
+  url,
+  { ua, demander = fetch, attendre = ms => new Promise(r => setTimeout(r, ms)), attentes = [2000, 5000, 15000] } = {}
+) {
+  for (let essai = 0; ; essai++) {
+    try {
+      const res = await demander(url, {
+        method: 'HEAD',
+        redirect: 'manual',
+        headers: { 'User-Agent': ua },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (res.status === 404) return false;
+      if (res.ok || [301, 302, 307, 308].includes(res.status)) return true;
+    } catch {
+      /* réseau : on redemande */
+    }
+    if (essai >= attentes.length) return null;
+    await attendre(attentes[essai]);
+  }
+}
 
 /* fond de pochette, étiquette de vinyle, texte : toujours une couleur de la charte */
 export const PALETTE = [

@@ -27,6 +27,12 @@ const PATHS = {
   mu: '<path d="M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5"/>',
   ch: '<path d="M6 9l6 6 6-6"/>',
   dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  i: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>',
+  // onglets : boussole, guillemets, écran vertical ; « ext » : ouvre un autre site
+  co: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  qt: '<path d="M10 7H5v6h5v-1c0 2.4-1.2 4-3.5 5M19 7h-5v6h5v-1c0 2.4-1.2 4-3.5 5"/>',
+  vd: '<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>',
 };
 
 /** <Icon n="h" fill /> : n = nom, fill = plein (cœur, lecture…), size = taille en px. */

@@ -69,7 +69,17 @@
           "titre": "Mon âme",
           "duree": "4:26",
           "duree_ms": 266386,
-          "mbid": "7b22f029-784c-4e41-87ea-e97f1553de24"
+          "mbid": "7b22f029-784c-4e41-87ea-e97f1553de24",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Sneazzy",
+              "mbid": "721fb557-32d7-4dbb-ac24-6cfac6f2266d"
+            }
+          ]
         },
         {
           "n": 3,
@@ -111,14 +121,34 @@
           "titre": "Reuf",
           "duree": "5:27",
           "duree_ms": 327280,
-          "mbid": "e795ae23-ffb4-4df0-9b25-a39a8112d86c"
+          "mbid": "e795ae23-ffb4-4df0-9b25-a39a8112d86c",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Ed Sheeran",
+              "mbid": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "La Moue des morts",
           "duree": "4:32",
           "duree_ms": 272253,
-          "mbid": "68c139f5-13ca-477c-b854-09f7e630eb47"
+          "mbid": "68c139f5-13ca-477c-b854-09f7e630eb47",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "$-Crew",
+              "mbid": "811ce22a-0974-448c-ab8d-42629857e1ad"
+            }
+          ]
         },
         {
           "n": 10,
@@ -139,14 +169,38 @@
           "titre": "Ma dope",
           "duree": "3:47",
           "duree_ms": 227400,
-          "mbid": "f7354e52-43cc-42b3-9a73-4c1ad9e9cd83"
+          "mbid": "f7354e52-43cc-42b3-9a73-4c1ad9e9cd83",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Jeux d’ombres",
           "duree": "3:49",
           "duree_ms": 228946,
-          "mbid": "13e8b34a-cc52-42db-8c89-01e17386f945"
+          "mbid": "13e8b34a-cc52-42db-8c89-01e17386f945",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Doums",
+              "mbid": "1a38eb50-a481-439b-8f03-1a4ea511d682"
+            },
+            {
+              "nom": "Amber‐Simone",
+              "mbid": "709b3f74-5d06-470e-a1ae-5325231bb37c"
+            }
+          ]
         },
         {
           "n": 14,
@@ -160,7 +214,17 @@
           "titre": "Princesse",
           "duree": "4:26",
           "duree_ms": 265706,
-          "mbid": "eecd6f10-a3e6-40cb-8549-9e98ebb27038"
+          "mbid": "eecd6f10-a3e6-40cb-8549-9e98ebb27038",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Nemir",
+              "mbid": "d4dcd067-fa98-4af0-8a07-6a47ced6814d"
+            }
+          ]
         },
         {
           "n": 16,
@@ -174,14 +238,34 @@
           "titre": "Point d’interrogation",
           "duree": "3:39",
           "duree_ms": 219120,
-          "mbid": "5f9c2b5d-66e0-4d27-ba62-f0695ac6fc80"
+          "mbid": "5f9c2b5d-66e0-4d27-ba62-f0695ac6fc80",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
         },
         {
           "n": 18,
           "titre": "Être humain",
           "duree": "4:50",
           "duree_ms": 290186,
-          "mbid": "ed9c268d-7f60-4147-b01c-19da03e24590"
+          "mbid": "ed9c268d-7f60-4147-b01c-19da03e24590",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Amber‐Simone",
+              "mbid": "709b3f74-5d06-470e-a1ae-5325231bb37c"
+            }
+          ]
         }
       ]
     },
@@ -247,35 +331,89 @@
           "titre": "Avant tu riais",
           "duree": "5:06",
           "duree_ms": 306320,
-          "mbid": "f256ce21-40a2-41a7-8fd5-57cf20a4b9e4"
+          "mbid": "f256ce21-40a2-41a7-8fd5-57cf20a4b9e4",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Clara Luciani",
+              "mbid": "a6386935-e6ee-4aaa-aaa8-70f56b79bc29"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Esquimaux",
           "duree": "3:25",
           "duree_ms": 204893,
-          "mbid": "b666f4c3-946f-4faf-bb3e-30d182a7dd90"
+          "mbid": "b666f4c3-946f-4faf-bb3e-30d182a7dd90",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Népal",
+              "mbid": "85a55a8c-c042-40d6-9dc5-fb85d0d926cf"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "O.D.",
           "duree": "4:02",
           "duree_ms": 242106,
-          "mbid": "9e725f56-c819-4b21-9025-c559bcf26702"
+          "mbid": "9e725f56-c819-4b21-9025-c559bcf26702",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Murkage Dave",
+              "mbid": "9f02af13-3bc8-4aef-9d0a-d2996d67cba2"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Vinyle",
           "duree": "4:52",
           "duree_ms": 292480,
-          "mbid": "80cd0f7a-bb3c-4891-8dd4-c0db44d317b3"
+          "mbid": "80cd0f7a-bb3c-4891-8dd4-c0db44d317b3",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Saturne",
           "duree": "6:03",
           "duree_ms": 363213,
-          "mbid": "d34619b1-5266-40a7-aa99-d6f1284a5917"
+          "mbid": "d34619b1-5266-40a7-aa99-d6f1284a5917",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Sneazzy",
+              "mbid": "721fb557-32d7-4dbb-ac24-6cfac6f2266d"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            }
+          ]
         },
         {
           "n": 10,
@@ -289,7 +427,29 @@
           "titre": "Le Regard des gens",
           "duree": "3:29",
           "duree_ms": 208946,
-          "mbid": "63e0a667-f36d-416d-b6b5-e2aa82290aac"
+          "mbid": "63e0a667-f36d-416d-b6b5-e2aa82290aac",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Nemir",
+              "mbid": "d4dcd067-fa98-4af0-8a07-6a47ced6814d"
+            },
+            {
+              "nom": "2zer",
+              "mbid": "dc616cec-4eaf-4684-ac03-ca43d1d6bf15"
+            },
+            {
+              "nom": "Mekra",
+              "mbid": "0008442e-fb0c-4e06-88df-40b6339beea4"
+            },
+            {
+              "nom": "Doums",
+              "mbid": "1a38eb50-a481-439b-8f03-1a4ea511d682"
+            }
+          ]
         },
         {
           "n": 12,
@@ -303,14 +463,38 @@
           "titre": "Besoin de sens",
           "duree": "3:50",
           "duree_ms": 229760,
-          "mbid": "ba85be07-db44-4391-93a0-694d416f372e"
+          "mbid": "ba85be07-db44-4391-93a0-694d416f372e",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Framal",
+              "mbid": "e163b358-b41a-4da0-96a2-1870a9365b41"
+            },
+            {
+              "nom": "Jazzy Bazz",
+              "mbid": "c6b786b4-0695-4fdc-954d-09612e74d9aa"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Nekketsu",
           "duree": "3:35",
           "duree_ms": 214746,
-          "mbid": "16cecfb5-ae99-491f-9f3d-3fca847e608a"
+          "mbid": "16cecfb5-ae99-491f-9f3d-3fca847e608a",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Crystal Kay",
+              "mbid": "86443348-fd26-48cf-bd13-7ea7fa27505c"
+            }
+          ]
         }
       ]
     },
@@ -447,14 +631,34 @@
           "titre": "Elle pleut",
           "duree": "4:47",
           "duree_ms": 287000,
-          "mbid": "c1bee759-606a-4ef7-b9e4-fe4a3e514377"
+          "mbid": "c1bee759-606a-4ef7-b9e4-fe4a3e514377",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Nemir",
+              "mbid": "d4dcd067-fa98-4af0-8a07-6a47ced6814d"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Dans l’univers",
           "duree": "4:04",
           "duree_ms": 244000,
-          "mbid": "00e5ad5e-3d10-420a-92ec-01da00525690"
+          "mbid": "00e5ad5e-3d10-420a-92ec-01da00525690",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Vanessa Paradis",
+              "mbid": "46193c80-959a-499d-b42f-f33ba7b9b18e"
+            }
+          ]
         },
         {
           "n": 11,
@@ -468,7 +672,17 @@
           "titre": "Tricheur",
           "duree": "4:08",
           "duree_ms": 248000,
-          "mbid": "4b6227ff-9d1c-4b9c-870e-6c19b8af014e"
+          "mbid": "4b6227ff-9d1c-4b9c-870e-6c19b8af014e",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
         },
         {
           "n": 13,
@@ -482,7 +696,17 @@
           "titre": "Compte les hommes",
           "duree": "4:11",
           "duree_ms": 251000,
-          "mbid": "74c606bd-8e4e-4e29-955f-84cd2e78465a"
+          "mbid": "74c606bd-8e4e-4e29-955f-84cd2e78465a",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
         },
         {
           "n": 15,
@@ -503,7 +727,17 @@
           "titre": "Pixels",
           "duree": "3:53",
           "duree_ms": 233000,
-          "mbid": "071917b8-ceb0-489a-8412-44b85d654bfc"
+          "mbid": "071917b8-ceb0-489a-8412-44b85d654bfc",
+          "artistes": [
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Crystal Kay",
+              "mbid": "86443348-fd26-48cf-bd13-7ea7fa27505c"
+            }
+          ]
         },
         {
           "n": 18,

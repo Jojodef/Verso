@@ -2,12 +2,12 @@
    Ce n'est pas une fenêtre modale : la page reste utilisable, et le panneau reste ouvert quand on navigue.
    Les adresses sont revérifiées par lib/media.js avant d'être mises dans une iframe. */
 import { useEffect, useRef } from 'react';
-import { AL, S } from '../../data/index.js';
+import { AL, S, artistLine } from '../../data/index.js';
 import { mediaOf, soundcloudEmbed, youtubeEmbed } from '../../lib/media.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { useNav } from '../../store/useNav.js';
-import ArtistLink from '../ArtistLink.jsx';
+import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
 
@@ -45,7 +45,7 @@ export default function ListenPanel() {
       tabIndex={-1}
       className="lpn"
       role="complementary"
-      aria-label={`Lecteur : ${s.t}, ${al.ar}`}
+      aria-label={`Lecteur : ${s.t}, ${artistLine(lp.s)}`}
     >
       <div className="lpn-h">
         <div className="cv-s">
@@ -55,7 +55,7 @@ export default function ListenPanel() {
           <p className="mut meta text-xs">Écoute</p>
           <p className="truncate font-semibold">{s.t}</p>
           <p className="mut truncate text-sm">
-            <ArtistLink name={al.ar} />
+            <ArtistLinks id={lp.s} />
           </p>
         </div>
         <button className="lpn-x" onClick={() => dispatch({ type: 'lpx' })} aria-label="Fermer le lecteur">
@@ -84,7 +84,7 @@ export default function ListenPanel() {
             key={'yt' + m.yt}
             className="lpn-yt"
             src={youtubeEmbed(m.yt)}
-            title={`Clip de ${s.t}, ${al.ar} (YouTube)`}
+            title={`Clip de ${s.t}, ${artistLine(lp.s)} (YouTube)`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
@@ -94,7 +94,7 @@ export default function ListenPanel() {
             key={'sc' + m.sc}
             className="lpn-sc"
             src={soundcloudEmbed(m.sc)}
-            title={`${s.t}, ${al.ar} (SoundCloud)`}
+            title={`${s.t}, ${artistLine(lp.s)} (SoundCloud)`}
             allow="autoplay"
           />
         )}

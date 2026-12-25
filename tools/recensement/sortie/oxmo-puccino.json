@@ -115,7 +115,29 @@
           "titre": "24 heures à vivre",
           "duree": "3:57",
           "duree_ms": 237000,
-          "mbid": "02459133-9057-4125-ab32-dd831cb1881d"
+          "mbid": "02459133-9057-4125-ab32-dd831cb1881d",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Akhenaton",
+              "mbid": "55808e24-5150-4abd-b86b-7c3d7a080da3"
+            },
+            {
+              "nom": "Freeman",
+              "mbid": "a0f75853-5a40-4ede-a531-5c058f066876"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            },
+            {
+              "nom": "Pit Baccardi",
+              "mbid": "324cf6ef-2a29-483b-b7d8-8a1a534079a5"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -131,7 +153,17 @@
           "titre": "Le jour où tu partiras",
           "duree": "4:30",
           "duree_ms": 270000,
-          "mbid": "3e43cb84-3007-4ac7-9c82-f9f3626b0125"
+          "mbid": "3e43cb84-3007-4ac7-9c82-f9f3626b0125",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "K‐Reen",
+              "mbid": "b644b407-e8f0-4129-a4fd-44139596112d"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -155,7 +187,17 @@
           "titre": "Mensongeur",
           "duree": "4:17",
           "duree_ms": 257000,
-          "mbid": "fe6851ae-6efb-4750-80d2-74c41c82e7b1"
+          "mbid": "fe6851ae-6efb-4750-80d2-74c41c82e7b1",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "K‐Reen",
+              "mbid": "b644b407-e8f0-4129-a4fd-44139596112d"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -163,7 +205,17 @@
           "titre": "La Lettre (Tant de choses à dire)",
           "duree": "3:48",
           "duree_ms": 228000,
-          "mbid": "237ec200-454f-4f28-bd24-d8b4bda22209"
+          "mbid": "237ec200-454f-4f28-bd24-d8b4bda22209",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Freeman",
+              "mbid": "a0f75853-5a40-4ede-a531-5c058f066876"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -171,7 +223,17 @@
           "titre": "La Loi du point final",
           "duree": "3:32",
           "duree_ms": 212000,
-          "mbid": "3d8025d7-378a-482e-b5a9-e2a11ed3c807"
+          "mbid": "3d8025d7-378a-482e-b5a9-e2a11ed3c807",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Lino",
+              "mbid": "940a9649-efd1-4cf0-b682-19331f2dbb27"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -302,7 +364,17 @@
           "titre": "Premier Suicide",
           "duree": "4:37",
           "duree_ms": 277000,
-          "mbid": "bfb52ed6-cbf1-4af9-8d0f-c3ec0cf7b282"
+          "mbid": "bfb52ed6-cbf1-4af9-8d0f-c3ec0cf7b282",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Le Célèbre Bauza",
+              "mbid": "b5c9a3f4-66b8-4c51-87b2-4deaa34d009b"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -310,7 +382,17 @@
           "titre": "Fais-le pour moi",
           "duree": "4:07",
           "duree_ms": 247000,
-          "mbid": "7bca9166-e4dd-4da3-a618-4f1b097aaa68"
+          "mbid": "7bca9166-e4dd-4da3-a618-4f1b097aaa68",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Keity Slake",
+              "mbid": "c388892a-4350-42c0-aeb7-82e01a26afc2"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -318,7 +400,17 @@
           "titre": "À ton enterrement",
           "duree": "5:02",
           "duree_ms": 302000,
-          "mbid": "657f4f76-b0bd-4f86-8ec1-97620a6c2de4"
+          "mbid": "657f4f76-b0bd-4f86-8ec1-97620a6c2de4",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Dany Dan",
+              "mbid": "9a8b9d3d-f5f1-46c2-8f1a-ad1f7783e62c"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -342,7 +434,21 @@
           "titre": "Balance la sauce",
           "duree": "4:18",
           "duree_ms": 258000,
-          "mbid": "e8c25ae9-10f8-4e44-baac-ae3f635cbdb6"
+          "mbid": "e8c25ae9-10f8-4e44-baac-ae3f635cbdb6",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Diesel",
+              "mbid": "7a9daf8e-fed4-467d-a414-94ed305bf70e"
+            },
+            {
+              "nom": "Dadoo",
+              "mbid": "212084fe-50b8-4e0c-8dea-cb63ac1d810f"
+            }
+          ]
         },
         {
           "disque": 3,
@@ -358,7 +464,17 @@
           "titre": "Antidiplomate",
           "duree": "4:15",
           "duree_ms": 255000,
-          "mbid": "9995d8eb-831e-4896-8f80-1952b0dcf225"
+          "mbid": "9995d8eb-831e-4896-8f80-1952b0dcf225",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "S-Kiv",
+              "mbid": "8ba95b45-fd5d-4b7e-8528-1d60770c4ece"
+            }
+          ]
         },
         {
           "disque": 3,
@@ -366,7 +482,17 @@
           "titre": "Les Raisons du crime",
           "duree": "4:05",
           "duree_ms": 245000,
-          "mbid": "5ce52beb-3204-4797-bebc-34694bb22706"
+          "mbid": "5ce52beb-3204-4797-bebc-34694bb22706",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Intouchable",
+              "mbid": "e1172e95-bc91-4815-be5e-a083a9359628"
+            }
+          ]
         },
         {
           "disque": 3,
@@ -473,7 +599,17 @@
           "titre": "Nous aurions pu",
           "duree": "3:32",
           "duree_ms": 212000,
-          "mbid": "ef0bf942-68d5-4aa9-bb91-c579478f363f"
+          "mbid": "ef0bf942-68d5-4aa9-bb91-c579478f363f",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "K‐Reen",
+              "mbid": "b644b407-e8f0-4129-a4fd-44139596112d"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -497,7 +633,17 @@
           "titre": "Un flingue et des roses",
           "duree": "4:03",
           "duree_ms": 243000,
-          "mbid": "265a8d67-62e4-44a4-9eff-0085f74df281"
+          "mbid": "265a8d67-62e4-44a4-9eff-0085f74df281",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Kool Shen",
+              "mbid": "386b69b4-e188-4f4f-8b2d-2a375fc6608d"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -513,7 +659,21 @@
           "titre": "Warriorz",
           "duree": "5:03",
           "duree_ms": 303000,
-          "mbid": "dcb74025-e554-4419-8332-3ece0450888b"
+          "mbid": "dcb74025-e554-4419-8332-3ece0450888b",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Le Célèbre Bauza",
+              "mbid": "b5c9a3f4-66b8-4c51-87b2-4deaa34d009b"
+            },
+            {
+              "nom": "Mam’s Maniolo",
+              "mbid": "cdc1f449-151b-4ce0-8188-51b34e65ed8c"
+            }
+          ]
         }
       ]
     },
@@ -539,84 +699,204 @@
           "titre": "Perdre et gagner",
           "duree": "3:30",
           "duree_ms": 210133,
-          "mbid": "f7b417ae-6f18-45f8-97eb-c1f3845f29cd"
+          "mbid": "f7b417ae-6f18-45f8-97eb-c1f3845f29cd",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "Au Lipopette Bar",
           "duree": "3:27",
           "duree_ms": 206746,
-          "mbid": "780d9dc4-01d5-4444-ab09-7098c0b36eaf"
+          "mbid": "780d9dc4-01d5-4444-ab09-7098c0b36eaf",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Quoi qu’il en soit",
           "duree": "5:00",
           "duree_ms": 300213,
-          "mbid": "ec32d867-cf8b-461f-ac80-aef68605cff1"
+          "mbid": "ec32d867-cf8b-461f-ac80-aef68605cff1",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Depuis…",
           "duree": "0:44",
           "duree_ms": 44266,
-          "mbid": "b56b0b7d-4405-466e-b15e-23b475de2985"
+          "mbid": "b56b0b7d-4405-466e-b15e-23b475de2985",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "Où est Billie ?",
           "duree": "2:38",
           "duree_ms": 158133,
-          "mbid": "45e69546-6013-4081-b363-55a8d6dc71f8"
+          "mbid": "45e69546-6013-4081-b363-55a8d6dc71f8",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Conte de fée",
           "duree": "2:48",
           "duree_ms": 168080,
-          "mbid": "acf04705-c3b1-4df8-8a7e-21a4285c6aff"
+          "mbid": "acf04705-c3b1-4df8-8a7e-21a4285c6aff",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Tito",
           "duree": "3:56",
           "duree_ms": 236373,
-          "mbid": "6449d180-80af-4cc2-af1b-be2404976afd"
+          "mbid": "6449d180-80af-4cc2-af1b-be2404976afd",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "La Roulette russe",
           "duree": "3:00",
           "duree_ms": 239666,
-          "mbid": "4d70e9f2-2e9d-4476-a6f6-6a6197f19b50"
+          "mbid": "4d70e9f2-2e9d-4476-a6f6-6a6197f19b50",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Black Popaye",
           "duree": "3:21",
           "duree_ms": 200813,
-          "mbid": "2450fbef-3e5e-42ac-8ee5-b549b95b0a2e"
+          "mbid": "2450fbef-3e5e-42ac-8ee5-b549b95b0a2e",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Ceux qui disent…",
           "duree": "0:52",
           "duree_ms": 52066,
-          "mbid": "67423626-f4fc-44d2-a41b-3d219e136bae"
+          "mbid": "67423626-f4fc-44d2-a41b-3d219e136bae",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "La Femme de sa nuit",
           "duree": "3:58",
           "duree_ms": 237746,
-          "mbid": "149a0d5e-e4a6-4384-8eb4-c747aec2bee7"
+          "mbid": "149a0d5e-e4a6-4384-8eb4-c747aec2bee7",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Nirvana",
           "duree": "9:51",
           "duree_ms": 591106,
-          "mbid": "653eaaed-adde-4cfa-9cee-29fd33f590ea"
+          "mbid": "653eaaed-adde-4cfa-9cee-29fd33f590ea",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "The Jazzbastards",
+              "mbid": "22c3f3ae-95d9-4f76-825b-e7e0e2ac1c3d"
+            }
+          ]
         }
       ]
     },
@@ -651,7 +931,17 @@
           "titre": "Tirer des traits",
           "duree": null,
           "duree_ms": null,
-          "mbid": "22ee696e-dee6-4117-a0c0-c8069eb6f7ac"
+          "mbid": "22ee696e-dee6-4117-a0c0-c8069eb6f7ac",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Sly Johnson",
+              "mbid": "d3bc69e1-9c0c-4cf0-a9e7-41a6625ae908"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -675,7 +965,17 @@
           "titre": "Partir 5 minutes",
           "duree": null,
           "duree_ms": null,
-          "mbid": "bdd5133d-b661-4488-8830-b049e9c0805c"
+          "mbid": "bdd5133d-b661-4488-8830-b049e9c0805c",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Sly Johnson",
+              "mbid": "d3bc69e1-9c0c-4cf0-a9e7-41a6625ae908"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -691,7 +991,17 @@
           "titre": "L’Arme de paix",
           "duree": null,
           "duree_ms": null,
-          "mbid": "4a5f8a51-bf85-43c7-bcb5-14c496e7cf91"
+          "mbid": "4a5f8a51-bf85-43c7-bcb5-14c496e7cf91",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "K’naan",
+              "mbid": "ee421ee4-f861-405d-8730-29cb512dfdbd"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -707,7 +1017,17 @@
           "titre": "Sur la route d’Amsterdam",
           "duree": null,
           "duree_ms": null,
-          "mbid": "9c619de0-bfd5-4830-9d7c-4654e0c0d9c3"
+          "mbid": "9c619de0-bfd5-4830-9d7c-4654e0c0d9c3",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Olivia Ruiz",
+              "mbid": "5083e4bf-3246-4ab9-a6d3-23be8db8db2c"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -715,7 +1035,17 @@
           "titre": "À sens inverse",
           "duree": null,
           "duree_ms": null,
-          "mbid": "1d81677b-74aa-407b-ab51-9bfeb90db283"
+          "mbid": "1d81677b-74aa-407b-ab51-9bfeb90db283",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Ben",
+              "mbid": "3ebeee26-e228-4782-8e27-bcf151d7317f"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -785,7 +1115,17 @@
           "titre": "La Danse couchée",
           "duree": "3:36",
           "duree_ms": 216000,
-          "mbid": "943218a6-8369-4bf0-b008-05c707d0051b"
+          "mbid": "943218a6-8369-4bf0-b008-05c707d0051b",
+          "artistes": [
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Mai Lan",
+              "mbid": "65b1de19-50cb-49fe-b802-d1d8616f9ebe"
+            }
+          ]
         },
         {
           "n": 6,
@@ -853,105 +1193,255 @@
           "titre": "Introduction",
           "duree": "3:26",
           "duree_ms": 206000,
-          "mbid": "c90d576d-b33b-494e-aa0b-6fec7f5c69b1"
+          "mbid": "c90d576d-b33b-494e-aa0b-6fec7f5c69b1",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "Tomber longtemps",
           "duree": "4:04",
           "duree_ms": 244000,
-          "mbid": "eda94a8f-c305-499d-8e6d-49d69e87a649"
+          "mbid": "eda94a8f-c305-499d-8e6d-49d69e87a649",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Jamais quand il faut",
           "duree": "4:49",
           "duree_ms": 288960,
-          "mbid": "5eccccf3-e704-4b78-8224-2a10db92373b"
+          "mbid": "5eccccf3-e704-4b78-8224-2a10db92373b",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "La Course au caucus",
           "duree": "4:17",
           "duree_ms": 256507,
-          "mbid": "162ee343-f889-478c-991c-09c2b891598f"
+          "mbid": "162ee343-f889-478c-991c-09c2b891598f",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "La Porte bonheur",
           "duree": "4:10",
           "duree_ms": 249707,
-          "mbid": "1b7819fb-2195-432d-8374-5c4f89578c61"
+          "mbid": "1b7819fb-2195-432d-8374-5c4f89578c61",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Interlude",
           "duree": "1:58",
           "duree_ms": 118013,
-          "mbid": "93648a88-3407-45f7-a85b-28460e9a4a40"
+          "mbid": "93648a88-3407-45f7-a85b-28460e9a4a40",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Les Conseils d’une chenille",
           "duree": "3:45",
           "duree_ms": 225160,
-          "mbid": "66d75eaa-a2d7-4fe6-8cac-c58613816968"
+          "mbid": "66d75eaa-a2d7-4fe6-8cac-c58613816968",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Interlude 2",
           "duree": "2:02",
           "duree_ms": 122400,
-          "mbid": "914525a6-bdaa-420c-8fbe-7aa1bd8aa973"
+          "mbid": "914525a6-bdaa-420c-8fbe-7aa1bd8aa973",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Poivre et cochon",
           "duree": "5:50",
           "duree_ms": 350360,
-          "mbid": "b8a6a6a8-27ca-4c2f-8603-f7d8ba282334"
+          "mbid": "b8a6a6a8-27ca-4c2f-8603-f7d8ba282334",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "L’Heure du T",
           "duree": "4:22",
           "duree_ms": 261827,
-          "mbid": "d74da776-f7d2-40d0-b25b-c2a438660332"
+          "mbid": "d74da776-f7d2-40d0-b25b-c2a438660332",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Le Destin des cartes",
           "duree": "3:29",
           "duree_ms": 209107,
-          "mbid": "ce0dec5a-96ab-4c6e-b70a-029585957086"
+          "mbid": "ce0dec5a-96ab-4c6e-b70a-029585957086",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Partie de croquet",
           "duree": "5:51",
           "duree_ms": 351493,
-          "mbid": "ed83f7ec-83b8-4a0a-b9be-4dc928359744"
+          "mbid": "ed83f7ec-83b8-4a0a-b9be-4dc928359744",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Simili tortue",
           "duree": "4:40",
           "duree_ms": 279520,
-          "mbid": "6af72319-35e1-4e58-9da3-8beed8499012"
+          "mbid": "6af72319-35e1-4e58-9da3-8beed8499012",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Le Complot",
           "duree": "2:21",
           "duree_ms": 140987,
-          "mbid": "72f644cc-c541-4bd6-8b8c-c233f80a3a74"
+          "mbid": "72f644cc-c541-4bd6-8b8c-c233f80a3a74",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Le Process",
           "duree": "4:47",
           "duree_ms": 287187,
-          "mbid": "cc83e6df-77ab-4d88-93e4-5993dae42797"
+          "mbid": "cc83e6df-77ab-4d88-93e4-5993dae42797",
+          "artistes": [
+            {
+              "nom": "Ibrahim Maalouf",
+              "mbid": "af575726-1437-4b53-b6e6-343bc5f16817"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         }
       ]
     },

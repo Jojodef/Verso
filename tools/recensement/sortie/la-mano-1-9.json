@@ -77,7 +77,17 @@
           "titre": "Crime ensoleillé",
           "duree": "3:50",
           "duree_ms": 230000,
-          "mbid": "022d6df5-bf7c-4d5f-8fa9-c0b6608eec0b"
+          "mbid": "022d6df5-bf7c-4d5f-8fa9-c0b6608eec0b",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 6,
@@ -119,7 +129,17 @@
           "titre": "Fourmi",
           "duree": "2:49",
           "duree_ms": 169000,
-          "mbid": "9ac85a58-bb03-4b71-baf6-560ce35bcbe6"
+          "mbid": "9ac85a58-bb03-4b71-baf6-560ce35bcbe6",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Vacra",
+              "mbid": "1a22b304-afa9-4d5c-ab0d-c6d717534af7"
+            }
+          ]
         },
         {
           "n": 12,
@@ -154,7 +174,17 @@
           "titre": "SWAT",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "5c62793d-135f-411c-84c5-a80ea7c6df4e"
+          "mbid": "5c62793d-135f-411c-84c5-a80ea7c6df4e",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         },
         {
           "n": 17,
@@ -215,7 +245,17 @@
           "titre": "MMA",
           "duree": "2:28",
           "duree_ms": 147773,
-          "mbid": "5c51d5f9-c147-4a2f-8dbd-bbbb86c2ec90"
+          "mbid": "5c51d5f9-c147-4a2f-8dbd-bbbb86c2ec90",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Konieur",
+              "mbid": "840a10af-137f-44ab-8253-d37e27ed8a88"
+            }
+          ]
         },
         {
           "n": 4,
@@ -229,7 +269,17 @@
           "titre": "Lok Lak",
           "duree": "2:51",
           "duree_ms": 170613,
-          "mbid": "a2f07a2d-204d-4897-9e88-692ce49f2e4c"
+          "mbid": "a2f07a2d-204d-4897-9e88-692ce49f2e4c",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Byron Messia",
+              "mbid": "95615407-2a8d-4d89-970e-dea64ff3955f"
+            }
+          ]
         },
         {
           "n": 6,
@@ -243,7 +293,17 @@
           "titre": "Dominé",
           "duree": "2:53",
           "duree_ms": 172933,
-          "mbid": "bfc8f544-4da5-4b8f-bf84-ee7f2bbead45"
+          "mbid": "bfc8f544-4da5-4b8f-bf84-ee7f2bbead45",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Mitchell",
+              "mbid": "fefef8c3-f609-40f6-9eca-d1b11489cb2b"
+            }
+          ]
         },
         {
           "n": 8,
@@ -257,7 +317,17 @@
           "titre": "How Much",
           "duree": "2:30",
           "duree_ms": 149600,
-          "mbid": "2ae8baf6-fa46-407d-a0d2-c358c926bb91"
+          "mbid": "2ae8baf6-fa46-407d-a0d2-c358c926bb91",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
         },
         {
           "n": 10,
@@ -278,7 +348,17 @@
           "titre": "Derede",
           "duree": "2:36",
           "duree_ms": 155653,
-          "mbid": "01e71dfa-3116-4b4e-bd5d-521fb01c5876"
+          "mbid": "01e71dfa-3116-4b4e-bd5d-521fb01c5876",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "ebca1d88-3991-48e4-bd79-2f219f9c2342"
+            }
+          ]
         },
         {
           "n": 13,
@@ -292,7 +372,21 @@
           "titre": "ATL",
           "duree": "2:43",
           "duree_ms": 163480,
-          "mbid": "fea4f31b-f99a-49d1-a7c6-1a0a4719f129"
+          "mbid": "fea4f31b-f99a-49d1-a7c6-1a0a4719f129",
+          "artistes": [
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "La Rvfleuze",
+              "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45"
+            }
+          ]
         },
         {
           "n": 15,

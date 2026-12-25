@@ -10,7 +10,8 @@ export const nz = x =>
   x
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/’/g, "'"); // « d’Aulnay » se tape avec l'une ou l'autre apostrophe
 export const cap = v => (v ? fmt(v) + ' · ' + CAP[v] : 'Pas encore noté');
 export const cut = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '…' : t);
 export const mmss = t => {

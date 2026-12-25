@@ -1,0 +1,1032 @@
+{
+  "id": "isha",
+  "nom": "ISHA",
+  "mbid": "785498ee-99f4-4699-8caf-2c742e996559",
+  "type": "Person",
+  "pays": "BE",
+  "zone": "Belgium",
+  "debut": "1986-06-02",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Isha (\\iza\\), stylisé ISHA, anciennement Psmaker, de son nom complet Isha Pilipili, né le 2 juin 1986 à Woluwe-Saint-Lambert (Bruxelles-Capitale) est un rappeur, chanteur et auteur-compositeur-interprète belge d’origine congolaise.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Isha_(rappeur)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "La Vie Augmente, Vol.1",
+      "mbid": "cdb297fb-ae09-42d6-9681-5a1ab28158a5",
+      "type": "EP",
+      "date": "2017-04-21",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "8863e8d8-8744-4aa3-a02b-c308fff4c922",
+        "date": "2017-04-21",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2017-04-21",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/cdb297fb-ae09-42d6-9681-5a1ab28158a5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/cdb297fb-ae09-42d6-9681-5a1ab28158a5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La vie augmente",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "20834cea-0b4f-4222-b2ff-90f06ba40341"
+        },
+        {
+          "n": 2,
+          "titre": "Yipiya",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "8827f2ca-02bd-4b9f-97b5-778609e41a46"
+        },
+        {
+          "n": 3,
+          "titre": "Oh putain (Avec l’accent du sud)",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "4a27fd12-3c6d-4ed7-927d-76432e578be6"
+        },
+        {
+          "n": 4,
+          "titre": "Soab",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "5c2eb442-7fd8-4630-b819-2cd099e0176f"
+        },
+        {
+          "n": 5,
+          "titre": "Le salon de l’auto",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "90227083-6c30-4794-87ff-83e3773f97a8",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "JeanJass",
+              "mbid": "5ab77d5d-f95f-4d95-b6bf-286ea3bd1a64"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Tony Hawk",
+          "duree": "4:02",
+          "duree_ms": 242000,
+          "mbid": "52a7495e-480e-4b1d-b6cb-04d7e294cab9"
+        },
+        {
+          "n": 7,
+          "titre": "Colette",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "032199a6-a20e-4184-bc96-6df1ae596e9e"
+        },
+        {
+          "n": 8,
+          "titre": "3h37",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "056a5e22-a7c8-4fbc-a2d8-4ee4df72ec98"
+        },
+        {
+          "n": 9,
+          "titre": "L’augmentation, Pt. 1",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "6a36c2b4-9f42-44b9-ae96-1d8891b20639"
+        },
+        {
+          "n": 10,
+          "titre": "Frigo Americain",
+          "duree": "6:26",
+          "duree_ms": 386000,
+          "mbid": "fa6b6c61-1fce-4f51-82bb-0aae19cfa5bf"
+        }
+      ]
+    },
+    {
+      "titre": "La Vie Augmente, Vol.2",
+      "mbid": "19cf679b-a834-4d98-b44c-834993554628",
+      "type": "EP",
+      "date": "2018-03-23",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "3700ce5f-7897-428c-9d04-6dbfe27c3032",
+        "date": "2018-03-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2018-03-23",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/19cf679b-a834-4d98-b44c-834993554628/front-250",
+        "url_500": "https://coverartarchive.org/release-group/19cf679b-a834-4d98-b44c-834993554628/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Justifié",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "6413c73a-95ca-4f0c-9a83-4d17acaab5e1"
+        },
+        {
+          "n": 2,
+          "titre": "Au grand jamais",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "3a2dc507-96c7-4412-a4c6-25e3abaeaf14"
+        },
+        {
+          "n": 3,
+          "titre": "Tosma",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "78cc1d5d-da06-4a2e-8ade-7e19e012dfad",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Caballero & JeanJass",
+              "mbid": "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "243 Mafia",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "43c4cbec-f6fb-41ba-8dcf-b7643ee14463",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Mp2m",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "9ec96ecd-8dab-4121-9a5c-f85e29d0d4af"
+        },
+        {
+          "n": 6,
+          "titre": "L’augmentation, Pt. 2",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "8d8aef24-f6e3-435e-8a70-07b5083e27df"
+        },
+        {
+          "n": 7,
+          "titre": "Domamamaï",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "07203660-def9-4102-84df-73da4571d537"
+        },
+        {
+          "n": 8,
+          "titre": "Caravane",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "2dd8b220-ac9e-49fc-9d43-f8f748c79548",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Zwangere Guy",
+              "mbid": "a0accc4c-54e9-4815-a6c5-62d374008f68"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Rien",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "9b71ac54-45fc-4588-b433-0245ea2db127"
+        },
+        {
+          "n": 10,
+          "titre": "La maladie mangeuse de chair",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "8820c626-0557-4827-bbf7-c80e081bf733"
+        }
+      ]
+    },
+    {
+      "titre": "La Vie Augmente, Vol. 3",
+      "mbid": "10f052a8-fa5c-423e-89d5-ab3deb7f232e",
+      "type": "EP",
+      "date": "2020-02-07",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "9ed8bb2a-5db9-40bb-9ef4-096771260c1f",
+        "date": "2020-02-07",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-02-07",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/10f052a8-fa5c-423e-89d5-ab3deb7f232e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/10f052a8-fa5c-423e-89d5-ab3deb7f232e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Durag",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "ee53bced-038a-413c-a081-dbea3b518575"
+        },
+        {
+          "n": 2,
+          "titre": "Bad Boy",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "0ceaa8fe-b493-4a57-aab1-0908d6865c17",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Green Montana",
+              "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Tradition",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "f4cc2d39-1a3f-4db6-be0c-9004ac2f654d",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Les magiciens",
+          "duree": "4:01",
+          "duree_ms": 241000,
+          "mbid": "36cfec4f-5650-4993-9d9c-339561b33196"
+        },
+        {
+          "n": 5,
+          "titre": "Magma",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "bdd45b72-e27e-483e-a926-e83ebe166420"
+        },
+        {
+          "n": 6,
+          "titre": "Chaud devant",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "54e7926c-652d-4a0d-9454-45ba6167545d"
+        },
+        {
+          "n": 7,
+          "titre": "Idole",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "2643c056-8e3f-436c-a74f-90f3eb8b16dc",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Boulot / Baobab",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "36302756-a8c9-44d8-b948-0c03853edb53"
+        },
+        {
+          "n": 9,
+          "titre": "Coco",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "eb398411-a749-4c9b-951a-abd6ffb67f8d"
+        },
+        {
+          "n": 10,
+          "titre": "Décorer les murs",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "3cf0a2e8-3e1c-40d7-841f-0fca120d0da0",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Sofiane Pamart",
+              "mbid": "04896676-1b8f-4457-9fa6-458c346bc1ae"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "FAITES PAS CHIER J’PREPARE UN ALBUM",
+      "mbid": "44b94584-48bc-4d56-8f4e-d7479b3e6f2a",
+      "type": "EP",
+      "date": "2021-06-25",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "21dae8da-2cb6-4172-bd3d-a4c3db82cacf",
+        "date": "2021-06-25",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-06-25",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/44b94584-48bc-4d56-8f4e-d7479b3e6f2a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/44b94584-48bc-4d56-8f4e-d7479b3e6f2a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "RECHARGER",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "33b581e4-6502-4b6a-afad-3028dcc82fb4"
+        },
+        {
+          "n": 2,
+          "titre": "T’ES PAS LE SEUL",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "8913b98f-54f1-4a31-91a5-d08f4961d167"
+        },
+        {
+          "n": 3,
+          "titre": "L’ENTERREMENT D’UN VOYOU",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "66e6a596-66c4-42ff-bdbf-a6c6c9e82aac"
+        },
+        {
+          "n": 4,
+          "titre": "BLAZI BLAZA",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "1f7cd52b-57dc-4dce-bafc-f719d2fe6a44"
+        },
+        {
+          "n": 5,
+          "titre": "MAUDIT",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "ec7cf223-cb11-4b88-a54c-c3e2c8de58a1"
+        },
+        {
+          "n": 6,
+          "titre": "ENCORE ET TOUJOURS",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "e72021fd-ee03-4ecc-ac18-05bcc90ed18e"
+        },
+        {
+          "n": 7,
+          "titre": "J’DORS BIEN",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "bde5e7d4-128f-4769-bda3-7bdb78ba65b3",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Hatik",
+              "mbid": "b436035e-1cc0-488d-8122-58ecc6c706f1"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "OUTRO",
+          "duree": "1:42",
+          "duree_ms": 102000,
+          "mbid": "493ce75a-0a07-46bb-832b-4ec3cce75406"
+        }
+      ]
+    },
+    {
+      "titre": "Labrador bleu",
+      "mbid": "3e96eb4f-d198-4447-a005-94626f102478",
+      "type": "Album",
+      "date": "2022-04-15",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "2f7b3650-87db-49e8-9f3e-613601ce1502",
+        "date": "2022-04-15",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-04-15",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2022-04-15",
+          "pays": "BE",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3e96eb4f-d198-4447-a005-94626f102478/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3e96eb4f-d198-4447-a005-94626f102478/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "0:26",
+          "duree_ms": 26320,
+          "mbid": "c6c8f370-bf30-49f4-85b7-910028cf5a5b"
+        },
+        {
+          "n": 2,
+          "titre": "Tueur de dragon (vent)",
+          "duree": "1:49",
+          "duree_ms": 109413,
+          "mbid": "8290182e-a2c1-44a1-b540-34ae08466c09"
+        },
+        {
+          "n": 3,
+          "titre": "Étage",
+          "duree": "3:30",
+          "duree_ms": 210040,
+          "mbid": "32984d67-37c0-4052-b2e3-e1457ae50ae0",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "OG Gold",
+              "mbid": "7328f82e-5942-4f27-841e-4d1591156146"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Modou (feu)",
+          "duree": "4:01",
+          "duree_ms": 240693,
+          "mbid": "eb519427-e56d-4a5e-a771-2e58c44af3ad",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "La familia",
+          "duree": "2:57",
+          "duree_ms": 176826,
+          "mbid": "26affe75-bdda-4580-81d8-32ba73bbbd7a"
+        },
+        {
+          "n": 6,
+          "titre": "On sourit pas sur les photos",
+          "duree": "2:15",
+          "duree_ms": 135040,
+          "mbid": "d6e025ec-0624-4b12-86a0-166744bd5d89"
+        },
+        {
+          "n": 7,
+          "titre": "À plat ventre",
+          "duree": "2:42",
+          "duree_ms": 161853,
+          "mbid": "8155dfe0-4049-4dc6-aa29-0db7d86432df"
+        },
+        {
+          "n": 8,
+          "titre": "FIFA",
+          "duree": "2:20",
+          "duree_ms": 139626,
+          "mbid": "4d4247af-007a-4637-9222-d16f04e9a987"
+        },
+        {
+          "n": 9,
+          "titre": "La réincarnation de Biggie",
+          "duree": "3:12",
+          "duree_ms": 192133,
+          "mbid": "84bdc815-12f3-4e15-86c1-e3e898e731b1"
+        },
+        {
+          "n": 10,
+          "titre": "Royauté (eau)",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "c0dd6079-034f-474b-af81-c6aa7a7ef1c5"
+        },
+        {
+          "n": 11,
+          "titre": "Gros spectacle",
+          "duree": "1:50",
+          "duree_ms": 110400,
+          "mbid": "88987315-7e94-466c-bf70-ed9e98a0c034"
+        },
+        {
+          "n": 12,
+          "titre": "Meilleur karaté",
+          "duree": "2:44",
+          "duree_ms": 163640,
+          "mbid": "1500e30f-c2dd-483b-834a-9bfae918a347"
+        },
+        {
+          "n": 13,
+          "titre": "Balle dans la tête (terre)",
+          "duree": "3:15",
+          "duree_ms": 195040,
+          "mbid": "a304494b-064b-4374-a34b-ec111c56839b"
+        },
+        {
+          "n": 14,
+          "titre": "Outro",
+          "duree": "0:18",
+          "duree_ms": 18346,
+          "mbid": "1f2fb451-7f0d-4d7d-bf86-e9eb9a9a457c"
+        },
+        {
+          "n": 15,
+          "titre": "Labrador bleu",
+          "duree": "2:30",
+          "duree_ms": 149853,
+          "mbid": "29f71cbc-75b9-4233-83cc-3e15aedd6773"
+        }
+      ]
+    },
+    {
+      "titre": "Bitume Caviar, Vol. 01",
+      "mbid": "19374775-d958-4115-b9af-8f7563152e9b",
+      "artistes": [
+        {
+          "nom": "ISHA",
+          "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+        },
+        {
+          "nom": "Limsa d’Aulnay",
+          "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+        }
+      ],
+      "type": "Album",
+      "date": "2023-12-01",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
+        "date": "2023-12",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2023-12-01",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2023-12",
+          "pays": "FR",
+          "titres": 11
+        },
+        {
+          "date": "2024-04-26",
+          "pays": "XW",
+          "titres": 13
+        },
+        {
+          "date": "2024-12-01",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2024-12-01",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/19374775-d958-4115-b9af-8f7563152e9b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/19374775-d958-4115-b9af-8f7563152e9b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Clio 4",
+          "duree": "2:37",
+          "duree_ms": 157074,
+          "mbid": "534d5850-99a1-4f9d-9e74-d0f92041f418"
+        },
+        {
+          "n": 2,
+          "titre": "Le Chant des cigales",
+          "duree": "2:31",
+          "duree_ms": 151275,
+          "mbid": "b46cc5af-920b-4539-a273-2da057b763e7"
+        },
+        {
+          "n": 3,
+          "titre": "Inna di Club",
+          "duree": "2:25",
+          "duree_ms": 145449,
+          "mbid": "4c376c71-cbdc-4437-90b2-82f32181cae2"
+        },
+        {
+          "n": 4,
+          "titre": "Lotissement",
+          "duree": "2:38",
+          "duree_ms": 158458,
+          "mbid": "628c8386-28ce-42b6-b35a-1e4810263c51"
+        },
+        {
+          "n": 5,
+          "titre": "Le Plan A",
+          "duree": "2:59",
+          "duree_ms": 178625,
+          "mbid": "2d8a88eb-f24c-4f67-9b3b-41614d414f4e"
+        },
+        {
+          "n": 6,
+          "titre": "Le Plan B",
+          "duree": "2:42",
+          "duree_ms": 161515,
+          "mbid": "322cec22-06cf-44e1-a09d-40aa883858ac"
+        },
+        {
+          "n": 7,
+          "titre": "Tard le soir",
+          "duree": "2:08",
+          "duree_ms": 127738,
+          "mbid": "32a30012-9139-4be5-a88c-f3fb9d6f8b23"
+        },
+        {
+          "n": 8,
+          "titre": "Jimmy Fallon",
+          "duree": "2:16",
+          "duree_ms": 136463,
+          "mbid": "c692d8f7-9236-4fc5-80ac-9d5835564ffc"
+        },
+        {
+          "n": 9,
+          "titre": "A mes yeux",
+          "duree": "2:33",
+          "duree_ms": 152999,
+          "mbid": "dddc2a49-cc68-4597-88ed-e76c0f68ca61"
+        },
+        {
+          "n": 10,
+          "titre": "Flûtes recyclables",
+          "duree": "2:57",
+          "duree_ms": 176796,
+          "mbid": "953aacc5-96a4-4a6f-aa48-b6f01e3e70d5",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "Caballero & JeanJass",
+              "mbid": "09f03eb2-9c27-43ae-b5d1-43b9fbf9413b"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "SRSD",
+          "duree": "2:42",
+          "duree_ms": 161854,
+          "mbid": "b4d841e1-a88b-4ac8-841c-e0398768b2ec"
+        },
+        {
+          "n": 12,
+          "titre": "Dans la tête",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "7f8f1ba9-72ae-4f68-b82c-4b1513d874b4"
+        },
+        {
+          "n": 13,
+          "titre": "CR600",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "f9c43b65-9efd-4d23-9e1d-e0da1bd1055a"
+        }
+      ]
+    },
+    {
+      "titre": "Drôle d’oiseau",
+      "mbid": "2b72892c-a41a-444c-bf4a-f85dbc457947",
+      "type": "EP",
+      "date": "2025-06-13",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "58182eae-f0c3-45c9-a0f9-043910d7f4fe",
+        "date": "2025-06-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2025-06-13",
+          "pays": "FR",
+          "titres": 9
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2b72892c-a41a-444c-bf4a-f85dbc457947/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2b72892c-a41a-444c-bf4a-f85dbc457947/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Capitaine flam",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "41a83932-0a00-4dbc-bbad-fcb5fb228783"
+        },
+        {
+          "n": 2,
+          "titre": "La vie à Brenda",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "ef04901e-4935-4b84-b154-909fdd02f907",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Caravane Pt. 2",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "mbid": "1ac2637f-2129-4236-8b83-beb50fb3a3e4"
+        },
+        {
+          "n": 4,
+          "titre": "Un dernier café à Cergy",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "c9313922-756d-4aab-b149-a88b139e54f2"
+        },
+        {
+          "n": 5,
+          "titre": "Raz de marée",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "f73c3e46-d473-439c-84ca-d6cd240c0e27",
+          "artistes": [
+            {
+              "nom": "ISHA",
+              "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+            },
+            {
+              "nom": "Green Montana",
+              "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Caesars palace",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "661ba22f-3a95-4aeb-9786-6908f20cfcd8"
+        },
+        {
+          "n": 7,
+          "titre": "F*ck le mainstream",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "1257bc50-24e2-4c2c-bc98-ccd3df831467"
+        },
+        {
+          "n": 8,
+          "titre": "Benzo blanche",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "37f11057-20d2-433e-8826-7145147a4e01"
+        },
+        {
+          "n": 9,
+          "titre": "Drôle d’oiseau",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "d3ac73e5-a1bd-44ff-8979-bf5ff4b8ffdb"
+        }
+      ]
+    },
+    {
+      "titre": "Bitume Caviar, Vol. 2",
+      "mbid": "46c3977f-198e-410b-8a8c-d1cc206761bf",
+      "artistes": [
+        {
+          "nom": "ISHA",
+          "mbid": "785498ee-99f4-4699-8caf-2c742e996559"
+        },
+        {
+          "nom": "Limsa d’Aulnay",
+          "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+        }
+      ],
+      "type": "Album",
+      "date": "2025-12-05",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "7132ee45-b6b9-422e-9f8a-894d88e3367e",
+        "date": "2025-12-05",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2025-12-05",
+          "pays": "FR",
+          "titres": 10
+        },
+        {
+          "date": "2025",
+          "pays": "FR",
+          "titres": 10
+        },
+        {
+          "date": "2026-10-07",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/46c3977f-198e-410b-8a8c-d1cc206761bf/front-250",
+        "url_500": "https://coverartarchive.org/release-group/46c3977f-198e-410b-8a8c-d1cc206761bf/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Berlingo",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "1e32b3ab-5db9-4e78-b3be-1b067a197b8f"
+        },
+        {
+          "n": 2,
+          "titre": "15K",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "258c9c4c-20de-4ef1-87d0-b6a77236b038"
+        },
+        {
+          "n": 3,
+          "titre": "Visiblement",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "66e9910d-31dd-45b1-84ea-e254c7cdbfd6"
+        },
+        {
+          "n": 4,
+          "titre": "Fin de ce monde",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "56a531b1-6e99-4544-9ec1-dbf515b8de60"
+        },
+        {
+          "n": 5,
+          "titre": "Maître-nageur",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "32cd2a63-ab5e-494b-800a-197a149b1f0e"
+        },
+        {
+          "n": 6,
+          "titre": "Pommeau de douche",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "62ce3301-e936-4df6-80bc-c9f639b89642"
+        },
+        {
+          "n": 7,
+          "titre": "Abd al Malik & Wallen",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "2d2de570-ecea-40ed-9b44-97521d9c79d7"
+        },
+        {
+          "n": 8,
+          "titre": "Trafics locaux",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "5362e9b9-5db9-4ef1-8e6b-695e8c5d9f8c"
+        },
+        {
+          "n": 9,
+          "titre": "La vie qu’on mène",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "b6674f3b-6887-4eac-bdfa-44ff912a7a1a"
+        },
+        {
+          "n": 10,
+          "titre": "Ça suffit pas",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "9f3b5152-83b2-4684-a71d-5a94bd3b49ce"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 9,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:08:26.675Z"
+}

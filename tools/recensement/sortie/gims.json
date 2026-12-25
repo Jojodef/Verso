@@ -1,0 +1,1991 @@
+{
+  "id": "gims",
+  "nom": "GIMS",
+  "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1986-05-06",
+  "fin": null,
+  "genres": [
+    "pop rap",
+    "hardcore hip hop",
+    "pop",
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Gandhi Djuna, dit Gims, anciennement Maître Gims, né le 5 mai 1986 à Kinshasa au Zaïre, est un chanteur et rappeur congolais. Il grandit en France et vit principalement entre la France et le Maroc. Il est membre du groupe de hip-hop Sexion d’assaut. Il poursuit une carrière en solo sous le nom de Maître Gims puis Gims à partir de 2013. Au cours de sa carrière, il travaille avec plusieurs artistes internationaux tels que Sia, Pitbull, Lil Wayne, Stromae, Maluma, Sting et d’autres. Il compte plus de 5 millions de disques vendus à la fin de l’année 2025, dont 3 millions d’albums depuis le début de sa carrière.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Gims",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Subliminal",
+      "mbid": "afe54039-a010-4a5a-89ce-4224ed7633cb",
+      "type": "Album",
+      "date": "2013-05-13",
+      "annee": 2013,
+      "edition_utilisee": {
+        "mbid": "12f8c088-8649-461a-a298-a92736214112",
+        "date": "2013-05-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2013-05-13",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2013-05-20",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2013-05-28",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2013-12-02",
+          "pays": "XW",
+          "titres": 24
+        },
+        {
+          "date": "2013-12-02",
+          "pays": null,
+          "titres": 24
+        },
+        {
+          "date": "2013-12-02",
+          "pays": "FR",
+          "titres": 24
+        },
+        {
+          "date": "2014-02-10",
+          "pays": "XE",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/afe54039-a010-4a5a-89ce-4224ed7633cb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/afe54039-a010-4a5a-89ce-4224ed7633cb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:49",
+          "duree_ms": 169333,
+          "mbid": "de1510d4-fd3c-4b50-b893-28e7e3dc9a58"
+        },
+        {
+          "n": 2,
+          "titre": "Meurtre par strangulation",
+          "duree": "4:23",
+          "duree_ms": 262933,
+          "mbid": "8a0fdcec-b9d6-4344-8e82-d663a56bd096"
+        },
+        {
+          "n": 3,
+          "titre": "J’m tire",
+          "duree": "4:12",
+          "duree_ms": 251773,
+          "mbid": "68039b8b-223b-441c-897a-6e1036835a85"
+        },
+        {
+          "n": 4,
+          "titre": "Freedom",
+          "duree": "3:44",
+          "duree_ms": 224106,
+          "mbid": "6535589e-f36b-4ad6-9977-c7d643d71371",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "H Magnum",
+              "mbid": "3582d1af-9b69-4889-9637-47e18e7c834f"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "VQ2PQ",
+          "duree": "3:41",
+          "duree_ms": 221053,
+          "mbid": "17942b22-4b2c-4d9a-9f14-680c6a418bfd"
+        },
+        {
+          "n": 6,
+          "titre": "Ça décoiffe",
+          "duree": "4:37",
+          "duree_ms": 277280,
+          "mbid": "5fbbfaa7-8b1b-4f21-8882-b835f49e309f",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Black M",
+              "mbid": "c05e50ac-63f1-4f65-a9d6-154ce3e82654"
+            },
+            {
+              "nom": "JR O Chrome",
+              "mbid": "3597a37e-82c7-45a6-9349-fb7c41f8c223"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "One Shot",
+          "duree": "3:26",
+          "duree_ms": 206013,
+          "mbid": "c84d1d29-ad90-4102-a742-5fb98a2a6be1",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Dry",
+              "mbid": "8478a491-d9fc-478a-a443-ae3b153d4647"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Où est ton arme",
+          "duree": "4:27",
+          "duree_ms": 267360,
+          "mbid": "0bd13f68-0708-4e3d-87da-14f551957a24",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Maska",
+              "mbid": "2c9ba580-29c4-459a-b81c-308429872adb"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Interlude",
+          "duree": "1:40",
+          "duree_ms": 100466,
+          "mbid": "b9e4d280-74c0-419a-8c33-784035594055"
+        },
+        {
+          "n": 10,
+          "titre": "La Chute",
+          "duree": "4:05",
+          "duree_ms": 245306,
+          "mbid": "16507152-7962-4a5a-a1e2-d32e9c62047a"
+        },
+        {
+          "n": 11,
+          "titre": "Ça marche",
+          "duree": "3:42",
+          "duree_ms": 222440,
+          "mbid": "97612672-976a-4406-80cc-cc0babb36b91",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "The Shin Sekaï",
+              "mbid": "b43ceff3-f348-4a87-a30a-3aa6bcdf2259"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Épuisé",
+          "duree": "3:47",
+          "duree_ms": 227280,
+          "mbid": "6b6d2592-4748-4a15-9ab6-874c79928319"
+        },
+        {
+          "n": 13,
+          "titre": "Laisse tomber",
+          "duree": "4:26",
+          "duree_ms": 265773,
+          "mbid": "ed9bb342-5157-44f0-be68-a090e655fc52",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Dr. Beriz",
+              "mbid": "a1802abb-e8af-44b3-b929-d967ba2fa942"
+            },
+            {
+              "nom": "Insolent",
+              "mbid": "e0a7de10-d97e-48a8-a050-220813145d48"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "À la base",
+          "duree": "4:06",
+          "duree_ms": 245773,
+          "mbid": "67795fa4-9b6a-478e-8ccf-130639582da7"
+        },
+        {
+          "n": 15,
+          "titre": "Pas touché",
+          "duree": "3:40",
+          "duree_ms": 219826,
+          "mbid": "3c756ade-3f22-4d7a-ab70-db2d9dd87090",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Pitbull",
+              "mbid": "d262ea27-3ffe-40f7-b922-85c42d625e67"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Outsider",
+          "duree": "4:00",
+          "duree_ms": 299600,
+          "mbid": "5b20debb-2184-4f74-9c4d-1b668e01c0c2",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Bedjik",
+              "mbid": "5f06637d-2dfb-4f8c-8746-eac232fba0c1"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "Bella",
+          "duree": "3:46",
+          "duree_ms": 226480,
+          "mbid": "dc14303b-8c21-4067-94df-e62f8afb1549"
+        },
+        {
+          "n": 18,
+          "titre": "Changer",
+          "duree": "3:32",
+          "duree_ms": 211546,
+          "mbid": "9df50426-e07e-4468-9d44-4a1f58708aea"
+        }
+      ]
+    },
+    {
+      "titre": "Mon cœur avait raison",
+      "mbid": "632431b2-94bf-466f-8f3d-55d01fd0beef",
+      "type": "Album",
+      "date": "2015-08-28",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "16fa6976-470f-4d2d-9a2f-fa3b3c1968fa",
+        "date": "2015-08-28",
+        "pays": "AF"
+      },
+      "editions": [
+        {
+          "date": "2015-08-28",
+          "pays": "AF",
+          "titres": 25
+        },
+        {
+          "date": "2015-08-28",
+          "pays": "FR",
+          "titres": 25
+        },
+        {
+          "date": "2015-08-28",
+          "pays": "XW",
+          "titres": 26
+        },
+        {
+          "date": "2015-08-28",
+          "pays": "FR",
+          "titres": 26
+        },
+        {
+          "date": "2015-08-28",
+          "pays": null,
+          "titres": 25
+        },
+        {
+          "date": "2016-08-26",
+          "pays": "XW",
+          "titres": 20,
+          "precision": "mon coeur avait raison réédition"
+        },
+        {
+          "date": "2016-08-29",
+          "pays": "FR",
+          "titres": 20,
+          "precision": "Réédition avec 7 titres inédits"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/632431b2-94bf-466f-8f3d-55d01fd0beef/front-250",
+        "url_500": "https://coverartarchive.org/release-group/632431b2-94bf-466f-8f3d-55d01fd0beef/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:30",
+          "duree_ms": 89880,
+          "mbid": "154a52c5-5fe2-4f57-8e95-72e4227f3aa9"
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "Brisé",
+          "duree": "3:38",
+          "duree_ms": 217827,
+          "mbid": "34a17607-0bf2-4424-b338-92b06a1ea5ba"
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "Est-ce que tu m’aimes ?",
+          "duree": "3:57",
+          "duree_ms": 237093,
+          "mbid": "9c325a4c-6469-4a9e-acdb-68de628813bf"
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "Contradiction",
+          "duree": "3:41",
+          "duree_ms": 220600,
+          "mbid": "e91150b3-5aef-48c4-a7c6-2abcfbb5ca14",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Barack Adama",
+              "mbid": "b9f3c807-703f-4ca8-8428-cb19189001da"
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "Hasta Luego",
+          "duree": "3:28",
+          "duree_ms": 208187,
+          "mbid": "e6956ab7-4a93-4e69-b101-e02a9ec26fc5"
+        },
+        {
+          "disque": 1,
+          "n": 6,
+          "titre": "Habibi",
+          "duree": "3:33",
+          "duree_ms": 213040,
+          "mbid": "d905368c-e975-4e2c-8e60-26702b0ce05b"
+        },
+        {
+          "disque": 1,
+          "n": 7,
+          "titre": "Je te pardonne",
+          "duree": "4:05",
+          "duree_ms": 245480,
+          "mbid": "678e85be-5cae-48fa-acb3-79e035add781"
+        },
+        {
+          "disque": 1,
+          "n": 8,
+          "titre": "Laissez passer",
+          "duree": "4:25",
+          "duree_ms": 265453,
+          "mbid": "635ab363-3a74-4adf-ad30-fa71f563c2e3"
+        },
+        {
+          "disque": 1,
+          "n": 9,
+          "titre": "Number One",
+          "duree": "3:39",
+          "duree_ms": 218653,
+          "mbid": "803bb9a2-8110-4518-96ca-14c6e1c566ee",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "H Magnum",
+              "mbid": "3582d1af-9b69-4889-9637-47e18e7c834f"
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 10,
+          "titre": "Mon cœur avait raison",
+          "duree": "4:03",
+          "duree_ms": 242587,
+          "mbid": "87448920-b0dd-4fb0-a715-eaa83f512a45"
+        },
+        {
+          "disque": 1,
+          "n": 11,
+          "titre": "Sapés comme jamais",
+          "duree": "3:27",
+          "duree_ms": 206787,
+          "mbid": "2cc62c0d-7f52-4098-844c-232b94940743",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 12,
+          "titre": "Cadeaux",
+          "duree": "4:12",
+          "duree_ms": 251627,
+          "mbid": "615f5123-82d1-48ac-9f4e-d50dc28ae0a4"
+        },
+        {
+          "disque": 1,
+          "n": 13,
+          "titre": "Sans retro",
+          "duree": "3:58",
+          "duree_ms": 238000,
+          "mbid": "40fdeeda-e2ef-41c0-89a4-264cfacef0a2",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 14,
+          "titre": "Tu vas me manquer",
+          "duree": "4:11",
+          "duree_ms": 250893,
+          "mbid": "80c2a0f3-81b6-458d-a79a-e22b9a10f18b"
+        },
+        {
+          "disque": 1,
+          "n": 15,
+          "titre": "Je te pardonne",
+          "duree": "3:33",
+          "duree_ms": 213027,
+          "mbid": "796686d6-7bdf-4598-bbef-a5dcdc4a38bb",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Sia",
+              "mbid": "2f548675-008d-4332-876c-108b0c7ab9c5"
+            }
+          ]
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:44",
+          "duree_ms": 104013,
+          "mbid": "27c968ff-7d30-4656-83ed-e71c72c69568"
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "ABCD",
+          "duree": "2:55",
+          "duree_ms": 175133,
+          "mbid": "0670d4a1-8c85-4674-a6a8-c79a61d26256"
+        },
+        {
+          "disque": 2,
+          "n": 3,
+          "titre": "Melynda Gates",
+          "duree": "3:20",
+          "duree_ms": 199893,
+          "mbid": "3e9ceee4-1b79-46d0-af0a-eff924e0091f"
+        },
+        {
+          "disque": 2,
+          "n": 4,
+          "titre": "Longue vie",
+          "duree": "4:36",
+          "duree_ms": 275920,
+          "mbid": "31138808-3dd8-48fd-a32a-1be84a747d97",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Lefa",
+              "mbid": "04dd304d-9d27-4d64-85c5-4f9707fb8cac"
+            }
+          ]
+        },
+        {
+          "disque": 2,
+          "n": 5,
+          "titre": "Angelina",
+          "duree": "3:05",
+          "duree_ms": 184627,
+          "mbid": "d6fc797e-7791-4c5d-af10-9bdfed7d1e0a",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Laurent Twins",
+              "mbid": "3ced7e4a-e5f5-48ba-9801-5a55f85ab706"
+            }
+          ]
+        },
+        {
+          "disque": 2,
+          "n": 6,
+          "titre": "Uzi",
+          "duree": "4:24",
+          "duree_ms": 263920,
+          "mbid": "5ebbcdd9-049e-4a05-9b45-85c0081fbebc",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "JR O Chrome",
+              "mbid": "3597a37e-82c7-45a6-9349-fb7c41f8c223"
+            },
+            {
+              "nom": "Doomams",
+              "mbid": "a2c6295d-9d30-4c28-9621-d7e7bdc17431"
+            }
+          ]
+        },
+        {
+          "disque": 2,
+          "n": 7,
+          "titre": "Richard Mille",
+          "duree": "2:57",
+          "duree_ms": 176947,
+          "mbid": "922cbb9b-8163-43a8-8279-3780a2a4df17",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Insolent",
+              "mbid": "e0a7de10-d97e-48a8-a050-220813145d48"
+            }
+          ]
+        },
+        {
+          "disque": 2,
+          "n": 8,
+          "titre": "La main du roi",
+          "duree": "2:31",
+          "duree_ms": 150653,
+          "mbid": "8f9ccffb-bdff-4a4a-a175-aa9f820bb2c7"
+        },
+        {
+          "disque": 2,
+          "n": 9,
+          "titre": "Sofitelo",
+          "duree": "4:08",
+          "duree_ms": 248240,
+          "mbid": "074d50da-24ff-446d-9145-ee3b938b7497"
+        },
+        {
+          "disque": 2,
+          "n": 10,
+          "titre": "Mayweather",
+          "duree": "4:48",
+          "duree_ms": 288200,
+          "mbid": "c162d449-6129-42e8-9920-f947065b47f0",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Djuna Family",
+              "mbid": "ff0a58e0-55ee-4440-8ece-8e7e62bd5d20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Ceinture noire",
+      "mbid": "08940870-8183-4a75-a11a-f26c39372039",
+      "type": "Album",
+      "date": "2018-03-23",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "1b807741-7dca-4282-8b17-e64baabfe4ee",
+        "date": "2018-03-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2018-03-23",
+          "pays": "XW",
+          "titres": 40
+        },
+        {
+          "date": "2018-03-23",
+          "pays": "DE",
+          "titres": 40
+        },
+        {
+          "date": "2018-03-23",
+          "pays": "XW",
+          "titres": 39
+        },
+        {
+          "date": "2018-03-23",
+          "pays": "XW",
+          "titres": 39
+        },
+        {
+          "date": "2018-03-23",
+          "pays": "FR",
+          "titres": 40
+        },
+        {
+          "date": "2018-03-26",
+          "pays": "FR",
+          "titres": 34,
+          "precision": "2ème Dan"
+        },
+        {
+          "date": "2018-03-26",
+          "pays": "FR",
+          "titres": 34,
+          "precision": "1er Dan"
+        },
+        {
+          "date": "2018-04-24",
+          "pays": null,
+          "titres": 40
+        },
+        {
+          "date": "2018-08-24",
+          "pays": "XW",
+          "titres": 43
+        },
+        {
+          "date": "2018-08-24",
+          "pays": null,
+          "titres": 42
+        },
+        {
+          "date": "2018-08-24",
+          "pays": null,
+          "titres": 42
+        },
+        {
+          "date": "2018-08-24",
+          "pays": "FR",
+          "titres": 43,
+          "precision": "Version Intégrale"
+        },
+        {
+          "date": "2018-08-24",
+          "pays": "XW",
+          "titres": 43
+        },
+        {
+          "date": "2018-08-24",
+          "pays": null,
+          "titres": 42
+        },
+        {
+          "date": "2018",
+          "pays": "FR",
+          "titres": 34,
+          "precision": "Bonus 3ème DAN"
+        },
+        {
+          "date": "2019-04-25",
+          "pays": null,
+          "titres": 52
+        },
+        {
+          "date": "2019-04-26",
+          "pays": "FR",
+          "titres": 53
+        },
+        {
+          "date": "2019-04-26",
+          "pays": "CA",
+          "titres": 52
+        },
+        {
+          "date": "2019-04-26",
+          "pays": null,
+          "titres": 51
+        },
+        {
+          "date": "2019-04-26",
+          "pays": null,
+          "titres": 50
+        },
+        {
+          "date": "2019-04-26",
+          "pays": "FR",
+          "titres": 51
+        },
+        {
+          "date": "2019-04-26",
+          "pays": null,
+          "titres": 50
+        },
+        {
+          "date": "2019-04-26",
+          "pays": "AR",
+          "titres": 50
+        },
+        {
+          "date": "2019-04-26",
+          "pays": null,
+          "titres": 49
+        },
+        {
+          "date": "2019-04-26",
+          "pays": "XW",
+          "titres": 52
+        },
+        {
+          "date": "2019-05-17",
+          "pays": null,
+          "titres": 53
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "DZ",
+          "titres": 56,
+          "precision": "explicit"
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "XW",
+          "titres": 55
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "XW",
+          "titres": 56
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "XW",
+          "titres": 54
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "XW",
+          "titres": 53
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "XW",
+          "titres": 54
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "XW",
+          "titres": 53
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "FR",
+          "titres": 57
+        },
+        {
+          "date": "2019-12-06",
+          "pays": null,
+          "titres": 55
+        },
+        {
+          "date": "2019-12-06",
+          "pays": null,
+          "titres": 55
+        },
+        {
+          "date": "2019-12-06",
+          "pays": "XW",
+          "titres": 54
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/08940870-8183-4a75-a11a-f26c39372039/front-250",
+        "url_500": "https://coverartarchive.org/release-group/08940870-8183-4a75-a11a-f26c39372039/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:10",
+          "duree_ms": 70000,
+          "mbid": "db305212-cea6-4d84-b947-3da15c507f52"
+        },
+        {
+          "n": 2,
+          "titre": "Tant pis",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "17f0e642-ccb5-43a2-ae72-daec4d65c780"
+        },
+        {
+          "n": 3,
+          "titre": "Caméléon",
+          "duree": "4:00",
+          "duree_ms": 240000,
+          "mbid": "9982bd8b-a9c0-4698-abb4-2333a228ee2c"
+        },
+        {
+          "n": 4,
+          "titre": "Fuegolando",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "9548bb00-30c3-4a57-a9d5-9e0af4f29d53"
+        },
+        {
+          "n": 5,
+          "titre": "La Même",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "e56650d6-e7c2-4b77-bb2d-734802f4b084",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Vianney",
+              "mbid": "6270c326-e810-476a-bc90-8ab0ba5de61d"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Loup garou",
+          "duree": "3:59",
+          "duree_ms": 239000,
+          "mbid": "67f045d5-268a-4c5e-beb5-30576f95db8f",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Sofiane",
+              "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Entre nous c’est mort",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "ca8bef9b-1f72-4185-b575-449cbd75f211"
+        },
+        {
+          "n": 8,
+          "titre": "Laissez-moi tranquille",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "mbid": "364a3759-9f2f-46a2-b98d-153e8f826b07"
+        },
+        {
+          "n": 9,
+          "titre": "Mi gna",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "ed223af3-ac46-4c11-a237-539ed5046e48",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Super Sako",
+              "mbid": "dcc03787-3e13-4c14-806a-4e54eaf5e799"
+            },
+            {
+              "nom": "Հայկո",
+              "mbid": "1317ce9e-9a1b-439b-a071-a9e4528e19d8"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Tu reviendras",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "9f1e4cdf-c2c7-4ef5-b3df-e4421f1568c8"
+        },
+        {
+          "n": 11,
+          "titre": "Nos valeurs",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "05e18df9-6169-429d-b1ad-9c8defe01510"
+        },
+        {
+          "n": 12,
+          "titre": "Tu ne le vois pas",
+          "duree": "4:22",
+          "duree_ms": 262000,
+          "mbid": "7c804c12-50dd-4020-869e-55c656d88b43",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Merci maman",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "859c86aa-a63a-4b82-9389-eae3e412b833"
+        },
+        {
+          "n": 14,
+          "titre": "T’es partie",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "bc6f20cd-1406-4f57-96ac-46962c1f9c79"
+        },
+        {
+          "n": 15,
+          "titre": "Tu m’as dit",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "29dec5ec-cc40-45e0-9d22-27cda54bb005",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Bedjik",
+              "mbid": "5f06637d-2dfb-4f8c-8746-eac232fba0c1"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Oulala",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "777dbbc8-8ecf-4898-b4e3-0a771c696550"
+        },
+        {
+          "n": 17,
+          "titre": "Bonita",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "47d467e8-8635-490b-8c9f-d89e1e6fc401"
+        },
+        {
+          "n": 18,
+          "titre": "Le Pire",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "b04175c3-59b0-4d59-95e6-aa277f4e2a1b"
+        },
+        {
+          "n": 19,
+          "titre": "Où aller",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "40f54e61-1f63-48e1-b458-c9740574b1f1"
+        },
+        {
+          "n": 20,
+          "titre": "Tu m’as mis dans la merde",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "cc19e9d2-a169-4949-8b01-011db9c0a24a"
+        },
+        {
+          "n": 21,
+          "titre": "Anakin",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "cee46926-9139-4f2e-b663-1ad0560028e1"
+        },
+        {
+          "n": 22,
+          "titre": "Malheur, malheur",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "6a240f2c-c592-4a89-949e-1bfc7e172849"
+        },
+        {
+          "n": 23,
+          "titre": "Mon coeur meurtri",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "86e513c9-bb19-44ff-89e5-a6ec7ac09058"
+        },
+        {
+          "n": 24,
+          "titre": "Gunshot",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "51ddc06d-c429-40eb-a10a-b8f76760ba7e"
+        },
+        {
+          "n": 25,
+          "titre": "La nuit c’est fait pour dormir",
+          "duree": "4:11",
+          "duree_ms": 251000,
+          "mbid": "41c2fe2d-7aec-4a63-996e-1ad034b68aa3",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "H Magnum",
+              "mbid": "3582d1af-9b69-4889-9637-47e18e7c834f"
+            }
+          ]
+        },
+        {
+          "n": 26,
+          "titre": "Tu me l’avais promis",
+          "duree": "4:30",
+          "duree_ms": 270000,
+          "mbid": "f0d3b954-012c-4319-b3f0-f1ed49c4dced"
+        },
+        {
+          "n": 27,
+          "titre": "Corazón",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "89c7dd16-2d89-452c-b82e-4f7c2e4ba81d"
+        },
+        {
+          "n": 28,
+          "titre": "Ana fi dar",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "cc662436-9be7-4554-8a77-eec691549b73"
+        },
+        {
+          "n": 29,
+          "titre": "Skyfall",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "ca052568-1abd-48f5-83f9-37ac0c7c46df"
+        },
+        {
+          "n": 30,
+          "titre": "Corazón",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "6073dca1-21d4-4f6b-90fa-9f137fb8dfaa",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Lil Wayne",
+              "mbid": "ac9a487a-d9d2-4f27-bb23-0f4686488345"
+            }
+          ]
+        },
+        {
+          "n": 31,
+          "titre": "Appelez la police",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "0362a313-8c48-4926-a190-fa68a9f7a231",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "MHD",
+              "mbid": "923b5d99-4020-40d8-9db5-1390986bb4cf"
+            }
+          ]
+        },
+        {
+          "n": 32,
+          "titre": "Caméléon",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "mbid": "09dbd34d-f596-45bc-9bce-1b3c6ac998d4",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Quincy",
+              "mbid": "b95b88e7-787c-4789-98fb-6cff3334abde"
+            }
+          ]
+        },
+        {
+          "n": 33,
+          "titre": "PS",
+          "duree": "4:12",
+          "duree_ms": 252000,
+          "mbid": "0ae03048-c808-4ae5-bad9-c3ed30df7d73"
+        },
+        {
+          "n": 34,
+          "titre": "Chien de la casse",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "49329d05-bad6-4c50-84e8-afcaf4424c70"
+        },
+        {
+          "n": 35,
+          "titre": "Je t’en veux",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "8f29bf1c-d2a3-4751-a26b-fed0eb13fc7c"
+        },
+        {
+          "n": 36,
+          "titre": "Everytime",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "16788dc2-af3e-4832-a70d-53a93ed671f3"
+        },
+        {
+          "n": 37,
+          "titre": "La Vérité",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "65ff7934-ebbe-4565-a8a0-c3ef78164b71"
+        },
+        {
+          "n": 38,
+          "titre": "Les roses ont des épines",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "c5daa43b-b92b-4cdb-8414-cab94eb41fd6"
+        },
+        {
+          "n": 39,
+          "titre": "60%",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "45111638-d9f2-43ca-8a7e-436c7dda4a18"
+        },
+        {
+          "n": 40,
+          "titre": "Je n’ai rien promis",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "0ea743c6-2a7a-4f34-863d-a2b069c4dde4"
+        }
+      ]
+    },
+    {
+      "titre": "Le Fléau",
+      "mbid": "5cfbaecb-f757-4585-8c99-2733fc906476",
+      "type": "Album",
+      "date": "2020-12-04",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "3ad9a44b-a765-4986-8997-2811ceff1b24",
+        "date": "2020-12-04",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-12-04",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2020-12-04",
+          "pays": null,
+          "titres": 17
+        },
+        {
+          "date": "2021-04-04",
+          "pays": "DZ",
+          "titres": 19
+        },
+        {
+          "date": "2021-04-05",
+          "pays": null,
+          "titres": 19
+        },
+        {
+          "date": "2021-05-27",
+          "pays": null,
+          "titres": 27
+        },
+        {
+          "date": "2021-05-28",
+          "pays": null,
+          "titres": 27
+        },
+        {
+          "date": "2021-05-28",
+          "pays": "IL",
+          "titres": 27
+        },
+        {
+          "date": "2021-05-28",
+          "pays": null,
+          "titres": 27
+        },
+        {
+          "date": "2021-05-28",
+          "pays": "DZ",
+          "titres": 27
+        },
+        {
+          "date": "2021-10-07",
+          "pays": "DZ",
+          "titres": 28
+        },
+        {
+          "date": "2021-12-02",
+          "pays": null,
+          "titres": 32
+        },
+        {
+          "date": "2021-12-03",
+          "pays": "US",
+          "titres": 32
+        },
+        {
+          "date": "2021-12-03",
+          "pays": "XW",
+          "titres": 32
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5cfbaecb-f757-4585-8c99-2733fc906476/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5cfbaecb-f757-4585-8c99-2733fc906476/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:31",
+          "duree_ms": 91000,
+          "mbid": "07db3b00-e22d-4528-b8cd-cc54f6b5aeea"
+        },
+        {
+          "n": 2,
+          "titre": "Immortel",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "298cf41b-f3b9-40f7-873e-430e0885a91e"
+        },
+        {
+          "n": 3,
+          "titre": "Côté Noir",
+          "duree": "3:52",
+          "duree_ms": 232000,
+          "mbid": "f2f4e934-0096-4172-a531-0c2770aed37d",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "OATS",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "f36c3576-f3ee-42de-878a-b9a90142073f",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Boumidjal X",
+              "mbid": "c6c7aeed-b57e-4db4-ac4e-b8901ea50b8e"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Pendejo",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "72bece9e-3a19-48ca-aa4d-44ffaa45a2ef",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Bosh",
+              "mbid": "5ed3a20b-5502-4fa4-8b1b-192aad588942"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Origami",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "f838c2e6-2c71-474f-bedf-d4201426a41b",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "X Nilo Virus",
+              "mbid": "cb60bf6a-6cb3-440d-93d2-3951ef6a18cc"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Yolo",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "78761305-d96e-4407-98c9-d9464346e251"
+        },
+        {
+          "n": 8,
+          "titre": "Oro Jackson",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "af28101f-c8d0-463a-a09a-2bf6e92ce52e",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Twenny Twenny",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "8888459e-28bc-45fc-9235-0970f04ef161",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "yalatif Beatz",
+              "mbid": "1ab2fdda-4651-4d4e-8d93-63892d9ec168"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Og Na Og",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "ed536886-311e-468c-a580-a5f2c6e9e835"
+        },
+        {
+          "n": 11,
+          "titre": "Sicario",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "92ce193a-e35c-4ee6-be02-c5999101d11b",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Heuss L’enfoiré",
+              "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Jusqu’ici tout va bien",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "7009ec36-fc5c-4c26-a40e-2535f532f296"
+        },
+        {
+          "n": 13,
+          "titre": "Jetez pas l’oeil",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "6120dcc5-64cb-4427-a421-1a7611915c85",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Grosse Bleta",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "ab3f86eb-8f9b-4a21-9b22-3488c28c2b85",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Dans ma tête",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "59639611-2927-45ba-8b07-7de54d88be27",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Jaekers",
+              "mbid": "e1a11445-595c-4792-9546-6cc8a6426d4d"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "C’est comme ça",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "b2e64fb9-3266-4ae5-8894-62a43b159cee"
+        },
+        {
+          "n": 17,
+          "titre": "Thomas Shelby",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "c23582c5-8528-4821-9de7-e13e30799d1d"
+        }
+      ]
+    },
+    {
+      "titre": "Les dernières volontés de mozart (Symphony)",
+      "mbid": "7652b4c7-9ac2-4a6f-8c1a-00be23e27d3e",
+      "type": "Album",
+      "date": "2022-12-02",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "6466721b-f139-46af-bed5-ec50e96bdb4f",
+        "date": "2022-12-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2022-12-02",
+          "pays": "FR",
+          "titres": 19,
+          "precision": "Version 19 Titres"
+        },
+        {
+          "date": "2022-12-02",
+          "pays": "XW",
+          "titres": 23
+        },
+        {
+          "date": "2022-12-02",
+          "pays": "XE",
+          "titres": 18
+        },
+        {
+          "date": "2022-12-02",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2022-12-02",
+          "pays": "XW",
+          "titres": 22
+        },
+        {
+          "date": "2022-12-02",
+          "pays": null,
+          "titres": 18
+        },
+        {
+          "date": "2024-02-29",
+          "pays": null,
+          "titres": 23,
+          "precision": "23 track version"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7652b4c7-9ac2-4a6f-8c1a-00be23e27d3e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7652b4c7-9ac2-4a6f-8c1a-00be23e27d3e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "INTRO",
+          "duree": "1:24",
+          "duree_ms": 84480,
+          "mbid": "04e58f93-76dc-4dc4-8713-17e1bf1cfb1d"
+        },
+        {
+          "n": 2,
+          "titre": "HORIZON",
+          "duree": "3:12",
+          "duree_ms": 192267,
+          "mbid": "1a65384e-4350-4e37-9d96-840af11688c1"
+        },
+        {
+          "n": 3,
+          "titre": "APRÈS‐VOUS MADAME",
+          "duree": "3:38",
+          "duree_ms": 217625,
+          "mbid": "9bdf8e9e-4798-42ce-81b5-3df036f9a6f1",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Soolking",
+              "mbid": "530a9937-4229-4d7e-8457-4853d7d5dd7a"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "MAMA",
+          "duree": "2:42",
+          "duree_ms": 161893,
+          "mbid": "3ea15567-d374-4916-9e3c-8b30f5c991e3"
+        },
+        {
+          "n": 5,
+          "titre": "GPB",
+          "duree": "2:42",
+          "duree_ms": 162200,
+          "mbid": "2fb3532c-3607-4f37-be4e-05cd77f8fab6"
+        },
+        {
+          "n": 6,
+          "titre": "CASH CACHE",
+          "duree": "3:33",
+          "duree_ms": 212867,
+          "mbid": "37a311fc-cf83-410b-8343-590e745d9103"
+        },
+        {
+          "n": 7,
+          "titre": "DEMAIN",
+          "duree": "3:20",
+          "duree_ms": 199680,
+          "mbid": "7fa34dc6-781d-406d-b292-0e2e1387d5d9",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Carla Bruni",
+              "mbid": "f90575d1-abcb-42b3-ae32-1849312c26e6"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "THÉMISTOCLE",
+          "duree": "3:58",
+          "duree_ms": 237800,
+          "mbid": "86066d46-4f45-4ba8-aa45-a745aec09c31"
+        },
+        {
+          "n": 9,
+          "titre": "VAGABOND",
+          "duree": "3:11",
+          "duree_ms": 191173,
+          "mbid": "9f7f8a09-da6f-40ac-876b-2c6d0e2cfe4b"
+        },
+        {
+          "n": 10,
+          "titre": "LONGER LES MURS",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "d981c92e-2003-45fa-80b4-ad8978463f0d"
+        },
+        {
+          "n": 11,
+          "titre": "SANS ARRÊT",
+          "duree": "2:37",
+          "duree_ms": 156973,
+          "mbid": "a2741ca1-9f92-4718-ac53-0e8ba636380b"
+        },
+        {
+          "n": 12,
+          "titre": "MAINTENANT",
+          "duree": "3:55",
+          "duree_ms": 235307,
+          "mbid": "dec781c7-5be2-4647-b048-14b06bf1fbc1"
+        },
+        {
+          "n": 13,
+          "titre": "AMBASSADRICE",
+          "duree": "3:04",
+          "duree_ms": 184280,
+          "mbid": "116ebd7f-eda1-444b-a3b8-710d94676ee3"
+        },
+        {
+          "n": 14,
+          "titre": "SAINT‐TROPEZ",
+          "duree": "2:47",
+          "duree_ms": 167160,
+          "mbid": "72137973-75cd-4fa6-a486-2913fe44c780"
+        },
+        {
+          "n": 15,
+          "titre": "MA CABEZA",
+          "duree": "2:59",
+          "duree_ms": 179040,
+          "mbid": "6c028aa4-7c1a-4e90-bde6-f838ddcaf675"
+        },
+        {
+          "n": 16,
+          "titre": "TE AMO",
+          "duree": "3:18",
+          "duree_ms": 197600,
+          "mbid": "a4564b11-a27b-42c0-8e33-eb7f0c2c6db4",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Tayc",
+              "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "COMME SI",
+          "duree": "3:11",
+          "duree_ms": 190747,
+          "mbid": "472613f9-fe64-4555-8ba3-c488e9756466"
+        },
+        {
+          "n": 18,
+          "titre": "BLESSÉ",
+          "duree": "3:03",
+          "duree_ms": 183373,
+          "mbid": "65fa09d1-0c4e-4abe-ade4-bfc2f37de096"
+        },
+        {
+          "n": 19,
+          "titre": "Hernan Cortes",
+          "duree": "3:13",
+          "duree_ms": 192700,
+          "mbid": "36c0464a-4739-4f0c-afe8-e710802f7760"
+        }
+      ]
+    },
+    {
+      "titre": "LE NORD SE SOUVIENT",
+      "mbid": "388dfb0f-8331-48ad-b0c7-6fb815a9732f",
+      "type": "Album",
+      "date": "2024-09-13",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "930a90ec-2990-43d8-8c5a-5ded057c8a81",
+        "date": "2024-09-13",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-09-13",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2024-09-13",
+          "pays": "XW",
+          "titres": 8
+        },
+        {
+          "date": "2024-09-13",
+          "pays": "XW",
+          "titres": 7
+        },
+        {
+          "date": "2024-09-13",
+          "pays": "XW",
+          "titres": 9
+        },
+        {
+          "date": "2024-12-13",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2025-02-20",
+          "pays": "XW",
+          "titres": 36
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/388dfb0f-8331-48ad-b0c7-6fb815a9732f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/388dfb0f-8331-48ad-b0c7-6fb815a9732f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "BABY",
+          "duree": "2:35",
+          "duree_ms": 155454,
+          "mbid": "d49cc8df-8812-4574-b423-68532fa880b5"
+        },
+        {
+          "n": 2,
+          "titre": "NINAO",
+          "duree": "2:48",
+          "duree_ms": 167862,
+          "mbid": "ccfed999-fdfd-4fd0-867d-41e1b4a38c3e"
+        },
+        {
+          "n": 3,
+          "titre": "SHAOLIN",
+          "duree": "2:05",
+          "duree_ms": 124734,
+          "mbid": "189d8ada-97ab-429c-8b3c-e109e50925ac"
+        },
+        {
+          "n": 4,
+          "titre": "POLIZIA",
+          "duree": "2:48",
+          "duree_ms": 168045,
+          "mbid": "e8e89e4d-7952-4b4d-884e-26a50a911063"
+        },
+        {
+          "n": 5,
+          "titre": "DON DIEGO",
+          "duree": "3:18",
+          "duree_ms": 197903,
+          "mbid": "2b7de1ef-46a7-4ade-9098-6e09fda1b9e1"
+        },
+        {
+          "n": 6,
+          "titre": "PROSECCO",
+          "duree": "3:24",
+          "duree_ms": 203937,
+          "mbid": "abf4101d-5f62-4d94-a99e-1482c45d7b20",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Vacra",
+              "mbid": "1a22b304-afa9-4d5c-ab0d-c6d717534af7"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "CASH FLOW",
+          "duree": "2:06",
+          "duree_ms": 126302,
+          "mbid": "8f7937e3-6429-429b-8ffc-a493b0f9e3ce"
+        },
+        {
+          "n": 8,
+          "titre": "DIANA",
+          "duree": "2:19",
+          "duree_ms": 139232,
+          "mbid": "0b8353bc-9768-4607-a109-f0c803ce6fbf"
+        },
+        {
+          "n": 9,
+          "titre": "SANS DÉTOUR",
+          "duree": "2:41",
+          "duree_ms": 160940,
+          "mbid": "70140c76-78db-49b4-8d2d-92bd533bf34c"
+        },
+        {
+          "n": 10,
+          "titre": "CIEL",
+          "duree": "3:06",
+          "duree_ms": 186488,
+          "mbid": "85cfc712-3d0a-4719-b5ec-0267cec2c8bd"
+        },
+        {
+          "n": 11,
+          "titre": "OHMA TOKITA",
+          "duree": "2:15",
+          "duree_ms": 135288,
+          "mbid": "c4bd4eb1-9b7a-49be-8e87-23ab5e368fd6"
+        },
+        {
+          "n": 12,
+          "titre": "VENT DU NORD",
+          "duree": "2:26",
+          "duree_ms": 145763,
+          "mbid": "2a279449-6506-4209-bdca-dc833e5ee587"
+        },
+        {
+          "n": 13,
+          "titre": "SPIDER",
+          "duree": "3:09",
+          "duree_ms": 188865,
+          "mbid": "7a2642a4-3c2c-494b-aad2-63a57403e353",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Dystinct",
+              "mbid": "f9613bbd-3007-4c8d-84f3-6fb366d4e90d"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "SOIS PAS TIMIDE",
+          "duree": "2:46",
+          "duree_ms": 166008,
+          "mbid": "fa538049-28b0-48ba-89e9-4aaeb3615d8b"
+        },
+        {
+          "n": 15,
+          "titre": "Terminal 2F",
+          "duree": "3:07",
+          "duree_ms": 187350,
+          "mbid": "cc5b2a59-cedf-48cc-b249-7504dcc15785",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "CARBO",
+          "duree": "2:09",
+          "duree_ms": 129044,
+          "mbid": "1a0038e8-b4b8-4598-984d-2b5f165f9dff"
+        },
+        {
+          "n": 17,
+          "titre": "AVEC TES MAINS",
+          "duree": "2:40",
+          "duree_ms": 160026,
+          "mbid": "5a42239e-efe2-4340-9af5-2638730e9dee"
+        },
+        {
+          "n": 18,
+          "titre": "SAN GOKU",
+          "duree": "2:52",
+          "duree_ms": 172382,
+          "mbid": "b7efa778-e3d4-4cf8-9834-11d66757411c"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 8,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:36:09.524Z"
+}

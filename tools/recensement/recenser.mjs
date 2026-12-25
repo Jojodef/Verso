@@ -12,11 +12,21 @@
  *   bio: { texte, source, licence } (facultatif : bio écrite à la main d'après une source, elle passe devant la bio lue) }.
  * Un album peut s'écrire { titre, date } : date de sortie vérifiée, quand celle de MusicBrainz est fausse ; ou
  * { titre, edition } : identifiant MusicBrainz de l'édition à prendre quand la plus ancienne a des titres
- * bonus ou pas de durées. Sans `albums`, on prend les plus
+ * bonus ou pas de durées ; `ajouts: { edition, titres }` met à la suite quelques titres pris dans une autre édition (des
+ * bonus), sans toucher aux autres. Sans `albums`, on prend les plus
  * anciens. Un titre demandé et absent de MusicBrainz est signalé (`albums_introuvables`), jamais inventé ni remplacé.
+ * Les compilations sont écartées, sauf si leur titre est demandé.
+ *
+ * `{ titre, complement: <id d’album Deezer> }` désigne le même disque sur Deezer : on en prend la pochette que Cover Art
+ * Archive n’a pas et les durées que MusicBrainz ne donne pas (`completer`, discographie-deezer.mjs).
+ *
+ * Repli Deezer : un artiste absent de MusicBrainz, ou qui n'y a ni album ni EP, est lu sur api.deezer.com
+ * (discographie-deezer.mjs : albums, EP, singles et compilations). `deezer: <id>` lève un homonyme ; `source: 'deezer'`
+ * force le repli, et sans `mbid` MusicBrainz n'est alors pas consulté du tout. Une fois recensé ainsi, un artiste le reste : changer de source changerait les identifiants de ses sons.
  *
  * Sources (toutes gratuites, sans clé) :
  *   - MusicBrainz           : artistes, albums, pistes, genres (données libres, 1 requête / seconde)
+ *   - Deezer                : en repli, discographie des artistes que MusicBrainz n'a pas
  *   - Cover Art Archive     : adresses des pochettes (on ne les télécharge pas)
  *   - Wikidata + Wikipedia  : court résumé de l'artiste (texte CC BY-SA : on garde la source et la licence)
  * Aucune IA ici : tout vient des sources. Les punchlines ne se recensent pas (jamais de paroles).
@@ -26,6 +36,9 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { completer, discographieDeezer } from './discographie-deezer.mjs';
+import { deezer } from '../../scripts/sync-frise.mjs';
+import { pochetteRepond } from './pochette.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SORTIE = join(HERE, 'sortie');
@@ -125,17 +138,13 @@ async function pochetteExiste(url) {
     }
   }
   await sleep(150);
-  try {
-    // la pochette existe quand Cover Art Archive redirige vers son hébergeur : inutile de suivre la redirection
-    const res = await fetch(url, { method: 'HEAD', headers: { 'User-Agent': UA }, redirect: 'manual' });
-    if (!res.ok && ![301, 302, 307, 308, 404].includes(res.status)) return null; // panne : inconnu, pas « non »
-    const ok = res.status !== 404;
+  const ok = await pochetteRepond(url, { ua: UA });
+  // « inconnu » n'est pas mis en cache : le prochain passage redemandera
+  if (ok !== null) {
     await mkdir(CACHE, { recursive: true });
     await writeFile(fichier, JSON.stringify({ ok }));
-    return ok;
-  } catch {
-    return null; // inconnu : réseau en échec, on ne le met pas en cache
   }
+  return ok;
 }
 
 /* ---------- nettoyage (règles simples, sans IA) ---------- */
@@ -158,6 +167,9 @@ const duree = ms =>
   ms ? Math.floor(ms / 60000) + ':' + String(Math.round((ms % 60000) / 1000) % 60).padStart(2, '0') : null;
 const annee = d => (d && /^\d{4}/.test(d) ? parseInt(d.slice(0, 4), 10) : null);
 
+/** Crédit MusicBrainz (« artist-credit ») : [{ nom, mbid }]. */
+const credit = ac => (ac || []).filter(c => c.artist?.id).map(c => ({ nom: propre(c.artist.name), mbid: c.artist.id }));
+
 /* ---------- une étape par source ---------- */
 async function trouverArtiste({ nom, mbid }) {
   if (mbid) return { id: mbid, alternatives: [] };
@@ -171,7 +183,10 @@ async function trouverArtiste({ nom, mbid }) {
     const proches = (rep.artists || []).map(
       a => `${a.name} (${a.country || '?'}, ${a.disambiguation || 'sans précision'})`
     );
-    throw new Error(`aucun artiste au nom exact « ${nom} ». Proches : ${proches.join(' ; ') || 'aucun'}`);
+    return {
+      id: null,
+      inconnu: `aucun artiste au nom exact « ${nom} ». Proches : ${proches.join(' ; ') || 'aucun'}`,
+    };
   }
   const alternatives = exacts
     .slice(1)
@@ -207,11 +222,13 @@ async function resume(relations) {
   return null;
 }
 
-async function albumsDe(mbid) {
-  const rep = await mb('release-group', { artist: mbid, type: 'album|ep', limit: 100 });
-  const gardes = (rep['release-groups'] || []).filter(
-    g => ['Album', 'EP'].includes(g['primary-type']) && !(g['secondary-types'] || []).some(t => EXCLUS.has(t))
-  );
+/** `voulus` : clés des titres demandés dans artistes.json. Un disque classé « compilation » n'est pris que s'il en fait
+ *  partie (les « Album gratuit » de Jul sont des albums inédits, que MusicBrainz range ainsi). */
+async function albumsDe(mbid, voulus) {
+  const rep = await mb('release-group', { artist: mbid, type: 'album|ep', limit: 100, inc: 'artist-credits' });
+  const ecarte = g =>
+    (g['secondary-types'] || []).some(t => EXCLUS.has(t) && !(t === 'Compilation' && voulus.has(cle(g.title))));
+  const gardes = (rep['release-groups'] || []).filter(g => ['Album', 'EP'].includes(g['primary-type']) && !ecarte(g));
   const parTitre = new Map(); // doublons de titre : on garde la première sortie
   for (const g of gardes.sort((a, b) =>
     (a['first-release-date'] || '9999').localeCompare(b['first-release-date'] || '9999')
@@ -226,9 +243,9 @@ function choisir(tous, titres) {
   const gardes = [],
     manquants = [];
   for (const x of titres) {
-    const { titre: t, edition, date } = typeof x === 'string' ? { titre: x } : x;
+    const { titre: t, edition, date, ajouts, complement } = typeof x === 'string' ? { titre: x } : x;
     const g = tous.find(y => cle(y.title) === cle(t));
-    if (g) gardes.push({ ...g, edition, 'first-release-date': date || g['first-release-date'] });
+    if (g) gardes.push({ ...g, edition, ajouts, complement, 'first-release-date': date || g['first-release-date'] });
     else manquants.push({ titre: t, proches: tous.map(x => `${x.title} (${annee(x['first-release-date']) || '?'})`) });
   }
   return { gardes, manquants };
@@ -245,25 +262,41 @@ async function detailAlbum(g) {
   // l'édition la plus ancienne = l'originale (pas la deluxe), sauf choix explicite dans artistes.json
   const choix = g.edition ? releases.find(x => x.id === g.edition) : releases[0];
   if (g.edition && !choix) throw new Error(`« ${g.title} » : édition ${g.edition} introuvable`);
-  let titres = [];
-  if (choix) {
-    const det = await mb(`release/${choix.id}`, { inc: 'recordings' });
+  // plusieurs artistes : ceux du disque, et ceux d'un titre quand il en crédite un de plus (vers-catalogue.mjs les relie)
+  const duDisque = credit(g['artist-credit']);
+  const pistesDe = async edition => {
+    const det = await mb(`release/${edition}`, { inc: 'recordings+artist-credits' });
     const disques = (det.media || []).filter(m => !video(m));
-    titres = disques.flatMap(m =>
-      (m.tracks || []).map(t => ({
-        disque: disques.length > 1 ? m.position : undefined,
-        n: parseInt(t.number, 10) || t.position,
-        titre: propre(t.title),
-        duree: duree(t.length),
-        duree_ms: t.length || null,
-        mbid: t.recording?.id || null,
-      }))
+    return disques.flatMap(m =>
+      (m.tracks || []).map(t => {
+        const c = credit(t['artist-credit'] || t.recording?.['artist-credit']);
+        const plus = c.some(x => !duDisque.some(y => y.mbid === x.mbid));
+        return {
+          disque: disques.length > 1 ? m.position : undefined,
+          n: parseInt(t.number, 10) || t.position,
+          titre: propre(t.title),
+          duree: duree(t.length),
+          duree_ms: t.length || null,
+          mbid: t.recording?.id || null,
+          ...(plus && c.length > 1 ? { artistes: c } : {}),
+        };
+      })
     );
+  };
+  const titres = choix ? await pistesDe(choix.id) : [];
+  if (g.ajouts) {
+    const autre = await pistesDe(g.ajouts.edition);
+    for (const voulu of g.ajouts.titres) {
+      const t = autre.find(x => cle(x.titre) === cle(voulu));
+      if (!t) throw new Error(`« ${g.title} » : « ${voulu} » introuvable dans l'édition ${g.ajouts.edition}`);
+      titres.push({ ...t, disque: undefined, n: titres.length + 1 });
+    }
   }
   const base = `https://coverartarchive.org/release-group/${g.id}`;
-  return {
+  const album = {
     titre: propre(g.title),
     mbid: g.id,
+    ...(duDisque.length > 1 ? { artistes: duDisque } : {}),
     type: (g['secondary-types'] || []).includes('Mixtape/Street') ? 'Mixtape' : g['primary-type'],
     date: g['first-release-date'] || null,
     annee: annee(g['first-release-date']),
@@ -282,21 +315,93 @@ async function detailAlbum(g) {
     },
     titres,
   };
+  if (!g.complement) return album;
+  const id = Number(g.complement);
+  const pistes = (await deezer(`album/${id}/tracks?limit=500`)).data || [];
+  return completer(album, { ...(await deezer(`album/${id}`)), pistes });
+}
+
+/** Identifiant Deezer d'un artiste déjà recensé ainsi, sinon null : il garde la même source et le même compte. */
+async function dejaDeezer(id) {
+  try {
+    return JSON.parse(await readFile(join(SORTIE, id + '.json'), 'utf8')).deezer || null;
+  } catch {
+    return null; // jamais recensé
+  }
+}
+const bioEcrite = ({ bio }) => bio && { texte: bio.texte, langue: 'fr', source: bio.source, licence: bio.licence };
+
+/** Discographie Deezer d'une entrée ; rien de trouvé = erreur, jamais un artiste sans disque. */
+async function repliDeezer(entree, nom, raison) {
+  console.log(`  ${raison} : discographie lue sur Deezer`);
+  const d = await discographieDeezer({ ...entree, nom });
+  if (!d?.albums.length) throw new Error(`${raison}, et rien à prendre sur Deezer`);
+  if (d.autres.length)
+    console.log(
+      `  ⚠ ${d.autres.length} homonyme(s) sur Deezer : ${d.autres.map(x => `${x.deezer} (${x.fans} fans)`).join(', ')}. Pris : ${d.id}`
+    );
+  for (const x of d.ecartees) console.log(`  – laissé de côté : « ${x.titre} » (${x.date}), ${x.raison}`);
+  return d;
 }
 
 async function recenser(entree) {
-  const { id, alternatives } = await trouverArtiste(entree);
+  // Deezer imposé sans identifiant MusicBrainz : on ne l'y cherche pas par son nom, un homonyme y prêterait à l'artiste
+  // son pays, ses genres et sa fiche
+  const { id, alternatives, inconnu } =
+    entree.source === 'deezer' && !entree.mbid
+      ? { id: null, inconnu: 'source Deezer demandée' }
+      : await trouverArtiste(entree);
+  if (!id) {
+    const d = await repliDeezer(
+      { ...entree, deezer: entree.deezer || (await dejaDeezer(slug(entree.nom))) },
+      entree.nom,
+      inconnu
+    );
+    return {
+      id: slug(d.nom),
+      nom: d.nom,
+      mbid: null,
+      deezer: d.id,
+      type: null,
+      pays: null,
+      zone: null,
+      debut: null,
+      fin: null,
+      genres: [],
+      bio: bioEcrite(entree) || null,
+      albums: d.albums,
+      albums_au_total: d.albums.length,
+      ...(d.introuvables.length ? { albums_introuvables: d.introuvables.map(titre => ({ titre, proches: [] })) } : {}),
+      alternatives_homonymes: [],
+      sources: ['Deezer'],
+      recupere_le: new Date().toISOString(),
+    };
+  }
   const a = await mb(`artist/${id}`, { inc: 'url-rels+genres' });
-  const tous = await albumsDe(id);
-  const { gardes, manquants } = entree.albums
-    ? choisir(tous, entree.albums)
-    : { gardes: tous.slice(0, MAX_ALBUMS), manquants: [] };
-  const albums = [];
-  for (const g of gardes) albums.push(await detailAlbum(g));
+  const tous = await albumsDe(id, new Set((entree.albums || []).map(x => cle(typeof x === 'string' ? x : x.titre))));
+  const ancien = await dejaDeezer(slug(a.name));
+  const fige = entree.source === 'deezer' || !!ancien;
+  let albums = [],
+    manquants = [],
+    repli = null;
+  if (!tous.length || fige) {
+    repli = await repliDeezer(
+      { ...entree, deezer: entree.deezer || ancien },
+      propre(a.name),
+      fige ? 'discographie suivie sur Deezer' : 'ni album ni EP sur MusicBrainz'
+    );
+    albums = repli.albums;
+    manquants = repli.introuvables.map(titre => ({ titre, proches: [] }));
+  } else {
+    const choix = entree.albums ? choisir(tous, entree.albums) : { gardes: tous.slice(0, MAX_ALBUMS), manquants: [] };
+    manquants = choix.manquants;
+    for (const g of choix.gardes) albums.push(await detailAlbum(g));
+  }
   return {
     id: slug(a.name),
     nom: propre(a.name),
     mbid: id,
+    ...(repli ? { deezer: repli.id } : {}),
     type: a.type || null,
     pays: a.country || null,
     zone: a.area?.name || null,
@@ -307,17 +412,17 @@ async function recenser(entree) {
       .slice(0, 5)
       .map(g => g.name),
     // la bio est un plus : un refus de Wikipédia (limite de débit) ne fait pas perdre l'artiste, relancer la reprend
-    bio: entree.bio
-      ? { texte: entree.bio.texte, langue: 'fr', source: entree.bio.source, licence: entree.bio.licence }
-      : await resume(a.relations).catch(e => {
-          console.log(`  ! bio non lue (${e.message}) : relance plus tard pour la reprendre`);
-          return null;
-        }),
+    bio:
+      bioEcrite(entree) ||
+      (await resume(a.relations).catch(e => {
+        console.log(`  ! bio non lue (${e.message}) : relance plus tard pour la reprendre`);
+        return null;
+      })),
     albums,
-    albums_au_total: tous.length,
+    albums_au_total: repli ? albums.length : tous.length,
     ...(manquants.length ? { albums_introuvables: manquants } : {}),
     alternatives_homonymes: alternatives,
-    sources: ['MusicBrainz', 'Cover Art Archive', 'Wikidata', 'Wikipedia'],
+    sources: repli ? ['MusicBrainz', 'Deezer'] : ['MusicBrainz', 'Cover Art Archive', 'Wikidata', 'Wikipedia'],
     recupere_le: new Date().toISOString(),
   };
 }

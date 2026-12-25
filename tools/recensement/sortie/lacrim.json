@@ -91,7 +91,17 @@
           "titre": "On fait pas ça",
           "duree": "4:06",
           "duree_ms": 246181,
-          "mbid": "249d2ae8-be5a-46fd-9220-29d8390e46ba"
+          "mbid": "249d2ae8-be5a-46fd-9220-29d8390e46ba",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Lil Durk",
+              "mbid": "c9cd225b-4883-428e-82c2-73e0b6282fb6"
+            }
+          ]
         },
         {
           "n": 8,
@@ -119,14 +129,34 @@
           "titre": "Le Loup d’la street",
           "duree": "2:55",
           "duree_ms": 174735,
-          "mbid": "32170581-d75b-40a7-87d2-e5aea3e62d2d"
+          "mbid": "32170581-d75b-40a7-87d2-e5aea3e62d2d",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Amel Bent",
+              "mbid": "b40f0299-fa59-41fb-80bb-cbc091c5452f"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "A.W.A",
           "duree": "2:43",
           "duree_ms": 162713,
-          "mbid": "4a288f71-954f-4bbe-a6b7-54a1fb0f7355"
+          "mbid": "4a288f71-954f-4bbe-a6b7-54a1fb0f7355",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "French Montana",
+              "mbid": "45dc5f07-6609-4760-a933-8c9e0f858d05"
+            }
+          ]
         },
         {
           "n": 13,
@@ -192,7 +222,29 @@
           "titre": "Corleone",
           "duree": "6:21",
           "duree_ms": 380649,
-          "mbid": "83e9d6cc-7f8c-44d3-8f9f-352baf24369d"
+          "mbid": "83e9d6cc-7f8c-44d3-8f9f-352baf24369d",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Young Breed",
+              "mbid": "dd97c56a-4397-46fe-966a-e4ac63cf8423"
+            },
+            {
+              "nom": "Billy Blue",
+              "mbid": "f710b53b-05e5-47f3-aefe-273a42176f7a"
+            },
+            {
+              "nom": "YT Triz",
+              "mbid": "036cbb19-012c-4664-9f71-9c6fca0990a3"
+            },
+            {
+              "nom": "Rimkus",
+              "mbid": "b1cd7604-5eef-4db5-af4a-0c9ca0efc6d5"
+            }
+          ]
         },
         {
           "n": 3,
@@ -206,7 +258,17 @@
           "titre": "Money",
           "duree": "3:31",
           "duree_ms": 210524,
-          "mbid": "5aae40fc-952f-49f3-9197-65d4ad07d836"
+          "mbid": "5aae40fc-952f-49f3-9197-65d4ad07d836",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Migos",
+              "mbid": "0221734a-35a8-40f7-b5c5-2f61a200bc7c"
+            }
+          ]
         },
         {
           "n": 5,
@@ -220,21 +282,55 @@
           "titre": "Mon fils",
           "duree": "4:39",
           "duree_ms": 279349,
-          "mbid": "3553cee3-1aef-4c1e-ad9d-24fd659f7e21"
+          "mbid": "3553cee3-1aef-4c1e-ad9d-24fd659f7e21",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Leslie",
+              "mbid": "d8b5e5ff-3bbc-4a1b-a52c-bf6af0c6a7da"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Voyous",
           "duree": "3:44",
           "duree_ms": 223773,
-          "mbid": "2d858646-ad03-439c-b715-a4a79dcad011"
+          "mbid": "2d858646-ad03-439c-b715-a4a79dcad011",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Red Zone",
           "duree": "4:07",
           "duree_ms": 247180,
-          "mbid": "919d2704-1067-4308-9851-e2c313cfe3f9"
+          "mbid": "919d2704-1067-4308-9851-e2c313cfe3f9",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            },
+            {
+              "nom": "Rimkus",
+              "mbid": "b1cd7604-5eef-4db5-af4a-0c9ca0efc6d5"
+            }
+          ]
         },
         {
           "n": 9,
@@ -262,7 +358,21 @@
           "titre": "6.35",
           "duree": "4:03",
           "duree_ms": 242987,
-          "mbid": "79071fb2-1574-46f9-952f-614b5ea7a0fa"
+          "mbid": "79071fb2-1574-46f9-952f-614b5ea7a0fa",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            },
+            {
+              "nom": "Sadek",
+              "mbid": "52940c47-5d0a-4995-bbf8-361a365a48a0"
+            }
+          ]
         },
         {
           "n": 13,
@@ -361,7 +471,17 @@
           "titre": "Oh bah oui",
           "duree": "3:18",
           "duree_ms": 198333,
-          "mbid": "06cc2aed-4fd9-4ed7-91f8-44141518bcc1"
+          "mbid": "06cc2aed-4fd9-4ed7-91f8-44141518bcc1",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 8,
@@ -389,7 +509,17 @@
           "titre": "Tristi",
           "duree": "3:32",
           "duree_ms": 212093,
-          "mbid": "085ef235-e329-4c74-8e80-858546133d8a"
+          "mbid": "085ef235-e329-4c74-8e80-858546133d8a",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Ghali",
+              "mbid": "cb0e7751-ef0c-48b4-9cf6-2d3d41f976b1"
+            }
+          ]
         },
         {
           "n": 12,
@@ -403,7 +533,17 @@
           "titre": "Laisse-les",
           "duree": "3:41",
           "duree_ms": 221000,
-          "mbid": "e2cc1486-7ecd-4e41-83a1-5f6391320282"
+          "mbid": "e2cc1486-7ecd-4e41-83a1-5f6391320282",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 14,
@@ -424,7 +564,17 @@
           "titre": "Solitaire",
           "duree": "3:53",
           "duree_ms": 233387,
-          "mbid": "97a79ee3-0b7a-4268-b0dd-e641e30a537b"
+          "mbid": "97a79ee3-0b7a-4268-b0dd-e641e30a537b",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Rimkus",
+              "mbid": "b1cd7604-5eef-4db5-af4a-0c9ca0efc6d5"
+            }
+          ]
         },
         {
           "n": 17,
@@ -452,7 +602,17 @@
           "titre": "Papa Trabaja",
           "duree": "3:32",
           "duree_ms": 211933,
-          "mbid": "42c2db00-3d3f-4462-a255-15dfad87e81a"
+          "mbid": "42c2db00-3d3f-4462-a255-15dfad87e81a",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Brulux",
+              "mbid": "b74c82c5-9967-46dd-b758-8e89a942b8c6"
+            }
+          ]
         }
       ]
     },
@@ -499,7 +659,17 @@
           "titre": "Bloody",
           "duree": "2:59",
           "duree_ms": 178827,
-          "mbid": "8ad23f04-1a74-4070-991c-1d39a9e1554f"
+          "mbid": "8ad23f04-1a74-4070-991c-1d39a9e1554f",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Tekashi 6ix9ine",
+              "mbid": "2282c539-05a2-477c-82b7-fe40798d37f3"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -531,7 +701,17 @@
           "titre": "Maladie",
           "duree": "2:13",
           "duree_ms": 133147,
-          "mbid": "3e07ecf5-0bc5-4864-9b03-9262f36f1e64"
+          "mbid": "3e07ecf5-0bc5-4864-9b03-9262f36f1e64",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Soolking",
+              "mbid": "530a9937-4229-4d7e-8457-4853d7d5dd7a"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -539,7 +719,17 @@
           "titre": "Puerto Rico",
           "duree": "3:09",
           "duree_ms": 189067,
-          "mbid": "8d86d825-bc0a-451c-906b-86475a2f5b71"
+          "mbid": "8d86d825-bc0a-451c-906b-86475a2f5b71",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "French Montana",
+              "mbid": "45dc5f07-6609-4760-a933-8c9e0f858d05"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -555,7 +745,17 @@
           "titre": "Eprouvé",
           "duree": "4:40",
           "duree_ms": 279920,
-          "mbid": "5ab11509-9344-4c0a-99cf-430f24b552f4"
+          "mbid": "5ab11509-9344-4c0a-99cf-430f24b552f4",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Kayna Samet",
+              "mbid": "1f315c2f-bfdc-49b4-89dd-ac5668960e64"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -595,7 +795,17 @@
           "titre": "West Coast",
           "duree": "2:39",
           "duree_ms": 159053,
-          "mbid": "b9e3e72c-439a-4d65-9689-3555ee8a23b3"
+          "mbid": "b9e3e72c-439a-4d65-9689-3555ee8a23b3",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Snoop Dogg",
+              "mbid": "f90e8b26-9e52-4669-a5c9-e28529c47894"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -603,7 +813,17 @@
           "titre": "Never Personal",
           "duree": "2:50",
           "duree_ms": 169947,
-          "mbid": "19c8faaf-03c0-4227-80ef-20cadcc9b42c"
+          "mbid": "19c8faaf-03c0-4227-80ef-20cadcc9b42c",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Rick Ross",
+              "mbid": "13bcb2bb-db37-4397-baf5-e0f085be2d64"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -619,7 +839,21 @@
           "titre": "Fugazi",
           "duree": "3:42",
           "duree_ms": 222027,
-          "mbid": "a4a4ccb6-7cb8-4a14-a7fa-c7173104257c"
+          "mbid": "a4a4ccb6-7cb8-4a14-a7fa-c7173104257c",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "M Huncho",
+              "mbid": "c3b7ef53-5082-4606-ab6f-f500fa2c7b1c"
+            },
+            {
+              "nom": "3robi",
+              "mbid": "11224bdf-9dd9-486a-b4c2-2a3df0be7c3f"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -627,7 +861,17 @@
           "titre": "26 décembre 1999",
           "duree": "3:26",
           "duree_ms": 205533,
-          "mbid": "2c6e9c7b-a6de-4238-b0f1-cb34509516bc"
+          "mbid": "2c6e9c7b-a6de-4238-b0f1-cb34509516bc",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -635,7 +879,17 @@
           "titre": "Kounti",
           "duree": "3:39",
           "duree_ms": 218853,
-          "mbid": "4b6d8b62-f308-4f3f-ac10-5529339d821d"
+          "mbid": "4b6d8b62-f308-4f3f-ac10-5529339d821d",
+          "artistes": [
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Cheb Mami",
+              "mbid": "634ef2ec-ffe2-4846-ba68-156f852bf5cb"
+            }
+          ]
         },
         {
           "disque": 2,

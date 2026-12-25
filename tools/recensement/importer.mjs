@@ -9,6 +9,7 @@
  *   npm run importer                                # sans nom : relit les certifications de tout le catalogue
  *
  * Pour choisir les albums ou lever un homonyme, remplis d'abord artistes.json (`mbid`, `albums`) : sinon les 8 plus anciens.
+ * Un artiste absent de MusicBrainz, ou sans album ni EP, est lu sur Deezer (voir discographie-deezer.mjs).
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -111,13 +112,14 @@ async function principal() {
       }
       ids.push(a.id);
       if (cfg.artistes[a.id]) continue;
-      const id = await idDeezer(a);
+      const id = a.deezer || (await idDeezer(a)); // recensé sur Deezer : son identifiant est déjà connu
       if (!id) console.warn(`! ${a.nom} : artiste Deezer introuvable, à ajouter à la main dans sync-frise.config.json`);
       else regles.push([a.id, { deezer: id, snep: [a.nom.toUpperCase()] }]);
     }
     if (regles.length) writeFileSync(CONFIG, ajouterReglages(readFileSync(CONFIG, 'utf8'), regles));
     if (!ids.length) throw new Error(`aucun artiste recensé : ${rates.join(', ')}`);
 
+    lancer('tools/recensement/reverifier-pochettes.mjs'); // une pochette restée « inconnue » lors d'une panne
     lancer('tools/recensement/vers-catalogue.mjs', '--pochettes');
     mettreEnForme(['src/data/recense.js']);
     lancer('tools/recensement/extraits.mjs', '--nouveaux');

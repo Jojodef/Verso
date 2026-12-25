@@ -50,10 +50,11 @@ let albumsTrouves = 0;
 let albumsTotal = 0;
 for (const f of fichiers) {
   const a = JSON.parse(await readFile(join(SORTIE, f), 'utf8'));
-  const artiste = spotifyId(await mb(`artist/${a.mbid}?inc=url-rels`), 'artist');
+  // un artiste ou un disque venu de Deezer n'a pas d'identifiant MusicBrainz : rien à y lire
+  const artiste = a.mbid ? spotifyId(await mb(`artist/${a.mbid}?inc=url-rels`), 'artist') : null;
   sortie[a.id] = { nom: a.nom, artiste, albums: {} };
   console.log(`${a.nom} : artiste ${artiste || '—'}`);
-  for (const al of a.albums) {
+  for (const al of a.albums.filter(x => x.mbid)) {
     albumsTotal++;
     let id = spotifyId(await mb(`release-group/${al.mbid}?inc=url-rels`), 'album');
     if (!id && al.edition_utilisee?.mbid)

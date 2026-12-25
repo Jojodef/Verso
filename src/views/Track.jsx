@@ -5,7 +5,8 @@ import { useNav } from '../store/useNav.js';
 import { EDA, avg, propOf, songOthers, songTop } from '../store/selectors.js';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { albumAccent } from '../lib/accent.js';
-import ArtistLink from '../components/ArtistLink.jsx';
+import { duDisque, leDisque } from '../lib/kind.js';
+import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { PlCard, SongProposals } from '../components/Proposals.jsx';
@@ -54,7 +55,7 @@ export default function Track() {
         }
       >
         <p className="mut meta text-sm">
-          Son {al.kd === 'EP' ? 'de l’EP' : 'de l’album'}{' '}
+          Son {duDisque(al.kd)}{' '}
           <button className="lnk" onClick={() => nav({ v: 'al', al: s.al, s: id })}>
             {al.t}
           </button>{' '}
@@ -63,7 +64,7 @@ export default function Track() {
         </p>
         <h1 className="dp">{s.t}</h1>
         <p className="text-lg">
-          <ArtistLink name={al.ar} />
+          <ArtistLinks id={id} />
         </p>
         <MediaBadges id={id} className="mt-1" />
         <p className="mut meta text-sm">
@@ -147,7 +148,7 @@ export default function Track() {
         <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-1">
           <h2 className="sec-t">Sur « {al.t} »</h2>
           <button className="lnk pb-1 text-sm" onClick={() => nav({ v: 'al', al: s.al })}>
-            Voir l’album →
+            Voir {leDisque(al.kd)} →
           </button>
         </div>
         <ol className="m-0 list-none p-0">

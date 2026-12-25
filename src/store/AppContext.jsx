@@ -2,7 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import {
   fetchAccount,
   fetchCommunity,
+  fetchEdits,
+  insertEdit,
   syncAnnotations,
+  syncEditLikes,
+  syncEditRemovals,
   syncExplanations,
   syncPunchlineVotes,
   syncPunchlines,
@@ -12,31 +16,51 @@ import {
   syncVotes,
   syncXp,
 } from '../lib/cloud.js';
-import { supabase } from '../lib/supabase.js';
+import { dbError } from '../lib/db-error.js';
+import { sessionGardee, supabase } from '../lib/supabase.js';
+import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
 import { initialState, reducer } from './reducer.js';
 
 const AppContext = createContext(null);
 
-export function AppProvider({ children }) {
-  const [st, dispatch] = useReducer(reducer, undefined, initialState);
-  const value = useMemo(() => ({ st, dispatch }), [st]);
+// session gardée : le compte est « en lecture » dès le premier affichage, pour ne rien montrer que ses notes retireraient
+const depart = () => ({ ...initialState(), cpt: sessionGardee() ? 'lecture' : null });
 
+export function AppProvider({ children }) {
+  const [st, dispatch] = useReducer(reducer, undefined, depart);
   // Compte connecté : `user` (ref, pour les effets) et `last`, la dernière version connue côté serveur de chaque donnée.
   const user = useRef(null);
-  const last = useRef({ r: {}, sr: {}, f: {}, q: {}, l: {}, my: {}, ev: {}, pv: {}, rep: {}, an: [], xe: {}, pl: [] });
+  const last = useRef({
+    r: {},
+    sr: {},
+    f: {},
+    q: {},
+    l: {},
+    my: {},
+    ev: {},
+    pv: {},
+    rep: {},
+    an: [],
+    xe: {},
+    pl: [],
+    gone: {},
+    el: {},
+  });
 
   /** Lit le compte dans Supabase et remplace le profil affiché. */
   const load = useCallback(async u => {
+    dispatch({ type: 'account', cpt: 'lecture' });
     try {
       const d = await fetchAccount(u.id);
       user.current = u;
       const { username, xp, ...data } = d;
-      last.current = data;
+      last.current = { ...data, gone: {} };
       dispatch({ type: 'session', user: { id: u.id, email: u.email || '' }, username, xp, ...data });
     } catch (e) {
       // table, colonne ou fonction absente : la base n'a pas reçu la dernière version de supabase-schema.sql
       const old = ['PGRST205', 'PGRST204', 'PGRST200', '42P01', '42703'].includes(e?.code);
+      dispatch({ type: 'account', cpt: dbError(e) }); // gardé à l'écran, voir « Poster mon edit »
       dispatch({
         type: 'toast',
         m: old
@@ -59,6 +83,21 @@ export function AppProvider({ children }) {
     };
   }, [uid]);
 
+  // edits de tout le monde (lecture publique) : au démarrage, à chaque connexion ou déconnexion, puis à chaque retour sur
+  // l'accueil ou la page Edits
+  const seen = useRef({ key: null, run: 0 });
+  useEffect(() => {
+    if (!supabase) return;
+    const key = uid || '',
+      visit = st.v === 'home' || st.v === 'ed';
+    if (seen.current.key === key && !visit) return;
+    seen.current.key = key;
+    const run = ++seen.current.run; // seule la dernière demande compte
+    fetchEdits(uid)
+      .then(list => run === seen.current.run && dispatch({ type: 'edits', list }))
+      .catch(() => run === seen.current.run && dispatch({ type: 'edits', list: null })); // table absente ou hors ligne
+  }, [uid, st.v]);
+
   // connexion / déconnexion : INITIAL_SESSION arrive aussi au chargement de la page si une session est déjà là
   useEffect(() => {
     if (!supabase) return;
@@ -70,7 +109,7 @@ export function AppProvider({ children }) {
         else if (!u && user.current) {
           user.current = null;
           dispatch({ type: 'session', user: null });
-        }
+        } else if (!u) dispatch({ type: 'account', cpt: null });
       }, 0);
     });
     return () => data.subscription.unsubscribe();
@@ -168,7 +207,23 @@ export function AppProvider({ children }) {
     enqueue(uid => syncAnnotations(uid, p.an, an));
   }, [st.prop.ann, enqueue]);
 
-  // XP : après les avis et explications (l'ordre de ces effets compte : le serveur vérifie qu'ils existent)
+  // edits supprimés, puis « j'aime » ; la publication, elle, n'attend pas la file : voir publishEdit
+  useEffect(() => {
+    const p = last.current,
+      gone = st.gone;
+    if (!user.current || gone === p.gone) return;
+    last.current = { ...p, gone };
+    enqueue(uid => syncEditRemovals(uid, p.gone, gone));
+  }, [st.gone, enqueue]);
+  useEffect(() => {
+    const p = last.current,
+      el = st.el;
+    if (!user.current || el === p.el) return;
+    last.current = { ...p, el };
+    enqueue(uid => syncEditLikes(uid, p.el, el));
+  }, [st.el, enqueue]);
+
+  // XP : après les avis, explications et edits (l'ordre de ces effets compte : le serveur vérifie qu'ils existent)
   useEffect(() => {
     const p = last.current,
       xe = st.xe;
@@ -196,6 +251,27 @@ export function AppProvider({ children }) {
       });
   }, [st.prop, st.my, st.user]);
 
+  // de même pour ses edits et les « j'aime » posés dessus
+  const kept = useRef(st);
+  useEffect(() => {
+    const { ned, el } = kept.current;
+    if (st.ned === ned && st.el === el) return;
+    kept.current = { ned: st.ned, el: st.el };
+    if (st.user) return;
+    if (!saveLocalEdits(st.ned, st.el))
+      dispatch({
+        type: 'toast',
+        m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Ton edit reste visible jusqu’à la fermeture de la page.',
+      });
+  }, [st.ned, st.el, st.user]);
+
+  /** Publie un edit sur le compte et attend la réponse : null, ou { aide, brut } à montrer dans le formulaire. */
+  const publishEdit = useCallback(async edit => {
+    const uid = user.current?.id;
+    return uid ? insertEdit(uid, edit) : { aide: 'Ton compte n’est plus ouvert : recharge la page.', brut: '' };
+  }, []);
+
+  const value = useMemo(() => ({ st, dispatch, publishEdit }), [st, publishEdit]);
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 

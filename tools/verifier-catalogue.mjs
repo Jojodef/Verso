@@ -2,7 +2,7 @@
 /* Contrôle la structure du catalogue (hors ligne, instantané) : npm run verifier
    À lancer après chaque import. Code de sortie 1 s'il y a une erreur ; les « à compléter » ne bloquent pas. */
 import { existsSync, readFileSync } from 'node:fs';
-import { AL, O, P, S } from '../src/data/index.js';
+import { AL, ARTISTES, O, P, S, artistIdsOf } from '../src/data/index.js';
 import { PHOTOS } from '../src/data/photos.js';
 import { PHOTOS_MAISON } from '../src/data/photos-maison.js';
 import { EXTRAITS } from '../src/data/extraits.js';
@@ -26,7 +26,7 @@ const vus = new Map(); // son → album : un son n'appartient qu'à une tracklis
 for (const [id, a] of Object.entries(AL)) {
   if (!texte(a.t) || !texte(a.ar)) err(id, 'titre ou artiste manquant');
   if (!(Number.isInteger(a.y) && a.y >= 1950 && a.y <= anneeMax)) err(id, `année invalide (${a.y})`);
-  if (!['Album', 'EP', 'Single'].includes(a.kd)) err(id, `type inconnu (${a.kd})`);
+  if (!['Album', 'EP', 'Single', 'Compilation'].includes(a.kd)) err(id, `type inconnu (${a.kd})`);
   if (!/^(https:\/\/|\/|data:image\/)/.test(a.img || '')) err(id, 'pochette (img) absente ou non https');
   if (/^https:/.test(a.img || '') && !a.fb) err(id, 'pochette distante sans pochette de secours (fb)');
   if (!/^#[0-9a-f]{6}$/i.test(a.dom || '') || !/^#[0-9a-f]{6}$/i.test(a.lab || ''))
@@ -47,7 +47,8 @@ for (const [id, a] of Object.entries(AL)) {
 }
 for (const [id, s] of Object.entries(S)) {
   if (!texte(s.t)) err(id, 'titre manquant');
-  if (s.reel && !(SONS_AUTO[id] ? /^d\d+-\d+$/ : /^r[0-9a-f]{8}-[0-9a-f]{8}$/).test(id))
+  const dz = SONS_AUTO[id] || AL[s.al]?.reel?.deezer; // venu de Deezer (synchronisation ou repli du recensement)
+  if (s.reel && !(dz ? /^d\d+-\d+$/ : /^r[0-9a-f]{8}-[0-9a-f]{8}$/).test(id))
     err(
       id,
       'identifiant instable (attendu : r + album MusicBrainz + - + enregistrement, ou d + album Deezer + - + piste)'
@@ -75,8 +76,23 @@ for (const [id, m] of Object.entries(MEDIAS)) {
     err(id, 'adresse YouTube ou SoundCloud invalide');
 }
 
+// plusieurs artistes : au moins deux, connus, sans doublon, le principal en tête ; un son garde ceux de son album
+const plusieurs = (id, ids, principal) => {
+  if (!Array.isArray(ids) || ids.length < 2 || new Set(ids).size !== ids.length)
+    err(id, 'artistIds : il faut au moins deux artistes différents');
+  else if (ids.some(x => !ARTISTES[x] || slug(ARTISTES[x].nom) !== x)) err(id, `artistIds : artiste inconnu (${ids})`);
+  else if (ids[0] !== principal) err(id, `artistIds : l’artiste principal doit être en tête (${principal})`);
+};
+for (const [id, a] of Object.entries(AL)) if (a.artistIds !== undefined) plusieurs(id, a.artistIds, slug(a.ar));
+for (const [id, s] of Object.entries(S)) {
+  if (s.artistIds === undefined || !AL[s.al]) continue;
+  const album = artistIdsOf(s.al);
+  plusieurs(id, s.artistIds, album[0]);
+  if (!album.every(x => s.artistIds.includes(x))) err(id, 'artistIds : il manque un artiste de l’album');
+}
+
 // frise des vrais artistes : rien sans date valide ni source
-const slugsReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [slug(a.ar)] : [])));
+const slugsReels = new Set(Object.keys(AL).flatMap(id => (AL[id].reel ? artistIdsOf(id) : [])));
 const aujourdhui = new Date().toISOString().slice(0, 10);
 const dateOk = d => {
   if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(d || '')) return false;
@@ -116,10 +132,12 @@ for (const [id, d] of Object.entries(SORTIES))
 const parTitre = new Map();
 for (const [id, a] of Object.entries(AL)) {
   if (!a.reel) continue;
-  const cle = slug(a.ar) + '|' + slug(a.t);
-  if (parTitre.has(cle) && (ALBUMS_AUTO[id] || ALBUMS_AUTO[parTitre.get(cle)]))
-    err(id, `« ${a.t} » existe déjà (${parTitre.get(cle)}) : retire l’un des deux`);
-  parTitre.set(cle, id);
+  for (const ar of artistIdsOf(id)) {
+    const cle = ar + '|' + slug(a.t);
+    if (parTitre.has(cle) && (ALBUMS_AUTO[id] || ALBUMS_AUTO[parTitre.get(cle)]))
+      err(id, `« ${a.t} » existe déjà (${parTitre.get(cle)}) : retire l’un des deux`);
+    parTitre.set(cle, id);
+  }
 }
 for (const [id, a] of Object.entries(ALBUMS_AUTO))
   if (!/^d\d+$/.test(id) || !dateOk(a.sortie) || Number(a.sortie.slice(0, 4)) !== a.y || a.sortie > aujourdhui)
@@ -128,7 +146,7 @@ const cles = Object.values(EVENEMENTS_AUTO).flatMap(l => l.map(e => e.cle));
 for (const c of new Set(cles.filter((c, i) => !c || cles.indexOf(c) !== i)))
   err(c || '?', 'événement en double ou sans clé (sync-auto.js)');
 
-const artistesReels = new Set(Object.values(AL).flatMap(a => (a.reel ? [a.reel.artiste] : [])));
+const artistesReels = new Set(Object.keys(AL).flatMap(id => (AL[id].reel ? artistIdsOf(id) : [])));
 // photos fournies à la main : un artiste du catalogue, et le fichier doit être là
 for (const [id, p] of Object.entries(PHOTOS_MAISON)) {
   if (!slugsReels.has(id)) err('photos-maison', `${id} n'est pas un artiste du catalogue`);
@@ -160,6 +178,11 @@ for (const k of Object.keys(P)) {
 }
 
 const reels = Object.values(AL).filter(a => a.reel);
+// une vraie pochette qui manque se voit à l'écran : qu'elle ne passe pas inaperçue
+if (reels.some(a => a.reel.vraiePochette))
+  for (const [id, a] of Object.entries(AL))
+    if (a.reel && a.img.startsWith('data:'))
+      notes.push(`${id} « ${a.t} » (${a.ar}) : pochette de secours, voir npm run recenser:reverifier-pochettes`);
 console.log(
   `${Object.keys(AL).length} albums (${reels.length} vrais, ${reels.filter(a => a.certification).length} certifiés), ${Object.keys(S).length} sons`
 );
