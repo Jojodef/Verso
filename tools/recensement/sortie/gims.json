@@ -550,7 +550,17 @@
           "titre": "Longue vie",
           "duree": "4:36",
           "duree_ms": 275920,
-          "mbid": "31138808-3dd8-48fd-a32a-1be84a747d97"
+          "mbid": "31138808-3dd8-48fd-a32a-1be84a747d97",
+          "artistes": [
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Lefa",
+              "mbid": "04dd304d-9d27-4d64-85c5-4f9707fb8cac"
+            }
+          ]
         },
         {
           "disque": 2,

@@ -59,7 +59,17 @@
           "titre": "Malade",
           "duree": "3:34",
           "duree_ms": 213576,
-          "mbid": "8e893b21-83f9-4a17-87ac-522ec42ac070"
+          "mbid": "8e893b21-83f9-4a17-87ac-522ec42ac070",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Kalif Hardcore",
+              "mbid": "f9b3fef5-4d4d-4ecc-abba-287093f7b9f9"
+            }
+          ]
         },
         {
           "n": 3,
@@ -94,7 +104,17 @@
           "titre": "Jeune de cité",
           "duree": "4:07",
           "duree_ms": 247258,
-          "mbid": "aa96ba91-9902-4e58-96fe-748aee75c3a8"
+          "mbid": "aa96ba91-9902-4e58-96fe-748aee75c3a8",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Soso Maness",
+              "mbid": "4b069a10-27f6-49a4-95bf-09964ada481e"
+            }
+          ]
         },
         {
           "n": 8,
@@ -129,7 +149,17 @@
           "titre": "T’es pas le seul",
           "duree": "3:37",
           "duree_ms": 216772,
-          "mbid": "92493662-2eea-455d-8435-42192067205b"
+          "mbid": "92493662-2eea-455d-8435-42192067205b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Kamikaz",
+              "mbid": "50d4ab30-99e7-4947-8307-9f051d5a3cce"
+            }
+          ]
         },
         {
           "n": 13,
@@ -143,7 +173,17 @@
           "titre": "Audi volée",
           "duree": "3:28",
           "duree_ms": 208287,
-          "mbid": "9ead2d03-8fef-438c-a0cf-9d1c636ce976"
+          "mbid": "9ead2d03-8fef-438c-a0cf-9d1c636ce976",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Kalif Hardcore",
+              "mbid": "f9b3fef5-4d4d-4ecc-abba-287093f7b9f9"
+            }
+          ]
         },
         {
           "n": 15,
@@ -231,7 +271,17 @@
           "titre": "Loin",
           "duree": "4:44",
           "duree_ms": 283520,
-          "mbid": "eb8e1bef-4f77-466a-a4bc-091bba6f253c"
+          "mbid": "eb8e1bef-4f77-466a-a4bc-091bba6f253c",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "GP",
+              "mbid": "f872320a-0cd7-45cf-93aa-3f3029d70f28"
+            }
+          ]
         },
         {
           "n": 6,
@@ -252,14 +302,34 @@
           "titre": "On survit",
           "duree": "3:29",
           "duree_ms": 208933,
-          "mbid": "e970caeb-8480-4a8d-b3d4-c335eb61da8e"
+          "mbid": "e970caeb-8480-4a8d-b3d4-c335eb61da8e",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Posé à la place 2",
           "duree": "4:48",
           "duree_ms": 288386,
-          "mbid": "49d4ac74-8368-43ba-8977-242e9dbf2084"
+          "mbid": "49d4ac74-8368-43ba-8977-242e9dbf2084",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Saiah",
+              "mbid": "01551b3f-2d26-45d9-b725-b39ffad1b5bd"
+            }
+          ]
         },
         {
           "n": 10,
@@ -301,7 +371,17 @@
           "titre": "Terter",
           "duree": "5:01",
           "duree_ms": 301080,
-          "mbid": "559a1c57-8550-4ce2-8337-9fffeb2c1662"
+          "mbid": "559a1c57-8550-4ce2-8337-9fffeb2c1662",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Font-Vert",
+              "mbid": "c052243e-64df-4e4c-b7c0-15c84d1ccb48"
+            }
+          ]
         },
         {
           "n": 16,
@@ -404,7 +484,17 @@
           "titre": "Le regard des gens",
           "duree": "2:47",
           "duree_ms": 167347,
-          "mbid": "d25f75a4-7660-47b2-9f96-a8d378aad2b3"
+          "mbid": "d25f75a4-7660-47b2-9f96-a8d378aad2b3",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Cheb Khalass",
+              "mbid": "09507cb9-94ca-475f-8150-b42f479ffa6b"
+            }
+          ]
         },
         {
           "n": 8,
@@ -418,7 +508,17 @@
           "titre": "Marseille - Paris",
           "duree": "4:05",
           "duree_ms": 245400,
-          "mbid": "c690be85-ce30-49e6-82b4-b700af449eee"
+          "mbid": "c690be85-ce30-49e6-82b4-b700af449eee",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            }
+          ]
         },
         {
           "n": 10,
@@ -446,7 +546,17 @@
           "titre": "Mets les en I",
           "duree": "4:23",
           "duree_ms": 262520,
-          "mbid": "65037575-9645-423b-9439-50376296b111"
+          "mbid": "65037575-9645-423b-9439-50376296b111",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            }
+          ]
         },
         {
           "n": 14,
@@ -467,7 +577,17 @@
           "titre": "Poto où t’es",
           "duree": "4:08",
           "duree_ms": 248387,
-          "mbid": "51bd0217-d40d-4d1d-92cd-cde53983a27d"
+          "mbid": "51bd0217-d40d-4d1d-92cd-cde53983a27d",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Simo",
+              "mbid": "3e32e616-7f4a-4ec1-8b94-c1986c822ed5"
+            }
+          ]
         },
         {
           "n": 17,
@@ -488,7 +608,45 @@
           "titre": "Pourquoi tu me fais le gros",
           "duree": "6:30",
           "duree_ms": 389667,
-          "mbid": "036559ce-3dea-4b04-bdd9-825019efc3a9"
+          "mbid": "036559ce-3dea-4b04-bdd9-825019efc3a9",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Liga One",
+              "mbid": "001d48b4-9f8d-4cd6-83dd-bd1bd24923e1"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            },
+            {
+              "nom": "Bilk",
+              "mbid": "519e5fa1-037b-4012-b5f1-1e6c69d33455"
+            },
+            {
+              "nom": "Kamikaz",
+              "mbid": "50d4ab30-99e7-4947-8307-9f051d5a3cce"
+            },
+            {
+              "nom": "Friz",
+              "mbid": "0e6cf13c-3d64-466f-8b58-62ce7b6fd423"
+            },
+            {
+              "nom": "Soso Maness",
+              "mbid": "4b069a10-27f6-49a4-95bf-09964ada481e"
+            },
+            {
+              "nom": "Veazy",
+              "mbid": "f2dac760-5037-4a06-8ef2-9622ae4fd141"
+            },
+            {
+              "nom": "Kalif Hardcore",
+              "mbid": "f9b3fef5-4d4d-4ecc-abba-287093f7b9f9"
+            }
+          ]
         },
         {
           "n": 20,
@@ -654,7 +812,37 @@
           "titre": "Ils sont jaloux",
           "duree": "4:59",
           "duree_ms": 299000,
-          "mbid": "c0d7d25f-549a-49a7-b0f2-427146af5703"
+          "mbid": "c0d7d25f-549a-49a7-b0f2-427146af5703",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Liga One",
+              "mbid": "001d48b4-9f8d-4cd6-83dd-bd1bd24923e1"
+            },
+            {
+              "nom": "Friz",
+              "mbid": "0e6cf13c-3d64-466f-8b58-62ce7b6fd423"
+            },
+            {
+              "nom": "Kamikaz",
+              "mbid": "50d4ab30-99e7-4947-8307-9f051d5a3cce"
+            },
+            {
+              "nom": "Bilk",
+              "mbid": "519e5fa1-037b-4012-b5f1-1e6c69d33455"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            },
+            {
+              "nom": "Veazy",
+              "mbid": "f2dac760-5037-4a06-8ef2-9622ae4fd141"
+            }
+          ]
         },
         {
           "n": 20,
@@ -729,7 +917,17 @@
           "titre": "Encore des paroles",
           "duree": "3:16",
           "duree_ms": 195658,
-          "mbid": "fb3b6b64-9e52-460b-8b9b-879b3842dc82"
+          "mbid": "fb3b6b64-9e52-460b-8b9b-879b3842dc82",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Julie Gonzales",
+              "mbid": "1604dcf2-3d2a-433e-92f5-5b750354f295"
+            }
+          ]
         },
         {
           "n": 4,
@@ -743,7 +941,17 @@
           "titre": "Comme d’hab",
           "duree": "3:23",
           "duree_ms": 203275,
-          "mbid": "c32f056c-394a-46f4-938d-38d20f4596ab"
+          "mbid": "c32f056c-394a-46f4-938d-38d20f4596ab",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 6,
@@ -799,7 +1007,17 @@
           "titre": "La Gâchette",
           "duree": "3:39",
           "duree_ms": 218757,
-          "mbid": "77bd8e35-9659-4d79-9ef1-9021aaa92432"
+          "mbid": "77bd8e35-9659-4d79-9ef1-9021aaa92432",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            }
+          ]
         },
         {
           "n": 14,
@@ -848,14 +1066,38 @@
           "titre": "En place",
           "duree": "2:35",
           "duree_ms": 155431,
-          "mbid": "b516ebfb-f73e-4712-b243-d46c1781c536"
+          "mbid": "b516ebfb-f73e-4712-b243-d46c1781c536",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Adeal",
+              "mbid": "6a1b125b-1783-4071-a2e6-9155de7e0d56"
+            }
+          ]
         },
         {
           "n": 21,
           "titre": "Mercé",
           "duree": "4:15",
           "duree_ms": 255217,
-          "mbid": "f8d782d7-7a04-4296-8a99-68e2517f2601"
+          "mbid": "f8d782d7-7a04-4296-8a99-68e2517f2601",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Benjamin Mendy",
+              "mbid": "846219da-51cb-44e4-b41d-40c269f134f2"
+            },
+            {
+              "nom": "Mehdi YZ",
+              "mbid": "9f54c4ba-d2b8-45b1-8600-25a9bd54e685"
+            }
+          ]
         }
       ]
     },
@@ -944,7 +1186,17 @@
           "titre": "La haine",
           "duree": "3:03",
           "duree_ms": 183000,
-          "mbid": "f5708209-17b4-4359-b8ad-080e16881892"
+          "mbid": "f5708209-17b4-4359-b8ad-080e16881892",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Dime",
+              "mbid": "4141e665-30d9-4953-a5e7-17f879ad00f9"
+            }
+          ]
         },
         {
           "n": 10,
@@ -979,14 +1231,34 @@
           "titre": "Team D&P",
           "duree": "4:17",
           "duree_ms": 257000,
-          "mbid": "fa45fb5e-2ad0-4547-9961-6a0466c66050"
+          "mbid": "fa45fb5e-2ad0-4547-9961-6a0466c66050",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Les Moustiques",
+              "mbid": "67f293cd-858a-4f60-9abc-e21dd1e90063"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "On nique tout",
           "duree": "3:56",
           "duree_ms": 236000,
-          "mbid": "01eecbcf-555d-48ee-9475-b17e83b3a323"
+          "mbid": "01eecbcf-555d-48ee-9475-b17e83b3a323",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1000,7 +1272,17 @@
           "titre": "Très loin",
           "duree": "4:06",
           "duree_ms": 246000,
-          "mbid": "23ac7c14-be25-44e7-ae1e-b500f46bd982"
+          "mbid": "23ac7c14-be25-44e7-ae1e-b500f46bd982",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "n": 18,
@@ -1035,7 +1317,17 @@
           "titre": "Ça ne change pas",
           "duree": "3:26",
           "duree_ms": 206000,
-          "mbid": "2bb0ce36-f8c1-4d96-b56f-406943753601"
+          "mbid": "2bb0ce36-f8c1-4d96-b56f-406943753601",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "n": 23,
@@ -1220,7 +1512,17 @@
           "titre": "On est trop",
           "duree": "4:11",
           "duree_ms": 251097,
-          "mbid": "df2a19af-0f72-4425-88b5-e68a35fd4d44"
+          "mbid": "df2a19af-0f72-4425-88b5-e68a35fd4d44",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Ghetto Phénomène",
+              "mbid": "fd1ad24d-b51a-442b-999e-bf5f7785823f"
+            }
+          ]
         },
         {
           "n": 15,
@@ -1248,7 +1550,17 @@
           "titre": "Traître",
           "duree": "2:50",
           "duree_ms": 169904,
-          "mbid": "c377cef8-eb0a-49e0-a3e6-7f60dadaba79"
+          "mbid": "c377cef8-eb0a-49e0-a3e6-7f60dadaba79",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Wanted",
+              "mbid": "6bbdad38-9320-40ed-a76f-c225a42f5cee"
+            }
+          ]
         },
         {
           "n": 19,
@@ -1377,7 +1689,21 @@
           "titre": "Ah c’est comme ça !",
           "duree": "4:02",
           "duree_ms": 241684,
-          "mbid": "b10c64d6-ad9e-47bf-9f1b-02b5c72455a4"
+          "mbid": "b10c64d6-ad9e-47bf-9f1b-02b5c72455a4",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Ghetto Phénomène",
+              "mbid": "fd1ad24d-b51a-442b-999e-bf5f7785823f"
+            },
+            {
+              "nom": "Axèle",
+              "mbid": "3c30092d-7804-4586-8838-38b83628ad2b"
+            }
+          ]
         },
         {
           "n": 13,
@@ -1398,7 +1724,17 @@
           "titre": "Je te voyais comme…",
           "duree": "2:46",
           "duree_ms": 165637,
-          "mbid": "c44f19ec-4df0-4411-931e-9a6594a2bdb6"
+          "mbid": "c44f19ec-4df0-4411-931e-9a6594a2bdb6",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1534,7 +1870,17 @@
           "titre": "Full Option",
           "duree": "3:24",
           "duree_ms": 203600,
-          "mbid": "1f6f90bd-3b13-4dbd-849a-3b43a4829abc"
+          "mbid": "1f6f90bd-3b13-4dbd-849a-3b43a4829abc",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            }
+          ]
         },
         {
           "n": 8,
@@ -1583,14 +1929,34 @@
           "titre": "Survêt du Milan",
           "duree": "3:18",
           "duree_ms": 197733,
-          "mbid": "9d1fb12a-2a6d-4f3b-b58e-c1cb72c636b7"
+          "mbid": "9d1fb12a-2a6d-4f3b-b58e-c1cb72c636b7",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Mon tiek ti amo",
           "duree": "3:34",
           "duree_ms": 214146,
-          "mbid": "97ef8479-f1c2-4df1-a1b3-45c3021fcafa"
+          "mbid": "97ef8479-f1c2-4df1-a1b3-45c3021fcafa",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Norey Fz",
+              "mbid": "eaadd86d-0e49-4433-8511-b869ee466ab7"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1611,7 +1977,17 @@
           "titre": "Cagoulé",
           "duree": "3:06",
           "duree_ms": 186106,
-          "mbid": "14d5eb03-03f0-4a94-9f67-cb5401177338"
+          "mbid": "14d5eb03-03f0-4a94-9f67-cb5401177338",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Kalash Criminel",
+              "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67"
+            }
+          ]
         },
         {
           "n": 19,
@@ -1625,7 +2001,17 @@
           "titre": "La zone",
           "duree": "3:12",
           "duree_ms": 192280,
-          "mbid": "3e7c49d8-92f0-4bfb-a370-3fe5f17b54e6"
+          "mbid": "3e7c49d8-92f0-4bfb-a370-3fe5f17b54e6",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Hors Ligne",
+              "mbid": "8297eec0-3d5d-465b-98a5-1ffdcae8eb63"
+            }
+          ]
         },
         {
           "n": 21,
@@ -1646,7 +2032,17 @@
           "titre": "Quand on est pas là",
           "duree": "3:30",
           "duree_ms": 210360,
-          "mbid": "78216bf0-3167-4d7d-a19e-e7c512ac623e"
+          "mbid": "78216bf0-3167-4d7d-a19e-e7c512ac623e",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Ger",
+              "mbid": "f3d11a5b-f27e-417f-9c34-b76b13122f25"
+            }
+          ]
         },
         {
           "n": 24,
@@ -1733,7 +2129,17 @@
           "titre": "Je vais t’oublier",
           "duree": "2:54",
           "duree_ms": 174000,
-          "mbid": "d928a158-2e54-4cdc-b024-cabf84d20b20"
+          "mbid": "d928a158-2e54-4cdc-b024-cabf84d20b20",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Marwa Loud",
+              "mbid": "2d3241e8-ef2e-4fa4-840c-2d362dcd151c"
+            }
+          ]
         },
         {
           "n": 8,
@@ -1761,7 +2167,17 @@
           "titre": "Madame",
           "duree": "4:01",
           "duree_ms": 241000,
-          "mbid": "673d66d3-2709-469b-a085-9949863fbaf5"
+          "mbid": "673d66d3-2709-469b-a085-9949863fbaf5",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1789,7 +2205,29 @@
           "titre": "Samantha",
           "duree": "4:16",
           "duree_ms": 256000,
-          "mbid": "70c9838b-68e2-4f0d-a45d-e4c6310c4f8b"
+          "mbid": "70c9838b-68e2-4f0d-a45d-e4c6310c4f8b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Ger",
+              "mbid": "f3d11a5b-f27e-417f-9c34-b76b13122f25"
+            },
+            {
+              "nom": "Hors Ligne",
+              "mbid": "8297eec0-3d5d-465b-98a5-1ffdcae8eb63"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "Norey Fz",
+              "mbid": "eaadd86d-0e49-4433-8511-b869ee466ab7"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1884,7 +2322,17 @@
           "titre": "Quelqu’un d’autre t’aimera",
           "duree": "4:03",
           "duree_ms": 243000,
-          "mbid": "2232e83a-d515-4fdc-b304-e2adbcadfa18"
+          "mbid": "2232e83a-d515-4fdc-b304-e2adbcadfa18",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 6,
@@ -1912,7 +2360,17 @@
           "titre": "TKT",
           "duree": "4:01",
           "duree_ms": 241000,
-          "mbid": "5093f3b3-9c61-4f39-a5cc-8b1a038b7d7b"
+          "mbid": "5093f3b3-9c61-4f39-a5cc-8b1a038b7d7b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "n": 10,
@@ -1940,7 +2398,17 @@
           "titre": "Pim pom",
           "duree": "4:23",
           "duree_ms": 263000,
-          "mbid": "3acdbbce-d56d-45ef-8606-f067f0932501"
+          "mbid": "3acdbbce-d56d-45ef-8606-f067f0932501",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Shay",
+              "mbid": "20b36b99-c141-4ff6-8dfd-c6d2d26bb424"
+            }
+          ]
         },
         {
           "n": 14,
@@ -1954,7 +2422,17 @@
           "titre": "Tout grailler",
           "duree": "3:57",
           "duree_ms": 237000,
-          "mbid": "78a3e856-4243-4b0e-83ff-ff3db1a814b8"
+          "mbid": "78a3e856-4243-4b0e-83ff-ff3db1a814b8",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Sofiane",
+              "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1968,7 +2446,17 @@
           "titre": "Mauvaises tentations",
           "duree": "3:22",
           "duree_ms": 202000,
-          "mbid": "cce61ab9-6a1d-4413-8a95-46fde87efc58"
+          "mbid": "cce61ab9-6a1d-4413-8a95-46fde87efc58",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "n": 18,
@@ -1982,7 +2470,17 @@
           "titre": "La rue dans le Cayenne",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "c7da18fc-4ac7-4aa4-85e3-11dfb3f3904f"
+          "mbid": "c7da18fc-4ac7-4aa4-85e3-11dfb3f3904f",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Aymane Serhani",
+              "mbid": "564567ef-04f8-432a-9016-f31c9c082946"
+            }
+          ]
         },
         {
           "n": 20,
@@ -2077,7 +2575,17 @@
           "titre": "Oh fou",
           "duree": "3:00",
           "duree_ms": 180262,
-          "mbid": "fdf572e6-45bf-4ecb-b3ae-7bdf182ca1d0"
+          "mbid": "fdf572e6-45bf-4ecb-b3ae-7bdf182ca1d0",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2101,7 +2609,17 @@
           "titre": "Come vai",
           "duree": "3:25",
           "duree_ms": 205294,
-          "mbid": "7b81d4db-4e07-4409-82ff-6cee47c75989"
+          "mbid": "7b81d4db-4e07-4409-82ff-6cee47c75989",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Soolking",
+              "mbid": "530a9937-4229-4d7e-8457-4853d7d5dd7a"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2133,7 +2651,17 @@
           "titre": "Si tu savais",
           "duree": "5:08",
           "duree_ms": 307627,
-          "mbid": "d1f0a7d9-1054-4498-8c1f-1d4b03b531d2"
+          "mbid": "d1f0a7d9-1054-4498-8c1f-1d4b03b531d2",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Landy",
+              "mbid": "37d9780b-f2df-4e48-b1ef-1b4f7104fb03"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2149,7 +2677,41 @@
           "titre": "VNTM",
           "duree": "6:14",
           "duree_ms": 373934,
-          "mbid": "f09df825-2ae1-47b3-9bdb-066014fd8843"
+          "mbid": "f09df825-2ae1-47b3-9bdb-066014fd8843",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Gambino",
+              "mbid": "86e46003-2a65-422d-b9ad-3b757b6bc4c0"
+            },
+            {
+              "nom": "Zackmess",
+              "mbid": "ec97a9df-3002-4d53-b539-b68fa8723bcf"
+            },
+            {
+              "nom": "Metah",
+              "mbid": "bcea4514-b6c9-4683-bc7d-615faf773ef2"
+            },
+            {
+              "nom": "OscarDT",
+              "mbid": "d44ab816-7632-4eea-b8a9-9867cd7afd3c"
+            },
+            {
+              "nom": "Miklo",
+              "mbid": "fed0f280-2d33-42d3-95ca-f1ae11b469d2"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2157,7 +2719,17 @@
           "titre": "Qu’est ce que je t’ai fait ?",
           "duree": "3:30",
           "duree_ms": 209768,
-          "mbid": "cf2ea32a-043a-46ab-a579-2ed857258b8d"
+          "mbid": "cf2ea32a-043a-46ab-a579-2ed857258b8d",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Djena Della",
+              "mbid": "9914544b-21b5-4d84-b0ee-fc4d87b92e82"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2205,7 +2777,17 @@
           "titre": "Ma chérie",
           "duree": "3:01",
           "duree_ms": 181450,
-          "mbid": "ae6dcf2d-f5bb-4e21-a454-590726235c1c"
+          "mbid": "ae6dcf2d-f5bb-4e21-a454-590726235c1c",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -2229,7 +2811,17 @@
           "titre": "On m’a tourné le dos",
           "duree": "3:09",
           "duree_ms": 188958,
-          "mbid": "d1d8d2d5-9e4f-4031-a7e4-4849cada07be"
+          "mbid": "d1d8d2d5-9e4f-4031-a7e4-4849cada07be",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Loredana Groza",
+              "mbid": "1ea240e2-5339-4b2a-b7a8-c49cfc2f7244"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -2253,7 +2845,17 @@
           "titre": "Et je deviens fou",
           "duree": "3:26",
           "duree_ms": 206160,
-          "mbid": "39b883ec-657a-4114-a087-c4fa49a685ff"
+          "mbid": "39b883ec-657a-4114-a087-c4fa49a685ff",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -2285,7 +2887,17 @@
           "titre": "Je réponds plus",
           "duree": "4:13",
           "duree_ms": 253027,
-          "mbid": "b7ba8ecd-d96c-4ffc-b8ed-0d2402c28037"
+          "mbid": "b7ba8ecd-d96c-4ffc-b8ed-0d2402c28037",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -2420,7 +3032,17 @@
           "titre": "Tel me",
           "duree": "3:20",
           "duree_ms": 200000,
-          "mbid": "84510b40-919d-4147-bcbe-39194dc1312c"
+          "mbid": "84510b40-919d-4147-bcbe-39194dc1312c",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 7,
@@ -2434,7 +3056,17 @@
           "titre": "Pas de love",
           "duree": "3:37",
           "duree_ms": 217000,
-          "mbid": "d7f1f185-1fb0-4211-9ca3-d4d7782df923"
+          "mbid": "d7f1f185-1fb0-4211-9ca3-d4d7782df923",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            }
+          ]
         },
         {
           "n": 9,
@@ -2455,7 +3087,17 @@
           "titre": "GTA",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "ced1c1d0-8895-443e-b0c1-ad54a17438cd"
+          "mbid": "ced1c1d0-8895-443e-b0c1-ad54a17438cd",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Heuss L’enfoiré",
+              "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -2497,14 +3139,34 @@
           "titre": "J’suis loin",
           "duree": "3:33",
           "duree_ms": 213000,
-          "mbid": "4f9c22b4-0e06-4088-9e9f-30a0da4de855"
+          "mbid": "4f9c22b4-0e06-4088-9e9f-30a0da4de855",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            }
+          ]
         },
         {
           "n": 18,
           "titre": "Fatigué",
           "duree": "3:51",
           "duree_ms": 231000,
-          "mbid": "a242e0b1-921d-40c1-9172-1b7e9c1f27c5"
+          "mbid": "a242e0b1-921d-40c1-9172-1b7e9c1f27c5",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "n": 19,
@@ -2518,14 +3180,34 @@
           "titre": "Ratata",
           "duree": "3:36",
           "duree_ms": 216000,
-          "mbid": "47b6a006-a75e-4d15-b37d-27d1be163b71"
+          "mbid": "47b6a006-a75e-4d15-b37d-27d1be163b71",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Mula",
+              "mbid": "ef985fad-027b-4bd1-901b-be75d51441cb"
+            }
+          ]
         },
         {
           "n": 21,
           "titre": "La Folie du ter ter",
           "duree": "3:43",
           "duree_ms": 223000,
-          "mbid": "9d91444d-889e-4ee3-a5af-b884a3076929"
+          "mbid": "9d91444d-889e-4ee3-a5af-b884a3076929",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "La Famax",
+              "mbid": "520484f8-890f-4d02-9c4a-c640f27c6919"
+            }
+          ]
         },
         {
           "n": 22,
@@ -2586,7 +3268,17 @@
           "titre": "Ibiza",
           "duree": "3:56",
           "duree_ms": 235507,
-          "mbid": "7953216a-004f-4075-924b-f31dbe04a8a3"
+          "mbid": "7953216a-004f-4075-924b-f31dbe04a8a3",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Jimmy Sax",
+              "mbid": "c2369999-4414-4360-8bac-2be22b4a53e6"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2642,7 +3334,49 @@
           "titre": "Bouge‐moi de là",
           "duree": "5:12",
           "duree_ms": 312213,
-          "mbid": "06e22db7-50e4-4b21-a4b0-faeca397312b"
+          "mbid": "06e22db7-50e4-4b21-a4b0-faeca397312b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Gips",
+              "mbid": "73fd0400-9bb0-414f-8588-f50d2f542434"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            },
+            {
+              "nom": "Le K",
+              "mbid": "2f2f952c-2918-457b-9d96-cdd64cb9bbc1"
+            },
+            {
+              "nom": "Gambi",
+              "mbid": "036a58a1-62f5-4d00-89fd-84767bdfa6ce"
+            },
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "Miklo",
+              "mbid": "fed0f280-2d33-42d3-95ca-f1ae11b469d2"
+            },
+            {
+              "nom": "Adeal",
+              "mbid": "6a1b125b-1783-4071-a2e6-9155de7e0d56"
+            },
+            {
+              "nom": "Kamikaz",
+              "mbid": "50d4ab30-99e7-4947-8307-9f051d5a3cce"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2682,7 +3416,25 @@
           "titre": "Y’a la police",
           "duree": "4:40",
           "duree_ms": 279667,
-          "mbid": "a36e729b-afc7-474e-bd0a-dc196313c71b"
+          "mbid": "a36e729b-afc7-474e-bd0a-dc196313c71b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Gips",
+              "mbid": "73fd0400-9bb0-414f-8588-f50d2f542434"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2802,7 +3554,17 @@
           "titre": "Je mets le way",
           "duree": "2:19",
           "duree_ms": 138707,
-          "mbid": "7a4f36ea-9d22-4a2a-83c6-6f6b4cc05756"
+          "mbid": "7a4f36ea-9d22-4a2a-83c6-6f6b4cc05756",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Vladimir Cauchemar",
+              "mbid": "fb5b5da8-61f3-445e-8e2d-f9873b330b13"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -2842,7 +3604,25 @@
           "titre": "Cartel de platine",
           "duree": "4:00",
           "duree_ms": 240000,
-          "mbid": "9fb26173-9778-410b-b385-c4f685f2e9b6"
+          "mbid": "9fb26173-9778-410b-b385-c4f685f2e9b6",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Gips",
+              "mbid": "73fd0400-9bb0-414f-8588-f50d2f542434"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -2874,7 +3654,17 @@
           "titre": "Ibiza",
           "duree": "3:13",
           "duree_ms": 193400,
-          "mbid": "f7bad580-bd05-4ee8-909e-9cbeaba4321a"
+          "mbid": "f7bad580-bd05-4ee8-909e-9cbeaba4321a",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Jimmy Sax",
+              "mbid": "c2369999-4414-4360-8bac-2be22b4a53e6"
+            }
+          ]
         }
       ]
     },
@@ -2940,7 +3730,17 @@
           "titre": "Rentrez pas dans ma tête",
           "duree": "4:11",
           "duree_ms": 250973,
-          "mbid": "4b2cf0d1-90a7-4359-920b-60570123d430"
+          "mbid": "4b2cf0d1-90a7-4359-920b-60570123d430",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2964,7 +3764,17 @@
           "titre": "Toi-même tu sais",
           "duree": "3:53",
           "duree_ms": 233147,
-          "mbid": "690b7b69-1793-4c55-b1fc-16784e4bf0b8"
+          "mbid": "690b7b69-1793-4c55-b1fc-16784e4bf0b8",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Doria",
+              "mbid": "9c3219fe-c81a-4dbd-9bc5-89cfa7421944"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -2996,7 +3806,17 @@
           "titre": "Toute la nuit",
           "duree": "3:23",
           "duree_ms": 203133,
-          "mbid": "0f8ba7c9-ef6a-4790-aa0c-03f18ccbbb60"
+          "mbid": "0f8ba7c9-ef6a-4790-aa0c-03f18ccbbb60",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Jimmy Sax",
+              "mbid": "c2369999-4414-4360-8bac-2be22b4a53e6"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -3004,7 +3824,17 @@
           "titre": "Laisse-moi là seul",
           "duree": "3:29",
           "duree_ms": 209400,
-          "mbid": "2e516d30-f4d9-4b98-9ca9-24b76c9d2a65"
+          "mbid": "2e516d30-f4d9-4b98-9ca9-24b76c9d2a65",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -3060,7 +3890,17 @@
           "titre": "Que ça dure",
           "duree": "5:07",
           "duree_ms": 307120,
-          "mbid": "b2176729-eba5-45b3-9178-63cc05f470f5"
+          "mbid": "b2176729-eba5-45b3-9178-63cc05f470f5",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -3076,7 +3916,17 @@
           "titre": "Vatos Locos",
           "duree": "3:34",
           "duree_ms": 213813,
-          "mbid": "9ae8ec2b-08c2-406c-9be6-bb39fe3cff2f"
+          "mbid": "9ae8ec2b-08c2-406c-9be6-bb39fe3cff2f",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "fab6c2bc-87f7-4088-9301-6bd6164e9c3c"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -3100,7 +3950,25 @@
           "titre": "Fais tes comptes",
           "duree": "5:34",
           "duree_ms": 334053,
-          "mbid": "ff540cff-bbb4-478d-9ade-be54e2514a15"
+          "mbid": "ff540cff-bbb4-478d-9ade-be54e2514a15",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Ghetto Phénomène",
+              "mbid": "fd1ad24d-b51a-442b-999e-bf5f7785823f"
+            },
+            {
+              "nom": "Kamikaz",
+              "mbid": "50d4ab30-99e7-4947-8307-9f051d5a3cce"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -3192,7 +4060,17 @@
           "titre": "Mother Fuck",
           "duree": "3:36",
           "duree_ms": 216000,
-          "mbid": "968a7257-d890-42bf-99af-bc57adfad432"
+          "mbid": "968a7257-d890-42bf-99af-bc57adfad432",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 4,
@@ -3227,14 +4105,34 @@
           "titre": "Guytoune",
           "duree": "2:38",
           "duree_ms": 158000,
-          "mbid": "dc55fd94-762f-4cc7-8af3-72931651a954"
+          "mbid": "dc55fd94-762f-4cc7-8af3-72931651a954",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Naps",
+              "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Comme un voyou",
           "duree": "3:35",
           "duree_ms": 215000,
-          "mbid": "c01dda15-c887-418a-90df-1f342059c5fe"
+          "mbid": "c01dda15-c887-418a-90df-1f342059c5fe",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            }
+          ]
         },
         {
           "n": 10,
@@ -3248,14 +4146,38 @@
           "titre": "Dors on te piétine",
           "duree": "2:50",
           "duree_ms": 170000,
-          "mbid": "123070fc-27e2-404c-9433-93b82e9749a6"
+          "mbid": "123070fc-27e2-404c-9433-93b82e9749a6",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Hold Up",
           "duree": "3:35",
           "duree_ms": 215000,
-          "mbid": "1c2fce0f-b1f4-4e58-bf8d-b928a918da18"
+          "mbid": "1c2fce0f-b1f4-4e58-bf8d-b928a918da18",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "L’Algérino",
+              "mbid": "06197802-6234-4767-89f5-92197b763fe5"
+            }
+          ]
         },
         {
           "n": 13,
@@ -3269,7 +4191,17 @@
           "titre": "Loin de tout",
           "duree": "3:28",
           "duree_ms": 208000,
-          "mbid": "11e6480a-3294-4af0-9a18-bd14e91acbf6"
+          "mbid": "11e6480a-3294-4af0-9a18-bd14e91acbf6",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Wejdene",
+              "mbid": "0052c396-de2c-4fca-8bd8-d30f73cc92d7"
+            }
+          ]
         },
         {
           "n": 15,
@@ -3283,7 +4215,25 @@
           "titre": "Les Gens",
           "duree": "4:04",
           "duree_ms": 244000,
-          "mbid": "57f008e2-14ff-48d3-bf70-25b42e5e1f7d"
+          "mbid": "57f008e2-14ff-48d3-bf70-25b42e5e1f7d",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "Gips",
+              "mbid": "73fd0400-9bb0-414f-8588-f50d2f542434"
+            }
+          ]
         },
         {
           "n": 17,
@@ -3297,7 +4247,17 @@
           "titre": "Feu",
           "duree": "3:14",
           "duree_ms": 194000,
-          "mbid": "31d7e04d-8967-46c5-80a1-93e65c08957b"
+          "mbid": "31d7e04d-8967-46c5-80a1-93e65c08957b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Poupie",
+              "mbid": "bc393d7f-9e3f-4b86-85f6-7c6c440b0277"
+            }
+          ]
         }
       ]
     },
@@ -3406,7 +4366,25 @@
           "titre": "Faut faire des choix",
           "duree": "4:23",
           "duree_ms": 263000,
-          "mbid": "6252a1a5-0ead-4c8b-8999-a77e27296821"
+          "mbid": "6252a1a5-0ead-4c8b-8999-a77e27296821",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            },
+            {
+              "nom": "Gips",
+              "mbid": "73fd0400-9bb0-414f-8588-f50d2f542434"
+            }
+          ]
         },
         {
           "n": 12,
@@ -3540,7 +4518,17 @@
           "titre": "Je m’endors mal luné",
           "duree": "2:21",
           "duree_ms": 141386,
-          "mbid": "770ca413-2977-42c0-986f-02cb01829827"
+          "mbid": "770ca413-2977-42c0-986f-02cb01829827",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "NORDO",
+              "mbid": "b15009af-e0ae-48cc-8a06-a03f6bcca652"
+            }
+          ]
         },
         {
           "n": 12,
@@ -3561,7 +4549,17 @@
           "titre": "C’est la cité",
           "duree": "3:44",
           "duree_ms": 224133,
-          "mbid": "dba2483d-e46a-477e-997c-20067c2511f1"
+          "mbid": "dba2483d-e46a-477e-997c-20067c2511f1",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Naps",
+              "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814"
+            }
+          ]
         },
         {
           "n": 15,
@@ -3643,7 +4641,21 @@
           "titre": "Toda la noche",
           "duree": "5:15",
           "duree_ms": 315467,
-          "mbid": "3d321f1d-6cca-4ac2-8949-a278897e3d07"
+          "mbid": "3d321f1d-6cca-4ac2-8949-a278897e3d07",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Naps",
+              "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "fab6c2bc-87f7-4088-9301-6bd6164e9c3c"
+            }
+          ]
         },
         {
           "n": 5,
@@ -3692,7 +4704,17 @@
           "titre": "La street",
           "duree": "3:20",
           "duree_ms": 200107,
-          "mbid": "fab4fb35-9c2d-4611-a7cf-9dccfbae7198"
+          "mbid": "fab4fb35-9c2d-4611-a7cf-9dccfbae7198",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "fab6c2bc-87f7-4088-9301-6bd6164e9c3c"
+            }
+          ]
         },
         {
           "n": 12,
@@ -3720,7 +4742,25 @@
           "titre": "La frappe de Tanger",
           "duree": "3:05",
           "duree_ms": 185453,
-          "mbid": "0962d68c-6f97-492d-b0f0-2bd1c0bcb550"
+          "mbid": "0962d68c-6f97-492d-b0f0-2bd1c0bcb550",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Gips",
+              "mbid": "73fd0400-9bb0-414f-8588-f50d2f542434"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            }
+          ]
         },
         {
           "n": 16,
@@ -3939,7 +4979,21 @@
           "titre": "1 fois mais pas 2",
           "duree": "2:57",
           "duree_ms": 176680,
-          "mbid": "2b228eaf-6a55-4d30-b8b1-ea3c2f0629f7"
+          "mbid": "2b228eaf-6a55-4d30-b8b1-ea3c2f0629f7",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            }
+          ]
         },
         {
           "n": 19,
@@ -3992,7 +5046,17 @@
           "titre": "Namek",
           "duree": "3:06",
           "duree_ms": 186307,
-          "mbid": "a134ef84-69ae-44b3-a3ed-3aa240d74c5a"
+          "mbid": "a134ef84-69ae-44b3-a3ed-3aa240d74c5a",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Omah Lay",
+              "mbid": "b63bd4fd-2050-4c92-a237-576f6f6c97cb"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4016,7 +5080,17 @@
           "titre": "Chocolata",
           "duree": "2:53",
           "duree_ms": 172840,
-          "mbid": "4111a60b-7054-43ba-a498-32b30d502739"
+          "mbid": "4111a60b-7054-43ba-a498-32b30d502739",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Elai",
+              "mbid": "55927d99-987c-4e72-be1f-294e7ea1606c"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4040,7 +5114,17 @@
           "titre": "Grazie la zone",
           "duree": "3:39",
           "duree_ms": 218587,
-          "mbid": "ac440e33-2afb-4d3e-8fdb-95ce3a1cad08"
+          "mbid": "ac440e33-2afb-4d3e-8fdb-95ce3a1cad08",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Rhove",
+              "mbid": "91c7e45f-aedc-4f82-8acc-c3514786f7dd"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4064,7 +5148,17 @@
           "titre": "Pistolet 45",
           "duree": "3:29",
           "duree_ms": 208947,
-          "mbid": "1d1873b4-20ec-4e1b-85cd-eb5faa290c5e"
+          "mbid": "1d1873b4-20ec-4e1b-85cd-eb5faa290c5e",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "M Huncho",
+              "mbid": "c3b7ef53-5082-4606-ab6f-f500fa2c7b1c"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4080,7 +5174,17 @@
           "titre": "Camouflage",
           "duree": "2:55",
           "duree_ms": 175373,
-          "mbid": "421506bc-491b-437f-b1c8-5ccb5fee1eca"
+          "mbid": "421506bc-491b-437f-b1c8-5ccb5fee1eca",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "3robi",
+              "mbid": "11224bdf-9dd9-486a-b4c2-2a3df0be7c3f"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4096,7 +5200,17 @@
           "titre": "C’est pas la mairie",
           "duree": "4:01",
           "duree_ms": 241160,
-          "mbid": "1fbbe4fe-2f95-4a87-a43f-a331c73f4b7c"
+          "mbid": "1fbbe4fe-2f95-4a87-a43f-a331c73f4b7c",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "KVRA",
+              "mbid": "9664cb4c-fae2-4498-86d2-409ad6f9fc9e"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4112,7 +5226,25 @@
           "titre": "Europa",
           "duree": "4:35",
           "duree_ms": 275013,
-          "mbid": "f8655e0e-e6c4-4729-b319-1b4cca1882df"
+          "mbid": "f8655e0e-e6c4-4729-b319-1b4cca1882df",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Elai",
+              "mbid": "55927d99-987c-4e72-be1f-294e7ea1606c"
+            },
+            {
+              "nom": "Rhove",
+              "mbid": "91c7e45f-aedc-4f82-8acc-c3514786f7dd"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "ebca1d88-3991-48e4-bd79-2f219f9c2342"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4128,7 +5260,21 @@
           "titre": "Sous tension",
           "duree": "3:55",
           "duree_ms": 235187,
-          "mbid": "4f6d7231-4fe3-4de4-a406-17d2d484e6a9"
+          "mbid": "4f6d7231-4fe3-4de4-a406-17d2d484e6a9",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Samara",
+              "mbid": "aa3d8bfa-81bc-40c3-9df6-03335c813f74"
+            },
+            {
+              "nom": "Didine Canon 16",
+              "mbid": "142b2740-665f-45c5-b23a-e17257e211e3"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4136,7 +5282,17 @@
           "titre": "La vie de rêve",
           "duree": "2:39",
           "duree_ms": 158813,
-          "mbid": "96d737f7-bd3d-4a06-813f-f019f8abf6f2"
+          "mbid": "96d737f7-bd3d-4a06-813f-f019f8abf6f2",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Mula",
+              "mbid": "ef985fad-027b-4bd1-901b-be75d51441cb"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -4152,7 +5308,17 @@
           "titre": "Je le savais",
           "duree": "2:52",
           "duree_ms": 172160,
-          "mbid": "15aa95f8-809c-4c6b-baac-d7c6493e435a"
+          "mbid": "15aa95f8-809c-4c6b-baac-d7c6493e435a",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "ebca1d88-3991-48e4-bd79-2f219f9c2342"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4176,7 +5342,17 @@
           "titre": "Bé",
           "duree": "3:01",
           "duree_ms": 181387,
-          "mbid": "65752a5f-7950-4411-8447-37830c50e287"
+          "mbid": "65752a5f-7950-4411-8447-37830c50e287",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Anna",
+              "mbid": "17c73e26-5bca-42d5-9ec7-cf2b70ef20f9"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4208,7 +5384,17 @@
           "titre": "Mon cœur pour toi",
           "duree": "2:49",
           "duree_ms": 169133,
-          "mbid": "ac0d556c-7a1a-4db2-b76f-6e87a54f790e"
+          "mbid": "ac0d556c-7a1a-4db2-b76f-6e87a54f790e",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Any González",
+              "mbid": "77c321b3-6183-4b85-8440-569dc113887a"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4216,7 +5402,17 @@
           "titre": "Première league",
           "duree": "2:41",
           "duree_ms": 161387,
-          "mbid": "42294580-d1e3-485b-b9b0-fe64a76178e9"
+          "mbid": "42294580-d1e3-485b-b9b0-fe64a76178e9",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "French the Kid",
+              "mbid": "d14d0b33-c42a-4bf2-a27b-f4ac22b69da4"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4232,7 +5428,17 @@
           "titre": "Aqua dans la mercedes",
           "duree": "3:30",
           "duree_ms": 209547,
-          "mbid": "13ac72a1-d086-4064-b423-f9a0d8b6452a"
+          "mbid": "13ac72a1-d086-4064-b423-f9a0d8b6452a",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Paky",
+              "mbid": "18d087eb-bef5-4025-8575-ebcf7ab99dfa"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4264,7 +5470,17 @@
           "titre": "Potion",
           "duree": "2:26",
           "duree_ms": 146293,
-          "mbid": "371545dd-7ef6-4b10-b095-a811ba66e858"
+          "mbid": "371545dd-7ef6-4b10-b095-a811ba66e858",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "FEDUK",
+              "mbid": "3229b951-b8e1-4dfc-8cdc-9f5fa503c376"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4288,7 +5504,17 @@
           "titre": "J’ai vidé le magnum",
           "duree": "2:59",
           "duree_ms": 178680,
-          "mbid": "702416ac-493d-4dec-8107-84475e2d08ce"
+          "mbid": "702416ac-493d-4dec-8107-84475e2d08ce",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Jimmy Sax",
+              "mbid": "c2369999-4414-4360-8bac-2be22b4a53e6"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4296,7 +5522,17 @@
           "titre": "Sur la selle",
           "duree": "2:49",
           "duree_ms": 168747,
-          "mbid": "f41da2db-d9cf-4d0e-a9f0-98ce29f1ca2d"
+          "mbid": "f41da2db-d9cf-4d0e-a9f0-98ce29f1ca2d",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Abduh",
+              "mbid": "abe5f9f6-b204-42f5-8c5e-7bab8d776821"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -4396,7 +5632,17 @@
           "titre": "Coco",
           "duree": "2:33",
           "duree_ms": 153000,
-          "mbid": "6d73021b-b3c1-4ca0-895d-32aa7426925b"
+          "mbid": "6d73021b-b3c1-4ca0-895d-32aa7426925b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Vacra",
+              "mbid": "1a22b304-afa9-4d5c-ab0d-c6d717534af7"
+            }
+          ]
         },
         {
           "n": 9,
@@ -4438,21 +5684,55 @@
           "titre": "Je m’en fous de tout",
           "duree": "3:29",
           "duree_ms": 209000,
-          "mbid": "37f4fcac-bb8e-4bc1-8d83-dbf2542a8652"
+          "mbid": "37f4fcac-bb8e-4bc1-8d83-dbf2542a8652",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Dabeull",
+              "mbid": "f543ad5c-f165-47bf-bd68-744989828314"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Mon sucre d’amour",
           "duree": "4:08",
           "duree_ms": 248000,
-          "mbid": "e0703366-7bdd-45e4-baa0-951f7c8e9edf"
+          "mbid": "e0703366-7bdd-45e4-baa0-951f7c8e9edf",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "DJ Sozé",
+              "mbid": "06a719c0-f393-461d-8d9e-703758f03c01"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Uwa Ni Lé",
           "duree": "3:44",
           "duree_ms": 224000,
-          "mbid": "1435ce0b-3f18-48f5-a096-aa35dacc9485"
+          "mbid": "1435ce0b-3f18-48f5-a096-aa35dacc9485",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Obilisa",
+              "mbid": "27470d65-1d44-46e4-91c6-b0a626be9f5e"
+            },
+            {
+              "nom": "Medi Meyz",
+              "mbid": "725dc5ae-69ce-4358-9a5e-7a732c1c8810"
+            }
+          ]
         },
         {
           "n": 17,
@@ -4487,7 +5767,17 @@
           "titre": "Cœur démoli",
           "duree": "3:47",
           "duree_ms": 227000,
-          "mbid": "9184cae6-c611-48b0-82c1-4fba98aa5e6e"
+          "mbid": "9184cae6-c611-48b0-82c1-4fba98aa5e6e",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Nia",
+              "mbid": "6f031ed9-d822-4e11-9d5e-c6122f894020"
+            }
+          ]
         }
       ]
     },
@@ -4546,14 +5836,34 @@
           "titre": "La fusion",
           "duree": "3:40",
           "duree_ms": 219680,
-          "mbid": "1593019c-3b11-41e7-9f1d-fba4d51c28af"
+          "mbid": "1593019c-3b11-41e7-9f1d-fba4d51c28af",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "Miné sur Paname",
           "duree": "3:47",
           "duree_ms": 226800,
-          "mbid": "58cdacc3-c6cf-4f7c-ab3d-99e335627e97"
+          "mbid": "58cdacc3-c6cf-4f7c-ab3d-99e335627e97",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 6,
@@ -4581,7 +5891,17 @@
           "titre": "J’fais plaisir à la zone",
           "duree": "3:03",
           "duree_ms": 183106,
-          "mbid": "623ca7d2-df2e-410a-bb06-ead341a6bf8a"
+          "mbid": "623ca7d2-df2e-410a-bb06-ead341a6bf8a",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         },
         {
           "n": 10,
@@ -4609,7 +5929,17 @@
           "titre": "Postiché",
           "duree": "4:37",
           "duree_ms": 276546,
-          "mbid": "0d4bae0d-3042-4737-9272-f6d7539a26be"
+          "mbid": "0d4bae0d-3042-4737-9272-f6d7539a26be",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
         },
         {
           "n": 14,
@@ -4630,7 +5960,17 @@
           "titre": "Juste un bisou",
           "duree": "3:46",
           "duree_ms": 225560,
-          "mbid": "57c117fd-a069-4b7e-bb3d-114876520758"
+          "mbid": "57c117fd-a069-4b7e-bb3d-114876520758",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Naza",
+              "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320"
+            }
+          ]
         },
         {
           "n": 17,
@@ -4733,7 +6073,17 @@
           "titre": "Avec tonton",
           "duree": "3:38",
           "duree_ms": 218000,
-          "mbid": "79220dbb-90f9-4a24-8f1f-bd69c5f46396"
+          "mbid": "79220dbb-90f9-4a24-8f1f-bd69c5f46396",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Rim’K",
+              "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5"
+            }
+          ]
         },
         {
           "n": 5,
@@ -4754,7 +6104,21 @@
           "titre": "TP dans le froid",
           "duree": "4:51",
           "duree_ms": 291440,
-          "mbid": "4555612c-cb11-4d25-87e5-d29b232baa73"
+          "mbid": "4555612c-cb11-4d25-87e5-d29b232baa73",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "ZKR",
+              "mbid": "f6e6bdb9-78fa-4953-9396-40431d75379a"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            }
+          ]
         },
         {
           "n": 8,
@@ -4768,14 +6132,38 @@
           "titre": "Blocco",
           "duree": "3:01",
           "duree_ms": 181240,
-          "mbid": "2c68410f-3aee-4f36-a964-613f0cb2b1f8"
+          "mbid": "2c68410f-3aee-4f36-a964-613f0cb2b1f8",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Baby Gang",
+              "mbid": "45ef37f0-7a37-4f8e-9909-47c0f02ec668"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Le trio ternura",
           "duree": "3:28",
           "duree_ms": 208146,
-          "mbid": "c9925af4-9736-4cae-b8c8-d971fd6cbbe2"
+          "mbid": "c9925af4-9736-4cae-b8c8-d971fd6cbbe2",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 11,
@@ -4803,7 +6191,17 @@
           "titre": "Oh qu’elle est belle",
           "duree": "3:40",
           "duree_ms": 220013,
-          "mbid": "5f591f35-7538-4bc5-9432-8dcb4be2c755"
+          "mbid": "5f591f35-7538-4bc5-9432-8dcb4be2c755",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Dystinct",
+              "mbid": "f9613bbd-3007-4c8d-84f3-6fb366d4e90d"
+            }
+          ]
         },
         {
           "n": 15,
@@ -4824,7 +6222,17 @@
           "titre": "On sent pas les coups",
           "duree": "4:19",
           "duree_ms": 259306,
-          "mbid": "b0d6113e-f06b-4923-bc06-aa5b13b924bb"
+          "mbid": "b0d6113e-f06b-4923-bc06-aa5b13b924bb",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "KVRA",
+              "mbid": "9664cb4c-fae2-4498-86d2-409ad6f9fc9e"
+            }
+          ]
         },
         {
           "n": 18,
@@ -4967,7 +6375,17 @@
           "titre": "Il pleut des balles",
           "duree": "2:53",
           "duree_ms": 172666,
-          "mbid": "ea8f67dd-000e-436e-8cdb-24fda1da2936"
+          "mbid": "ea8f67dd-000e-436e-8cdb-24fda1da2936",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         },
         {
           "n": 11,
@@ -4981,7 +6399,17 @@
           "titre": "Vida loca",
           "duree": "3:37",
           "duree_ms": 217013,
-          "mbid": "ee1b7e52-cda0-4e2f-af58-c846371e105c"
+          "mbid": "ee1b7e52-cda0-4e2f-af58-c846371e105c",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "ebca1d88-3991-48e4-bd79-2f219f9c2342"
+            }
+          ]
         },
         {
           "n": 13,
@@ -4995,14 +6423,46 @@
           "titre": "Non‐Stop",
           "duree": "3:31",
           "duree_ms": 211040,
-          "mbid": "e38fa196-4560-43d8-aefd-f5a3aae2b0c3"
+          "mbid": "e38fa196-4560-43d8-aefd-f5a3aae2b0c3",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Adeal",
+              "mbid": "6a1b125b-1783-4071-a2e6-9155de7e0d56"
+            },
+            {
+              "nom": "Moubarak",
+              "mbid": "6f091199-77dc-40f0-b28b-18b64a5f6343"
+            },
+            {
+              "nom": "Zbig",
+              "mbid": "d8ca7277-6792-42ad-8827-999952b20a5c"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Ça tire",
           "duree": "3:13",
           "duree_ms": 193053,
-          "mbid": "0ea6ef3f-5668-4a42-8fa8-c16731419f27"
+          "mbid": "0ea6ef3f-5668-4a42-8fa8-c16731419f27",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            },
+            {
+              "nom": "Kamikaz",
+              "mbid": "50d4ab30-99e7-4947-8307-9f051d5a3cce"
+            }
+          ]
         },
         {
           "n": 16,
@@ -5126,14 +6586,34 @@
           "titre": "Maille",
           "duree": "2:12",
           "duree_ms": 131760,
-          "mbid": "eb269d73-3804-457a-a7c2-ef8932538913"
+          "mbid": "eb269d73-3804-457a-a7c2-ef8932538913",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Bad Gyal",
+              "mbid": "9cb2e99f-d0ba-4aa5-a371-0006b0d34090"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Capata",
           "duree": "3:21",
           "duree_ms": 200920,
-          "mbid": "cd759455-db53-4d0a-9d7f-428c468ad583"
+          "mbid": "cd759455-db53-4d0a-9d7f-428c468ad583",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "FRANCÈ ZITO",
+              "mbid": "bd14ef51-0e67-49f4-9cbd-eac3216b19dc"
+            }
+          ]
         },
         {
           "n": 9,
@@ -5168,7 +6648,17 @@
           "titre": "Partire",
           "duree": "3:04",
           "duree_ms": 183920,
-          "mbid": "787708c2-74fa-4462-83b0-10cee9c139d3"
+          "mbid": "787708c2-74fa-4462-83b0-10cee9c139d3",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Baby Gang",
+              "mbid": "45ef37f0-7a37-4f8e-9909-47c0f02ec668"
+            }
+          ]
         },
         {
           "n": 14,
@@ -5311,7 +6801,17 @@
           "titre": "Love et haine",
           "duree": "3:01",
           "duree_ms": 181493,
-          "mbid": "c8e6b1f5-de8f-40ea-b705-20f6677317cb"
+          "mbid": "c8e6b1f5-de8f-40ea-b705-20f6677317cb",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            }
+          ]
         },
         {
           "n": 7,
@@ -5475,7 +6975,17 @@
           "titre": "Ma p’tite prison",
           "duree": "3:53",
           "duree_ms": 233440,
-          "mbid": "d4c0c814-6fae-43eb-b325-6f42f271b1d1"
+          "mbid": "d4c0c814-6fae-43eb-b325-6f42f271b1d1",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Akon",
+              "mbid": "1138a764-2212-4d0a-b02d-0dc14df91e08"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -5499,7 +7009,21 @@
           "titre": "Je suis love",
           "duree": "3:42",
           "duree_ms": 222253,
-          "mbid": "15c0d5cc-f0e6-4def-b858-70b7b4fb21d9"
+          "mbid": "15c0d5cc-f0e6-4def-b858-70b7b4fb21d9",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Naza",
+              "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320"
+            },
+            {
+              "nom": "SALIMA CHICA",
+              "mbid": "17d5ebbb-b4a7-4d81-b311-d9595a9a0556"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -5523,7 +7047,17 @@
           "titre": "Que tu quieres",
           "duree": "3:44",
           "duree_ms": 223880,
-          "mbid": "158cef5d-4254-4953-829c-1195c91c0f9e"
+          "mbid": "158cef5d-4254-4953-829c-1195c91c0f9e",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "ebca1d88-3991-48e4-bd79-2f219f9c2342"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -5547,7 +7081,17 @@
           "titre": "A chacun sa victoire",
           "duree": "3:42",
           "duree_ms": 222213,
-          "mbid": "16f4164f-09cc-47a8-a55b-ced120bb6aeb"
+          "mbid": "16f4164f-09cc-47a8-a55b-ced120bb6aeb",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "I Muvrini",
+              "mbid": "42e8e932-4eb2-4ec0-8d6a-83bd19e7ec8f"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -5571,7 +7115,17 @@
           "titre": "Multistrada",
           "duree": "2:43",
           "duree_ms": 163320,
-          "mbid": "16aa361e-7d83-4813-9cf0-0c239c60e238"
+          "mbid": "16aa361e-7d83-4813-9cf0-0c239c60e238",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "El Chapo Junior",
+              "mbid": "c7b0aa90-e25a-40aa-85e4-0942b0b289d6"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -5587,7 +7141,17 @@
           "titre": "Ojala que fueras tu",
           "duree": "2:47",
           "duree_ms": 167160,
-          "mbid": "050d0f23-1b6a-4e7f-b1e5-120263e2f8e8"
+          "mbid": "050d0f23-1b6a-4e7f-b1e5-120263e2f8e8",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Dyce",
+              "mbid": "3c8ce0f0-2cdb-4501-ad8e-c12e4253b7ff"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -5595,7 +7159,17 @@
           "titre": "Per l’eternità",
           "duree": "3:57",
           "duree_ms": 237466,
-          "mbid": "ffaf9b43-066b-4037-9333-f0d33e63cb03"
+          "mbid": "ffaf9b43-066b-4037-9333-f0d33e63cb03",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Marcu Antone Fantoni",
+              "mbid": "54a2040f-b306-43fb-b073-9eb29bb04301"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -5813,7 +7387,17 @@
           "titre": "La calle Jul",
           "duree": "2:29",
           "duree_ms": 149000,
-          "mbid": "c99e0cf7-e615-432c-8113-52f4a20adf9b"
+          "mbid": "c99e0cf7-e615-432c-8113-52f4a20adf9b",
+          "artistes": [
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Houari",
+              "mbid": "859780e3-22e5-4665-ac8b-f0739a47a3c6"
+            }
+          ]
         },
         {
           "n": 17,

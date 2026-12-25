@@ -173,84 +173,204 @@
           "titre": "THC",
           "duree": "2:25",
           "duree_ms": 144586,
-          "mbid": "d277c05e-f9f5-4d2a-bbfa-0c50fd869543"
+          "mbid": "d277c05e-f9f5-4d2a-bbfa-0c50fd869543",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "Karin",
           "duree": "2:53",
           "duree_ms": 172746,
-          "mbid": "6288f8ee-5d2f-4f71-b207-7fe32928744c"
+          "mbid": "6288f8ee-5d2f-4f71-b207-7fe32928744c",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "8P4C",
           "duree": "1:58",
           "duree_ms": 118200,
-          "mbid": "15178924-a188-417e-8fa8-0dd04f6d9ea4"
+          "mbid": "15178924-a188-417e-8fa8-0dd04f6d9ea4",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Gobi",
           "duree": "3:24",
           "duree_ms": 203933,
-          "mbid": "58789486-c788-4416-a0f3-1bffac5de04e"
+          "mbid": "58789486-c788-4416-a0f3-1bffac5de04e",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "R.N.T",
           "duree": "2:00",
           "duree_ms": 179586,
-          "mbid": "7a5a76dd-ec96-47af-bf72-9a10005fd069"
+          "mbid": "7a5a76dd-ec96-47af-bf72-9a10005fd069",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "TX",
           "duree": "3:21",
           "duree_ms": 200786,
-          "mbid": "fc455e4d-cb92-43d9-9ce8-6163779bbf7f"
+          "mbid": "fc455e4d-cb92-43d9-9ce8-6163779bbf7f",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "ABC",
           "duree": "2:34",
           "duree_ms": 154333,
-          "mbid": "b85d4c4e-f6cc-4265-8229-47ca27a262d0"
+          "mbid": "b85d4c4e-f6cc-4265-8229-47ca27a262d0",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Présence Menaçante",
           "duree": "2:43",
           "duree_ms": 162533,
-          "mbid": "9ac2d033-24e5-44c3-baeb-02638661bc13"
+          "mbid": "9ac2d033-24e5-44c3-baeb-02638661bc13",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Benjamins Bleus",
           "duree": "4:02",
           "duree_ms": 242200,
-          "mbid": "80ea18d9-921f-45e7-8428-54271246af99"
+          "mbid": "80ea18d9-921f-45e7-8428-54271246af99",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Vuvuzela",
           "duree": "3:09",
           "duree_ms": 188546,
-          "mbid": "80e55a9f-af3b-46bd-8b96-2a68ca6bf4d2"
+          "mbid": "80e55a9f-af3b-46bd-8b96-2a68ca6bf4d2",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Prof Chen",
           "duree": "3:27",
           "duree_ms": 206680,
-          "mbid": "e1831bca-1519-4854-ba73-1bcf0ecdc028"
+          "mbid": "e1831bca-1519-4854-ba73-1bcf0ecdc028",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Hassan II",
           "duree": "2:44",
           "duree_ms": 164360,
-          "mbid": "1d9ae6f4-583f-40e7-b132-701f0f6d38f1"
+          "mbid": "1d9ae6f4-583f-40e7-b132-701f0f6d38f1",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "TheHashClique",
+              "mbid": "17698f3a-5414-4d6a-9858-7286480279e8"
+            }
+          ]
         }
       ]
     },
@@ -351,7 +471,17 @@
           "titre": "Sacrifice De Masse",
           "duree": "4:52",
           "duree_ms": 292000,
-          "mbid": "8cfdd527-062b-4f1a-8595-05d025fb5611"
+          "mbid": "8cfdd527-062b-4f1a-8595-05d025fb5611",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Osirus Jack",
+              "mbid": "d46628cf-fa87-4d47-8608-aae0f5e12880"
+            }
+          ]
         },
         {
           "n": 11,
@@ -410,7 +540,17 @@
           "titre": "Scellé, part.2",
           "duree": "2:50",
           "duree_ms": 170107,
-          "mbid": "a22c6c0f-1f95-4c28-b45e-5ae6f35d98dd"
+          "mbid": "a22c6c0f-1f95-4c28-b45e-5ae6f35d98dd",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 4,
@@ -424,7 +564,17 @@
           "titre": "Rap catéchisme",
           "duree": "2:58",
           "duree_ms": 178253,
-          "mbid": "57edbceb-db17-4363-90cd-2ed6667dc58f"
+          "mbid": "57edbceb-db17-4363-90cd-2ed6667dc58f",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
         },
         {
           "n": 6,
@@ -438,7 +588,17 @@
           "titre": "Pas de refrain",
           "duree": "2:54",
           "duree_ms": 174027,
-          "mbid": "e918d988-71be-4eb6-b667-995d7d74a9f1"
+          "mbid": "e918d988-71be-4eb6-b667-995d7d74a9f1",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Kaki Santana",
+              "mbid": "21442dff-b7a6-4df5-b616-b15a5aef5d6b"
+            }
+          ]
         },
         {
           "n": 8,
@@ -452,14 +612,34 @@
           "titre": "Logo Audi",
           "duree": "3:44",
           "duree_ms": 223587,
-          "mbid": "9d318ab4-2860-4495-83d8-e4781c85efbd"
+          "mbid": "9d318ab4-2860-4495-83d8-e4781c85efbd",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Despo Rutti",
+              "mbid": "dfdd8455-3dec-4205-9aec-d270c28fc6b0"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Moncler",
           "duree": "4:00",
           "duree_ms": 240253,
-          "mbid": "ccdf1c6b-67de-49ee-8851-12501987d025"
+          "mbid": "ccdf1c6b-67de-49ee-8851-12501987d025",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "La F",
+              "mbid": "4ecaebe2-adec-4375-b037-1e252a8b6d3c"
+            }
+          ]
         },
         {
           "n": 11,
@@ -473,21 +653,55 @@
           "titre": "L’Art de la guerre",
           "duree": "3:39",
           "duree_ms": 219373,
-          "mbid": "c4d746f4-b738-4aad-9135-c02a012c638c"
+          "mbid": "c4d746f4-b738-4aad-9135-c02a012c638c",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Black Jack OBS",
+              "mbid": "82cfe8b8-aeaf-48d5-80be-2c70dab012df"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Numérologie",
           "duree": "3:49",
           "duree_ms": 228987,
-          "mbid": "bd6c6f69-6cfd-4ce8-82c1-8820d5edfb5b"
+          "mbid": "bd6c6f69-6cfd-4ce8-82c1-8820d5edfb5b",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Dans les buissons",
           "duree": "4:45",
           "duree_ms": 284693,
-          "mbid": "f888053f-04b4-4d89-ba2b-856944ec1698"
+          "mbid": "f888053f-04b4-4d89-ba2b-856944ec1698",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Roi Heenok",
+              "mbid": "642c8ccb-dea1-44c0-9ed8-4b37f737d82f"
+            },
+            {
+              "nom": "Osirus Jack",
+              "mbid": "d46628cf-fa87-4d47-8608-aae0f5e12880"
+            }
+          ]
         },
         {
           "n": 15,
@@ -501,7 +715,21 @@
           "titre": "PDM",
           "duree": "6:05",
           "duree_ms": 365467,
-          "mbid": "09e2b307-b388-454d-88ba-9ec2fdec899b"
+          "mbid": "09e2b307-b388-454d-88ba-9ec2fdec899b",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "Alpha 5.20",
+              "mbid": "cef8066e-75dd-41b4-8e29-59c1a7e007dc"
+            },
+            {
+              "nom": "Shone",
+              "mbid": "ca2c8847-0ae0-484c-8377-61df38d83279"
+            }
+          ]
         },
         {
           "n": 17,
@@ -546,77 +774,187 @@
           "titre": "INTRO",
           "duree": "2:31",
           "duree_ms": 150909,
-          "mbid": "bac25fc2-fba6-4a32-af80-1159c67a8df5"
+          "mbid": "bac25fc2-fba6-4a32-af80-1159c67a8df5",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "DÉGRADÉ",
           "duree": "3:45",
           "duree_ms": 224571,
-          "mbid": "db825f03-80e2-46a5-8c72-019ee96e592e"
+          "mbid": "db825f03-80e2-46a5-8c72-019ee96e592e",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "SADIO RIYAD",
           "duree": "3:13",
           "duree_ms": 192727,
-          "mbid": "c076447d-fd08-4426-b604-9b5f4034b7e2"
+          "mbid": "c076447d-fd08-4426-b604-9b5f4034b7e2",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "BILLETS",
           "duree": "3:40",
           "duree_ms": 220000,
-          "mbid": "51edf501-cbb0-4554-b050-214687e74792"
+          "mbid": "51edf501-cbb0-4554-b050-214687e74792",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "MOISSANITE",
           "duree": "3:26",
           "duree_ms": 206143,
-          "mbid": "f65da0e1-a687-4245-a588-542e7548c7db"
+          "mbid": "f65da0e1-a687-4245-a588-542e7548c7db",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "INTERLUDE",
           "duree": "2:24",
           "duree_ms": 144000,
-          "mbid": "19d1f459-afe2-48be-b822-9adfccd3e03e"
+          "mbid": "19d1f459-afe2-48be-b822-9adfccd3e03e",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "OLIVINE",
           "duree": "3:22",
           "duree_ms": 201980,
-          "mbid": "b221ca5e-fdd5-47f1-864d-534592949bc5"
+          "mbid": "b221ca5e-fdd5-47f1-864d-534592949bc5",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "CARTIER",
           "duree": "3:08",
           "duree_ms": 187826,
-          "mbid": "6ab6a8aa-59aa-4a4c-b05b-c364ecf80228"
+          "mbid": "6ab6a8aa-59aa-4a4c-b05b-c364ecf80228",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "YASSER",
           "duree": "2:52",
           "duree_ms": 172088,
-          "mbid": "d67804b4-95fe-4e77-8bae-09a851536adf"
+          "mbid": "d67804b4-95fe-4e77-8bae-09a851536adf",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "SCELLÉ PART. 4",
           "duree": "4:02",
           "duree_ms": 241633,
-          "mbid": "bc06c233-54d4-463c-8fae-b9d80bf42cc8"
+          "mbid": "bc06c233-54d4-463c-8fae-b9d80bf42cc8",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "OUTRO",
           "duree": "2:03",
           "duree_ms": 122791,
-          "mbid": "eab9b0ff-0806-4160-bf83-bd99a921b985"
+          "mbid": "eab9b0ff-0806-4160-bf83-bd99a921b985",
+          "artistes": [
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            },
+            {
+              "nom": "ASHE 22",
+              "mbid": "1ae4dcc7-a0d3-4ad6-9ba5-00e6c6ef0495"
+            }
+          ]
         }
       ]
     },

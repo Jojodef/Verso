@@ -293,7 +293,17 @@
           "titre": "Rari",
           "duree": "5:25",
           "duree_ms": 325375,
-          "mbid": "bd335436-b196-4555-8c09-fc3aadb90f4b"
+          "mbid": "bd335436-b196-4555-8c09-fc3aadb90f4b",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Ateyaba",
+              "mbid": "d91b0b0d-76e7-42ce-86be-1d058f479280"
+            }
+          ]
         },
         {
           "n": 6,
@@ -335,7 +345,17 @@
           "titre": "House",
           "duree": "3:37",
           "duree_ms": 216889,
-          "mbid": "0fd63d1f-b18f-4cb1-a83c-95ce8666d103"
+          "mbid": "0fd63d1f-b18f-4cb1-a83c-95ce8666d103",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "B La B",
+              "mbid": "5c10e404-145b-4799-9aa6-4054dcefccc4"
+            }
+          ]
         },
         {
           "n": 12,
@@ -370,7 +390,17 @@
           "titre": "Slow",
           "duree": "4:02",
           "duree_ms": 242000,
-          "mbid": "82e899eb-48f7-4a7d-8af3-c23ec4673ee8"
+          "mbid": "82e899eb-48f7-4a7d-8af3-c23ec4673ee8",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
         },
         {
           "n": 17,
@@ -452,7 +482,17 @@
           "titre": "Broccoli",
           "duree": "2:47",
           "duree_ms": 167000,
-          "mbid": "52cdebf2-951a-4b20-9175-67569faa7d85"
+          "mbid": "52cdebf2-951a-4b20-9175-67569faa7d85",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Dolfa",
+              "mbid": "ea7dd594-8e0a-48b0-827a-f69ef49a8aec"
+            }
+          ]
         },
         {
           "n": 4,
@@ -715,7 +755,17 @@
           "titre": "HS",
           "duree": "3:33",
           "duree_ms": 213266,
-          "mbid": "88550935-764c-4b4c-a5f3-90c733c9199b"
+          "mbid": "88550935-764c-4b4c-a5f3-90c733c9199b",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 5,
@@ -736,7 +786,17 @@
           "titre": "Dale x Love Therapy",
           "duree": "5:27",
           "duree_ms": 326693,
-          "mbid": "1bfecbe8-a644-45a6-8fc2-09c4c011e43e"
+          "mbid": "1bfecbe8-a644-45a6-8fc2-09c4c011e43e",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            }
+          ]
         },
         {
           "n": 8,
@@ -806,7 +866,21 @@
           "titre": "Minuit 13",
           "duree": "5:15",
           "duree_ms": 314973,
-          "mbid": "5dff97b3-bd29-4e55-ac7b-7e7810c31bbe"
+          "mbid": "5dff97b3-bd29-4e55-ac7b-7e7810c31bbe",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Christine and the Queens",
+              "mbid": "9c90ffbf-b137-4dee-bfcc-b8010787840d"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
         }
       ]
     },
@@ -858,7 +932,17 @@
           "titre": "Réel",
           "duree": null,
           "duree_ms": null,
-          "mbid": "160b29d2-5759-4df1-a261-aa63aeed6c86"
+          "mbid": "160b29d2-5759-4df1-a261-aa63aeed6c86",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
         },
         {
           "n": 4,
@@ -872,7 +956,17 @@
           "titre": "Don’t Tell",
           "duree": null,
           "duree_ms": null,
-          "mbid": "fa7431f0-3dbe-4b73-8731-4e11dd988a0f"
+          "mbid": "fa7431f0-3dbe-4b73-8731-4e11dd988a0f",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Headie One",
+              "mbid": "2e2c71a6-1ac8-4442-ba00-c4dea71abd64"
+            }
+          ]
         },
         {
           "n": 6,
@@ -893,7 +987,21 @@
           "titre": "Spaghetti",
           "duree": null,
           "duree_ms": null,
-          "mbid": "8b2edbc1-9994-422a-9a74-bc54a3f559e9"
+          "mbid": "8b2edbc1-9994-422a-9a74-bc54a3f559e9",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Guy2Bezbar",
+              "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1"
+            }
+          ]
         },
         {
           "n": 9,
@@ -914,7 +1022,17 @@
           "titre": "Hara-Kiri",
           "duree": null,
           "duree_ms": null,
-          "mbid": "a9224315-3d8e-43bc-85e4-8ddee85bc7c5"
+          "mbid": "a9224315-3d8e-43bc-85e4-8ddee85bc7c5",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1013,7 +1131,17 @@
           "titre": "Sadio",
           "duree": "2:42",
           "duree_ms": 162000,
-          "mbid": "7e1184c9-4a97-427d-be9a-ab921362ea36"
+          "mbid": "7e1184c9-4a97-427d-be9a-ab921362ea36",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Offset",
+              "mbid": "92631c53-91ed-48f5-a09d-a104ba69cdc7"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1027,7 +1155,17 @@
           "titre": "Atasanté Pt. 2",
           "duree": "3:14",
           "duree_ms": 194000,
-          "mbid": "7caa9a1b-4897-4a08-9b16-7115f6c3867c"
+          "mbid": "7caa9a1b-4897-4a08-9b16-7115f6c3867c",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 9,
@@ -1055,7 +1193,17 @@
           "titre": "Cocoro",
           "duree": "3:49",
           "duree_ms": 229000,
-          "mbid": "bbafa9d0-0ea1-4139-8216-32142f86da65"
+          "mbid": "bbafa9d0-0ea1-4139-8216-32142f86da65",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "CKay",
+              "mbid": "eb1febcf-9902-4962-9dc4-8fe4d7fc25b4"
+            }
+          ]
         },
         {
           "n": 13,
@@ -1069,7 +1217,17 @@
           "titre": "Nocif",
           "duree": "3:49",
           "duree_ms": 229000,
-          "mbid": "53a96667-379e-472b-866c-a09a591a8be3"
+          "mbid": "53a96667-379e-472b-866c-a09a591a8be3",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
         },
         {
           "n": 15,
@@ -1149,7 +1307,17 @@
           "titre": "DRAGONS",
           "duree": "3:58",
           "duree_ms": 238000,
-          "mbid": "12dbaefe-908e-4f36-ae9f-b80c1329a230"
+          "mbid": "12dbaefe-908e-4f36-ae9f-b80c1329a230",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            }
+          ]
         },
         {
           "n": 4,
@@ -1177,7 +1345,17 @@
           "titre": "LOCATION",
           "duree": "3:00",
           "duree_ms": 180000,
-          "mbid": "a6a6d351-661e-495f-8603-3996b1b0a9d8"
+          "mbid": "a6a6d351-661e-495f-8603-3996b1b0a9d8",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Byron Messia",
+              "mbid": "95615407-2a8d-4d89-970e-dea64ff3955f"
+            }
+          ]
         },
         {
           "n": 8,
@@ -1198,7 +1376,17 @@
           "titre": "TOXIC",
           "duree": "2:40",
           "duree_ms": 160000,
-          "mbid": "be3e5c6f-476e-40f6-bf7e-60e981572f4c"
+          "mbid": "be3e5c6f-476e-40f6-bf7e-60e981572f4c",
+          "artistes": [
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            },
+            {
+              "nom": "Rema",
+              "mbid": "720c46ba-a0e4-4b58-aee2-3bd70c70901f"
+            }
+          ]
         },
         {
           "n": 11,

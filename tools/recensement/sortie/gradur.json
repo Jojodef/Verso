@@ -68,7 +68,17 @@
           "titre": "J’donne ça",
           "duree": "4:39",
           "duree_ms": 279133,
-          "mbid": "54215333-a48e-4411-a63f-919ddaf115b2"
+          "mbid": "54215333-a48e-4411-a63f-919ddaf115b2",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 4,
@@ -82,7 +92,17 @@
           "titre": "Militarizé",
           "duree": "4:30",
           "duree_ms": 269653,
-          "mbid": "6413addf-959a-4d6a-9162-92023cec5779"
+          "mbid": "6413addf-959a-4d6a-9162-92023cec5779",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Niro",
+              "mbid": "d4730314-3e0e-4b51-b0fa-6d93c442afe7"
+            }
+          ]
         },
         {
           "n": 6,
@@ -110,7 +130,17 @@
           "titre": "BANG BANG",
           "duree": "3:45",
           "duree_ms": 224640,
-          "mbid": "d4b09fa9-1fef-4f60-ad9b-7e5b4f31939c"
+          "mbid": "d4b09fa9-1fef-4f60-ad9b-7e5b4f31939c",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Chief Keef",
+              "mbid": "9118f524-be76-4eaf-875c-ccf15e2a2ad6"
+            }
+          ]
         },
         {
           "n": 10,
@@ -131,7 +161,17 @@
           "titre": "La Douille",
           "duree": "4:54",
           "duree_ms": 294267,
-          "mbid": "944f2356-d6d4-4fab-a8e6-5170bfb67358"
+          "mbid": "944f2356-d6d4-4fab-a8e6-5170bfb67358",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            }
+          ]
         },
         {
           "n": 13,
@@ -152,14 +192,34 @@
           "titre": "#LHOMMEAUBOB",
           "duree": "4:24",
           "duree_ms": 264240,
-          "mbid": "f22ac73d-868a-436b-aa0a-91f281e22230"
+          "mbid": "f22ac73d-868a-436b-aa0a-91f281e22230",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Migos",
+              "mbid": "0221734a-35a8-40f7-b5c5-2f61a200bc7c"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Secteur",
           "duree": "3:57",
           "duree_ms": 237000,
-          "mbid": "384b3ba6-ab57-4267-b3a5-6d145f26fc3b"
+          "mbid": "384b3ba6-ab57-4267-b3a5-6d145f26fc3b",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Kayna Samet",
+              "mbid": "1f315c2f-bfdc-49b4-89dd-ac5668960e64"
+            }
+          ]
         },
         {
           "n": 17,
@@ -213,7 +273,17 @@
           "titre": "Ma paki mé niéma",
           "duree": "2:20",
           "duree_ms": 140000,
-          "mbid": "9d0e14ef-e328-40fe-bf76-50345596bffa"
+          "mbid": "9d0e14ef-e328-40fe-bf76-50345596bffa",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Sarkodie",
+              "mbid": "6f937dd2-1aa8-49ce-9052-8127714db3d2"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -229,7 +299,17 @@
           "titre": "Passe à la caisse",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "0a18ceef-8dc5-48d5-a95e-dbe8c6593935"
+          "mbid": "0a18ceef-8dc5-48d5-a95e-dbe8c6593935",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "GLK",
+              "mbid": "f1304cb4-73e0-4c93-b4d3-091c9ac9a0d2"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -269,7 +349,17 @@
           "titre": "Philly",
           "duree": "4:49",
           "duree_ms": 289000,
-          "mbid": "8bc393c1-f509-4b92-be1a-233d10fe165b"
+          "mbid": "8bc393c1-f509-4b92-be1a-233d10fe165b",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -293,7 +383,25 @@
           "titre": "La Moula",
           "duree": "4:14",
           "duree_ms": 254000,
-          "mbid": "c37f015a-96aa-4d34-81b5-0d3bbc7c65e5"
+          "mbid": "c37f015a-96aa-4d34-81b5-0d3bbc7c65e5",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -301,7 +409,17 @@
           "titre": "Balti",
           "duree": "3:57",
           "duree_ms": 237000,
-          "mbid": "716f1311-6a50-4e99-9c51-d191b00877e2"
+          "mbid": "716f1311-6a50-4e99-9c51-d191b00877e2",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -325,7 +443,17 @@
           "titre": "Squad",
           "duree": "4:29",
           "duree_ms": 269000,
-          "mbid": "7d499a49-5627-4d40-ac9a-777c0e756f47"
+          "mbid": "7d499a49-5627-4d40-ac9a-777c0e756f47",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Sheguey Squaad",
+              "mbid": "49a1f5da-bee1-4f0f-8414-ace0a0da2b4a"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -357,7 +485,17 @@
           "titre": "Illegal",
           "duree": "3:33",
           "duree_ms": 213000,
-          "mbid": "5ab459b7-0c3d-4823-96d9-1de9aceef096"
+          "mbid": "5ab459b7-0c3d-4823-96d9-1de9aceef096",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Black M",
+              "mbid": "c05e50ac-63f1-4f65-a9d6-154ce3e82654"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -365,7 +503,17 @@
           "titre": "D’or et de platine",
           "duree": "3:23",
           "duree_ms": 203000,
-          "mbid": "83b4b8e1-bad2-41b4-9588-88dae1cd71be"
+          "mbid": "83b4b8e1-bad2-41b4-9588-88dae1cd71be",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -381,7 +529,17 @@
           "titre": "Donne-moi ta main",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "f8f5393f-0434-4865-89be-88ce87191b10"
+          "mbid": "f8f5393f-0434-4865-89be-88ce87191b10",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -405,7 +563,17 @@
           "titre": "La Mala",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "68aa27ae-0c28-4b02-beaf-65d235f73a4e"
+          "mbid": "68aa27ae-0c28-4b02-beaf-65d235f73a4e",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -421,7 +589,17 @@
           "titre": "Concentrate",
           "duree": "3:43",
           "duree_ms": 223000,
-          "mbid": "8456b7a0-e7e2-46df-8f01-99aa8a24a513"
+          "mbid": "8456b7a0-e7e2-46df-8f01-99aa8a24a513",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Ray D",
+              "mbid": "e90563b2-5763-4856-baab-a41530fbbee9"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -429,7 +607,17 @@
           "titre": "Trap Queen",
           "duree": "3:16",
           "duree_ms": 196000,
-          "mbid": "11b69338-3b6d-46e8-ace3-e51b12957871"
+          "mbid": "11b69338-3b6d-46e8-ace3-e51b12957871",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Fetty Wap",
+              "mbid": "e3492ea0-5997-4241-a7bf-2fd7fb1bfad1"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -437,7 +625,17 @@
           "titre": "Motema",
           "duree": "3:12",
           "duree_ms": 192000,
-          "mbid": "91fcdc49-41d2-47e4-aa1c-d9768dd95615"
+          "mbid": "91fcdc49-41d2-47e4-aa1c-d9768dd95615",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Férré Gola",
+              "mbid": "6d450dc7-7597-46cb-be95-79ebbe5be0b6"
+            }
+          ]
         }
       ]
     },
@@ -545,7 +743,25 @@
           "titre": "Oblah",
           "duree": "3:31",
           "duree_ms": 211320,
-          "mbid": "a36b985b-cec7-42b5-9470-541d60762760"
+          "mbid": "a36b985b-cec7-42b5-9470-541d60762760",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "MHD",
+              "mbid": "923b5d99-4020-40d8-9db5-1390986bb4cf"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Nyda",
+              "mbid": "697313fc-81d1-4c55-909a-ee9975075c48"
+            }
+          ]
         },
         {
           "n": 12,
@@ -637,7 +853,17 @@
           "titre": "BLH",
           "duree": "3:32",
           "duree_ms": 211933,
-          "mbid": "2be8ef14-6a91-436a-bfd1-2308e0bbf6e3"
+          "mbid": "2be8ef14-6a91-436a-bfd1-2308e0bbf6e3",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 4,
@@ -658,14 +884,34 @@
           "titre": "Méchant Sheguey",
           "duree": "3:05",
           "duree_ms": 185173,
-          "mbid": "55c13a6c-4f06-4c66-aeda-f0a6cda348ad"
+          "mbid": "55c13a6c-4f06-4c66-aeda-f0a6cda348ad",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Ne reviens pas",
           "duree": "3:09",
           "duree_ms": 188613,
-          "mbid": "f27f711c-f978-4ae4-9848-e96d0cf7a075"
+          "mbid": "f27f711c-f978-4ae4-9848-e96d0cf7a075",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Heuss L’enfoiré",
+              "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b"
+            }
+          ]
         },
         {
           "n": 8,
@@ -686,7 +932,17 @@
           "titre": "Ma petite",
           "duree": "3:14",
           "duree_ms": 193907,
-          "mbid": "8345a237-4b23-4207-a388-9d0d4715b714"
+          "mbid": "8345a237-4b23-4207-a388-9d0d4715b714",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Naza",
+              "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320"
+            }
+          ]
         },
         {
           "n": 11,
@@ -707,7 +963,17 @@
           "titre": "The Wire",
           "duree": "2:54",
           "duree_ms": 174147,
-          "mbid": "d208472e-697c-4c83-af62-a010dd735749"
+          "mbid": "d208472e-697c-4c83-af62-a010dd735749",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
         },
         {
           "n": 14,
@@ -728,7 +994,17 @@
           "titre": "1er contact",
           "duree": "3:55",
           "duree_ms": 234947,
-          "mbid": "65baf97e-5b7a-4ed9-925f-17c8e6998d18"
+          "mbid": "65baf97e-5b7a-4ed9-925f-17c8e6998d18",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
         },
         {
           "n": 17,
@@ -742,7 +1018,21 @@
           "titre": "Rolling Stones",
           "duree": "3:23",
           "duree_ms": 202853,
-          "mbid": "fc5f19a2-9134-4074-abd5-b9d85ba2da8c"
+          "mbid": "fc5f19a2-9134-4074-abd5-b9d85ba2da8c",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 19,
@@ -770,7 +1060,17 @@
           "titre": "Ne reviens pas (remix)",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "d1b5fa2c-787e-44f1-a4a2-ff8d2518837a"
+          "mbid": "d1b5fa2c-787e-44f1-a4a2-ff8d2518837a",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Dardan",
+              "mbid": "a6a38c17-ba87-428d-9a87-6ca95e87b89f"
+            }
+          ]
         }
       ]
     },
@@ -822,7 +1122,17 @@
           "titre": "Opps",
           "duree": "2:34",
           "duree_ms": 154000,
-          "mbid": "44f6459a-fcb2-4326-b867-b4c213a8787e"
+          "mbid": "44f6459a-fcb2-4326-b867-b4c213a8787e",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 4,
@@ -836,14 +1146,34 @@
           "titre": "Vacances sur la côte",
           "duree": "2:10",
           "duree_ms": 130004,
-          "mbid": "af39922c-bdd9-4936-a594-8592b3a8baf8"
+          "mbid": "af39922c-bdd9-4936-a594-8592b3a8baf8",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Bolide",
           "duree": "2:59",
           "duree_ms": 179496,
-          "mbid": "c6e6ec7f-3920-4b37-a848-5cd91b336821"
+          "mbid": "c6e6ec7f-3920-4b37-a848-5cd91b336821",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            }
+          ]
         },
         {
           "n": 7,
@@ -857,7 +1187,17 @@
           "titre": "Plus jamais",
           "duree": "2:42",
           "duree_ms": 161684,
-          "mbid": "28cf9c1c-0ab2-4ef8-8e82-b926603a91ca"
+          "mbid": "28cf9c1c-0ab2-4ef8-8e82-b926603a91ca",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Naza",
+              "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320"
+            }
+          ]
         },
         {
           "n": 9,
@@ -878,14 +1218,34 @@
           "titre": "Lettre d’un banlieusard",
           "duree": "2:46",
           "duree_ms": 165750,
-          "mbid": "52a5bb1e-857e-44f6-adab-c12c18ff8edd"
+          "mbid": "52a5bb1e-857e-44f6-adab-c12c18ff8edd",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Timar",
+              "mbid": "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Foutu succès",
           "duree": "2:57",
           "duree_ms": 177240,
-          "mbid": "9577d9f1-8041-4169-a664-a0d617baaa46"
+          "mbid": "9577d9f1-8041-4169-a664-a0d617baaa46",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 13,
@@ -899,7 +1259,17 @@
           "titre": "Comme un Sheguey",
           "duree": "2:39",
           "duree_ms": 159376,
-          "mbid": "90743fde-f6bc-4d42-aeeb-7f67ebaee58f"
+          "mbid": "90743fde-f6bc-4d42-aeeb-7f67ebaee58f",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "L2B Gang",
+              "mbid": "fa5e4230-1c4c-439b-b55d-b068899b302e"
+            }
+          ]
         },
         {
           "n": 15,
@@ -913,7 +1283,17 @@
           "titre": "Pas solo",
           "duree": "2:41",
           "duree_ms": 161277,
-          "mbid": "42e6c0f0-6453-4b49-8686-2a41276bc04a"
+          "mbid": "42e6c0f0-6453-4b49-8686-2a41276bc04a",
+          "artistes": [
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         }
       ]
     }

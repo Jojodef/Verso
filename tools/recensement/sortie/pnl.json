@@ -77,7 +77,25 @@
           "titre": "De la fenêtre au ter ter",
           "duree": "4:29",
           "duree_ms": 269080,
-          "mbid": "7869a000-ad9d-42af-878f-17f4f7069faa"
+          "mbid": "7869a000-ad9d-42af-878f-17f4f7069faa",
+          "artistes": [
+            {
+              "nom": "PNL",
+              "mbid": "da04991d-8e8a-43be-9892-1e6342a77410"
+            },
+            {
+              "nom": "Bizon",
+              "mbid": "e67caaeb-c49d-4b6e-8060-8e3e4674b927"
+            },
+            {
+              "nom": "Ilinas",
+              "mbid": "691e8879-6128-45ed-bf9d-4e995abf050c"
+            },
+            {
+              "nom": "S-Pion",
+              "mbid": "e6ba0f1f-5bcc-4901-837c-e19072dd6007"
+            }
+          ]
         },
         {
           "n": 6,
@@ -112,7 +130,21 @@
           "titre": "Athéna",
           "duree": "4:53",
           "duree_ms": 293067,
-          "mbid": "52325f8a-5809-43ce-95e8-366e8ae1f2c6"
+          "mbid": "52325f8a-5809-43ce-95e8-366e8ae1f2c6",
+          "artistes": [
+            {
+              "nom": "PNL",
+              "mbid": "da04991d-8e8a-43be-9892-1e6342a77410"
+            },
+            {
+              "nom": "RKM",
+              "mbid": "db9312da-1b35-4f05-b663-8a452a730b73"
+            },
+            {
+              "nom": "N’dirty Deh",
+              "mbid": "f2fceeef-32e1-4715-aabc-e69e1f08fca4"
+            }
+          ]
         },
         {
           "n": 11,
@@ -248,7 +280,17 @@
           "titre": "Rebenga",
           "duree": "4:20",
           "duree_ms": 259672,
-          "mbid": "216d8258-f580-4e44-8b10-c248b22f90e2"
+          "mbid": "216d8258-f580-4e44-8b10-c248b22f90e2",
+          "artistes": [
+            {
+              "nom": "PNL",
+              "mbid": "da04991d-8e8a-43be-9892-1e6342a77410"
+            },
+            {
+              "nom": "RKM",
+              "mbid": "db9312da-1b35-4f05-b663-8a452a730b73"
+            }
+          ]
         },
         {
           "n": 14,
@@ -262,7 +304,29 @@
           "titre": "Que la mif",
           "duree": "4:23",
           "duree_ms": 263438,
-          "mbid": "ef710f73-50bf-43f7-8fd4-c004707653a4"
+          "mbid": "ef710f73-50bf-43f7-8fd4-c004707653a4",
+          "artistes": [
+            {
+              "nom": "PNL",
+              "mbid": "da04991d-8e8a-43be-9892-1e6342a77410"
+            },
+            {
+              "nom": "S-Pion",
+              "mbid": "e6ba0f1f-5bcc-4901-837c-e19072dd6007"
+            },
+            {
+              "nom": "Pti Moha",
+              "mbid": "6ca21520-c9fb-4d2d-aa03-27fee4fa3e43"
+            },
+            {
+              "nom": "F430",
+              "mbid": "f0946097-0ebc-4674-b92f-c18265335133"
+            },
+            {
+              "nom": "Ilinas",
+              "mbid": "691e8879-6128-45ed-bf9d-4e995abf050c"
+            }
+          ]
         },
         {
           "n": 16,

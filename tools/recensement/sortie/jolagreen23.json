@@ -114,42 +114,106 @@
           "titre": "DALL-E",
           "duree": "3:33",
           "duree_ms": 213000,
-          "mbid": "a47c333e-b3df-4039-a42b-816f296587c3"
+          "mbid": "a47c333e-b3df-4039-a42b-816f296587c3",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "823YODA",
           "duree": "2:42",
           "duree_ms": 162000,
-          "mbid": "2d7c4c2a-39f5-48bb-9a95-3288c4155ec1"
+          "mbid": "2d7c4c2a-39f5-48bb-9a95-3288c4155ec1",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "BIG PANZER",
           "duree": "2:34",
           "duree_ms": 154000,
-          "mbid": "3be4a26b-dd29-48cf-a14d-b7f9b28e7def"
+          "mbid": "3be4a26b-dd29-48cf-a14d-b7f9b28e7def",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "333",
           "duree": "1:59",
           "duree_ms": 119000,
-          "mbid": "64a0159e-09f2-4f9f-bd57-4db0b7025506"
+          "mbid": "64a0159e-09f2-4f9f-bd57-4db0b7025506",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "888",
           "duree": "2:11",
           "duree_ms": 131000,
-          "mbid": "195a1bb9-2f0f-405c-ada2-07cf9aa21ea6"
+          "mbid": "195a1bb9-2f0f-405c-ada2-07cf9aa21ea6",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "W.A.R.",
           "duree": "2:14",
           "duree_ms": 134000,
-          "mbid": "7bc3037f-aa5c-455c-9f6d-e46024fea9a2"
+          "mbid": "7bc3037f-aa5c-455c-9f6d-e46024fea9a2",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            },
+            {
+              "nom": "Brodinski",
+              "mbid": "cb8be4d2-d0c2-4960-9f4e-8413258b98d6"
+            }
+          ]
         }
       ]
     },
@@ -189,7 +253,17 @@
           "titre": "JOUR J",
           "duree": "3:57",
           "duree_ms": 237000,
-          "mbid": "680afc48-1e9b-4de6-9a5d-f8646c79bc1c"
+          "mbid": "680afc48-1e9b-4de6-9a5d-f8646c79bc1c",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Wallace Cleaver",
+              "mbid": "6cea1691-ee98-40da-a305-9983cf99d83c"
+            }
+          ]
         },
         {
           "n": 3,
@@ -224,7 +298,17 @@
           "titre": "OKC",
           "duree": "3:28",
           "duree_ms": 208000,
-          "mbid": "577b3f2d-8a79-4627-ac80-830a9f0626a2"
+          "mbid": "577b3f2d-8a79-4627-ac80-830a9f0626a2",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Benny the Butcher",
+              "mbid": "8ffb6b8e-3933-4f93-b315-8f5293b1b350"
+            }
+          ]
         },
         {
           "n": 8,
@@ -299,7 +383,17 @@
           "titre": "LONGLIFE NICKY LARSON",
           "duree": "4:35",
           "duree_ms": 275000,
-          "mbid": "5064f6b4-6fc8-4709-9ebe-a67e5cdcc79a"
+          "mbid": "5064f6b4-6fc8-4709-9ebe-a67e5cdcc79a",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Green Montana",
+              "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c"
+            }
+          ]
         },
         {
           "n": 3,
@@ -313,7 +407,17 @@
           "titre": "1.2.3 (2023VERSION)",
           "duree": "3:04",
           "duree_ms": 184000,
-          "mbid": "8b8e7db5-45ab-4154-8b96-153329a1185d"
+          "mbid": "8b8e7db5-45ab-4154-8b96-153329a1185d",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Adèle Castillon",
+              "mbid": "d87c77e3-3512-41ed-b241-6387d4a6ae4e"
+            }
+          ]
         },
         {
           "n": 5,
@@ -348,7 +452,17 @@
           "titre": "PLUS LE MÊME",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "89331442-c3cd-4856-b0a0-7d46f0342c5c"
+          "mbid": "89331442-c3cd-4856-b0a0-7d46f0342c5c",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Lesram",
+              "mbid": "a20a43a5-d390-4c58-8d81-aaecfbcf6213"
+            }
+          ]
         },
         {
           "n": 10,
@@ -515,7 +629,17 @@
           "titre": "LOCKED UP",
           "duree": "2:55",
           "duree_ms": 175000,
-          "mbid": "947ad060-f4bb-4af9-b6d4-87acc4075be4"
+          "mbid": "947ad060-f4bb-4af9-b6d4-87acc4075be4",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 4,
@@ -557,7 +681,17 @@
           "titre": "2319",
           "duree": "2:51",
           "duree_ms": 171000,
-          "mbid": "bde84277-8fd2-4f3c-96e2-08a1dae6b96d"
+          "mbid": "bde84277-8fd2-4f3c-96e2-08a1dae6b96d",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            }
+          ]
         },
         {
           "n": 10,
@@ -648,7 +782,17 @@
           "titre": "JOLAF",
           "duree": "3:43",
           "duree_ms": 223000,
-          "mbid": "b445a067-97b1-475a-8cdf-7a64dd460e32"
+          "mbid": "b445a067-97b1-475a-8cdf-7a64dd460e32",
+          "artistes": [
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            },
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            }
+          ]
         },
         {
           "n": 23,

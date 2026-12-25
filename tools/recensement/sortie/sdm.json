@@ -78,7 +78,17 @@
           "titre": "Le bruit des applaudissements",
           "duree": null,
           "duree_ms": null,
-          "mbid": "281693ec-aacb-4880-a94c-92fad2e85025"
+          "mbid": "281693ec-aacb-4880-a94c-92fad2e85025",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
         },
         {
           "n": 5,
@@ -106,7 +116,17 @@
           "titre": "Daddy",
           "duree": null,
           "duree_ms": null,
-          "mbid": "dad8791b-7842-499e-aa11-d2f564086721"
+          "mbid": "dad8791b-7842-499e-aa11-d2f564086721",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 9,
@@ -134,7 +154,17 @@
           "titre": "Droit de véto",
           "duree": null,
           "duree_ms": null,
-          "mbid": "743d2378-7371-47e9-a526-08ee74238450"
+          "mbid": "743d2378-7371-47e9-a526-08ee74238450",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Fally Ipupa",
+              "mbid": "455a23c4-ec18-4e87-893d-db79514eb50b"
+            }
+          ]
         },
         {
           "n": 13,
@@ -148,7 +178,17 @@
           "titre": "Game Over",
           "duree": null,
           "duree_ms": null,
-          "mbid": "47cb40db-9300-46af-bc00-fdc8e353b54b"
+          "mbid": "47cb40db-9300-46af-bc00-fdc8e353b54b",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Bramsito",
+              "mbid": "6de232bb-7125-4fe2-8c2f-40ed96820aff"
+            }
+          ]
         },
         {
           "n": 15,
@@ -228,7 +268,17 @@
           "titre": "Nwar sur Nwar",
           "duree": "3:21",
           "duree_ms": 201000,
-          "mbid": "9bfe0f95-7b31-471a-8793-69c87421ede3"
+          "mbid": "9bfe0f95-7b31-471a-8793-69c87421ede3",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Green Montana",
+              "mbid": "a1e28395-699b-4bb8-8e7a-e5eda8ac7c4c"
+            }
+          ]
         },
         {
           "n": 6,
@@ -249,7 +299,17 @@
           "titre": "Fame",
           "duree": "3:19",
           "duree_ms": 199000,
-          "mbid": "ada4b917-d07d-4c3f-a677-bdc419768a8d"
+          "mbid": "ada4b917-d07d-4c3f-a677-bdc419768a8d",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 9,
@@ -270,7 +330,21 @@
           "titre": "Franklin Saint",
           "duree": "3:46",
           "duree_ms": 226000,
-          "mbid": "34e04c78-6347-47d9-8a63-00aa8504dc0c"
+          "mbid": "34e04c78-6347-47d9-8a63-00aa8504dc0c",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            },
+            {
+              "nom": "Slkrack",
+              "mbid": "705fedac-daa0-4240-8550-c6fe5c9ed661"
+            }
+          ]
         },
         {
           "n": 12,
@@ -284,7 +358,17 @@
           "titre": "Redescends",
           "duree": "2:41",
           "duree_ms": 161000,
-          "mbid": "fe18de03-a8b9-4810-970e-05fef7a7c2d0"
+          "mbid": "fe18de03-a8b9-4810-970e-05fef7a7c2d0",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 14,
@@ -357,7 +441,17 @@
           "titre": "METALLICA",
           "duree": "3:21",
           "duree_ms": 201000,
-          "mbid": "b6df1854-ee8a-46f7-952b-e01c3d15a183"
+          "mbid": "b6df1854-ee8a-46f7-952b-e01c3d15a183",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            }
+          ]
         },
         {
           "n": 4,
@@ -392,7 +486,17 @@
           "titre": "TOKA",
           "duree": "2:55",
           "duree_ms": 175000,
-          "mbid": "f0fc7286-f476-4c62-98ef-ad8b55a644e5"
+          "mbid": "f0fc7286-f476-4c62-98ef-ad8b55a644e5",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 9,
@@ -406,7 +510,17 @@
           "titre": "AFFRANCHIS",
           "duree": "3:50",
           "duree_ms": 230000,
-          "mbid": "69bdf8e8-882f-48f1-8f51-16cdfbe188b5"
+          "mbid": "69bdf8e8-882f-48f1-8f51-16cdfbe188b5",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            }
+          ]
         },
         {
           "n": 11,
@@ -420,7 +534,21 @@
           "titre": "J’Y PENSE",
           "duree": "3:35",
           "duree_ms": 215000,
-          "mbid": "8ca92c23-0966-4c6c-8ff8-fc4a741e9bc0"
+          "mbid": "8ca92c23-0966-4c6c-8ff8-fc4a741e9bc0",
+          "artistes": [
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            },
+            {
+              "nom": "Skread",
+              "mbid": "64a650d2-9b30-4d9b-bc09-e6a2612f60c7"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 13,

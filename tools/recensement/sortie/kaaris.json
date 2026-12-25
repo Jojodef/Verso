@@ -111,7 +111,17 @@
           "titre": "On est chez nous partout",
           "duree": "3:53",
           "duree_ms": 233000,
-          "mbid": "64decdc8-05ef-4857-8580-276a9bb8860f"
+          "mbid": "64decdc8-05ef-4857-8580-276a9bb8860f",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Original Eightman",
+              "mbid": "7ad3e808-59b2-4352-8481-2d28f1cb0e1e"
+            }
+          ]
         },
         {
           "n": 11,
@@ -205,7 +215,17 @@
           "titre": "Criminelle League",
           "duree": "5:03",
           "duree_ms": 302853,
-          "mbid": "b5032ac9-f436-493d-8650-a6872f1fb7c7"
+          "mbid": "b5032ac9-f436-493d-8650-a6872f1fb7c7",
+          "artistes": [
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            }
+          ]
         },
         {
           "n": 8,
@@ -345,7 +365,17 @@
           "titre": "L.E.F",
           "duree": "3:47",
           "duree_ms": 227200,
-          "mbid": "c1f8ae43-06ce-4fbc-960c-b996c1d65b88"
+          "mbid": "c1f8ae43-06ce-4fbc-960c-b996c1d65b88",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 10,
@@ -571,7 +601,17 @@
           "titre": "El Chapo",
           "duree": "5:12",
           "duree_ms": 312320,
-          "mbid": "4aa91e9c-2fae-4df9-a6c7-1a59569c024d"
+          "mbid": "4aa91e9c-2fae-4df9-a6c7-1a59569c024d",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            }
+          ]
         },
         {
           "n": 6,
@@ -592,7 +632,17 @@
           "titre": "Crystal",
           "duree": "4:53",
           "duree_ms": 293333,
-          "mbid": "b6e85ac4-5b96-44d2-9679-c08e20f2c740"
+          "mbid": "b6e85ac4-5b96-44d2-9679-c08e20f2c740",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Future",
+              "mbid": "48262e82-db9f-4a92-b650-dfef979b73ec"
+            }
+          ]
         },
         {
           "n": 9,
@@ -613,7 +663,17 @@
           "titre": "Vie sauvage",
           "duree": "5:15",
           "duree_ms": 314973,
-          "mbid": "5523c193-9310-47f4-8837-515a69af6bbf"
+          "mbid": "5523c193-9310-47f4-8837-515a69af6bbf",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            }
+          ]
         },
         {
           "n": 12,
@@ -648,14 +708,38 @@
           "titre": "Voyageur",
           "duree": "3:00",
           "duree_ms": 180467,
-          "mbid": "99bb3736-593b-402d-b89b-0b7e4ede99cc"
+          "mbid": "99bb3736-593b-402d-b89b-0b7e4ede99cc",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Blacko",
+              "mbid": "e070ca6a-05e6-42b2-a3e9-d0e6efb39b78"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "Situation",
           "duree": "5:10",
           "duree_ms": 309747,
-          "mbid": "25abacf4-1c3e-41ae-a2da-a65a508f7ea6"
+          "mbid": "25abacf4-1c3e-41ae-a2da-a65a508f7ea6",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Ixzo",
+              "mbid": "f7bf1e04-f299-446b-aa5c-64bd12aee09c"
+            },
+            {
+              "nom": "Solo le myth",
+              "mbid": "9ce045fe-9dac-4bc4-830d-3c01925ea00c"
+            }
+          ]
         },
         {
           "n": 18,
@@ -730,7 +814,17 @@
           "titre": "C’est la base",
           "duree": "6:21",
           "duree_ms": 380947,
-          "mbid": "bc612a1f-4a2c-419c-b2f5-48f1f3617b9c"
+          "mbid": "bc612a1f-4a2c-419c-b2f5-48f1f3617b9c",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "XVBARBAR",
+              "mbid": "e295f4a9-416c-41d5-8672-f50f56fbffe0"
+            }
+          ]
         },
         {
           "n": 7,
@@ -772,7 +866,21 @@
           "titre": "Où sont les €",
           "duree": "5:04",
           "duree_ms": 303707,
-          "mbid": "a7412a77-2076-439b-80be-506c9e5d7607"
+          "mbid": "a7412a77-2076-439b-80be-506c9e5d7607",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            },
+            {
+              "nom": "Worms-T",
+              "mbid": "51e26a0c-a6b2-4dc9-9071-94499329251b"
+            }
+          ]
         },
         {
           "n": 13,
@@ -908,7 +1016,17 @@
           "titre": "2.7 Zéro 10. 17",
           "duree": "4:26",
           "duree_ms": 265573,
-          "mbid": "98f1ee05-f707-46b8-aead-3b687823f646"
+          "mbid": "98f1ee05-f707-46b8-aead-3b687823f646",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Gucci Mane",
+              "mbid": "36494952-f434-45d8-a958-8b4acdbcf8a8"
+            }
+          ]
         },
         {
           "n": 12,
@@ -922,7 +1040,17 @@
           "titre": "4Matic",
           "duree": "3:49",
           "duree_ms": 228733,
-          "mbid": "5693c354-dd24-4a32-ad2f-bf75ff9dc399"
+          "mbid": "5693c354-dd24-4a32-ad2f-bf75ff9dc399",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Kalash Criminel",
+              "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67"
+            }
+          ]
         },
         {
           "n": 14,
@@ -1072,7 +1200,21 @@
           "titre": "Bling Bling",
           "duree": "3:55",
           "duree_ms": 235000,
-          "mbid": "7fc5c87f-1369-40cd-9847-f4c369927c10"
+          "mbid": "7fc5c87f-1369-40cd-9847-f4c369927c10",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Kalash Criminel",
+              "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67"
+            },
+            {
+              "nom": "Sofiane",
+              "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1136,7 +1278,21 @@
           "titre": "Briganté",
           "duree": "4:19",
           "duree_ms": 258680,
-          "mbid": "7ea4dff8-9934-4078-801d-eba772c0585b"
+          "mbid": "7ea4dff8-9934-4078-801d-eba772c0585b",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Mac Tyer",
+              "mbid": "861dd48e-3a61-4734-8a44-42c16a444969"
+            },
+            {
+              "nom": "Sofiane",
+              "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16"
+            }
+          ]
         },
         {
           "n": 4,
@@ -1192,7 +1348,17 @@
           "titre": "Cigarette",
           "duree": "3:23",
           "duree_ms": 203413,
-          "mbid": "83b963cb-2068-4263-afeb-72ab68a53f42"
+          "mbid": "83b963cb-2068-4263-afeb-72ab68a53f42",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1318,7 +1484,17 @@
           "titre": "Deux deux",
           "duree": "2:56",
           "duree_ms": 176493,
-          "mbid": "86f7ba8e-3e7a-4eed-8735-dcae43f42b0c"
+          "mbid": "86f7ba8e-3e7a-4eed-8735-dcae43f42b0c",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Bosh",
+              "mbid": "5ed3a20b-5502-4fa4-8b1b-192aad588942"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1332,7 +1508,17 @@
           "titre": "Piquée",
           "duree": "2:51",
           "duree_ms": 170986,
-          "mbid": "b2948941-03fd-4d40-b451-2c1a57098212"
+          "mbid": "b2948941-03fd-4d40-b451-2c1a57098212",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
         },
         {
           "n": 9,
@@ -1346,7 +1532,17 @@
           "titre": "Tout est prêt",
           "duree": "3:12",
           "duree_ms": 192000,
-          "mbid": "58b66430-ed56-4e27-9017-39b4f400aa4f"
+          "mbid": "58b66430-ed56-4e27-9017-39b4f400aa4f",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Sid les 3 éléments",
+              "mbid": "5e35af32-44a1-469d-9e1e-61c74c58b155"
+            }
+          ]
         },
         {
           "n": 11,
@@ -1360,7 +1556,17 @@
           "titre": "1er cœur",
           "duree": "3:25",
           "duree_ms": 205186,
-          "mbid": "63217e96-4fe8-4576-8ae6-c1ad039017ca"
+          "mbid": "63217e96-4fe8-4576-8ae6-c1ad039017ca",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "n": 13,
@@ -1388,7 +1594,17 @@
           "titre": "Lumière",
           "duree": "3:11",
           "duree_ms": 191000,
-          "mbid": "ffe8787d-8346-424b-bcbb-5f51561acde6"
+          "mbid": "ffe8787d-8346-424b-bcbb-5f51561acde6",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Imen Es",
+              "mbid": "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0"
+            }
+          ]
         },
         {
           "n": 17,
@@ -1435,7 +1651,17 @@
           "titre": "Pangara",
           "duree": "3:09",
           "duree_ms": 189000,
-          "mbid": "f08979fb-5f45-4032-944d-bcec4e7638dc"
+          "mbid": "f08979fb-5f45-4032-944d-bcec4e7638dc",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
         },
         {
           "n": 3,
@@ -1463,7 +1689,17 @@
           "titre": "Automatic",
           "duree": "2:48",
           "duree_ms": 168000,
-          "mbid": "774b211c-5783-48eb-819e-7c38de215827"
+          "mbid": "774b211c-5783-48eb-819e-7c38de215827",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1519,7 +1755,17 @@
           "titre": "Panama",
           "duree": "3:45",
           "duree_ms": 225000,
-          "mbid": "0cb832e0-74f8-4824-8180-db9eccf55a30"
+          "mbid": "0cb832e0-74f8-4824-8180-db9eccf55a30",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 15,
@@ -1533,7 +1779,17 @@
           "titre": "Fuck la vie d’avant",
           "duree": "2:24",
           "duree_ms": 144000,
-          "mbid": "99946c16-a7af-49ec-89d7-4ff19870d8a8"
+          "mbid": "99946c16-a7af-49ec-89d7-4ff19870d8a8",
+          "artistes": [
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Kerchak",
+              "mbid": "8eedc669-1461-4175-bfa5-99e0b49da603"
+            }
+          ]
         },
         {
           "n": 17,

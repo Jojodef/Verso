@@ -330,7 +330,21 @@
           "titre": "Je viens de Marseille",
           "duree": "1:17",
           "duree_ms": 76933,
-          "mbid": "edfa66db-cdb0-448a-b915-6b2cdc920c15"
+          "mbid": "edfa66db-cdb0-448a-b915-6b2cdc920c15",
+          "artistes": [
+            {
+              "nom": "IAM",
+              "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05"
+            },
+            {
+              "nom": "Faf Larage",
+              "mbid": "60161414-454d-4362-bc64-37e951ed193e"
+            },
+            {
+              "nom": "Def Bond",
+              "mbid": "d9102407-8086-46de-85ee-5c4092d3a0ed"
+            }
+          ]
         },
         {
           "n": 20,
@@ -776,7 +790,17 @@
           "titre": "Nous",
           "duree": "4:38",
           "duree_ms": 277866,
-          "mbid": "e39a1862-ea35-4e54-8adf-f84351d15113"
+          "mbid": "e39a1862-ea35-4e54-8adf-f84351d15113",
+          "artistes": [
+            {
+              "nom": "IAM",
+              "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05"
+            },
+            {
+              "nom": "Kayna Samet",
+              "mbid": "1f315c2f-bfdc-49b4-89dd-ac5668960e64"
+            }
+          ]
         },
         {
           "n": 3,
@@ -790,7 +814,17 @@
           "titre": "Noble Art",
           "duree": "4:57",
           "duree_ms": 296666,
-          "mbid": "2453811c-6d0d-4438-8c49-b36b6aa7027a"
+          "mbid": "2453811c-6d0d-4438-8c49-b36b6aa7027a",
+          "artistes": [
+            {
+              "nom": "IAM",
+              "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05"
+            },
+            {
+              "nom": "Method Man & Redman",
+              "mbid": "c03e2388-9e1b-4b78-8194-28c0d6ca19a0"
+            }
+          ]
         },
         {
           "n": 5,
@@ -839,7 +873,17 @@
           "titre": "Ici ou ailleurs",
           "duree": "4:33",
           "duree_ms": 273200,
-          "mbid": "1b944efe-dbfb-4051-b53b-7e182193a0cf"
+          "mbid": "1b944efe-dbfb-4051-b53b-7e182193a0cf",
+          "artistes": [
+            {
+              "nom": "IAM",
+              "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05"
+            },
+            {
+              "nom": "Syleena Johnson",
+              "mbid": "16eb7e6c-2eb8-400c-97d5-33891fa3303e"
+            }
+          ]
         },
         {
           "n": 12,
@@ -853,7 +897,17 @@
           "titre": "Bienvenue",
           "duree": "4:05",
           "duree_ms": 245133,
-          "mbid": "eca6cf99-ade7-4485-af0b-1999c22ac493"
+          "mbid": "eca6cf99-ade7-4485-af0b-1999c22ac493",
+          "artistes": [
+            {
+              "nom": "IAM",
+              "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05"
+            },
+            {
+              "nom": "Beyoncé",
+              "mbid": "859d0860-d480-4efd-970c-c05d5f1776b8"
+            }
+          ]
         },
         {
           "n": 14,
@@ -963,7 +1017,17 @@
           "titre": "To the World",
           "duree": "4:18",
           "duree_ms": 258000,
-          "mbid": "0d7ac676-7386-4e02-96d7-8feb4fbe9dc6"
+          "mbid": "0d7ac676-7386-4e02-96d7-8feb4fbe9dc6",
+          "artistes": [
+            {
+              "nom": "IAM",
+              "mbid": "7aa4a16e-9d5a-41d3-968e-fae1a2c84d05"
+            },
+            {
+              "nom": "Jehro",
+              "mbid": "e5622f32-faa3-4145-ae93-a7e413b1568d"
+            }
+          ]
         },
         {
           "n": 9,

@@ -87,7 +87,21 @@
           "titre": "Beleck",
           "duree": "3:07",
           "duree_ms": 187107,
-          "mbid": "462c6ee6-4c62-4e47-9d48-e4e0528429fe"
+          "mbid": "462c6ee6-4c62-4e47-9d48-e4e0528429fe",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Koro",
+              "mbid": "c64c10cf-6a14-4308-80f5-bbf1f48b6741"
+            },
+            {
+              "nom": "Fey Shabazz",
+              "mbid": "a5f47f98-d5b9-408f-9799-d7ca6a344097"
+            }
+          ]
         },
         {
           "n": 6,
@@ -129,7 +143,17 @@
           "titre": "Viens on s’arrange",
           "duree": "5:18",
           "duree_ms": 318027,
-          "mbid": "46a1a471-0a4d-475d-94f3-b27e3f56ff6b"
+          "mbid": "46a1a471-0a4d-475d-94f3-b27e3f56ff6b",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Rim’K",
+              "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5"
+            }
+          ]
         },
         {
           "n": 12,
@@ -178,7 +202,25 @@
           "titre": "Dans ton Kwaah (remix)",
           "duree": "5:39",
           "duree_ms": 338867,
-          "mbid": "b072b738-25d9-41f1-8eab-faae2b450c93"
+          "mbid": "b072b738-25d9-41f1-8eab-faae2b450c93",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Seth Gueko",
+              "mbid": "79303c16-e15f-44aa-98e6-8745741f5793"
+            },
+            {
+              "nom": "Dosseh",
+              "mbid": "1d69ce47-7ec6-4fac-a82e-40e66dfd34f6"
+            },
+            {
+              "nom": "Lino",
+              "mbid": "940a9649-efd1-4cf0-b682-19331f2dbb27"
+            }
+          ]
         }
       ]
     },
@@ -225,7 +267,17 @@
           "titre": "Ghetto Star Killer",
           "duree": "3:45",
           "duree_ms": 225000,
-          "mbid": "754b0b87-68bd-4270-8c37-11e91311ff78"
+          "mbid": "754b0b87-68bd-4270-8c37-11e91311ff78",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Juicy P",
+              "mbid": "329de6d3-1e18-4f61-a440-d2f84bc1545f"
+            }
+          ]
         },
         {
           "n": 4,
@@ -267,21 +319,51 @@
           "titre": "Laisse pas trainer ton fils",
           "duree": "5:15",
           "duree_ms": 315000,
-          "mbid": "08c2b62d-fd62-4e2f-babb-b7c7ba627fc7"
+          "mbid": "08c2b62d-fd62-4e2f-babb-b7c7ba627fc7",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Mac Tyer",
+              "mbid": "861dd48e-3a61-4734-8a44-42c16a444969"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Pas d’blahh",
           "duree": "4:51",
           "duree_ms": 291000,
-          "mbid": "ed6b0b61-8157-438b-9102-8567a3c27fd0"
+          "mbid": "ed6b0b61-8157-438b-9102-8567a3c27fd0",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Koro",
+              "mbid": "c64c10cf-6a14-4308-80f5-bbf1f48b6741"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Né pour vaincre",
           "duree": "4:54",
           "duree_ms": 294000,
-          "mbid": "7a03bd0d-7070-4de0-88fd-d1b918cfce29"
+          "mbid": "7a03bd0d-7070-4de0-88fd-d1b918cfce29",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Isleym",
+              "mbid": "23093e3a-134f-41ea-b88c-44f4ef05d97b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -316,14 +398,38 @@
           "titre": "Hood Story",
           "duree": "4:10",
           "duree_ms": 250000,
-          "mbid": "8d2b8536-ba12-4816-a8a3-5b4c3768689a"
+          "mbid": "8d2b8536-ba12-4816-a8a3-5b4c3768689a",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Senskara",
+              "mbid": "17a455ad-a2f3-44b3-b7e6-5b9519181214"
+            },
+            {
+              "nom": "Boush.B",
+              "mbid": "08669d81-e338-47e9-84f7-dac1a0c3b733"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "Tout ca pour un kwaah",
           "duree": "3:37",
           "duree_ms": 217000,
-          "mbid": "dbf8f0c8-e964-41a4-bc75-e05144d16345"
+          "mbid": "dbf8f0c8-e964-41a4-bc75-e05144d16345",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Mays",
+              "mbid": "cabb69ae-5d55-4165-bad7-732d6b3fa29a"
+            }
+          ]
         },
         {
           "n": 18,
@@ -384,7 +490,17 @@
           "titre": "La Mort ou TchiTchi",
           "duree": "4:15",
           "duree_ms": 255053,
-          "mbid": "e45b5015-1bcf-4ec3-ab7f-496169a3edd9"
+          "mbid": "e45b5015-1bcf-4ec3-ab7f-496169a3edd9",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            }
+          ]
         },
         {
           "n": 4,
@@ -419,14 +535,38 @@
           "titre": "Live in the Ghetto",
           "duree": "5:18",
           "duree_ms": 317747,
-          "mbid": "c0a3ff77-fbe3-4413-b954-db8a651e467e"
+          "mbid": "c0a3ff77-fbe3-4413-b954-db8a651e467e",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Barrington Levy",
+              "mbid": "8ddf3da1-dfa9-490a-93cc-7d4072319995"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Fourmis",
           "duree": "4:17",
           "duree_ms": 256947,
-          "mbid": "edc0505e-ec40-4ab9-ae6e-e4f11bbb1b02"
+          "mbid": "edc0505e-ec40-4ab9-ae6e-e4f11bbb1b02",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Koro",
+              "mbid": "c64c10cf-6a14-4308-80f5-bbf1f48b6741"
+            },
+            {
+              "nom": "Nino Brown",
+              "mbid": "f5a575e2-88a9-4595-b6a5-1bc751d5f911"
+            }
+          ]
         },
         {
           "n": 10,
@@ -468,7 +608,17 @@
           "titre": "Petit Boy",
           "duree": "4:04",
           "duree_ms": 243907,
-          "mbid": "53e512d2-78da-441c-b45f-f550a9d1f649"
+          "mbid": "53e512d2-78da-441c-b45f-f550a9d1f649",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nassi",
+              "mbid": "db31b286-87a0-4447-ad14-7f32a7368410"
+            }
+          ]
         },
         {
           "n": 16,
@@ -571,7 +721,17 @@
           "titre": "Wesh à mon zinc",
           "duree": "3:57",
           "duree_ms": 236533,
-          "mbid": "e80867a2-8590-4275-9aa5-552f23a979e2"
+          "mbid": "e80867a2-8590-4275-9aa5-552f23a979e2",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Koro",
+              "mbid": "c64c10cf-6a14-4308-80f5-bbf1f48b6741"
+            }
+          ]
         },
         {
           "n": 10,
@@ -599,7 +759,17 @@
           "titre": "Attends 2min",
           "duree": "3:11",
           "duree_ms": 190520,
-          "mbid": "a2b12359-ed95-4e18-9ab5-8d5625276720"
+          "mbid": "a2b12359-ed95-4e18-9ab5-8d5625276720",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Monsieur Nov",
+              "mbid": "39b9f98b-0cde-4aee-9f9f-72098ae2e6e3"
+            }
+          ]
         },
         {
           "n": 14,
@@ -681,7 +851,17 @@
           "titre": "Le compte y est",
           "duree": "4:37",
           "duree_ms": 276600,
-          "mbid": "c46387f4-e0ec-4374-85a7-e4ef77790759"
+          "mbid": "c46387f4-e0ec-4374-85a7-e4ef77790759",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 6,
@@ -805,7 +985,17 @@
           "titre": "Vamos",
           "duree": "2:57",
           "duree_ms": 177187,
-          "mbid": "76b1c14a-e781-41b0-8347-8268a20bca4f"
+          "mbid": "76b1c14a-e781-41b0-8347-8268a20bca4f",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Ayesha Chanel",
+              "mbid": "b629da42-c02d-4dc4-b3d5-07d4f35a0b39"
+            }
+          ]
         },
         {
           "n": 7,
@@ -826,7 +1016,17 @@
           "titre": "Mosseba",
           "duree": "4:25",
           "duree_ms": 264840,
-          "mbid": "a523100f-781e-40b9-a42c-d99576ce5b26"
+          "mbid": "a523100f-781e-40b9-a42c-d99576ce5b26",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Koro",
+              "mbid": "75033ac8-1cb7-4e22-836a-5401c10f30ca"
+            }
+          ]
         },
         {
           "n": 10,
@@ -854,14 +1054,34 @@
           "titre": "Printemps blanc",
           "duree": "4:13",
           "duree_ms": 252933,
-          "mbid": "fba0ebf1-2278-4946-99ad-ba64d34d60ca"
+          "mbid": "fba0ebf1-2278-4946-99ad-ba64d34d60ca",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "La Zarra",
+              "mbid": "893d79f2-b0f7-496c-9712-a58b6cf98572"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Assez",
           "duree": "2:56",
           "duree_ms": 176453,
-          "mbid": "9781dd82-4200-47c2-b9cf-fda6f6088aa1"
+          "mbid": "9781dd82-4200-47c2-b9cf-fda6f6088aa1",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 15,
@@ -971,7 +1191,17 @@
           "titre": "Bang",
           "duree": "2:46",
           "duree_ms": 166000,
-          "mbid": "b1ad885f-a165-4c2f-9999-7f491d8c1bf8"
+          "mbid": "b1ad885f-a165-4c2f-9999-7f491d8c1bf8",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 9,
@@ -999,7 +1229,17 @@
           "titre": "Pas de blessés",
           "duree": "4:02",
           "duree_ms": 242000,
-          "mbid": "e3267aa4-6672-48e2-b912-f1443aae21ca"
+          "mbid": "e3267aa4-6672-48e2-b912-f1443aae21ca",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Dabs",
+              "mbid": "a50498c6-d941-422d-ba2d-0050b3a6dcb2"
+            }
+          ]
         },
         {
           "n": 13,
@@ -1089,7 +1329,17 @@
           "titre": "#LDL",
           "duree": "4:01",
           "duree_ms": 241000,
-          "mbid": "e999d735-8616-4b1b-a092-4af3a8198b42"
+          "mbid": "e999d735-8616-4b1b-a092-4af3a8198b42",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Koro",
+              "mbid": "c64c10cf-6a14-4308-80f5-bbf1f48b6741"
+            }
+          ]
         },
         {
           "n": 9,
@@ -1103,7 +1353,21 @@
           "titre": "Le Fond d’la teille",
           "duree": "3:36",
           "duree_ms": 216000,
-          "mbid": "d6aa1ef0-360b-4dc6-b7e0-d7d8e519fbd9"
+          "mbid": "d6aa1ef0-360b-4dc6-b7e0-d7d8e519fbd9",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Zesau",
+              "mbid": "eb14028a-4578-4812-ab10-98bed122633b"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 11,
@@ -1232,7 +1496,17 @@
           "titre": "L’Oseille",
           "duree": "3:35",
           "duree_ms": 215000,
-          "mbid": "64e21c16-d49b-4973-bee7-ad3ec65c2f03"
+          "mbid": "64e21c16-d49b-4973-bee7-ad3ec65c2f03",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1253,7 +1527,17 @@
           "titre": "Arrêt de bus",
           "duree": "3:14",
           "duree_ms": 194000,
-          "mbid": "79935859-63df-4747-877f-7efae88f527c"
+          "mbid": "79935859-63df-4747-877f-7efae88f527c",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Koro",
+              "mbid": "c64c10cf-6a14-4308-80f5-bbf1f48b6741"
+            }
+          ]
         },
         {
           "n": 15,
@@ -1341,7 +1625,17 @@
           "titre": "Stupéfiant",
           "duree": "4:19",
           "duree_ms": 259493,
-          "mbid": "983e8d5f-758f-46ad-bb27-821c84217597"
+          "mbid": "983e8d5f-758f-46ad-bb27-821c84217597",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1383,7 +1677,17 @@
           "titre": "Solvable, Partie 1",
           "duree": "3:23",
           "duree_ms": 203107,
-          "mbid": "0e38df7b-bf0b-4c92-9536-d7f8c1e079a4"
+          "mbid": "0e38df7b-bf0b-4c92-9536-d7f8c1e079a4",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 13,
@@ -1404,14 +1708,34 @@
           "titre": "After",
           "duree": "3:19",
           "duree_ms": 199187,
-          "mbid": "5a8cc2fa-ffdc-4c93-ac2d-96fb5f60686e"
+          "mbid": "5a8cc2fa-ffdc-4c93-ac2d-96fb5f60686e",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "No Pain No Gain",
           "duree": "3:45",
           "duree_ms": 225027,
-          "mbid": "23b9d7dd-e9d2-45ec-98b0-fe9edba8206e"
+          "mbid": "23b9d7dd-e9d2-45ec-98b0-fe9edba8206e",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 17,
@@ -1545,7 +1869,17 @@
           "titre": "Paye",
           "duree": "3:21",
           "duree_ms": 201306,
-          "mbid": "3bd51e6b-8267-436f-bb90-1a251ef2dd85"
+          "mbid": "3bd51e6b-8267-436f-bb90-1a251ef2dd85",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1559,7 +1893,17 @@
           "titre": "Mailler",
           "duree": "2:57",
           "duree_ms": 177453,
-          "mbid": "6999457e-7771-48ab-abe4-175382402f70"
+          "mbid": "6999457e-7771-48ab-abe4-175382402f70",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 14,
@@ -1580,7 +1924,17 @@
           "titre": "En dessous",
           "duree": "3:45",
           "duree_ms": 224626,
-          "mbid": "65e7841f-f92d-4d26-b502-6fe2b67f7c5b"
+          "mbid": "65e7841f-f92d-4d26-b502-6fe2b67f7c5b",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Nino B",
+              "mbid": "78c610a0-7238-4f0f-a984-d35999cfa2b6"
+            }
+          ]
         },
         {
           "n": 17,
@@ -1662,7 +2016,17 @@
           "titre": "Qui sait?",
           "duree": "3:12",
           "duree_ms": 192440,
-          "mbid": "79e8775a-2aaa-477a-bcfd-65b881d246e8"
+          "mbid": "79e8775a-2aaa-477a-bcfd-65b881d246e8",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "ElGrandeToto",
+              "mbid": "49487c06-ec80-470d-9f97-e80649a05b90"
+            }
+          ]
         },
         {
           "n": 5,
@@ -1676,7 +2040,17 @@
           "titre": "Parti de rien",
           "duree": "4:17",
           "duree_ms": 256627,
-          "mbid": "d076c01b-1a83-418a-97b4-4c9ddd845896"
+          "mbid": "d076c01b-1a83-418a-97b4-4c9ddd845896",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Tayc",
+              "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1690,7 +2064,17 @@
           "titre": "Mauvaise conduite",
           "duree": "3:23",
           "duree_ms": 203400,
-          "mbid": "3a92b364-de5f-4b1f-9b47-6721b481c6fe"
+          "mbid": "3a92b364-de5f-4b1f-9b47-6721b481c6fe",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "TIG",
+              "mbid": "4505d1db-308f-4705-86b5-8860d242920d"
+            }
+          ]
         },
         {
           "n": 9,
@@ -1711,7 +2095,17 @@
           "titre": "A qui la faute",
           "duree": "3:24",
           "duree_ms": 203507,
-          "mbid": "d55ab2e0-5eb8-4a8d-9ceb-bec2be5967e0"
+          "mbid": "d55ab2e0-5eb8-4a8d-9ceb-bec2be5967e0",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1725,14 +2119,34 @@
           "titre": "Quand je serai grand",
           "duree": "3:06",
           "duree_ms": 185587,
-          "mbid": "44e5abdc-b394-476a-9c83-d26d5b9eab3c"
+          "mbid": "44e5abdc-b394-476a-9c83-d26d5b9eab3c",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Sofiane Pamart",
+              "mbid": "04896676-1b8f-4457-9fa6-458c346bc1ae"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "50 euros",
           "duree": "3:59",
           "duree_ms": 238960,
-          "mbid": "86f1ed38-b82e-49a8-bba5-3cf63d8dc7fe"
+          "mbid": "86f1ed38-b82e-49a8-bba5-3cf63d8dc7fe",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
         },
         {
           "n": 15,
@@ -1800,7 +2214,17 @@
           "titre": "Pourquoi tu m’aimes ?",
           "duree": "4:20",
           "duree_ms": 259883,
-          "mbid": "23d4cfa4-5ced-4511-a7d7-a9bf46bdae66"
+          "mbid": "23d4cfa4-5ced-4511-a7d7-a9bf46bdae66",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Potter Payper",
+              "mbid": "c3684c43-f507-46e4-a4a4-c2570314f104"
+            }
+          ]
         },
         {
           "n": 4,
@@ -1814,7 +2238,17 @@
           "titre": "Plus pareil",
           "duree": "2:58",
           "duree_ms": 178200,
-          "mbid": "5aa1fdfe-b1c2-400b-a65d-3f0a463e1b10"
+          "mbid": "5aa1fdfe-b1c2-400b-a65d-3f0a463e1b10",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
         },
         {
           "n": 6,
@@ -1828,7 +2262,17 @@
           "titre": "Indéfendable",
           "duree": "3:18",
           "duree_ms": 197962,
-          "mbid": "69c287df-b035-43c2-bd82-b5829dadf4dc"
+          "mbid": "69c287df-b035-43c2-bd82-b5829dadf4dc",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Lwind",
+              "mbid": "faf7245e-8a9f-453e-b98c-47d8d4351b71"
+            }
+          ]
         },
         {
           "n": 8,
@@ -1856,14 +2300,34 @@
           "titre": "Cinderella",
           "duree": "3:22",
           "duree_ms": 202384,
-          "mbid": "a85d41c1-4232-4000-8e2c-f8b0b017a622"
+          "mbid": "a85d41c1-4232-4000-8e2c-f8b0b017a622",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Naza",
+              "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Khalini",
           "duree": "2:10",
           "duree_ms": 130021,
-          "mbid": "f62376fc-278e-44ce-b9f3-20dce9f5b347"
+          "mbid": "f62376fc-278e-44ce-b9f3-20dce9f5b347",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Flenn",
+              "mbid": "68840eea-6c5f-4bd7-8e07-af74c245575e"
+            }
+          ]
         },
         {
           "n": 13,
@@ -1884,14 +2348,34 @@
           "titre": "À chaque feu",
           "duree": "3:30",
           "duree_ms": 209984,
-          "mbid": "c89f19ed-d33e-4ff8-828e-9aa39e080b8b"
+          "mbid": "c89f19ed-d33e-4ff8-828e-9aa39e080b8b",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "TIG",
+              "mbid": "4505d1db-308f-4705-86b5-8860d242920d"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Dounia",
           "duree": "3:16",
           "duree_ms": 196145,
-          "mbid": "543a2166-1db5-486d-9cb7-099ea8bb5991"
+          "mbid": "543a2166-1db5-486d-9cb7-099ea8bb5991",
+          "artistes": [
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Massine",
+              "mbid": "dd241d6f-2bd6-47d1-aa3a-653e9458bcbc"
+            }
+          ]
         },
         {
           "n": 17,

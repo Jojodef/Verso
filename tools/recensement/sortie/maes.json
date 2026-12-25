@@ -83,7 +83,17 @@
           "titre": "42 by Night",
           "duree": "3:39",
           "duree_ms": 219000,
-          "mbid": "a4c60c0e-d6f2-4c81-a8d4-75a2be68a983"
+          "mbid": "a4c60c0e-d6f2-4c81-a8d4-75a2be68a983",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Dabs",
+              "mbid": "a50498c6-d941-422d-ba2d-0050b3a6dcb2"
+            }
+          ]
         },
         {
           "n": 7,
@@ -186,7 +196,17 @@
           "titre": "Madrina",
           "duree": "3:40",
           "duree_ms": 220213,
-          "mbid": "c5a0c9fa-a286-4b43-8c6d-b345eaf783fa"
+          "mbid": "c5a0c9fa-a286-4b43-8c6d-b345eaf783fa",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 7,
@@ -228,7 +248,17 @@
           "titre": "Weed",
           "duree": "3:08",
           "duree_ms": 187906,
-          "mbid": "148988a9-5a1a-4877-9f4c-b4d6580c11cb"
+          "mbid": "148988a9-5a1a-4877-9f4c-b4d6580c11cb",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
         },
         {
           "n": 13,
@@ -341,7 +371,17 @@
           "titre": "Blanche",
           "duree": "3:13",
           "duree_ms": 193453,
-          "mbid": "03312c45-5340-46d2-83d4-1fe9f622d5d2"
+          "mbid": "03312c45-5340-46d2-83d4-1fe9f622d5d2",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 6,
@@ -362,7 +402,17 @@
           "titre": "Distant",
           "duree": "2:42",
           "duree_ms": 162013,
-          "mbid": "91889b3f-a7ad-428d-82dd-f4c503c94c08"
+          "mbid": "91889b3f-a7ad-428d-82dd-f4c503c94c08",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 9,
@@ -383,7 +433,17 @@
           "titre": "Dybala",
           "duree": "3:31",
           "duree_ms": 211226,
-          "mbid": "1cedcab2-9b58-436e-b4a5-71c25b141751"
+          "mbid": "1cedcab2-9b58-436e-b4a5-71c25b141751",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 12,
@@ -470,7 +530,17 @@
           "titre": "Hypocrite",
           "duree": "3:21",
           "duree_ms": 200907,
-          "mbid": "c6ce754d-2a2c-42e9-baa2-0b800b3e8a5e"
+          "mbid": "c6ce754d-2a2c-42e9-baa2-0b800b3e8a5e",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "YNS",
+              "mbid": "cbfa9bad-00a8-49a9-95e4-794d0961b85a"
+            }
+          ]
         },
         {
           "n": 5,
@@ -484,7 +554,17 @@
           "titre": "Le maire",
           "duree": "2:19",
           "duree_ms": 138813,
-          "mbid": "e5e569e3-4b18-40e6-9809-f1fc58588b1d"
+          "mbid": "e5e569e3-4b18-40e6-9809-f1fc58588b1d",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "OBOY",
+              "mbid": "66ffca84-c76f-416b-9371-89ccb7bb9da6"
+            }
+          ]
         },
         {
           "n": 7,
@@ -498,7 +578,17 @@
           "titre": "Platine o Plomo",
           "duree": "2:37",
           "duree_ms": 157040,
-          "mbid": "04aab5e6-cfac-4314-97db-28ccff7db3da"
+          "mbid": "04aab5e6-cfac-4314-97db-28ccff7db3da",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 9,
@@ -519,7 +609,21 @@
           "titre": "Mardi gras",
           "duree": "2:28",
           "duree_ms": 148293,
-          "mbid": "a60bf433-6ac4-4c89-97c7-ec2f2df42d91"
+          "mbid": "a60bf433-6ac4-4c89-97c7-ec2f2df42d91",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
         },
         {
           "n": 12,
@@ -627,14 +731,34 @@
           "titre": "La Pègre",
           "duree": "2:29",
           "duree_ms": 148986,
-          "mbid": "50f29e63-5311-45ca-8b25-4437523567b9"
+          "mbid": "50f29e63-5311-45ca-8b25-4437523567b9",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Velar",
           "duree": "2:42",
           "duree_ms": 161920,
-          "mbid": "ba2a98fe-f2ea-43a6-9dd7-def1be8dc194"
+          "mbid": "ba2a98fe-f2ea-43a6-9dd7-def1be8dc194",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
         },
         {
           "n": 10,
@@ -648,7 +772,17 @@
           "titre": "B22",
           "duree": "3:17",
           "duree_ms": 196653,
-          "mbid": "117b1ecf-9290-44f9-b0c0-7fe93109bf6b"
+          "mbid": "117b1ecf-9290-44f9-b0c0-7fe93109bf6b",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -662,7 +796,17 @@
           "titre": "Criminel",
           "duree": "2:44",
           "duree_ms": 163920,
-          "mbid": "7ee6f4a4-f87b-4293-88c8-b5a78c42f4b1"
+          "mbid": "7ee6f4a4-f87b-4293-88c8-b5a78c42f4b1",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "fab6c2bc-87f7-4088-9301-6bd6164e9c3c"
+            }
+          ]
         },
         {
           "n": 14,
@@ -676,7 +820,17 @@
           "titre": "Malembé",
           "duree": "3:14",
           "duree_ms": 194253,
-          "mbid": "4ea6569f-df42-49e8-82e7-29c3d2c1173b"
+          "mbid": "4ea6569f-df42-49e8-82e7-29c3d2c1173b",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "n": 16,
@@ -690,7 +844,17 @@
           "titre": "Boîte à gants",
           "duree": "2:48",
           "duree_ms": 167960,
-          "mbid": "c68a98e5-76b6-4472-b36b-3aff58169496"
+          "mbid": "c68a98e5-76b6-4472-b36b-3aff58169496",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Kayna Samet",
+              "mbid": "1f315c2f-bfdc-49b4-89dd-ac5668960e64"
+            }
+          ]
         },
         {
           "n": 18,
@@ -776,7 +940,17 @@
           "titre": "SURVIE",
           "duree": "2:55",
           "duree_ms": 174533,
-          "mbid": "187094f7-0284-456d-8bc3-12daed772c3a"
+          "mbid": "187094f7-0284-456d-8bc3-12daed772c3a",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 4,
@@ -797,7 +971,17 @@
           "titre": "4MOTION",
           "duree": "3:20",
           "duree_ms": 199533,
-          "mbid": "c66f684c-9fc3-4f72-9967-abc72c00250e"
+          "mbid": "c66f684c-9fc3-4f72-9967-abc72c00250e",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
         },
         {
           "n": 7,
@@ -825,7 +1009,17 @@
           "titre": "CORDILLÈRE",
           "duree": "3:19",
           "duree_ms": 198947,
-          "mbid": "82506479-4b4a-4492-9461-cdebe8cd28df"
+          "mbid": "82506479-4b4a-4492-9461-cdebe8cd28df",
+          "artistes": [
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "WeRenoi",
+              "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0"
+            }
+          ]
         },
         {
           "n": 11,

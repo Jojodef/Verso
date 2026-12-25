@@ -153,7 +153,17 @@
           "titre": "Entre bien et mal",
           "duree": "4:41",
           "duree_ms": 281000,
-          "mbid": "f06492a2-0e1a-46b6-bbfc-0cf2334fc47c"
+          "mbid": "f06492a2-0e1a-46b6-bbfc-0cf2334fc47c",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Gringe",
+              "mbid": "008b4779-f6e1-4e17-9c1a-0806b4d0986b"
+            }
+          ]
         },
         {
           "n": 13,
@@ -167,7 +177,17 @@
           "titre": "La Peur de l’échec",
           "duree": "5:14",
           "duree_ms": 314000,
-          "mbid": "919bbc5f-3ec1-466e-964f-071f1c569492"
+          "mbid": "919bbc5f-3ec1-466e-964f-071f1c569492",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Ron “Bumblefoot” Thal",
+              "mbid": "cf6fd745-1035-4bad-b0ef-33ed822b00b7"
+            }
+          ]
         }
       ]
     },
@@ -306,7 +326,17 @@
           "titre": "Ils sont cools",
           "duree": "3:37",
           "duree_ms": 217053,
-          "mbid": "e692336d-a76c-48fc-a92f-d641aa121710"
+          "mbid": "e692336d-a76c-48fc-a92f-d641aa121710",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Gringe",
+              "mbid": "008b4779-f6e1-4e17-9c1a-0806b4d0986b"
+            }
+          ]
         },
         {
           "n": 15,
@@ -424,14 +454,38 @@
           "titre": "Christophe",
           "duree": "2:46",
           "duree_ms": 166493,
-          "mbid": "dfa27076-2085-4204-8f4a-58906fd394b1"
+          "mbid": "dfa27076-2085-4204-8f4a-58906fd394b1",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Zone",
           "duree": "4:46",
           "duree_ms": 286386,
-          "mbid": "f3b1487b-93c3-43f2-83b5-b84c567f3be5"
+          "mbid": "f3b1487b-93c3-43f2-83b5-b84c567f3be5",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Dizzee Rascal",
+              "mbid": "1a99cc88-aea3-4fe3-96b9-20791667f65f"
+            }
+          ]
         },
         {
           "n": 11,
@@ -445,7 +499,17 @@
           "titre": "La Pluie",
           "duree": "2:55",
           "duree_ms": 175346,
-          "mbid": "17353d4c-3014-43e6-a029-08709b1125b6"
+          "mbid": "17353d4c-3014-43e6-a029-08709b1125b6",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Stromae",
+              "mbid": "ab2528d9-719f-4261-8098-21849222a0f2"
+            }
+          ]
         },
         {
           "n": 13,
@@ -459,7 +523,17 @@
           "titre": "Notes pour trop tard",
           "duree": "7:37",
           "duree_ms": 456693,
-          "mbid": "4c1e5990-56c4-4c73-8382-3c45c1b7d857"
+          "mbid": "4c1e5990-56c4-4c73-8382-3c45c1b7d857",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Ibeyi",
+              "mbid": "a4e3e7ca-87d7-4d5d-8a36-72e5f043e378"
+            }
+          ]
         }
       ]
     },
@@ -582,21 +656,51 @@
           "titre": "Casseurs Flowters Infinity",
           "duree": "3:09",
           "duree_ms": 189000,
-          "mbid": "827370ce-91ce-4095-a5be-d5665121ef10"
+          "mbid": "827370ce-91ce-4095-a5be-d5665121ef10",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Gringe",
+              "mbid": "008b4779-f6e1-4e17-9c1a-0806b4d0986b"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Dernier verre",
           "duree": "3:24",
           "duree_ms": 204000,
-          "mbid": "4b195559-820d-4cef-bc9d-f4e07cf10f0e"
+          "mbid": "4b195559-820d-4cef-bc9d-f4e07cf10f0e",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "The Neptunes",
+              "mbid": "253bfe58-d68a-4f96-9b7a-70d977cbf66d"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Ensemble",
           "duree": "4:43",
           "duree_ms": 283000,
-          "mbid": "6b4767bf-c684-4b21-8171-038493addec7"
+          "mbid": "6b4767bf-c684-4b21-8171-038493addec7",
+          "artistes": [
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            },
+            {
+              "nom": "Skread",
+              "mbid": "64a650d2-9b30-4d9b-bc09-e6a2612f60c7"
+            }
+          ]
         },
         {
           "n": 14,

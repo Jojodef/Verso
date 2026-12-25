@@ -60,14 +60,34 @@
           "titre": "Quelque chose de spécial",
           "duree": "3:44",
           "duree_ms": 224346,
-          "mbid": "115db78b-8e57-43fb-9ace-58dc1e98b28e"
+          "mbid": "115db78b-8e57-43fb-9ace-58dc1e98b28e",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Eilijah",
+              "mbid": "25a7bc0c-9ed4-46b5-b89d-3e8a8f9d53a1"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Basta",
           "duree": "4:05",
           "duree_ms": 244586,
-          "mbid": "e7b8bf7d-05a2-4024-b950-93e4851c83ed"
+          "mbid": "e7b8bf7d-05a2-4024-b950-93e4851c83ed",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Zaho",
+              "mbid": "463814cb-001d-4950-98d2-8822ff765906"
+            }
+          ]
         },
         {
           "n": 5,
@@ -88,7 +108,17 @@
           "titre": "J’roule",
           "duree": "4:59",
           "duree_ms": 298533,
-          "mbid": "beca03b5-ce9c-4bfe-9f05-a2e60d64201e"
+          "mbid": "beca03b5-ce9c-4bfe-9f05-a2e60d64201e",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Shaheen",
+              "mbid": "5c4d8671-73c2-46e7-a6d4-28f60cd26b22"
+            }
+          ]
         },
         {
           "n": 8,
@@ -116,21 +146,63 @@
           "titre": "Marche ou crève",
           "duree": "4:35",
           "duree_ms": 275026,
-          "mbid": "cc379951-086e-4bcd-bd7c-34b8b31ba0ea"
+          "mbid": "cc379951-086e-4bcd-bd7c-34b8b31ba0ea",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Cheb Tarik",
+              "mbid": "a32e3afd-c974-4b7f-9905-71cc741c3cf0"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Symphonie",
           "duree": "6:05",
           "duree_ms": 364706,
-          "mbid": "313e0d68-4d71-42a3-9f2b-8356d0bc34f0"
+          "mbid": "313e0d68-4d71-42a3-9f2b-8356d0bc34f0",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "L’Skadrille",
+              "mbid": "f019ee28-586a-49c2-a5c6-deb98ff85283"
+            },
+            {
+              "nom": "Canardo",
+              "mbid": "a8249944-f1e6-4623-9984-ad214f9839a2"
+            },
+            {
+              "nom": "Chabodo",
+              "mbid": "42cbaea0-6385-4cdc-a4f3-198994613437"
+            },
+            {
+              "nom": "Jazz Malone",
+              "mbid": "a0c68f74-b07b-4f5b-86b9-1067822662db"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "L’unité",
           "duree": "3:49",
           "duree_ms": 229226,
-          "mbid": "b1a1426f-685c-42c7-83c9-dcddff6913ff"
+          "mbid": "b1a1426f-685c-42c7-83c9-dcddff6913ff",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Jmi Sissoko",
+              "mbid": "d0d98f35-0de0-4b47-8281-c810af4f12e8"
+            }
+          ]
         },
         {
           "n": 14,
@@ -203,7 +275,17 @@
           "titre": "Reste en chien",
           "duree": "3:42",
           "duree_ms": 222000,
-          "mbid": "1db42f28-733c-407b-9384-10d909f15fbd"
+          "mbid": "1db42f28-733c-407b-9384-10d909f15fbd",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 4,
@@ -217,7 +299,17 @@
           "titre": "Tombé pour elle",
           "duree": "4:38",
           "duree_ms": 278000,
-          "mbid": "bab0c301-433f-4959-855c-06093c4d7493"
+          "mbid": "bab0c301-433f-4959-855c-06093c4d7493",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Amel Bent",
+              "mbid": "b40f0299-fa59-41fb-80bb-cbc091c5452f"
+            }
+          ]
         },
         {
           "n": 6,
@@ -259,7 +351,21 @@
           "titre": "Banlieue Sale",
           "duree": "4:18",
           "duree_ms": 258000,
-          "mbid": "69632996-d7b0-4feb-a2fc-dbfec838c39c"
+          "mbid": "69632996-d7b0-4feb-a2fc-dbfec838c39c",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Gued’1",
+              "mbid": "a38111e9-bbfd-480e-b30e-19080b17e708"
+            },
+            {
+              "nom": "Kennedy",
+              "mbid": "3ac1a8eb-b411-4b50-9dba-f7fa9b57b0b6"
+            }
+          ]
         },
         {
           "n": 12,
@@ -401,7 +507,17 @@
           "titre": "Repartir à zéro",
           "duree": "4:23",
           "duree_ms": 263000,
-          "mbid": "aa2de160-558c-49e1-abb0-351178a174f0"
+          "mbid": "aa2de160-558c-49e1-abb0-351178a174f0",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "n": 10,
@@ -422,7 +538,17 @@
           "titre": "Hamdoula moi ça va",
           "duree": "4:34",
           "duree_ms": 274000,
-          "mbid": "0df7bcb3-1145-427c-be97-1d98d8e38af1"
+          "mbid": "0df7bcb3-1145-427c-be97-1d98d8e38af1",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Canardo",
+              "mbid": "a8249944-f1e6-4623-9984-ad214f9839a2"
+            }
+          ]
         },
         {
           "n": 13,
@@ -471,7 +597,21 @@
           "titre": "Ça fait mal (remix)",
           "duree": "4:36",
           "duree_ms": 276000,
-          "mbid": "c8d68c50-0f1b-4784-a425-96dec18e390a"
+          "mbid": "c8d68c50-0f1b-4784-a425-96dec18e390a",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Sefyu",
+              "mbid": "fa2455c9-2b67-4143-a660-b6be70f6046f"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         }
       ]
     },
@@ -568,7 +708,17 @@
           "titre": "Caillera for Life",
           "duree": "4:17",
           "duree_ms": 257000,
-          "mbid": "8c69e52e-41fa-4892-931d-c85a2febf59b"
+          "mbid": "8c69e52e-41fa-4892-931d-c85a2febf59b",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "The Game",
+              "mbid": "07cc14fb-4784-4a25-804b-2686ed5ef52c"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -592,7 +742,17 @@
           "titre": "Passe leur le salam",
           "duree": "5:00",
           "duree_ms": 300000,
-          "mbid": "28f75e12-23c7-4472-a643-3a59c896b8e1"
+          "mbid": "28f75e12-23c7-4472-a643-3a59c896b8e1",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Rohff",
+              "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -608,7 +768,17 @@
           "titre": "Fouiny Juice",
           "duree": "4:15",
           "duree_ms": 255000,
-          "mbid": "d788aab8-c7bd-49ae-9e62-21cd8bd5c981"
+          "mbid": "d788aab8-c7bd-49ae-9e62-21cd8bd5c981",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "DJ Battle",
+              "mbid": "7480b2a0-3b9a-404d-8bd6-24cc9f1cf209"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -616,7 +786,41 @@
           "titre": "Bafana Bafana remix",
           "duree": "6:08",
           "duree_ms": 368000,
-          "mbid": "74d001c0-3f82-4151-b82a-999f273c0b68"
+          "mbid": "74d001c0-3f82-4151-b82a-999f273c0b68",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            },
+            {
+              "nom": "Admiral T",
+              "mbid": "a19287e1-b752-4470-9969-278d31fe4ea3"
+            },
+            {
+              "nom": "Seth Gueko",
+              "mbid": "79303c16-e15f-44aa-98e6-8745741f5793"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            },
+            {
+              "nom": "Canardo",
+              "mbid": "a8249944-f1e6-4623-9984-ad214f9839a2"
+            },
+            {
+              "nom": "Cut Killer",
+              "mbid": "e6207340-e26f-49dc-869f-3750804e8096"
+            },
+            {
+              "nom": "DJ Battle",
+              "mbid": "7480b2a0-3b9a-404d-8bd6-24cc9f1cf209"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -656,7 +860,17 @@
           "titre": "Elle venait du ciel",
           "duree": "5:26",
           "duree_ms": 326000,
-          "mbid": "199cdf39-7798-4e50-b114-3d29c7bb76fc"
+          "mbid": "199cdf39-7798-4e50-b114-3d29c7bb76fc",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Zaho",
+              "mbid": "463814cb-001d-4950-98d2-8822ff765906"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -680,7 +894,17 @@
           "titre": "Du bout des doigts",
           "duree": "3:55",
           "duree_ms": 235000,
-          "mbid": "e50136de-7630-473b-b2d8-5ec68620c435"
+          "mbid": "e50136de-7630-473b-b2d8-5ec68620c435",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Leïla Lanova",
+              "mbid": "90a57830-3c3e-4f6c-9498-68959abd6c5d"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -688,7 +912,17 @@
           "titre": "Petite Sœur",
           "duree": "3:54",
           "duree_ms": 234000,
-          "mbid": "f6cdaf0f-ac31-4f76-9c4e-08541fff4081"
+          "mbid": "f6cdaf0f-ac31-4f76-9c4e-08541fff4081",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Evaanz",
+              "mbid": "3273f908-7a14-468e-aabb-c4980aadc224"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -757,7 +991,17 @@
           "titre": "Vntm.com",
           "duree": "3:02",
           "duree_ms": 182000,
-          "mbid": "169339fe-d296-441d-a15d-8244c0161122"
+          "mbid": "169339fe-d296-441d-a15d-8244c0161122",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "DJ Khaled",
+              "mbid": "081a2d60-9791-4e05-a075-f1890355eeee"
+            }
+          ]
         },
         {
           "n": 3,
@@ -778,70 +1022,186 @@
           "titre": "Encore une nuit",
           "duree": "3:21",
           "duree_ms": 201000,
-          "mbid": "0a345a2d-cf9c-47be-9dd6-9677585a86dd"
+          "mbid": "0a345a2d-cf9c-47be-9dd6-9677585a86dd",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Corneille",
+              "mbid": "eb1ebbe0-8f26-4a05-b535-8eb12ea711f7"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "J’arrive en balle",
           "duree": "3:19",
           "duree_ms": 199000,
-          "mbid": "d8e579f4-6a67-4049-a6ef-c031c210244c"
+          "mbid": "d8e579f4-6a67-4049-a6ef-c031c210244c",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Fababy",
+              "mbid": "0e545c33-9757-42c7-be1b-3bf5d6cc483c"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Rollin’ like a boss",
           "duree": "4:02",
           "duree_ms": 242000,
-          "mbid": "80a217b3-b25b-467d-8b19-25f4803000dc"
+          "mbid": "80a217b3-b25b-467d-8b19-25f4803000dc",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "T‐Pain",
+              "mbid": "ce55e49a-32f4-4757-9849-bf04d06d5fcc"
+            },
+            {
+              "nom": "MacKenson",
+              "mbid": "a4f3caff-600d-492a-a663-61088244b34b"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Jalousie",
           "duree": "4:59",
           "duree_ms": 299000,
-          "mbid": "8834afde-bc7b-4234-a3fd-f8d6d7b842bc"
+          "mbid": "8834afde-bc7b-4234-a3fd-f8d6d7b842bc",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Leck",
+              "mbid": "d67b0e5b-5e81-43ed-9322-3c9d3e232ace"
+            },
+            {
+              "nom": "SIX",
+              "mbid": "b0d24a6f-a9e6-4f1c-82cb-2229388ab3a6"
+            },
+            {
+              "nom": "Fababy",
+              "mbid": "0e545c33-9757-42c7-be1b-3bf5d6cc483c"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "On se refait",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "62ca5e62-e370-494a-a747-1cc1c5994163"
+          "mbid": "62ca5e62-e370-494a-a747-1cc1c5994163",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "C’est bien de...",
           "duree": "3:45",
           "duree_ms": 225000,
-          "mbid": "7e532cdd-88bb-4809-851c-32ae09477cb0"
+          "mbid": "7e532cdd-88bb-4809-851c-32ae09477cb0",
+          "artistes": [
+            {
+              "nom": "Fababy",
+              "mbid": "0e545c33-9757-42c7-be1b-3bf5d6cc483c"
+            },
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Meilleur ennemi",
           "duree": "2:49",
           "duree_ms": 169000,
-          "mbid": "e6a4b18f-e7f8-4613-b53a-310623067a48"
+          "mbid": "e6a4b18f-e7f8-4613-b53a-310623067a48",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "T’es mort dans le film",
           "duree": "2:04",
           "duree_ms": 124000,
-          "mbid": "c84061f5-972d-435c-a4db-92e13f555f5a"
+          "mbid": "c84061f5-972d-435c-a4db-92e13f555f5a",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Ace Hood",
+              "mbid": "986ee464-cf8a-4e59-a71f-74756102067f"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Vécu",
           "duree": "5:21",
           "duree_ms": 321000,
-          "mbid": "a373a0dd-c511-432b-a23a-cb70601f1fd7"
+          "mbid": "a373a0dd-c511-432b-a23a-cb70601f1fd7",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Kamelancien",
+              "mbid": "8abf28e6-4cfc-44a5-a205-857e1a236d03"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Tu vas prendre cher",
           "duree": "3:33",
           "duree_ms": 213000,
-          "mbid": "996429f7-039b-443c-b423-0c996b28a424"
+          "mbid": "996429f7-039b-443c-b423-0c996b28a424",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            }
+          ]
         },
         {
           "n": 15,
@@ -855,21 +1215,75 @@
           "titre": "Pendez-les 2012",
           "duree": "3:50",
           "duree_ms": 230000,
-          "mbid": "9cff2c63-e648-449e-bc19-d64b47909e78"
+          "mbid": "9cff2c63-e648-449e-bc19-d64b47909e78",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "R.E.D.K",
+              "mbid": "5b4d365a-3531-4e44-8c69-e995f986f752"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            },
+            {
+              "nom": "Still Fresh",
+              "mbid": "5e78692c-8e75-45ec-9624-701f835b4950"
+            },
+            {
+              "nom": "Sadek",
+              "mbid": "52940c47-5d0a-4995-bbf8-361a365a48a0"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "Drogba",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "ca1f17da-e012-4812-b9e8-8de265b5be32"
+          "mbid": "ca1f17da-e012-4812-b9e8-8de265b5be32",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Sultan",
+              "mbid": "a41d36a2-8eff-48e1-b2c8-47ead89d1073"
+            },
+            {
+              "nom": "M.A.S.",
+              "mbid": "d76e718f-2d66-4c01-8d81-91a2fa4c3530"
+            }
+          ]
         },
         {
           "n": 18,
           "titre": "Capitale du crime 3",
           "duree": "4:41",
           "duree_ms": 281000,
-          "mbid": "9c1a4bda-a7d1-4197-bfa2-e7b821ba1892"
+          "mbid": "9c1a4bda-a7d1-4197-bfa2-e7b821ba1892",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "3010",
+              "mbid": "7971e621-2181-4319-a55d-a979a71ce3ec"
+            },
+            {
+              "nom": "Sneazzy",
+              "mbid": "721fb557-32d7-4dbb-ac24-6cfac6f2266d"
+            }
+          ]
         },
         {
           "n": 19,
@@ -883,21 +1297,51 @@
           "titre": "On me disait",
           "duree": "3:34",
           "duree_ms": 214000,
-          "mbid": "d5c38d5e-0c90-4cc4-a96d-d27b22ea3203"
+          "mbid": "d5c38d5e-0c90-4cc4-a96d-d27b22ea3203",
+          "artistes": [
+            {
+              "nom": "Joker Squad",
+              "mbid": "d464a1c8-677e-4416-8df1-d579ad502b90"
+            },
+            {
+              "nom": "Sultan",
+              "mbid": "a41d36a2-8eff-48e1-b2c8-47ead89d1073"
+            }
+          ]
         },
         {
           "n": 21,
           "titre": "Rappelle-toi",
           "duree": "3:04",
           "duree_ms": 184000,
-          "mbid": "b08d65ea-6be4-4dc6-ac63-f8158170b1c1"
+          "mbid": "b08d65ea-6be4-4dc6-ac63-f8158170b1c1",
+          "artistes": [
+            {
+              "nom": "M.A.S.",
+              "mbid": "d76e718f-2d66-4c01-8d81-91a2fa4c3530"
+            },
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            }
+          ]
         },
         {
           "n": 22,
           "titre": "Le Silence",
           "duree": "4:06",
           "duree_ms": 246000,
-          "mbid": "5feb398f-6602-47b7-8a19-007a86d04b23"
+          "mbid": "5feb398f-6602-47b7-8a19-007a86d04b23",
+          "artistes": [
+            {
+              "nom": "Evaanz",
+              "mbid": "3273f908-7a14-468e-aabb-c4980aadc224"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         }
       ]
     },
@@ -949,7 +1393,17 @@
           "titre": "Ma meilleure",
           "duree": "5:05",
           "duree_ms": 305053,
-          "mbid": "701517c7-759a-4946-8a25-8d78b134a014"
+          "mbid": "701517c7-759a-4946-8a25-8d78b134a014",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Zaho",
+              "mbid": "463814cb-001d-4950-98d2-8822ff765906"
+            }
+          ]
         },
         {
           "n": 4,
@@ -970,7 +1424,29 @@
           "titre": "Panam Boss",
           "duree": "6:51",
           "duree_ms": 411000,
-          "mbid": "5edb6123-c0d9-4bea-9b58-01981e026967"
+          "mbid": "5edb6123-c0d9-4bea-9b58-01981e026967",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Canardo",
+              "mbid": "a8249944-f1e6-4623-9984-ad214f9839a2"
+            },
+            {
+              "nom": "Youssoupha",
+              "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f"
+            },
+            {
+              "nom": "Sultan",
+              "mbid": "a41d36a2-8eff-48e1-b2c8-47ead89d1073"
+            },
+            {
+              "nom": "Fababy",
+              "mbid": "0e545c33-9757-42c7-be1b-3bf5d6cc483c"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1012,7 +1488,17 @@
           "titre": "Il se passe quelque chose",
           "duree": "3:37",
           "duree_ms": 217000,
-          "mbid": "cade4049-adaf-4d9a-a048-a1d2584b6628"
+          "mbid": "cade4049-adaf-4d9a-a048-a1d2584b6628",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Youssoupha",
+              "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f"
+            }
+          ]
         },
         {
           "n": 13,
@@ -1026,14 +1512,34 @@
           "titre": "Karl",
           "duree": "4:20",
           "duree_ms": 260000,
-          "mbid": "32eeb65a-d263-4777-ad69-3af70c16ceec"
+          "mbid": "32eeb65a-d263-4777-ad69-3af70c16ceec",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Amel Bent",
+              "mbid": "b40f0299-fa59-41fb-80bb-cbc091c5452f"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Demain on verra",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "39cc2670-f729-4ec9-ab83-74632630deac"
+          "mbid": "39cc2670-f729-4ec9-ab83-74632630deac",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Corneille",
+              "mbid": "eb1ebbe0-8f26-4a05-b535-8eb12ea711f7"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1047,14 +1553,34 @@
           "titre": "On s’en bat les couilles 2013",
           "duree": "4:59",
           "duree_ms": 299000,
-          "mbid": "ff589689-2e04-412c-8e1d-b87c3466e933"
+          "mbid": "ff589689-2e04-412c-8e1d-b87c3466e933",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Mac Tyer",
+              "mbid": "861dd48e-3a61-4734-8a44-42c16a444969"
+            }
+          ]
         },
         {
           "n": 18,
           "titre": "Ray Charles",
           "duree": "5:27",
           "duree_ms": 327000,
-          "mbid": "7d00a467-a9f3-483a-9b4c-40d8d8666729"
+          "mbid": "7d00a467-a9f3-483a-9b4c-40d8d8666729",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "French Montana",
+              "mbid": "45dc5f07-6609-4760-a933-8c9e0f858d05"
+            }
+          ]
         }
       ]
     },
@@ -1104,119 +1630,309 @@
           "titre": "300",
           "duree": "2:34",
           "duree_ms": 154447,
-          "mbid": "9bac0ad2-db64-464e-b843-216723f3e2cf"
+          "mbid": "9bac0ad2-db64-464e-b843-216723f3e2cf",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "RK",
+              "mbid": "7c833b72-32fb-4c9c-9200-d157b35bde15"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Gangsta et Célèbre",
           "duree": "2:28",
           "duree_ms": 148000,
-          "mbid": "add440f2-9a38-41bd-890b-b63ddd7dd190"
+          "mbid": "add440f2-9a38-41bd-890b-b63ddd7dd190",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Sierra Leon",
           "duree": "2:39",
           "duree_ms": 159355,
-          "mbid": "96052988-fbfc-412a-8f47-977d6e364808"
+          "mbid": "96052988-fbfc-412a-8f47-977d6e364808",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "ZKR",
+              "mbid": "f6e6bdb9-78fa-4953-9396-40431d75379a"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "En rapide",
           "duree": "2:34",
           "duree_ms": 154285,
-          "mbid": "6dc0d66c-7a20-4a51-aeb7-bcd76cda4277"
+          "mbid": "6dc0d66c-7a20-4a51-aeb7-bcd76cda4277",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Franglish",
+              "mbid": "ad29aaaf-c93b-4841-8730-380a2c85986a"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Seleção",
           "duree": "2:57",
           "duree_ms": 176840,
-          "mbid": "51eab862-8f74-4278-9b15-5235b9003523"
+          "mbid": "51eab862-8f74-4278-9b15-5235b9003523",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "L2B Gang",
+              "mbid": "fa5e4230-1c4c-439b-b55d-b068899b302e"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "U can’t see me",
           "duree": "3:01",
           "duree_ms": 181445,
-          "mbid": "a43e1b8f-4117-4729-88b0-e7118c3c8047"
+          "mbid": "a43e1b8f-4117-4729-88b0-e7118c3c8047",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Briller",
           "duree": "3:05",
           "duree_ms": 185463,
-          "mbid": "d4d199d6-6b96-486d-9f7e-87557ee31c4b"
+          "mbid": "d4d199d6-6b96-486d-9f7e-87557ee31c4b",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Ne me quitte pas",
           "duree": "2:55",
           "duree_ms": 174809,
-          "mbid": "130b54c3-1615-4b9b-bce6-fa2d4867487b"
+          "mbid": "130b54c3-1615-4b9b-bce6-fa2d4867487b",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Freestyle CDC",
           "duree": "2:03",
           "duree_ms": 123468,
-          "mbid": "1ff6fdbb-0f65-4edf-b68b-38abbd7bc7bf"
+          "mbid": "1ff6fdbb-0f65-4edf-b68b-38abbd7bc7bf",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Bu$hi",
+              "mbid": "100616d1-c61c-4de8-8e99-9ea2e19578db"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Eolienne",
           "duree": "2:16",
           "duree_ms": 135993,
-          "mbid": "4379e699-9c78-4e01-9134-449235bb6e91"
+          "mbid": "4379e699-9c78-4e01-9134-449235bb6e91",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Ferrari Blanche",
           "duree": "2:38",
           "duree_ms": 157974,
-          "mbid": "cd10ecc0-cc9c-4201-9fab-db52ef25a8e3"
+          "mbid": "cd10ecc0-cc9c-4201-9fab-db52ef25a8e3",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Malo",
+              "mbid": "ebfd06ef-38df-42cf-9226-4179bced741f"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Kendrick",
           "duree": "2:42",
           "duree_ms": 161733,
-          "mbid": "b5eeca77-351e-4eb8-93bf-1f92023c0f73"
+          "mbid": "b5eeca77-351e-4eb8-93bf-1f92023c0f73",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Youssoupha",
+              "mbid": "6fabf3aa-1822-49f2-b6c7-57560464696f"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "Idalgo",
           "duree": "3:41",
           "duree_ms": 221322,
-          "mbid": "cb1e4358-6b19-45ad-a1cc-298a8fdb5f69"
+          "mbid": "cb1e4358-6b19-45ad-a1cc-298a8fdb5f69",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Mougli",
+              "mbid": "7d8cae73-897c-4ac8-969b-3b24819b1490"
+            },
+            {
+              "nom": "ISK",
+              "mbid": "da3b7253-dd37-4569-ae75-9eec584e774e"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Désert",
           "duree": "3:07",
           "duree_ms": 186502,
-          "mbid": "9e37bce5-f19b-4d86-b52a-252ceaec5c7e"
+          "mbid": "9e37bce5-f19b-4d86-b52a-252ceaec5c7e",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "ElGrandeToto",
+              "mbid": "49487c06-ec80-470d-9f97-e80649a05b90"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Elle signe",
           "duree": "3:41",
           "duree_ms": 220645,
-          "mbid": "6ec75f13-9425-4e90-8eb5-88d910ea87d8"
+          "mbid": "6ec75f13-9425-4e90-8eb5-88d910ea87d8",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            },
+            {
+              "nom": "Bay Swag",
+              "mbid": "69d6d79d-4069-449e-9a2b-8f34051aaea5"
+            },
+            {
+              "nom": "Doums",
+              "mbid": "1a38eb50-a481-439b-8f03-1a4ea511d682"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "Location",
           "duree": "3:06",
           "duree_ms": 186367,
-          "mbid": "ed0e3b6a-74d9-45cf-8633-2cb5983419da"
+          "mbid": "ed0e3b6a-74d9-45cf-8633-2cb5983419da",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Lossa",
+              "mbid": "794013b2-83d4-4054-b18e-e60bc63e7cdf"
+            },
+            {
+              "nom": "KLN 93",
+              "mbid": "efc04a2b-648b-48f1-a65a-8997b8b4a609"
+            }
+          ]
         },
         {
           "n": 18,
           "titre": "Bissap",
           "duree": "3:16",
           "duree_ms": 196040,
-          "mbid": "f8a26c8f-2881-4ec2-85aa-6210b8c632c4"
+          "mbid": "f8a26c8f-2881-4ec2-85aa-6210b8c632c4",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Jey Brownie",
+              "mbid": "07e67283-038c-4b1c-a533-aa6e3433e5f5"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            }
+          ]
         },
         {
           "n": 19,
@@ -1263,14 +1979,34 @@
           "titre": "État des lieux (part 1)",
           "duree": "1:56",
           "duree_ms": 116000,
-          "mbid": "bc40a005-500a-4d16-969d-f64f8786fb81"
+          "mbid": "bc40a005-500a-4d16-969d-f64f8786fb81",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "État des lieux (part 2)",
           "duree": "2:09",
           "duree_ms": 129000,
-          "mbid": "32b3f0c6-94a2-4014-8b20-b0a3dc1b2105"
+          "mbid": "32b3f0c6-94a2-4014-8b20-b0a3dc1b2105",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 4,
@@ -1291,7 +2027,17 @@
           "titre": "Cr7",
           "duree": "3:05",
           "duree_ms": 185000,
-          "mbid": "e4f66fd1-92ab-4989-aa5d-796692ea2319"
+          "mbid": "e4f66fd1-92ab-4989-aa5d-796692ea2319",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1305,7 +2051,17 @@
           "titre": "Quand je reviendrai",
           "duree": "2:43",
           "duree_ms": 163000,
-          "mbid": "2315d9b6-4ebc-4b21-b096-2220017e2062"
+          "mbid": "2315d9b6-4ebc-4b21-b096-2220017e2062",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            }
+          ]
         },
         {
           "n": 9,
@@ -1326,7 +2082,17 @@
           "titre": "Refaire ce monde",
           "duree": "2:40",
           "duree_ms": 160000,
-          "mbid": "dc0d5cb4-6217-4ac7-a09b-35431c27dcbe"
+          "mbid": "dc0d5cb4-6217-4ac7-a09b-35431c27dcbe",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "Merveille",
+              "mbid": "018ac82c-b8c2-4d30-9878-78ba7372f525"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1347,7 +2113,17 @@
           "titre": "Mektoub",
           "duree": "2:33",
           "duree_ms": 153000,
-          "mbid": "9a6d63d4-439d-4146-a159-7a1fee58d8f8"
+          "mbid": "9a6d63d4-439d-4146-a159-7a1fee58d8f8",
+          "artistes": [
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            },
+            {
+              "nom": "KLN",
+              "mbid": "c8be8e84-0e71-4c68-a7e9-17c01f6624e4"
+            }
+          ]
         },
         {
           "n": 15,

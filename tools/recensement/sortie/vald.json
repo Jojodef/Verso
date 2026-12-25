@@ -117,7 +117,17 @@
           "titre": "Blanc",
           "duree": "3:26",
           "duree_ms": 206080,
-          "mbid": "cee993f3-f10d-4552-a19a-9cbce8006669"
+          "mbid": "cee993f3-f10d-4552-a19a-9cbce8006669",
+          "artistes": [
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            },
+            {
+              "nom": "Suikon Blaz AD",
+              "mbid": "f92bbc9a-5528-4da4-81ec-afea95096558"
+            }
+          ]
         },
         {
           "n": 11,
@@ -138,7 +148,17 @@
           "titre": "Vitrine",
           "duree": "4:31",
           "duree_ms": 270840,
-          "mbid": "6f2247d8-73cb-4a40-a896-606109c346bb"
+          "mbid": "6f2247d8-73cb-4a40-a896-606109c346bb",
+          "artistes": [
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
         },
         {
           "n": 14,
@@ -248,7 +268,17 @@
           "titre": "Rituel",
           "duree": "3:39",
           "duree_ms": 219000,
-          "mbid": "17b60061-e7c1-451c-98ec-dd07dda7dab4"
+          "mbid": "17b60061-e7c1-451c-98ec-dd07dda7dab4",
+          "artistes": [
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            },
+            {
+              "nom": "Sirius",
+              "mbid": "e88be131-edc8-4394-a404-76d92354c762"
+            }
+          ]
         },
         {
           "n": 9,
@@ -276,7 +306,17 @@
           "titre": "Offshore",
           "duree": "3:26",
           "duree_ms": 206000,
-          "mbid": "41346744-9eeb-44b2-b872-b2a10ac0f243"
+          "mbid": "41346744-9eeb-44b2-b872-b2a10ac0f243",
+          "artistes": [
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            },
+            {
+              "nom": "Suikon Blaz AD",
+              "mbid": "f92bbc9a-5528-4da4-81ec-afea95096558"
+            }
+          ]
         },
         {
           "n": 13,
@@ -297,7 +337,17 @@
           "titre": "Dragon",
           "duree": "3:32",
           "duree_ms": 212000,
-          "mbid": "2b59c3b9-472f-4322-9b8b-8eb69bb847e2"
+          "mbid": "2b59c3b9-472f-4322-9b8b-8eb69bb847e2",
+          "artistes": [
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            },
+            {
+              "nom": "Sofiane",
+              "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16"
+            }
+          ]
         },
         {
           "n": 16,

@@ -59,7 +59,29 @@
           "titre": "Matudi Charo (PSG)",
           "duree": "4:22",
           "duree_ms": 262146,
-          "mbid": "e7a7c036-3ab7-4280-ac7e-12ccc31aa191"
+          "mbid": "e7a7c036-3ab7-4280-ac7e-12ccc31aa191",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Rako",
+              "mbid": "5e120d4f-61bd-4e35-b7b1-739feb6c7f7a"
+            },
+            {
+              "nom": "Brigi",
+              "mbid": "dcda03ff-7cfb-4e05-a956-dc4c6299a348"
+            },
+            {
+              "nom": "Trafiquinte",
+              "mbid": "35da6a39-6e1d-4b6d-b912-20fa0e75a1fb"
+            },
+            {
+              "nom": "Madrane",
+              "mbid": "cd2c9145-26e3-44d1-827b-3e156f30bf94"
+            }
+          ]
         },
         {
           "n": 3,
@@ -73,7 +95,17 @@
           "titre": "Gros bonnets",
           "duree": "3:17",
           "duree_ms": 196973,
-          "mbid": "0b983f98-87c0-4ace-b0bf-19ba78dd8ee0"
+          "mbid": "0b983f98-87c0-4ace-b0bf-19ba78dd8ee0",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Madrane",
+              "mbid": "cd2c9145-26e3-44d1-827b-3e156f30bf94"
+            }
+          ]
         },
         {
           "n": 5,
@@ -129,7 +161,25 @@
           "titre": "On veut du Yellow",
           "duree": "3:36",
           "duree_ms": 216333,
-          "mbid": "d844124e-b1e7-4e33-b1f1-fc9df9ddc0ad"
+          "mbid": "d844124e-b1e7-4e33-b1f1-fc9df9ddc0ad",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Brigi",
+              "mbid": "dcda03ff-7cfb-4e05-a956-dc4c6299a348"
+            },
+            {
+              "nom": "Trafiquinte",
+              "mbid": "35da6a39-6e1d-4b6d-b912-20fa0e75a1fb"
+            },
+            {
+              "nom": "Madrane",
+              "mbid": "cd2c9145-26e3-44d1-827b-3e156f30bf94"
+            }
+          ]
         },
         {
           "n": 13,
@@ -143,7 +193,29 @@
           "titre": "Tony Montana",
           "duree": "4:17",
           "duree_ms": 256946,
-          "mbid": "db091f80-ec3b-4990-a40c-f6b88d18e98c"
+          "mbid": "db091f80-ec3b-4990-a40c-f6b88d18e98c",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Trafiquinte",
+              "mbid": "35da6a39-6e1d-4b6d-b912-20fa0e75a1fb"
+            },
+            {
+              "nom": "Madrane",
+              "mbid": "cd2c9145-26e3-44d1-827b-3e156f30bf94"
+            },
+            {
+              "nom": "Rako",
+              "mbid": "5e120d4f-61bd-4e35-b7b1-739feb6c7f7a"
+            },
+            {
+              "nom": "Brigi",
+              "mbid": "dcda03ff-7cfb-4e05-a956-dc4c6299a348"
+            }
+          ]
         }
       ]
     },
@@ -210,7 +282,17 @@
           "titre": "M.L.C",
           "duree": "4:23",
           "duree_ms": 263493,
-          "mbid": "d4a23655-aa00-4b92-adad-24fef591fa12"
+          "mbid": "d4a23655-aa00-4b92-adad-24fef591fa12",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 6,
@@ -224,14 +306,38 @@
           "titre": "Claquer la monnaie",
           "duree": "3:39",
           "duree_ms": 219493,
-          "mbid": "4452866d-70e7-43e2-a630-31f2ed4a3b47"
+          "mbid": "4452866d-70e7-43e2-a630-31f2ed4a3b47",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Madrane",
+              "mbid": "cd2c9145-26e3-44d1-827b-3e156f30bf94"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "L’ennemi",
           "duree": "3:30",
           "duree_ms": 210413,
-          "mbid": "abd282e0-f70e-4577-8aad-a919b3abeb02"
+          "mbid": "abd282e0-f70e-4577-8aad-a919b3abeb02",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Kalash",
+              "mbid": "14bd08f4-9b4b-4535-b7b3-9da685455d6d"
+            },
+            {
+              "nom": "Skaodi",
+              "mbid": "9b20d677-ebb4-4d30-a140-28172cee3aab"
+            }
+          ]
         },
         {
           "n": 9,
@@ -252,7 +358,17 @@
           "titre": "Elle avait son djo",
           "duree": "3:23",
           "duree_ms": 203106,
-          "mbid": "c6800f1e-5e75-4140-828b-702b38215ead"
+          "mbid": "c6800f1e-5e75-4140-828b-702b38215ead",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "n": 12,
@@ -266,7 +382,17 @@
           "titre": "Mauvais payeur",
           "duree": "4:29",
           "duree_ms": 268800,
-          "mbid": "90c83668-e0dc-4a9e-9ea1-43c46e4b3fc9"
+          "mbid": "90c83668-e0dc-4a9e-9ea1-43c46e4b3fc9",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 14,
@@ -280,14 +406,34 @@
           "titre": "Oh Bella Ciao",
           "duree": "3:15",
           "duree_ms": 194973,
-          "mbid": "0fdecafa-abb0-4dfc-9b06-6d0f81d469d1"
+          "mbid": "0fdecafa-abb0-4dfc-9b06-6d0f81d469d1",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Sidiki Diabaté",
+              "mbid": "279a62ed-0b0e-4d2d-834d-7abe276434a5"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Cala boca",
           "duree": "4:00",
           "duree_ms": 240053,
-          "mbid": "bc2cf04b-e374-4264-b4e2-6651e5f4650c"
+          "mbid": "bc2cf04b-e374-4264-b4e2-6651e5f4650c",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            }
+          ]
         },
         {
           "n": 17,
@@ -301,7 +447,21 @@
           "titre": "Spleingof",
           "duree": "3:00",
           "duree_ms": 239573,
-          "mbid": "f8101f97-a5fd-4672-b3e1-b72172ff6c46"
+          "mbid": "f8101f97-a5fd-4672-b3e1-b72172ff6c46",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "La B",
+              "mbid": "42e690aa-d72a-4944-8623-b0cb07b9c056"
+            },
+            {
+              "nom": "Trafiquinte",
+              "mbid": "35da6a39-6e1d-4b6d-b912-20fa0e75a1fb"
+            }
+          ]
         }
       ]
     },
@@ -386,7 +546,17 @@
           "titre": "Tuba Life",
           "duree": "3:14",
           "duree_ms": 194000,
-          "mbid": "d0716ccc-ff14-4141-81f9-cf63758b60b8"
+          "mbid": "d0716ccc-ff14-4141-81f9-cf63758b60b8",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 8,
@@ -407,7 +577,17 @@
           "titre": "Versus",
           "duree": "3:30",
           "duree_ms": 210000,
-          "mbid": "bd34d639-b628-4ba4-8c74-d1be7c982c38"
+          "mbid": "bd34d639-b628-4ba4-8c74-d1be7c982c38",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "MHD",
+              "mbid": "923b5d99-4020-40d8-9db5-1390986bb4cf"
+            }
+          ]
         },
         {
           "n": 11,
@@ -421,7 +601,17 @@
           "titre": "Favélas",
           "duree": "3:58",
           "duree_ms": 238000,
-          "mbid": "5406da42-f957-4d11-a765-f81580676ced"
+          "mbid": "5406da42-f957-4d11-a765-f81580676ced",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Skaodi",
+              "mbid": "9b20d677-ebb4-4d30-a140-28172cee3aab"
+            }
+          ]
         },
         {
           "n": 13,
@@ -544,7 +734,17 @@
           "titre": "Tous les couler",
           "duree": "3:01",
           "duree_ms": 181000,
-          "mbid": "82069cc4-97b5-4dd7-a3f6-9fbcf2be2693"
+          "mbid": "82069cc4-97b5-4dd7-a3f6-9fbcf2be2693",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
         },
         {
           "n": 8,
@@ -558,7 +758,17 @@
           "titre": "Méchant",
           "duree": "3:11",
           "duree_ms": 191000,
-          "mbid": "8d8318f9-5781-4f3d-8dcb-b2fb1b042d41"
+          "mbid": "8d8318f9-5781-4f3d-8dcb-b2fb1b042d41",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 10,
@@ -572,7 +782,17 @@
           "titre": "Moula",
           "duree": "3:05",
           "duree_ms": 185000,
-          "mbid": "33040e41-5657-4f24-ba71-0d27c41a5c89"
+          "mbid": "33040e41-5657-4f24-ba71-0d27c41a5c89",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Heuss L’enfoiré",
+              "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -607,14 +827,34 @@
           "titre": "Manu le coq",
           "duree": "2:56",
           "duree_ms": 176000,
-          "mbid": "486a057e-fd5a-443b-b1ba-2d61414a1ec2"
+          "mbid": "486a057e-fd5a-443b-b1ba-2d61414a1ec2",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Skaodi",
+              "mbid": "9b20d677-ebb4-4d30-a140-28172cee3aab"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "Médicament",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "53072d78-e983-4122-941b-60c3d0442ac8"
+          "mbid": "53072d78-e983-4122-941b-60c3d0442ac8",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 18,
@@ -661,14 +901,34 @@
           "titre": "De bon matin",
           "duree": "3:03",
           "duree_ms": 183000,
-          "mbid": "ff2b799c-405d-4c6c-8a59-49cdf9340b1e"
+          "mbid": "ff2b799c-405d-4c6c-8a59-49cdf9340b1e",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Guy2Bezbar",
+              "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Blue Magic",
           "duree": "3:10",
           "duree_ms": 190000,
-          "mbid": "22a0ec52-884e-431f-a848-2abd3dec3243"
+          "mbid": "22a0ec52-884e-431f-a848-2abd3dec3243",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            }
+          ]
         },
         {
           "n": 4,
@@ -696,14 +956,34 @@
           "titre": "Jota",
           "duree": "2:44",
           "duree_ms": 164000,
-          "mbid": "32e7de8a-0939-4d64-84fa-934dd8b53966"
+          "mbid": "32e7de8a-0939-4d64-84fa-934dd8b53966",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "N.I",
           "duree": "2:59",
           "duree_ms": 179000,
-          "mbid": "dfd88acf-213c-4792-ad34-823cb1195410"
+          "mbid": "dfd88acf-213c-4792-ad34-823cb1195410",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 9,
@@ -724,7 +1004,17 @@
           "titre": "Joe Pesci",
           "duree": "3:02",
           "duree_ms": 182000,
-          "mbid": "012f0ef5-5c05-4a9f-9db5-1d6c7a39903c"
+          "mbid": "012f0ef5-5c05-4a9f-9db5-1d6c7a39903c",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 12,
@@ -738,7 +1028,17 @@
           "titre": "140G",
           "duree": "3:02",
           "duree_ms": 182000,
-          "mbid": "87b561a9-91a3-4904-9019-c9408e577155"
+          "mbid": "87b561a9-91a3-4904-9019-c9408e577155",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "1PLIKÉ140",
+              "mbid": "012da0e5-f3cd-40bf-913d-25cc973d0408"
+            }
+          ]
         },
         {
           "n": 14,
@@ -752,21 +1052,55 @@
           "titre": "Service",
           "duree": "3:01",
           "duree_ms": 181000,
-          "mbid": "f56394bd-fb26-4971-a6a9-a7535b3c7dae"
+          "mbid": "f56394bd-fb26-4971-a6a9-a7535b3c7dae",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Mayo",
+              "mbid": "6447e410-1dfc-4945-9e63-e3176cb34e05"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "CDC",
           "duree": "3:05",
           "duree_ms": 185000,
-          "mbid": "7c03b955-e99e-41a2-a603-168b0c6f1967"
+          "mbid": "7c03b955-e99e-41a2-a603-168b0c6f1967",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Madrane",
+              "mbid": "cd2c9145-26e3-44d1-827b-3e156f30bf94"
+            },
+            {
+              "nom": "Pepito",
+              "mbid": "f8635616-b876-45b9-813d-417d27ce4789"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "Loup solitaire",
           "duree": "2:46",
           "duree_ms": 166000,
-          "mbid": "3d734e48-74a7-43d5-a634-4d22dd1c1d07"
+          "mbid": "3d734e48-74a7-43d5-a634-4d22dd1c1d07",
+          "artistes": [
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Liim’s",
+              "mbid": "fa184d0a-88f2-4c0b-bd06-079ec3c039de"
+            }
+          ]
         }
       ]
     }

@@ -110,14 +110,38 @@
           "titre": "Liquide",
           "duree": "4:44",
           "duree_ms": 283707,
-          "mbid": "5d538090-c220-4ab2-8ba7-a4752c518f63"
+          "mbid": "5d538090-c220-4ab2-8ba7-a4752c518f63",
+          "artistes": [
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Pas de manières",
           "duree": "3:52",
           "duree_ms": 232000,
-          "mbid": "303a991f-9b79-40a6-821c-5f88bb8b2c42"
+          "mbid": "303a991f-9b79-40a6-821c-5f88bb8b2c42",
+          "artistes": [
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            },
+            {
+              "nom": "Sadek",
+              "mbid": "52940c47-5d0a-4995-bbf8-361a365a48a0"
+            },
+            {
+              "nom": "Lapso",
+              "mbid": "23d792ef-1b40-492b-ad0d-bcfa7976ae6f"
+            }
+          ]
         },
         {
           "n": 11,
@@ -239,7 +263,17 @@
           "titre": "Prêt à partir",
           "duree": "4:34",
           "duree_ms": 274133,
-          "mbid": "f556f4d7-ecec-42de-b2ad-44031adc707c"
+          "mbid": "f556f4d7-ecec-42de-b2ad-44031adc707c",
+          "artistes": [
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 10,
@@ -383,7 +417,17 @@
           "titre": "Mannschaft",
           "duree": "3:47",
           "duree_ms": 227000,
-          "mbid": "ae9aa14a-3092-4fdd-8361-e06babf4d4fa"
+          "mbid": "ae9aa14a-3092-4fdd-8361-e06babf4d4fa",
+          "artistes": [
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            },
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            }
+          ]
         },
         {
           "n": 6,
@@ -467,7 +511,17 @@
           "titre": "Mode Akimbo",
           "duree": "3:37",
           "duree_ms": 217000,
-          "mbid": "b1127abc-fa7a-4c8f-9c14-a446892327ad"
+          "mbid": "b1127abc-fa7a-4c8f-9c14-a446892327ad",
+          "artistes": [
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 18,

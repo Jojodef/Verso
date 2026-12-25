@@ -122,42 +122,102 @@
           "titre": "Ici le temps est trop morose",
           "duree": "3:40",
           "duree_ms": 220000,
-          "mbid": "e4a58218-3c10-47dd-a763-b49545ddceb3"
+          "mbid": "e4a58218-3c10-47dd-a763-b49545ddceb3",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "C TROP LA LOOSE </3",
           "duree": "2:55",
           "duree_ms": 175000,
-          "mbid": "c796051a-9e64-4b74-a67d-c7ec32266dc5"
+          "mbid": "c796051a-9e64-4b74-a67d-c7ec32266dc5",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Lolirock",
           "duree": "2:01",
           "duree_ms": 121000,
-          "mbid": "f5bc5b30-1b7e-426b-a89e-b9e4ce80dcb2"
+          "mbid": "f5bc5b30-1b7e-426b-a89e-b9e4ce80dcb2",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Le Paradis se trouve dans le 93 (LPSTD93)",
           "duree": "1:49",
           "duree_ms": 109000,
-          "mbid": "d6276879-c939-48c6-9563-bed865a8223d"
+          "mbid": "d6276879-c939-48c6-9563-bed865a8223d",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "DANS LE PARADIS ARTIFICIEL",
           "duree": "2:31",
           "duree_ms": 151000,
-          "mbid": "c3fe3867-d6e8-4966-b59a-ae217a4807cb"
+          "mbid": "c3fe3867-d6e8-4966-b59a-ae217a4807cb",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "APRÈS L’Orage..",
           "duree": "2:14",
           "duree_ms": 134000,
-          "mbid": "d685a298-9c9f-4520-9ce5-d95bc0e6a92e"
+          "mbid": "d685a298-9c9f-4520-9ce5-d95bc0e6a92e",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
         }
       ]
     },
@@ -211,7 +271,17 @@
           "titre": "BOSS LADY",
           "duree": "2:39",
           "duree_ms": 159000,
-          "mbid": "13c19b0d-d8b3-488c-9fcb-c68a8855dd04"
+          "mbid": "13c19b0d-d8b3-488c-9fcb-c68a8855dd04",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Implaccable",
+              "mbid": "0d204a5b-d79c-43ef-a61c-f835f9b70853"
+            }
+          ]
         },
         {
           "n": 5,
@@ -270,14 +340,34 @@
           "titre": "243 km/h",
           "duree": "3:17",
           "duree_ms": 197000,
-          "mbid": "5f3f3cc0-91df-49ea-9d84-6a1d683156b5"
+          "mbid": "5f3f3cc0-91df-49ea-9d84-6a1d683156b5",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Zoomy",
+              "mbid": "2907cbb1-68ee-42bc-b320-a48af1e8454b"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "KONGOLESE SOUS BBL",
           "duree": "2:44",
           "duree_ms": 164000,
-          "mbid": "c3496d17-9441-4eb1-858c-3c9d0a770822"
+          "mbid": "c3496d17-9441-4eb1-858c-3c9d0a770822",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jeez Suave",
+              "mbid": "8df3a377-1a6a-4be3-951d-1d56e0b4f50c"
+            }
+          ]
         },
         {
           "n": 5,
@@ -319,7 +409,17 @@
           "titre": "BIG BOSS LADY",
           "duree": "2:09",
           "duree_ms": 129000,
-          "mbid": "2ec19916-6d5f-4a4f-96ac-372568afddf6"
+          "mbid": "2ec19916-6d5f-4a4f-96ac-372568afddf6",
+          "artistes": [
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            },
+            {
+              "nom": "Jahlys",
+              "mbid": "97ad1298-90d1-4ed7-9d18-296356072c90"
+            }
+          ]
         },
         {
           "n": 11,

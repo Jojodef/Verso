@@ -204,14 +204,34 @@
           "titre": "Roule avec moi",
           "duree": "2:39",
           "duree_ms": 159000,
-          "mbid": "74b23639-74bc-468d-8f72-1b82f63cd7c5"
+          "mbid": "74b23639-74bc-468d-8f72-1b82f63cd7c5",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Djany",
+              "mbid": "df10f6ce-9990-4cbd-9c57-854cf42a79f3"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Ici ou là-bas",
           "duree": "4:11",
           "duree_ms": 251000,
-          "mbid": "91a0fbda-76b0-4d8b-8385-9a451f33fba5"
+          "mbid": "91a0fbda-76b0-4d8b-8385-9a451f33fba5",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Balti",
+              "mbid": "0a79d29d-8086-49d9-add8-204511087fc4"
+            }
+          ]
         },
         {
           "n": 7,
@@ -239,14 +259,38 @@
           "titre": "Funk you",
           "duree": "3:12",
           "duree_ms": 192000,
-          "mbid": "b4648f88-b4d0-45bc-b9e8-1749ec5ff4e7"
+          "mbid": "b4648f88-b4d0-45bc-b9e8-1749ec5ff4e7",
+          "artistes": [
+            {
+              "nom": "DJ Abdel",
+              "mbid": "7b4ac3d6-19df-4663-8d22-18189394acff"
+            },
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Francisco",
+              "mbid": "e75220c6-c859-4e68-bc16-681f6418a04b"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Mets toi à l’aise",
           "duree": "3:39",
           "duree_ms": 219000,
-          "mbid": "c2a28940-ddc3-471c-8db9-679de8d3c90d"
+          "mbid": "c2a28940-ddc3-471c-8db9-679de8d3c90d",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Colonel Reyel",
+              "mbid": "0f23f6cd-6ffc-46dc-8c43-8f9c0d0ddaa7"
+            }
+          ]
         },
         {
           "n": 12,
@@ -340,7 +384,17 @@
           "titre": "La vie d’artiste",
           "duree": "4:07",
           "duree_ms": 247160,
-          "mbid": "55394079-1768-4504-8cff-579118de8c1a"
+          "mbid": "55394079-1768-4504-8cff-579118de8c1a",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Rim’K",
+              "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5"
+            }
+          ]
         },
         {
           "n": 3,
@@ -354,56 +408,160 @@
           "titre": "On se rattrape",
           "duree": "2:00",
           "duree_ms": 179560,
-          "mbid": "0ac7a1d0-337b-4c33-9248-1183a45d1d59"
+          "mbid": "0ac7a1d0-337b-4c33-9248-1183a45d1d59",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Seth Gueko",
+              "mbid": "79303c16-e15f-44aa-98e6-8745741f5793"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "Qu’est ce que tu peux faire ?",
           "duree": "3:35",
           "duree_ms": 215000,
-          "mbid": "e743f6ba-cc3c-4e12-a4eb-bb71a3e4d0e5"
+          "mbid": "e743f6ba-cc3c-4e12-a4eb-bb71a3e4d0e5",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Niro",
+              "mbid": "4c89fcfd-49c0-4a61-9d5f-61b9c6ae8f0a"
+            },
+            {
+              "nom": "Demon One",
+              "mbid": "a6ddcf75-2ffc-44e8-9f16-3ec47a1d3887"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Animal Story",
           "duree": "4:37",
           "duree_ms": 276720,
-          "mbid": "88585471-b797-411d-b0e6-26ce1b2d495d"
+          "mbid": "88585471-b797-411d-b0e6-26ce1b2d495d",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Medley",
           "duree": "3:05",
           "duree_ms": 185333,
-          "mbid": "fb3fa70b-3a05-46e6-be96-771132690e9d"
+          "mbid": "fb3fa70b-3a05-46e6-be96-771132690e9d",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "DJ Kader K",
+              "mbid": "d1cfacf9-3e8c-4e9e-897d-dd28f80d640b"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "Mesdames, messieurs",
           "duree": "3:55",
           "duree_ms": 235387,
-          "mbid": "b7067185-afac-4cc8-a558-c5b7b9079eaf"
+          "mbid": "b7067185-afac-4cc8-a558-c5b7b9079eaf",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Monnaie drogue et respect",
           "duree": "4:25",
           "duree_ms": 264853,
-          "mbid": "850475c9-50e4-4674-8b5f-f17afc4f0e4f"
+          "mbid": "850475c9-50e4-4674-8b5f-f17afc4f0e4f",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Demon One",
+              "mbid": "a6ddcf75-2ffc-44e8-9f16-3ec47a1d3887"
+            },
+            {
+              "nom": "Dry",
+              "mbid": "8478a491-d9fc-478a-a443-ae3b153d4647"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "Ceux qu’on respecte",
           "duree": "4:42",
           "duree_ms": 282400,
-          "mbid": "dfa682d8-07a3-4640-979b-2d71824b3271"
+          "mbid": "dfa682d8-07a3-4640-979b-2d71824b3271",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Rabah",
+              "mbid": "5ac4ba1b-b952-4e22-a8de-78a0896ef346"
+            },
+            {
+              "nom": "Adam Sang",
+              "mbid": "dba77695-14f6-4cee-b5d3-3bf3873c9735"
+            },
+            {
+              "nom": "Still Fresh",
+              "mbid": "5e78692c-8e75-45ec-9624-701f835b4950"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "L’affaire est close",
           "duree": "2:31",
           "duree_ms": 151400,
-          "mbid": "a892056b-c3a3-4157-88a2-5374ba45abb4"
+          "mbid": "a892056b-c3a3-4157-88a2-5374ba45abb4",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Brulux",
+              "mbid": "b74c82c5-9967-46dd-b758-8e89a942b8c6"
+            }
+          ]
         },
         {
           "n": 12,
@@ -511,7 +669,17 @@
           "titre": "Passe-passe",
           "duree": "5:07",
           "duree_ms": 307493,
-          "mbid": "c6dae1c3-0b0f-4b4b-a3ec-05b1d7926701"
+          "mbid": "c6dae1c3-0b0f-4b4b-a3ec-05b1d7926701",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Al Bandit",
+              "mbid": "13e1e9fe-697f-45c6-b7c3-bc5d8e07d41f"
+            }
+          ]
         },
         {
           "n": 9,
@@ -553,7 +721,37 @@
           "titre": "11.43",
           "duree": "11:43",
           "duree_ms": 703400,
-          "mbid": "f1189eaf-4be2-4348-8570-18df09fc8a46"
+          "mbid": "f1189eaf-4be2-4348-8570-18df09fc8a46",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Brulux",
+              "mbid": "b74c82c5-9967-46dd-b758-8e89a942b8c6"
+            },
+            {
+              "nom": "Al Bandit",
+              "mbid": "13e1e9fe-697f-45c6-b7c3-bc5d8e07d41f"
+            },
+            {
+              "nom": "Blaxo",
+              "mbid": "279cdcff-d9a1-48c8-a145-389c73ff5a98"
+            },
+            {
+              "nom": "Tirgo",
+              "mbid": "b6268aa0-cc20-42e3-97aa-21c3c8f6fb71"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            },
+            {
+              "nom": "Nessbeal",
+              "mbid": "b01f63b9-49a6-4d68-9f65-648e59f5fe22"
+            }
+          ]
         },
         {
           "n": 15,
@@ -764,21 +962,51 @@
           "titre": "Carnal",
           "duree": "3:14",
           "duree_ms": 194400,
-          "mbid": "2b1a97e3-f266-4a54-851d-9ddc38b857c9"
+          "mbid": "2b1a97e3-f266-4a54-851d-9ddc38b857c9",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Youcenzo",
           "duree": "3:16",
           "duree_ms": 196267,
-          "mbid": "827f2b00-4813-4aab-9169-e597c26594a7"
+          "mbid": "827f2b00-4813-4aab-9169-e597c26594a7",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Lucenzo",
+              "mbid": "9d93fcb8-f66a-4576-9bdc-04dd4a1b27c6"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Maghrebins",
           "duree": "3:24",
           "duree_ms": 203640,
-          "mbid": "08a8c593-b6cc-44e6-8c76-6803d9ece933"
+          "mbid": "08a8c593-b6cc-44e6-8c76-6803d9ece933",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Balti",
+              "mbid": "0a79d29d-8086-49d9-add8-204511087fc4"
+            }
+          ]
         },
         {
           "n": 8,
@@ -799,7 +1027,17 @@
           "titre": "Fatalité",
           "duree": "2:51",
           "duree_ms": 170773,
-          "mbid": "25cbb8d4-6dde-4161-a44b-925e3ae11022"
+          "mbid": "25cbb8d4-6dde-4161-a44b-925e3ae11022",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Rim’K",
+              "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5"
+            }
+          ]
         },
         {
           "n": 11,
@@ -813,7 +1051,17 @@
           "titre": "Ti amo",
           "duree": "3:53",
           "duree_ms": 233373,
-          "mbid": "a6218c9f-163a-4eed-b653-ca913cc604f7"
+          "mbid": "a6218c9f-163a-4eed-b653-ca913cc604f7",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Hamouda",
+              "mbid": "adf5f853-05ab-432a-8119-4198881fa1e5"
+            }
+          ]
         },
         {
           "n": 13,
@@ -827,7 +1075,17 @@
           "titre": "Ma story",
           "duree": "3:35",
           "duree_ms": 215067,
-          "mbid": "d350618e-fc79-4e89-a151-68d6434a1bae"
+          "mbid": "d350618e-fc79-4e89-a151-68d6434a1bae",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Black M",
+              "mbid": "c05e50ac-63f1-4f65-a9d6-154ce3e82654"
+            }
+          ]
         },
         {
           "n": 15,
@@ -841,7 +1099,17 @@
           "titre": "La street",
           "duree": "3:36",
           "duree_ms": 215827,
-          "mbid": "ac61504d-86e7-489c-b61c-41d15a708e56"
+          "mbid": "ac61504d-86e7-489c-b61c-41d15a708e56",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Bimbim",
+              "mbid": "4a8cba84-fa7f-4066-b739-3d0706bb2249"
+            }
+          ]
         },
         {
           "n": 17,
@@ -869,7 +1137,21 @@
           "titre": "Le rocher",
           "duree": "2:34",
           "duree_ms": 153747,
-          "mbid": "cb6b8a99-685e-40ae-b65a-c0a73cb53972"
+          "mbid": "cb6b8a99-685e-40ae-b65a-c0a73cb53972",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Fadfad",
+              "mbid": "899307c2-cdaa-4c49-bbd0-918dd0eaf4f1"
+            },
+            {
+              "nom": "Rouji",
+              "mbid": "da1542d0-739b-4719-90e4-5e2e82c089e2"
+            }
+          ]
         }
       ]
     },
@@ -909,35 +1191,85 @@
           "titre": "Couplets gagnants",
           "duree": "3:28",
           "duree_ms": 207685,
-          "mbid": "f5e2772b-79b1-49ed-8357-ee0d905548c4"
+          "mbid": "f5e2772b-79b1-49ed-8357-ee0d905548c4",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "L’Allemand",
+              "mbid": "228768d6-db68-4b0a-9c05-a2d83b859911"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Solide",
           "duree": "3:56",
           "duree_ms": 235800,
-          "mbid": "030e9609-8895-4e3c-b0f8-ee2a3622f4a3"
+          "mbid": "030e9609-8895-4e3c-b0f8-ee2a3622f4a3",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Rohff",
+              "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Dounia",
           "duree": "3:09",
           "duree_ms": 188811,
-          "mbid": "e3f50fe4-099f-4d5f-869c-c71ed2d4ef7f"
+          "mbid": "e3f50fe4-099f-4d5f-869c-c71ed2d4ef7f",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Hayce Lemsi",
+              "mbid": "48dee407-1d8c-41f3-8e65-a860f123ccc4"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "Loin de toi",
           "duree": "3:00",
           "duree_ms": 180340,
-          "mbid": "50c73955-eeb8-43d3-9f3d-12957faa4729"
+          "mbid": "50c73955-eeb8-43d3-9f3d-12957faa4729",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Naestro",
+              "mbid": "e881290d-d4e0-48a6-901f-c525399183aa"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "En apnée",
           "duree": "2:59",
           "duree_ms": 179194,
-          "mbid": "f0dad8f9-513c-4ce6-bf48-2828cfd0eda2"
+          "mbid": "f0dad8f9-513c-4ce6-bf48-2828cfd0eda2",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "DA Uzi",
+              "mbid": "29c7887e-8d12-48a9-8cbb-19ae64f9857b"
+            }
+          ]
         },
         {
           "n": 7,
@@ -965,42 +1297,102 @@
           "titre": "Ça se fait pas",
           "duree": "3:39",
           "duree_ms": 219017,
-          "mbid": "87830330-ace2-470e-b76f-98f2852453f8"
+          "mbid": "87830330-ace2-470e-b76f-98f2852453f8",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Faut pas les cala",
           "duree": "3:09",
           "duree_ms": 189086,
-          "mbid": "e9163fe5-3393-4265-ae69-b76dc1583669"
+          "mbid": "e9163fe5-3393-4265-ae69-b76dc1583669",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Bimbim",
+              "mbid": "4a8cba84-fa7f-4066-b739-3d0706bb2249"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Les magiciens",
           "duree": "3:16",
           "duree_ms": 196001,
-          "mbid": "5827075a-f001-4ac9-a881-103f479c8d5d"
+          "mbid": "5827075a-f001-4ac9-a881-103f479c8d5d",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Kanoé",
+              "mbid": "40a8f97a-2c31-4fa7-9a28-c88f40d03617"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Casanostra",
           "duree": "3:42",
           "duree_ms": 222402,
-          "mbid": "b8787b49-0e00-4804-bf39-4bc68a806dc1"
+          "mbid": "b8787b49-0e00-4804-bf39-4bc68a806dc1",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "3robi",
+              "mbid": "11224bdf-9dd9-486a-b4c2-2a3df0be7c3f"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "La fragrance",
           "duree": "3:29",
           "duree_ms": 209076,
-          "mbid": "fc34e3ef-671a-4031-aba7-8adb81060e5a"
+          "mbid": "fc34e3ef-671a-4031-aba7-8adb81060e5a",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "L’impasse",
           "duree": "4:21",
           "duree_ms": 260540,
-          "mbid": "ed383fec-94a5-45eb-9e0e-99587a289d11"
+          "mbid": "ed383fec-94a5-45eb-9e0e-99587a289d11",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Sadek",
+              "mbid": "52940c47-5d0a-4995-bbf8-361a365a48a0"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1014,7 +1406,17 @@
           "titre": "Rumoreo",
           "duree": "3:21",
           "duree_ms": 200952,
-          "mbid": "036ecbcd-6197-4443-8fe0-29c30a6d24b8"
+          "mbid": "036ecbcd-6197-4443-8fe0-29c30a6d24b8",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "fab6c2bc-87f7-4088-9301-6bd6164e9c3c"
+            }
+          ]
         }
       ]
     },
@@ -1049,7 +1451,17 @@
           "titre": "C’EST PAS GRAVE",
           "duree": "2:56",
           "duree_ms": 175533,
-          "mbid": "590f2d49-aa25-487a-b87c-89767e85f98e"
+          "mbid": "590f2d49-aa25-487a-b87c-89767e85f98e",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Tagne",
+              "mbid": "2fc1dba0-cd66-4d61-8061-eb99ccbe1827"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1057,7 +1469,21 @@
           "titre": "COCOTTE",
           "duree": "3:51",
           "duree_ms": 231281,
-          "mbid": "825d9ff6-8692-4c17-ad06-20bbac92e0a8"
+          "mbid": "825d9ff6-8692-4c17-ad06-20bbac92e0a8",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Maestro",
+              "mbid": "5a4bba84-c3ab-4dde-8065-fbabc78bba74"
+            },
+            {
+              "nom": "Guzman",
+              "mbid": "ff58d3c2-4a1f-48c1-9102-613c54f04a1b"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1065,7 +1491,21 @@
           "titre": "MAGMA",
           "duree": "2:54",
           "duree_ms": 173543,
-          "mbid": "702a2b71-ab6a-47db-b8cf-dbf084a68eb7"
+          "mbid": "702a2b71-ab6a-47db-b8cf-dbf084a68eb7",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "ALP",
+              "mbid": "22e7b9a9-a142-45b6-b759-5d430bc723fa"
+            },
+            {
+              "nom": "rhlas",
+              "mbid": "6f27a5c2-4daa-46cd-8bc9-3e0eeb18da80"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1073,7 +1513,21 @@
           "titre": "K.O DIRECT",
           "duree": "3:31",
           "duree_ms": 211123,
-          "mbid": "aaf6176b-c074-48b3-b983-2e3897880434"
+          "mbid": "aaf6176b-c074-48b3-b983-2e3897880434",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Hayce Lemsi",
+              "mbid": "48dee407-1d8c-41f3-8e65-a860f123ccc4"
+            },
+            {
+              "nom": "I2S",
+              "mbid": "2f82a9b6-690b-46ac-a927-7c558d24221c"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1081,7 +1535,17 @@
           "titre": "RETOUR AUX SOURCES",
           "duree": "2:31",
           "duree_ms": 151274,
-          "mbid": "17f667c4-373b-4170-a7f5-4392655c0a97"
+          "mbid": "17f667c4-373b-4170-a7f5-4392655c0a97",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Marvelous",
+              "mbid": "53289af4-5882-4f41-93f2-da57ef3e6052"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1089,7 +1553,17 @@
           "titre": "INTRO",
           "duree": "1:32",
           "duree_ms": 92480,
-          "mbid": "475791b4-8b21-4ea3-9675-2a084f808a25"
+          "mbid": "475791b4-8b21-4ea3-9675-2a084f808a25",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "DJ Kader K",
+              "mbid": "d1cfacf9-3e8c-4e9e-897d-dd28f80d640b"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1113,7 +1587,17 @@
           "titre": "LIGNE DE MIRE",
           "duree": "3:11",
           "duree_ms": 190866,
-          "mbid": "af631ca1-ca88-4a30-aa17-134a4f984a0c"
+          "mbid": "af631ca1-ca88-4a30-aa17-134a4f984a0c",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Djalito",
+              "mbid": "37906f0c-9c31-4443-8b3c-e61aa14220c3"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1121,7 +1605,17 @@
           "titre": "BIGO",
           "duree": "2:35",
           "duree_ms": 155026,
-          "mbid": "31b63d89-9621-46bf-8c6e-b5997c0e046d"
+          "mbid": "31b63d89-9621-46bf-8c6e-b5997c0e046d",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Bimbim",
+              "mbid": "4a8cba84-fa7f-4066-b739-3d0706bb2249"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1129,7 +1623,17 @@
           "titre": "PAS DE CINÉ",
           "duree": "3:09",
           "duree_ms": 188973,
-          "mbid": "0aa8d178-ee67-4dc9-9e07-813c1a54b8de"
+          "mbid": "0aa8d178-ee67-4dc9-9e07-813c1a54b8de",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "ISK",
+              "mbid": "da3b7253-dd37-4569-ae75-9eec584e774e"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1137,7 +1641,17 @@
           "titre": "HISTOIRE DE …",
           "duree": "2:32",
           "duree_ms": 152266,
-          "mbid": "fba8c8b0-e28a-4893-9f9e-fa13ffdef2bb"
+          "mbid": "fba8c8b0-e28a-4893-9f9e-fa13ffdef2bb",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Moha K",
+              "mbid": "d92e4f38-80eb-4106-b2d8-0ecc2dce45e1"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1145,7 +1659,17 @@
           "titre": "LA DOUCHE",
           "duree": "1:55",
           "duree_ms": 114933,
-          "mbid": "d49b1976-0a6d-442e-ac93-7423b9adbe20"
+          "mbid": "d49b1976-0a6d-442e-ac93-7423b9adbe20",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Ahmidouch",
+              "mbid": "9c92c00a-36c5-4e30-9a2f-986d3a5735c3"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1153,7 +1677,21 @@
           "titre": "GHETTO MELODIE",
           "duree": "3:25",
           "duree_ms": 204546,
-          "mbid": "4a911720-bfa8-47a2-a848-8bf4a3d809a2"
+          "mbid": "4a911720-bfa8-47a2-a848-8bf4a3d809a2",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            },
+            {
+              "nom": "Still Fresh",
+              "mbid": "5e78692c-8e75-45ec-9624-701f835b4950"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1161,7 +1699,17 @@
           "titre": "LA MORALE",
           "duree": "2:44",
           "duree_ms": 163506,
-          "mbid": "638fb85c-9d41-4425-b358-8fbbed3805d7"
+          "mbid": "638fb85c-9d41-4425-b358-8fbbed3805d7",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Redouan Jebrane",
+              "mbid": "e3b4177a-8716-486f-b698-07065627482c"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1177,7 +1725,17 @@
           "titre": "SUR LE TÉCO",
           "duree": "2:26",
           "duree_ms": 146306,
-          "mbid": "824ee125-9d8b-4190-8c6f-fa0f54b74083"
+          "mbid": "824ee125-9d8b-4190-8c6f-fa0f54b74083",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Krilino",
+              "mbid": "072a991f-117a-4865-af93-952a0df46576"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1185,7 +1743,21 @@
           "titre": "L AILE OU LA CUISSE",
           "duree": "3:55",
           "duree_ms": 235240,
-          "mbid": "f793628f-3da7-4951-8dd9-23f8010003af"
+          "mbid": "f793628f-3da7-4951-8dd9-23f8010003af",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            },
+            {
+              "nom": "Kreen",
+              "mbid": "3ab78879-7236-40c2-aa6c-a32576f9dc0c"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1193,7 +1765,17 @@
           "titre": "MALAGA",
           "duree": "2:08",
           "duree_ms": 127866,
-          "mbid": "50d26c8d-b798-4e4d-aed2-3793fcd638b3"
+          "mbid": "50d26c8d-b798-4e4d-aed2-3793fcd638b3",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Many GT",
+              "mbid": "a3d37660-4811-4e1e-a994-8cd0c8f87da8"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1201,7 +1783,21 @@
           "titre": "LA DOUCHE - Remix",
           "duree": "2:43",
           "duree_ms": 162840,
-          "mbid": "e5d6c68b-1a0c-4516-aade-20071ca55691"
+          "mbid": "e5d6c68b-1a0c-4516-aade-20071ca55691",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Ahmidouch",
+              "mbid": "9c92c00a-36c5-4e30-9a2f-986d3a5735c3"
+            },
+            {
+              "nom": "3robi",
+              "mbid": "11224bdf-9dd9-486a-b4c2-2a3df0be7c3f"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1217,7 +1813,17 @@
           "titre": "Reste Trankil",
           "duree": "3:20",
           "duree_ms": 199782,
-          "mbid": "8c089232-8a55-44c4-b9b0-eb1ea56e810e"
+          "mbid": "8c089232-8a55-44c4-b9b0-eb1ea56e810e",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         }
       ]
     },
@@ -1251,7 +1857,17 @@
           "titre": "BELLE VIE",
           "duree": "3:04",
           "duree_ms": 184000,
-          "mbid": "e06c5b3a-c338-4630-b7a5-d768584ea865"
+          "mbid": "e06c5b3a-c338-4630-b7a5-d768584ea865",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1259,7 +1875,17 @@
           "titre": "DÉSESPOIR",
           "duree": "2:44",
           "duree_ms": 164000,
-          "mbid": "97904fcd-c2b5-421c-b0b4-22fa2a9bb670"
+          "mbid": "97904fcd-c2b5-421c-b0b4-22fa2a9bb670",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Guy2Bezbar",
+              "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1275,7 +1901,17 @@
           "titre": "PICHICHI",
           "duree": "3:24",
           "duree_ms": 203513,
-          "mbid": "40e19709-3ede-4065-9e9d-02a6976d34f8"
+          "mbid": "40e19709-3ede-4065-9e9d-02a6976d34f8",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Bimbim",
+              "mbid": "4a8cba84-fa7f-4066-b739-3d0706bb2249"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1283,7 +1919,17 @@
           "titre": "MEA CULPA",
           "duree": "2:39",
           "duree_ms": 159080,
-          "mbid": "c8b3b73e-3d92-4e1d-b124-1f0c3ef67ccc"
+          "mbid": "c8b3b73e-3d92-4e1d-b124-1f0c3ef67ccc",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Imen Es",
+              "mbid": "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1291,7 +1937,17 @@
           "titre": "1ER RÔLE",
           "duree": "3:02",
           "duree_ms": 182400,
-          "mbid": "2d698844-be73-49c5-82c5-d40306fef651"
+          "mbid": "2d698844-be73-49c5-82c5-d40306fef651",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Ouenza",
+              "mbid": "f3218f32-1945-4201-9a00-e0bfefd35aa4"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1299,7 +1955,17 @@
           "titre": "+2SANG12",
           "duree": "2:33",
           "duree_ms": 153141,
-          "mbid": "e4f1a4cd-8e5f-46fa-9b4e-91128b0f1a62"
+          "mbid": "e4f1a4cd-8e5f-46fa-9b4e-91128b0f1a62",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "La Fouine",
+              "mbid": "998f1ece-a2b0-47d2-93df-17553430ab73"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1307,7 +1973,17 @@
           "titre": "GOLAZO",
           "duree": "3:06",
           "duree_ms": 185930,
-          "mbid": "4aaabe9b-f517-41d8-a51d-1ed618ed2d40"
+          "mbid": "4aaabe9b-f517-41d8-a51d-1ed618ed2d40",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Dibson",
+              "mbid": "7a572540-2f76-49ae-93f4-e1b3ecdcfcce"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -1323,7 +1999,17 @@
           "titre": "VIENS LÀ",
           "duree": "2:28",
           "duree_ms": 147840,
-          "mbid": "1ea8e100-9e7b-4fa7-ae94-81657df28e8a"
+          "mbid": "1ea8e100-9e7b-4fa7-ae94-81657df28e8a",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1331,7 +2017,17 @@
           "titre": "+34",
           "duree": "4:29",
           "duree_ms": 269307,
-          "mbid": "6469504c-6621-454c-b8f3-ae5429182c7c"
+          "mbid": "6469504c-6621-454c-b8f3-ae5429182c7c",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1339,7 +2035,21 @@
           "titre": "BPM",
           "duree": "4:19",
           "duree_ms": 259480,
-          "mbid": "a17045aa-462f-4752-9e2d-5b02f8f664d1"
+          "mbid": "a17045aa-462f-4752-9e2d-5b02f8f664d1",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Sam’s",
+              "mbid": "fa4d8f21-133a-4dab-9e68-eea825f23ab1"
+            },
+            {
+              "nom": "Soso Maness",
+              "mbid": "4b069a10-27f6-49a4-95bf-09964ada481e"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1347,7 +2057,17 @@
           "titre": "Petit à petit",
           "duree": "2:57",
           "duree_ms": 177200,
-          "mbid": "1f3a7db4-c350-47dc-ad93-16a71f164f13"
+          "mbid": "1f3a7db4-c350-47dc-ad93-16a71f164f13",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1355,7 +2075,21 @@
           "titre": "Street Fighter",
           "duree": "2:26",
           "duree_ms": 145747,
-          "mbid": "ced9e1ed-e761-46ec-b09e-ef0d7c48d35f"
+          "mbid": "ced9e1ed-e761-46ec-b09e-ef0d7c48d35f",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "Doums",
+              "mbid": "1a38eb50-a481-439b-8f03-1a4ea511d682"
+            },
+            {
+              "nom": "Lesram",
+              "mbid": "a20a43a5-d390-4c58-8d81-aaecfbcf6213"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1363,7 +2097,21 @@
           "titre": "L’amour du risque",
           "duree": "3:22",
           "duree_ms": 201907,
-          "mbid": "d5626fc4-0164-4a46-827e-0d34bcea4853"
+          "mbid": "d5626fc4-0164-4a46-827e-0d34bcea4853",
+          "artistes": [
+            {
+              "nom": "Mister You",
+              "mbid": "c614004f-7450-4172-b6fd-37ea95af1214"
+            },
+            {
+              "nom": "SAF",
+              "mbid": "d56050e0-3013-4a1a-bb15-96e34163e51a"
+            },
+            {
+              "nom": "Bolémvn",
+              "mbid": "3632432d-17a0-4fc7-b7b7-5f598a7d29b7"
+            }
+          ]
         }
       ]
     }

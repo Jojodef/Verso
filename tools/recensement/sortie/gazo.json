@@ -56,7 +56,17 @@
           "titre": "Cache cou",
           "duree": null,
           "duree_ms": null,
-          "mbid": "e2886e67-1873-46f1-9279-4c79e38bbfd6"
+          "mbid": "e2886e67-1873-46f1-9279-4c79e38bbfd6",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Hache-P",
+              "mbid": "888d2f6d-4a8b-4bd7-82ff-940b789b08c1"
+            }
+          ]
         },
         {
           "n": 3,
@@ -70,7 +80,17 @@
           "titre": "Kassav",
           "duree": null,
           "duree_ms": null,
-          "mbid": "0b82d9fc-d02f-479b-82c8-5139a4a1f9a4"
+          "mbid": "0b82d9fc-d02f-479b-82c8-5139a4a1f9a4",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 5,
@@ -84,14 +104,38 @@
           "titre": "On a",
           "duree": null,
           "duree_ms": null,
-          "mbid": "3262bb92-9330-4236-b4c6-4afcc1186945"
+          "mbid": "3262bb92-9330-4236-b4c6-4afcc1186945",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Luciano",
+              "mbid": "4600b3b7-57ad-410d-b65d-ca0df36822dd"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "Go",
           "duree": null,
           "duree_ms": null,
-          "mbid": "862020e3-2242-4b7b-9dd5-61293977396f"
+          "mbid": "862020e3-2242-4b7b-9dd5-61293977396f",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Landy",
+              "mbid": "37d9780b-f2df-4e48-b1ef-1b4f7104fb03"
+            },
+            {
+              "nom": "Franglish",
+              "mbid": "ad29aaaf-c93b-4841-8730-380a2c85986a"
+            }
+          ]
         },
         {
           "n": 8,
@@ -105,7 +149,17 @@
           "titre": "Drill FR 5",
           "duree": null,
           "duree_ms": null,
-          "mbid": "370902cf-189b-486b-b178-c338d32b134d"
+          "mbid": "370902cf-189b-486b-b178-c338d32b134d",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 10,
@@ -140,7 +194,21 @@
           "titre": "Mon cher",
           "duree": null,
           "duree_ms": null,
-          "mbid": "c6d5a1c0-8c18-4007-a97a-2ad2c836c3ad"
+          "mbid": "c6d5a1c0-8c18-4007-a97a-2ad2c836c3ad",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Pa Salieu",
+              "mbid": "03100b87-7d27-4d56-b049-2007599656cc"
+            },
+            {
+              "nom": "Unknown T",
+              "mbid": "a688dc7a-c743-4ec2-9355-c3dcdb30bf0e"
+            }
+          ]
         },
         {
           "n": 15,
@@ -187,7 +255,17 @@
           "titre": "BODIES",
           "duree": "2:46",
           "duree_ms": 166373,
-          "mbid": "da31d88d-03e9-4284-aabb-16a90713e73a"
+          "mbid": "da31d88d-03e9-4284-aabb-16a90713e73a",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
         },
         {
           "n": 3,
@@ -215,14 +293,34 @@
           "titre": "M.A.L.A",
           "duree": "3:47",
           "duree_ms": 226680,
-          "mbid": "a71ed7da-5616-4f7f-a6a3-de30f5eebc18"
+          "mbid": "a71ed7da-5616-4f7f-a6a3-de30f5eebc18",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "M Huncho",
+              "mbid": "c3b7ef53-5082-4606-ab6f-f500fa2c7b1c"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "GRA GRA BOOM",
           "duree": "3:28",
           "duree_ms": 208413,
-          "mbid": "1c4e7f76-27c3-437b-8c8e-78cfe0c7145f"
+          "mbid": "1c4e7f76-27c3-437b-8c8e-78cfe0c7145f",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Skread",
+              "mbid": "64a650d2-9b30-4d9b-bc09-e6a2612f60c7"
+            }
+          ]
         },
         {
           "n": 8,
@@ -271,14 +369,34 @@
           "titre": "FLEURS",
           "duree": "3:31",
           "duree_ms": 210933,
-          "mbid": "556758a5-ca56-4cbb-be3f-b4f0ceba586a"
+          "mbid": "556758a5-ca56-4cbb-be3f-b4f0ceba586a",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "MAUVAIS 2X",
           "duree": "3:38",
           "duree_ms": 217946,
-          "mbid": "bbfa19de-b19c-4080-b363-de212f0e798b"
+          "mbid": "bbfa19de-b19c-4080-b363-de212f0e798b",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         }
       ]
     },
@@ -342,7 +460,17 @@
           "titre": "SELELE",
           "duree": "3:17",
           "duree_ms": 197346,
-          "mbid": "9715d227-e73f-4ca6-b772-4279e2390f69"
+          "mbid": "9715d227-e73f-4ca6-b772-4279e2390f69",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Fally Ipupa",
+              "mbid": "455a23c4-ec18-4e87-893d-db79514eb50b"
+            }
+          ]
         },
         {
           "n": 5,
@@ -356,21 +484,51 @@
           "titre": "PURE CODEI",
           "duree": "4:05",
           "duree_ms": 244866,
-          "mbid": "551675b3-8756-400e-bfec-80c75e5f6219"
+          "mbid": "551675b3-8756-400e-bfec-80c75e5f6219",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Yamê",
+              "mbid": "9746cc74-449a-433a-90cd-d85a96bd799a"
+            }
+          ]
         },
         {
           "n": 7,
           "titre": "WEMBY",
           "duree": "3:01",
           "duree_ms": 180893,
-          "mbid": "5aa7fba9-e42f-44d0-99cc-7a7e4c0269e4"
+          "mbid": "5aa7fba9-e42f-44d0-99cc-7a7e4c0269e4",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Offset",
+              "mbid": "92631c53-91ed-48f5-a09d-a104ba69cdc7"
+            }
+          ]
         },
         {
           "n": 8,
           "titre": "BIRTHDAY",
           "duree": "3:33",
           "duree_ms": 213133,
-          "mbid": "d61914e6-793b-4ef1-8d67-b2c125f0cb98"
+          "mbid": "d61914e6-793b-4ef1-8d67-b2c125f0cb98",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 9,
@@ -384,14 +542,34 @@
           "titre": "FIESTA",
           "duree": "2:56",
           "duree_ms": 176280,
-          "mbid": "755ffad8-6a1a-402f-9b37-dd8803bce516"
+          "mbid": "755ffad8-6a1a-402f-9b37-dd8803bce516",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Morad",
+              "mbid": "ebca1d88-3991-48e4-bd79-2f219f9c2342"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "OPTIMALE",
           "duree": "3:04",
           "duree_ms": 184186,
-          "mbid": "9c531168-c9a2-43da-9c5e-22299919858a"
+          "mbid": "9c531168-c9a2-43da-9c5e-22299919858a",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "Orelsan",
+              "mbid": "6cad3ce5-6380-4594-a8da-ae7d273b683d"
+            }
+          ]
         },
         {
           "n": 12,
@@ -412,7 +590,17 @@
           "titre": "POP",
           "duree": "3:36",
           "duree_ms": 216261,
-          "mbid": "5e580fa3-dbf3-4ad2-8b1e-397e12a68065"
+          "mbid": "5e580fa3-dbf3-4ad2-8b1e-397e12a68065",
+          "artistes": [
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            },
+            {
+              "nom": "La Mano 1.9",
+              "mbid": "c0da285a-81ad-41a2-8d04-d4a7e6cfb90c"
+            }
+          ]
         },
         {
           "n": 15,

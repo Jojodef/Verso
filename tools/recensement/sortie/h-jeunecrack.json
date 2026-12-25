@@ -48,7 +48,17 @@
           "titre": "Νεφέλαι",
           "duree": null,
           "duree_ms": null,
-          "mbid": "2b3d94d9-728c-40be-b629-a4a5afba392d"
+          "mbid": "2b3d94d9-728c-40be-b629-a4a5afba392d",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Nyluu",
+              "mbid": "8181cd1a-e5fe-4111-b24f-575179a365b2"
+            }
+          ]
         },
         {
           "n": 3,
@@ -156,7 +166,21 @@
           "titre": "Tony Montagne",
           "duree": "2:11",
           "duree_ms": 131000,
-          "mbid": "b4a274c1-97ca-4f39-bee5-5014b2909fce"
+          "mbid": "b4a274c1-97ca-4f39-bee5-5014b2909fce",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Yalna",
+              "mbid": "7aea1480-b95f-44be-b6c6-c22fb0240c9f"
+            },
+            {
+              "nom": "Babyboo",
+              "mbid": "b5df4556-5754-439a-b067-75979890dea0"
+            }
+          ]
         },
         {
           "n": 2,
@@ -170,7 +194,21 @@
           "titre": "Finesse & Ferb",
           "duree": "3:01",
           "duree_ms": 181000,
-          "mbid": "30625d5a-a847-4a13-9e1f-4d6cd8579f79"
+          "mbid": "30625d5a-a847-4a13-9e1f-4d6cd8579f79",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Yalna",
+              "mbid": "7aea1480-b95f-44be-b6c6-c22fb0240c9f"
+            },
+            {
+              "nom": "Babyboo",
+              "mbid": "b5df4556-5754-439a-b067-75979890dea0"
+            }
+          ]
         },
         {
           "n": 4,
@@ -184,7 +222,21 @@
           "titre": "Inspecteur Gachette",
           "duree": "2:31",
           "duree_ms": 151000,
-          "mbid": "b580deb5-2bb4-4cfd-8fcc-ff40da2a589d"
+          "mbid": "b580deb5-2bb4-4cfd-8fcc-ff40da2a589d",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Yalna",
+              "mbid": "7aea1480-b95f-44be-b6c6-c22fb0240c9f"
+            },
+            {
+              "nom": "Babyboo",
+              "mbid": "b5df4556-5754-439a-b067-75979890dea0"
+            }
+          ]
         },
         {
           "n": 6,
@@ -299,35 +351,85 @@
           "titre": "Mauvaise musique",
           "duree": "3:12",
           "duree_ms": 192000,
-          "mbid": "6f7b8521-182c-4c26-ba78-57a300d16dab"
+          "mbid": "6f7b8521-182c-4c26-ba78-57a300d16dab",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Beamer",
+              "mbid": "6039d68d-124b-472e-81ea-388dafeb95eb"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "Dérapages",
           "duree": "2:51",
           "duree_ms": 171000,
-          "mbid": "7f05a827-314f-48ab-8388-7b12fe033b27"
+          "mbid": "7f05a827-314f-48ab-8388-7b12fe033b27",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Beamer",
+              "mbid": "6039d68d-124b-472e-81ea-388dafeb95eb"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Freestyle Disco",
           "duree": "2:08",
           "duree_ms": 128000,
-          "mbid": "14753130-416b-426c-9011-3af0701daa0e"
+          "mbid": "14753130-416b-426c-9011-3af0701daa0e",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Beamer",
+              "mbid": "6039d68d-124b-472e-81ea-388dafeb95eb"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Julian Assange",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "7eb64d7d-0cdd-4e1a-8deb-52214b387b79"
+          "mbid": "7eb64d7d-0cdd-4e1a-8deb-52214b387b79",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Beamer",
+              "mbid": "6039d68d-124b-472e-81ea-388dafeb95eb"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "Demi tour",
           "duree": "2:53",
           "duree_ms": 173000,
-          "mbid": "cb2112db-1e0d-4d54-a488-cf9f410728cf"
+          "mbid": "cb2112db-1e0d-4d54-a488-cf9f410728cf",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Beamer",
+              "mbid": "6039d68d-124b-472e-81ea-388dafeb95eb"
+            }
+          ]
         }
       ]
     },
@@ -360,35 +462,85 @@
           "titre": "Les Lois du Karma",
           "duree": null,
           "duree_ms": null,
-          "mbid": "de923432-62df-4388-9cf4-88a2c592fca8"
+          "mbid": "de923432-62df-4388-9cf4-88a2c592fca8",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Bricksy & 3G",
+              "mbid": "ee6ebb8e-8e71-4ff1-ac4f-e7c70778367e"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "Igloo",
           "duree": null,
           "duree_ms": null,
-          "mbid": "1eefcccc-d6af-403d-8dd2-317b84705b6b"
+          "mbid": "1eefcccc-d6af-403d-8dd2-317b84705b6b",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Bricksy & 3G",
+              "mbid": "ee6ebb8e-8e71-4ff1-ac4f-e7c70778367e"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Pamela Anderson",
           "duree": null,
           "duree_ms": null,
-          "mbid": "3bcfedd1-2fe6-4d06-996b-afa1a65c1f96"
+          "mbid": "3bcfedd1-2fe6-4d06-996b-afa1a65c1f96",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Bricksy & 3G",
+              "mbid": "ee6ebb8e-8e71-4ff1-ac4f-e7c70778367e"
+            }
+          ]
         },
         {
           "n": 4,
           "titre": "Pirlo",
           "duree": null,
           "duree_ms": null,
-          "mbid": "e027038e-cc1d-4432-86bc-29da89a299ac"
+          "mbid": "e027038e-cc1d-4432-86bc-29da89a299ac",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Bricksy & 3G",
+              "mbid": "ee6ebb8e-8e71-4ff1-ac4f-e7c70778367e"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "Cactus",
           "duree": null,
           "duree_ms": null,
-          "mbid": "600edec4-28fc-493e-a395-2e95e724a90a"
+          "mbid": "600edec4-28fc-493e-a395-2e95e724a90a",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Bricksy & 3G",
+              "mbid": "ee6ebb8e-8e71-4ff1-ac4f-e7c70778367e"
+            }
+          ]
         }
       ]
     },
@@ -566,7 +718,33 @@
           "titre": "Opale Système",
           "duree": "3:07",
           "duree_ms": 186813,
-          "mbid": "f4dee30e-b8a5-44ae-9986-907acaf1c80e"
+          "mbid": "f4dee30e-b8a5-44ae-9986-907acaf1c80e",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Nocif",
+              "mbid": "a8715bd6-d80e-4f58-bdff-5291a3f90a1e"
+            },
+            {
+              "nom": "Yalna",
+              "mbid": "7aea1480-b95f-44be-b6c6-c22fb0240c9f"
+            },
+            {
+              "nom": "Babyboo",
+              "mbid": "b5df4556-5754-439a-b067-75979890dea0"
+            },
+            {
+              "nom": "$knny",
+              "mbid": "36c89be7-c1da-4be6-9b90-9df847629708"
+            },
+            {
+              "nom": "Esone",
+              "mbid": "960251ab-80d0-4611-84d4-0b24d78b11c1"
+            }
+          ]
         },
         {
           "n": 11,
@@ -606,21 +784,55 @@
           "titre": "La preuve",
           "duree": "2:40",
           "duree_ms": 160000,
-          "mbid": "dc623b29-48f7-4c31-80c8-9e519c2b6622"
+          "mbid": "dc623b29-48f7-4c31-80c8-9e519c2b6622",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Hologram Lo’",
+              "mbid": "f3d01a40-f9eb-477e-b404-2e2d128f7d37"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "Bah oui",
           "duree": "2:31",
           "duree_ms": 151000,
-          "mbid": "997f5c15-9653-488f-bed1-e02743237385"
+          "mbid": "997f5c15-9653-488f-bed1-e02743237385",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Hologram Lo’",
+              "mbid": "f3d01a40-f9eb-477e-b404-2e2d128f7d37"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "Joue la comme",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "3118cd72-555d-45b3-8fa0-92d84ec6fcd6"
+          "mbid": "3118cd72-555d-45b3-8fa0-92d84ec6fcd6",
+          "artistes": [
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            },
+            {
+              "nom": "Hologram Lo’",
+              "mbid": "f3d01a40-f9eb-477e-b404-2e2d128f7d37"
+            },
+            {
+              "nom": "Infinit’",
+              "mbid": "705f2dd9-8e8a-4d43-aa4c-c8bf1049077e"
+            }
+          ]
         }
       ]
     },
@@ -653,21 +865,51 @@
           "titre": "Catenaccio",
           "duree": "3:05",
           "duree_ms": 185442,
-          "mbid": "cf0d70ae-11fb-440d-abd9-87cccd882955"
+          "mbid": "cf0d70ae-11fb-440d-abd9-87cccd882955",
+          "artistes": [
+            {
+              "nom": "Mairo",
+              "mbid": "c02f19ae-33b4-44c0-8cbf-d04d7c2ac5ee"
+            },
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            }
+          ]
         },
         {
           "n": 2,
           "titre": "Fast Learner",
           "duree": "3:08",
           "duree_ms": 188203,
-          "mbid": "c0fa0a0a-c1b5-45e8-b7d2-87064c97536f"
+          "mbid": "c0fa0a0a-c1b5-45e8-b7d2-87064c97536f",
+          "artistes": [
+            {
+              "nom": "Mairo",
+              "mbid": "c02f19ae-33b4-44c0-8cbf-d04d7c2ac5ee"
+            },
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            }
+          ]
         },
         {
           "n": 3,
           "titre": "L’acide et la base",
           "duree": "3:03",
           "duree_ms": 183423,
-          "mbid": "0f76ec27-3748-4f27-9f4f-3c7b8d9860b9"
+          "mbid": "0f76ec27-3748-4f27-9f4f-3c7b8d9860b9",
+          "artistes": [
+            {
+              "nom": "Mairo",
+              "mbid": "c02f19ae-33b4-44c0-8cbf-d04d7c2ac5ee"
+            },
+            {
+              "nom": "H JeuneCrack",
+              "mbid": "15b7fc10-a5f5-4258-ade0-3f5f2ac812f6"
+            }
+          ]
         }
       ]
     },

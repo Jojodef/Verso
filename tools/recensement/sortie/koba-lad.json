@@ -140,7 +140,21 @@
           "titre": "Seven Binks",
           "duree": "3:36",
           "duree_ms": 216040,
-          "mbid": "52b74bd5-d5e8-4b0c-bfcd-714aa55b0be3"
+          "mbid": "52b74bd5-d5e8-4b0c-bfcd-714aa55b0be3",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Bolémvn",
+              "mbid": "3632432d-17a0-4fc7-b7b7-5f598a7d29b7"
+            },
+            {
+              "nom": "Mafia Spartiate",
+              "mbid": "3c052bce-28f5-4f30-a153-a03c57fe920e"
+            }
+          ]
         },
         {
           "n": 14,
@@ -234,7 +248,17 @@
           "titre": "Matin",
           "duree": "3:36",
           "duree_ms": 215880,
-          "mbid": "f7b62de5-9659-442d-adff-4b68743a9915"
+          "mbid": "f7b62de5-9659-442d-adff-4b68743a9915",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            }
+          ]
         },
         {
           "n": 5,
@@ -269,7 +293,17 @@
           "titre": "Quotidien",
           "duree": "3:14",
           "duree_ms": 194067,
-          "mbid": "55087692-8620-4a67-b254-d79ebb5d1bbd"
+          "mbid": "55087692-8620-4a67-b254-d79ebb5d1bbd",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 10,
@@ -304,7 +338,17 @@
           "titre": "RR 9.1",
           "duree": "3:21",
           "duree_ms": 200507,
-          "mbid": "fdde3d58-3b02-4e58-8fb1-e3e3ce263dac"
+          "mbid": "fdde3d58-3b02-4e58-8fb1-e3e3ce263dac",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 15,
@@ -363,7 +407,17 @@
           "titre": "Pas de reine",
           "duree": "3:20",
           "duree_ms": 200000,
-          "mbid": "d39c9ce9-0650-4f95-bec5-e24b079ef515"
+          "mbid": "d39c9ce9-0650-4f95-bec5-e24b079ef515",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            }
+          ]
         },
         {
           "n": 4,
@@ -391,7 +445,17 @@
           "titre": "7 sur 7",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "5ed944c4-2d90-40c7-b422-6a00e33346ed"
+          "mbid": "5ed944c4-2d90-40c7-b422-6a00e33346ed",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            }
+          ]
         },
         {
           "n": 8,
@@ -412,7 +476,17 @@
           "titre": "Encore",
           "duree": "3:28",
           "duree_ms": 208000,
-          "mbid": "e70e979a-39a4-435b-be56-fb44e5c0de87"
+          "mbid": "e70e979a-39a4-435b-be56-fb44e5c0de87",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 11,
@@ -426,7 +500,17 @@
           "titre": "Omar",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "94079bc8-c785-48fd-b53e-647ce94aba7c"
+          "mbid": "94079bc8-c785-48fd-b53e-647ce94aba7c",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
         },
         {
           "n": 13,
@@ -440,7 +524,21 @@
           "titre": "Coffre plein",
           "duree": "3:40",
           "duree_ms": 220000,
-          "mbid": "083ff3b5-1ec7-4241-a8f3-40bba9119d2b"
+          "mbid": "083ff3b5-1ec7-4241-a8f3-40bba9119d2b",
+          "artistes": [
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
         },
         {
           "n": 15,
