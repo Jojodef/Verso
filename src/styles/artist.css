@@ -77,17 +77,13 @@
   inset: -0.6rem -0.4rem;
 }
 
-/* rangée d'albums : titres sur deux lignes (une seule les coupait), première pochette alignée sur la marge */
+/* rangée d'albums : première pochette alignée sur la marge */
 .ar-albums .row {
   scroll-padding-inline: 0.3rem;
 }
-.ar-albums .tl h3 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  min-height: 2.6em;
+/* sous la pochette, le texte avance sous la place réservée au disque : la note et le favori tiennent sur une ligne */
+.ar-albums .tl.has-disc > :not(.tlc) {
+  margin-right: -2.5rem;
 }
 
 /* photo fournie (data/photos-maison.js) : portrait détouré sur une lueur ambre, centré sur petit écran */

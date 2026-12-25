@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useApp } from './AppContext.jsx';
+import { usePlayer } from './PlayerContext.jsx';
 
 /** Sursis d'un son qu'on vient de noter (ms) ; l'effacement de sa carte (.tl.part) tient dedans. */
 const LINGER = 700;
@@ -7,7 +8,7 @@ const LINGER = 700;
 const ATTENTE_MAX = 10000;
 
 /**
- * Pour « Sons à noter » (ou les albums, `kind` = 'a', sous le filtre « Pas noté ») : `hidden(id)` dit si ce titre, noté,
+ * Pour les « Sons » à noter (ou les albums, `kind` = 'a', sous le filtre « Pas noté ») : `hidden(id)` dit si ce titre, noté,
  * doit en sortir. Celui qu'on vient de noter ici reste un instant
  * (`leaving`) : on voit sa note, et un deuxième appui ne tombe pas sur la carte suivante.
  * `attente` : une session est ouverte mais ses notes ne sont pas encore lues, on ne sait pas quoi cacher.
@@ -36,6 +37,12 @@ export function useHideRated(kind = 's') {
     id => !!st.r[kind + ':' + id] && !!last && last !== seen && last.key === kind + ':' + id,
     [st.r, last, seen, kind]
   );
-  const hidden = useCallback(id => !!st.r[kind + ':' + id] && !leaving(id), [st.r, leaving, kind]);
+  // un son qu'on note pendant qu'on l'écoute reste là tant que l'extrait joue : sa ligne porte le bouton pause
+  const { p } = usePlayer();
+  const playing = kind === 's' && p.on ? p.s : null;
+  const hidden = useCallback(
+    id => !!st.r[kind + ':' + id] && !leaving(id) && id !== playing,
+    [st.r, leaving, kind, playing]
+  );
   return { hidden, leaving, attente: lecture && !trop };
 }

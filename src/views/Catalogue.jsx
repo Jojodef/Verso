@@ -1,6 +1,7 @@
 /* « Voir tout » de l'accueil : tous les albums, ou tous les sons à noter, du raccourci choisi (st.hf). */
 import { useMemo } from 'react';
-import { AlbumTile, SoundSkeleton, SoundTile } from '../components/cards/Tiles.jsx';
+import { AlbumTile } from '../components/cards/Tiles.jsx';
+import SongRow, { SongSkeleton } from '../components/cards/SongRow.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import { useApp } from '../store/AppContext.jsx';
@@ -83,22 +84,22 @@ export default function Catalogue() {
       </div>
       {panel.open ? <FilterPanel className="mb-5" /> : null}
       {wait ? (
-        <div className="tlg">
+        <ul className="slist">
           {[1, 2, 3, 4].map(n => (
-            <SoundSkeleton key={'sq' + n} />
+            <SongSkeleton key={'sq' + n} />
           ))}
-        </div>
+        </ul>
+      ) : list.length && sons ? (
+        <ul className="slist">
+          {list.slice(0, n).map(i => (
+            <SongRow key={i} id={i} leaving={!done && leaving(i)} />
+          ))}
+        </ul>
       ) : list.length ? (
         <div className="tlg" role="list">
-          {list
-            .slice(0, n)
-            .map(i =>
-              sons ? (
-                <SoundTile key={i} id={i} leaving={!done && leaving(i)} />
-              ) : (
-                <AlbumTile key={i} id={i} leaving={fi.note === 'none' && disque.leaving(i)} />
-              )
-            )}
+          {list.slice(0, n).map(i => (
+            <AlbumTile key={i} id={i} leaving={fi.note === 'none' && disque.leaving(i)} />
+          ))}
         </div>
       ) : activeCount(fi) ? (
         <NoMatch quoi={sons ? 'son' : 'album'} />

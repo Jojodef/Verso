@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AL, S } from '../data/index.js';
-import { albumsOf, frontOf, ratedOf, soundsOf } from './selection.js';
+import { albumsOf, frontOf, ratedOf, sansPochettesVues, sansSingles, soundsOf } from './selection.js';
 
 const ids = albumsOf('all');
 const rated =
@@ -49,4 +49,16 @@ test('notés : tous les sons notés du raccourci, pas seulement ceux proposés',
   };
   assert.deepEqual(ratedOf(ids, r), [AL[album].tr[1], AL[album].tr[3]]);
   assert.deepEqual(ratedOf([], r), []);
+});
+
+test('vue « Tout » : aucun son des albums du carrousel, et une pochette une seule fois', () => {
+  const shown = sansSingles(ids).slice(0, 24),
+    [a, b] = sansSingles(ids)
+      .slice(30)
+      .filter(i => AL[i].tr.length > 2),
+    songs = [AL[shown[0]].tr[0], AL[a].tr[0], AL[a].tr[1], AL[b].tr[2], AL[shown[23]].tr[1]];
+  assert.deepEqual(sansPochettesVues(songs, shown), [AL[a].tr[0], AL[b].tr[2]]);
+  const reste = sansPochettesVues(soundsOf(ids, []), shown);
+  assert.ok(reste.length >= 24 && reste.every(s => !shown.includes(S[s].al)));
+  assert.equal(new Set(reste.map(s => S[s].al)).size, reste.length);
 });

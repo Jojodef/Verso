@@ -1,4 +1,4 @@
-import { Children, useEffect, useRef, useState } from 'react';
+import { Children, useEffect, useRef } from 'react';
 import Icon from './Icon.jsx';
 
 const scrollRow = (id, d) => {
@@ -7,53 +7,32 @@ const scrollRow = (id, d) => {
 };
 
 /** Rangée horizontale défilante ; les flèches ← → du clavier la font défiler quand le focus est dedans.
- *  Les boutons fléchés n'apparaissent que si la rangée déborde. */
-export function Row({ id, list = false, children }) {
+ *  Aucun bouton n'est posé sur les cartes : les flèches à la souris sont dans le titre de la rangée (`Arrows`).
+ *  `onOverflow` dit si la rangée déborde, pour ne les montrer qu'à ce moment. */
+export function Row({ id, list = false, onOverflow, children }) {
   const ref = useRef(null);
-  const [deborde, setDeborde] = useState(false);
   const n = Children.count(children);
   useEffect(() => {
+    if (!onOverflow) return;
     const el = ref.current;
-    const ro = new ResizeObserver(() => setDeborde(el.scrollWidth > el.clientWidth + 1));
+    const ro = new ResizeObserver(() => onOverflow(el.scrollWidth > el.clientWidth + 1));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [n]);
+  }, [n, onOverflow]);
   return (
-    <div className="rowx">
-      <div
-        ref={ref}
-        id={id}
-        className="row"
-        role={list ? 'list' : undefined}
-        onKeyDown={e => {
-          if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.tagName !== 'INPUT') {
-            e.preventDefault();
-            scrollRow(id, e.key === 'ArrowRight' ? 1 : -1);
-          }
-        }}
-      >
-        {children}
-      </div>
-      {deborde ? (
-        <>
-          <button
-            className="rowx-b l"
-            onClick={() => scrollRow(id, -1)}
-            aria-label="Défiler vers la gauche"
-            tabIndex={-1}
-          >
-            <Icon n="l" />
-          </button>
-          <button
-            className="rowx-b r"
-            onClick={() => scrollRow(id, 1)}
-            aria-label="Défiler vers la droite"
-            tabIndex={-1}
-          >
-            <Icon n="r" />
-          </button>
-        </>
-      ) : null}
+    <div
+      ref={ref}
+      id={id}
+      className="row"
+      role={list ? 'list' : undefined}
+      onKeyDown={e => {
+        if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.tagName !== 'INPUT') {
+          e.preventDefault();
+          scrollRow(id, e.key === 'ArrowRight' ? 1 : -1);
+        }
+      }}
+    >
+      {children}
     </div>
   );
 }

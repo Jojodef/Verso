@@ -272,26 +272,3 @@
 .cb-quadruple-diamant {
   background: var(--gl-bg-d, #181918);
 }
-
-/* flèches flottantes de part et d'autre d'une rangée (verre fumé) */
-.rowx {
-  position: relative;
-}
-.rowx-b {
-  position: absolute;
-  z-index: 6;
-  top: calc(0.6rem + clamp(5rem, 21vw, 6.25rem));
-  transform: translateY(-50%);
-  display: none;
-}
-.rowx-b.l {
-  left: -0.4rem;
-}
-.rowx-b.r {
-  right: -0.4rem;
-}
-@media (min-width: 640px) {
-  .rowx-b {
-    display: grid;
-  }
-}
