@@ -493,8 +493,11 @@ export function reducer(st, a) {
       return { ...st, ed: null };
     case 'edv': {
       const n = st.edl.length,
-        i = st.edl.indexOf(st.ed);
-      return { ...st, ed: st.edl[(i + a.d + n) % n] };
+        i = st.edl.indexOf(st.ed),
+        ed = st.edl[(i + a.d + n) % n];
+      // « Charger la vidéo » vaut pour l'edit affiché : le suivant redemande. Dans une liste d'un seul edit, on reste sur
+      // la même vidéo, qu'on ne coupe pas.
+      return { ...st, ed, edtt: ed === st.ed && st.edtt };
     }
     case 'edits': {
       // lecture de la table, à chaque retour sur l'accueil : list null = elle a échoué, on garde ce qu'on avait. La même
