@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useApp } from './AppContext.jsx';
 
 /** Sursis d'un son qu'on vient de noter (ms) ; l'effacement de sa carte (.tl.part) tient dedans. */
@@ -30,7 +30,11 @@ export function useHideRated() {
       setTrop(false);
     };
   }, [lecture]);
-  const rated = id => !!st.r['s:' + id];
-  const leaving = id => rated(id) && !!last && last !== seen && last.key === 's:' + id;
-  return { hidden: id => rated(id) && !leaving(id), leaving, attente: lecture && !trop };
+  // stables tant que les notes ne bougent pas : les listes filtrées avec `hidden` ne se recalculent pas pour rien
+  const leaving = useCallback(
+    id => !!st.r['s:' + id] && !!last && last !== seen && last.key === 's:' + id,
+    [st.r, last, seen]
+  );
+  const hidden = useCallback(id => !!st.r['s:' + id] && !leaving(id), [st.r, leaving]);
+  return { hidden, leaving, attente: lecture && !trop };
 }

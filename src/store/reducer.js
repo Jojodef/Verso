@@ -471,12 +471,12 @@ export function reducer(st, a) {
         i = st.edl.indexOf(st.ed);
       return { ...st, ed: st.edl[(i + a.d + n) % n] };
     }
-    case 'edits': // lecture de la table : list null = elle a échoué, on garde ce qu'on avait
-      return {
-        ...st,
-        ecReady: true,
-        ec: a.list || st.ec,
-      };
+    case 'edits': {
+      // lecture de la table, à chaque retour sur l'accueil : list null = elle a échoué, on garde ce qu'on avait. La même
+      // liste ne change rien, sinon toute la page serait reconstruite juste après s'être affichée.
+      const ec = a.list && JSON.stringify(a.list) !== JSON.stringify(st.ec) ? a.list : st.ec;
+      return st.ecReady && ec === st.ec ? st : { ...st, ecReady: true, ec };
+    }
     case 'edd': {
       // supprimer un de ses edits
       if (EDA(st).find(e => e.id === a.id)?.u !== '*') return st;

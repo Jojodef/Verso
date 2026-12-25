@@ -8,6 +8,7 @@ import { songsWithPl } from '../store/selectors.js';
 import { FL, albumsOf, ratedOf, sansSingles, soundsOf } from '../store/selection.js';
 import { useNav } from '../store/useNav.js';
 import { useHideRated } from '../store/useHideRated.js';
+import { useProgressive } from '../store/useProgressive.js';
 
 export default function Catalogue() {
   const { st, dispatch } = useApp();
@@ -17,16 +18,18 @@ export default function Catalogue() {
     done = sons && st.sf === 'done'; // sons : à noter, ou déjà notés
   const ids = useMemo(() => albumsOf(st.hf), [st.hf]);
   const wait = sons && attente; // notes du compte pas encore lues : ni liste ni compte
-  const noted = sons ? ratedOf(ids, st.r) : [];
-  const list = !sons
-    ? sansSingles(ids)
-    : done
-      ? noted
-      : soundsOf(
-          ids,
-          songsWithPl(st).map(x => x.s),
-          hidden
-        );
+  const noted = useMemo(() => (sons ? ratedOf(ids, st.r) : []), [sons, ids, st.r]);
+  const connus = songsWithPl(st)
+    .map(x => x.s)
+    .join(); // en texte : ne change que si la liste change
+  const aNoter = useMemo(
+    () => (sons && !done ? soundsOf(ids, connus ? connus.split(',') : [], hidden) : []),
+    [sons, done, ids, connus, hidden]
+  );
+  const albums = useMemo(() => sansSingles(ids), [ids]);
+  const list = !sons ? albums : done ? noted : aNoter;
+  // des centaines de cartes : par paquets, au fil du défilement
+  const { n, repere, plus } = useProgressive(list.length, [st.cat, done, st.hf].join());
   const chip = (k, t) => {
     const on = done === (k === 'done');
     return (
@@ -67,9 +70,11 @@ export default function Catalogue() {
         </div>
       ) : list.length ? (
         <div className="tlg" role="list">
-          {list.map(i =>
-            sons ? <SoundTile key={i} id={i} leaving={!done && leaving(i)} /> : <AlbumTile key={i} id={i} />
-          )}
+          {list
+            .slice(0, n)
+            .map(i =>
+              sons ? <SoundTile key={i} id={i} leaving={!done && leaving(i)} /> : <AlbumTile key={i} id={i} />
+            )}
         </div>
       ) : done ? (
         <Empty title="Pas encore de son noté">Note un son : il apparaîtra ici.</Empty>
@@ -78,6 +83,13 @@ export default function Catalogue() {
       ) : (
         <Empty title="Rien ici">Change de raccourci sur l’accueil pour en voir d’autres.</Empty>
       )}
+      {!wait && n < list.length ? (
+        <div ref={repere} className="mt-6 text-center">
+          <button className="btn s" onClick={plus}>
+            Voir plus
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

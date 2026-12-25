@@ -116,6 +116,18 @@ export function SoundTile({ id, leaving = false }) {
   );
 }
 
+/** Dernière carte d'une rangée écourtée : mène à la page « Voir tout ». */
+export function MoreTile({ onClick, children }) {
+  return (
+    <div className="tl tl-fin" role="listitem">
+      <button onClick={onClick}>
+        {children}
+        <Icon n="r" size={20} />
+      </button>
+    </div>
+  );
+}
+
 /** Place d'une carte de son tant que les notes du compte ne sont pas lues : même gabarit que SoundTile, sans contenu. */
 export function SoundSkeleton() {
   return (

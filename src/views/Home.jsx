@@ -1,5 +1,5 @@
 /* Accueil : recherche, albums à noter, sons à noter, top punchlines, edits, punchlines à décrypter. */
-import { useMemo } from 'react';
+import { useDeferredValue, useMemo } from 'react';
 import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
@@ -9,14 +9,17 @@ import { isPropKey } from '../store/proposals.js';
 import { supabase } from '../lib/supabase.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import EdCard from '../components/cards/EdCard.jsx';
-import { AlbumTile, SoundSkeleton, SoundTile } from '../components/cards/Tiles.jsx';
+import { AlbumTile, MoreTile, SoundSkeleton, SoundTile } from '../components/cards/Tiles.jsx';
 import { PlCard } from '../components/Proposals.jsx';
 import Search from '../components/Search.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
 import { Arrows, Row } from '../components/ui/Row.jsx';
 
-const SOUNDS = 24; // tuiles de « Sons à noter » ; la page « Voir tout » les montre tous
+// au plus, par rangée : monter tout le catalogue d'un coup gelait le téléphone ; « Voir tout » montre le reste
+const ALBUMS = 24; // « Albums à la une »
+const SOUNDS = 24; // « Sons à noter »
+const DABORD = 6; // cartes par rangée au premier affichage : de quoi remplir l'écran, le reste suit
 
 /** Titre d'une rangée : le raccourci actif, un lien « Voir tout » à droite et les flèches (grand écran). */
 function ShelfHead({ id, row, title, filter, onAll }) {
@@ -63,16 +66,19 @@ export default function Home() {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const f = st.hf;
+  // false au premier rendu seulement : l'onglet s'affiche tout de suite, le bas de page et la suite des rangées après
+  const tout = useDeferredValue(true, false);
   const ids = useMemo(() => albumsOf(f), [f]);
   const filter = f === 'all' ? '' : FL[f];
   const { hidden, leaving, attente } = useHideRated();
+  const albums = useMemo(() => sansSingles(ids), [ids]);
   const songs = songsWithPl(st),
-    sons = soundsOf(
-      ids,
-      songs.map(x => x.s),
-      hidden
-    ).slice(0, SOUNDS),
-    ranked = rankPl(st, songs),
+    connus = songs.map(x => x.s).join(); // en texte : ne change que si la liste change
+  const sons = useMemo(
+    () => soundsOf(ids, connus ? connus.split(',') : [], hidden).slice(0, SOUNDS),
+    [ids, connus, hidden]
+  );
+  const ranked = rankPl(st, songs),
     tops = ranked.slice(0, 8),
     dq = ranked.filter(k => isPropKey(k) && !explList(st, k).length).slice(0, 5),
     eds = [...EDA(st)].sort((a, b) => edLk(st, b) - edLk(st, a)).slice(0, 8),
@@ -118,9 +124,14 @@ export default function Home() {
           onAll={() => nav({ v: 'cat', cat: 'albums' })}
         />
         <Row key={f} id="une" list>
-          {sansSingles(ids).map(i => (
+          {albums.slice(0, tout ? ALBUMS : DABORD).map(i => (
             <AlbumTile key={i} id={i} />
           ))}
+          {tout && albums.length > ALBUMS ? (
+            <MoreTile key="tous" onClick={() => nav({ v: 'cat', cat: 'albums' })}>
+              Voir les {albums.length} albums
+            </MoreTile>
+          ) : null}
         </Row>
       </section>
 
@@ -144,7 +155,7 @@ export default function Home() {
           {attente ? (
             [1, 2, 3].map(n => <SoundSkeleton key={'sq' + n} />)
           ) : sons.length ? (
-            sons.map(i => <SoundTile key={i} id={i} leaving={leaving(i)} />)
+            sons.slice(0, tout ? SOUNDS : DABORD).map(i => <SoundTile key={i} id={i} leaving={leaving(i)} />)
           ) : ratedOf(ids, st.r).length ? (
             <Empty title="Tout est noté ici">Tes notes sont dans « Voir tout », filtre « Notés ».</Empty>
           ) : (
@@ -153,74 +164,82 @@ export default function Home() {
         </Row>
       </section>
 
-      <section className="py-8">
-        <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-2">
-          <h2 className="sec-t">Top punchlines</h2>
-          <span className="mut pb-1 text-sm">Classées par la communauté</span>
-          <div className="ml-auto flex items-center gap-3">
-            <button className="btn s" onClick={() => dispatch({ type: 'pfo' })}>
-              <Icon n="pl" size={14} />
-              Proposer
-            </button>
-            {tops.length ? <Arrows target="top" /> : null}
-          </div>
-        </div>
-        <p className="mut text-sm">Touche une carte pour monter ton edit 2.5D et choisir sa direction artistique.</p>
-        <Row id="top">
-          {tops.length ? (
-            tops.map((k, i) => <PlCard key={k} k={k} n={i + 1} />)
-          ) : (
-            <Empty title="Pas encore de punchline">Propose la première, depuis ici ou depuis la fiche d’un son.</Empty>
-          )}
-        </Row>
-        <button className="lnk" onClick={() => nav({ v: 'pl' })}>
-          Voir toutes les punchlines →
-        </button>
-      </section>
-
-      <section className="py-8">
-        <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-1">
-          <h2 className="sec-t">Edits de la communauté</h2>
-          <span className="mut pb-1 text-sm">TikTok, Reels, Shorts</span>
-          <div className="ml-auto flex items-center gap-3">
-            <button className="btn s" onClick={() => dispatch({ type: 'npo' })}>
-              <Icon n="pl" size={14} />
-              Poster mon edit
-            </button>
-            {eds.length ? <Arrows target="eds" /> : null}
-          </div>
-        </div>
-        <Row id="eds">
-          {eds.length ? (
-            eds.map(e => <EdCard key={e.id} e={e} list={edIds} />)
-          ) : supabase && !st.ecReady ? (
-            <p className="mut" role="status">
-              Chargement des edits…
+      {tout ? (
+        <>
+          <section className="py-8">
+            <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-2">
+              <h2 className="sec-t">Top punchlines</h2>
+              <span className="mut pb-1 text-sm">Classées par la communauté</span>
+              <div className="ml-auto flex items-center gap-3">
+                <button className="btn s" onClick={() => dispatch({ type: 'pfo' })}>
+                  <Icon n="pl" size={14} />
+                  Proposer
+                </button>
+                {tops.length ? <Arrows target="top" /> : null}
+              </div>
+            </div>
+            <p className="mut text-sm">
+              Touche une carte pour monter ton edit 2.5D et choisir sa direction artistique.
             </p>
-          ) : (
-            <Empty title="Pas encore d’edit">Poste le premier, il apparaîtra ici.</Empty>
-          )}
-        </Row>
-        <button className="lnk" onClick={() => nav({ v: 'ed' })}>
-          Voir tous les edits →
-        </button>
-      </section>
+            <Row id="top">
+              {tops.length ? (
+                tops.map((k, i) => <PlCard key={k} k={k} n={i + 1} />)
+              ) : (
+                <Empty title="Pas encore de punchline">
+                  Propose la première, depuis ici ou depuis la fiche d’un son.
+                </Empty>
+              )}
+            </Row>
+            <button className="lnk" onClick={() => nav({ v: 'pl' })}>
+              Voir toutes les punchlines →
+            </button>
+          </section>
 
-      <section className="py-8">
-        <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-1">
-          <h2 className="sec-t">Punchlines à décrypter</h2>
-          <span className="mut pb-1 text-sm">Tu comprends la ligne ? Explique-la.</span>
-        </div>
-        {dq.length ? (
-          <ul>
-            {dq.map(k => (
-              <Decode key={k} k={k} />
-            ))}
-          </ul>
-        ) : (
-          <Empty title="Rien à décrypter">Les punchlines proposées sans explication apparaîtront ici.</Empty>
-        )}
-      </section>
+          <section className="py-8">
+            <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-1">
+              <h2 className="sec-t">Edits de la communauté</h2>
+              <span className="mut pb-1 text-sm">TikTok, Reels, Shorts</span>
+              <div className="ml-auto flex items-center gap-3">
+                <button className="btn s" onClick={() => dispatch({ type: 'npo' })}>
+                  <Icon n="pl" size={14} />
+                  Poster mon edit
+                </button>
+                {eds.length ? <Arrows target="eds" /> : null}
+              </div>
+            </div>
+            <Row id="eds">
+              {eds.length ? (
+                eds.map(e => <EdCard key={e.id} e={e} list={edIds} />)
+              ) : supabase && !st.ecReady ? (
+                <p className="mut" role="status">
+                  Chargement des edits…
+                </p>
+              ) : (
+                <Empty title="Pas encore d’edit">Poste le premier, il apparaîtra ici.</Empty>
+              )}
+            </Row>
+            <button className="lnk" onClick={() => nav({ v: 'ed' })}>
+              Voir tous les edits →
+            </button>
+          </section>
+
+          <section className="py-8">
+            <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-1">
+              <h2 className="sec-t">Punchlines à décrypter</h2>
+              <span className="mut pb-1 text-sm">Tu comprends la ligne ? Explique-la.</span>
+            </div>
+            {dq.length ? (
+              <ul>
+                {dq.map(k => (
+                  <Decode key={k} k={k} />
+                ))}
+              </ul>
+            ) : (
+              <Empty title="Rien à décrypter">Les punchlines proposées sans explication apparaîtront ici.</Empty>
+            )}
+          </section>
+        </>
+      ) : null}
     </>
   );
 }

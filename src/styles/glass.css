@@ -61,9 +61,7 @@
 .ar-sg .bdg,
 .cbadge,
 .sticker {
-  background: var(--gl-bg-d);
-  -webkit-backdrop-filter: blur(8px) saturate(1.3);
-  backdrop-filter: blur(8px) saturate(1.3);
+  background: rgba(24, 25, 24, 0.78); /* sans flou (fluidité) : un peu plus opaque que --gl-bg-d */
   border: 1px solid var(--gl-bd);
   border-style: solid;
   color: var(--gl-ivory);
@@ -131,8 +129,7 @@ body[data-v='home'] .row > .tl {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 16px 28px -22px var(--shadow);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  /* pas de backdrop-filter : des dizaines de cartes le recalculaient à chaque image du défilement */
 }
 body[data-v='home'] .row > .tl.has-disc {
   --peek: 0.3;

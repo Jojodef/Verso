@@ -153,3 +153,12 @@ test('publier : le message dit si l’edit est sur le compte ou sur l’appareil
   assert.match(st.toast.m, /^Edit publié/);
   assert.deepEqual([st.ned[0].id, st.ned[0].uid], ['e2', 'u1']);
 });
+
+test('relire la même liste d’edits ne change rien (pas de page reconstruite à chaque retour sur l’accueil)', () => {
+  const e = post(initialState(), 'e1').ned[0],
+    lu = reducer(initialState(), { type: 'edits', list: [e] });
+  assert.equal(lu.ec.length, 1);
+  assert.equal(reducer(lu, { type: 'edits', list: [{ ...e }] }), lu);
+  assert.equal(reducer(lu, { type: 'edits', list: null }), lu);
+  assert.equal(reducer(lu, { type: 'edits', list: [{ ...e, l: 2 }] }).ec[0].l, 2);
+});

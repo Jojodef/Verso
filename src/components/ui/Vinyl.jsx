@@ -37,17 +37,21 @@ export function Vin({ v, z = '1.2rem', k, act = 'rate', onPreview, onPick }) {
         : { role: 'img', 'aria-label': v ? fmt(v) + ' sur 5' : 'Pas encore noté' })}
     >
       {[0, 1, 2, 3, 4].map(i => {
+        const fill = clamp01(x - i) * 100;
+        // chaque <use> recopie tout le dessin du vinyle : le disque plein n'est posé que s'il se voit
         const disc = (
           <>
             <svg className="off" viewBox="0 0 100 100" aria-hidden="true">
               <use href="#vn" />
             </svg>
-            <svg className="on" viewBox="0 0 100 100" aria-hidden="true">
-              <use href="#vn" />
-            </svg>
+            {fill > 0 ? (
+              <svg className="on" viewBox="0 0 100 100" aria-hidden="true">
+                <use href="#vn" />
+              </svg>
+            ) : null}
           </>
         );
-        const style = { '--fill': clamp01(x - i) * 100 + '%', '--i': i };
+        const style = { '--fill': fill + '%', '--i': i };
         if (!live)
           return (
             <span key={i} className="vd" style={style}>

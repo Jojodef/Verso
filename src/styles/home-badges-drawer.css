@@ -234,6 +234,21 @@ body[data-v='home']::before {
 .tlc {
   position: relative;
 }
+/* dernière carte d'une rangée écourtée : mène à la page « Voir tout » (MoreTile) */
+.tl-fin > button {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  font-weight: 600;
+  color: var(--ot);
+  text-align: center;
+}
 /* un son qu'on vient de noter s'efface avant de laisser sa place (voir useHideRated) */
 @media (prefers-reduced-motion: no-preference) {
   .tl.part {
