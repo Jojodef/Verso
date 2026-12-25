@@ -1,28 +1,39 @@
 /* Ce que montrent l'accueil (« Albums » et « Sons ») et ses pages « Voir tout », selon le raccourci choisi. */
 import { AL, S } from '../data/index.js';
-import { isClassic, releaseOf } from './artists.js';
+import { CLASSIQUES } from '../data/classiques.js';
+import { releaseOf } from './artists.js';
 
 /** Raccourcis de l'accueil (st.hf). */
 export const FL = { all: 'Rap FR', cl: 'Classiques', new: 'Sorties récentes' };
 /** Sorties des 12 derniers mois ; une date incomplète (année seule) compte à partir de son premier jour. */
 const isNew = al => Date.now() - Date.parse(releaseOf(al)) < 365 * 864e5;
-const IN = { all: () => true, cl: isClassic, new: isNew };
+const IN = { all: () => true, new: isNew };
+
+/** Un de chaque groupe, puis un deuxième de chacun… sans changer l'ordre à l'intérieur d'un groupe. */
+const alterne = groups => {
+  const out = [];
+  for (let n = 0; groups.some(g => n < g.length); n++) out.push(...groups.filter(g => n < g.length).map(g => g[n]));
+  return out;
+};
+/** La liste faite à la main (data/classiques.js), en prenant tour à tour une époque : pas que des années 90 en tête. */
+const choisis = groups => alterne(groups.map(g => g.map(([id]) => id)));
 
 /**
- * Albums du raccourci `f`, en alternant les artistes : un album de chacun, puis un deuxième de chacun… L'ordre vient des
- * identifiants d'albums, donc du hasard, mais il ne change jamais.
+ * Albums du raccourci `f`. « Classiques » : la liste choisie, époques alternées. Sinon en alternant les artistes : un album
+ * de chacun, puis un deuxième… L'ordre vient alors des identifiants d'albums, donc du hasard, mais il ne change jamais.
  */
 export const albumsOf = f => {
+  if (f === 'cl') return choisis(CLASSIQUES.albums);
   const by = {};
   Object.keys(AL)
     .filter(IN[f])
     .sort()
     .forEach(i => (by[AL[i].ar] ||= []).push(i));
-  const out = [],
-    groups = Object.values(by);
-  for (let n = 0; groups.some(g => n < g.length); n++) out.push(...groups.filter(g => n < g.length).map(g => g[n]));
-  return out;
+  return alterne(Object.values(by));
 };
+
+/** Les sons du raccourci `f` quand ils sont choisis à la main (« Classiques »), sinon null : un titre par disque. */
+export const songsOf = f => (f === 'cl' ? choisis(CLASSIQUES.sons) : null);
 
 /** Les rangées d’albums ne montrent pas les singles (leurs titres restent dans les « Sons »). */
 export const sansSingles = ids => ids.filter(i => AL[i].kd !== 'Single');

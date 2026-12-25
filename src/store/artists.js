@@ -30,7 +30,7 @@ export const allArtists = () => [...index.values()];
 
 /** Date de sortie connue d'un album (AAAA, AAAA-MM ou AAAA-MM-JJ). */
 export const releaseOf = al => SORTIES[al] || String(AL[al].y);
-/** « Classique » : sorti il y a 15 ans ou plus. */
+/** Étiquette « Classiques » d’un edit : un son sorti il y a 15 ans ou plus (le raccourci de Découvrir a sa propre liste). */
 export const isClassic = al => new Date().getFullYear() - AL[al].y >= 15;
 
 const cache = new Map();

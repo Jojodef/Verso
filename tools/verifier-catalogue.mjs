@@ -10,6 +10,7 @@ import { MEDIAS } from '../src/data/medias.js';
 import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from '../src/data/sync-auto.js';
 import { FUSIONS, actuel } from '../src/data/fusions.js';
+import { CLASSIQUES } from '../src/data/classiques.js';
 import { slug } from '../src/lib/slug.js';
 import { SNEP } from '../src/data/certifications.js';
 import { SNEP_ALBUMS } from '../src/data/certifications-albums.js';
@@ -69,6 +70,22 @@ for (const [id, c] of Object.entries(SNEP_ALBUMS)) {
   if (!/^\d{4}(-\d{2}){0,2}$/.test(c.constat || '')) err(id, `date de constat invalide (${c.constat})`);
   if (!estSourceSnep(c.src)) err(id, 'certification sans source SNEP (certifications-albums.js)');
 }
+// « Classiques » (classiques.js) : chaque identifiant existe, porte le titre écrit, et n'y est qu'une fois
+for (const [nom, liste, source] of [
+  ['album', CLASSIQUES.albums.flat(), AL],
+  ['son', CLASSIQUES.sons.flat(), S],
+]) {
+  const deja = new Set();
+  for (const [id, titre] of liste) {
+    if (!Object.hasOwn(source, id)) err(id, `${nom} classique absent du catalogue (classiques.js, « ${titre} »)`);
+    else if (source[id].t !== titre) err(id, `${nom} classique : « ${titre} » écrit, « ${source[id].t} » au catalogue`);
+    if (deja.has(id)) err(id, `${nom} classique écrit deux fois (classiques.js)`);
+    deja.add(id);
+  }
+}
+const disquesClassiques = new Set(CLASSIQUES.albums.flat().map(([id]) => id));
+for (const [id] of CLASSIQUES.sons.flat())
+  if (S[id] && !disquesClassiques.has(S[id].al)) err(id, 'son classique dont le disque n’est pas dans la liste');
 for (const [id, n] of Object.entries(EXTRAITS)) {
   if (!S[id]) err(id, 'identifiant Deezer d’un son inconnu (extraits.js) : relance npm run recenser:extraits');
   if (!Number.isInteger(n) || n <= 0) err(id, `identifiant Deezer invalide (${n})`);
