@@ -65,6 +65,8 @@ export function useTilt() {
         if (e.pointerType === 'mouse' && !e.buttons) return release(e); // bouton lâché hors du cadre
         const room = e.currentTarget;
         if (!d.turning) {
+          // au doigt, un geste parti vers le haut ou le bas est un défilement : la pièce ne bouge pas
+          if (e.pointerType !== 'mouse' && Math.abs(e.clientY - d.y) > Math.abs(e.clientX - d.x)) return;
           if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < (e.pointerType === 'mouse' ? SLOP.mouse : SLOP.other))
             return;
           // à partir d'ici c'est un glissement : on repart de ce point (pas de saut) et le clic qui suivra est avalé
