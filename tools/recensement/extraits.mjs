@@ -123,6 +123,8 @@ async function traiter([ida, a]) {
         b === t || key(x.title) === key(a.t) || (t.length >= 5 && b.startsWith(t)) || (b.length >= 5 && t.startsWith(b))
       );
     });
+  // le disque au titre exact d'abord : sans durée pour trancher, « Intro » ne doit pas venir d'un autre volume
+  memes.sort((x, y) => (bare(y.title) === t) - (bare(x.title) === t));
   const pistes = [];
   for (const x of memes.slice(0, 6)) pistes.push(...(await liste(`album/${x.id}/tracks`)));
   for (const id of a.tr) {

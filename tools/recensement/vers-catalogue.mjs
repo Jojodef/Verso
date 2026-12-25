@@ -29,6 +29,8 @@ const AL = {};
 const S = {};
 const ARTISTES = {};
 let sansDuree = 0;
+// durées que MusicBrainz ne donne pas, relevées sur la piste Deezer vérifiée du même disque (clé = id du son)
+const DUREES = JSON.parse(await readFile(join(HERE, 'durees.json'), 'utf8'));
 
 // identifiants Spotify (facultatif : `npm run recenser:spotify`) ; seuls les identifiants bien formés sont gardés
 let SPOTIFY = {};
@@ -78,11 +80,12 @@ for (const { id, artistes, album: al, titres } of disques) {
     if (!piste) throw new Error(`${a.nom}, « ${al.titre} » : « ${t.titre} » n'a pas d'identifiant`);
     const sid = id + '-' + piste;
     if (S[sid]) throw new Error(`${a.nom}, « ${al.titre} » : identifiant ${sid} en double (« ${t.titre} »)`);
-    if (!t.duree) sansDuree++;
+    const duree = t.duree || DUREES[sid];
+    if (!duree) sansDuree++;
     S[sid] = {
       t: t.titre,
       al: id,
-      d: t.duree || '0:00',
+      d: duree || '0:00',
       avg: 0,
       n: 0,
       l: '',
