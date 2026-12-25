@@ -48,6 +48,22 @@ const blank = () => ({
   rq: {},
 });
 
+/** L'edit tel qu'il sera publié ou gardé sur l'appareil ; null si le lien ou le son ne passent pas. */
+export function draftEdit(st, { id, s, url, title }) {
+  if (!S[s]) return null;
+  const k0 = ks(s)[0];
+  return cleanEdit({
+    id,
+    uid: st.user?.id,
+    s,
+    url,
+    title,
+    t: [isClassic(S[s].al) ? 'cl' : 'fr'],
+    am: k0 ? getA(st, k0).am : 'neon',
+    d: new Date().toISOString(),
+  });
+}
+
 export const initialState = () => ({
   // navigation : v = vue (home, pl, ed, prof, al, tr, ar, cat), tab = onglet du profil, tb = onglet de l'album, ar = artiste affiché
   v: 'home',
@@ -78,6 +94,7 @@ export const initialState = () => ({
   ux: {}, // XP des auteurs de ces explications, par pseudo
   me: 'toi',
   user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = sans compte
+  cpt: null, // session ouverte mais compte en cours de lecture ('lecture') ou illisible ({ aide, brut }) ; sinon null
   au: false, // fenêtre de connexion / inscription ouverte
   cc: false, // carte « Profil Collector » ouverte
   rm: null, // fenêtre « Noter / Donner mon avis » d'un son : { s }
@@ -551,21 +568,13 @@ export function reducer(st, a) {
       return toast({ ...st, prop, my: a.kind === 'pl' ? my : st.my }, 'Proposition supprimée');
     }
     case 'postEdit': {
+      // avec un compte, le formulaire ne l'envoie qu'une fois l'edit enregistré dans la base (voir publishEdit)
       const s = a.f?.s;
       if (!S[s]) return st;
-      const k0 = ks(s)[0];
-      const e = cleanEdit({
-        id: a.id,
-        uid: st.user?.id,
-        s,
-        url: a.url,
-        title: a.h,
-        t: [isClassic(S[s].al) ? 'cl' : 'fr'],
-        am: k0 ? getA(st, k0).am : 'neon',
-        d: new Date().toISOString(),
-      });
+      const e = draftEdit(st, { id: a.id, s, url: a.url, title: a.h });
       if (!e) return toast(st, 'Lien non reconnu : l’edit n’a pas été publié');
-      if (EDA(st).some(x => x.u === '*' && x.url === e.url)) return toast(st, 'Tu as déjà posté ce lien');
+      if (EDA(st).some(x => x.u === '*' && x.url === e.url && x.id !== e.id))
+        return toast(st, 'Tu as déjà posté ce lien');
       const n = {
         ...st,
         ned: [e, ...st.ned],
@@ -576,8 +585,11 @@ export function reducer(st, a) {
         nav: st.nav + 1,
         target: null,
       };
-      return gain(st, n, [['ed', s]], 'Tu as posté un edit sur « ' + S[s].t + ' »', 'Edit posté');
+      const fait = st.user ? 'Edit publié' : 'Edit gardé sur cet appareil';
+      return gain(st, n, [['ed', s]], 'Tu as posté un edit sur « ' + S[s].t + ' »', fait);
     }
+    case 'account':
+      return st.cpt === a.cpt ? st : { ...st, cpt: a.cpt };
     case 'postReview': {
       // un seul avis par album (le nouveau remplace l'ancien), gardé avec la note de l'album
       const key = 'a:' + st.al,
@@ -656,6 +668,7 @@ export function reducer(st, a) {
           ...blank(),
           ann: {},
           user: a.user,
+          cpt: null,
           me: a.username,
           xp: a.xp,
           r: a.r,
@@ -690,6 +703,7 @@ export function reducer(st, a) {
         ...blank(),
         ann: {},
         user: null,
+        cpt: null,
         me: 'toi',
         ...loadLocal(),
         ...loadLocalEdits(),

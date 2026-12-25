@@ -2,22 +2,49 @@
 import { useEffect, useRef, useState } from 'react';
 import { AL, S, XP, artistLine } from '../../data/index.js';
 import { editLink, shortCode } from '../../lib/edit-link.js';
-import { supabase } from '../../lib/supabase.js';
+import { projet, supabase } from '../../lib/supabase.js';
 import { resolveShort } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { TITLE_MAX } from '../../store/edits.js';
 import { newId } from '../../store/proposals.js';
+import { draftEdit } from '../../store/reducer.js';
 import { EDA } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
 import { useModalFocus } from './useModalFocus.js';
 
 const BAD_LINK = 'Lien non reconnu : colle un lien TikTok, Instagram (Reels) ou YouTube (Shorts).';
 
+/** Refus de la base, gardé à l'écran : quoi faire, puis le message de Supabase tel quel et le projet visé. */
+function Refus({ titre, echec }) {
+  const ref = useRef(null);
+  // entre accolades : certains navigateurs renvoient une promesse, que React prendrait pour une fonction de nettoyage
+  useEffect(() => {
+    ref.current?.scrollIntoView({ block: 'nearest' });
+  }, [echec]);
+  return (
+    <div ref={ref} className="pn rc mt-3 text-sm" role="alert" style={{ borderColor: 'var(--err)' }}>
+      <p className="font-semibold" style={{ color: 'var(--err)' }}>
+        {titre}
+      </p>
+      <p className="mt-1">{echec.aide}</p>
+      {echec.brut ? (
+        <p className="mut mt-2 font-mono text-xs break-words select-text">
+          {echec.brut}
+          {projet ? ' · projet ' + projet : ''}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function PostBody({ init }) {
-  const { st, dispatch } = useApp();
+  const { st, dispatch, publishEdit } = useApp();
   const [f, setF] = useState(() => ({ p: 'TikTok', al: init.al, s: init.s || AL[init.al].tr[0], u: '', h: '' }));
   const [err, setErr] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(''); // '', 'lien' (lien court) ou 'envoi' (vers la base)
+  const [echec, setEchec] = useState(null);
+  // session ouverte mais compte pas encore lu : publier ne garderait l'edit que sur cet appareil, sans le dire
+  const attente = !st.user && !!st.cpt;
   const set = patch => setF(x => ({ ...x, ...patch }));
   // fenêtre fermée pendant la vérification : on ne publie rien
   const ouvert = useRef(true);
@@ -34,13 +61,14 @@ function PostBody({ init }) {
     if (!link.url)
       return setErr('Ce lien TikTok n’est pas celui d’une vidéo : ouvre-la, puis Partager → Copier le lien.');
     setErr('');
+    setEchec(null);
     let { url } = link;
     const code = link.p === 'TikTok' && !link.vid ? shortCode(url) : null;
     if (code) {
-      setBusy(true);
+      setBusy('lien');
       const found = await resolveShort(code);
       if (!ouvert.current) return;
-      setBusy(false);
+      setBusy('');
       if (found?.missing) return setErr('Ce lien court ne mène à aucune vidéo : copie-le à nouveau depuis TikTok.');
       // l'edit est gardé : on n'enregistre pas un lien qu'on ne saurait pas afficher
       if (!found)
@@ -48,7 +76,20 @@ function PostBody({ init }) {
       url = found.url;
     }
     if (EDA(st).some(e => e.u === '*' && e.url === url)) return setErr('Tu as déjà posté ce lien.');
-    dispatch({ type: 'postEdit', id: newId(), f: { al: f.al, s: f.s }, url, h: f.h.trim() });
+    const post = { type: 'postEdit', id: newId(), f: { s: f.s }, url, h: f.h.trim() };
+    if (st.user) {
+      const edit = draftEdit(st, { id: post.id, s: f.s, url, title: post.h });
+      if (!edit) return setErr(BAD_LINK);
+      setBusy('envoi');
+      const refus = await publishEdit(edit);
+      if (refus) {
+        if (!ouvert.current) return dispatch({ type: 'toast', m: 'Edit non enregistré : ' + refus.aide });
+        setBusy('');
+        return setEchec(refus);
+      }
+      // il est dans la base : on l'affiche même si la fenêtre a été fermée entre-temps
+    }
+    dispatch(post);
   };
 
   return (
@@ -135,10 +176,17 @@ function PostBody({ init }) {
         s’affiche et se lit ici.
       </p>
       {st.user ? (
-        <p className="mut mt-2 text-sm">Il sera visible par tout le monde, sous ton pseudo.</p>
+        <p className="mut mt-2 text-sm">Il sera visible par tout le monde, sous ton pseudo @{st.me}.</p>
+      ) : st.cpt === 'lecture' ? (
+        <p className="mut mt-2 text-sm">Verso lit ton compte, encore un instant.</p>
+      ) : st.cpt ? (
+        <Refus
+          titre="Tu es connecté, mais Verso n’arrive pas à lire ton compte : rien ne peut être publié."
+          echec={st.cpt}
+        />
       ) : supabase ? (
         <p className="mut mt-2 text-sm">
-          Sans compte, ton edit reste sur cet appareil.{' '}
+          Tu n’es pas connecté : ton edit restera sur cet appareil.{' '}
           <button
             className="lnk"
             onClick={() => {
@@ -153,9 +201,15 @@ function PostBody({ init }) {
       ) : (
         <p className="mut mt-2 text-sm">Ton edit reste sur cet appareil.</p>
       )}
-      <button className="btn mt-3 w-full justify-center" onClick={submit} disabled={busy} aria-busy={busy}>
-        {busy ? 'Lecture du lien…' : 'Publier l’edit'}
+      <button
+        className="btn mt-3 w-full justify-center disabled:opacity-60"
+        onClick={submit}
+        disabled={!!busy || attente}
+        aria-busy={!!busy}
+      >
+        {busy === 'lien' ? 'Lecture du lien…' : busy === 'envoi' ? 'Publication…' : 'Publier l’edit'}
       </button>
+      {echec ? <Refus titre="Ton edit n’a pas été enregistré." echec={echec} /> : null}
       {err ? (
         <p className="mt-2 text-sm" style={{ color: 'var(--err)' }} role="alert">
           {err}

@@ -3,9 +3,10 @@ import {
   fetchAccount,
   fetchCommunity,
   fetchEdits,
+  insertEdit,
   syncAnnotations,
   syncEditLikes,
-  syncEdits,
+  syncEditRemovals,
   syncExplanations,
   syncPunchlineVotes,
   syncPunchlines,
@@ -15,6 +16,7 @@ import {
   syncVotes,
   syncXp,
 } from '../lib/cloud.js';
+import { dbError } from '../lib/db-error.js';
 import { supabase } from '../lib/supabase.js';
 import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
@@ -24,8 +26,6 @@ const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
   const [st, dispatch] = useReducer(reducer, undefined, initialState);
-  const value = useMemo(() => ({ st, dispatch }), [st]);
-
   // Compte connecté : `user` (ref, pour les effets) et `last`, la dernière version connue côté serveur de chaque donnée.
   const user = useRef(null);
   const last = useRef({
@@ -41,13 +41,13 @@ export function AppProvider({ children }) {
     an: [],
     xe: {},
     pl: [],
-    ned: [],
     gone: {},
     el: {},
   });
 
   /** Lit le compte dans Supabase et remplace le profil affiché. */
   const load = useCallback(async u => {
+    dispatch({ type: 'account', cpt: 'lecture' });
     try {
       const d = await fetchAccount(u.id);
       user.current = u;
@@ -57,6 +57,7 @@ export function AppProvider({ children }) {
     } catch (e) {
       // table, colonne ou fonction absente : la base n'a pas reçu la dernière version de supabase-schema.sql
       const old = ['PGRST205', 'PGRST204', 'PGRST200', '42P01', '42703'].includes(e?.code);
+      dispatch({ type: 'account', cpt: dbError(e) }); // gardé à l'écran, voir « Poster mon edit »
       dispatch({
         type: 'toast',
         m: old
@@ -105,7 +106,7 @@ export function AppProvider({ children }) {
         else if (!u && user.current) {
           user.current = null;
           dispatch({ type: 'session', user: null });
-        }
+        } else if (!u) dispatch({ type: 'account', cpt: null });
       }, 0);
     });
     return () => data.subscription.unsubscribe();
@@ -203,14 +204,14 @@ export function AppProvider({ children }) {
     enqueue(uid => syncAnnotations(uid, p.an, an));
   }, [st.prop.ann, enqueue]);
 
-  // edits publiés ou supprimés, puis « j'aime »
+  // edits supprimés, puis « j'aime » ; la publication, elle, n'attend pas la file : voir publishEdit
   useEffect(() => {
     const p = last.current,
-      { ned, gone } = st;
-    if (!user.current || (ned === p.ned && gone === p.gone)) return;
-    last.current = { ...p, ned, gone };
-    enqueue(uid => syncEdits(uid, p.ned, ned, p.gone, gone));
-  }, [st.ned, st.gone, enqueue]);
+      gone = st.gone;
+    if (!user.current || gone === p.gone) return;
+    last.current = { ...p, gone };
+    enqueue(uid => syncEditRemovals(uid, p.gone, gone));
+  }, [st.gone, enqueue]);
   useEffect(() => {
     const p = last.current,
       el = st.el;
@@ -261,6 +262,13 @@ export function AppProvider({ children }) {
       });
   }, [st.ned, st.el, st.user]);
 
+  /** Publie un edit sur le compte et attend la réponse : null, ou { aide, brut } à montrer dans le formulaire. */
+  const publishEdit = useCallback(async edit => {
+    const uid = user.current?.id;
+    return uid ? insertEdit(uid, edit) : { aide: 'Ton compte n’est plus ouvert : recharge la page.', brut: '' };
+  }, []);
+
+  const value = useMemo(() => ({ st, dispatch, publishEdit }), [st, publishEdit]);
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 

@@ -3,6 +3,7 @@
 import { AL, P, S, artistLine } from '../data/index.js';
 import { cleanEdit } from '../store/edits.js';
 import { cleanAnn, cleanPl, isPropKey, propKey } from '../store/proposals.js';
+import { dbError } from './db-error.js';
 import { supabase } from './supabase.js';
 
 const TYPE = { a: 'album', s: 'single' };
@@ -160,37 +161,47 @@ export async function fetchEdits(uid) {
   return rows.data.map(x => toEdit(x, own)).filter(Boolean);
 }
 
-/** Publie les edits ajoutés à la liste et supprime ceux que l'utilisateur vient de retirer (`gone` : { id: true }). */
-export async function syncEdits(uid, prev, next, prevGone, gone) {
-  const had = new Set(prev.map(x => x.id));
-  const add = next
-    .filter(x => !had.has(x.id) && !gone[x.id])
-    .map(x => ({
-      id: x.id,
-      user_id: uid,
-      url: x.url,
-      title: x.title,
-      album_id: x.al,
-      track_id: x.s,
-      tags: x.t,
-      ambiance: x.am,
-    }));
-  const del = Object.keys(gone).filter(id => !prevGone[id]);
+/**
+ * Publie un edit et attend la réponse de la base : null seulement si la ligne est créée et relue, sinon { aide, brut }
+ * (voir db-error.js), que le formulaire montre tel quel.
+ */
+export async function insertEdit(uid, x) {
+  const stop = new AbortController(),
+    timer = setTimeout(() => stop.abort(), 15000);
   try {
-    if (add.length) {
-      const { error } = await supabase.from('edits').insert(add);
-      if (error?.code === 'PGRST205')
-        return 'la base doit être mise à jour (relance supabase-schema.sql) pour publier un edit';
-      if (error) return error.code === '23505' ? 'tu as déjà posté ce lien' : error.message;
-    }
-    if (del.length) {
-      const { error } = await supabase.from('edits').delete().eq('user_id', uid).in('id', del);
-      if (error) return error.message;
-    }
+    const { data, error, status } = await supabase
+      .from('edits')
+      .insert({
+        id: x.id,
+        user_id: uid,
+        url: x.url,
+        title: x.title,
+        album_id: x.al,
+        track_id: x.s,
+        tags: x.t,
+        ambiance: x.am,
+      })
+      .select('id')
+      .abortSignal(stop.signal);
+    if (error) return dbError(error, status);
+    return data.length === 1 ? null : { aide: 'La base a répondu sans créer la ligne.', brut: 'HTTP ' + status };
+  } catch (e) {
+    return dbError({ message: String(e.message || e) });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Supprime les edits que l'utilisateur vient de retirer (`gone` : { id: true }). */
+export async function syncEditRemovals(uid, prevGone, gone) {
+  const del = Object.keys(gone).filter(id => !prevGone[id]);
+  if (!del.length) return null;
+  try {
+    const { error } = await supabase.from('edits').delete().eq('user_id', uid).in('id', del);
+    return error ? error.message : null;
   } catch (e) {
     return String(e.message || e);
   }
-  return null;
 }
 
 /** Enregistre les « j'aime » d'edits ajoutés ou retirés entre deux états { id: true }. */

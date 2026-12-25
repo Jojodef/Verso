@@ -125,3 +125,31 @@ test('connexion et déconnexion : mes edits sont ceux du compte, puis ceux de l�
   assert.equal(EDA(inside)[0].u, '*');
   assert.deepEqual(reducer(inside, { type: 'session', user: null }).ned, []);
 });
+
+test('publier : le message dit si l’edit est sur le compte ou sur l’appareil ; l’état du compte s’efface à la connexion', () => {
+  const visiteur = post(initialState(), 'e1');
+  assert.match(visiteur.toast.m, /^Edit gardé sur cet appareil/);
+  let st = reducer(initialState(), { type: 'account', cpt: 'lecture' });
+  assert.equal(st.cpt, 'lecture');
+  const vide = {
+    r: {},
+    sr: {},
+    f: {},
+    q: {},
+    l: {},
+    my: {},
+    ev: {},
+    pv: {},
+    rep: {},
+    el: {},
+    ned: [],
+    xe: {},
+    an: [],
+    pl: [],
+  };
+  st = reducer(st, { type: 'session', user: { id: 'u1', email: '' }, username: 'moi', xp: 0, ...vide });
+  assert.equal(st.cpt, null);
+  st = post(st, 'e2');
+  assert.match(st.toast.m, /^Edit publié/);
+  assert.deepEqual([st.ned[0].id, st.ned[0].uid], ['e2', 'u1']);
+});
