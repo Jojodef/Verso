@@ -4,7 +4,7 @@ import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { useHideRated } from '../store/useHideRated.js';
-import { FL, albumsOf, ratedOf, sansPochettesVues } from '../store/selection.js';
+import { FL, albumsOf, ratedOf, sansPochettesVues, songsOf } from '../store/selection.js';
 import { activeCount, albumsFiltered, soundsRated, soundsToRate, wantsRated } from '../store/filters.js';
 import { FilterButton, FilterPanel, NoMatch, useFilterPanel } from '../components/Filters.jsx';
 import { isPropKey } from '../store/proposals.js';
@@ -21,6 +21,8 @@ import { Arrows, Row } from '../components/ui/Row.jsx';
 
 // au plus, par rangée : monter tout le catalogue d'un coup gelait le téléphone ; « Voir tout » montre le reste
 const ALBUMS = 24; // carrousel (vue « Tout ») et grille (vue « Albums »)
+// carrousel des « Classiques » : leurs sons viennent de la même liste, il en faut hors du carrousel pour la liste du dessous
+const UNE_CLASSIQUES = 8;
 const SOUNDS = 24; // vue « Sons »
 const SONS_TOUT = 8; // vue « Tout » : une courte liste, le reste dans « Voir tout »
 const DABORD = 6; // cartes au premier affichage : de quoi remplir l'écran, le reste suit
@@ -78,6 +80,7 @@ export default function Home() {
   // false au premier rendu seulement : l'onglet s'affiche tout de suite, le bas de page et la suite des rangées après
   const tout = useDeferredValue(true, false);
   const ids = useMemo(() => albumsOf(f), [f]);
+  const picked = useMemo(() => songsOf(f), [f]); // « Classiques » : des sons choisis à la main
   const filter = f === 'all' ? '' : FL[f];
   const { hidden, leaving, attente } = useHideRated();
   const disque = useHideRated('a');
@@ -89,14 +92,15 @@ export default function Home() {
   const songs = songsWithPl(st),
     connus = songs.map(x => x.s).join(); // en texte : ne change que si la liste change
   const aNoter = useMemo(
-    () => (rated ? [] : soundsToRate(ids, connus ? connus.split(',') : [], fi, hidden)),
-    [rated, ids, connus, fi, hidden]
+    () => (rated ? [] : soundsToRate(ids, connus ? connus.split(',') : [], fi, hidden, picked)),
+    [rated, ids, connus, fi, hidden, picked]
   );
   const notes = useMemo(() => (rated ? soundsRated(ids, st.r, fi) : []), [rated, ids, st.r, fi]);
   const view = st.hv,
     pool = rated ? notes : aNoter,
+    une = picked ? UNE_CLASSIQUES : ALBUMS, // albums du carrousel
     // en vue « Tout », ni les albums du carrousel ni deux fois la même pochette
-    songList = view === 'all' ? sansPochettesVues(pool, albums.slice(0, ALBUMS)) : pool,
+    songList = view === 'all' ? sansPochettesVues(pool, albums.slice(0, une)) : pool,
     sons = songList.slice(0, view === 'all' ? SONS_TOUT : SOUNDS),
     rangee = f + Object.values(fi).join(); // change avec les filtres : la rangée repart du début
   const voirAlbums = () => nav({ v: 'cat', cat: 'albums' }),
@@ -166,10 +170,10 @@ export default function Home() {
               <NoMatch quoi="album" />
             ) : view === 'all' ? (
               <Row key={rangee} id="une" list>
-                {albums.slice(0, tout ? ALBUMS : DABORD).map(i => (
+                {albums.slice(0, tout ? une : DABORD).map(i => (
                   <AlbumTile key={i} id={i} leaving={fi.note === 'none' && disque.leaving(i)} />
                 ))}
-                {tout && albums.length > ALBUMS ? (
+                {tout && albums.length > une ? (
                   <MoreTile key="tous" onClick={voirAlbums}>
                     Voir les {albums.length} albums
                   </MoreTile>

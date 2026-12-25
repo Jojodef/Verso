@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { AL, S } from '../data/index.js';
-import { albumsOf, frontOf, ratedOf, sansPochettesVues, sansSingles, soundsOf } from './selection.js';
+import { NOFILTER, soundsToRate } from './filters.js';
+import { albumsOf, frontOf, ratedOf, sansPochettesVues, sansSingles, songsOf, soundsOf } from './selection.js';
 
 const ids = albumsOf('all');
 const rated =
@@ -61,4 +62,41 @@ test('vue « Tout » : aucun son des albums du carrousel, et une pochette une se
   const reste = sansPochettesVues(soundsOf(ids, []), shown);
   assert.ok(reste.length >= 24 && reste.every(s => !shown.includes(S[s].al)));
   assert.equal(new Set(reste.map(s => S[s].al)).size, reste.length);
+});
+
+test('classiques : la liste choisie, époques alternées, sons pris sur ses disques', () => {
+  const albums = albumsOf('cl'),
+    sons = songsOf('cl'),
+    epoque = al => (AL[al].y < 2000 ? 0 : AL[al].y < 2010 ? 1 : 2);
+  assert.ok(albums.every(al => AL[al]) && sons.every(s => S[s] && albums.includes(S[s].al)));
+  assert.equal(new Set(albums).size, albums.length);
+  assert.equal(new Set(sons).size, sons.length);
+  assert.deepEqual(albums.slice(0, 6).map(epoque), [0, 1, 2, 0, 1, 2]);
+  assert.deepEqual(
+    sons.slice(0, 6).map(s => epoque(S[s].al)),
+    [0, 1, 2, 0, 1, 2]
+  );
+  // plus de remix ni d'intro pris au hasard
+  assert.ok(sons.every(s => !/remix|mix\b|intro|outro|interlude/i.test(S[s].t)));
+  assert.equal(songsOf('all'), null);
+  assert.equal(songsOf('new'), null);
+});
+
+test('classiques : la liste des sons suit les filtres et laisse de côté les sons notés', () => {
+  const albums = albumsOf('cl'),
+    sons = songsOf('cl'),
+    jamais = () => false;
+  assert.deepEqual(soundsToRate(albums, [], NOFILTER, jamais, sons), sons);
+  assert.deepEqual(
+    soundsToRate(albums, [], NOFILTER, s => s === sons[0], sons),
+    sons.slice(1)
+  );
+  const an = soundsToRate(albums, [], { ...NOFILTER, year: '1997' }, jamais, sons);
+  assert.ok(an.length > 1 && an.every(s => AL[S[s].al].y === 1997));
+});
+
+test('classiques, vue « Tout » : huit sons sans les huit albums du carrousel', () => {
+  const shown = albumsOf('cl').slice(0, 8),
+    sons = sansPochettesVues(songsOf('cl'), shown);
+  assert.ok(sons.length >= 8 && sons.every(s => !shown.includes(S[s].al)));
 });

@@ -32,10 +32,14 @@ export const albumsFiltered = (ids, f, r, gone = al => !!r['a:' + al]) =>
 
 /**
  * Les sons à noter : un titre par disque comme d'habitude ; avec une certification, tous les titres qui l'ont (c'est celle
- * du son, pas celle de son album).
+ * du son, pas celle de son album). `picked` (voir `songsOf`) : la liste choisie à la main, filtrée de la même façon.
  */
-export const soundsToRate = (ids, known, f, hidden) => {
+export const soundsToRate = (ids, known, f, hidden, picked = null) => {
   const discs = ids.filter(al => disc(al, f));
+  if (picked) {
+    const inside = new Set(discs);
+    return picked.filter(s => inside.has(S[s].al) && certified(S[s], f) && !hidden(s));
+  }
   return f.cert
     ? discs.flatMap(al => AL[al].tr.filter(s => certified(S[s], f) && !hidden(s)))
     : soundsOf(discs, known, hidden);

@@ -6,7 +6,7 @@ import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import { useApp } from '../store/AppContext.jsx';
 import { songsWithPl } from '../store/selectors.js';
-import { FL, albumsOf } from '../store/selection.js';
+import { FL, albumsOf, songsOf } from '../store/selection.js';
 import { activeCount, albumsFiltered, soundsRated, soundsToRate, wantsRated } from '../store/filters.js';
 import { FilterButton, FilterPanel, NoMatch, useFilterPanel } from '../components/Filters.jsx';
 import { useNav } from '../store/useNav.js';
@@ -24,6 +24,7 @@ export default function Catalogue() {
     // sons : à noter, ou déjà notés ; une note demandée par les filtres décide de la liste
     done = sons && (wantsRated(fi) || (st.sf === 'done' && fi.note !== 'none'));
   const ids = useMemo(() => albumsOf(st.hf), [st.hf]);
+  const picked = useMemo(() => songsOf(st.hf), [st.hf]);
   const wait = sons && attente; // notes du compte pas encore lues : ni liste ni compte
   const noted = useMemo(
     () => (sons ? soundsRated(ids, st.r, fi.note === 'none' ? { ...fi, note: '' } : fi) : []),
@@ -33,8 +34,8 @@ export default function Catalogue() {
     .map(x => x.s)
     .join(); // en texte : ne change que si la liste change
   const aNoter = useMemo(
-    () => (sons && !done ? soundsToRate(ids, connus ? connus.split(',') : [], fi, hidden) : []),
-    [sons, done, ids, connus, fi, hidden]
+    () => (sons && !done ? soundsToRate(ids, connus ? connus.split(',') : [], fi, hidden, picked) : []),
+    [sons, done, ids, connus, fi, hidden, picked]
   );
   const albums = useMemo(
     () => (sons ? [] : albumsFiltered(ids, fi, st.r, disque.hidden)),
