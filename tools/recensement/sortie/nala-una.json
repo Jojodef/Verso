@@ -1,0 +1,155 @@
+{
+  "id": "nala-una",
+  "nom": "Nala Una",
+  "mbid": null,
+  "deezer": 323923981,
+  "type": null,
+  "pays": null,
+  "zone": null,
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "TOXIC #Fyp",
+      "deezer": 758614911,
+      "type": "Single",
+      "date": "2025-05-30",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/9f0852401f071cac4b43508c09307726/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "TOXIC #Fyp",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "deezer": 3372494051,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Les enfants du fleuve",
+      "deezer": 784619321,
+      "type": "Single",
+      "date": "2025-07-11",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/48d3a997f243ad85afdbc91612c937fc/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Les enfants du fleuve",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "deezer": 3449731161,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Trash",
+      "deezer": 900931352,
+      "type": "Single",
+      "date": "2026-02-06",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/9d4ec62f8e7ee0f23681fa7a97e781d4/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Trash",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "deezer": 3784281972,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "La bête",
+      "deezer": 927090351,
+      "type": "Single",
+      "date": "2026-03-20",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/ec5f75bbccfc6d52a3767de5812f2f1e/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La bête CHROME",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "deezer": 3866621451,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "La bête GOLD",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "deezer": 3866621461,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "LA MEDUSE",
+      "deezer": 983449881,
+      "type": "Single",
+      "date": "2026-05-15",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/02a6f925fef0307b9a2c65b575b240d5/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "LA MEDUSE",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "deezer": 4023534081,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "VAGUE",
+      "deezer": 1012130231,
+      "type": "Single",
+      "date": "2026-07-03",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/9a14a429b1e423e5570942887b87b6af/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "VAGUE",
+          "duree": "3:51",
+          "duree_ms": 231000,
+          "deezer": 4106485021,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "Deezer"
+  ],
+  "recupere_le": "2026-12-25T00:38:22.973Z"
+}

@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-24T20:14:39.043Z",
+  "genere_le": "2026-12-25T00:38:22.976Z",
   "artistes": [
     {
       "id": "iam",
@@ -308,6 +308,13 @@
       "mbid": "bd02deef-4eb5-494a-b4f2-2084c2b86787",
       "albums": 5,
       "titres": 6
+    },
+    {
+      "id": "nala-una",
+      "nom": "Nala Una",
+      "mbid": null,
+      "albums": 6,
+      "titres": 7
     }
   ]
 }
