@@ -663,7 +663,7 @@ button.st-rec:hover .st-in {
   font-family: var(--f-anton);
   font-size: min(21cqw, calc(170cqw / var(--n)));
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.24; /* les accents des capitales ne mordent pas la ligne du dessus */
   text-transform: uppercase;
 }
 /* le sillon qui dépasse dans un coin : le dessin de la pochette elle-même */
@@ -851,9 +851,9 @@ button.st-rec:hover .st-in {
 .st-osd {
   margin-bottom: 12%;
   font-family: var(--fm);
-  font-size: max(7px, 2.1cqw);
+  font-size: max(6.4px, 2cqw); /* à 320 px, le texte ne touche pas les bords de l'écran */
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--rm-osd);
   opacity: 0.85;
   white-space: nowrap;
@@ -973,7 +973,25 @@ button.st-rec:hover .st-in {
   margin-top: 0.65rem;
 }
 
+@media (max-width: 359px) {
+  .st-acts .chip {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .st-pick {
+    column-gap: 0.45rem;
+  }
+  .st-pick .chip {
+    padding-inline: 0.55rem;
+    font-size: 0.75rem;
+  }
+}
+
 /* fenêtre « Modifier » */
+/* sous 16 px, iOS agrandit la page quand on touche le champ */
+#st-q {
+  font-size: 1rem;
+}
 .st-themes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1027,6 +1045,12 @@ button.st-rec:hover .st-in {
   aspect-ratio: 1;
   border: 1.5px dashed var(--line);
   border-radius: var(--r-cover);
+}
+
+/* une fenêtre recouvre la pièce : rien n'y tourne pour personne (et son flou serait recalculé à chaque image) */
+body.mo .on .st-vinyl,
+body.mo .on .st-eq {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

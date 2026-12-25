@@ -7,7 +7,17 @@ import { AL, S, artistLine, typeOf } from '../../data/index.js';
 import { LABELS } from '../../data/labels.js';
 import { CERTIFS, CERT_HUE, certOf } from '../../lib/certif.js';
 import { canPreview } from '../../lib/preview.js';
-import { clamp, clampTilt, discRest, fitSize, flipTarget, glareShift, glide, isBack } from '../../lib/vinyl3d.js';
+import {
+  clamp,
+  clampTilt,
+  discHidden,
+  discRest,
+  fitSize,
+  flipTarget,
+  glareShift,
+  glide,
+  isBack,
+} from '../../lib/vinyl3d.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { trackFor } from '../../store/studio.js';
@@ -18,6 +28,8 @@ import Icon from '../ui/Icon.jsx';
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const REST = [6, -22]; // l'angle de présentation : un peu de tranche visible
 const SLIDE = 0.54; // de combien le disque sort, en côtés de pochette
+const DISC = [0.13, 0.94]; // place et largeur du disque rentré (vinyl3d.css, .vx-disc), en côtés de pochette
+const NEAR = 24; // px : un doigt qui manque de peu le bord du disque ne ferme pas la fenêtre
 const FLOW = 22; // au-delà, les titres se suivent au lieu d'en prendre un par ligne
 
 /** La pochette qu'on manipule. `onTap` : un appui sans glisser à côté de la pochette. */
@@ -39,10 +51,19 @@ function useRig(onTap) {
     const paint = () => {
       if (!rig.current) return;
       // le disque sorti élargit l'ensemble : on le recentre et, si la place manque, on le réduit
-      const scale = 1 - s.out * Math.max(0, 1 - (s.room - 6) / ((1.1 + SLIDE) * s.w));
+      const scale = 1 - s.out * Math.max(0, 1 - (s.room - 16) / ((1.1 + SLIDE) * s.w));
       const shift = -s.out * (0.035 + SLIDE / 2) * s.w * scale * Math.cos((s.ry * Math.PI) / 180);
       rig.current.style.transform = `translate3d(${shift}px, 0, 0) scale(${scale}) rotateX(${s.rx}deg) rotateY(${s.ry}deg)`;
-      disc.current.style.transform = `translate3d(${(s.out * SLIDE * 100) / 0.94}%, 0, 0)`;
+      disc.current.style.transform = `translate3d(${(s.out * SLIDE * 100) / DISC[1]}%, 0, 0)`;
+      // La part rangée dans la pochette est découpée : un navigateur qui trierait mal les plans (Safari) ne peut plus la
+      // peindre par-dessus. Les marges négatives laissent le halo des disques de diamant.
+      if (s.cut !== s.out) {
+        s.cut = s.out;
+        const hidden = discHidden(s.out, DISC[0], DISC[1], SLIDE).toFixed(2);
+        const [front, back] = disc.current.children; // l'envers est retourné : sa gauche est à droite
+        front.style.clipPath = `inset(-20% -20% -20% ${hidden}%)`;
+        back.style.clipPath = `inset(-20% ${hidden}% -20% -20%)`;
+      }
       glareF.current.style.transform = `translate3d(${glareShift(s.ry, s.rx)}%, 0, 0)`;
       glareB.current.style.transform = `translate3d(${glareShift(s.ry - 180, s.rx)}%, 0, 0)`;
     };
@@ -108,18 +129,26 @@ function useRig(onTap) {
       wake,
       turn,
       setDisc,
-      flip: () => turn(0, flipTarget(s.tween ? s.tween.to[1] : s.ry), 650),
+      flip: () => {
+        const to = flipTarget(s.tween ? s.tween.to[1] : s.ry);
+        // au recto, elle revient de biais : bien de face, on ne verrait plus son épaisseur
+        if (to % 360 === 0) turn(REST[0], to + REST[1], 650);
+        else turn(0, to, 650);
+      },
       handlers: {
         onPointerDown: e => {
           if (e.button !== 0 || s.drag) return;
           e.currentTarget.setPointerCapture(e.pointerId);
+          const d = disc.current.getBoundingClientRect(),
+            grazes =
+              e.clientX > d.left - NEAR && e.clientX < d.right + NEAR && e.clientY > d.top && e.clientY < d.bottom;
           s.tween = null;
           s.tapped = false;
           s.vx = s.vy = 0;
           s.drag = {
             id: e.pointerId,
             mode: e.target.closest('.vx-disc') ? 'disc' : 'sleeve',
-            outside: e.target === e.currentTarget || e.target.classList.contains('vx-floor'),
+            outside: (e.target === e.currentTarget || e.target.classList.contains('vx-floor')) && !grazes,
             x: e.clientX,
             y: e.clientY,
             t: e.timeStamp,
@@ -154,7 +183,10 @@ function useRig(onTap) {
         },
         onPointerUp: release,
         onPointerCancel: release,
-        onLostPointerCapture: release,
+        // seulement la nôtre : au doigt, l'élément touché perd la sienne quand la scène la prend, et cela remonte ici
+        onLostPointerCapture: e => {
+          if (e.target === e.currentTarget) release(e);
+        },
         // sur `click` et non au lâcher : sinon, au doigt, le clic tomberait ensuite sur la page découverte dessous
         onClick: () => {
           if (s.tapped) tap.current();
@@ -196,7 +228,12 @@ function useFit(list) {
   useLayoutEffect(() => {
     const el = list.current;
     const titles = [...el.querySelectorAll('span')];
+    let done = '';
     const fit = () => {
+      // chercher la taille coûte une dizaine de mises en page : une seule fois par taille de cadre et état des polices
+      const key = `${el.clientWidth}×${el.clientHeight} ${document.fonts?.status}`;
+      if (key === done) return;
+      done = key;
       const max = Math.max(8, el.clientWidth * 0.058);
       el.style.fontSize = `${fitSize(
         px => {
@@ -366,7 +403,13 @@ export default function VinylInspector3D({ al, s, keep }) {
         ) : null}
       </p>
       <div className="vx-row">
-        <button type="button" className="btn s" onClick={listen} disabled={!heard} aria-busy={mine && p.st === 'load'}>
+        <button
+          type="button"
+          className="btn s"
+          onClick={listen}
+          disabled={!heard || (mine && p.st === 'none')}
+          aria-busy={mine && p.st === 'load'}
+        >
           <Icon n={on ? 'q' : 'p'} fill size={14} />
           {on ? 'Pause' : 'Écouter'}
         </button>

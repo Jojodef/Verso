@@ -1,13 +1,31 @@
 /* Appui long (doigt ou souris), sans toucher au clic simple : `press(action)` donne les gestionnaires à poser sur
-   l'élément, qui doit porter la classe `lp` (pas de menu ni de sélection iOS, voir studio.css). Un doigt qui bouge (on
+   l'élément, qui doit porter la classe `lp` (pas de menu ni de sélection iOS, voir theme.css). Un doigt qui bouge (on
    fait défiler) annule ; le clic qui suit un appui long est avalé. */
 import { useEffect, useRef } from 'react';
 
 const DELAY = 480; // ms
 const SLOP = 9; // px
 
+/* L'action se déclenche doigt encore posé : en se levant, il produit un clic là où il se trouve, donc sur la fenêtre qui
+   vient de s'ouvrir (il la refermerait, ou toucherait un bouton) ou sur l'élément d'origine. On avale ce clic, et lui
+   seul : un nouvel appui, ou un clic du clavier (`detail` à 0), passe toujours. */
+function swallowReleaseClick() {
+  const stop = () => {
+    window.removeEventListener('click', eat, true);
+    window.removeEventListener('pointerdown', stop, true);
+  };
+  const eat = e => {
+    if (!e.detail) return;
+    e.preventDefault();
+    e.stopPropagation();
+    stop();
+  };
+  window.addEventListener('click', eat, true);
+  window.addEventListener('pointerdown', stop, true);
+}
+
 export function useLongPress() {
-  const h = useRef({ timer: 0, x: 0, y: 0, fired: false, touch: false });
+  const h = useRef({ timer: 0, x: 0, y: 0, touch: false });
   const cancel = () => clearTimeout(h.current.timer);
   useEffect(() => cancel, []);
   return action => ({
@@ -15,12 +33,11 @@ export function useLongPress() {
       if (e.button !== 0) return;
       const s = h.current;
       cancel();
-      s.fired = false;
       s.touch = e.pointerType !== 'mouse';
       s.x = e.clientX;
       s.y = e.clientY;
       s.timer = setTimeout(() => {
-        s.fired = true;
+        swallowReleaseClick();
         action();
       }, DELAY);
     },
@@ -32,14 +49,6 @@ export function useLongPress() {
     onPointerLeave: cancel,
     onContextMenu: e => {
       if (h.current.touch) e.preventDefault();
-    },
-    onClickCapture: e => {
-      // `detail` vaut 0 pour un clic du clavier : celui-là passe toujours
-      if (h.current.fired && e.detail) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-      h.current.fired = false;
     },
   });
 }

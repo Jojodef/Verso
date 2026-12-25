@@ -634,8 +634,14 @@ export function reducer(st, a) {
       return { ...st, studioEdit: true };
     case 'roomx':
       return { ...st, studioEdit: false };
-    case 'roomSave':
-      return toast({ ...st, studio: cleanStudio(a.studio), studioEdit: false }, 'Studio enregistré sur cet appareil');
+    case 'roomSave': {
+      // sur Favoris, Écoutés, Ma liste et Récap, la pièce montre le contenu de l'onglet (studio.js, roomOf) : le dire
+      const hidden = ['f', 'l', 'q', 'w'].includes(st.tab);
+      return toast(
+        { ...st, studio: cleanStudio(a.studio), studioEdit: false },
+        hidden ? 'Studio enregistré : tes disques s’affichent sur l’Aperçu' : 'Studio enregistré sur cet appareil'
+      );
+    }
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
       return S[a.s] ? { ...st, rm: { s: a.s } } : st;
     case 'rvx':

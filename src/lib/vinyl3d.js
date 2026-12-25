@@ -21,6 +21,12 @@ export function glide(v, dt, friction) {
 /** Position du reflet (en % de la pochette) selon l'angle : il traverse quand on tourne. */
 export const glareShift = (ry, rx) => clamp(Math.sin((ry * Math.PI) / 180) * 70 + rx * 0.5, -75, 75);
 
+/**
+ * La part du disque (en % de sa largeur, depuis son bord gauche) encore rangée dans la pochette : elle est découpée.
+ * `left` et `width` : place du disque rentré, `slide` : de combien il sort, tous en côtés de pochette.
+ */
+export const discHidden = (out, left, width, slide) => clamp(((1 - left - out * slide) / width) * 100, 0, 100);
+
 /** Au relâchement du disque : rentré (0) ou sorti (1). Un geste net décide, sinon la moitié parcourue. */
 export const discRest = (out, v) => (v > 0.004 ? 1 : v < -0.004 ? 0 : out > 0.5 ? 1 : 0);
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TILT, clampTilt, discRest, fitSize, flipTarget, glareShift, glide, isBack } from './vinyl3d.js';
+import { TILT, clampTilt, discHidden, discRest, fitSize, flipTarget, glareShift, glide, isBack } from './vinyl3d.js';
 
 test('inspecteur : l’inclinaison est bornée, le dos se reconnaît à tous les tours', () => {
   assert.equal(clampTilt(200), TILT);
@@ -55,4 +55,11 @@ test('inspecteur : la tracklist prend la plus grande taille qui tient', () => {
     4
   );
   assert.ok(Math.abs(fitSize(s => s <= 9.3, 4, 14) - 9.3) <= 0.2);
+});
+
+test('inspecteur : seule la partie sortie du disque est dessinée', () => {
+  // rentré : il ne dépasse que de 7 % d’une pochette, soit un peu plus de 7 % de sa propre largeur
+  assert.ok(Math.abs(discHidden(0, 0.13, 0.94, 0.54) - 92.55) < 0.01);
+  assert.ok(Math.abs(discHidden(1, 0.13, 0.94, 0.54) - 35.11) < 0.01);
+  assert.equal(discHidden(1, 0.13, 0.94, 2), 0);
 });
