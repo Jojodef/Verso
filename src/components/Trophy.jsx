@@ -127,7 +127,7 @@ export default function Trophy({ tier, name, className = '' }) {
         <span className="tro-f dos">
           <span className={'cdisc c-' + tier[1]} />
           <span className="tro-g" />
-          <b>{name}</b>
+          <b className={name.length > 9 ? 'long' : undefined}>{name}</b>
         </span>
       </span>
     </button>

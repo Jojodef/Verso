@@ -1,5 +1,5 @@
 /* Verso · src/styles/profile.css   En-tête du profil (le mien et celui d'un membre), pages d'une rubrique. */
-.pf-h {
+.pn.pf-h {
   display: grid;
   gap: 1.1rem;
   margin-bottom: 1.25rem;
@@ -51,6 +51,10 @@
 }
 .pf-st.trois {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pf-h.mb .pf-st {
+  margin-bottom: -0.5rem;
+  border-bottom: 0;
 }
 .pf-st li + li {
   border-left: 1px solid var(--line);
@@ -129,7 +133,13 @@
   font: 700 1.1rem/1.3 var(--fu);
 }
 @media (max-width: 359px) {
-  .pf-h {
+  .srow-s.kt-s {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.2rem;
+  }
+  .pn.pf-h {
+    gap: 0.8rem;
     padding-inline: 0.8rem;
   }
   .pf-h .tro {
@@ -148,7 +158,7 @@
   }
 }
 @media (min-width: 800px) {
-  .pf-h {
+  .pn.pf-h {
     grid-template: 'id tr' auto 'st tr' auto 'go tr' auto / minmax(0, 1fr) minmax(0, 25rem);
     gap: 1.25rem 3rem;
     margin-bottom: 1.75rem;
@@ -178,7 +188,9 @@
     font-size: 1.8rem;
   }
   /* un membre : pas de boutons à gauche, le disque et le nom en tête */
-  .pf-h.mb {
+  .pn.pf-h.mb {
+    background:
+      radial-gradient(30rem 18rem at 9% 40%, color-mix(in srgb, var(--or) 14%, transparent), transparent 70%), var(--pn);
     grid-template: 'tr' auto 'st' auto / minmax(0, 1fr);
   }
 }

@@ -209,7 +209,8 @@ function Refs() {
         <h3 className="mt-8 mb-2 font-bold">Tes contributions</h3>
         <p className="text-sm">
           {s.ann} annotation{s.ann > 1 ? 's' : ''} · {s.ed} edit
-          {s.ed > 1 ? 's' : ''} · {s.rv} avis · {s.req} demande{s.req > 1 ? 's' : ''} d’explication
+          {s.ed > 1 ? 's' : ''} · {Object.values(st.sr).filter(x => x.text).length} avis · {s.req} demande
+          {s.req > 1 ? 's' : ''} d’explication
         </p>
       </section>
       <section className="min-w-0 md:col-span-2">
@@ -361,7 +362,7 @@ function Overview({ rt, fv }) {
       <Block title="Favoris" to="Tous mes favoris" onTo={() => tab('f')}>
         {fv.length ? (
           <div className="grid grid-cols-3 gap-x-4 gap-y-6">
-            {fv.slice(0, 6).map(k => (
+            {fv.slice(0, fv.length < 6 ? 3 : 6).map(k => (
               <KeyTile key={k} k={k} />
             ))}
           </div>
@@ -481,7 +482,7 @@ function Head({ rt, fv }) {
         <Avatar u={st.me} z="3.25rem" />
         <div className="min-w-0 flex-1">
           <Pseudo />
-          <p className="mut text-sm">{st.user ? <RankBadge /> : 'Sans compte : rien n’est gardé'}</p>
+          {st.user ? null : <p className="mut text-sm">Sans compte : rien n’est gardé</p>}
         </div>
       </div>
 
@@ -511,7 +512,7 @@ function Head({ rt, fv }) {
               Partager
             </button>
             <button type="button" className="so-act" onClick={() => tab('x')}>
-              Comment ça marche
+              Règles
             </button>
           </p>
         </div>

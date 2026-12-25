@@ -16,7 +16,7 @@ export default function KeyTile({ k }) {
         <Cover a={a} className="lift" />
         <span className="mt-2 block text-sm font-semibold break-words">{nm(k).replaceAll('&', '&\u200B')}</span>
       </button>
-      <p className="srow-s">
+      <p className="srow-s kt-s">
         <span className={sn ? 'kmark son' : 'kmark'}>{sn ? 'Son' : typeOf(a)}</span>
         <span className="srow-ar">
           <ArtistLinks id={id} />

@@ -86,10 +86,16 @@
   font: 700 calc(var(--t) / 11) / 1 var(--fu);
   text-shadow: 0 1px 2px #0009;
 }
+/* le pseudo passe au-dessus du trou central */
 .tro-f.dos b {
-  padding: 0 31%;
-  font-size: calc(var(--t) / 19);
+  padding: 0 28% 13%;
+  font-size: calc(var(--t) / 14);
   line-height: 1.15;
   overflow-wrap: anywhere;
   text-align: center;
+}
+.tro-f.dos b.long {
+  padding: 0 0 13%;
+  font-size: calc(var(--t) / 23);
+  white-space: nowrap;
 }

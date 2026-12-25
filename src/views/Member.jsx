@@ -75,7 +75,9 @@ function Room({ who, studio }) {
 function Page({ d }) {
   const { st } = useApp();
   const { act, busy } = useSocial();
-  const { who, reviews, studio } = d;
+  const { who, studio } = d,
+    { sig } = st.so,
+    reviews = useMemo(() => d.reviews.filter(r => !sig.includes(r.id)), [d, sig]); // sans ce que j'ai signalé
   const rel = relationWith(st, who.id),
     me = who.id === st.user?.id,
     friend = me || rel?.st === 'ami',
@@ -224,7 +226,7 @@ function Page({ d }) {
             <Empty title={tab === 'v' ? 'Aucun avis' : 'Aucune note'}>@{who.u} n’a encore rien publié ici.</Empty>
           )}
           {st.user && st.so.rel && !me ? (
-            <p className="so-acts mt-10 justify-center">
+            <p className="so-acts mt-10">
               {friend ? (
                 <Confirm
                   ask={`Retirer @${who.u} de tes amis ?`}
