@@ -4,7 +4,7 @@
   /* pas de flou sous une scène qui bouge : trop cher sur un téléphone */
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: #000000e8;
+  background: #050505f7; /* presque opaque : la page ne doit pas se lire derrière le titre */
 }
 .vx {
   --w: min(74vw, 42vh, 21rem); /* le côté de la pochette */
