@@ -150,7 +150,8 @@ export function PlayerProvider({ children }) {
         const q = pRef.current;
         const tr = q.s ? AL[S[q.s].al].tr : [],
           i = tr.indexOf(q.s);
-        if (vRef.current !== 'tr' && i >= 0 && i < tr.length - 1) start(tr[i + 1]);
+        // l'album s'enchaîne sur sa fiche seulement : ailleurs, la ligne du titre suivant n'est pas à l'écran
+        if (vRef.current === 'al' && i >= 0 && i < tr.length - 1) start(tr[i + 1]);
         else {
           time.current.set(0);
           setP(x => ({ ...x, on: false }));
@@ -165,12 +166,23 @@ export function PlayerProvider({ children }) {
     };
   }, [dispatch, start]);
 
-  // on arrête la lecture quand on quitte l'album ou le son en cours
+  // on arrête la lecture quand on quitte l'album ou le son en cours ; lancée depuis une liste de sons, quand on change de page
+  const seen = useRef(st.v); // la page au passage précédent
   useEffect(() => {
+    const before = seen.current;
+    seen.current = st.v;
     if (!p.s) return;
-    const leave = st.v === 'al' ? S[p.s].al !== st.al : st.v === 'tr' ? p.s !== st.tk : true;
+    const leave = st.v === 'al' ? S[p.s].al !== st.al : st.v === 'tr' ? p.s !== st.tk : st.v !== before;
     if (leave) stop();
   }, [p.s, st.v, st.al, st.tk, stop]);
+
+  /** Une ligne qui commandait l'extrait quitte l'écran sans qu'on change de page (filtre, vue, note) : on l'arrête. */
+  const release = useCallback(
+    (s, view) => {
+      if (pRef.current.s === s && vRef.current === view) stop();
+    },
+    [stop]
+  );
 
   /** relance l'extrait déjà trouvé ; une adresse périmée passe par l'événement `error` */
   const toggle = useCallback(
@@ -223,8 +235,8 @@ export function PlayerProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ p, time: time.current, toggle, play, seek, nudge, step, currentFor }),
-    [p, toggle, play, seek, nudge, step, currentFor]
+    () => ({ p, time: time.current, toggle, play, release, seek, nudge, step, currentFor }),
+    [p, toggle, play, release, seek, nudge, step, currentFor]
   );
   return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;
 }

@@ -215,7 +215,7 @@ body[data-v='home']::before {
 .row > .tl .tl-rate {
   margin-top: auto;
 }
-/* « Albums à la une » : avec plus de cent albums, le curseur de la barre de défilement n'est plus qu'un point gris.
+/* Carrousel « Albums » : avec plus de cent albums, le curseur de la barre de défilement n'est plus qu'un point gris.
    On ne le dessine pas (on fait défiler au doigt, aux flèches ou au clavier). La barre reste transparente sur
    ordinateur pour garder sa place ; au tactile elle flotte sur la page, on peut la retirer. */
 #une {
@@ -260,7 +260,8 @@ body[data-v='home']::before {
 }
 /* un son qu'on vient de noter s'efface avant de laisser sa place (voir useHideRated) */
 @media (prefers-reduced-motion: no-preference) {
-  .tl.part {
+  .tl.part,
+  .srow.part {
     animation: tl-part 0.25s ease 0.45s forwards;
   }
   @keyframes tl-part {
@@ -270,8 +271,7 @@ body[data-v='home']::before {
     }
   }
 }
-/* carte de son en attente des notes du compte (SoundSkeleton) : mêmes hauteurs que la vraie, des blocs de fumée
-   traversés par un reflet ambre ; sur l'accueil, la plaque de verre vient de glass.css comme pour les autres */
+/* attente des notes du compte (SongSkeleton) : des blocs de fumée traversés par un reflet ambre */
 .sq-b {
   position: relative;
   display: block;
@@ -279,40 +279,18 @@ body[data-v='home']::before {
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--tx) 8%, var(--pn));
 }
-.sq-cv {
+.sq .srow-cv {
   aspect-ratio: 1;
   border-radius: var(--r-cover);
 }
-.sq .tlc::before {
-  background: color-mix(in srgb, var(--tx) 4%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tx) 9%, transparent);
+.sq .sq-t {
+  width: 70%;
+  height: 0.9rem;
 }
-.sq-l {
-  display: flex;
-  align-items: center;
-}
-.sq-t {
-  height: 1.625rem;
-  margin-top: 0.75rem;
-}
-.sq-t > .sq-b {
-  width: 78%;
-  height: 1rem;
-}
-.sq-m {
-  height: 1.23rem;
-  margin-top: 0.15rem;
-}
-.sq-m > .sq-b {
-  width: 56%;
+.sq .sq-m {
+  width: 45%;
   height: 0.7rem;
-}
-.sq-r {
-  height: 2.25rem;
-}
-.sq-r > .sq-b {
-  width: 6.5rem;
-  height: 1.1rem;
+  margin-top: 0.5rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sq-b::after {
@@ -350,71 +328,43 @@ body[data-v='home']::before {
   color: var(--brick-text);
 }
 
-/* cartes d'album et de son : un seul bouton discret en haut de la pochette, le favori */
-.hrt.hrt-top {
-  position: absolute;
-  z-index: 4;
-  top: 0.35rem;
-  right: 0.35rem;
-  color: var(--tx);
-  background: color-mix(in srgb, var(--paper) 62%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tx) 16%, transparent);
+/* sous le titre : type, artistes, année et certification ; rien n'est abrégé, la ligne passe à la suivante */
+.tl-t {
+  overflow-wrap: break-word;
 }
-.hrt.hrt-top::after {
-  content: '';
-  position: absolute;
-  inset: -0.4rem; /* zone tactile de 44 px */
-}
-.hrt.hrt-top:hover {
-  background: var(--paper);
-}
-.hrt.hrt-top.on {
-  color: var(--brick-text);
-}
-/* sous le titre : « artiste · année · type », puis la note */
 .tl-meta {
   display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.4rem;
+  row-gap: 0.1rem;
   min-width: 0;
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   font: 500 0.82rem/1.5 var(--fu);
   color: var(--mut);
 }
 .tl-ar {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   color: var(--tx);
 }
-/* carte de son : c'est le titre de l'album qui s'abrège en premier, pas le nom de l'artiste */
-.tl-meta.son:not(.co) .tl-ar {
-  flex-shrink: 0;
-  max-width: 70%;
+/* repère du type : ambre pour un disque, ivoire pour un son */
+.kmark {
+  flex: none;
+  padding: 0 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--or) 50%, transparent);
+  border-radius: var(--r-cover);
+  font: 500 0.62rem/1.6 var(--fm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ot);
 }
-/* le nom est un bouton : les points de suspension se posent sur lui */
-.tl-ar .alk {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.kmark.son {
+  border-color: color-mix(in srgb, var(--tx) 24%, transparent);
+  color: var(--tx);
 }
-/* plusieurs artistes : tous les noms se lisent, sur leur propre ligne, deux au besoin */
-.tl-meta.co {
-  flex-wrap: wrap;
-  row-gap: 0;
-}
-.tl-meta.co .tl-ar {
-  flex-basis: 100%;
-  white-space: normal;
-}
-.tl-meta.co .tl-ar .alk {
-  display: inline;
-}
-.tl-meta.co > [aria-hidden] {
-  display: none;
+.tl-meta .ctag,
+.srow-s .ctag {
+  font-size: 0.64rem;
 }
 .tl-rate {
   display: flex;
@@ -430,6 +380,150 @@ body[data-v='home']::before {
   content: '';
   position: absolute;
   inset: -0.5rem -0.07rem; /* plus facile à toucher au doigt */
+}
+/* le favori, au bout de la ligne de note */
+.tl-rate .hrt {
+  margin-left: auto;
+}
+
+/* liste de sons façon tracklist : pochette, titre et artiste, puis favori, note et écoute */
+.slist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2rem;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .slist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.srow {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+.srow-cv {
+  display: block;
+  width: 3rem;
+}
+.srow-tx {
+  min-width: 0;
+}
+.srow-t {
+  display: block;
+  max-width: 100%;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.srow.cur .srow-t {
+  color: var(--ot);
+}
+.srow-s {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.4rem;
+  row-gap: 0.1rem;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--mut);
+}
+.srow-ar {
+  min-width: 0;
+}
+.srow-st {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--ot);
+}
+.srow-acts {
+  display: flex;
+  align-items: center;
+}
+.srow-n {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 2.6rem;
+  min-height: 2.75rem;
+  border-radius: var(--r-ctl);
+  font: 500 0.66rem/1 var(--fm);
+  color: var(--mut);
+}
+.srow-n svg {
+  --lab: var(--mut);
+  width: 1.25rem;
+  height: 1.25rem;
+  opacity: 0.8;
+}
+.srow-n.on {
+  color: var(--ot);
+}
+.srow-n.on svg {
+  --lab: var(--or);
+  opacity: 1;
+}
+.srow-au {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--mut);
+}
+.srow-au::after {
+  content: '';
+  position: absolute;
+  inset: -0.35rem -0.1rem; /* plus facile à toucher au doigt */
+}
+.srow.cur .srow-au {
+  border-color: var(--or);
+  color: var(--ot);
+}
+.srow-au[aria-busy='true'] {
+  animation: srow-wait 1s ease-in-out infinite alternate;
+}
+@keyframes srow-wait {
+  to {
+    opacity: 0.35;
+  }
+}
+.srow-n:hover,
+.srow-au:hover {
+  background: color-mix(in srgb, var(--tx) 8%, transparent);
+}
+
+/* « Sélection » : le format montré, en pilule */
+.seg {
+  display: inline-flex;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--pn);
+}
+.seg button {
+  min-height: 2rem;
+  padding: 0.25rem 1rem;
+  border-radius: var(--r-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mut);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--tx);
+  color: var(--paper);
 }
 
 /* « Voir tout » et retour : discrets, mais faciles à toucher */
@@ -461,8 +555,14 @@ body[data-v='home']::before {
 }
 .tlg .tl,
 .tlg .tl.has-disc {
+  display: flex;
+  flex-direction: column;
   width: auto;
   margin-right: 0;
+}
+/* titres sur une ou deux lignes : la note reste au même niveau d'une colonne à l'autre */
+.tlg .tl-rate {
+  margin-top: auto;
 }
 .tlg .cdisc {
   left: 17%;
@@ -478,14 +578,16 @@ body[data-v='home']::before {
     font-size: 1rem;
   }
   .tlg .tl-meta {
-    gap: 0.25rem;
+    column-gap: 0.25rem;
     font-size: 0.74rem;
   }
-  .tlg .sq-t {
-    height: 1.3rem;
+  /* colonnes étroites : les vinyles disent la note, le chiffre ferait passer le favori à la ligne */
+  .tlg .tl-rate {
+    flex-wrap: nowrap;
+    column-gap: 0.25rem;
   }
-  .tlg .sq-m {
-    height: 1.11rem;
+  .tlg .tl-rate b {
+    display: none;
   }
 }
 @media (min-width: 640px) {

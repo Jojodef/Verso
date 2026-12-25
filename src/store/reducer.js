@@ -83,6 +83,7 @@ export const initialState = () => ({
   ef: 'all',
   pk: 'all',
   fi: NOFILTER, // filtres de « Découvrir » et « Voir tout » (voir filters.js)
+  hv: 'all', // format montré par « Sélection » sur Découvrir : 'all', 'albums' ou 'sons'
   // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil
   ...(typeof window !== 'undefined' ? fromPath(window.location.pathname) : null),
   // données de l'utilisateur

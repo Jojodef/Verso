@@ -1,5 +1,6 @@
 /* Page d'un artiste : présentation, albums et singles, frise horizontale de ses projets, chiffres et thèmes, meilleures punchlines.
    Infos : seulement MusicBrainz / Wikipedia et la frise sourcée ; punchlines : celles des membres. */
+import { useState } from 'react';
 import { AL } from '../data/index.js';
 import { PHOTOS_MAISON } from '../data/photos-maison.js';
 import { fk, note } from '../lib/format.js';
@@ -9,12 +10,14 @@ import { artistInfo } from '../store/artists.js';
 import { avg, plVotes, rankPl, songsWithPl } from '../store/selectors.js';
 import ArtistTimeline from '../components/ArtistTimeline.jsx';
 import { PlCard } from '../components/Proposals.jsx';
-import { AlbumTile, SoundTile } from '../components/cards/Tiles.jsx';
+import { AlbumTile } from '../components/cards/Tiles.jsx';
+import SongRow from '../components/cards/SongRow.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
-import { Row } from '../components/ui/Row.jsx';
+import { Arrows, Row } from '../components/ui/Row.jsx';
 
 const FELT = ['pe', 'sk', 'mi']; // feutres : pêche, bleu ciel, menthe
+const GUESTS = 6; // « En invité » : les premiers titres, le reste sur demande
 
 /** Pile de pochettes du début de page (3 au plus, la plus récente devant). */
 function Stack({ albums }) {
@@ -107,6 +110,8 @@ function lieuDe(zone, pays) {
 export default function Artist() {
   const { st, dispatch } = useApp();
   const nav = useNav();
+  const [allGuests, setAllGuests] = useState(false);
+  const [deborde, setDeborde] = useState(false); // les disques ne tiennent pas tous à l'écran
   const info = artistInfo(st.ar);
   if (!info)
     return (
@@ -202,9 +207,14 @@ export default function Artist() {
             {disco}
           </h2>
           <span className="mut pb-1 text-sm">{albums.length} sur Verso</span>
+          {deborde ? (
+            <span className="ml-auto">
+              <Arrows target="ar-albums" />
+            </span>
+          ) : null}
         </div>
         <div className="ar-albums">
-          <Row id="ar-albums" list>
+          <Row id="ar-albums" list onOverflow={setDeborde}>
             {[...albums].reverse().map(id => (
               <AlbumTile key={id} id={id} noArtist />
             ))}
@@ -222,13 +232,18 @@ export default function Artist() {
               {guest.length} {guest.length > 1 ? 'sons' : 'son'} sur les disques d’autres artistes
             </span>
           </div>
-          <div className="ar-albums">
-            <Row id="ar-invite-row" list>
-              {guest.map(id => (
-                <SoundTile key={id} id={id} />
-              ))}
-            </Row>
-          </div>
+          <ul className="slist">
+            {guest.slice(0, allGuests ? guest.length : GUESTS).map(id => (
+              <SongRow key={id} id={id} />
+            ))}
+          </ul>
+          {!allGuests && guest.length > GUESTS ? (
+            <div className="mt-4">
+              <button className="btn s" onClick={() => setAllGuests(true)}>
+                Voir les {guest.length} sons
+              </button>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

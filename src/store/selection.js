@@ -1,4 +1,4 @@
-/* Ce que montrent l'accueil et ses pages « Voir tout » : albums à la une et sons à noter, selon le raccourci choisi. */
+/* Ce que montrent l'accueil (« Albums » et « Sons ») et ses pages « Voir tout », selon le raccourci choisi. */
 import { AL, S } from '../data/index.js';
 import { isClassic, releaseOf } from './artists.js';
 
@@ -24,7 +24,7 @@ export const albumsOf = f => {
   return out;
 };
 
-/** Les rangées d’albums ne montrent pas les singles (leurs titres restent dans « Sons à noter »). */
+/** Les rangées d’albums ne montrent pas les singles (leurs titres restent dans les « Sons »). */
 export const sansSingles = ids => ids.filter(i => AL[i].kd !== 'Single');
 
 const secs = d => d.split(':').reduce((t, x) => t * 60 + +x, 0);
@@ -36,7 +36,7 @@ const pickSong = (al, skip = () => false) => {
   return l.find(real) || l[0];
 };
 
-/** Les albums qu'on voit en arrivant sur « Albums à la une » : le début de la rangée (la moitié si elle est courte). */
+/** Les albums qu'on voit en arrivant sur le carrousel « Albums » : son début (la moitié s'il est court). */
 export const frontOf = ids => {
   const row = sansSingles(ids);
   return new Set(row.slice(0, Math.min(12, Math.ceil(row.length / 2))));
@@ -44,7 +44,7 @@ export const frontOf = ids => {
 
 /**
  * Sons à noter : ceux qui ont des punchlines (`known`) puis un titre par album (`ids`, déjà alternés), sans ceux que
- * `hidden` écarte (déjà notés). Les albums déjà visibles en tête de « à la une » passent après les autres, pour ne pas
+ * `hidden` écarte (déjà notés). Les albums en tête du carrousel passent après les autres, pour ne pas
  * montrer deux fois la même pochette. Un album dont le titre proposé est écarté revient en bout de liste avec un autre.
  */
 export const soundsOf = (ids, known, hidden = () => false) => {
@@ -59,3 +59,12 @@ export const soundsOf = (ids, known, hidden = () => false) => {
 
 /** Les sons notés du raccourci, rangés comme les albums (un ordre qui ne bouge pas quand on change une note). */
 export const ratedOf = (ids, r) => ids.flatMap(al => AL[al].tr.filter(s => r['s:' + s]));
+
+/**
+ * Vue « Tout » de Découvrir : un son par album, et aucun d'un album déjà dans le carrousel juste au-dessus (`shown`), pour
+ * ne pas voir deux fois la même pochette.
+ */
+export const sansPochettesVues = (songs, shown) => {
+  const vus = new Set(shown);
+  return songs.filter(s => !vus.has(S[s].al) && !!vus.add(S[s].al));
+};
