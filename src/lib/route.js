@@ -1,6 +1,7 @@
 /* Adresses du site ⇄ état de navigation (v, al, tk, ar, cat). Une adresse inconnue donne null (on reste sur l'accueil).
    /  /punchlines  /edits  /profil  /albums  /sons  /album/:id  /son/:id  /artiste/:id */
 import { AL, S } from '../data/index.js';
+import { actuel } from '../data/fusions.js';
 import { artistId, artistInfo } from '../store/artists.js';
 
 const TOP = { '/punchlines': 'pl', '/edits': 'ed', '/profil': 'prof' };
@@ -24,7 +25,7 @@ export function fromPath(pathname) {
   let m, id;
   try {
     m = p.match(/^\/(album|son|artiste)\/([^/]+)$/);
-    id = m && decodeURIComponent(m[2]);
+    id = m && actuel(decodeURIComponent(m[2])); // un ancien lien vers un disque fusionné reste bon
   } catch {
     return null; // % mal formé
   }

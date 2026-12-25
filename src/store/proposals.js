@@ -1,6 +1,7 @@
 /* Propositions de l'utilisateur (annotations de paroles, nouvelles punchlines) : règles de saisie et stockage localStorage.
    Pour l'instant tout reste dans le navigateur ; plus tard, ces objets partiront vers un serveur tel quels. */
 import { P, S, artistLine, artistNamesOf } from '../data/index.js';
+import { actuel } from '../data/fusions.js';
 import { nz } from '../lib/format.js';
 
 export const PROP_KEY = 'verso-propositions';
@@ -99,7 +100,7 @@ export const cleanPl = x => {
     tag: oneLine(str(x.tag, MAX.tag)),
     context: str(x.context, MAX.context),
     // le son du catalogue visé, s'il existe ; un ancien identifiant (numéro de piste) est retrouvé par titre + artiste
-    s: typeof x.s !== 'string' ? null : S[x.s] ? x.s : matchSong(x.title, x.artist),
+    s: typeof x.s !== 'string' ? null : S[actuel(x.s)] ? actuel(x.s) : matchSong(x.title, x.artist),
     d: date(x.d),
   };
   return o.title && o.artist && o.line && o.tag ? o : null;
