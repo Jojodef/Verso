@@ -138,3 +138,20 @@
     display: none;
   }
 }
+
+/* avatar en tête du profil, plus petit sur téléphone pour remonter la carte et les notes */
+.av.pfa {
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.8rem;
+}
+@media (max-width: 639px) {
+  .av.pfa {
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.3rem;
+  }
+  .num.pfn {
+    font-size: 1.25rem;
+  }
+}

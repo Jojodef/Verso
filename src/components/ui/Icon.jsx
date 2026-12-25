@@ -27,6 +27,7 @@ const PATHS = {
   mu: '<path d="M4 9h4l5-4v14l-5-4H4zM17 9.5l5 5M22 9.5l-5 5"/>',
   ch: '<path d="M6 9l6 6 6-6"/>',
   dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  i: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>',
   // onglets : boussole, guillemets, écran vertical ; « ext » : ouvre un autre site
   co: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   qt: '<path d="M10 7H5v6h5v-1c0 2.4-1.2 4-3.5 5M19 7h-5v6h5v-1c0 2.4-1.2 4-3.5 5"/>',

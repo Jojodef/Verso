@@ -314,7 +314,7 @@ function Pseudo() {
   };
   return (
     <div className="flex w-60 max-w-full items-center">
-      <span className="dp text-4xl">@</span>
+      <span className="dp text-3xl sm:text-4xl">@</span>
       <input
         id="ps"
         value={v}
@@ -322,7 +322,7 @@ function Pseudo() {
         onChange={e => setV(e.target.value)}
         onBlur={commit}
         onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
-        className="dp min-w-0 flex-1 bg-transparent text-4xl outline-none"
+        className="dp min-w-0 flex-1 bg-transparent text-3xl outline-none sm:text-4xl"
         style={{ color: 'inherit' }}
       />
     </div>
@@ -442,16 +442,14 @@ export default function Profile() {
   ];
   return (
     <>
-      <section className="flex items-center gap-5">
-        <div className="av" style={{ width: '4.5rem', height: '4.5rem', fontSize: '1.8rem' }}>
-          {st.me.slice(0, 2).toUpperCase()}
-        </div>
+      <section className="flex items-center gap-4 sm:gap-5">
+        <div className="av pfa">{st.me.slice(0, 2).toUpperCase()}</div>
         <div className="min-w-0">
-          <label htmlFor="ps" className="mut text-sm">
+          <label htmlFor="ps" className="mut text-sm max-sm:sr-only">
             Pseudo
           </label>
           <Pseudo key={st.me} />
-          <p className="mt-1 flex flex-wrap items-center gap-2">
+          <p className="flex flex-wrap items-center gap-2 sm:mt-1">
             <RankBadge />
             <button className="lnk text-sm" onClick={() => dispatch({ type: 'set', patch: { tab: 'x' } })}>
               {st.xp} XP
@@ -460,17 +458,24 @@ export default function Profile() {
         </div>
       </section>
       <PrestigePanel />
-      <div className="my-6 grid grid-cols-3 gap-4 py-5 sm:grid-cols-6" style={{ borderBlock: '1px solid var(--line)' }}>
+      <div
+        className="my-3 grid grid-cols-3 gap-x-4 gap-y-2 py-2.5 sm:my-6 sm:grid-cols-6 sm:gap-4 sm:py-5"
+        style={{ borderBlock: '1px solid var(--line)' }}
+      >
         {stats.map(([n, s, p]) => (
           <div key={s}>
-            <div className="dp num text-4xl" style={{ color: 'var(--ot)' }}>
+            <div className="dp num pfn" style={{ color: 'var(--ot)' }}>
               {n}
             </div>
-            <div className="mut text-sm">{n > 1 ? p : s}</div>
+            <div className="mut text-xs sm:text-sm">{n > 1 ? p : s}</div>
           </div>
         ))}
       </div>
-      <div className="mb-6 flex overflow-x-auto" style={{ borderBottom: '1px solid var(--line)' }} role="tablist">
+      <div
+        className="mb-4 flex overflow-x-auto sm:mb-6"
+        style={{ borderBottom: '1px solid var(--line)' }}
+        role="tablist"
+      >
         {T.map(([k, t, n]) => (
           <button
             key={k}
