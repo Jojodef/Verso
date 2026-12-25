@@ -5,20 +5,39 @@ import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import { useApp } from '../store/AppContext.jsx';
 import { songsWithPl } from '../store/selectors.js';
-import { FL, albumsOf, sansSingles, soundsOf } from '../store/selection.js';
+import { FL, albumsOf, ratedOf, sansSingles, soundsOf } from '../store/selection.js';
 import { useNav } from '../store/useNav.js';
+import { useHideRated } from '../store/useHideRated.js';
 
 export default function Catalogue() {
-  const { st } = useApp();
+  const { st, dispatch } = useApp();
   const nav = useNav();
-  const sons = st.cat === 'sons';
+  const { hidden, leaving } = useHideRated();
+  const sons = st.cat === 'sons',
+    done = sons && st.sf === 'done'; // sons : à noter, ou déjà notés
   const ids = useMemo(() => albumsOf(st.hf), [st.hf]);
-  const list = sons
-    ? soundsOf(
-        ids,
-        songsWithPl(st).map(x => x.s)
-      )
-    : sansSingles(ids);
+  const noted = sons ? ratedOf(ids, st.r) : [];
+  const list = !sons
+    ? sansSingles(ids)
+    : done
+      ? noted
+      : soundsOf(
+          ids,
+          songsWithPl(st).map(x => x.s),
+          hidden
+        );
+  const chip = (k, t) => {
+    const on = done === (k === 'done');
+    return (
+      <button
+        className={'chip' + (on ? ' on' : '')}
+        onClick={() => dispatch({ type: 'set', patch: { sf: k } })}
+        aria-pressed={on}
+      >
+        {t}
+      </button>
+    );
+  };
 
   return (
     <section>
@@ -26,15 +45,27 @@ export default function Catalogue() {
         <Icon n="l" size={14} />
         Découvrir
       </button>
-      <h1 className="sec-t mt-1">{sons ? 'Sons à noter' : 'Albums'}</h1>
+      <h1 className="sec-t mt-1">{!sons ? 'Albums' : done ? 'Sons notés' : 'Sons à noter'}</h1>
       <p className="mut meta mb-4">
         {list.length} {sons ? (list.length > 1 ? 'sons' : 'son') : list.length > 1 ? 'albums' : 'album'}
         {st.hf === 'all' ? '' : ' · ' + FL[st.hf]}
       </p>
+      {sons ? (
+        <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Sons à noter ou déjà notés">
+          {chip('todo', 'À noter')}
+          {chip('done', `Notés (${noted.length})`)}
+        </div>
+      ) : null}
       {list.length ? (
         <div className="tlg" role="list">
-          {list.map(i => (sons ? <SoundTile key={i} id={i} /> : <AlbumTile key={i} id={i} />))}
+          {list.map(i =>
+            sons ? <SoundTile key={i} id={i} leaving={!done && leaving(i)} /> : <AlbumTile key={i} id={i} />
+          )}
         </div>
+      ) : done ? (
+        <Empty title="Pas encore de son noté">Note un son : il apparaîtra ici.</Empty>
+      ) : noted.length ? (
+        <Empty title="Tout est noté ici">Tes notes sont dans le filtre « Notés ».</Empty>
       ) : (
         <Empty title="Rien ici">Change de raccourci sur l’accueil pour en voir d’autres.</Empty>
       )}

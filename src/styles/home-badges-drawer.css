@@ -234,6 +234,18 @@ body[data-v='home']::before {
 .tlc {
   position: relative;
 }
+/* un son qu'on vient de noter s'efface avant de laisser sa place (voir useHideRated) */
+@media (prefers-reduced-motion: no-preference) {
+  .tl.part {
+    animation: tl-part 0.25s ease 0.45s forwards;
+  }
+  @keyframes tl-part {
+    to {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+}
 .hrt {
   width: 2rem;
   height: 2rem;

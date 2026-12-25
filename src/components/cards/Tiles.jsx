@@ -74,13 +74,13 @@ export function AlbumTile({ id, noArtist = false }) {
 }
 
 /** Carte de son : comme un album, avec ▶ sur la pochette pour écouter l'extrait sur sa fiche. */
-export function SoundTile({ id }) {
+export function SoundTile({ id, leaving = false }) {
   const nav = useNav();
   const s = S[id],
     a = AL[s.al],
     k = 's:' + id;
   return (
-    <article className="tl" role="listitem">
+    <article className={leaving ? 'tl part' : 'tl'} role="listitem">
       <div className="tlc">
         <button
           className="block w-full"

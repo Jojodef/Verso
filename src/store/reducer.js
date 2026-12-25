@@ -62,6 +62,7 @@ export const initialState = () => ({
   target: null, // id d'une ligne vers laquelle défiler après la navigation
   // filtres
   hf: 'all',
+  sf: 'todo', // « Voir tout » des sons : 'todo' (à noter) ou 'done' (notés)
   ef: 'all',
   pk: 'all',
   // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil

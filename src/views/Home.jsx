@@ -3,7 +3,8 @@ import { useMemo } from 'react';
 import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
-import { FL, albumsOf, sansSingles, soundsOf } from '../store/selection.js';
+import { useHideRated } from '../store/useHideRated.js';
+import { FL, albumsOf, ratedOf, sansSingles, soundsOf } from '../store/selection.js';
 import { isPropKey } from '../store/proposals.js';
 import { supabase } from '../lib/supabase.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
@@ -64,10 +65,12 @@ export default function Home() {
   const f = st.hf;
   const ids = useMemo(() => albumsOf(f), [f]);
   const filter = f === 'all' ? '' : FL[f];
+  const { hidden, leaving } = useHideRated();
   const songs = songsWithPl(st),
     sons = soundsOf(
       ids,
-      songs.map(x => x.s)
+      songs.map(x => x.s),
+      hidden
     ).slice(0, SOUNDS),
     ranked = rankPl(st, songs),
     tops = ranked.slice(0, 8),
@@ -127,11 +130,16 @@ export default function Home() {
           row="sons"
           title="Sons à noter"
           filter={filter}
-          onAll={() => nav({ v: 'cat', cat: 'sons' })}
+          onAll={() => {
+            dispatch({ type: 'set', patch: { sf: 'todo' } });
+            nav({ v: 'cat', cat: 'sons' });
+          }}
         />
         <Row key={f} id="sons" list>
           {sons.length ? (
-            sons.map(i => <SoundTile key={i} id={i} />)
+            sons.map(i => <SoundTile key={i} id={i} leaving={leaving(i)} />)
+          ) : ratedOf(ids, st.r).length ? (
+            <Empty title="Tout est noté ici">Tes notes sont dans « Voir tout », filtre « Notés ».</Empty>
           ) : (
             <Empty title="Aucun son ici">Change de raccourci pour en voir d’autres.</Empty>
           )}
