@@ -99,7 +99,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background:
     radial-gradient(75% 60% at 50% 32%, color-mix(in srgb, var(--or) 34%, transparent), transparent 72%), var(--pn);
   box-shadow: 0 14px 28px var(--shadow);

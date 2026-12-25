@@ -6,7 +6,7 @@
   position: relative;
   aspect-ratio: 1;
   max-width: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-cover);
   overflow: hidden;
   background: #24212a;
   box-shadow:
@@ -318,7 +318,7 @@ button:hover .lift {
   display: grid;
   place-items: center;
   border: 1.5px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r-pill);
   background: var(--pn);
 }
 .vb.on {
@@ -336,7 +336,7 @@ button:hover .lift {
   width: max-content; /* sinon left: 50% limite la largeur à la moitié de l'écran */
   max-width: calc(100vw - 2rem);
   padding: 0.7rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--r-card);
   font-weight: 600;
   display: flex;
   gap: 0.9rem;

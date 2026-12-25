@@ -73,7 +73,7 @@
   right: 0.5rem;
   transform: none;
   padding: 0.1rem 0.55rem;
-  border-radius: 3px;
+  border-radius: var(--r-cover);
   font: 700 0.66rem/1.5 var(--f-inter, var(--fu));
   letter-spacing: 0.09em;
 }
@@ -124,7 +124,7 @@ body[data-v='home'] .row > .tl {
   margin-right: 0;
   padding: 0.6rem;
   border: 1px solid var(--gl-edge);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: linear-gradient(var(--gl-card-top), var(--gl-card-bottom));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),

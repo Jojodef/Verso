@@ -144,7 +144,8 @@ export default function Artist() {
           ? 'albums et EP sur Verso'
           : 'album sur Verso',
     bestKd = best && AL[best.al].kd;
-  const ans = (fin || new Date().getFullYear()) - debut;
+  // sans date de début connue, on ne dit ni depuis quand, ni depuis combien d'années
+  const ans = debut ? (fin || new Date().getFullYear()) - debut : 0;
   const lieu = lieuDe(reel?.zone, reel?.pays);
 
   return (
@@ -161,7 +162,8 @@ export default function Artist() {
         )}
         <div className="min-w-0 flex-1" style={{ minWidth: 'min(100%,18rem)' }}>
           <p className="mut meta text-sm">
-            Artiste{lieu ? ` · ${lieu}` : ''} · {fin ? `actif de ${debut} à ${fin}` : `actif depuis ${debut}`}
+            Artiste{lieu ? ` · ${lieu}` : ''}
+            {debut ? (fin ? ` · actif de ${debut} à ${fin}` : ` · actif depuis ${debut}`) : ''}
             {ans > 0 ? ` (${ans} an${ans > 1 ? 's' : ''})` : ''}
           </p>
           <h1 className="dp ar-nom">{nom}</h1>

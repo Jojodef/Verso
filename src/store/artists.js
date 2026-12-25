@@ -50,8 +50,10 @@ export function artistInfo(id) {
     songs,
     guest,
     reel,
-    // année de départ de la carrière
-    debut: Number(moments.find(m => m.k === 'debut')?.date.slice(0, 4)) || Number(reel?.debut) || AL[albums[0]].y,
+    // année de départ de la carrière : le début saisi dans la frise, sinon l'année de formation (`reel.debut` d'un groupe ;
+    // pour une personne c'est sa date de naissance complète, que Number() écarte). Sinon null, on ne dit rien : le plus
+    // ancien disque de Verso n'est pas un début de carrière.
+    debut: Number(moments.find(m => m.k === 'debut')?.date.slice(0, 4)) || Number(reel?.debut) || null,
     // année où la carrière s'arrête (événement `fin: true` de la frise, ex. la mort de l'artiste), sinon null
     fin: Number(moments.find(m => m.fin)?.date.slice(0, 4)) || null,
     genres: reel?.genres?.length

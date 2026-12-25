@@ -62,7 +62,7 @@
   max-width: 100%;
   padding: 0 0.45rem;
   border: 1px solid color-mix(in srgb, var(--or) 55%, transparent);
-  border-radius: 99px;
+  border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--or) 10%, transparent);
   color: var(--ot);
   font: 600 0.72rem/1.6 var(--fu);
@@ -77,7 +77,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: var(--r-card);
 }
 @media (max-width: 639px) {
   .prs .lad {
