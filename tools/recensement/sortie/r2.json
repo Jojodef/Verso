@@ -10,7 +10,12 @@
   "genres": [
     "hip hop"
   ],
-  "bio": null,
+  "bio": {
+    "texte": "R2, de son vrai nom Rayann Kipre, est rappeur et chanteur français, né le 26 août 2004 à Saint-Denis.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/R2_(rappeur)",
+    "licence": "CC BY-SA 4.0"
+  },
   "albums": [
     {
       "titre": "7/7 : 24/24",
@@ -517,5 +522,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-25T10:38:12.153Z"
+  "recupere_le": "2026-12-25T12:54:06.062Z"
 }

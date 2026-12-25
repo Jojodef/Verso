@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-25T11:25:14.609Z",
+  "genere_le": "2026-12-25T13:00:04.073Z",
   "artistes": [
     {
       "id": "iam",
@@ -310,20 +310,6 @@
       "titres": 137
     },
     {
-      "id": "la-rvfleuze",
-      "nom": "La Rvfleuze",
-      "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
-      "albums": 2,
-      "titres": 18
-    },
-    {
-      "id": "r2",
-      "nom": "R2",
-      "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
-      "albums": 3,
-      "titres": 39
-    },
-    {
       "id": "keeqaid",
       "nom": "Keeqaid",
       "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792",
@@ -343,27 +329,6 @@
       "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9",
       "albums": 5,
       "titres": 83
-    },
-    {
-      "id": "bouss",
-      "nom": "Bouss",
-      "mbid": "a66ba948-aea7-47a2-94f6-5865c39d5047",
-      "albums": 3,
-      "titres": 86
-    },
-    {
-      "id": "8ruki",
-      "nom": "8ruki",
-      "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
-      "albums": 6,
-      "titres": 89
-    },
-    {
-      "id": "zinee",
-      "nom": "Zinée",
-      "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
-      "albums": 4,
-      "titres": 33
     },
     {
       "id": "plk",
@@ -399,6 +364,41 @@
       "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
       "albums": 9,
       "titres": 140
+    },
+    {
+      "id": "la-rvfleuze",
+      "nom": "La Rvfleuze",
+      "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+      "albums": 2,
+      "titres": 18
+    },
+    {
+      "id": "bouss",
+      "nom": "Bouss",
+      "mbid": "a66ba948-aea7-47a2-94f6-5865c39d5047",
+      "albums": 3,
+      "titres": 86
+    },
+    {
+      "id": "r2",
+      "nom": "R2",
+      "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
+      "albums": 3,
+      "titres": 39
+    },
+    {
+      "id": "zinee",
+      "nom": "Zinée",
+      "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
+      "albums": 4,
+      "titres": 33
+    },
+    {
+      "id": "8ruki",
+      "nom": "8ruki",
+      "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
+      "albums": 6,
+      "titres": 89
     }
   ]
 }

@@ -10,7 +10,12 @@
   "genres": [
     "hip hop"
   ],
-  "bio": null,
+  "bio": {
+    "texte": "La Rvfleuze (Seny Bangaly), né le 30 juillet 2001, est un rappeur français. Il se fait connaître en 2022 avec sa série de freestyles « Serrure » ; son premier album, Numéro d’écrou, sort en 2026.",
+    "langue": "fr",
+    "source": "https://en.wikipedia.org/wiki/La_Rvfleuze",
+    "licence": "CC BY-SA 4.0"
+  },
   "albums": [
     {
       "titre": "EALS",
@@ -239,5 +244,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-25T10:36:40.327Z"
+  "recupere_le": "2026-12-25T12:53:51.701Z"
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reconnaitre, regrouper } from './credits.mjs';
+import { reconnaitre, regrouper, solo } from './credits.mjs';
 
 const ARTISTES = {
   isha: { nom: 'ISHA', mbid: 'm-isha', deezer: 1 },
@@ -78,4 +78,11 @@ test('deux éditions différentes du même projet : refus', () => {
       idDe
     )
   );
+});
+
+test('solo sur un projet commun : les seuls artistes déclarés, puis les invités', () => {
+  assert.deepEqual(solo(['isha', 'limsa'], undefined, ['limsa']), ['limsa']);
+  assert.deepEqual(solo(['isha', 'limsa'], ['isha', 'limsa', 'x'], ['isha']), ['isha', 'x']);
+  for (const seuls of [[], ['isha', 'limsa'], ['autre']])
+    assert.throws(() => solo(['isha', 'limsa'], undefined, seuls));
 });

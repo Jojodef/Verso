@@ -16817,8 +16817,28 @@ export const SR = {
   'r19374775-dddc2a49': { t: 'A mes yeux', al: 'r19374775', d: '2:33', avg: 0, n: 0, l: '', a: {}, reel: true },
   'r19374775-953aacc5': { t: 'Flûtes recyclables', al: 'r19374775', d: '2:57', avg: 0, n: 0, l: '', a: {}, reel: true },
   'r19374775-b4d841e1': { t: 'SRSD', al: 'r19374775', d: '2:42', avg: 0, n: 0, l: '', a: {}, reel: true },
-  'r19374775-7f8f1ba9': { t: 'Dans la tête', al: 'r19374775', d: '3:25', avg: 0, n: 0, l: '', a: {}, reel: true },
-  'r19374775-f9c43b65': { t: 'CR600', al: 'r19374775', d: '3:00', avg: 0, n: 0, l: '', a: {}, reel: true },
+  'r19374775-7f8f1ba9': {
+    t: 'Dans la tête',
+    al: 'r19374775',
+    d: '3:25',
+    avg: 0,
+    n: 0,
+    l: '',
+    a: {},
+    reel: true,
+    artistIds: ['limsa-d-aulnay'],
+  },
+  'r19374775-f9c43b65': {
+    t: 'CR600',
+    al: 'r19374775',
+    d: '3:00',
+    avg: 0,
+    n: 0,
+    l: '',
+    a: {},
+    reel: true,
+    artistIds: ['isha'],
+  },
   'r2b72892c-41a83932': { t: 'Capitaine flam', al: 'r2b72892c', d: '2:18', avg: 0, n: 0, l: '', a: {}, reel: true },
   'r2b72892c-ef04901e': {
     t: 'La vie à Brenda',
@@ -26211,7 +26231,13 @@ export const ARTISTES = {
     zone: 'France',
     debut: '1994-09-26',
     genres: ['cloud rap', 'hip hop', 'trap', 'plugg'],
-    bio: null,
+    bio: {
+      texte:
+        '8ruki est un rappeur français né en 1994 et originaire de la région parisienne. Apparu en 2017 sur la plateforme SoundCloud, il est considéré comme l’un des pionniers de la plugg en France et comme une figure de la scène rap dite « SoundCloud ». Il dirige le label indépendant 33 Recordz et fait partie du collectif 8scuela.',
+      source: 'https://fr.wikipedia.org/wiki/8ruki',
+      licence: 'CC BY-SA 4.0',
+      langue: 'fr',
+    },
   },
   alonzo: {
     nom: 'Alonzo',
@@ -26280,7 +26306,12 @@ export const ARTISTES = {
     zone: null,
     debut: null,
     genres: [],
-    bio: null,
+    bio: {
+      texte: 'Bouss, né le 13 juin 1998 à Colombes, est un rappeur et chanteur français.',
+      source: 'https://fr.wikipedia.org/wiki/Bouss',
+      licence: 'CC BY-SA 4.0',
+      langue: 'fr',
+    },
   },
   bouzbor: {
     nom: 'Bouzbor',
@@ -26616,7 +26647,13 @@ export const ARTISTES = {
     zone: 'France',
     debut: null,
     genres: ['hip hop'],
-    bio: null,
+    bio: {
+      texte:
+        'La Rvfleuze (Seny Bangaly), né le 30 juillet 2001, est un rappeur français. Il se fait connaître en 2022 avec sa série de freestyles « Serrure » ; son premier album, Numéro d’écrou, sort en 2026.',
+      source: 'https://en.wikipedia.org/wiki/La_Rvfleuze',
+      licence: 'CC BY-SA 4.0',
+      langue: 'fr',
+    },
   },
   lacrim: {
     nom: 'Lacrim',
@@ -26859,7 +26896,12 @@ export const ARTISTES = {
     zone: null,
     debut: null,
     genres: ['hip hop'],
-    bio: null,
+    bio: {
+      texte: 'R2, de son vrai nom Rayann Kipre, est rappeur et chanteur français, né le 26 août 2004 à Saint-Denis.',
+      source: 'https://fr.wikipedia.org/wiki/R2_(rappeur)',
+      licence: 'CC BY-SA 4.0',
+      langue: 'fr',
+    },
   },
   rohff: {
     nom: 'Rohff',
@@ -27027,6 +27069,11 @@ export const ARTISTES = {
     zone: 'France',
     debut: '1997-12-26',
     genres: ['hip hop'],
-    bio: null,
+    bio: {
+      texte: 'Zinée, née à Toulouse en 1997, est une rappeuse et auteure-compositrice-interprète.',
+      source: 'https://fr.wikipedia.org/wiki/Zin%C3%A9e',
+      licence: 'CC BY-SA 4.0',
+      langue: 'fr',
+    },
   },
 };

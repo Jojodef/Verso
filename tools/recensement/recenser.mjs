@@ -20,6 +20,8 @@
  * `{ titre, complement: <id d’album Deezer> }` désigne le même disque sur Deezer : on en prend la pochette que Cover Art
  * Archive n’a pas et les durées que MusicBrainz ne donne pas (`completer`, discographie-deezer.mjs).
  *
+ * `wikidata: 'Q…'` : la fiche de l’artiste quand MusicBrainz ne la relie pas (bio, photo).
+ *
  * Repli Deezer : un artiste absent de MusicBrainz, ou qui n'y a ni album ni EP, est lu sur api.deezer.com
  * (discographie-deezer.mjs : albums, EP, singles et compilations). `deezer: <id>` lève un homonyme ; `source: 'deezer'`
  * force le repli, et sans `mbid` MusicBrainz n'est alors pas consulté du tout. Une fois recensé ainsi, un artiste le reste : changer de source changerait les identifiants de ses sons.
@@ -414,7 +416,13 @@ async function recenser(entree) {
     // la bio est un plus : un refus de Wikipédia (limite de débit) ne fait pas perdre l'artiste, relancer la reprend
     bio:
       bioEcrite(entree) ||
-      (await resume(a.relations).catch(e => {
+      // `wikidata: 'Q…'` : la fiche que MusicBrainz ne relie pas, vérifiée à la main
+      (await resume([
+        ...(entree.wikidata
+          ? [{ type: 'wikidata', url: { resource: 'https://www.wikidata.org/wiki/' + entree.wikidata } }]
+          : []),
+        ...(a.relations || []),
+      ]).catch(e => {
         console.log(`  ! bio non lue (${e.message}) : relance plus tard pour la reprendre`);
         return null;
       })),

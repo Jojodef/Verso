@@ -5,8 +5,9 @@
    durées sont connues, durée proche : sinon rien (« Extrait indisponible »). On préfère la version de l'album du catalogue à
    celle d'une compilation. Les adresses renvoyées sont revérifiées (https, domaines Deezer ou Apple) avant d'aller dans une
    balise <audio>. */
+import { ALIAS_DEEZER } from '../data/alias-deezer.js';
 import { EXTRAITS } from '../data/extraits.js';
-import { AL, S, artistNamesOf } from '../data/index.js';
+import { AL, S, artistIdsOf, artistNamesOf, isSolo } from '../data/index.js';
 import { searchDeezer, trackDeezer } from './deezer.js';
 import { bare, closeEnough, credited, secs, spoken } from './match.js';
 
@@ -55,6 +56,7 @@ const deezer = async q =>
     .map(x => ({
       title: x.title,
       artist: x.artist?.name,
+      artistId: x.artist?.id,
       album: x.album?.title,
       ms: Number(x.duration) * 1000,
       url: x.preview,
@@ -94,14 +96,22 @@ async function find(id) {
     o = override(s);
   // orthographe cherchée et vérifiée : celle d'audioQuery si elle existe, sinon celle de Verso (l'affichage ne change jamais)
   const wTitle = o.title || s.t,
-    // projet commun : la source peut donner l'un ou l'autre en principal (les invités d'un son, eux, ne comptent pas)
-    names = o.artist ? [o.artist] : artistNamesOf(s.al),
+    // projet commun : la source peut donner l'un ou l'autre en principal (les invités d'un son, eux, ne comptent pas) ;
+    // son solo, seulement son auteur
+    who = isSolo(id) ? id : s.al,
+    names = o.artist ? [o.artist] : artistNamesOf(who),
     wArtist = names[0],
     wAlbum = o.album || a.t;
   const title = bare(wTitle),
     album = bare(wAlbum),
     len = secs(s.d);
-  const ok = x => x.url && bare(x.title) === title && names.some(n => credited(x.artist, n)) && closeEnough(len, x.ms);
+  // autre compte Deezer du même artiste (data/alias-deezer.js) : reconnu à son numéro, jamais au nom seul
+  const alias = len ? artistIdsOf(who).flatMap(x => ALIAS_DEEZER[x] || []) : [];
+  const ok = x =>
+    x.url &&
+    bare(x.title) === title &&
+    (names.some(n => credited(x.artist, n)) || alias.some(a => x.artistId === a.id)) &&
+    closeEnough(len, x.ms);
 
   let failed = null;
   // 1) identifiant Deezer déjà vérifié : on demande seulement une adresse fraîche. S'il ne donne plus rien, on cherche.
@@ -116,10 +126,14 @@ async function find(id) {
   }
   try {
     const hit = await first(
-      names.flatMap(n => [
-        () => deezer(`artist:"${field(n)}" track:"${field(wTitle)}"`),
-        () => deezer(field(n) + ' ' + field(wTitle)),
-      ]),
+      [
+        ...names.flatMap(n => [
+          () => deezer(`artist:"${field(n)}" track:"${field(wTitle)}"`),
+          () => deezer(field(n) + ' ' + field(wTitle)),
+        ]),
+        // la recherche par champ « artist » ne trouve rien sous un alias : la recherche simple seulement
+        ...alias.map(a => () => deezer(field(a.nom) + ' ' + field(wTitle))),
+      ],
       ok,
       album
     );

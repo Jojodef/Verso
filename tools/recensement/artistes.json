@@ -535,7 +535,12 @@
   {
     "nom": "La Rvfleuze",
     "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
-    "albums": ["EALS", "Numéro d’écrou"]
+    "albums": ["EALS", "Numéro d’écrou"],
+    "bio": {
+      "texte": "La Rvfleuze (Seny Bangaly), né le 30 juillet 2001, est un rappeur français. Il se fait connaître en 2022 avec sa série de freestyles « Serrure » ; son premier album, Numéro d’écrou, sort en 2026.",
+      "source": "https://en.wikipedia.org/wiki/La_Rvfleuze",
+      "licence": "CC BY-SA 4.0"
+    }
   },
   {
     "nom": "Bouss",
@@ -547,7 +552,8 @@
         "complement": 850342142
       },
       "J’peux pas reculer"
-    ]
+    ],
+    "wikidata": "Q134462889"
   },
   {
     "nom": "Saïf",
@@ -563,7 +569,8 @@
   {
     "nom": "R2",
     "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
-    "albums": ["7/7 : 24/24", "HYPERACTIF", "JEUNE&INNOCENT"]
+    "albums": ["7/7 : 24/24", "HYPERACTIF", "JEUNE&INNOCENT"],
+    "wikidata": "Q136190611"
   },
   {
     "nom": "La Fève",
@@ -583,7 +590,8 @@
       "INT8TION",
       "POURquoi!!",
       "Lobby"
-    ]
+    ],
+    "wikidata": "Q141446546"
   },
   {
     "nom": "Keeqaid",
@@ -654,6 +662,7 @@
       },
       "Osmin",
       "bil"
-    ]
+    ],
+    "wikidata": "Q121298160"
   }
 ]

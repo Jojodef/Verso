@@ -13,7 +13,12 @@
     "trap",
     "plugg"
   ],
-  "bio": null,
+  "bio": {
+    "texte": "8ruki est un rappeur français né en 1994 et originaire de la région parisienne. Apparu en 2017 sur la plateforme SoundCloud, il est considéré comme l’un des pionniers de la plugg en France et comme une figure de la scène rap dite « SoundCloud ». Il dirige le label indépendant 33 Recordz et fait partie du collectif 8scuela.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/8ruki",
+    "licence": "CC BY-SA 4.0"
+  },
   "albums": [
     {
       "titre": "Steam",
@@ -1107,5 +1112,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-25T10:52:27.461Z"
+  "recupere_le": "2026-12-25T13:00:04.070Z"
 }

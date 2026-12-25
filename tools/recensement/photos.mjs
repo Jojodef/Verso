@@ -48,6 +48,9 @@ const CADRE = {
   werenoi: [0.5, 0.33, 0.9],
 };
 
+// photo de l'article Wikipédia, que la fiche Wikidata ne donne pas : vérifiée à la main
+const CHOIX = { '8ruki': '8ruki.jpg' };
+
 async function api(hote, params) {
   for (let essai = 0; ; essai++) {
     const r = await fetch(`https://${hote}/w/api.php?${new URLSearchParams({ format: 'json', ...params })}`, {
@@ -112,7 +115,7 @@ const { entities } = await api('www.wikidata.org', {
 });
 artistes.forEach(a => {
   const l = entities[a.q]?.claims?.P18 || [];
-  a.fichier = (l.find(c => c.rank === 'preferred') || l[0])?.mainsnak.datavalue?.value;
+  a.fichier = CHOIX[a.id] || (l.find(c => c.rank === 'preferred') || l[0])?.mainsnak.datavalue?.value;
 });
 if (!artistes.some(a => a.fichier)) {
   console.log('Pas de nouvelle photo libre : photos inchangées.');

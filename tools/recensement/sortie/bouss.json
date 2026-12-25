@@ -8,7 +8,12 @@
   "debut": null,
   "fin": null,
   "genres": [],
-  "bio": null,
+  "bio": {
+    "texte": "Bouss, né le 13 juin 1998 à Colombes, est un rappeur et chanteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Bouss",
+    "licence": "CC BY-SA 4.0"
+  },
   "albums": [
     {
       "titre": "Depuis le temps",
@@ -728,5 +733,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-25T10:52:26.778Z"
+  "recupere_le": "2026-12-25T12:54:05.173Z"
 }

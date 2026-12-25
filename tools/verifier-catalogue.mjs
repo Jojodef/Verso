@@ -16,6 +16,8 @@ import { CERTIFS, certOf } from '../src/lib/certif.js';
 import { estSourceSnep } from './recensement/certifications.mjs';
 import { mediaOf } from '../src/lib/media.js';
 
+const SOLOS = JSON.parse(readFileSync(new URL('./recensement/solos.json', import.meta.url), 'utf8'));
+
 const erreurs = [],
   notes = [];
 const err = (id, m) => erreurs.push(`${id} : ${m}`);
@@ -87,9 +89,14 @@ for (const [id, a] of Object.entries(AL)) if (a.artistIds !== undefined) plusieu
 for (const [id, s] of Object.entries(S)) {
   if (s.artistIds === undefined || !AL[s.al]) continue;
   const album = artistIdsOf(s.al);
-  plusieurs(id, s.artistIds, album[0]);
-  if (!album.every(x => s.artistIds.includes(x))) err(id, 'artistIds : il manque un artiste de l’album');
+  if (album.every(x => s.artistIds.includes(x))) plusieurs(id, s.artistIds, album[0]);
+  // il manque un artiste de l'album : seulement pour un solo déclaré, et exactement celui-là
+  else if (!SOLOS[id]?.every(x => album.includes(x) && s.artistIds.includes(x)) || !album.includes(s.artistIds[0]))
+    err(id, 'artistIds : il manque un artiste de l’album (un solo se déclare dans solos.json)');
 }
+for (const [id, seuls] of Object.entries(SOLOS))
+  if (!S[id]?.artistIds || artistIdsOf(S[id].al).some(x => S[id].artistIds.includes(x) && !seuls.includes(x)))
+    err(id, 'solo de solos.json non appliqué : relance npm run recenser:catalogue -- --pochettes');
 
 // frise des vrais artistes : rien sans date valide ni source
 const slugsReels = new Set(Object.keys(AL).flatMap(id => (AL[id].reel ? artistIdsOf(id) : [])));

@@ -10,7 +10,12 @@
   "genres": [
     "hip hop"
   ],
-  "bio": null,
+  "bio": {
+    "texte": "Zinée, née à Toulouse en 1997, est une rappeuse et auteure-compositrice-interprète.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Zin%C3%A9e",
+    "licence": "CC BY-SA 4.0"
+  },
   "albums": [
     {
       "titre": "Futée",
@@ -446,5 +451,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-25T10:52:28.777Z"
+  "recupere_le": "2026-12-25T12:57:01.247Z"
 }

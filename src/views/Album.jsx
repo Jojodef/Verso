@@ -1,6 +1,6 @@
 /* Fiche album : note, lecteur 30 s, tracklist avec punchlines, edits de la communauté, avis. */
 import { useState } from 'react';
-import { AL, ARTISTES, S, P, XP, ks, artistIdsOf, artistNamesOf } from '../data/index.js';
+import { AL, ARTISTES, S, P, XP, ks, artistIdsOf, artistLine, artistNamesOf, isSolo } from '../data/index.js';
 import { cap, cut, durT, fmt } from '../lib/format.js';
 import { ceDisque, leDisque, titres } from '../lib/kind.js';
 import { ArtistLinks } from '../components/ArtistLink.jsx';
@@ -101,7 +101,8 @@ function TrackRow({ t, i }) {
     media = mediaOf(s),
     r = st.r[k] || 0,
     review = !!st.sr[k]?.text,
-    [main, sub] = splitTitle(s.t),
+    [main, mention] = splitTitle(s.t),
+    sub = [mention, isSolo(t) && `Solo · ${artistLine(t)}`].filter(Boolean).join(' · '),
     open = !!st.ex[t] && n > 0;
   return (
     <li className="tli" id={`t-${t}`}>

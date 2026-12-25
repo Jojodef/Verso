@@ -14,7 +14,7 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { regrouper } from './credits.mjs';
+import { regrouper, solo } from './credits.mjs';
 import { PALETTE, hash, pochette } from './pochette.mjs';
 import { joinNames } from '../../src/lib/names.js';
 
@@ -31,6 +31,8 @@ const ARTISTES = {};
 let sansDuree = 0;
 // durées que MusicBrainz ne donne pas, relevées sur la piste Deezer vérifiée du même disque (clé = id du son)
 const DUREES = JSON.parse(await readFile(join(HERE, 'durees.json'), 'utf8'));
+// pistes d'un projet commun faites par un seul de ses artistes (clé = id du son)
+const SOLOS = JSON.parse(await readFile(join(HERE, 'solos.json'), 'utf8'));
 
 // identifiants Spotify (facultatif : `npm run recenser:spotify`) ; seuls les identifiants bien formés sont gardés
 let SPOTIFY = {};
@@ -91,7 +93,11 @@ for (const { id, artistes, album: al, titres } of disques) {
       l: '',
       a: {},
       reel: true,
-      ...(t.artistIds ? { artistIds: t.artistIds } : {}),
+      ...(SOLOS[sid]
+        ? { artistIds: solo(artistes, t.artistIds, SOLOS[sid]) }
+        : t.artistIds
+          ? { artistIds: t.artistIds }
+          : {}),
     };
     return sid;
   });
@@ -130,6 +136,9 @@ for (const { id, artistes, album: al, titres } of disques) {
     avecSpotify++;
   }
 }
+
+const perdus = Object.keys(SOLOS).filter(id => !S[id]);
+if (perdus.length) throw new Error(`solos.json : sons absents du catalogue (${perdus.join(', ')})`);
 
 const entete = `/* GÉNÉRÉ par tools/recensement/vers-catalogue.mjs le ${new Date().toISOString().slice(0, 10)} : ne pas modifier à la main.
    Vrais artistes recensés (MusicBrainz, Wikipedia) lus par data/index.js. Pochettes : ${

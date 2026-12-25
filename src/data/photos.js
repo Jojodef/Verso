@@ -2,6 +2,12 @@
    Photos libres des vrais artistes (Wikimedia Commons), clé = identifiant de l'artiste. { img, by: auteur, lic: licence, page,
    at: [x, y, côté] cadrage du carré }. L'auteur et la licence sont à citer partout où la photo apparaît. */
 export const PHOTOS = {
+  '8ruki': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/8ruki.jpg/960px-8ruki.jpg',
+    by: 'Unrouxrandom',
+    lic: 'CC0',
+    page: 'https://commons.wikimedia.org/wiki/File:8ruki.jpg',
+  },
   alonzo: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Alonzo%2C_lors_du_concert_du_ZEVENT_2025_-_04.jpg/960px-Alonzo%2C_lors_du_concert_du_ZEVENT_2025_-_04.jpg',
     by: 'Mickaël Schauli',
@@ -287,5 +293,11 @@ export const PHOTOS = {
     by: 'J24N',
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:ZiakNeuchatel.jpg',
+  },
+  zinee: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Zin%C3%A9e%2C_Francofolies_2022.jpg/960px-Zin%C3%A9e%2C_Francofolies_2022.jpg',
+    by: 'Benjamin Stephan',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Zin%C3%A9e,_Francofolies_2022.jpg',
   },
 };

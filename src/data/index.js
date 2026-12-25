@@ -62,7 +62,8 @@ export const SORTIES = {
 };
 
 /* Plusieurs artistes crédités. `ar` (et `reel.artiste`) reste l'artiste principal ; `artistIds`, facultatif, les donne tous,
-   le principal en tête : sur un album (projet commun), ou sur un son qui en a un de plus que son album. */
+   le principal en tête : sur un album (projet commun), sur un son qui en a un de plus que son album (invité), ou sur le
+   solo d'un projet commun (une partie seulement des artistes du disque : le premier n'est alors pas forcément `ar`). */
 /** Identifiants des artistes d'un album ou d'un son. */
 export const artistIdsOf = id => {
   const s = S[id],
@@ -71,8 +72,14 @@ export const artistIdsOf = id => {
 };
 /** Leurs noms, dans le même ordre. */
 export const artistNamesOf = id => {
-  const main = AL[S[id] ? S[id].al : id].ar;
-  return artistIdsOf(id).map((x, i) => (i ? ARTISTES[x].nom : main));
+  const main = AL[S[id] ? S[id].al : id].ar,
+    mainId = slug(main);
+  return artistIdsOf(id).map(x => (x === mainId ? main : ARTISTES[x].nom));
+};
+/** Piste d'un projet commun sans tous les artistes du disque. */
+export const isSolo = id => {
+  const s = S[id];
+  return !!s?.artistIds && artistIdsOf(s.al).some(x => !s.artistIds.includes(x));
 };
 /** « A », « A & B », « A, B & C ». */
 export const artistLine = id => joinNames(artistNamesOf(id));

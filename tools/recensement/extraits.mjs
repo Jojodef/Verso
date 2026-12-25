@@ -15,6 +15,7 @@
  * Deezer répond selon le pays de la machine : une passe complète hors de France peut changer ou perdre des identifiants. */
 import { readFile, writeFile } from 'node:fs/promises';
 import { AL, S, artistIdsOf, artistNamesOf } from '../../src/data/index.js';
+import { ALIAS_DEEZER } from '../../src/data/alias-deezer.js';
 import { bare, closeEnough, credited, key, secs, spoken } from '../../src/lib/match.js';
 
 const ICI = new URL('.', import.meta.url);
@@ -147,9 +148,19 @@ async function traiter([ida, a]) {
     if (!x) {
       const q = spoken(s.t).replace(/["«»“”]/g, ' ');
       const vus = [];
-      for (const r of noms.flatMap(n => [`artist:"${n}" track:"${q}"`, `${n} ${q}`])) {
+      // autre compte Deezer du même artiste : reconnu à son numéro, et seulement avec une durée pour trancher
+      const alias = secs(s.d) ? artistIdsOf(ida).flatMap(x => ALIAS_DEEZER[x] || []) : [];
+      const recherches = [
+        ...noms.flatMap(n => [`artist:"${n}" track:"${q}"`, `${n} ${q}`]),
+        ...alias.map(a => `${a.nom} ${q}`),
+      ];
+      for (const r of recherches) {
         const res = (await dz('search?limit=25&q=' + encodeURIComponent(r))).data || [];
-        vus.push(...res.filter(y => y.preview && noms.some(n => credited(y.artist?.name, n))));
+        vus.push(
+          ...res.filter(
+            y => y.preview && (noms.some(n => credited(y.artist?.name, n)) || alias.some(a => y.artist?.id === a.id))
+          )
+        );
         x = vus.filter(y => strict(s, y)).find(y => bare(y.album?.title) === t) || vus.find(y => strict(s, y));
         if (x) break;
       }

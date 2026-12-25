@@ -22,6 +22,17 @@ export function reconnaitre(credit, artistes) {
 const piste = (al, t) => String(al.deezer ? t.deezer : t.mbid);
 
 /**
+ * Piste d'un projet commun faite par une partie seulement de ses artistes (déclarée dans solos.json, à la main : la source
+ * du disque ne le dit pas). `album` : les artistes du disque ; `titre` : ceux du titre s'il a des invités ; `seuls` : ceux
+ * du disque qui sont sur la piste. Rend ses artistIds : ceux-là, puis les invités.
+ */
+export function solo(album, titre, seuls) {
+  if (!seuls.length || seuls.length >= album.length || !seuls.every(x => album.includes(x)))
+    throw new Error(`solo impossible : ${seuls.join(', ') || 'personne'} sur un disque de ${album.join(' & ')}`);
+  return [...seuls, ...(titre || []).filter(x => !album.includes(x))];
+}
+
+/**
  * Les disques recensés, un par identifiant : un projet commun peut figurer dans la discographie de deux artistes.
  * `fiches` : les fichiers de sortie/ ; `idDe(album)` : son identifiant au catalogue. Rend { disques, inconnus } :
  * disques = [{ id, artistes: [ids, le principal en tête], album: celui de la fiche du principal, titres }], un titre

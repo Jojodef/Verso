@@ -41,7 +41,8 @@ export function artistInfo(id) {
   const { nom, albums, guest } = index.get(id);
   const reel = ARTISTES[id] || null;
   const moments = (reel && FRISE[id]) || [];
-  const songs = [...albums.flatMap(a => AL[a].tr), ...guest];
+  // le solo de l'autre, sur un projet commun, n'est pas un son de cet artiste
+  const songs = [...albums.flatMap(a => AL[a].tr).filter(s => artistIdsOf(s).includes(id)), ...guest];
   const info = {
     id,
     nom,
