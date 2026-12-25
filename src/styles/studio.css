@@ -1,4 +1,4 @@
-/* Verso · src/styles/studio.css : le Studio d'écoute du profil (components/studio/). La pièce garde le rapport 432 × 430 et
+/* Verso · src/styles/studio.css : le Studio d'écoute du profil (components/studio/). La pièce garde le rapport 464 × 530 et
    ses tailles sont en cqw : tout suit sa largeur. Rien n'est posé sur les pochettes : ni reflet, ni filtre, ni fond flou, et
    seuls le disque et l'écran bougent (transformations, donc sans redessiner la pièce). */
 
@@ -7,8 +7,8 @@
 [data-room] {
   --rm-bg-1: #2a2723;
   --rm-bg-2: #151614;
-  --rm-wall-l: #35332e;
-  --rm-wall-r: #34322c;
+  --rm-wall-l: #383631;
+  --rm-wall-r: #302e29;
   --rm-wall-top: #4b473e;
   --rm-cap-l: #34302a;
   --rm-cap-r: #27241f;
@@ -16,9 +16,12 @@
   --rm-floor-line: #00000059;
   --rm-rug: #53311f;
   --rm-rug-line: #d9a06a73;
-  --rm-wood-top: #805736;
-  --rm-wood-front: #60402a;
-  --rm-wood-side: #442d1d;
+  --rm-wood-top: #74492c;
+  --rm-wood-front: #573620;
+  --rm-wood-side: #3d2617;
+  --rm-leg: #2c1c11;
+  --rm-pouf: #5a3721;
+  --rm-pouf-side: #3f2616;
   --rm-grain: #00000052;
   --rm-deck-top: #302f2b;
   --rm-deck-front: #22211f;
@@ -66,11 +69,14 @@
   --rm-cap-r: #111429;
   --rm-floor: #171b30;
   --rm-floor-line: #0000006b;
-  --rm-rug: #2d2654;
-  --rm-rug-line: #a38ff080;
-  --rm-wood-top: #4b4374;
-  --rm-wood-front: #383258;
-  --rm-wood-side: #282340;
+  --rm-rug: #2f3358;
+  --rm-rug-line: #9d97d880;
+  --rm-wood-top: #574c5a;
+  --rm-wood-front: #433a47;
+  --rm-wood-side: #302a35;
+  --rm-leg: #221e28;
+  --rm-pouf: #423063;
+  --rm-pouf-side: #2b2145;
   --rm-deck-top: #343a5f;
   --rm-deck-front: #272b49;
   --rm-deck-side: #1c1f36;
@@ -81,8 +87,8 @@
   --rm-metal: #c6caec;
   --rm-light: #a58bff;
   --rm-glow: 0.4;
-  --rm-neon-1: #62d4e0;
-  --rm-neon-2: #a77bf3;
+  --rm-neon-1: #5cb8c6;
+  --rm-neon-2: #9a7ad6;
   --rm-frame: #352e5a;
   --rm-screen: #0f1a2c;
   --rm-osd: #c9f1f6;
@@ -110,11 +116,14 @@
   --rm-cap-r: #8a7657;
   --rm-floor: #986a45;
   --rm-floor-line: #3a24134d;
-  --rm-rug: #a4553c;
-  --rm-rug-line: #f1dfc0a6;
+  --rm-rug: #93423a;
+  --rm-rug-line: #e7b48ea6;
   --rm-wood-top: #c08c58;
   --rm-wood-front: #a26a3c;
   --rm-wood-side: #7d4e2a;
+  --rm-leg: #6b4022;
+  --rm-pouf: #86362f;
+  --rm-pouf-side: #662621;
   --rm-grain: #4a2a1057;
   --rm-deck-top: #efe5cf;
   --rm-deck-front: #d6c7a7;
@@ -148,18 +157,21 @@
 [data-room='beton'] {
   --rm-bg-1: #2e2e2b;
   --rm-bg-2: #161715;
-  --rm-wall-l: #8a8882;
-  --rm-wall-r: #737169;
-  --rm-wall-top: #a6a49c;
-  --rm-cap-l: #5c5b55;
-  --rm-cap-r: #494843;
+  --rm-wall-l: #a19f98;
+  --rm-wall-r: #88867e;
+  --rm-wall-top: #bdbbb3;
+  --rm-cap-l: #6b6a63;
+  --rm-cap-r: #55544e;
   --rm-floor: #595853;
   --rm-floor-line: #00000030;
-  --rm-rug: #756c5e;
-  --rm-rug-line: #ece6d880;
+  --rm-rug: #3b3b38;
+  --rm-rug-line: #cfcabb80;
   --rm-wood-top: #c5b498;
   --rm-wood-front: #a89676;
   --rm-wood-side: #877558;
+  --rm-leg: #1d1d1b;
+  --rm-pouf: #8d9a80;
+  --rm-pouf-side: #6f7c64;
   --rm-grain: #4a3c2447;
   --rm-deck-top: #3b3b37;
   --rm-deck-front: #2d2d2a;
@@ -196,7 +208,7 @@
 }
 .st-room {
   position: relative;
-  aspect-ratio: 432 / 430;
+  aspect-ratio: 464 / 530;
   overflow: hidden;
   container-type: inline-size;
   border: 1px solid var(--line);
@@ -209,7 +221,7 @@
 @media (min-width: 640px) {
   .st {
     margin-inline: 0;
-    max-width: 34rem;
+    max-width: 32rem;
   }
   .st-info {
     padding-inline: 0;
@@ -218,7 +230,7 @@
 @media (min-width: 900px) {
   .st {
     display: grid;
-    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
     gap: 2rem;
     align-items: center;
     max-width: none;
@@ -321,9 +333,9 @@
 .on .st-glow {
   opacity: 1;
 }
-.st-soft rect {
+.st-soft path {
   fill: var(--rm-shadow);
-  fill-opacity: 0.07;
+  fill-opacity: 0.1;
 }
 
 /* tapis et plante */
@@ -331,6 +343,20 @@
   fill: var(--rm-rug);
   stroke: var(--rm-ink);
   stroke-width: 0.8;
+}
+.st-fringe {
+  fill: none;
+  stroke: var(--rm-rug-line);
+  stroke-width: 1;
+}
+.st-decor #st-weave path {
+  stroke-width: 1;
+}
+.st-decor #st-weave .dark {
+  stroke: #00000038;
+}
+.st-decor #st-weave .pale {
+  stroke: #ffffff12;
 }
 .st-rug-line,
 .st-rug-dash {
@@ -376,10 +402,12 @@
 .st-wood .front {
   fill: var(--rm-wood-front);
 }
-.st-wood .end,
+.st-wood .end {
+  fill: var(--rm-wood-side);
+}
 .st-leg polygon,
 .st-bracket {
-  fill: var(--rm-wood-side);
+  fill: var(--rm-leg);
 }
 .st-deck .top {
   fill: var(--rm-deck-top);
@@ -471,11 +499,74 @@
   stroke: var(--rm-metal);
   stroke-width: 0.5;
 }
-.st-arm-wall {
+.st-cord {
   fill: none;
+  stroke: var(--rm-bezel);
+  stroke-width: 1.6;
+}
+/* les enceintes */
+.st-woofer {
+  fill: var(--rm-bezel);
   stroke: var(--rm-metal);
-  stroke-width: 2.2;
+  stroke-width: 0.9;
+}
+.st-dome {
+  fill: var(--rm-metal);
+  opacity: 0.7;
+}
+/* pouf, pile de disques, casque */
+.st-pouf-top {
+  fill: var(--rm-pouf);
+  stroke: var(--rm-ink);
+  stroke-width: 0.8;
+}
+.st-pouf-side {
+  fill: var(--rm-pouf-side);
+  stroke: var(--rm-ink);
+  stroke-width: 0.8;
+}
+.st-pouf-seam {
+  fill: none;
+  stroke: var(--rm-edge);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 2.4;
+}
+.st-pouf-button {
+  fill: var(--rm-pouf-side);
+  stroke: var(--rm-edge);
+  stroke-width: 0.6;
+}
+.st-pile-edge {
+  fill: var(--rm-bezel);
+}
+.st-disc {
+  fill: var(--rm-vinyl);
+  stroke: var(--rm-groove);
+  stroke-width: 1.6;
+}
+.st-label {
+  fill: var(--rm-light);
+}
+.st-band,
+.st-band-light {
+  fill: none;
+  stroke: color-mix(in srgb, var(--rm-metal) 30%, var(--rm-bezel));
+  stroke-width: 4.5;
   stroke-linecap: round;
+}
+.st-band-light {
+  stroke: color-mix(in srgb, var(--rm-metal) 75%, var(--rm-bezel));
+  stroke-width: 1;
+}
+.st-cup {
+  fill: var(--rm-deck-front);
+  stroke: color-mix(in srgb, var(--rm-metal) 70%, var(--rm-bezel));
+  stroke-width: 1.1;
+}
+.st-pad {
+  fill: var(--rm-pouf);
+  stroke: color-mix(in srgb, var(--rm-metal) 55%, var(--rm-bezel));
+  stroke-width: 1.4;
 }
 .st-shade {
   fill: var(--rm-frame);
@@ -488,12 +579,12 @@
   stroke-width: 0.8;
 }
 
-/* posé sur un mur : incliné comme lui (atan 0,5) */
+/* posé sur un mur : incliné comme lui (atan 0,45) */
 .st-l {
-  transform: skewY(-26.565deg);
+  transform: skewY(-24.228deg);
 }
 .st-r {
-  transform: skewY(26.565deg);
+  transform: skewY(24.228deg);
 }
 
 /* les pochettes, nues : leur ombre et leur épaisseur sont autour, jamais dessus */
@@ -534,7 +625,7 @@ button.st-rec:hover .st-in {
   display: grid;
   place-items: center;
   border: 1.5px dashed color-mix(in srgb, var(--rm-metal) 60%, transparent);
-  background: color-mix(in srgb, var(--rm-wall-r) 82%, var(--rm-shadow)); /* opaque : le bac ne le traverse pas */
+  background: color-mix(in srgb, var(--rm-wall-l) 82%, var(--rm-shadow));
   color: var(--rm-metal);
   font-size: 5cqw;
 }
@@ -590,7 +681,7 @@ button.st-rec:hover .st-in {
 /* dessus de la platine : un carré écrasé à plat, où le disque tourne et le bras se pose */
 .st-plate {
   position: absolute;
-  transform: scaleY(0.5);
+  transform: scaleY(0.45);
   pointer-events: none;
 }
 .st-drop,
@@ -721,10 +812,10 @@ button.st-rec:hover .st-in {
 }
 .st-screen {
   position: absolute;
-  left: 4.8%;
-  top: 9.4%;
-  width: 66.1%;
-  height: 77.4%;
+  left: 9%;
+  top: 8%;
+  width: 68.6%;
+  height: 84%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -758,64 +849,49 @@ button.st-rec:hover .st-in {
   background: linear-gradient(118deg, #0000 16%, #ffffff24 27%, #ffffff0a 40%, #0000 41% 74%, #ffffff0f 82%, #0000 90%);
 }
 .st-osd {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin-bottom: 12%;
   font-family: var(--fm);
-  color: var(--rm-osd);
-  line-height: 1.3;
-  white-space: nowrap;
-}
-.st-osd b {
-  font-size: max(7px, 2.3cqw);
+  font-size: max(7px, 2.1cqw);
   font-weight: 500;
   letter-spacing: 0.06em;
+  color: var(--rm-osd);
   opacity: 0.85;
-}
-.st-osd small {
-  font-size: max(6px, 1.6cqw);
-  opacity: 0.6;
-}
-@container (max-width: 26rem) {
-  .st-osd small {
-    display: none;
-  }
+  white-space: nowrap;
 }
 .st-eq {
   position: absolute;
   bottom: 16%;
   display: flex;
+  align-items: flex-end;
   gap: 9%;
   width: 34%;
   height: 11%;
+  transform-origin: bottom;
   opacity: 0; /* les barres ne paraissent qu'en lecture */
 }
+/* une seule animation pour les quatre barres (quatre décalées occupaient le processeur pendant tout l'extrait) */
 .on .st-eq {
   opacity: 1;
+  animation: st-eq 0.55s ease-in-out infinite alternate;
 }
 .st-eq i {
   flex: 1;
+  height: 55%;
   background: var(--rm-led);
   opacity: 0.8;
-  transform: scaleY(0.18);
-  transform-origin: bottom;
 }
-.on .st-eq i {
-  animation: st-eq 0.55s ease-in-out infinite alternate;
+.st-eq i:nth-child(2) {
+  height: 100%;
 }
-.on .st-eq i:nth-child(2) {
-  animation-delay: -0.35s;
+.st-eq i:nth-child(3) {
+  height: 40%;
 }
-.on .st-eq i:nth-child(3) {
-  animation-delay: -0.15s;
-}
-.on .st-eq i:nth-child(4) {
-  animation-delay: -0.45s;
+.st-eq i:nth-child(4) {
+  height: 80%;
 }
 @keyframes st-eq {
-  to {
-    transform: scaleY(1);
+  from {
+    transform: scaleY(0.35);
   }
 }
 /* la neige au changement de disque */
@@ -853,9 +929,9 @@ button.st-rec:hover .st-in {
 /* le voyant : ambre en veille, vert en lecture, éteint sans disque */
 .st-led {
   position: absolute;
-  left: 82.5%;
-  top: 81%;
-  width: 7.5%;
+  left: 86.2%;
+  top: 80.8%;
+  width: 7.6%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--rm-led);
@@ -955,15 +1031,11 @@ button.st-rec:hover .st-in {
 
 @media (prefers-reduced-motion: reduce) {
   .st-vinyl,
-  .st-eq i,
-  .on .st-eq i,
+  .on .st-eq,
   .st-snow,
   .st-in,
   .st-drop {
     animation: none;
-  }
-  .on .st-eq i {
-    transform: scaleY(0.6);
   }
   .st-arm,
   .st-in,

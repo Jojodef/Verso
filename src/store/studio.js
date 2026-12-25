@@ -1,4 +1,4 @@
-/* Studio d'écoute du profil : les 10 disques exposés (1 sur la platine, 3 sur l'étagère, 6 dans le bac), le thème de la
+/* Studio d'écoute du profil : les 10 disques exposés (1 sur la platine, 9 sur les trois étagères), le thème de la
    pièce, et ce que la pièce montre selon l'onglet. Le choix et le thème sont gardés sur l'appareil (aucune table Supabase
    pour eux) ; ce qu'on relit est revérifié. */
 import { AL, S } from '../data/index.js';
@@ -11,8 +11,9 @@ import { albumsOf, isRealSong } from './selection.js';
 export const STUDIO_KEY = 'verso-studio';
 const VERSION = 1;
 export const SLOTS = 10;
-/** Place de l'emplacement i. */
-export const placeOf = i => (i === 0 ? 'Platine' : i < 4 ? 'Étagère' : 'Bac');
+/** Place de l'emplacement i : la platine, puis les étagères de haut en bas, trois disques chacune. */
+export const placeOf = i =>
+  i === 0 ? 'Platine' : ['Étagère du haut', 'Étagère du milieu', 'Étagère du bas'][Math.floor((i - 1) / 3)];
 export const THEMES = [
   ['charbon', 'Charbon & Ambre'],
   ['neon', 'Nocturne Néon'],
@@ -29,7 +30,7 @@ export function cleanKey(k) {
 /** L'album d'un disque exposé. */
 export const albumOf = k => (k[0] === 'a' ? k.slice(2) : S[k.slice(2)].al);
 
-/** Les dix emplacements d'une liste, dans l'ordre platine, étagère, bac. */
+/** Les dix emplacements d'une liste, dans l'ordre platine, puis étagères. */
 const ranger = keys => Array.from({ length: SLOTS }, (_, i) => keys[i] ?? null);
 /** Une seule fois chaque pochette : le premier titre ou album rencontré. */
 const unDisque = keys => {
@@ -93,16 +94,12 @@ export const bestOf = st =>
 
 /**
  * Ce que la pièce montre pour l'onglet `tab` du profil : { source, slots }.
- * Favoris et Écoutés : les plus récents, le dernier sur la platine. Ma liste : dans le bac d'abord, puis sur l'étagère, la
- * platine reste libre. Récap : mes mieux notés, albums puis sons. Ailleurs : ma vitrine (source 'mine', ou 'classics').
+ * Favoris et Écoutés : les plus récents, le dernier sur la platine. Ma liste : sur les étagères, la platine reste libre. Récap : mes mieux notés, albums puis sons. Ailleurs : ma vitrine (source 'mine', ou 'classics').
  */
 export function roomOf(st, tab) {
   const recents = m => unDisque(keysOf(st, m).reverse().map(cleanKey).filter(Boolean));
   if (tab === 'f' || tab === 'l') return { source: tab, slots: ranger(recents(tab)) };
-  if (tab === 'q') {
-    const l = recents('q');
-    return { source: 'q', slots: [null, ...[6, 7, 8, 0, 1, 2, 3, 4, 5].map(i => l[i] ?? null)] };
-  }
+  if (tab === 'q') return { source: 'q', slots: ranger([null, ...recents('q')]) };
   if (tab === 'w') return { source: 'w', slots: ranger(unDisque(bestOf(st))) };
   const mine = st.studio.slots;
   return mine ? { source: 'mine', slots: mine } : { source: 'classics', slots: starter() };

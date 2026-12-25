@@ -1,5 +1,5 @@
-/* Fenêtre « Modifier » du Studio d'écoute : l'ambiance de la pièce et les dix disques exposés (1 sur la platine, 3 sur
-   l'étagère, 6 dans le bac). Rien n'est gardé avant « Enregistrer ». */
+/* Fenêtre « Modifier » du Studio d'écoute : l'ambiance de la pièce et les dix disques exposés (1 sur la platine, 9 sur
+   les étagères). Rien n'est gardé avant « Enregistrer ». */
 import { useState } from 'react';
 import { AL, artistLine } from '../../data/index.js';
 import { pick } from '../../lib/find.js';

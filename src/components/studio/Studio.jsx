@@ -1,5 +1,5 @@
 /* Studio d'écoute, en haut du profil : la pièce suit l'onglet ouvert (voir roomOf). La platine lance l'extrait officiel de
-   30 s, la télé ouvre le clip ou un edit du disque posé, un disque de l'étagère ou du bac vient sur la platine. */
+   30 s, la télé ouvre le clip ou un edit du disque posé, un disque des étagères vient sur la platine. */
 import { useEffect, useState } from 'react';
 import { S, artistLine } from '../../data/index.js';
 import { canPreview } from '../../lib/preview.js';
@@ -66,11 +66,12 @@ export default function Studio() {
     else if (tv.kind === 'none') dispatch({ type: 'npo', al: tv.al, s: tv.s });
   };
 
-  const TV = {
-    off: ['CH --', 'vide', 'Télé éteinte : aucun disque sur la platine'],
-    clip: ['▶ CLIP', 'YouTube', 'Voir le clip'],
-    edit: ['▶ EDIT', tv.edit?.p, `Voir l’edit ${tv.edit?.p} de ce disque`],
-    none: ['CH 00', 'sans clip', 'Pas encore de clip ni d’edit : poster un edit'],
+  // ce que l'écran affiche, et ce que dit le bouton : une seule ligne courte, l'écran est petit
+  const [osd, tvLabel] = {
+    off: ['CH --', 'Télé éteinte : aucun disque sur la platine'],
+    clip: ['▶CLIP', 'Voir le clip'],
+    edit: ['▶EDIT', `Voir l’edit ${tv.edit?.p} de ce disque`],
+    none: ['CH 00', 'Pas encore de clip ni d’edit : poster un edit'],
   }[tv.kind];
 
   const status = !mine
@@ -100,8 +101,8 @@ export default function Studio() {
         on={on}
         tier={tier[1]}
         tierLabel={`${tier[2]} au mur : ${xp} XP`}
-        tv={{ kind: tv.kind, label: TV[2] }}
-        osd={TV}
+        tv={{ kind: tv.kind, label: tvLabel }}
+        osd={osd}
         deckLabel={deckLabel}
         onPick={i => setMoved({ sig, slots: swap(slots, i) })}
         onSleeve={open}
@@ -133,7 +134,7 @@ export default function Studio() {
             ) : (
               <p className="text-sm">
                 {slots.some(Boolean)
-                  ? 'Choisis un disque dans le bac pour le poser sur la platine.'
+                  ? 'Choisis un disque sur les étagères pour le poser sur la platine.'
                   : st.cpt === 'lecture'
                     ? 'Lecture de ton compte…'
                     : EMPTY[room.source]}

@@ -30,11 +30,12 @@ test('studio : favoris et écoutés, le plus récent sur la platine', () => {
   assert.equal(roomOf(st, 'l').slots[0], 'a:' + a3);
 });
 
-test('studio : « Ma liste » remplit d’abord le bac et laisse la platine libre', () => {
+test('studio : « Ma liste » remplit les étagères et laisse la platine libre', () => {
   const st = { ...vide(), q: { ['a:' + a1]: true, ['a:' + a2]: true } };
   const { slots } = roomOf(st, 'q');
   assert.equal(slots[0], null);
-  assert.deepEqual(slots.slice(4, 7), ['a:' + a2, 'a:' + a1, null]);
+  assert.deepEqual(slots.slice(1, 4), ['a:' + a2, 'a:' + a1, null]);
+  assert.equal(slots.length, 10);
 });
 
 test('studio : le récap range mes mieux notés, albums d’abord', () => {
