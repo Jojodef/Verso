@@ -116,6 +116,7 @@ export const initialState = () => ({
   ...loadLocalEdits(), // ned + el, de même
   studio: loadStudio(), // Studio d'écoute du profil : disques exposés et thème, gardés sur l'appareil (studio.js)
   studioEdit: false, // fenêtre « Modifier » du studio
+  vi: null, // inspecteur 3D d'une pochette : { al, s, keep }
   // prop : propositions de l'utilisateur, gardées dans le localStorage : { ann: [], pl: [] }
   // retours visuels
   toast: null,
@@ -192,6 +193,7 @@ export function reducer(st, a) {
         rm: null,
         cc: false,
         studioEdit: false,
+        vi: null,
         nav: st.nav + 1,
         target: null,
         fx: null,
@@ -224,6 +226,7 @@ export function reducer(st, a) {
         rm: null,
         cc: false,
         studioEdit: false,
+        vi: null,
         au: false,
         nav: st.nav + 1,
         target: null,
@@ -623,6 +626,10 @@ export function reducer(st, a) {
         };
       return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »', 'Avis publié');
     }
+    case 'vio': // inspecteur 3D : `s` si le disque est un son, `keep` = l'extrait que la page sait déjà arrêter
+      return AL[a.al] ? { ...st, vi: { al: a.al, s: a.s || null, keep: a.keep || null } } : st;
+    case 'vix':
+      return { ...st, vi: null };
     case 'roomo': // Studio d'écoute : fenêtre « Modifier »
       return { ...st, studioEdit: true };
     case 'roomx':

@@ -130,6 +130,12 @@ async function principal() {
     } catch (e) {
       console.warn(`! photos non mises à jour (${e.message}) : relance npm run recenser:photos -- --nouveaux`);
     }
+    try {
+      lancer('tools/recensement/labels.mjs', '--nouveaux'); // pour le dos de la pochette : un plus, lui aussi
+      mettreEnForme(['src/data/labels.js']);
+    } catch (e) {
+      console.warn(`! labels non mis à jour (${e.message}) : relance npm run recenser:labels -- --nouveaux`);
+    }
   }
 
   const i = args.indexOf('--rapport');

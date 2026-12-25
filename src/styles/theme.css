@@ -441,3 +441,18 @@ body[data-v='tr'] #toast {
   grid-column: 1 / -1;
   justify-self: center;
 }
+
+/* pochette à appui long (inspecteur 3D) : ni menu iOS, ni sélection, ni glisser d'image */
+.lp {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.lp img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+.vx-open {
+  margin-top: 0.55rem;
+}

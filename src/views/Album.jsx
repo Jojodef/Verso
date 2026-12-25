@@ -17,6 +17,7 @@ import { Upvote } from '../components/cards/StoryCard.jsx';
 import { PropVote, Report, Valid } from '../components/Proposals.jsx';
 import { SpecBadge } from '../components/Prestige.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
+import { useLongPress } from '../components/inspector/useLongPress.js';
 import { CertTag, DetailHero, DetailStats, DetailTitle, FavTag, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Avatar, Bdg, Empty, Hb, Wf } from '../components/ui/Media.jsx';
@@ -444,6 +445,7 @@ function ReelNote({ id }) {
 export default function Album() {
   const { st, dispatch } = useApp();
   const nav = useNav();
+  const press = useLongPress();
   const id = st.al,
     a = AL[id],
     k = 'a:' + id,
@@ -470,12 +472,14 @@ export default function Album() {
       ],
       ['a', 'Avis', nR],
     ];
+  const inspect = () => dispatch({ type: 'vio', al: id });
   return (
     <div className="alb" style={albumAccent(a)}>
       <nav className="pcrumb mb-5" aria-label="Fil d’Ariane">
         <button onClick={() => nav({ v: 'home' })}>Découvrir</button> › <span>{a.t}</span>
       </nav>
       <DetailHero
+        press={press(inspect)}
         cover={id}
         cert={a.certification}
         footer={
@@ -500,6 +504,16 @@ export default function Album() {
         <p className="mut meta text-sm">
           {titres(a.tr.length)} · {durT(id)} <FavTag on={!!st.f[k]} />
         </p>
+        <button
+          type="button"
+          className="chip vx-open"
+          onClick={inspect}
+          aria-haspopup="dialog"
+          title="Voir la pochette en 3D"
+        >
+          <Icon n="3d" size={15} />
+          Inspecter
+        </button>
       </DetailHero>
 
       <RateBar k={k} m="fq" />

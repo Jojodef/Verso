@@ -24,7 +24,7 @@ export default function Sleeve({ a }) {
     );
   return (
     <span className="cv block">
-      <img src={al.img} alt="" loading="lazy" decoding="async" onError={() => setFailed(al.img)} />
+      <img src={al.img} alt="" loading="lazy" decoding="async" draggable={false} onError={() => setFailed(al.img)} />
     </span>
   );
 }

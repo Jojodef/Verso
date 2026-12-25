@@ -8,6 +8,7 @@
 import { albumOf, placeOf } from '../../store/studio.js';
 import { nm } from '../../store/selectors.js';
 import Sleeve from './Sleeve.jsx';
+import { useLongPress } from '../inspector/useLongPress.js';
 
 const W = 452,
   H = 500,
@@ -540,7 +541,7 @@ function Trophy({ tier, label }) {
 /**
  * slots : les dix clés (platine, puis les étagères) ; on : l'extrait joue ; tv : { kind, label } ; osd : ce qu'affiche
  * l'écran ; onFill : ouvrir le choix depuis un emplacement vide (sinon il ne se dessine pas) ; onPick(i), onSleeve(),
- * onDeck(), onTv().
+ * onDeck(), onTv(), onInspect(i) : appui long sur une pochette.
  */
 export default function StudioRoom({
   theme,
@@ -556,8 +557,10 @@ export default function StudioRoom({
   onDeck,
   onTv,
   onFill,
+  onInspect,
 }) {
   const deck = slots[0];
+  const press = useLongPress();
   return (
     <div className={on ? 'st-room on' : 'st-room'} data-room={theme}>
       <svg className="st-decor" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} aria-hidden="true">
@@ -598,7 +601,7 @@ export default function StudioRoom({
       <Trophy tier={tier} label={tierLabel} />
       {SPOTS.map((spot, i) => {
         const key = slots[i],
-          cls = 'st-rec st-' + spot.wall,
+          cls = 'st-rec lp st-' + spot.wall,
           style = at(spot.point, spot.w);
         // une place vide ne se dessine que si on peut y mettre un disque
         if (!key)
@@ -620,6 +623,7 @@ export default function StudioRoom({
             type="button"
             className={cls}
             style={style}
+            {...press(() => onInspect(i))}
             onClick={() => (i ? onPick(i) : onSleeve())}
             aria-label={i ? `${placeOf(i)} : poser « ${nm(key)} » sur la platine` : `Voir la fiche de « ${nm(key)} »`}
             title={nm(key)}

@@ -52,6 +52,11 @@ export default function Studio() {
   // l'extrait se coupe quand le disque change, quand on change d'onglet et quand on quitte le profil
   useEffect(() => (track ? () => release(track, 'prof') : undefined), [track, st.tab, release]);
 
+  // l'inspecteur 3D : `keep` = le titre que la platine sait déjà arrêter
+  const inspect = i => {
+    const k = slots[i];
+    if (k) dispatch({ type: 'vio', al: albumOf(k), s: k[0] === 's' ? k.slice(2) : null, keep: track });
+  };
   const open = () => {
     if (!key) return;
     nav(key[0] === 's' ? { v: 'tr', s: key.slice(2) } : { v: 'al', al: key.slice(2) });
@@ -109,6 +114,7 @@ export default function Studio() {
         onDeck={deck}
         onTv={watch}
         onFill={choose ? () => dispatch({ type: 'roomo' }) : null}
+        onInspect={inspect}
       />
       <div className="st-info">
         <div className="flex items-center gap-3">
@@ -167,11 +173,18 @@ export default function Studio() {
               {tv.kind === 'clip' ? 'Voir le clip' : tv.kind === 'edit' ? `Voir l’edit ${tv.edit.p}` : 'Poster un edit'}
             </button>
           ) : null}
+          {key ? (
+            <button type="button" className="chip" onClick={() => inspect(0)} aria-haspopup="dialog">
+              <Icon n="3d" size={15} />
+              Inspecter
+            </button>
+          ) : null}
           <button type="button" className="chip" onClick={() => dispatch({ type: 'roomo' })} aria-haspopup="dialog">
             Modifier
           </button>
         </div>
-        <p className="mut mt-2 text-xs">
+        {slots.some(Boolean) ? <p className="mut mt-2 text-xs">Appui long sur une pochette : la voir en 3D.</p> : null}
+        <p className="mut mt-1 text-xs">
           <b className="text-tx">{tier[2]}</b> au mur
           {next ? (
             <>
