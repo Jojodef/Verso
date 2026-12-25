@@ -1,16 +1,19 @@
-/* Profil et favoris : albums et sons ensemble ; onglets Aperçu, Récap, Favoris, Écoutés, Ma liste, Punchlines, Edits, Propositions, Références, Journal. */
+/* Profil et favoris : le Studio d'écoute en haut, qui suit l'onglet ouvert, puis les onglets Aperçu, Récap, Favoris, Écoutés, Ma
+   liste, Punchlines, Edits, Propositions, Références, Journal. */
 import { useState } from 'react';
 import { S, O, RK, XP, typeOf } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { EDA, badges, keysOf, nm, rk } from '../store/selectors.js';
 import { recapOf } from '../store/recap.js';
+import { SLOTS, bestOf } from '../store/studio.js';
 import { fmt } from '../lib/format.js';
 import ArtistLink, { ArtistLinks } from '../components/ArtistLink.jsx';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import { PrestigePanel } from '../components/Prestige.jsx';
 import { NoteRow } from '../components/cards/SongRow.jsx';
 import ScrollTabs from '../components/ScrollTabs.jsx';
+import Studio from '../components/studio/Studio.jsx';
 import { ProposalsTab } from '../components/Proposals.jsx';
 import { Bdg, Cover, Empty, Hb } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -19,8 +22,8 @@ import { RateRow, Vin } from '../components/ui/Vinyl.jsx';
 const isSong = k => k[0] === 's';
 const nbAlbums = a => a.filter(k => k[0] === 'a').length;
 
-/** Pochette nue d'un album ou d'un son (rien sur l'image), titre en entier et artistes ; extra = contenu dessous. */
-function KeyTile({ k, extra }) {
+/** Pochette nue d'un album ou d'un son (rien sur l'image), titre en entier et artistes. */
+function KeyTile({ k }) {
   const nav = useNav();
   const sn = isSong(k),
     id = k.slice(2),
@@ -37,19 +40,19 @@ function KeyTile({ k, extra }) {
           <ArtistLinks id={id} />
         </span>
       </p>
-      {extra}
     </div>
   );
 }
 
-/** Liste de favoris, écoutés ou liste d'envies, filtrable Tout / Albums / Sons. */
-function KeyList({ keys, none, extra }) {
+/** Favoris, écoutés ou liste d'envies en liste compacte, filtrable Tout / Albums / Sons. */
+function KeyList({ title, keys, none, extra }) {
   const { st, dispatch } = useApp();
   if (!keys.length) return none;
   const L = st.pk === 'all' ? keys : keys.filter(k => k[0] === st.pk);
   return (
     <>
-      <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Albums ou sons">
+      <h3 className="mb-3 text-lg font-bold">{title}</h3>
+      <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Albums ou sons">
         {[
           ['all', 'Tout', keys.length],
           ['a', 'Albums', nbAlbums(keys)],
@@ -66,11 +69,13 @@ function KeyList({ keys, none, extra }) {
         ))}
       </div>
       {L.length ? (
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4">
+        <ul className="slist">
           {L.map(k => (
-            <KeyTile key={k} k={k} extra={extra ? extra(k) : null} />
+            <NoteRow key={k} k={k}>
+              {extra ? extra(k) : null}
+            </NoteRow>
           ))}
-        </div>
+        </ul>
       ) : (
         <Empty title="Rien dans ce filtre">Passe sur « Tout » pour tout revoir.</Empty>
       )}
@@ -189,7 +194,7 @@ function Refs() {
   );
 }
 
-function Overview({ rt, fv }) {
+function Overview({ rt, fv, stats }) {
   const { st, dispatch } = useApp();
   const x = st.xp,
     nx = RK.find(q => q[0] > x),
@@ -220,6 +225,17 @@ function Overview({ rt, fv }) {
             ))}
           </ul>
         )}
+        <div>
+          <PrestigePanel />
+          <dl className="pfs">
+            {stats.map(([k, n, label]) => (
+              <div key={k}>
+                <dt>{label}</dt>
+                <dd className="num">{n}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         {section(
           'Mes favoris',
           fv,
@@ -337,26 +353,14 @@ function Recap() {
         </ol>
       </section>
       <section>
-        <h3 className="mb-3 text-lg font-bold">
-          {R.meilleurs.length > 1 ? 'Tes meilleurs albums' : 'Ton meilleur album'}
-        </h3>
-        {R.meilleurs.length ? (
-          <div className="grid grid-cols-3 gap-x-3 gap-y-6 sm:gap-x-5">
-            {R.meilleurs.map(k => (
-              <KeyTile
-                key={k}
-                k={k}
-                extra={
-                  <div className="mt-1">
-                    <Vin v={st.r[k]} z=".85rem" />
-                  </div>
-                }
-              />
+        <h3 className="mb-1 text-lg font-bold">Tes mieux notés</h3>
+        <ul className="slist">
+          {bestOf(st)
+            .slice(0, SLOTS)
+            .map(k => (
+              <NoteRow key={k} k={k} />
             ))}
-          </div>
-        ) : (
-          <p className="mut text-sm">Tu n’as noté que des sons : note un album pour le voir ici.</p>
-        )}
+        </ul>
       </section>
     </div>
   );
@@ -411,11 +415,10 @@ export default function Profile() {
       ['j', 'Journal'],
     ];
   let body = null;
-  if (st.tab === 'a') body = <Overview rt={rt} fv={fv} />;
-  if (st.tab === 'w') body = <Recap />;
   if (st.tab === 'f')
     body = (
       <KeyList
+        title="Mes favoris"
         keys={fv}
         none={
           <Empty title="Aucun favori pour l’instant">
@@ -427,6 +430,7 @@ export default function Profile() {
   if (st.tab === 'l')
     body = (
       <KeyList
+        title="Derniers écoutés"
         keys={ls}
         none={
           <Empty title="Rien d’écouté pour l’instant">
@@ -435,7 +439,7 @@ export default function Profile() {
         }
         extra={k => (
           <div className="mt-1">
-            <RateRow k={k} z="1.25rem" />
+            <RateRow k={k} z="1.15rem" />
           </div>
         )}
       />
@@ -443,6 +447,7 @@ export default function Profile() {
   if (st.tab === 'q')
     body = (
       <KeyList
+        title="Ma liste"
         keys={qs}
         none={
           <Empty title="Ta liste est vide">
@@ -513,6 +518,8 @@ export default function Profile() {
     ],
     ['ed', le.length, `edit${s(le.length)}`],
   ];
+  if (st.tab === 'a') body = <Overview rt={rt} fv={fv} stats={stats} />;
+  if (st.tab === 'w') body = <Recap />;
   return (
     <>
       <section className="flex items-center gap-4 sm:gap-5">
@@ -530,15 +537,7 @@ export default function Profile() {
           </p>
         </div>
       </section>
-      <PrestigePanel />
-      <dl className="pfs">
-        {stats.map(([k, n, label]) => (
-          <div key={k}>
-            <dt>{label}</dt>
-            <dd className="num">{n}</dd>
-          </div>
-        ))}
-      </dl>
+      <Studio />
       <ScrollTabs
         label="Rubriques du profil"
         tabs={T}

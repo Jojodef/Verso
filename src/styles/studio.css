@@ -1,0 +1,644 @@
+/* Verso · src/styles/studio.css : le Studio d'écoute du profil (components/studio/). La pièce garde le rapport 360 × 286 et
+   ses tailles sont en cqw : tout suit sa largeur. Rien n'est posé sur les pochettes : aucun filtre, aucun fond flou, et
+   seuls le disque et l'écran bougent (transformations, donc sans redessiner la pièce). */
+
+/* ambiances : murs, bois, éclairage ([data-room] sert aussi aux pastilles de la fenêtre « Modifier ») */
+[data-room] {
+  --rm-wall-l: #272926;
+  --rm-wall-r: #1f211e;
+  --rm-floor: #151614;
+  --rm-line: #3a3d35;
+  --rm-rug: #2b2019;
+  --rm-rug-line: #c47a4459;
+  --rm-wood-top: #94673f;
+  --rm-wood-front: #73502f;
+  --rm-wood-side: #553a23;
+  --rm-deck-top: #34352f;
+  --rm-deck-front: #262723;
+  --rm-deck-side: #1b1c19;
+  --rm-tv-top: #4a4137;
+  --rm-tv-front: #39322a;
+  --rm-tv-side: #2a251f;
+  --rm-metal: #b8b3a7;
+  --rm-light: #c47a44;
+  --rm-neon: transparent;
+  --rm-frame: #4a3626;
+  --rm-screen: #141c17;
+  --rm-osd: #e6e1d6;
+  --rm-vinyl: #0e0e0e;
+  --rm-groove: #2a2a2a;
+  --rm-shine: #ffffff2e;
+  --rm-shade: #00000066;
+}
+[data-room='neon'] {
+  --rm-wall-l: #1d1f36;
+  --rm-wall-r: #171930;
+  --rm-floor: #0d0e19;
+  --rm-line: #3f4576;
+  --rm-rug: #171b38;
+  --rm-rug-line: #4fd1c599;
+  --rm-wood-top: #483d73;
+  --rm-wood-front: #352d58;
+  --rm-wood-side: #262040;
+  --rm-deck-top: #2c3050;
+  --rm-deck-front: #22253f;
+  --rm-deck-side: #191b2f;
+  --rm-tv-top: #3b3f66;
+  --rm-tv-front: #2d3152;
+  --rm-tv-side: #21243d;
+  --rm-metal: #c3c8ee;
+  --rm-light: #ff5fa2;
+  --rm-neon: #4fd1c5;
+  --rm-frame: #352d58;
+  --rm-screen: #0f1a2e;
+  --rm-osd: #c6f7ff;
+}
+[data-room='warm'] {
+  --rm-wall-l: #e6dac1;
+  --rm-wall-r: #d5c7a9;
+  --rm-floor: #8a6846;
+  --rm-line: #a9936c;
+  --rm-rug: #c2503d;
+  --rm-rug-line: #f3e8d2b3;
+  --rm-wood-top: #82502e;
+  --rm-wood-front: #643c22;
+  --rm-wood-side: #4a2b17;
+  --rm-deck-top: #f1e9d8;
+  --rm-deck-front: #dccfb4;
+  --rm-deck-side: #bfae8d;
+  --rm-tv-top: #e56a52;
+  --rm-tv-front: #cd533f;
+  --rm-tv-side: #a63f30;
+  --rm-metal: #57402c;
+  --rm-light: #fc7a55;
+  --rm-frame: #643c22;
+  --rm-screen: #22160f;
+  --rm-osd: #f7eeda;
+  --rm-shade: #3a241340;
+}
+[data-room='beton'] {
+  --rm-wall-l: #5b5c56;
+  --rm-wall-r: #4c4d48;
+  --rm-floor: #333431;
+  --rm-line: #76776e;
+  --rm-rug: #42433e;
+  --rm-rug-line: #c4c0b466;
+  --rm-wood-top: #b39d7b;
+  --rm-wood-front: #957f60;
+  --rm-wood-side: #74624a;
+  --rm-deck-top: #86877f;
+  --rm-deck-front: #6d6e68;
+  --rm-deck-side: #565752;
+  --rm-tv-top: #3d3e3a;
+  --rm-tv-front: #30312e;
+  --rm-tv-side: #242523;
+  --rm-metal: #d6d3c8;
+  --rm-light: #e8c79a;
+  --rm-frame: #2c2d2a;
+  --rm-screen: #171a18;
+}
+
+/* la section : pleine largeur sur téléphone, carte arrondie au-delà ; sur grand écran, la légende passe à côté */
+.st {
+  margin: 1.25rem -16px 0.5rem;
+}
+.st-room {
+  position: relative;
+  aspect-ratio: 360 / 286;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--rm-wall-r);
+}
+.st-info {
+  padding: 0.75rem 16px 0;
+}
+@media (min-width: 640px) {
+  .st {
+    margin-inline: 0;
+    max-width: 34rem;
+  }
+  .st-room {
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  .st-info {
+    padding-inline: 0;
+  }
+}
+@media (min-width: 900px) {
+  .st {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    max-width: none;
+  }
+  .st-info {
+    padding-top: 0;
+  }
+}
+
+/* décor */
+.st-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.st-wall-l {
+  fill: var(--rm-wall-l);
+}
+.st-wall-r {
+  fill: var(--rm-wall-r);
+}
+.st-floor {
+  fill: var(--rm-floor);
+}
+.st-plinth,
+.st-corner,
+.st-wire {
+  fill: none;
+  stroke: var(--rm-line);
+  stroke-width: 1.5;
+}
+.st-rug {
+  fill: var(--rm-rug);
+}
+.st-rug-in {
+  fill: none;
+  stroke: var(--rm-rug-line);
+  stroke-width: 1.5;
+}
+.st-neon {
+  fill: none;
+  stroke: var(--rm-neon);
+  stroke-width: 2.5;
+}
+.st-shade,
+.st-grip {
+  fill: var(--rm-frame);
+}
+.st-bulb {
+  fill: var(--rm-light);
+}
+.st-wood .top {
+  fill: var(--rm-wood-top);
+}
+.st-wood .front {
+  fill: var(--rm-wood-front);
+}
+.st-wood .side,
+.st-leg polygon,
+.st-crate-back {
+  fill: var(--rm-wood-side);
+}
+.st-crate-side {
+  fill: var(--rm-wood-front);
+}
+.st-deck .top {
+  fill: var(--rm-deck-top);
+}
+.st-deck .front {
+  fill: var(--rm-deck-front);
+}
+.st-deck .side {
+  fill: var(--rm-deck-side);
+}
+.st-tv .top {
+  fill: var(--rm-tv-top);
+}
+.st-tv .front {
+  fill: var(--rm-tv-front);
+}
+.st-tv .side {
+  fill: var(--rm-tv-side);
+}
+.st-door {
+  fill: none;
+  stroke: var(--rm-shade);
+  stroke-width: 1.5;
+}
+.st-knob {
+  stroke: var(--rm-metal);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.st-antenna {
+  fill: none;
+  stroke: var(--rm-metal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* posé sur un mur : incliné comme lui (atan 0,4) */
+.st-l {
+  transform: skewY(-21.8deg);
+}
+.st-r {
+  transform: skewY(21.8deg);
+}
+
+/* les pochettes, nues */
+.st-rec {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border-radius: var(--r-cover);
+}
+.st-in {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: st-arrive 0.45s ease both;
+  transition: translate 0.15s;
+}
+button.st-rec:hover .st-in {
+  translate: 0 -5%;
+}
+.st-rec .cv {
+  width: 100%;
+  height: 100%;
+  box-shadow: 2px 3px 0 var(--rm-shade);
+}
+@keyframes st-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-22%);
+  }
+}
+.st-void {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed var(--rm-line);
+  color: var(--rm-metal);
+  font-size: 5cqw;
+}
+
+/* dessus de la platine : un carré écrasé à plat, où le disque tourne et le bras se pose */
+.st-plate {
+  position: absolute;
+  transform: scaleY(0.4);
+  pointer-events: none;
+}
+.st-mat,
+.st-drop,
+.st-pivot,
+.st-arm {
+  position: absolute;
+}
+.st-mat {
+  inset: 16%;
+  border-radius: 50%;
+  border: 1.5px solid var(--rm-metal);
+  background: var(--rm-shade);
+}
+.st-drop {
+  inset: 17.5%;
+  animation: st-arrive 0.45s ease both;
+}
+.st-vinyl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, #0000 0 6%, var(--rm-shine) 11%, #0000 17% 55%, var(--rm-shine) 61%, #0000 68%),
+    radial-gradient(
+      circle closest-side,
+      var(--rm-light) 0 34%,
+      var(--rm-vinyl) 35% 56%,
+      var(--rm-groove) 57% 59%,
+      var(--rm-vinyl) 60% 76%,
+      var(--rm-groove) 77% 79%,
+      var(--rm-vinyl) 80%
+    );
+  animation: st-spin 1.8s linear infinite;
+  animation-play-state: paused;
+}
+/* un repère sur l'étiquette : on voit le disque tourner */
+.st-vinyl::after {
+  content: '';
+  position: absolute;
+  left: 45.5%;
+  top: 36%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--rm-vinyl);
+}
+@keyframes st-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.st-pivot {
+  left: 82.5%;
+  top: 17.5%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--rm-metal);
+}
+.st-arm {
+  left: 85.75%;
+  top: 22.5%;
+  width: 3.5%;
+  height: 42.5%;
+  border-radius: var(--r-pill);
+  background: var(--rm-metal);
+  transform-origin: 50% 0;
+  transition: transform 0.6s ease;
+}
+.st-arm::after {
+  content: '';
+  position: absolute;
+  left: -70%;
+  bottom: -6%;
+  width: 240%;
+  height: 22%;
+  border-radius: var(--r-cover);
+  background: var(--rm-osd);
+}
+.on .st-arm {
+  transform: rotate(35deg);
+}
+.on .st-vinyl {
+  animation-play-state: running;
+}
+.st-hit {
+  position: absolute;
+  border-radius: var(--r-ctl);
+}
+
+/* le disque de palier */
+.st-trophy {
+  position: absolute;
+  background: var(--rm-frame);
+  border-radius: var(--r-cover);
+  box-shadow: 2px 3px 0 var(--rm-shade);
+}
+.st-trophy i {
+  position: absolute;
+  left: 9%;
+  top: 7%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cd-bg);
+}
+.st-trophy i::after {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--rm-vinyl) 0 14%, var(--cd-label) 16%);
+}
+.st-trophy b {
+  position: absolute;
+  left: 28%;
+  bottom: 5%;
+  width: 44%;
+  height: 7%;
+  background: var(--rm-metal);
+}
+
+/* la télé cathodique */
+.st-set {
+  position: absolute;
+  padding: 0;
+  border-radius: var(--r-ctl);
+}
+.st-screen {
+  position: absolute;
+  left: 6%;
+  top: 8%;
+  width: 74%;
+  height: 84%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14% / 12%;
+  background: var(--rm-screen);
+  box-shadow: 0 0 0 2px var(--rm-shade);
+}
+/* fines lignes, puis bords assombris, par-dessus l'image */
+.st-screen::before,
+.st-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.st-screen::before {
+  background: repeating-linear-gradient(#0000 0 2px, #00000059 2px 3px);
+}
+.st-screen::after {
+  background: radial-gradient(ellipse at center, #0000 50%, #000000a6 100%);
+}
+.st-osd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 14%;
+  font-family: var(--fm);
+  color: var(--rm-osd);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.st-osd b {
+  font-size: 3.1cqw;
+}
+.st-osd small {
+  font-size: 2.2cqw;
+  opacity: 0.8;
+}
+.st-eq {
+  position: absolute;
+  bottom: 12%;
+  display: flex;
+  gap: 8%;
+  width: 46%;
+  height: 16%;
+}
+.st-eq i {
+  flex: 1;
+  background: var(--rm-light);
+  transform: scaleY(0.15);
+  transform-origin: bottom;
+}
+.on .st-eq i {
+  animation: st-eq 0.55s ease-in-out infinite alternate;
+}
+.on .st-eq i:nth-child(2) {
+  animation-delay: -0.35s;
+}
+.on .st-eq i:nth-child(3) {
+  animation-delay: -0.15s;
+}
+.on .st-eq i:nth-child(4) {
+  animation-delay: -0.45s;
+}
+@keyframes st-eq {
+  to {
+    transform: scaleY(1);
+  }
+}
+/* la neige au changement de disque */
+.st-snow {
+  position: absolute;
+  inset: -30%;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(var(--rm-osd) 0 8%, #0000 0 27%, var(--rm-screen) 0 39%, #0000 0 50%) 0 0 / 5px 4px,
+    repeating-conic-gradient(#0000 0 30%, var(--rm-metal) 0 41%, #0000 0 77%, var(--rm-screen) 0 100%) 1px 2px / 3px 7px;
+  animation: st-snow 0.55s steps(1) both;
+}
+@keyframes st-snow {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-7%, 5%);
+  }
+  40% {
+    transform: translate(6%, -8%);
+  }
+  60% {
+    transform: translate(-4%, -5%);
+  }
+  80% {
+    opacity: 0.45;
+    transform: translate(8%, 4%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.st-led {
+  position: absolute;
+  right: 6%;
+  bottom: 14%;
+  width: 8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent-brick);
+  opacity: 0.5;
+}
+.on .st-led {
+  opacity: 1;
+  background: var(--amber-text);
+  box-shadow: 0 0 6px 1px var(--amber-text);
+}
+.st-dial {
+  position: absolute;
+  right: 4%;
+  top: 14%;
+  width: 12%;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--rm-metal);
+  border-radius: 50%;
+}
+
+/* légende sous la pièce */
+.st-play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--pn);
+  color: var(--ot);
+}
+.st-play:disabled {
+  opacity: 0.45;
+}
+.st-status {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ot);
+}
+.st-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+/* fenêtre « Modifier » */
+.st-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.st-theme {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-ctl);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: left;
+}
+.st-theme[aria-pressed='true'] {
+  border-color: var(--or);
+  color: var(--ot);
+}
+.st-sw {
+  flex: none;
+  display: flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-cover);
+}
+.st-sw i {
+  flex: 1;
+  background: var(--rm-wall-l);
+}
+.st-sw i:nth-child(2) {
+  background: var(--rm-wood-front);
+}
+.st-sw i:nth-child(3) {
+  background: var(--rm-light);
+}
+.st-pick {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.st-hole {
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-cover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-vinyl,
+  .st-eq i,
+  .on .st-eq i,
+  .st-snow,
+  .st-in,
+  .st-drop {
+    animation: none;
+  }
+  .on .st-eq i {
+    transform: scaleY(0.6);
+  }
+  .st-arm,
+  .st-in {
+    transition: none;
+  }
+}

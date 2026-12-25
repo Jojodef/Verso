@@ -5,8 +5,7 @@ export const TOP = 3;
 
 /**
  * `r` = mes notes ({ 'a:al1': 4.5, 's:s6': 3 }). Une note sur un titre qui n'est plus au catalogue est ignorée. Une note
- * compte pour chacun des artistes crédités. À égalité : la meilleure moyenne puis le nom (artistes), la note la plus
- * récente d'abord (albums).
+ * compte pour chacun des artistes crédités. À égalité : la meilleure moyenne puis le nom.
  */
 export const recapOf = r => {
   const notes = Object.entries(r).filter(([k, v]) => v > 0 && (k[0] === 'a' ? AL : S)[k.slice(2)]);
@@ -23,20 +22,15 @@ export const recapOf = r => {
       artistes.set(a, x);
     });
   }
-  const albums = notes.filter(([k]) => k[0] === 'a');
+  const albums = notes.filter(([k]) => k[0] === 'a').length;
   return {
     total: notes.length,
-    albums: albums.length,
-    sons: notes.length - albums.length,
+    albums,
+    sons: notes.length - albums,
     moyenne: notes.length ? somme / notes.length : 0,
     artistes: [...artistes.values()]
       .map(x => ({ id: x.id, nom: x.nom, n: x.n, moyenne: x.somme / x.n }))
       .sort((a, b) => b.n - a.n || b.moyenne - a.moyenne || a.nom.localeCompare(b.nom, 'fr'))
       .slice(0, TOP),
-    meilleurs: albums
-      .reverse()
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, TOP)
-      .map(([k]) => k),
   };
 };

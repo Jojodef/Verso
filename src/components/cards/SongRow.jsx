@@ -106,8 +106,9 @@ export default function SongRow({ id, leaving = false }) {
   );
 }
 
-/** Un titre que j'ai noté, album ou son (`k` = 'a:…' ou 's:…') : la même ligne, avec ma note à droite. */
-export function NoteRow({ k }) {
+/** Un album ou un son du profil (`k` = 'a:…' ou 's:…') : la même ligne, avec ma note à droite s'il en a une. `children` :
+    sous les artistes, à la place de la note de droite (vinyles cliquables des « Écoutés »). */
+export function NoteRow({ k, children }) {
   const { st } = useApp();
   const nav = useNav();
   const son = k[0] === 's',
@@ -129,11 +130,14 @@ export function NoteRow({ k }) {
             <ArtistLinks id={id} />
           </span>
         </p>
+        {children}
       </div>
-      <div className="srow-ma">
-        <Vin v={st.r[k]} z=".8rem" />
-        <span className="meta">{fmt(st.r[k])}</span>
-      </div>
+      {!children && st.r[k] ? (
+        <div className="srow-ma">
+          <Vin v={st.r[k]} z=".8rem" />
+          <span className="meta">{fmt(st.r[k])}</span>
+        </div>
+      ) : null}
     </li>
   );
 }

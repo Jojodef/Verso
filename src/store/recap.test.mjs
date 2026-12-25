@@ -13,7 +13,7 @@ test('récap : albums, sons et moyenne générale', () => {
 });
 
 test('récap : sans note, ou avec une note retirée ou un titre disparu du catalogue, rien ne compte', () => {
-  const vide = { total: 0, albums: 0, sons: 0, moyenne: 0, artistes: [], meilleurs: [] };
+  const vide = { total: 0, albums: 0, sons: 0, moyenne: 0, artistes: [] };
   assert.deepEqual(recapOf({}), vide);
   assert.deepEqual(recapOf({ ['a:' + a1]: 0, 'a:parti': 5, 's:parti': 2 }), vide);
 });
@@ -40,15 +40,4 @@ test('récap : une note compte pour chaque artiste d’un projet commun', () => 
       .sort(),
     [...artistIdsOf(duo)].sort()
   );
-});
-
-test('récap : les meilleurs albums, la note la plus récente devant à égalité ; les sons n’y sont pas', () => {
-  const R = recapOf({
-    ['a:' + a1]: 3,
-    ['a:' + a2]: 5,
-    ['a:' + a3]: 4,
-    ['a:' + a4]: 5,
-    ['s:' + AL[a1].tr[0]]: 5,
-  });
-  assert.deepEqual(R.meilleurs, ['a:' + a4, 'a:' + a2, 'a:' + a3]);
 });
