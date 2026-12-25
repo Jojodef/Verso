@@ -1,5 +1,6 @@
 /* Pièces communes des fiches album / EP / single et son : en-tête (pochette + vinyle certifié), statistiques,
    barre « Ta note ». Albums, EP et sons passent tous par ici : un changement s'applique partout. Styles : detail.css. */
+import { Fragment } from 'react';
 import { note } from '../lib/format.js';
 import { CERTIFS, CERT_HUE, certOf } from '../lib/certif.js';
 import { CertBadge, CertDisc } from './Certification.jsx';
@@ -31,6 +32,18 @@ export function DetailHero({ cover, cert, fav, children, footer }) {
     </section>
   );
 }
+
+/** Titre d'une fiche. Trop long pour sa ligne, « RECHERCHE&DESTRUCTION » passe à la suite après le « & », pas au milieu d'un mot. */
+export const DetailTitle = ({ t }) => (
+  <h1 className="dp">
+    {t.split(/(?<=&)/).map((x, i) => (
+      <Fragment key={i}>
+        {i ? <wbr /> : null}
+        {x}
+      </Fragment>
+    ))}
+  </h1>
+);
 
 /** Certification dans la ligne d'infos, à la couleur du vinyle (ex. « · 2× DIAMANT ») ; rien sans certification. */
 export function CertTag({ c }) {

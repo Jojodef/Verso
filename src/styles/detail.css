@@ -877,15 +877,18 @@ button.rpill {
     width: 5.75rem; /* 92 px */
     margin-right: 1.6rem; /* le vinyle dépasse d'environ 28 px */
   }
+  /* jamais de mot coupé : le texte réclame la largeur de son plus long mot, sinon il passe sous la pochette, sur toute la
+     largeur (`min-width: 0` laisse couper un mot plus large que l'écran, faute de mieux) */
   .dh-body {
-    flex: 1 1 0;
+    flex: 1 1 auto;
+    width: min-content;
     min-width: 0;
   }
   .dh-body h1.dp {
     margin: 0.1rem 0;
     font-size: 1.35rem;
     line-height: 1.15;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .dh-body p {
     font-size: 0.78rem;
@@ -1035,6 +1038,9 @@ button.rpill {
 }
 /* très petit écran : la note tient encore sur sa ligne */
 @media (max-width: 359px) {
+  .dh-body h1.dp {
+    font-size: 1.25rem; /* un mot de 20 signes tient sur la largeur de l'écran */
+  }
   .dst .dot,
   .dst.main .text-sm {
     display: none;

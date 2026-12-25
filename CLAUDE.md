@@ -85,7 +85,7 @@ On n’ajoute pas de visage d’artiste, avec trois exceptions assumées par l�
 - Arrondis : quatre variables dans `base.css` (`--r-cover` 3 px pour pochettes et étiquettes, `--r-ctl` 8 px pour champs et blocs dans une carte, `--r-card` 14 px pour cartes, panneaux et fenêtres, `--r-pill` 99 px pour boutons, pastilles et filtres), et 50 % pour les vinyles, avatars et boutons ronds. N’écris pas un rayon en dur (sauf traits et barres de quelques pixels).
 - Un seul accent, l’ambre. Notes sur 5 en vinyles (symbole `#vn`), jamais d’étoiles. Favoris et statuts en tampons ou étiquettes de disquaire.
 - Grain argentique 35 mm : `#grain`, calque fixe à 5 % d’opacité. C’est une tuile PNG répétée (`src/assets/grain-film.png`) : pas de `<feTurbulence>`, `filter` ni `mix-blend-mode` ici.
-- Mobile (640 px et moins) : fiches compactes, à la fin de `detail.css` (pochette de 92 px à côté du titre, note sur une ligne, compteurs en colonnes égales, lecteur avec le titre sur toute la largeur).
+- Mobile (640 px et moins) : fiches compactes, à la fin de `detail.css` (pochette de 92 px à côté du titre, note sur une ligne, compteurs en colonnes égales, lecteur avec le titre sur toute la largeur). Un titre de fiche n’est jamais coupé en plein mot : s’il a un mot trop large pour tenir à côté de la pochette, il passe dessous (`.dh-body { width: min-content }`, pas de `overflow-wrap: anywhere` ; `DetailTitle` permet de couper après un « & »).
 - Fiches album et son : pas de `backdrop-filter` dans l’en-tête, les statistiques et « Ta note » (saccades au défilement) ; le verre fumé vient de fonds semi-opaques.
 
 ## Polices
