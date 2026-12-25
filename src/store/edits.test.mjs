@@ -162,3 +162,15 @@ test('relire la même liste d’edits ne change rien (pas de page reconstruite �
   assert.equal(reducer(lu, { type: 'edits', list: null }), lu);
   assert.equal(reducer(lu, { type: 'edits', list: [{ ...e, l: 2 }] }).ec[0].l, 2);
 });
+
+test('TikTok n’est chargé qu’après un clic annoncé : sa carte, ou le bouton du lecteur', () => {
+  let st = post(initialState(), 'tk');
+  st = post(st, 'reel', { url: 'https://www.instagram.com/reel/abc123/' });
+  const list = ['reel', 'tk'];
+  assert.equal(st.edtt, false);
+  assert.equal(reducer(st, { type: 'edo', id: 'tk', list }).edtt, true);
+  // ouvert sur un Reel puis « suivant » : on arrive sur le TikTok sans l'avoir demandé
+  const suivant = reducer(reducer(st, { type: 'edo', id: 'reel', list }), { type: 'edv', d: 1 });
+  assert.deepEqual([suivant.ed, suivant.edtt], ['tk', false]);
+  assert.equal(reducer(suivant, { type: 'edtt' }).edtt, true);
+});

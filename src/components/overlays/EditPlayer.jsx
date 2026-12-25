@@ -10,6 +10,7 @@ import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { useNav } from '../../store/useNav.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
+import { Facade } from '../cards/EdCard.jsx';
 import { EDA, edLk, nu } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Bdg } from '../ui/Media.jsx';
@@ -67,6 +68,11 @@ function Apercu({ e, al, who, son }) {
   );
 }
 
+// sur téléphone on arrive par « suivant », en bas de la fenêtre : la façade revient à l'écran (accolades : ne rien renvoyer)
+const montrer = el => {
+  el?.scrollIntoView({ block: 'nearest' });
+};
+
 function PlayerBody({ id }) {
   const { st, dispatch } = useApp();
   const nav = useNav();
@@ -75,7 +81,9 @@ function PlayerBody({ id }) {
   const [sure, setSure] = useState(false); // suppression en deux temps
   const [frame, state] = usePlayerState();
   const tiktok = e.p === 'TikTok',
-    vid = tiktok && state !== 'refused' ? e.vid : null,
+    // arrivé ici par « précédent / suivant » depuis un autre edit : la façade, pas la vidéo
+    aCharger = tiktok && !!e.vid && !st.edtt,
+    vid = tiktok && st.edtt && state !== 'refused' ? e.vid : null,
     by = tiktok ? tiktokAuthor(e.url) : '';
 
   // un seul son à la fois : la vidéo met en pause l'extrait de 30 s et ferme le panneau d'écoute
@@ -104,6 +112,11 @@ function PlayerBody({ id }) {
             sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation"
           />
         </div>
+      ) : aCharger ? (
+        <div id="edst" ref={montrer} className="edst tt facade">
+          <img src={al.cl[0]} alt="" />
+          <Facade onLoad={() => dispatch({ type: 'edtt' })} />
+        </div>
       ) : (
         <Apercu e={e} al={al} who={who} son={s.t} />
       )}
@@ -125,7 +138,7 @@ function PlayerBody({ id }) {
         <p className="text-sm">
           {s.t} · <b>{al.t}</b>, <ArtistLinks id={e.s} />
         </p>
-        {tiktok && !vid ? (
+        {tiktok && !vid && !aCharger ? (
           <p className="mut text-sm" role="status">
             La vidéo ne peut pas être lue ici : ouvre-la sur TikTok.
           </p>

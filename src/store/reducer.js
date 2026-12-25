@@ -103,6 +103,7 @@ export const initialState = () => ({
   sy: null, // fenêtre Story : { k }
   ed: null, // lecteur d'edit : id
   edl: [], // liste d'edits parcourable dans le lecteur
+  edtt: false, // le lecteur ouvert a-t-il le droit de charger TikTok (clic annoncé)
   nf: null, // fenêtre « Poster mon edit » : { al, s }
   af: null, // formulaire d'annotation d'une ligne : { k, q } (q = passage sélectionné)
   pf: null, // formulaire « Proposer une punchline » : { title, artist } (préremplissage)
@@ -463,7 +464,15 @@ export function reducer(st, a) {
     case 'toast':
       return toast(st, a.m);
     case 'edo':
-      return { ...st, ed: a.id, edl: a.list.includes(a.id) ? a.list : [a.id] };
+      // toucher la carte d'un TikTok, c'est demander sa vidéo (la carte le dit) ; ouvrir un autre edit ne l'est pas
+      return {
+        ...st,
+        ed: a.id,
+        edl: a.list.includes(a.id) ? a.list : [a.id],
+        edtt: EDA(st).find(e => e.id === a.id)?.p === 'TikTok',
+      };
+    case 'edtt':
+      return { ...st, edtt: true };
     case 'edx':
       return { ...st, ed: null };
     case 'edv': {

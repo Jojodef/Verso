@@ -160,32 +160,51 @@
   text-overflow: ellipsis;
 }
 
-/* TikTok : le lecteur officiel en pause sert de miniature. Dessiné en double puis réduit de moitié, pour que ses
-   boutons tiennent dans une petite carte ; il ne prend ni appui ni focus, c'est la carte qu'on touche. */
-.edc iframe {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 200%;
-  height: 200%;
-  border: 0;
-  transform: scale(0.5);
-  transform-origin: 0 0;
-  pointer-events: none;
-  opacity: 0;
+/* TikTok : rien n'est chargé avant le clic. Façade sombre (la pochette, très assombrie, distingue les cartes), bouton
+   d'action et mention. La même dans le lecteur quand on y arrive par « précédent / suivant ». */
+.edc.facade img,
+.edst.facade img {
+  filter: brightness(0.3) saturate(0.7);
 }
-.edc.vrai iframe {
-  opacity: 1;
-}
-/* le bas du lecteur (compteurs, commandes) passe sous nos textes : voile plein à cet endroit */
-.edc.vrai::after {
-  background: linear-gradient(#0000 60%, #000d 76%, #000 90%);
-}
-/* il montre déjà TikTok, l'auteur et un bouton lecture : ni teinte ni doublons par-dessus */
-.edc.vrai .gr,
-.edc.vrai .pt,
-.edc.vrai .pl2 {
+.edc.facade .gr {
   display: none;
+}
+.edc.facade:hover img {
+  animation: none;
+}
+.edst.facade img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fac {
+  position: absolute;
+  z-index: 3;
+  left: 4cqw;
+  right: 4cqw;
+  top: 39%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(3cqw, 0.45rem);
+  text-align: center;
+}
+.fac .btn {
+  gap: 0.3rem;
+  padding: 0.5em 0.85em;
+  font-size: clamp(0.66rem, 4.8cqw, 0.95rem);
+  white-space: nowrap;
+}
+.edc.facade:hover .fac .btn {
+  filter: brightness(1.07);
+}
+.fac small {
+  max-width: 17em;
+  color: #ffffffb8;
+  font: 500 clamp(0.62rem, 3.9cqw, 0.8rem)/1.35 var(--fu);
 }
 
 /* lecteur d’edit plein écran */

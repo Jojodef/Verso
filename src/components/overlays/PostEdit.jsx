@@ -173,7 +173,7 @@ function PostBody({ init }) {
       />
       <p className="xpl mt-3">
         Tu gagnes <b>+{XP.ed} XP</b> (une fois par son) et le badge <b>Monteur</b>. Avec un lien TikTok, ta vraie vidéo
-        s’affiche et se lit ici.
+        se lit ici, au clic.
       </p>
       {st.user ? (
         <p className="mut mt-2 text-sm">Il sera visible par tout le monde, sous ton pseudo @{st.me}.</p>

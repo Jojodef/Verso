@@ -1,10 +1,33 @@
-import { useEffect, useState } from 'react';
 import { AL, S } from '../../data/index.js';
 import { fk } from '../../lib/format.js';
-import { tiktokThumb, usePlayerState, useReachable } from '../../lib/tiktok.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { edLk, nu } from '../../store/selectors.js';
 import Icon from '../ui/Icon.jsx';
+
+/**
+ * Façade d'un edit TikTok : rien n'est chargé depuis TikTok avant le clic, et on le dit. `onLoad` : un vrai bouton (dans la
+ * fenêtre) ; sans lui, un simple dessin de bouton, parce que c'est la carte entière qu'on touche.
+ */
+export function Facade({ onLoad }) {
+  const bouton = (
+    <>
+      <Icon n="p" fill size={12} />
+      Charger la vidéo
+    </>
+  );
+  return (
+    <span className="fac">
+      {onLoad ? (
+        <button className="btn" onClick={onLoad}>
+          {bouton}
+        </button>
+      ) : (
+        <span className="btn">{bouton}</span>
+      )}
+      <small>Au clic, la vidéo est chargée depuis TikTok.</small>
+    </span>
+  );
+}
 
 /** Vignette d'un edit TikTok / Reels / Shorts. list = ids des edits parcourables dans le lecteur. */
 export default function EdCard({ e, list }) {
@@ -12,28 +35,14 @@ export default function EdCard({ e, list }) {
   const al = AL[e.al],
     s = S[e.s],
     fr = al.cl[e.fr] || al.cl[0],
+    tiktok = e.p === 'TikTok' && !!e.vid,
     open = () => dispatch({ type: 'edo', id: e.id, list });
-  // TikTok : le lecteur officiel en pause sert de miniature ; la pochette reste dessous tant qu'il ne montre rien
-  const vid = e.p === 'TikTok' ? e.vid : null;
-  const [box, ok] = useReachable(vid ? e.url : null);
-  const [frame, state] = usePlayerState();
-  const [loaded, setLoaded] = useState(false);
-  const [late, setLate] = useState(false);
-  useEffect(() => {
-    if (!loaded) return;
-    // il ne dit pas toujours qu'il est prêt : sans refus au bout d'un moment, on le montre
-    const t = setTimeout(() => setLate(true), 2500);
-    return () => clearTimeout(t);
-  }, [loaded]);
-  const player = ok && state !== 'refused',
-    video = player && (late || state === 'ready');
   return (
     <div
-      ref={box}
-      className={video ? 'edc vrai' : 'edc'}
+      className={tiktok ? 'edc facade' : 'edc'}
       role="button"
       tabIndex={0}
-      aria-label={`Voir l’edit : ${e.h}`}
+      aria-label={tiktok ? `Charger la vidéo depuis TikTok : ${e.h}` : `Voir l’edit : ${e.h}`}
       style={{ '--op': e.op, '--z': e.z }}
       onClick={open}
       onKeyDown={ev => {
@@ -44,24 +53,15 @@ export default function EdCard({ e, list }) {
       }}
     >
       <img src={fr} alt="" loading="lazy" decoding="async" />
-      {player ? (
-        <iframe
-          ref={frame}
-          src={tiktokThumb(vid)}
-          title=""
-          inert
-          aria-hidden="true"
-          sandbox="allow-scripts allow-same-origin"
-          allow="encrypted-media"
-          referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => setLoaded(true)}
-        />
-      ) : null}
       <i className={`gr ${e.am}`} />
       <span className="pt">{e.p}</span>
-      <span className="pl2">
-        <Icon n="p" fill size={20} />
-      </span>
+      {tiktok ? (
+        <Facade />
+      ) : (
+        <span className="pl2">
+          <Icon n="p" fill size={20} />
+        </span>
+      )}
       <span className="hk">{e.h}</span>
       <span className="mt">
         <b>@{nu(st, e.u)}</b>
