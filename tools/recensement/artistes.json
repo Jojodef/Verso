@@ -35,11 +35,14 @@
       "Comme prévu",
       "M.I.L.S 2.0",
       "Destin",
+      "M.I.L.S 3.0",
       "Jefe",
       {
         "titre": "NI",
         "edition": "e6495e9b-6f56-4d6e-901f-434c34a00712"
-      }
+      },
+      "GOAT",
+      "M.I.L.S 4"
     ]
   },
   {
@@ -230,10 +233,13 @@
     "nom": "PLK",
     "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
     "albums": [
+      "Dedans",
+      "Ténébreux",
       "Platinum",
       "Polak",
       "Mental",
       "Enna",
+      "2069'",
       {
         "titre": "Chambre 140",
         "edition": "5438e09c-c800-4073-ad4d-8bbb11bcdcdf"
@@ -264,6 +270,7 @@
     "albums": [
       "Telegram",
       "Carré",
+      "Telegram 2",
       "Pyramide",
       {
         "titre": "Diamant Noir",
@@ -430,7 +437,10 @@
       {
         "titre": "Bitume Caviar, Vol. 01",
         "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
-        "ajouts": { "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66", "titres": ["Dans la tête", "CR600"] }
+        "ajouts": {
+          "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66",
+          "titres": ["Dans la tête", "CR600"]
+        }
       },
       "Drôle d’oiseau",
       "Bitume Caviar, Vol. 2"
@@ -448,7 +458,10 @@
       {
         "titre": "Bitume Caviar, Vol. 01",
         "edition": "19bcf7ac-5f5a-4670-998a-cefe23ce4a70",
-        "ajouts": { "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66", "titres": ["Dans la tête", "CR600"] }
+        "ajouts": {
+          "edition": "55ab21a1-6cb5-459b-949b-8ef2c8fecc66",
+          "titres": ["Dans la tête", "CR600"]
+        }
       },
       "Bitume Caviar, Vol. 2"
     ]
@@ -496,5 +509,111 @@
     "nom": "Nala Una",
     "deezer": 323923981
   },
-  { "nom": "Vzo", "source": "deezer", "deezer": 270940212 }
+  {
+    "nom": "Vzo",
+    "source": "deezer",
+    "deezer": 270940212
+  },
+  {
+    "nom": "Gims",
+    "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011",
+    "albums": [
+      "Subliminal",
+      "Mon cœur avait raison",
+      "Ceinture noire",
+      "Le Fléau",
+      "Les dernières volontés de mozart (Symphony)",
+      "LE NORD SE SOUVIENT"
+    ]
+  },
+  {
+    "nom": "La Rvfleuze",
+    "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+    "albums": ["EALS", "Numéro d’écrou"]
+  },
+  {
+    "nom": "Bouss",
+    "mbid": "a66ba948-aea7-47a2-94f6-5865c39d5047",
+    "albums": ["Depuis le temps", "Et si j’échoue ?", "J’peux pas reculer"]
+  },
+  {
+    "nom": "Saïf",
+    "mbid": "face138f-6dd9-4d41-b71a-0f363eb6fff8",
+    "albums": ["L’hiver", "Si vous saviez"]
+  },
+  {
+    "nom": "R2",
+    "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
+    "albums": ["7/7 : 24/24", "HYPERACTIF", "JEUNE&INNOCENT"]
+  },
+  {
+    "nom": "La Fève",
+    "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9",
+    "albums": ["KOLAF", "ERRR", "24", "BIGLAF", "FINIS-LES"]
+  },
+  {
+    "nom": "8ruki",
+    "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
+    "albums": ["Steam", "Green Lobby", "8GANG", "INT8TION", "POURquoi!!", "Lobby"]
+  },
+  {
+    "nom": "Keeqaid",
+    "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792",
+    "albums": [
+      "Qui est Kee",
+      "ANTICIPE",
+      "GENRE",
+      "PARTICIPE",
+      "PURIZÉ",
+      "TATASS MUSIC 9",
+      "TATASS MUSIC 3",
+      "AVANT PATRON",
+      "PATRON",
+      "TATASANDO",
+      "MONOKEE",
+      "TATASANDO 2"
+    ]
+  },
+  {
+    "nom": "JeanJass",
+    "mbid": "5ab77d5d-f95f-4d95-b6bf-286ea3bd1a64",
+    "source": "deezer",
+    "deezer": 5838830,
+    "albums": [
+      "Goldman",
+      "Le pont de la reine",
+      "Double hélice",
+      "Double hélice 3",
+      "Hat Trick",
+      "Doudoune en été – Temps additionnel",
+      "Déjeuner en paix",
+      "Phoenix",
+      "SCOPE",
+      "Tous ces ongles rongés",
+      "Cognacs & Cigarettes",
+      "Double Impact",
+      "Bootleg",
+      "Grünt #71",
+      "Les champs de sacs plastique",
+      "KOUL"
+    ]
+  },
+  {
+    "nom": "Makala",
+    "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806",
+    "albums": [
+      "La Clef",
+      "Varaignée, Part. 1",
+      "Varaignée, Part. 2",
+      "Gun Love Fiction",
+      "Radio Suicide",
+      "Chaos Kiss",
+      "YAMOTO"
+    ]
+  },
+  {
+    "nom": "Zinée",
+    "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
+    "albums": ["Futée", "Cobalt", "Osmin", "bil"]
+  }
 ]
