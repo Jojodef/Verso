@@ -1,6 +1,6 @@
 /* La pièce du Studio d'écoute : un diorama isométrique posé au milieu de son cadre (deux murs épais, une dalle, de l'air
-   tout autour), qu'on incline en glissant (useTilt.js) : murs et sol, ce qui est accroché aux murs, puis les meubles et
-   la suspension sont sur trois plans à des profondeurs différentes. Mur de gauche, la galerie : trois étagères de trois
+   tout autour), qu'on incline en glissant (useTilt.js) : les murs, le sol et la suspension, puis les pochettes, puis les
+   meubles sont sur trois plans à des profondeurs différentes. Mur de gauche, la galerie : trois étagères de trois
    pochettes, et à leur pied le bac de réserve et une plante. Mur de droite, le coin hi-fi : la console (deux enceintes,
    la platine, la télé cathodique), la pochette en cours et le disque de palier. Au milieu : le tapis, le pouf, le casque,
    une pile de disques et la suspension.
@@ -505,12 +505,12 @@ function ConsoleLed() {
   );
 }
 
-/** La suspension. Son fil descend d'au-dessus du cadre : accroché au coin des murs, il s'en détacherait quand on incline
-    la pièce (ils ne sont pas à la même profondeur). */
+/** La suspension, accrochée au coin du fond. */
 function Pendant() {
   return (
     <>
-      <path className="st-cord" d={`M${CX} -60V131`} />
+      <ellipse className="st-shade" cx={CX} cy="17" rx="6" ry="2.6" />
+      <path className="st-cord" d={`M${CX} 18V131`} />
       <path className="st-shade" d={`M${CX - 6} 130h12L${CX + 17} 150A17 6 0 0 1 ${CX - 17} 150Z`} />
       <ellipse className="st-bulb" cx={CX} cy="151.5" rx="11.5" ry="3.8" />
     </>
@@ -557,11 +557,19 @@ function Layer({ children }) {
 
 const POP = 230; // ms : la pochette ressort avant que l'inspecteur s'ouvre (durée de st-pop, studio.css)
 
-/** [l'emplacement en train de ressortir, ouvrir(i)]. Avec « réduire les animations », l'inspecteur s'ouvre tout de suite. */
-function usePop(open, inspecting) {
+/** [l'emplacement en train de ressortir, ouvrir(i)]. Avec « réduire les animations », l'inspecteur s'ouvre tout de suite.
+    `shown` : les disques exposés ; s'ils changent avant l'ouverture, on n'ouvre pas sur l'ancien. */
+function usePop(open, inspecting, shown) {
   const [pop, setPop] = useState(null);
   const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      timer.current = 0;
+      setPop(null);
+    },
+    [shown]
+  );
   // la fenêtre refermée, la pochette reprend sa place
   useEffect(() => {
     if (!inspecting) setPop(null);
@@ -583,7 +591,8 @@ function usePop(open, inspecting) {
 /**
  * slots : les dix clés (platine, puis les étagères) ; on : l'extrait joue ; tv : { kind, label } ; osd : ce qu'affiche
  * l'écran ; onFill : ouvrir le choix depuis un emplacement vide (sinon il ne se dessine pas) ; onCover(i) : une pochette
- * touchée (l'inspecteur) ; inspecting : la fenêtre de l'inspecteur est ouverte ; onDeck(), onTv().
+ * touchée (l'inspecteur) ; inspecting : la fenêtre de l'inspecteur est ouverte ; deckOff : rien à lancer ; onDeck(),
+ * onTv().
  */
 export default function StudioRoom({
   theme,
@@ -597,12 +606,13 @@ export default function StudioRoom({
   onCover,
   inspecting,
   onDeck,
+  deckOff,
   onTv,
   onFill,
 }) {
   const deck = slots[0];
   const tilt = useTilt();
-  const [pop, open] = usePop(onCover, inspecting);
+  const [pop, open] = usePop(onCover, inspecting, slots.join());
   return (
     <div className={on ? 'st-room lp on' : 'st-room lp'} data-room={theme} {...tilt.handlers}>
       <div className="st-cam">
@@ -615,6 +625,9 @@ export default function StudioRoom({
               <Floor />
               <Walls slots={slots} />
               <ShelfLeds />
+              {/* la suspension est au fond : sur un plan plus proche, son faisceau voilerait une pochette */}
+              <Beam />
+              <Pendant />
             </Layer>
           </div>
 
@@ -659,10 +672,9 @@ export default function StudioRoom({
             })}
           </div>
 
-          {/* les meubles, ce qui est dessus, et la suspension avec son faisceau (les meubles passent devant lui) */}
+          {/* les meubles et ce qui est dessus */}
           <div className="st-lay st-z2">
             <Layer>
-              <Beam />
               <Crate />
               <Plant />
               <Console />
@@ -670,7 +682,6 @@ export default function StudioRoom({
               <Floorstuff />
               <Light />
               <ConsoleLed />
-              <Pendant />
             </Layer>
 
             {/* dessus de la platine : le disque et le bras, à plat */}
@@ -688,6 +699,7 @@ export default function StudioRoom({
               className="st-hit"
               style={at(R(135, 26, 59), 70, 44)}
               onClick={onDeck}
+              disabled={deckOff}
               aria-label={deckLabel}
               aria-pressed={on}
             />

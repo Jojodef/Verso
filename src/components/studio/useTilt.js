@@ -6,7 +6,7 @@
 import { useEffect, useRef } from 'react';
 import { dragTilt, springStep, throwSpeed } from '../../lib/tilt.js';
 
-const SLOP = 8; // px : en deçà, c'est un clic
+const SLOP = { mouse: 6, other: 10 }; // px : en deçà, c'est un clic (un doigt tremble plus qu'une souris)
 
 export function useTilt() {
   const dio = useRef(null);
@@ -65,7 +65,8 @@ export function useTilt() {
         if (e.pointerType === 'mouse' && !e.buttons) return release(e); // bouton lâché hors du cadre
         const room = e.currentTarget;
         if (!d.turning) {
-          if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < SLOP) return;
+          if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < (e.pointerType === 'mouse' ? SLOP.mouse : SLOP.other))
+            return;
           // à partir d'ici c'est un glissement : on repart de ce point (pas de saut) et le clic qui suivra est avalé
           Object.assign(d, { turning: true, x: e.clientX, y: e.clientY, rx: s.x.a, ry: s.y.a, t: e.timeStamp });
           s.dragged = true;

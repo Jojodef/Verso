@@ -20,7 +20,7 @@ import {
 } from '../../lib/vinyl3d.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
-import { slotsOf, trackFor } from '../../store/studio.js';
+import { platterTrack, slotsOf, trackFor } from '../../store/studio.js';
 import { useNav } from '../../store/useNav.js';
 import Sleeve from '../studio/Sleeve.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -304,7 +304,7 @@ export default function VinylInspector3D({ al, s, keep, deck }) {
   // l'extrait : au Disquaire, celui que jouera la platine ; ailleurs, celui de ce disque déjà en cours, sinon le son
   // inspecté, sinon le titre que jouerait la platine
   const here = !!p.s && S[p.s]?.al === al,
-    track = deck ? trackFor(st, deck) : here ? p.s : s || trackFor(st, 'a:' + al),
+    track = deck ? platterTrack(st, deck, p.s) : here ? p.s : s || trackFor(st, 'a:' + al),
     mine = p.s === track,
     on = mine && p.on,
     heard = canPreview(track),
@@ -415,7 +415,7 @@ export default function VinylInspector3D({ al, s, keep, deck }) {
       <div className="vx-row">
         <button
           type="button"
-          className="btn s"
+          className={place ? 'btn s vx-place' : 'btn s'}
           onClick={listen}
           disabled={!place && (!heard || (mine && p.st === 'none'))}
           aria-busy={mine && p.st === 'load'}

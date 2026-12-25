@@ -144,6 +144,12 @@ export function trackFor(st, key) {
   );
 }
 
+/** Le titre de la platine : celui de ce disque déjà chargé (`playing`), sinon `trackFor`. Des notes ou des favoris qui
+    arrivent du compte pendant l'écoute ne doivent pas la couper. */
+export function platterTrack(st, key, playing) {
+  return key?.[0] === 'a' && playing && S[playing]?.al === key.slice(2) ? playing : trackFor(st, key);
+}
+
 /**
  * Ce que la télé peut ouvrir pour un disque : le clip officiel s'il est dans les données, sinon les edits publiés sur ce
  * disque (ceux du titre posé d'abord), sinon rien. Jamais de vidéo inventée.

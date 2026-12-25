@@ -1,14 +1,14 @@
 /* Studio d'écoute du Disquaire : la pièce montre ce qu'on a choisi (`st.dq`, voir roomOf). La platine lance l'extrait
    officiel de 30 s, la télé ouvre le clip ou un edit du disque posé, une pochette s'ouvre dans l'inspecteur 3D, d'où on
    peut la poser sur la platine. */
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { S, artistLine } from '../../data/index.js';
 import { canPreview } from '../../lib/preview.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { vinylOf } from '../../store/prestige.js';
 import { nm } from '../../store/selectors.js';
-import { albumOf, slotsOf, trackFor, tvOf } from '../../store/studio.js';
+import { albumOf, platterTrack, slotsOf, tvOf } from '../../store/studio.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import StudioRoom from './StudioRoom.jsx';
@@ -37,7 +37,7 @@ export default function Studio({ head }) {
   const { source, slots } = slotsOf(st);
 
   const key = slots[0],
-    track = trackFor(st, key),
+    track = platterTrack(st, key, p.s),
     mine = !!track && p.s === track,
     on = mine && p.on,
     heard = !!track && canPreview(track),
@@ -47,6 +47,22 @@ export default function Studio({ head }) {
 
   // l'extrait se coupe quand le disque change, quand la pièce montre autre chose et quand on quitte le Disquaire
   useEffect(() => (track ? () => release(track, 'dq') : undefined), [track, st.dq, release]);
+
+  // au clavier : la pochette d'où l'on venait a pu disparaître (posée sur une platine libre), on reprend à la platine
+  const section = useRef(null),
+    seen = useRef(false),
+    open = !!st.vi;
+  useEffect(() => {
+    const closed = seen.current && !open;
+    seen.current = open;
+    if (!closed) return;
+    // après la fenêtre, qui rend d'abord le focus à qui l'avait
+    const t = setTimeout(() => {
+      if (document.activeElement !== document.body) return;
+      section.current?.querySelector('.st-play:not(:disabled), .st-acts button')?.focus({ preventScroll: true });
+    });
+    return () => clearTimeout(t);
+  }, [open]);
 
   // l'inspecteur 3D : `keep` = le titre que la platine sait déjà arrêter, `deck` = le disque qu'on pourra y poser
   const inspect = i => {
@@ -91,7 +107,7 @@ export default function Studio({ head }) {
         : `Écouter l’extrait de « ${S[track].t} »`;
 
   return (
-    <section className="st" aria-label="Studio d’écoute">
+    <section ref={section} className="st" aria-label="Studio d’écoute">
       <div className="st-head">{head}</div>
       <div className="st-view">
         <StudioRoom
@@ -106,6 +122,7 @@ export default function Studio({ head }) {
           onCover={inspect}
           inspecting={!!st.vi}
           onDeck={deck}
+          deckOff={!heard}
           onTv={watch}
           onFill={choose ? () => dispatch({ type: 'roomo' }) : null}
         />

@@ -3,7 +3,19 @@ import assert from 'node:assert/strict';
 import { AL, S } from '../data/index.js';
 import { fromPath, toPath } from '../lib/route.js';
 import { initialState, reducer } from './reducer.js';
-import { SHELVES_OF, SLOTS, albumOf, bestOf, cleanStudio, roomOf, slotsOf, swap, trackFor, tvOf } from './studio.js';
+import {
+  SHELVES_OF,
+  SLOTS,
+  albumOf,
+  bestOf,
+  cleanStudio,
+  platterTrack,
+  roomOf,
+  slotsOf,
+  swap,
+  trackFor,
+  tvOf,
+} from './studio.js';
 
 const [a1, a2, a3, a4] = Object.keys(AL).filter(i => AL[i].tr.length > 3);
 const vide = () => ({ ...initialState(), studio: { theme: 'charbon', slots: null } });
@@ -102,4 +114,17 @@ test('disquaire : l’inspecteur sait d’où il vient, et enregistrer ramène �
 test('disquaire : son adresse', () => {
   assert.equal(toPath({ v: 'dq' }), '/disquaire');
   assert.deepEqual(fromPath('/disquaire/'), { v: 'dq' });
+});
+
+test('disquaire : des notes qui arrivent pendant l’écoute ne changent pas le titre de la platine', () => {
+  const tr = AL[a1].tr,
+    avant = trackFor(vide(), 'a:' + a1),
+    autre = tr.find(t => t !== avant),
+    st = { ...vide(), f: { ['s:' + autre]: true } };
+  assert.equal(trackFor(st, 'a:' + a1), autre);
+  assert.equal(platterTrack(st, 'a:' + a1, avant), avant); // il joue : on le garde
+  assert.equal(platterTrack(st, 'a:' + a1, null), autre);
+  assert.equal(platterTrack(st, 'a:' + a1, AL[a2].tr[0]), autre); // un titre d'un autre disque ne compte pas
+  assert.equal(platterTrack(st, 's:' + tr[2], avant), tr[2]);
+  assert.equal(platterTrack(st, null, avant), null);
 });

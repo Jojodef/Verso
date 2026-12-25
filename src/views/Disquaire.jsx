@@ -15,7 +15,7 @@ export default function Disquaire() {
           <ScrollTabs
             tabs={SHELVES_OF}
             current={st.dq}
-            onPick={dq => dispatch({ type: 'set', patch: { dq, deck: null } })}
+            onPick={dq => dq !== st.dq && dispatch({ type: 'set', patch: { dq, deck: null } })}
             label="Ce que la pièce expose"
           />
         </>
