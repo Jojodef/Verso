@@ -80,7 +80,17 @@
           "titre": "Crésus",
           "duree": "3:25",
           "duree_ms": 204880,
-          "mbid": "0efc97e1-eed1-468d-a803-8fec7c42a50b"
+          "mbid": "0efc97e1-eed1-468d-a803-8fec7c42a50b",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
         },
         {
           "n": 6,
@@ -101,14 +111,34 @@
           "titre": "La Roma",
           "duree": "3:59",
           "duree_ms": 239280,
-          "mbid": "51a36a2f-ee8e-44a9-8eaa-b694c8842204"
+          "mbid": "51a36a2f-ee8e-44a9-8eaa-b694c8842204",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Sadek",
+              "mbid": "52940c47-5d0a-4995-bbf8-361a365a48a0"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Elle a mal",
           "duree": "3:14",
           "duree_ms": 193826,
-          "mbid": "a4d15e44-c18a-4102-bf97-5623c7aa976d"
+          "mbid": "a4d15e44-c18a-4102-bf97-5623c7aa976d",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 10,
@@ -202,7 +232,17 @@
           "titre": "Laisse pas traîner ton fils",
           "duree": "3:31",
           "duree_ms": 211000,
-          "mbid": "9038039e-4a4f-414a-a030-50d3af7768ee"
+          "mbid": "9038039e-4a4f-414a-a030-50d3af7768ee",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Sofiane",
+              "mbid": "68c0d5e5-c550-4232-b6b0-8eb35404fe16"
+            }
+          ]
         },
         {
           "n": 5,
@@ -230,7 +270,17 @@
           "titre": "De l’autre côté",
           "duree": "3:49",
           "duree_ms": 229466,
-          "mbid": "bd670ec7-c78a-440f-9461-9060cd733da2"
+          "mbid": "bd670ec7-c78a-440f-9461-9060cd733da2",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
         },
         {
           "n": 9,
@@ -244,14 +294,34 @@
           "titre": "Ce soir",
           "duree": "3:07",
           "duree_ms": 187066,
-          "mbid": "4312f706-8f3c-41b5-a2bd-95f748d4697f"
+          "mbid": "4312f706-8f3c-41b5-a2bd-95f748d4697f",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "Dita",
           "duree": "3:36",
           "duree_ms": 216000,
-          "mbid": "45533741-39e7-43cb-9a9b-05ea00c33904"
+          "mbid": "45533741-39e7-43cb-9a9b-05ea00c33904",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Hös Copperfield",
+              "mbid": "3c37fb86-b409-4af0-9f8a-404c0b819fcc"
+            }
+          ]
         },
         {
           "n": 12,
@@ -265,7 +335,17 @@
           "titre": "Lové",
           "duree": "3:15",
           "duree_ms": 195000,
-          "mbid": "086a0c34-bbfb-4d92-a3f7-6b36b57d4841"
+          "mbid": "086a0c34-bbfb-4d92-a3f7-6b36b57d4841",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            }
+          ]
         },
         {
           "n": 14,
@@ -326,7 +406,17 @@
           "titre": "Toutes options",
           "duree": "4:26",
           "duree_ms": 266000,
-          "mbid": "42b8086f-1cd2-4031-80f1-16305b2b3586"
+          "mbid": "42b8086f-1cd2-4031-80f1-16305b2b3586",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Blasko",
+              "mbid": "a7ddb4a0-791a-4213-9ad7-604d1eb6ce16"
+            }
+          ]
         },
         {
           "n": 5,
@@ -354,7 +444,17 @@
           "titre": "44",
           "duree": "3:50",
           "duree_ms": 230000,
-          "mbid": "1a405201-228a-43b9-bdc3-f73e439d1bf0"
+          "mbid": "1a405201-228a-43b9-bdc3-f73e439d1bf0",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Yaro",
+              "mbid": "876535f4-0db3-4d74-b3eb-14840d47108f"
+            }
+          ]
         },
         {
           "n": 9,
@@ -481,7 +581,17 @@
           "titre": "La vivance",
           "duree": "3:01",
           "duree_ms": 181000,
-          "mbid": "c9619767-c802-4f26-bf6c-61ee1f66a494"
+          "mbid": "c9619767-c802-4f26-bf6c-61ee1f66a494",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
         },
         {
           "n": 8,
@@ -502,7 +612,17 @@
           "titre": "Maman ne le sait pas",
           "duree": "3:23",
           "duree_ms": 203000,
-          "mbid": "5d36dd9d-9672-4f0a-9895-3440bf653e12"
+          "mbid": "5d36dd9d-9672-4f0a-9895-3440bf653e12",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 11,
@@ -516,14 +636,34 @@
           "titre": "Jamais",
           "duree": "3:49",
           "duree_ms": 229000,
-          "mbid": "f054be0b-7f98-4fb6-8fc2-d96fceb5c175"
+          "mbid": "f054be0b-7f98-4fb6-8fc2-d96fceb5c175",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "Jusqu’à minuit",
           "duree": "4:20",
           "duree_ms": 260000,
-          "mbid": "ecbac718-908c-4761-809c-611041aa1812"
+          "mbid": "ecbac718-908c-4761-809c-611041aa1812",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 14,
@@ -537,21 +677,51 @@
           "titre": "À Kinshasa",
           "duree": "2:57",
           "duree_ms": 177000,
-          "mbid": "394a3bed-3744-452f-805e-5617a821b7be"
+          "mbid": "394a3bed-3744-452f-805e-5617a821b7be",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Fally Ipupa",
+              "mbid": "455a23c4-ec18-4e87-893d-db79514eb50b"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Zéro paluche",
           "duree": "3:00",
           "duree_ms": 180000,
-          "mbid": "6eb5d4cb-6b7d-4055-9e53-712f402aea4e"
+          "mbid": "6eb5d4cb-6b7d-4055-9e53-712f402aea4e",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Tito Sevran",
+              "mbid": "6c5d025b-615e-42cc-bdb8-2063fab80323"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "Money",
           "duree": "3:12",
           "duree_ms": 192000,
-          "mbid": "e7be32f1-0cb2-4b45-8614-6fa7b6ad4b1d"
+          "mbid": "e7be32f1-0cb2-4b45-8614-6fa7b6ad4b1d",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Faouzia",
+              "mbid": "6aed0a74-92a7-47e6-97d1-7b6a72afec4b"
+            }
+          ]
         },
         {
           "n": 18,
@@ -559,6 +729,211 @@
           "duree": "2:14",
           "duree_ms": 134000,
           "mbid": "ceaf2fd1-4797-4a65-8a93-ecf3b44b999e"
+        }
+      ]
+    },
+    {
+      "titre": "M.I.L.S 3.0",
+      "mbid": "2e663084-48df-4208-ada9-06609d242769",
+      "type": "Mixtape",
+      "date": "2020-03-13",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "c4e0a080-081d-4702-b164-48727d00974e",
+        "date": "2020-03-13",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-03-13",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2020-10-30",
+          "pays": "XW",
+          "titres": 23
+        },
+        {
+          "date": "2020-10-30",
+          "pays": "FR",
+          "titres": 23
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2e663084-48df-4208-ada9-06609d242769/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2e663084-48df-4208-ada9-06609d242769/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "b9b3f535-d3a5-4250-ab55-83837c3f8ed6"
+        },
+        {
+          "n": 2,
+          "titre": "M.I.L.S 3.0",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "a4dc2f01-9b77-4b7c-bd96-03d5a215c9cf"
+        },
+        {
+          "n": 3,
+          "titre": "Zipette",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "241e924f-908a-412d-b8a1-5fcdf11dfda2"
+        },
+        {
+          "n": 4,
+          "titre": "Gros vendeurs",
+          "duree": "3:51",
+          "duree_ms": 231000,
+          "mbid": "02ffc9d5-a993-4e7d-b2f4-e33e1f6d8a71"
+        },
+        {
+          "n": 5,
+          "titre": "Promo",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "89bb7294-4309-46f5-9092-4198d1a7a0d6",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Mauvais djo",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "b9b21ef5-218a-48f7-a7f4-c438ca80832a"
+        },
+        {
+          "n": 7,
+          "titre": "La puerta",
+          "duree": "4:07",
+          "duree_ms": 247000,
+          "mbid": "c7c4c54f-5776-43a9-b771-67616f8d53dc"
+        },
+        {
+          "n": 8,
+          "titre": "En chien",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "0a5ed9b1-34d1-42bb-8bac-0988fd9f8be8"
+        },
+        {
+          "n": 9,
+          "titre": "Centre commercial",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "34731353-b012-46da-a2b3-abac9fb0fe63",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Heuss L’enfoiré",
+              "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Tu sais qu’on est gang",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "ea4c4b30-8fa8-4756-bca1-894abc07366a",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Hös Copperfield",
+              "mbid": "3c37fb86-b409-4af0-9f8a-404c0b819fcc"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "C’était le rap",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "dce04319-da2c-4ca5-91f2-9f012b057583"
+        },
+        {
+          "n": 12,
+          "titre": "Lettre à une femme",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "2766fd76-003c-4b50-8fd1-09ac68699f88"
+        },
+        {
+          "n": 13,
+          "titre": "Every day",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "7723ba88-6562-4eda-845e-c94d2dcdcea6",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Griff",
+              "mbid": "b711d64a-32d1-4605-a366-0205d7256dc3"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Le jeu",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "7e07bfff-4ff9-45eb-ba6a-364f29def591",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Yaro",
+              "mbid": "876535f4-0db3-4d74-b3eb-14840d47108f"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Bali",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "4368e9e9-9231-4a98-b931-8328cece6cef"
+        },
+        {
+          "n": 16,
+          "titre": "Millésimes",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "c649cd6f-a4d3-450b-91dc-8abcce04576e"
+        },
+        {
+          "n": 17,
+          "titre": "Filon",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "91cde769-bda0-411d-8426-212d38e5af79"
         }
       ]
     },
@@ -748,7 +1123,17 @@
           "titre": "Blue Story",
           "duree": "4:18",
           "duree_ms": 258000,
-          "mbid": "31a23a1f-5421-41e3-831f-a7ee75ce4b03"
+          "mbid": "31a23a1f-5421-41e3-831f-a7ee75ce4b03",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Lil Baby",
+              "mbid": "d42a5768-ada1-4fb6-85fd-f61aba6264e0"
+            }
+          ]
         },
         {
           "n": 5,
@@ -783,7 +1168,17 @@
           "titre": "Bad",
           "duree": "3:46",
           "duree_ms": 226000,
-          "mbid": "9d8fabdf-1c02-4ac3-bcad-7573b7f36c0d"
+          "mbid": "9d8fabdf-1c02-4ac3-bcad-7573b7f36c0d",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Omah Lay",
+              "mbid": "b63bd4fd-2050-4c92-a237-576f6f6c97cb"
+            }
+          ]
         },
         {
           "n": 10,
@@ -797,14 +1192,34 @@
           "titre": "No Love",
           "duree": "3:22",
           "duree_ms": 202000,
-          "mbid": "299465ed-9030-40bf-8516-85d53cf43172"
+          "mbid": "299465ed-9030-40bf-8516-85d53cf43172",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Ayra Starr",
+              "mbid": "c4ac4b97-2eac-46f6-85ae-f916c93847e4"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Eurostar",
           "duree": "3:07",
           "duree_ms": 187000,
-          "mbid": "7dbfa5f9-2657-4f3a-8ad4-22debd9bd009"
+          "mbid": "7dbfa5f9-2657-4f3a-8ad4-22debd9bd009",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Central Cee",
+              "mbid": "b0337af1-8d93-4671-b6c9-ba306bf942bf"
+            }
+          ]
         },
         {
           "n": 13,
@@ -835,6 +1250,361 @@
           "mbid": "5b84c5d1-9296-4d12-8394-8ce009bbdf56"
         }
       ]
+    },
+    {
+      "titre": "GOAT",
+      "mbid": "b5490899-e2ba-47c8-b55b-7c37bf074d7c",
+      "artistes": [
+        {
+          "nom": "Ninho",
+          "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+        },
+        {
+          "nom": "Niska",
+          "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+        }
+      ],
+      "type": "Album",
+      "date": "2024-10-15",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "2fd7ab5f-58bc-439c-8072-c2905519a99d",
+        "date": "2024-10-15",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-10-15",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2024-10-25",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b5490899-e2ba-47c8-b55b-7c37bf074d7c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b5490899-e2ba-47c8-b55b-7c37bf074d7c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Boucherie",
+          "duree": "3:25",
+          "duree_ms": 205266,
+          "mbid": "4556f5cb-4230-4db0-a3ae-b2c3e05d8487"
+        },
+        {
+          "n": 2,
+          "titre": "Jungle",
+          "duree": "3:01",
+          "duree_ms": 181453,
+          "mbid": "e9bb7783-7240-41fe-a92f-f29e3c447ee6"
+        },
+        {
+          "n": 3,
+          "titre": "Malsain",
+          "duree": "3:27",
+          "duree_ms": 207013,
+          "mbid": "8a8f6664-06d6-44c6-b393-4cfb3f70cd59"
+        },
+        {
+          "n": 4,
+          "titre": "Guitare",
+          "duree": "3:08",
+          "duree_ms": 188333,
+          "mbid": "d34c97b2-a876-4ec2-a3c2-5490e476a365"
+        },
+        {
+          "n": 5,
+          "titre": "Coco",
+          "duree": "2:29",
+          "duree_ms": 148653,
+          "mbid": "286132e0-5e0d-4889-9ddd-6034e1db3707"
+        },
+        {
+          "n": 6,
+          "titre": "Du Sal",
+          "duree": "2:45",
+          "duree_ms": 164786,
+          "mbid": "48eeae24-b708-41bc-b7cd-26c64c198994"
+        },
+        {
+          "n": 7,
+          "titre": "Broly",
+          "duree": "2:21",
+          "duree_ms": 140666,
+          "mbid": "702e4b3d-762d-4d5e-999c-6ddf2fd765a8"
+        },
+        {
+          "n": 8,
+          "titre": "Ghetto Star",
+          "duree": "2:49",
+          "duree_ms": 168640,
+          "mbid": "4d918316-54c7-4e77-8262-bdda2bf87a6d"
+        },
+        {
+          "n": 9,
+          "titre": "HAQ",
+          "duree": "2:30",
+          "duree_ms": 149506,
+          "mbid": "3bc75d53-5af4-4416-a422-abebb4443df1"
+        },
+        {
+          "n": 10,
+          "titre": "Collabo",
+          "duree": "2:54",
+          "duree_ms": 174146,
+          "mbid": "cd6bf420-0fe4-40bc-81dc-d3ab0ab4a5a6"
+        },
+        {
+          "n": 11,
+          "titre": "Opinel 12",
+          "duree": "2:38",
+          "duree_ms": 157666,
+          "mbid": "886e8973-6bc2-47db-8223-1ee5f769abdc"
+        },
+        {
+          "n": 12,
+          "titre": "Waribana",
+          "duree": "2:54",
+          "duree_ms": 174413,
+          "mbid": "fa50bc6f-60ba-4844-a684-1a14919a2876"
+        },
+        {
+          "n": 13,
+          "titre": "911",
+          "duree": "4:21",
+          "duree_ms": 261026,
+          "mbid": "1493cb1b-3bd7-42db-86b6-4924eb93ffda",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Loin d’eux",
+          "duree": "3:06",
+          "duree_ms": 186106,
+          "mbid": "ac7a0653-f3df-4bf9-b604-598c7361484d"
+        },
+        {
+          "n": 15,
+          "titre": "Authentique",
+          "duree": "3:18",
+          "duree_ms": 198213,
+          "mbid": "ad8e48ce-58d5-44bc-aeb9-e1e210877cd3"
+        },
+        {
+          "n": 16,
+          "titre": "St Pancras",
+          "duree": "2:43",
+          "duree_ms": 162906,
+          "mbid": "e3e4a597-2987-40d7-901d-d9341a935737"
+        }
+      ]
+    },
+    {
+      "titre": "M.I.L.S 4",
+      "mbid": "4ef963ff-e742-41c3-9c16-76f9f19322e3",
+      "type": "Mixtape",
+      "date": "2026-01-09",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "cc9efab6-e8c6-498e-be29-8cd63bd930bc",
+        "date": "2026-01-09",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2026-01-09",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2026-01-16",
+          "pays": "XW",
+          "titres": 19,
+          "precision": "Bonus Version"
+        },
+        {
+          "date": "2026-11-20",
+          "pays": "XW",
+          "titres": 25
+        },
+        {
+          "date": "2026-11-20",
+          "pays": "FR",
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4ef963ff-e742-41c3-9c16-76f9f19322e3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4ef963ff-e742-41c3-9c16-76f9f19322e3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "a078a493-5a65-4602-a681-cf9ea6c9bd56"
+        },
+        {
+          "n": 2,
+          "titre": "+971",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "3c12ae5c-d42d-4fb8-a58c-bbc88b79f1f2"
+        },
+        {
+          "n": 3,
+          "titre": "Wallet",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "54716143-5cf3-4a63-9347-e43a658f139b"
+        },
+        {
+          "n": 4,
+          "titre": "King Von",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "44d7119b-894f-42ff-b084-04bc799f6b47"
+        },
+        {
+          "n": 5,
+          "titre": "Résine",
+          "duree": "1:50",
+          "duree_ms": 110000,
+          "mbid": "095308d1-b07c-4beb-8966-d7d42434db6a"
+        },
+        {
+          "n": 6,
+          "titre": "J’ai pas changé",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "345a1f7b-999a-49ba-b2a6-fb5ae72f6e6a"
+        },
+        {
+          "n": 7,
+          "titre": "Au 33ème",
+          "duree": "4:09",
+          "duree_ms": 249000,
+          "mbid": "017bf61f-d1de-4f1d-b549-fac56e1cfdba"
+        },
+        {
+          "n": 8,
+          "titre": "Lettre à un fils",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "79940755-1f0d-421d-9ed7-2fa8635377e2"
+        },
+        {
+          "n": 9,
+          "titre": "Nwar",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "fe171a41-2907-49ae-b089-653d6b80fe6a"
+        },
+        {
+          "n": 10,
+          "titre": "Dictionnaires",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "5681fde1-3b1c-47fa-93de-d3cd3f627dcb",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "N.W.A",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "0f0a8431-cfc5-4d97-bf25-d1792d6986ed"
+        },
+        {
+          "n": 12,
+          "titre": "Les diamants de Bokassa",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "ff92c78b-e57c-4113-ba76-ed9482dc691c",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Pilier",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "fd2024e5-30cf-48d9-b733-d4bef420718b"
+        },
+        {
+          "n": 14,
+          "titre": "R9",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "0beefd56-5ed0-42eb-b811-ce7c24cc6f03",
+          "artistes": [
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "GAULOIS",
+              "mbid": "5fee8d3d-43b1-432f-af47-e29425a528dd"
+            },
+            {
+              "nom": "Kaneki",
+              "mbid": "86985845-ccba-47af-b368-6c42bd5d6257"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Les mains dedans",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "b3fd9b5a-0de6-4c3c-a821-27f325039d44"
+        },
+        {
+          "n": 16,
+          "titre": "Des piges",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "9703ca65-ca0b-40e6-8eb0-76a99977f653"
+        }
+      ]
     }
   ],
   "albums_au_total": 11,
@@ -845,5 +1615,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-22T17:39:43.341Z"
+  "recupere_le": "2026-12-25T11:25:14.606Z"
 }

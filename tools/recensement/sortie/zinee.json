@@ -1,0 +1,450 @@
+{
+  "id": "zinee",
+  "nom": "Zinée",
+  "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1997-12-26",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Futée",
+      "mbid": "306b5f6a-660a-4b12-a750-6e19dbe18a9c",
+      "type": "EP",
+      "date": "2020-11-20",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "957c4f3c-689f-40b5-a138-a4f99580c7f1",
+        "date": "2020-11-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-11-20",
+          "pays": "FR",
+          "titres": 4
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/306b5f6a-660a-4b12-a750-6e19dbe18a9c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/306b5f6a-660a-4b12-a750-6e19dbe18a9c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Minitel",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "16a2c01f-d2b2-416f-a904-7ea96863b22d"
+        },
+        {
+          "n": 2,
+          "titre": "Ces gens",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "7fddc514-4595-4ef7-827c-214c5a973b95"
+        },
+        {
+          "n": 3,
+          "titre": "Triste",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "c68c11e4-2c0f-468b-987d-16a0bb17bbaa"
+        },
+        {
+          "n": 4,
+          "titre": "Orchidée",
+          "duree": "4:02",
+          "duree_ms": 242000,
+          "mbid": "5d9e5bc2-4783-4165-a4f9-7f85fe6c979d",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "Sheldon",
+              "mbid": "388d8902-fc2c-4f93-8138-49ed045e725b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Cobalt",
+      "mbid": "0637df27-804d-4dc0-8df2-d3bbf03f0431",
+      "type": "Mixtape",
+      "date": "2021-07-23",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "f3388b86-6a63-4dab-bd7d-4920c5d520e2",
+        "date": "2021-07-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-07-23",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0637df27-804d-4dc0-8df2-d3bbf03f0431/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0637df27-804d-4dc0-8df2-d3bbf03f0431/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Agrafe",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "5e56ec99-d461-4ec6-9a5d-20960c06a551"
+        },
+        {
+          "n": 2,
+          "titre": "Matière grise",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "257b6d2b-d6f6-4b21-b914-cf31fac80443"
+        },
+        {
+          "n": 3,
+          "titre": "Grenadine",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "5ea3ed6a-e230-41bd-8992-71fe454cd44f"
+        },
+        {
+          "n": 4,
+          "titre": "Parle moi",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "9a53a2df-b995-44cc-afba-2ae03fc4521c",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "M le Maudit",
+              "mbid": "7db502e8-7eb4-438b-8b01-f380d907eec3"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Même pas mal",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "ac5fff62-aefc-43c5-968c-952e18272377"
+        },
+        {
+          "n": 6,
+          "titre": "Zinée Club",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "402ed434-f5bb-4137-b288-fe8cd6796932"
+        },
+        {
+          "n": 7,
+          "titre": "WGA",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "8802a070-3224-44f9-b850-57a762b6a560",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "sean",
+              "mbid": "07f2d31d-3d74-4dde-94c9-db256c0a9311"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Enfant roi",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "109eac6e-3bbe-4840-b7fb-8f83c39352e7"
+        },
+        {
+          "n": 9,
+          "titre": "Dallas",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "96adbcf3-7128-4d76-91ff-15bdc8eebd3c"
+        },
+        {
+          "n": 10,
+          "titre": "Acier",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "mbid": "6fbb555f-1792-4d3f-a1c0-1a87572f10a5"
+        }
+      ]
+    },
+    {
+      "titre": "Osmin",
+      "mbid": "95674701-5897-4715-a50c-996d5e59cae6",
+      "type": "Album",
+      "date": "2024-05-17",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "a0314a96-f6ad-406f-86e7-93a49693b656",
+        "date": "2024-05-17",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2024-05-17",
+          "pays": "FR",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/95674701-5897-4715-a50c-996d5e59cae6/front-250",
+        "url_500": "https://coverartarchive.org/release-group/95674701-5897-4715-a50c-996d5e59cae6/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "MEZZEL",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "11a837a6-e14b-4acc-9a9a-e1a7b4ad949e"
+        },
+        {
+          "n": 2,
+          "titre": "SPACE MOUNTAIN",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "57a150cc-8579-4f15-bfb5-9623c1f58105"
+        },
+        {
+          "n": 3,
+          "titre": "OLA",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "b8370ddd-cce1-4dd8-bffc-c39efa89acd5"
+        },
+        {
+          "n": 4,
+          "titre": "ECHO",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "30e5fd26-858f-496e-a16c-2a0c5227df19"
+        },
+        {
+          "n": 5,
+          "titre": "BABY VOICE",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "ce74c336-8150-4720-834e-92d25e01d21a"
+        },
+        {
+          "n": 6,
+          "titre": "LA REINE ET LA LUNE",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "1f4fb7e9-a4ab-4843-bb72-4144c4700259"
+        },
+        {
+          "n": 7,
+          "titre": "IMANI & LISA",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "3bf94d85-29c9-43d3-9b2c-2f5deb0f1f0f"
+        },
+        {
+          "n": 8,
+          "titre": "LA CHENILLE",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "fba1fd51-c359-4171-9971-21e648657709"
+        },
+        {
+          "n": 9,
+          "titre": "SABLE BLEU",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "d80a0414-6b94-4cff-b201-218b564a6193"
+        },
+        {
+          "n": 10,
+          "titre": "EROSION",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "b907d9c5-dc3c-40bc-b579-62e977275930"
+        },
+        {
+          "n": 11,
+          "titre": "BALEINES",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "697c6d91-a41e-4a79-aa5f-66bab0b1eda6"
+        },
+        {
+          "n": 12,
+          "titre": "OSMIN",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "9bf7d6cb-e8a5-4455-8bd5-1127c74b1596"
+        }
+      ]
+    },
+    {
+      "titre": "bil",
+      "mbid": "2adc41b6-8479-434a-b341-9565d237e03a",
+      "type": "EP",
+      "date": "2026-03-20",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "9bcb686c-b5d3-4a7d-a69d-02b088ff9f1d",
+        "date": "2026-03-20",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-03-20",
+          "pays": "XW",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2adc41b6-8479-434a-b341-9565d237e03a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2adc41b6-8479-434a-b341-9565d237e03a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "miraculée",
+          "duree": "2:21",
+          "duree_ms": 140880,
+          "mbid": "6399fb99-ccab-443f-9f51-0d32f9b14b99",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "mbid": "9c306413-56b6-4ff6-982a-7e4b87d01340"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "mi-mo",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "7c12a889-cb3a-4544-a518-35465b3c0421",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "mbid": "9c306413-56b6-4ff6-982a-7e4b87d01340"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "shérif",
+          "duree": "2:27",
+          "duree_ms": 146977,
+          "mbid": "88b8db01-f745-4588-ad2a-875a1ffd641b",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "mbid": "9c306413-56b6-4ff6-982a-7e4b87d01340"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "alegria",
+          "duree": "2:24",
+          "duree_ms": 143929,
+          "mbid": "58631699-1681-4c30-b06b-9d8c516e8b3f",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "Oxmo Puccino",
+              "mbid": "faf5d956-ba11-4e01-9634-2f1c9ec92df5"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "bouclier",
+          "duree": "2:37",
+          "duree_ms": 156975,
+          "mbid": "c79f0b91-91d0-47bf-8817-7dc075abad1b"
+        },
+        {
+          "n": 6,
+          "titre": "le toit",
+          "duree": "2:46",
+          "duree_ms": 166345,
+          "mbid": "841cbd8b-dc98-4645-9f20-ec016e4d4730",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "mbid": "9c306413-56b6-4ff6-982a-7e4b87d01340"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "bil",
+          "duree": "2:37",
+          "duree_ms": 156923,
+          "mbid": "7fa56614-f752-4d80-bb02-de0c540b0829",
+          "artistes": [
+            {
+              "nom": "Zinée",
+              "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae"
+            },
+            {
+              "nom": "Chilly Gonzales",
+              "mbid": "9c306413-56b6-4ff6-982a-7e4b87d01340"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 4,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:52:28.777Z"
+}

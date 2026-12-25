@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { choisirArtiste, creditDeezer, fiche, trierDisques } from './discographie-deezer.mjs';
+import { choisirArtiste, completer, creditDeezer, fiche, trierDisques } from './discographie-deezer.mjs';
 
 const disque = (id, record_type, title, release_date, titres = [title], artiste = 7) => ({
   id,
@@ -134,4 +134,28 @@ test('projet commun : gardé chez le co-principal, avec son crédit ; un invité
     creditDeezer(commun.contributors, 7).map(c => c.deezer),
     [7, 99]
   ); // le principal en tête
+});
+
+test('complément : la pochette absente et les durées manquantes, rien d’autre', () => {
+  const album = {
+    titre: 'L’hiver',
+    pochette: { existe: false },
+    titres: [
+      { titre: 'Un', duree: null, mbid: 'a' },
+      { titre: 'Deux', duree: '2:00', mbid: 'b' },
+    ],
+  };
+  const cover = 'https://cdn-images.dzcdn.net/images/cover/0123456789abcdef0123456789abcdef/500x500-000000-80-0-0.jpg';
+  const pistes = [
+    { title: 'Un (feat. X)', duration: 65 },
+    { title: 'Deux', duration: 999 },
+  ];
+  const r = completer(album, { title: 'L’hiver', cover_big: cover, pistes });
+  assert.deepEqual(r.titres, [{ titre: 'Un', duree: '1:05', duree_ms: 65000, mbid: 'a' }, album.titres[1]]);
+  assert.deepEqual(r.pochette, { url_500: cover, existe: true, source: 'Deezer' });
+  const gardee = completer({ ...album, pochette: { existe: true } }, { cover_big: cover, pistes });
+  assert.deepEqual(gardee.pochette, { existe: true });
+  const rallonge = completer(album, { pistes: [{ title: 'Un - La suite', duration: 30 }, pistes[1]] });
+  assert.equal(rallonge.titres[0].duree, '0:30');
+  assert.throws(() => completer(album, { title: 'Autre', pistes: [{ title: 'Rien', duration: 1 }] }), /même disque/);
 });

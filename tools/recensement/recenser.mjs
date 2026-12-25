@@ -17,6 +17,9 @@
  * anciens. Un titre demandé et absent de MusicBrainz est signalé (`albums_introuvables`), jamais inventé ni remplacé.
  * Les compilations sont écartées, sauf si leur titre est demandé.
  *
+ * `{ titre, complement: <id d’album Deezer> }` désigne le même disque sur Deezer : on en prend la pochette que Cover Art
+ * Archive n’a pas et les durées que MusicBrainz ne donne pas (`completer`, discographie-deezer.mjs).
+ *
  * Repli Deezer : un artiste absent de MusicBrainz, ou qui n'y a ni album ni EP, est lu sur api.deezer.com
  * (discographie-deezer.mjs : albums, EP, singles et compilations). `deezer: <id>` lève un homonyme ; `source: 'deezer'`
  * force le repli, et sans `mbid` MusicBrainz n'est alors pas consulté du tout. Une fois recensé ainsi, un artiste le reste : changer de source changerait les identifiants de ses sons.
@@ -33,7 +36,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { discographieDeezer } from './discographie-deezer.mjs';
+import { completer, discographieDeezer } from './discographie-deezer.mjs';
+import { deezer } from '../../scripts/sync-frise.mjs';
 import { pochetteRepond } from './pochette.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -239,9 +243,9 @@ function choisir(tous, titres) {
   const gardes = [],
     manquants = [];
   for (const x of titres) {
-    const { titre: t, edition, date, ajouts } = typeof x === 'string' ? { titre: x } : x;
+    const { titre: t, edition, date, ajouts, complement } = typeof x === 'string' ? { titre: x } : x;
     const g = tous.find(y => cle(y.title) === cle(t));
-    if (g) gardes.push({ ...g, edition, ajouts, 'first-release-date': date || g['first-release-date'] });
+    if (g) gardes.push({ ...g, edition, ajouts, complement, 'first-release-date': date || g['first-release-date'] });
     else manquants.push({ titre: t, proches: tous.map(x => `${x.title} (${annee(x['first-release-date']) || '?'})`) });
   }
   return { gardes, manquants };
@@ -289,7 +293,7 @@ async function detailAlbum(g) {
     }
   }
   const base = `https://coverartarchive.org/release-group/${g.id}`;
-  return {
+  const album = {
     titre: propre(g.title),
     mbid: g.id,
     ...(duDisque.length > 1 ? { artistes: duDisque } : {}),
@@ -311,6 +315,10 @@ async function detailAlbum(g) {
     },
     titres,
   };
+  if (!g.complement) return album;
+  const id = Number(g.complement);
+  const pistes = (await deezer(`album/${id}/tracks?limit=500`)).data || [];
+  return completer(album, { ...(await deezer(`album/${id}`)), pistes });
 }
 
 /** Identifiant Deezer d'un artiste déjà recensé ainsi, sinon null : il garde la même source et le même compte. */

@@ -392,7 +392,7 @@ function ReelNote({ id }) {
       ))}
       <p className="mut mt-2 text-xs">
         {a.reel.vraiePochette
-          ? `Pochette : ${a.reel.deezer ? 'Deezer' : 'Cover Art Archive'}.`
+          ? `Pochette : ${a.reel.pochette || (a.reel.deezer ? 'Deezer' : 'Cover Art Archive')}.`
           : 'Pochette générée par Verso : la vraie pochette n’est pas affichée (elle peut montrer le visage de l’artiste).'}{' '}
         Une punchline te vient ? Propose-la depuis la fiche d’un son.
       </p>

@@ -1,0 +1,889 @@
+{
+  "id": "la-feve",
+  "nom": "La Fève",
+  "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "Aulnay-sous-Bois",
+  "debut": "1999-06-26",
+  "fin": null,
+  "genres": [
+    "cloud rap",
+    "hip hop",
+    "plugg",
+    "alternative hip hop",
+    "southern hip hop"
+  ],
+  "bio": {
+    "texte": "La Fève, né le 26 juin 1999 dans le 20e arrondissement de Paris, est un rappeur et producteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/La_F%C3%A8ve",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "KOLAF",
+      "mbid": "146d6031-5f30-43c5-aa34-843c5a924908",
+      "artistes": [
+        {
+          "nom": "La Fève",
+          "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+        },
+        {
+          "nom": "Kosei",
+          "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+        }
+      ],
+      "type": "EP",
+      "date": "2020-09-25",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "40b2fa3d-e88b-463e-aabe-cc754fc03f8e",
+        "date": "2020-09-25",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-09-25",
+          "pays": "XW",
+          "titres": 9
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/146d6031-5f30-43c5-aa34-843c5a924908/front-250",
+        "url_500": "https://coverartarchive.org/release-group/146d6031-5f30-43c5-aa34-843c5a924908/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "DIEZ",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "14f9fa7d-e0ad-4968-b8a0-0c0c46286a74"
+        },
+        {
+          "n": 2,
+          "titre": "SNITCH",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "2eeb791a-bc4b-46e6-9801-f826d9903eb0"
+        },
+        {
+          "n": 3,
+          "titre": "DSMJ",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "915ee313-6fbf-4e9f-95d9-ee6c7fe44a93"
+        },
+        {
+          "n": 4,
+          "titre": "BELLE SOMME",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "6defc01d-0d4d-4723-b40c-3692b7f5418d"
+        },
+        {
+          "n": 5,
+          "titre": "JEUNE INTERLUDE",
+          "duree": "1:46",
+          "duree_ms": 106000,
+          "mbid": "3a224463-d550-437f-a0f6-789e8a9ebdc4"
+        },
+        {
+          "n": 6,
+          "titre": "ALCHIMIE",
+          "duree": "1:59",
+          "duree_ms": 119000,
+          "mbid": "c4204dda-f4f3-4b83-addf-4d56dbd1a081"
+        },
+        {
+          "n": 7,
+          "titre": "VILAIN",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "30928df5-69ac-4755-9ebb-0612abe5d05e",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            },
+            {
+              "nom": "Khali",
+              "mbid": "b5c72510-11b4-45ce-afed-f8c54570cc84"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "LA FOUDRE",
+          "duree": "1:58",
+          "duree_ms": 118000,
+          "mbid": "020ad311-8e18-48e4-875a-1bf56f178a33"
+        },
+        {
+          "n": 9,
+          "titre": "LA BRUME",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "bb2f0792-da65-48a5-933e-44c3357e6eda"
+        }
+      ]
+    },
+    {
+      "titre": "ERRR",
+      "mbid": "ef948664-9807-4750-afe2-cb682e2ee051",
+      "type": "Mixtape",
+      "date": "2021-12-17",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "544cd5e3-00ad-4f45-a519-67445b31be9f",
+        "date": "2021-12-17",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-12-17",
+          "pays": "XW",
+          "titres": 18
+        },
+        {
+          "date": "2022-05-02",
+          "pays": "FR",
+          "titres": 18,
+          "precision": "limited edition CD"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ef948664-9807-4750-afe2-cb682e2ee051/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ef948664-9807-4750-afe2-cb682e2ee051/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "BELEK",
+          "duree": "1:57",
+          "duree_ms": 117000,
+          "mbid": "876e191d-1620-4ce4-8327-f4b1492e65b8"
+        },
+        {
+          "n": 2,
+          "titre": "OTW",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "79873f7f-6758-427a-8bbf-fe66dbc47dfe"
+        },
+        {
+          "n": 3,
+          "titre": "L’APPEL",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "mbid": "2c8dbb3a-f878-49c6-a3fb-729108c45e17"
+        },
+        {
+          "n": 4,
+          "titre": "CASTRO",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "1141292d-2c0e-42b2-be18-a00ccb141c63",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "$ouley",
+              "mbid": "d8f027f9-1701-4dfc-b258-3ae3860f0b6b"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "NO HOOK",
+          "duree": "1:38",
+          "duree_ms": 98000,
+          "mbid": "a7b2d1da-77ea-4e4e-87b7-8b695c4b3926"
+        },
+        {
+          "n": 6,
+          "titre": "SAOULÉ",
+          "duree": "1:31",
+          "duree_ms": 91000,
+          "mbid": "f3cad3db-219f-40a5-9a3b-e6f826b284a0"
+        },
+        {
+          "n": 7,
+          "titre": "CRENSHAW",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "7df2a40f-3d38-4416-8121-e26a6f843c9c"
+        },
+        {
+          "n": 8,
+          "titre": "RAT INTERLUDE",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "3d450867-b113-4596-b93c-665096519e75"
+        },
+        {
+          "n": 9,
+          "titre": "ZAZA",
+          "duree": "1:49",
+          "duree_ms": 109000,
+          "mbid": "d0ef743d-26e9-41d7-bd34-833e9db3fc70"
+        },
+        {
+          "n": 10,
+          "titre": "MAUVAIS PAYEUR",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "dec488a7-67a5-4c6c-ae75-81566daf9d22"
+        },
+        {
+          "n": 11,
+          "titre": "VOIR AILLEURS",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "190eccbe-09be-48d3-9c96-6132ec235359",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "BOXE INTERLUDE",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "mbid": "ddea2642-c58f-4a7a-8165-164e27d6c938"
+        },
+        {
+          "n": 13,
+          "titre": "LONERRR",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "d5c39a95-b156-46e2-8cf1-91376adbceb2"
+        },
+        {
+          "n": 14,
+          "titre": "VOITURE SPORTIVE",
+          "duree": "1:39",
+          "duree_ms": 99000,
+          "mbid": "0843f262-9f5d-4369-8675-40719a2a5255"
+        },
+        {
+          "n": 15,
+          "titre": "ZOMBIE",
+          "duree": "1:21",
+          "duree_ms": 81000,
+          "mbid": "47428367-a540-4801-ba07-8b0cb016ccaf"
+        },
+        {
+          "n": 16,
+          "titre": "VVS",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "bbabe80b-4514-4a52-9d9b-976a41c26e85",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Steban",
+              "mbid": "09e987d7-f768-4fa8-af1f-1c8fe5398db0"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "KANYE WEST",
+          "duree": "2:01",
+          "duree_ms": 121000,
+          "mbid": "4b96787d-5d01-466d-b936-46669d18d65a"
+        },
+        {
+          "n": 18,
+          "titre": "LYELE OUTRO",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "c9b81adc-a6db-48bf-8b1a-78e1e5389dac"
+        }
+      ]
+    },
+    {
+      "titre": "24",
+      "mbid": "d7bea120-daee-4987-b299-3a1178bd42e0",
+      "type": "Mixtape",
+      "date": "2023-12-22",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "ff1b20e9-a780-42c8-9f29-3c5a02c7e211",
+        "date": "2023-12-22",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-12-22",
+          "pays": "XW",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d7bea120-daee-4987-b299-3a1178bd42e0/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d7bea120-daee-4987-b299-3a1178bd42e0/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "ZAY INTRO",
+          "duree": "1:44",
+          "duree_ms": 104000,
+          "mbid": "5ef4e843-71c7-4e27-b8aa-1b2514117956"
+        },
+        {
+          "n": 2,
+          "titre": "7W",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "087e5ffe-e706-4d9f-856a-dc05838bac88"
+        },
+        {
+          "n": 3,
+          "titre": "ZAZA PART. 2",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "7299b338-e150-44d0-9821-55bdb4839ebb"
+        },
+        {
+          "n": 4,
+          "titre": "RIP KEED",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "036b8217-cb8d-4abe-919f-e195103f059a"
+        },
+        {
+          "n": 5,
+          "titre": "TYPE SHIT",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "ca15405e-8aeb-43a2-94dc-0b0bf22b1420",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Yung L.A.",
+              "mbid": "4cebcf7e-2bca-4793-8c7b-499d8f58cb9c"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "24",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "20516271-a2ca-40b7-b434-a9691c81fd56"
+        },
+        {
+          "n": 7,
+          "titre": "NOSTALGIE INTERLUDE",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "d5c4be62-6638-45e0-9fc3-20b8ebbf7092"
+        },
+        {
+          "n": 8,
+          "titre": "MA CHIENNE DE TRAPLIFE",
+          "duree": "4:07",
+          "duree_ms": 247000,
+          "mbid": "34de1778-ba16-4282-b25f-a7edc8ff4765"
+        },
+        {
+          "n": 9,
+          "titre": "HOMESTUDIO",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "6a4e0934-4cae-41d7-87c7-9341b52ca531"
+        },
+        {
+          "n": 10,
+          "titre": "QUI ?",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "a73c2f79-9ebe-497b-8b80-3aafe5e0533b",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Knucks",
+              "mbid": "43806ec0-bc26-4df7-8c41-8341d2354c9c"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "SUITE",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "a04eea04-09b7-4180-b45c-1ea2ade6631e"
+        },
+        {
+          "n": 12,
+          "titre": "LOYAL",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "6efa00fe-5d26-417a-a166-9932094570e8"
+        },
+        {
+          "n": 13,
+          "titre": "500",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "38bda964-7fb1-4a39-a5fc-f824058f98ed",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "NAVRÉ",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "cba99773-8fc8-4caa-9f2f-6348fc38dba7"
+        },
+        {
+          "n": 15,
+          "titre": "OUVRE LA PORTE!",
+          "duree": "1:45",
+          "duree_ms": 105000,
+          "mbid": "06f7919c-a3ca-49f2-a642-0f2dd3f2b11c"
+        },
+        {
+          "n": 16,
+          "titre": "RIP DOLPH",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "4ad90af1-46d4-49af-95a4-01b565fb50d6"
+        },
+        {
+          "n": 17,
+          "titre": "DJ",
+          "duree": "3:42",
+          "duree_ms": 222000,
+          "mbid": "6f08b8f9-b3b1-4bb7-be66-7e6c692cb43f"
+        },
+        {
+          "n": 18,
+          "titre": "OUTRO",
+          "duree": "4:41",
+          "duree_ms": 281000,
+          "mbid": "521378ff-6fa6-49c7-aace-657ef3e5c370"
+        },
+        {
+          "n": 19,
+          "titre": "SHAWTY (BONUS)",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "3e6f3827-dc17-482f-83df-677281b5ca35"
+        },
+        {
+          "n": 20,
+          "titre": "SAMESHIT (BONUS)",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "f990e440-77ed-4ed7-aea9-b3728f863beb"
+        }
+      ]
+    },
+    {
+      "titre": "BIGLAF",
+      "mbid": "34b72571-0432-416d-9db9-8b0bcb0459ca",
+      "type": "Mixtape",
+      "date": "2024-09-06",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "0d6208d7-5fbd-4b06-82be-53b7916c6cef",
+        "date": "2024-09-06",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-09-06",
+          "pays": "XW",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/34b72571-0432-416d-9db9-8b0bcb0459ca/front-250",
+        "url_500": "https://coverartarchive.org/release-group/34b72571-0432-416d-9db9-8b0bcb0459ca/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Biglaf",
+          "duree": "1:36",
+          "duree_ms": 96000,
+          "mbid": "bc56b755-58fe-4140-adcc-b50138223e86"
+        },
+        {
+          "n": 2,
+          "titre": "Etc",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "dbbcfe9f-b7a8-4342-908b-abbfc8f3b164"
+        },
+        {
+          "n": 3,
+          "titre": "Passeport",
+          "duree": "1:33",
+          "duree_ms": 93000,
+          "mbid": "807d160d-bb55-4864-ac21-01cb3b5781e3"
+        },
+        {
+          "n": 4,
+          "titre": "Dans ma tête",
+          "duree": "1:43",
+          "duree_ms": 103000,
+          "mbid": "38cc0b7f-b0cf-4274-98eb-ad0cdfdd1581"
+        },
+        {
+          "n": 5,
+          "titre": "Clairement",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "bb00791c-25fd-4eec-8cd4-80815a03bde9"
+        },
+        {
+          "n": 6,
+          "titre": "Tarik Interlude",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "db3ab6ad-af44-4899-a810-c1628cc82b67"
+        },
+        {
+          "n": 7,
+          "titre": "Sans Plug",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "3839f2e5-6788-41b3-bcb9-8f269e5317fb"
+        },
+        {
+          "n": 8,
+          "titre": "Patin",
+          "duree": "1:19",
+          "duree_ms": 79000,
+          "mbid": "9b98bdda-726e-4406-913e-b7b6f76c3773"
+        },
+        {
+          "n": 9,
+          "titre": "Balenciaga",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "dd1a71d0-ce22-4ee5-9046-2d78eca14b70"
+        },
+        {
+          "n": 10,
+          "titre": "Rien d’original",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "56c409ff-99dc-41e3-9894-66b9fa11ec96"
+        },
+        {
+          "n": 11,
+          "titre": "G-Code",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "83e370ff-0a7d-4864-a857-a35e3842a21e"
+        },
+        {
+          "n": 12,
+          "titre": "25",
+          "duree": "2:02",
+          "duree_ms": 122000,
+          "mbid": "0fc6010d-a61c-4658-8701-dacce473c7bc"
+        },
+        {
+          "n": 13,
+          "titre": "Disque d’or",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "e6c3f26f-56dc-41ff-a62e-8e9c92593925"
+        }
+      ]
+    },
+    {
+      "titre": "FINIS-LES",
+      "mbid": "493044c2-8a63-4944-9bab-b23b0700a350",
+      "type": "Album",
+      "date": "2026-10-23",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "44abede2-5508-4103-88b4-342324803652",
+        "date": "2026-10-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-10-23",
+          "pays": "XW",
+          "titres": 23
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/493044c2-8a63-4944-9bab-b23b0700a350/front-250",
+        "url_500": "https://coverartarchive.org/release-group/493044c2-8a63-4944-9bab-b23b0700a350/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "INTRO",
+          "duree": "0:56",
+          "duree_ms": 55773,
+          "mbid": "187902f9-fae5-4cf7-80f9-07040c4696c0"
+        },
+        {
+          "n": 2,
+          "titre": "RNS/NDOLE",
+          "duree": "3:40",
+          "duree_ms": 220307,
+          "mbid": "4846cd74-162d-4bb0-b202-0762470af7a7"
+        },
+        {
+          "n": 3,
+          "titre": "CINÉMA",
+          "duree": "2:28",
+          "duree_ms": 148480,
+          "mbid": "5e065fe1-2a50-4ee5-8b04-ba13ab9b7a3b"
+        },
+        {
+          "n": 4,
+          "titre": "J’AVAIS LE CHOIX",
+          "duree": "2:21",
+          "duree_ms": 140907,
+          "mbid": "25f6c2db-3bd7-4186-9c3a-99b602772b85"
+        },
+        {
+          "n": 5,
+          "titre": "RR",
+          "duree": "2:22",
+          "duree_ms": 141600,
+          "mbid": "72bfd503-1f69-4292-9931-7c3c5cbae053",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Flacko Cram",
+              "mbid": "a286d190-fed5-4573-b050-ae484444913b"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "FINIS-LES",
+          "duree": "2:16",
+          "duree_ms": 135654,
+          "mbid": "b2cdab39-b510-4002-a1a9-18042b26173c"
+        },
+        {
+          "n": 7,
+          "titre": "50 CENT",
+          "duree": "2:14",
+          "duree_ms": 133507,
+          "mbid": "7c98467a-1c97-4786-b402-76986f7bb3c5"
+        },
+        {
+          "n": 8,
+          "titre": "RIEN D’EXCEPTIONNEL",
+          "duree": "3:04",
+          "duree_ms": 183560,
+          "mbid": "ddead9e3-0710-4eb3-a4fc-7a2f5b90ada8"
+        },
+        {
+          "n": 9,
+          "titre": "BADBAD",
+          "duree": "3:01",
+          "duree_ms": 180600,
+          "mbid": "f196f5dc-3508-4577-940a-8fc04319184d"
+        },
+        {
+          "n": 10,
+          "titre": "BRACELET ALLIGATOR",
+          "duree": "2:16",
+          "duree_ms": 136173,
+          "mbid": "d8983ac2-d258-462a-b1e1-47791f837444"
+        },
+        {
+          "n": 11,
+          "titre": "RS CARBON",
+          "duree": "3:01",
+          "duree_ms": 181093,
+          "mbid": "f672d4ae-0806-4c18-a3f0-006a22ff2470",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "1PLIKÉ140",
+              "mbid": "012da0e5-f3cd-40bf-913d-25cc973d0408"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "KOSEI (INTERLUDE)",
+          "duree": "1:44",
+          "duree_ms": 104253,
+          "mbid": "683aab2b-d2ff-4b4f-adb3-3d66cfc5872e"
+        },
+        {
+          "n": 13,
+          "titre": "2026",
+          "duree": "3:37",
+          "duree_ms": 217480,
+          "mbid": "02849f98-e90e-4340-ba60-cbb1537fe76a"
+        },
+        {
+          "n": 14,
+          "titre": "PLF",
+          "duree": "3:09",
+          "duree_ms": 188893,
+          "mbid": "f6dea917-6f75-4c9f-992f-be5fd28c5fb2"
+        },
+        {
+          "n": 15,
+          "titre": "BLACKOUT",
+          "duree": "2:10",
+          "duree_ms": 130173,
+          "mbid": "bdeb8706-a1bc-4554-b6c2-e0f583c009af"
+        },
+        {
+          "n": 16,
+          "titre": "NAN !",
+          "duree": "3:29",
+          "duree_ms": 208507,
+          "mbid": "9713442a-669f-4195-934f-28e8457670ed",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Bedry",
+              "mbid": "bbfda332-f0b3-4499-bb8a-4c2571999666"
+            },
+            {
+              "nom": "63KLUF",
+              "mbid": "76710148-4b13-4dd3-ab23-d487ee0f4065"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "APPELLE LA POLICE",
+          "duree": "2:35",
+          "duree_ms": 154627,
+          "mbid": "fa1f359a-da1b-4817-baa8-bdc924ad5af7",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "titre": "GOULAG",
+          "duree": "2:23",
+          "duree_ms": 143400,
+          "mbid": "8a2bb156-3898-43df-a397-bf52cee06e2a"
+        },
+        {
+          "n": 19,
+          "titre": "POÈME",
+          "duree": "2:47",
+          "duree_ms": 166707,
+          "mbid": "e5485629-6563-4607-bc63-6d1777860cf1"
+        },
+        {
+          "n": 20,
+          "titre": "BRAZY",
+          "duree": "1:00",
+          "duree_ms": 119653,
+          "mbid": "7e31cc3d-0d0d-4a72-852e-6c01bda6f2fb"
+        },
+        {
+          "n": 21,
+          "titre": "PALM JUMEIRAH (INTERLUDE)",
+          "duree": "2:09",
+          "duree_ms": 128813,
+          "mbid": "00c885aa-79df-41b3-bec4-cb2e19ae3ad1"
+        },
+        {
+          "n": 22,
+          "titre": "VILLE",
+          "duree": "3:18",
+          "duree_ms": 198493,
+          "mbid": "33018e77-5058-4f12-a660-5e66b4a88f1f",
+          "artistes": [
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            },
+            {
+              "nom": "Rim’K",
+              "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5"
+            }
+          ]
+        },
+        {
+          "n": 23,
+          "titre": "ZAY (OUTRO)",
+          "duree": "2:43",
+          "duree_ms": 162533,
+          "mbid": "0354d0b3-1b18-47be-bd6a-86a1d58165d8"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 8,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:51:09.122Z"
+}

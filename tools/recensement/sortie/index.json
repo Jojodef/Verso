@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-25T10:08:26.684Z",
+  "genere_le": "2026-12-25T11:25:14.609Z",
   "artistes": [
     {
       "id": "iam",
@@ -65,13 +65,6 @@
       "titres": 105
     },
     {
-      "id": "ninho",
-      "nom": "Ninho",
-      "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
-      "albums": 6,
-      "titres": 91
-    },
-    {
       "id": "damso",
       "nom": "Damso",
       "mbid": "71ff695e-896a-4043-aea4-93eadde08d09",
@@ -128,13 +121,6 @@
       "titres": 117
     },
     {
-      "id": "plk",
-      "nom": "PLK",
-      "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
-      "albums": 6,
-      "titres": 120
-    },
-    {
       "id": "gazo",
       "nom": "Gazo",
       "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb",
@@ -161,13 +147,6 @@
       "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca",
       "albums": 9,
       "titres": 161
-    },
-    {
-      "id": "werenoi",
-      "nom": "WeRenoi",
-      "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
-      "albums": 4,
-      "titres": 67
     },
     {
       "id": "la-fouine",
@@ -322,6 +301,104 @@
       "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed",
       "albums": 7,
       "titres": 54
+    },
+    {
+      "id": "gims",
+      "nom": "GIMS",
+      "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011",
+      "albums": 6,
+      "titres": 137
+    },
+    {
+      "id": "la-rvfleuze",
+      "nom": "La Rvfleuze",
+      "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+      "albums": 2,
+      "titres": 18
+    },
+    {
+      "id": "r2",
+      "nom": "R2",
+      "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
+      "albums": 3,
+      "titres": 39
+    },
+    {
+      "id": "keeqaid",
+      "nom": "Keeqaid",
+      "mbid": "efab52c0-8215-4562-ac2a-c90da6b74792",
+      "albums": 12,
+      "titres": 118
+    },
+    {
+      "id": "makala",
+      "nom": "Makala",
+      "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806",
+      "albums": 7,
+      "titres": 77
+    },
+    {
+      "id": "la-feve",
+      "nom": "La Fève",
+      "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9",
+      "albums": 5,
+      "titres": 83
+    },
+    {
+      "id": "bouss",
+      "nom": "Bouss",
+      "mbid": "a66ba948-aea7-47a2-94f6-5865c39d5047",
+      "albums": 3,
+      "titres": 86
+    },
+    {
+      "id": "8ruki",
+      "nom": "8ruki",
+      "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
+      "albums": 6,
+      "titres": 89
+    },
+    {
+      "id": "zinee",
+      "nom": "Zinée",
+      "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
+      "albums": 4,
+      "titres": 33
+    },
+    {
+      "id": "plk",
+      "nom": "PLK",
+      "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
+      "albums": 9,
+      "titres": 146
+    },
+    {
+      "id": "saif",
+      "nom": "Saïf",
+      "mbid": "face138f-6dd9-4d41-b71a-0f363eb6fff8",
+      "albums": 2,
+      "titres": 20
+    },
+    {
+      "id": "werenoi",
+      "nom": "WeRenoi",
+      "mbid": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
+      "albums": 5,
+      "titres": 75
+    },
+    {
+      "id": "jeanjass",
+      "nom": "JeanJass",
+      "mbid": "5ab77d5d-f95f-4d95-b6bf-286ea3bd1a64",
+      "albums": 16,
+      "titres": 148
+    },
+    {
+      "id": "ninho",
+      "nom": "Ninho",
+      "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
+      "albums": 9,
+      "titres": 140
     }
   ]
 }

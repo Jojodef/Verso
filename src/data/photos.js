@@ -55,6 +55,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:P2N2023Gazo_2.jpg',
     at: [0.48, 0.5, 1],
   },
+  gims: {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Ma%C3%AEtre_Gims_Cannes_2016.jpg',
+    by: 'Georges Biard',
+    lic: 'CC BY-SA 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Ma%C3%AEtre_Gims_Cannes_2016.jpg',
+  },
   gradur: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Gradur.jpg/960px-Gradur.jpg',
     by: 'J24N',
@@ -80,6 +86,12 @@ export const PHOTOS = {
     by: 'J24N',
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:IshaConcert.jpg',
+  },
+  jeanjass: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Huma2023CaballeroJeanJass_6.jpg/960px-Huma2023CaballeroJeanJass_6.jpg',
+    by: 'Selbymay',
+    lic: 'CC BY 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Huma2023CaballeroJeanJass_6.jpg',
   },
   jolagreen23: {
     img: 'https://upload.wikimedia.org/wikipedia/commons/4/47/Jolagreen23.jpg',
@@ -115,6 +127,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:KobaLaD.jpg',
     at: [0.36, 0.32, 0.62],
   },
+  'la-feve': {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/LaF%C3%A8ve.jpg/960px-LaF%C3%A8ve.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:LaF%C3%A8ve.jpg',
+  },
   'la-fouine': {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/La_Fouine.jpg/960px-La_Fouine.jpg',
     by: 'BACHELOR45',
@@ -140,6 +158,12 @@ export const PHOTOS = {
     by: 'J24N',
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Limsa.jpg',
+  },
+  makala: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Makala_at_2026_Montreux_Jazz_Festival-6.jpg/960px-Makala_at_2026_Montreux_Jazz_Festival-6.jpg',
+    by: 'CamilaAlves.raf',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Makala_at_2026_Montreux_Jazz_Festival-6.jpg',
   },
   'mc-solaar': {
     img: 'https://upload.wikimedia.org/wikipedia/commons/6/6e/MC_Solaar_Invit%C3%A9_du_RH_Factor.jpg',

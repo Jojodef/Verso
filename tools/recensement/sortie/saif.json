@@ -1,0 +1,235 @@
+{
+  "id": "saif",
+  "nom": "Saïf",
+  "mbid": "face138f-6dd9-4d41-b71a-0f363eb6fff8",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "L’hiver",
+      "mbid": "1bcfeecf-fdf4-4bb7-bbc8-4c58b880b2b1",
+      "type": "EP",
+      "date": "2025-02-14",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "8e36425b-df4b-4e1a-9431-67a313c4a2b2",
+        "date": "2025-02-14",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2025-02-14",
+          "pays": null,
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/381aa7c422a31eec0ada5698c552c57a/500x500-000000-80-0-0.jpg",
+        "existe": true,
+        "source": "Deezer"
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Marche ou crève",
+          "duree": "1:59",
+          "duree_ms": 119000,
+          "mbid": "494b777e-a91b-4644-b4d0-964dd5137636"
+        },
+        {
+          "n": 2,
+          "titre": "Medusa",
+          "duree": "2:01",
+          "duree_ms": 121000,
+          "mbid": "ce9aa15d-646b-46d4-9c41-ea72a1e23e77"
+        },
+        {
+          "n": 3,
+          "titre": "L’hiver",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "fe89e988-1046-435f-800b-40b965ae8a4c"
+        },
+        {
+          "n": 4,
+          "titre": "Le contrat",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "849fe574-aa9a-4976-bc21-7b5471f9637a"
+        },
+        {
+          "n": 5,
+          "titre": "Le malheur est matinal",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "8b64a7cb-b23c-46fc-bc63-8db2ed3a122d"
+        },
+        {
+          "n": 6,
+          "titre": "Malade",
+          "duree": "1:57",
+          "duree_ms": 117000,
+          "mbid": "a4b6779b-65ef-487a-a023-8d64d08f9d8a"
+        },
+        {
+          "n": 7,
+          "titre": "Les yeux ouverts",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "e7af8482-147c-446b-a3cd-c67aa916c2f2"
+        },
+        {
+          "n": 8,
+          "titre": "Pas rose",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "a2de30a6-f9a2-4c0e-a22f-d7b3dade7ac2"
+        }
+      ]
+    },
+    {
+      "titre": "Si vous saviez",
+      "mbid": "61eae417-7b08-454a-b0c4-380d92e7922b",
+      "type": "Album",
+      "date": "2026-06-05",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "37956d42-fa18-4014-8e67-0c690f6763c3",
+        "date": "2026-06-05",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-06-05",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/61eae417-7b08-454a-b0c4-380d92e7922b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/61eae417-7b08-454a-b0c4-380d92e7922b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Murmures",
+          "duree": "2:39",
+          "duree_ms": 158966,
+          "mbid": "eb9ef0c9-6a24-4add-b6dd-002d52e1d353"
+        },
+        {
+          "n": 2,
+          "titre": "RAP d’arabe",
+          "duree": "3:02",
+          "duree_ms": 181830,
+          "mbid": "e6fbb06f-cb79-4caf-b809-8b3585807bc6"
+        },
+        {
+          "n": 3,
+          "titre": "La vie est belle",
+          "duree": "3:10",
+          "duree_ms": 189994,
+          "mbid": "5e57a997-37c8-4746-afbc-5276910ccbe4"
+        },
+        {
+          "n": 4,
+          "titre": "La Méthode",
+          "duree": "2:31",
+          "duree_ms": 150648,
+          "mbid": "a81c6b8d-902c-4d4e-81f1-c88b21ce8af2"
+        },
+        {
+          "n": 5,
+          "titre": "Hier encore",
+          "duree": "2:50",
+          "duree_ms": 170254,
+          "mbid": "99752728-6117-444d-be60-ed620c7ce766",
+          "artistes": [
+            {
+              "nom": "Saïf",
+              "mbid": "face138f-6dd9-4d41-b71a-0f363eb6fff8"
+            },
+            {
+              "nom": "Pato",
+              "mbid": "a0bc7f86-c46d-41a1-bb58-5a1c7bab4a7a"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Vengeance personnelle",
+          "duree": "2:30",
+          "duree_ms": 149986,
+          "mbid": "409a11ea-fffa-4a5a-b3f5-572eb912057c"
+        },
+        {
+          "n": 7,
+          "titre": "Si vous saviez",
+          "duree": "2:57",
+          "duree_ms": 176833,
+          "mbid": "7f20e929-477f-4a44-a7ff-1535958997b0"
+        },
+        {
+          "n": 8,
+          "titre": "Méchant loup",
+          "duree": "2:30",
+          "duree_ms": 150019,
+          "mbid": "d895a0ef-b227-4727-906c-fd76ee6e6b13"
+        },
+        {
+          "n": 9,
+          "titre": "La soeur de la vie",
+          "duree": "3:45",
+          "duree_ms": 224881,
+          "mbid": "3e2a8ff0-fd5e-4309-8138-6fa73eeb1f7c",
+          "artistes": [
+            {
+              "nom": "Saïf",
+              "mbid": "face138f-6dd9-4d41-b71a-0f363eb6fff8"
+            },
+            {
+              "nom": "Khali",
+              "mbid": "b5c72510-11b4-45ce-afed-f8c54570cc84"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "La Tempête",
+          "duree": "2:40",
+          "duree_ms": 159682,
+          "mbid": "97d6d391-ebee-4f44-bdf6-fec23137edee"
+        },
+        {
+          "n": 11,
+          "titre": "N’oublie rien",
+          "duree": "3:25",
+          "duree_ms": 205046,
+          "mbid": "5db723c3-a9da-462a-82ec-4cda9987f82e"
+        },
+        {
+          "n": 12,
+          "titre": "Jean reno",
+          "duree": "2:39",
+          "duree_ms": 158649,
+          "mbid": "8312165d-67e8-4c66-8065-0bf2ef24a4ce"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 2,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:52:30.809Z"
+}

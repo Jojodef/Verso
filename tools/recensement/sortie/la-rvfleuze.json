@@ -1,0 +1,243 @@
+{
+  "id": "la-rvfleuze",
+  "nom": "La Rvfleuze",
+  "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "EALS",
+      "mbid": "fe43ac10-15fc-406f-a4c9-4836a9693b7a",
+      "type": "EP",
+      "date": "2024-07-12",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "d20d9703-712c-4c4a-a59e-dfe9afbd20ab",
+        "date": "2024-07-12",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-07-12",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/fe43ac10-15fc-406f-a4c9-4836a9693b7a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/fe43ac10-15fc-406f-a4c9-4836a9693b7a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "VPE",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "b633f04a-dabf-4045-b09d-7a5f369e0961"
+        },
+        {
+          "n": 2,
+          "titre": "Redbull",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "bad2bf25-775a-409e-939d-5f25632fe6fb"
+        },
+        {
+          "n": 3,
+          "titre": "VMA",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "5e904564-84f0-41b4-afb7-4e7b259f15a8"
+        },
+        {
+          "n": 4,
+          "titre": "LAUTARO",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "303d666e-89bd-4c35-b33e-7af896d9e5dd"
+        },
+        {
+          "n": 5,
+          "titre": "Serrure XXX",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "f9feb034-6dad-48be-a08f-c95051079f5e"
+        }
+      ]
+    },
+    {
+      "titre": "Numéro d’écrou",
+      "mbid": "01738df7-a43b-4469-9970-e822aa8cafd6",
+      "type": "Album",
+      "date": "2026-03-27",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "594f8909-c2cd-4268-961d-f224e0bd5c95",
+        "date": "2026-03-27",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-03-27",
+          "pays": "XW",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/01738df7-a43b-4469-9970-e822aa8cafd6/front-250",
+        "url_500": "https://coverartarchive.org/release-group/01738df7-a43b-4469-9970-e822aa8cafd6/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "MACHIAVEL",
+          "duree": "2:42",
+          "duree_ms": 161960,
+          "mbid": "eb57dd9c-ce99-4d36-b731-d39f611e8110"
+        },
+        {
+          "n": 2,
+          "titre": "312-391",
+          "duree": "2:03",
+          "duree_ms": 123013,
+          "mbid": "2602844f-1cae-4c78-82a4-cdb72016c5b2"
+        },
+        {
+          "n": 3,
+          "titre": "FITNESS PARK",
+          "duree": "2:14",
+          "duree_ms": 134120,
+          "mbid": "291aac7e-4e2a-4620-872d-1187dc1d7fce"
+        },
+        {
+          "n": 4,
+          "titre": "VERISURE",
+          "duree": "2:29",
+          "duree_ms": 148573,
+          "mbid": "cc091cf0-4500-4ed5-9a30-d7a0e8ce035d"
+        },
+        {
+          "n": 5,
+          "titre": "RKO",
+          "duree": "2:53",
+          "duree_ms": 173347,
+          "mbid": "c78d5067-97d1-452c-8359-1599eafdc8e3",
+          "artistes": [
+            {
+              "nom": "La Rvfleuze",
+              "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "BÊTISE",
+          "duree": "3:01",
+          "duree_ms": 181480,
+          "mbid": "3daa943c-0c81-489d-b154-78bf3285ee07"
+        },
+        {
+          "n": 7,
+          "titre": "CRYPTO",
+          "duree": "2:58",
+          "duree_ms": 178307,
+          "mbid": "40ae98c9-2629-410a-8154-e9a943227c9f",
+          "artistes": [
+            {
+              "nom": "La Rvfleuze",
+              "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "COACH",
+          "duree": "2:37",
+          "duree_ms": 157013,
+          "mbid": "ed1cbf56-9a2f-4fee-9142-ca0b3b8e191a"
+        },
+        {
+          "n": 9,
+          "titre": "TCHOURAYE",
+          "duree": "2:16",
+          "duree_ms": 136227,
+          "mbid": "561aa901-a24d-40ea-a76a-3f9861cb0ea6"
+        },
+        {
+          "n": 10,
+          "titre": "Serrure #667",
+          "duree": "2:28",
+          "duree_ms": 147810,
+          "mbid": "c973b435-9e0a-47cd-8fc6-aa461e499b50",
+          "artistes": [
+            {
+              "nom": "La Rvfleuze",
+              "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45"
+            },
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "PARLU",
+          "duree": "2:21",
+          "duree_ms": 141267,
+          "mbid": "e647e4f7-c5c6-458d-9790-88697278b952"
+        },
+        {
+          "n": 12,
+          "titre": "PROMENADE",
+          "duree": "2:43",
+          "duree_ms": 163427,
+          "mbid": "ea0b3e13-3860-47a8-931b-4d25b2f1b17e",
+          "artistes": [
+            {
+              "nom": "La Rvfleuze",
+              "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "ARGENT SALE",
+          "duree": "2:43",
+          "duree_ms": 163280,
+          "mbid": "c53a75db-6176-4df1-a497-7b64e4214fa3"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 2,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:36:40.327Z"
+}

@@ -1,0 +1,521 @@
+{
+  "id": "r2",
+  "nom": "R2",
+  "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b",
+  "type": null,
+  "pays": null,
+  "zone": null,
+  "debut": null,
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "7/7 : 24/24",
+      "mbid": "6beba2a2-559f-445c-be87-2b17175f5d62",
+      "type": "Album",
+      "date": "2025-06-27",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "aeadadb1-84a6-43fc-989e-718b7447a310",
+        "date": "2025-06-27",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2025-06-27",
+          "pays": null,
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/6beba2a2-559f-445c-be87-2b17175f5d62/front-250",
+        "url_500": "https://coverartarchive.org/release-group/6beba2a2-559f-445c-be87-2b17175f5d62/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "RUINART",
+          "duree": "2:54",
+          "duree_ms": 174493,
+          "mbid": "242ee4b2-6f2c-4242-b3e0-268630ca0c5f"
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "TIMINIK",
+          "duree": "2:29",
+          "duree_ms": 149304,
+          "mbid": "c5e78569-7600-4b43-b320-cc4e359574e4",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Yorssy",
+              "mbid": "04285342-3995-4c1b-b508-9af9f0ce5980"
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "80ZEON",
+          "duree": "2:05",
+          "duree_ms": 124940,
+          "mbid": "d0425e9c-a396-4c23-b718-79306d07f89e"
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "QUARTIER",
+          "duree": "2:43",
+          "duree_ms": 163106,
+          "mbid": "b1c6cd73-3bf1-438c-80f1-932d88ce282d",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Bilouki",
+              "mbid": "da1f95c7-d131-4e4a-bdc6-2e8801759dd6"
+            },
+            {
+              "nom": "Konieur",
+              "mbid": "840a10af-137f-44ab-8253-d37e27ed8a88"
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "INARRÊTABLE",
+          "duree": "2:34",
+          "duree_ms": 153783,
+          "mbid": "d0b24d21-bf41-41b0-a270-84506b6f7506"
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "AUDI",
+          "duree": "1:26",
+          "duree_ms": 86213,
+          "mbid": "65b4e111-6b06-4be8-b4d7-50e2d07293d4"
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "OSHBAD",
+          "duree": "2:32",
+          "duree_ms": 151933,
+          "mbid": "f03d4d54-5b01-418b-8212-59efbb0a798d"
+        },
+        {
+          "disque": 2,
+          "n": 3,
+          "titre": "VIVA 2",
+          "duree": "2:21",
+          "duree_ms": 141306,
+          "mbid": "2fae4d0a-5200-4070-bf4e-bf88dc328989"
+        },
+        {
+          "disque": 2,
+          "n": 4,
+          "titre": "CARJACKING",
+          "duree": "2:04",
+          "duree_ms": 124306,
+          "mbid": "0622151c-3f7a-46db-abce-3b2bc0388d31"
+        },
+        {
+          "disque": 2,
+          "n": 5,
+          "titre": "PROPAGATION",
+          "duree": "2:52",
+          "duree_ms": 171693,
+          "mbid": "e6631ce6-cd41-4808-8770-1607855f9a68",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Prototype",
+              "mbid": "d6b498c6-334f-4605-965e-188f70fe47b5"
+            }
+          ]
+        },
+        {
+          "disque": 2,
+          "n": 6,
+          "titre": "TONIO",
+          "duree": "2:57",
+          "duree_ms": 177306,
+          "mbid": "62360920-38ea-439d-bcee-67b962417da6"
+        },
+        {
+          "disque": 2,
+          "n": 7,
+          "titre": "LES NÔTRES",
+          "duree": "2:38",
+          "duree_ms": 158106,
+          "mbid": "cbc72442-dbf9-4ad8-b981-185e93bb8278"
+        },
+        {
+          "disque": 2,
+          "n": 8,
+          "titre": "DURAP",
+          "duree": "2:08",
+          "duree_ms": 127546,
+          "mbid": "46d1bdce-ff22-4deb-bc50-920e3f1150c7"
+        },
+        {
+          "disque": 2,
+          "n": 9,
+          "titre": "DLP",
+          "duree": "2:11",
+          "duree_ms": 131213,
+          "mbid": "7eabbb86-25b1-48e1-9b90-7ca30388c972"
+        },
+        {
+          "disque": 2,
+          "n": 10,
+          "titre": "3XL3",
+          "duree": "2:22",
+          "duree_ms": 141626,
+          "mbid": "d8478b90-8e6b-4c01-9251-195c932493c3"
+        },
+        {
+          "disque": 2,
+          "n": 11,
+          "titre": "C’EST RELOU",
+          "duree": "2:01",
+          "duree_ms": 120894,
+          "mbid": "a9a3b769-b3d1-467a-80e1-b10c5c769c4d"
+        },
+        {
+          "disque": 2,
+          "n": 12,
+          "titre": "AVANT R2",
+          "duree": "2:17",
+          "duree_ms": 137077,
+          "mbid": "6a7508ab-13d2-44e1-a5ee-c6cab4f87967"
+        }
+      ]
+    },
+    {
+      "titre": "HYPERACTIF",
+      "mbid": "f0d4450d-e517-4565-b88c-f67b42b2ead6",
+      "type": "Album",
+      "date": "2026-01-23",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "40154e34-d555-4730-990e-d07bc51288a3",
+        "date": "2026-01-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-01-23",
+          "pays": "XW",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f0d4450d-e517-4565-b88c-f67b42b2ead6/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f0d4450d-e517-4565-b88c-f67b42b2ead6/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mémo",
+          "duree": "2:21",
+          "duree_ms": 140810,
+          "mbid": "5b432005-20c1-4f03-a6dd-655dffbd8ef9"
+        },
+        {
+          "n": 2,
+          "titre": "Jeune Et Innocent",
+          "duree": "2:40",
+          "duree_ms": 159967,
+          "mbid": "6b5e8059-d0ad-4bad-9681-7ed93cf7776a"
+        },
+        {
+          "n": 3,
+          "titre": "Comment Ça Va?",
+          "duree": "2:09",
+          "duree_ms": 129177,
+          "mbid": "6572a851-5a67-4440-8779-3ca8fd1d114f",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "BUSHIBABE",
+          "duree": "2:14",
+          "duree_ms": 134105,
+          "mbid": "d7090f8f-c9c1-4627-b644-2369cb69e613"
+        },
+        {
+          "n": 5,
+          "titre": "JAMAIS TOI",
+          "duree": "2:47",
+          "duree_ms": 167312,
+          "mbid": "a72e844b-8f3b-4943-a828-1d07e755a802"
+        },
+        {
+          "n": 6,
+          "titre": "Ocb",
+          "duree": "2:48",
+          "duree_ms": 167680,
+          "mbid": "0f941843-e805-46b5-ad16-18750017f08e",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Guy2Bezbar",
+              "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "+91",
+          "duree": "2:41",
+          "duree_ms": 160875,
+          "mbid": "8e317b01-eed9-41a9-b401-500c1cee8f12",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Nous Deux",
+          "duree": "2:16",
+          "duree_ms": 135891,
+          "mbid": "db95049c-ce31-47ab-b422-355e8dde9415"
+        },
+        {
+          "n": 9,
+          "titre": "PAS LE CHOIX",
+          "duree": "1:30",
+          "duree_ms": 90458,
+          "mbid": "43565a9e-9d04-4057-9845-2b0ac70373eb"
+        },
+        {
+          "n": 10,
+          "titre": "En Bas",
+          "duree": "2:39",
+          "duree_ms": 158852,
+          "mbid": "ea348776-5c6e-4cf0-8e21-f2ee93e65726",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Timar",
+              "mbid": "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Intense",
+          "duree": "2:47",
+          "duree_ms": 167469,
+          "mbid": "5911eb69-4181-4fd1-89cd-2a7f3da240b7"
+        },
+        {
+          "n": 12,
+          "titre": "Koman",
+          "duree": "2:22",
+          "duree_ms": 142173,
+          "mbid": "a109ccfd-dc20-4900-8ac4-c6d991b22ae8"
+        },
+        {
+          "n": 13,
+          "titre": "Ohmygod",
+          "duree": "2:22",
+          "duree_ms": 141548,
+          "mbid": "fb0e11a2-160a-47ef-acea-a7c0f66b3bd4",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "KLN",
+              "mbid": "c8be8e84-0e71-4c68-a7e9-17c01f6624e4"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Mood",
+          "duree": "2:28",
+          "duree_ms": 148193,
+          "mbid": "e56b59ac-c0c3-41e5-b48d-34b5d37b874a",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "D2",
+              "mbid": "1b5bab6d-ce9d-4290-949a-97c15ca0cff1"
+            },
+            {
+              "nom": "kulturr",
+              "mbid": "0b61a3a4-6431-4284-9ea4-e5a0d79ad968"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Refoulé",
+          "duree": "2:14",
+          "duree_ms": 134042,
+          "mbid": "c28da180-55b2-4de5-861d-f95e2b022d37",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Ronisia",
+              "mbid": "7713d35f-a6dd-434e-aeae-73d87a9ec68a"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "ID",
+          "duree": "2:45",
+          "duree_ms": 165021,
+          "mbid": "bd597d0d-2606-4a47-ab13-529d2c01257b"
+        },
+        {
+          "n": 17,
+          "titre": "Onarrose",
+          "duree": "2:41",
+          "duree_ms": 161240,
+          "mbid": "5592ec42-64e9-4d75-9869-762522fc930e"
+        }
+      ]
+    },
+    {
+      "titre": "JEUNE&INNOCENT",
+      "mbid": "e507a2cf-fc8c-4170-b9c4-d77f3390dfd7",
+      "type": "EP",
+      "date": "2026-06-19",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "bf72a6d5-f6d4-499e-8d55-85a43aac20bf",
+        "date": "2026-06-19",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-06-19",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/e507a2cf-fc8c-4170-b9c4-d77f3390dfd7/front-250",
+        "url_500": "https://coverartarchive.org/release-group/e507a2cf-fc8c-4170-b9c4-d77f3390dfd7/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "STVMV",
+          "duree": "2:12",
+          "duree_ms": 132368,
+          "mbid": "39d5d686-acdd-4c5c-8083-479547c989ad"
+        },
+        {
+          "n": 2,
+          "titre": "SO MAWA",
+          "duree": "3:26",
+          "duree_ms": 205714,
+          "mbid": "89399629-0d55-46c8-88fe-0f9e7a22ec08",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Mauvais Djo",
+              "mbid": "e5a28249-66b4-4349-8052-4884fb2d6961"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "BOÎTE AUTO",
+          "duree": "2:07",
+          "duree_ms": 127080,
+          "mbid": "d66fbcb1-d629-4327-8f5b-1b923ec1e236"
+        },
+        {
+          "n": 4,
+          "titre": "REDFLAG",
+          "duree": "2:30",
+          "duree_ms": 150156,
+          "mbid": "412b1d8d-298b-416e-8ea6-8f3af330be1b",
+          "artistes": [
+            {
+              "nom": "R2",
+              "mbid": "f4a81969-2fa8-4270-8143-c07c42f7338b"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "FYL",
+          "duree": "2:16",
+          "duree_ms": 135932,
+          "mbid": "72477bc3-4607-4477-81d2-4bc75be9e04e"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 3,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:38:12.153Z"
+}

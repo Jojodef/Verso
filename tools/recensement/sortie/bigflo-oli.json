@@ -278,14 +278,34 @@
           "titre": "Trop tard",
           "duree": "5:07",
           "duree_ms": 307213,
-          "mbid": "b43d47ec-7b43-48e1-b697-7724662edb03"
+          "mbid": "b43d47ec-7b43-48e1-b697-7724662edb03",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "JoeyStarr",
+              "mbid": "20c6e313-e93d-4972-a164-403447bbe001"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Papa",
           "duree": "5:18",
           "duree_ms": 318173,
-          "mbid": "cd7cd1b1-eb56-422e-b351-bf8734fd0fc5"
+          "mbid": "cd7cd1b1-eb56-422e-b351-bf8734fd0fc5",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Fabian Ordonez",
+              "mbid": "1540df35-5926-4f87-a093-68c355eb45b0"
+            }
+          ]
         },
         {
           "n": 7,
@@ -327,7 +347,17 @@
           "titre": "Ça va trop vite",
           "duree": "4:25",
           "duree_ms": 265160,
-          "mbid": "3e87ec05-041b-457a-9ef9-1422acc9a423"
+          "mbid": "3e87ec05-041b-457a-9ef9-1422acc9a423",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Busta Rhymes",
+              "mbid": "10a9ff92-9637-4498-afea-7044b2ab0dc0"
+            }
+          ]
         },
         {
           "n": 13,
@@ -415,7 +445,17 @@
           "titre": "Demain",
           "duree": "4:12",
           "duree_ms": 251933,
-          "mbid": "21683a18-39d8-4289-aa6f-7fd72682684e"
+          "mbid": "21683a18-39d8-4289-aa6f-7fd72682684e",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Petit Biscuit",
+              "mbid": "30ae6581-15ec-407b-b192-5f7b7ea214b2"
+            }
+          ]
         },
         {
           "n": 4,
@@ -443,7 +483,21 @@
           "titre": "La Seule",
           "duree": "5:40",
           "duree_ms": 339787,
-          "mbid": "f22eda46-6f85-451e-b802-bd870aee3556"
+          "mbid": "f22eda46-6f85-451e-b802-bd870aee3556",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Kacem Wapalek",
+              "mbid": "31218a8b-548d-4f33-bd9c-628bdde36c64"
+            },
+            {
+              "nom": "Naâman",
+              "mbid": "96f24cce-09ca-41af-9bfb-73290fb5300c"
+            }
+          ]
         },
         {
           "n": 8,
@@ -457,7 +511,17 @@
           "titre": "Ferme les yeux",
           "duree": "5:05",
           "duree_ms": 304827,
-          "mbid": "3c34c9d9-b37e-49a9-aa26-ccc072c9e0e2"
+          "mbid": "3c34c9d9-b37e-49a9-aa26-ccc072c9e0e2",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Tryo",
+              "mbid": "c5998351-be49-49d8-8593-3e96f129c1fc"
+            }
+          ]
         },
         {
           "n": 10,
@@ -478,7 +542,21 @@
           "titre": "C’est que du rap",
           "duree": "6:18",
           "duree_ms": 377800,
-          "mbid": "19cfc6bc-e6de-4db2-88a0-e4e3e4f639f7"
+          "mbid": "19cfc6bc-e6de-4db2-88a0-e4e3e4f639f7",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Black M",
+              "mbid": "c05e50ac-63f1-4f65-a9d6-154ce3e82654"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "n": 13,
@@ -561,7 +639,17 @@
           "titre": "Bons élèves",
           "duree": "4:59",
           "duree_ms": 298986,
-          "mbid": "e0e5c1c2-0dda-443a-a13f-225d51deaa24"
+          "mbid": "e0e5c1c2-0dda-443a-a13f-225d51deaa24",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "MC Solaar",
+              "mbid": "bbbd2644-b4cb-4bb5-a442-315310f68a0b"
+            }
+          ]
         },
         {
           "n": 4,
@@ -575,14 +663,34 @@
           "titre": "Tant pis ou tant mieux",
           "duree": "3:33",
           "duree_ms": 212733,
-          "mbid": "242d965f-aa6a-4ae1-a3af-c17dcea52d9c"
+          "mbid": "242d965f-aa6a-4ae1-a3af-c17dcea52d9c",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Olympe",
+              "mbid": "b5447000-db0c-405d-950c-794b8e3813cb"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Trust Myself",
           "duree": "3:25",
           "duree_ms": 205266,
-          "mbid": "a200efa4-5a4c-4b9e-96a7-818495b57b66"
+          "mbid": "a200efa4-5a4c-4b9e-96a7-818495b57b66",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Russ",
+              "mbid": "9ddf4b19-dd14-45d9-b056-49541b16dc80"
+            }
+          ]
         },
         {
           "n": 7,
@@ -596,14 +704,34 @@
           "titre": "Fan",
           "duree": "3:25",
           "duree_ms": 205226,
-          "mbid": "c08b4a10-9127-4b2b-bfcd-0b6c975e90e3"
+          "mbid": "c08b4a10-9127-4b2b-bfcd-0b6c975e90e3",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Vald",
+              "mbid": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859"
+            }
+          ]
         },
         {
           "n": 9,
           "titre": "Coup de vieux",
           "duree": "3:52",
           "duree_ms": 232373,
-          "mbid": "65a82cd4-d00c-4073-943e-576eb6c2983a"
+          "mbid": "65a82cd4-d00c-4073-943e-576eb6c2983a",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Julien Doré",
+              "mbid": "b4d31609-8343-46f8-ad6a-728c5860c53e"
+            }
+          ]
         },
         {
           "n": 10,
@@ -617,7 +745,17 @@
           "titre": "Une belle chanson",
           "duree": "3:42",
           "duree_ms": 221866,
-          "mbid": "b188ef37-aee9-4eb1-bfad-7ef554bcd83c"
+          "mbid": "b188ef37-aee9-4eb1-bfad-7ef554bcd83c",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Tayc",
+              "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb"
+            }
+          ]
         },
         {
           "n": 12,
@@ -652,14 +790,34 @@
           "titre": "Trèfle",
           "duree": "3:46",
           "duree_ms": 225760,
-          "mbid": "834513e3-3659-4da0-9315-9f293a854d8d"
+          "mbid": "834513e3-3659-4da0-9315-9f293a854d8d",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Francis Cabrel",
+              "mbid": "9476ee3c-ede2-46e8-ae24-ce2db54b5df3"
+            }
+          ]
         },
         {
           "n": 17,
           "titre": "La familia",
           "duree": "3:47",
           "duree_ms": 227000,
-          "mbid": "2faab169-eff1-4361-87fb-3cd490fc5c0f"
+          "mbid": "2faab169-eff1-4361-87fb-3cd490fc5c0f",
+          "artistes": [
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
         },
         {
           "n": 18,

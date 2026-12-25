@@ -81,7 +81,17 @@
           "titre": "Problèmes",
           "duree": "3:20",
           "duree_ms": 199760,
-          "mbid": "8f5ed7d7-445e-4416-9762-837e205ed32d"
+          "mbid": "8f5ed7d7-445e-4416-9762-837e205ed32d",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "MHD",
+              "mbid": "923b5d99-4020-40d8-9db5-1390986bb4cf"
+            }
+          ]
         },
         {
           "n": 6,
@@ -102,7 +112,17 @@
           "titre": "Fuego",
           "duree": "3:47",
           "duree_ms": 226733,
-          "mbid": "f8fb8c4d-75bb-4948-9baa-0fa543c370e5"
+          "mbid": "f8fb8c4d-75bb-4948-9baa-0fa543c370e5",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
         },
         {
           "n": 9,
@@ -123,14 +143,34 @@
           "titre": "Soirée parisienne",
           "duree": "5:58",
           "duree_ms": 357973,
-          "mbid": "7a27e22c-78bc-41cf-ab7f-4d3a0f92a669"
+          "mbid": "7a27e22c-78bc-41cf-ab7f-4d3a0f92a669",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Jizo Djohn.P",
+              "mbid": "10eeed5c-4e84-4c8b-bde0-20857d143c94"
+            }
+          ]
         },
         {
           "n": 12,
           "titre": "Jalousie",
           "duree": "2:00",
           "duree_ms": 179880,
-          "mbid": "b97ef772-d386-4902-a29f-4ebf43685053"
+          "mbid": "b97ef772-d386-4902-a29f-4ebf43685053",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Lartiste",
+              "mbid": "507ccf29-0d49-4219-a1a2-1b98f8e91ad0"
+            }
+          ]
         },
         {
           "n": 13,
@@ -151,14 +191,34 @@
           "titre": "Orphelin",
           "duree": "3:35",
           "duree_ms": 215467,
-          "mbid": "ff0b9aca-204c-461e-b27f-adfd50074b31"
+          "mbid": "ff0b9aca-204c-461e-b27f-adfd50074b31",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "KeBlack",
+              "mbid": "d03d13ab-c055-4028-80a1-c1329abf8550"
+            }
+          ]
         },
         {
           "n": 16,
           "titre": "Super héros",
           "duree": "3:33",
           "duree_ms": 212960,
-          "mbid": "2b04fd72-4ffd-4f0f-b411-9123d5aa3878"
+          "mbid": "2b04fd72-4ffd-4f0f-b411-9123d5aa3878",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            }
+          ]
         },
         {
           "n": 17,
@@ -300,7 +360,17 @@
           "titre": "Sucette",
           "duree": "2:47",
           "duree_ms": 167066,
-          "mbid": "67adc7cc-9c0e-48ce-87b3-f2e942714b13"
+          "mbid": "67adc7cc-9c0e-48ce-87b3-f2e942714b13",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 10,
@@ -314,7 +384,17 @@
           "titre": "Gang",
           "duree": "3:31",
           "duree_ms": 210786,
-          "mbid": "aa77c247-75ae-4fa8-885e-4b171bd2934c"
+          "mbid": "aa77c247-75ae-4fa8-885e-4b171bd2934c",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Davido",
+              "mbid": "a9ae7d4b-10f0-4da8-8b8c-21722a074a54"
+            }
+          ]
         },
         {
           "n": 12,
@@ -371,7 +451,17 @@
           "titre": "Plus jamais",
           "duree": "2:56",
           "duree_ms": 176000,
-          "mbid": "a8e1a8b5-1f9d-4bec-b0ab-749f8ae0d11f"
+          "mbid": "a8e1a8b5-1f9d-4bec-b0ab-749f8ae0d11f",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Stormzy",
+              "mbid": "67fd5116-7a49-4abf-a34f-b08774128a7a"
+            }
+          ]
         },
         {
           "n": 2,
@@ -462,14 +552,34 @@
           "titre": "Mon Lossa",
           "duree": "3:06",
           "duree_ms": 186000,
-          "mbid": "2575188e-7b9c-427f-9e5e-272961da8927"
+          "mbid": "2575188e-7b9c-427f-9e5e-272961da8927",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Ms Banks",
+              "mbid": "3d148db3-7d8c-43f5-9b9f-4b2903cd3c3a"
+            }
+          ]
         },
         {
           "n": 15,
           "titre": "Préféré",
           "duree": "2:55",
           "duree_ms": 175000,
-          "mbid": "c3ff0159-82bf-44a2-a21d-7109009b81e1"
+          "mbid": "c3ff0159-82bf-44a2-a21d-7109009b81e1",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "OBOY",
+              "mbid": "66ffca84-c76f-416b-9371-89ccb7bb9da6"
+            }
+          ]
         }
       ]
     },
@@ -527,7 +637,17 @@
           "titre": "Daddy",
           "duree": "3:17",
           "duree_ms": 197387,
-          "mbid": "c2573344-2504-4e66-aa05-4b14ca5bd564"
+          "mbid": "c2573344-2504-4e66-aa05-4b14ca5bd564",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
         },
         {
           "n": 4,
@@ -548,7 +668,17 @@
           "titre": "T’as peur",
           "duree": "3:35",
           "duree_ms": 215284,
-          "mbid": "66cba63a-6b27-42a9-96bf-6aed4bc4859f"
+          "mbid": "66cba63a-6b27-42a9-96bf-6aed4bc4859f",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Myke Towers",
+              "mbid": "d2945137-b01d-4195-9f82-64d20f8ba657"
+            }
+          ]
         },
         {
           "n": 7,
@@ -562,7 +692,17 @@
           "titre": "Cadeau",
           "duree": "2:31",
           "duree_ms": 151000,
-          "mbid": "1a77b955-451c-4b59-81ac-70b8edb3694e"
+          "mbid": "1a77b955-451c-4b59-81ac-70b8edb3694e",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "n": 9,
@@ -590,7 +730,17 @@
           "titre": "Chacun",
           "duree": "3:05",
           "duree_ms": 185053,
-          "mbid": "7ec4fc2b-bf01-4c5e-b5cd-07e9e0e49b70"
+          "mbid": "7ec4fc2b-bf01-4c5e-b5cd-07e9e0e49b70",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Kim",
+              "mbid": "62af0c91-16a6-4233-afc0-9594ae61ee7f"
+            }
+          ]
         },
         {
           "n": 13,
@@ -668,7 +818,17 @@
           "titre": "Baby Boy",
           "duree": "3:07",
           "duree_ms": 187080,
-          "mbid": "5fbd595b-0b5e-44c3-9d0c-42e80f92b07b"
+          "mbid": "5fbd595b-0b5e-44c3-9d0c-42e80f92b07b",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Kali Uchis",
+              "mbid": "d0c7656d-8169-4f77-9dbe-b8f24e40105d"
+            }
+          ]
         },
         {
           "n": 4,
@@ -696,7 +856,17 @@
           "titre": "Dis-moi",
           "duree": "2:26",
           "duree_ms": 146488,
-          "mbid": "e765e772-674e-4e35-afcf-fa9566a14869"
+          "mbid": "e765e772-674e-4e35-afcf-fa9566a14869",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Shenseea",
+              "mbid": "c99aa692-67a6-468f-9d97-b6e36c401f6b"
+            }
+          ]
         },
         {
           "n": 8,
@@ -731,7 +901,17 @@
           "titre": "Pamela",
           "duree": "2:38",
           "duree_ms": 158426,
-          "mbid": "822aba43-6637-446d-814d-ad27ac9d6c82"
+          "mbid": "822aba43-6637-446d-814d-ad27ac9d6c82",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Kany",
+              "mbid": "f8dd186a-681f-454c-a6d5-c8fe6a8afe94"
+            }
+          ]
         },
         {
           "n": 13,
@@ -752,7 +932,17 @@
           "titre": "Tralala",
           "duree": "2:49",
           "duree_ms": 168520,
-          "mbid": "8a82f65f-7f50-4ba5-a156-96f64364829d"
+          "mbid": "8a82f65f-7f50-4ba5-a156-96f64364829d",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "JayO",
+              "mbid": "f671b074-753e-4ba9-9d17-b8e6adaa0b27"
+            }
+          ]
         },
         {
           "n": 16,
@@ -766,7 +956,17 @@
           "titre": "Baddies",
           "duree": "3:27",
           "duree_ms": 207403,
-          "mbid": "4513a0ff-6b65-4965-8b0d-1b5f1d460754"
+          "mbid": "4513a0ff-6b65-4965-8b0d-1b5f1d460754",
+          "artistes": [
+            {
+              "nom": "Aya Nakamura",
+              "mbid": "cf580d82-3f3e-4b86-8874-7e0fbe794f01"
+            },
+            {
+              "nom": "Joé Dwèt Filé",
+              "mbid": "2c907ae4-162f-4b02-b86a-0aa8fec45c49"
+            }
+          ]
         },
         {
           "n": 18,

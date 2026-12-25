@@ -19,6 +19,180 @@
   },
   "albums": [
     {
+      "titre": "Dedans",
+      "mbid": "f5adc37f-93b9-46b8-9e6f-4264d4be6904",
+      "type": "EP",
+      "date": "2016-11-27",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "de25ca13-8bfe-4daf-9b63-e89139d44006",
+        "date": "2016-11-27",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2016-11-27",
+          "pays": null,
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f5adc37f-93b9-46b8-9e6f-4264d4be6904/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f5adc37f-93b9-46b8-9e6f-4264d4be6904/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Plata o plomo",
+          "duree": "2:04",
+          "duree_ms": 124000,
+          "mbid": "ddd6b214-a44f-4890-b8c5-da4d31cff299"
+        },
+        {
+          "n": 2,
+          "titre": "Sherif",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "d5d9f1e7-b84b-4217-8fec-acddbff478fd"
+        },
+        {
+          "n": 3,
+          "titre": "Juste un petit peu",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "mbid": "9d3fb513-420d-4804-a663-e1fc0d749433"
+        },
+        {
+          "n": 4,
+          "titre": "Skuu",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "fc4baa85-a206-49bb-b870-7f8c78cde6d1"
+        },
+        {
+          "n": 5,
+          "titre": "Hall",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "d1d8fffb-730c-4940-930d-9303d47a5daf"
+        }
+      ]
+    },
+    {
+      "titre": "Ténébreux",
+      "mbid": "04fa8a67-0f1e-4469-a266-3a0b2907e31e",
+      "type": "Mixtape",
+      "date": "2017-09-08",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "a8976fbd-9225-4c79-b607-6b1917e176dc",
+        "date": "2017-09-08",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-09-08",
+          "pays": "FR",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/04fa8a67-0f1e-4469-a266-3a0b2907e31e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/04fa8a67-0f1e-4469-a266-3a0b2907e31e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Amigo",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "f269f3bd-72ba-4e5f-806b-855d25c37187"
+        },
+        {
+          "n": 2,
+          "titre": "Ténébreux",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "57e64255-ff12-4194-9e01-4146713417cc"
+        },
+        {
+          "n": 3,
+          "titre": "Fin de mois",
+          "duree": "3:42",
+          "duree_ms": 222000,
+          "mbid": "968a1c4c-511a-4e03-a3ab-7aa976c9e376"
+        },
+        {
+          "n": 4,
+          "titre": "Faut croire",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "f55604ab-1ff6-4f53-a346-1a51419f97f9"
+        },
+        {
+          "n": 5,
+          "titre": "Pas ce soir",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "dfb8ffba-dbbf-41cd-a8f2-9d2c4c9f7170",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Krisy",
+              "mbid": "5c1b9ce3-88f0-40cb-8cb2-fe46dd561981"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Casino",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "8e806391-172e-47e6-b1f1-529791be4b2d"
+        },
+        {
+          "n": 7,
+          "titre": "All Night",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "71070f57-6556-469d-9afb-51e27ba3ee22"
+        },
+        {
+          "n": 8,
+          "titre": "Avec moi",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "f75b355f-f89e-4fd3-ae24-f1713babbb6e"
+        },
+        {
+          "n": 9,
+          "titre": "Aimer",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "a8e624f2-fe33-48b2-865a-61d785a0ae17"
+        },
+        {
+          "n": 10,
+          "titre": "Yeux",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "ef211fb6-55b2-4c66-8035-d9fc7f168cdb"
+        },
+        {
+          "n": 11,
+          "titre": "Du mal",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "26e02efc-e986-4b64-b61a-97da52ef7431"
+        }
+      ]
+    },
+    {
       "titre": "Platinum",
       "mbid": "ac23e602-cd0b-4834-bbd5-b519c8d26437",
       "type": "Mixtape",
@@ -96,7 +270,17 @@
           "titre": "Colis piégés",
           "duree": "3:01",
           "duree_ms": 181000,
-          "mbid": "02c6c5a5-89ad-4a03-877f-e3a545a4c433"
+          "mbid": "02c6c5a5-89ad-4a03-877f-e3a545a4c433",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Lefa",
+              "mbid": "04dd304d-9d27-4d64-85c5-4f9707fb8cac"
+            }
+          ]
         },
         {
           "n": 9,
@@ -145,7 +329,17 @@
           "titre": "Go",
           "duree": "3:13",
           "duree_ms": 193000,
-          "mbid": "99f93ddd-2018-427f-afcd-8299e8edaef2"
+          "mbid": "99f93ddd-2018-427f-afcd-8299e8edaef2",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Krisy",
+              "mbid": "5c1b9ce3-88f0-40cb-8cb2-fe46dd561981"
+            }
+          ]
         },
         {
           "n": 16,
@@ -206,7 +400,17 @@
           "titre": "Waow",
           "duree": "3:15",
           "duree_ms": 194934,
-          "mbid": "1729e256-abbc-406b-b443-8545c660177a"
+          "mbid": "1729e256-abbc-406b-b443-8545c660177a",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
         },
         {
           "n": 4,
@@ -241,7 +445,17 @@
           "titre": "Gozier",
           "duree": "3:08",
           "duree_ms": 188011,
-          "mbid": "92755b1a-a5b8-4387-89e6-1f9adf80cf18"
+          "mbid": "92755b1a-a5b8-4387-89e6-1f9adf80cf18",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Paluch",
+              "mbid": "fc9c825e-4322-4003-a32f-e6b52522b488"
+            }
+          ]
         },
         {
           "n": 9,
@@ -262,7 +476,17 @@
           "titre": "Hier",
           "duree": "3:40",
           "duree_ms": 220032,
-          "mbid": "fbb86b2f-49e6-4dd7-94cb-ef5560739eb5"
+          "mbid": "fbb86b2f-49e6-4dd7-94cb-ef5560739eb5",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "n": 12,
@@ -365,7 +589,17 @@
           "titre": "Toute l’année",
           "duree": "3:18",
           "duree_ms": 198000,
-          "mbid": "7f58cd2d-c95d-47a7-9460-2f5ea15567bd"
+          "mbid": "7f58cd2d-c95d-47a7-9460-2f5ea15567bd",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Timal",
+              "mbid": "b0dfa8b9-cd40-43eb-9472-c02cb1db3297"
+            }
+          ]
         },
         {
           "n": 5,
@@ -400,7 +634,17 @@
           "titre": "Tout recommencer",
           "duree": "3:47",
           "duree_ms": 227000,
-          "mbid": "79029032-7df9-4ea0-85d8-182b5b94a102"
+          "mbid": "79029032-7df9-4ea0-85d8-182b5b94a102",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Tessa B.",
+              "mbid": "78c8fca3-aadd-4dbc-9c6a-46af260d9267"
+            }
+          ]
         },
         {
           "n": 10,
@@ -414,7 +658,17 @@
           "titre": "Corazon",
           "duree": "3:15",
           "duree_ms": 195000,
-          "mbid": "8c07db22-33cf-41af-82f8-7ccc5ffa65c1"
+          "mbid": "8c07db22-33cf-41af-82f8-7ccc5ffa65c1",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Aladin 135",
+              "mbid": "588ac9c2-8505-4c2e-98e8-9e6460fcb958"
+            }
+          ]
         },
         {
           "n": 12,
@@ -449,7 +703,17 @@
           "titre": "Cartelo",
           "duree": "2:41",
           "duree_ms": 161000,
-          "mbid": "df832923-e75f-442b-8739-26f5418105ed"
+          "mbid": "df832923-e75f-442b-8739-26f5418105ed",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            }
+          ]
         },
         {
           "n": 17,
@@ -520,7 +784,17 @@
           "titre": "On sait jamais",
           "duree": "3:14",
           "duree_ms": 194000,
-          "mbid": "3cb62798-cf15-4aa2-b9d8-bca1b1fa750a"
+          "mbid": "3cb62798-cf15-4aa2-b9d8-bca1b1fa750a",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
         },
         {
           "n": 3,
@@ -583,7 +857,17 @@
           "titre": "Chandon et Moët",
           "duree": "3:54",
           "duree_ms": 234000,
-          "mbid": "7b20dce2-3497-414e-9f45-e8f632207195"
+          "mbid": "7b20dce2-3497-414e-9f45-e8f632207195",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Heuss L’enfoiré",
+              "mbid": "8422168a-9c9d-4352-b02a-39b6e736920b"
+            }
+          ]
         },
         {
           "n": 12,
@@ -611,7 +895,17 @@
           "titre": "Toutes générations",
           "duree": "2:59",
           "duree_ms": 179000,
-          "mbid": "a8421ba6-bb8c-4cdb-9701-9e6856ef1722"
+          "mbid": "a8421ba6-bb8c-4cdb-9701-9e6856ef1722",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Rim’K",
+              "mbid": "b4a9c13f-e8c6-44cb-a693-1c23e8692cd5"
+            }
+          ]
         },
         {
           "n": 16,
@@ -625,7 +919,17 @@
           "titre": "Pilote",
           "duree": "3:07",
           "duree_ms": 187000,
-          "mbid": "fa7edfe3-e6bd-44cb-9e73-c17ba6a21738"
+          "mbid": "fa7edfe3-e6bd-44cb-9e73-c17ba6a21738",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 18,
@@ -633,6 +937,122 @@
           "duree": "2:41",
           "duree_ms": 161000,
           "mbid": "ea1f9d4a-ce4a-4309-b358-84564f1f80bb"
+        }
+      ]
+    },
+    {
+      "titre": "2069’",
+      "mbid": "76fe5ec3-0118-49b7-831a-0927b3c40f79",
+      "type": "EP",
+      "date": "2023-04-14",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "dc81fa60-3c19-412a-ada9-e7ba2b9f474f",
+        "date": "2023-04-14",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-04-14",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/76fe5ec3-0118-49b7-831a-0927b3c40f79/front-250",
+        "url_500": "https://coverartarchive.org/release-group/76fe5ec3-0118-49b7-831a-0927b3c40f79/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "POL-AK",
+          "duree": "1:42",
+          "duree_ms": 102000,
+          "mbid": "77985509-a474-44c5-9435-219485f5aa1a"
+        },
+        {
+          "n": 2,
+          "titre": "Demain",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "5d804114-599e-43b9-b80b-4e473260ef81"
+        },
+        {
+          "n": 3,
+          "titre": "10 minutes",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "a4f227c9-8558-4b98-8b7d-23cf82cb4c08",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Nouvelles",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "37e84f35-ec20-4a45-9903-00756ef0c2ee"
+        },
+        {
+          "n": 5,
+          "titre": "Cash",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "e96e8a1d-849a-467c-8853-18191ea68eed"
+        },
+        {
+          "n": 6,
+          "titre": "7/7",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "3c5b4800-be8b-4320-9da3-fefe91304771",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Kerchak",
+              "mbid": "8eedc669-1461-4175-bfa5-99e0b49da603"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Pas de sentiments",
+          "duree": "2:05",
+          "duree_ms": 125000,
+          "mbid": "b873bdf4-cb8b-429a-bb15-4a9ec0af2cda"
+        },
+        {
+          "n": 8,
+          "titre": "Pelo",
+          "duree": "1:57",
+          "duree_ms": 117000,
+          "mbid": "3a5f6967-ba9b-4907-80b5-710efd1c6c0c"
+        },
+        {
+          "n": 9,
+          "titre": "Panama Bende",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "e534bf02-5284-4d09-8ca5-ff51f6d928fd"
+        },
+        {
+          "n": 10,
+          "titre": "Décembre",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "b05a21f8-2667-4b7c-aba9-76c4ca4a01b8"
         }
       ]
     },
@@ -701,7 +1121,17 @@
           "titre": "Faut pas",
           "duree": "2:19",
           "duree_ms": 138933,
-          "mbid": "757484b2-f80c-48f2-af75-b0d8be560b14"
+          "mbid": "757484b2-f80c-48f2-af75-b0d8be560b14",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 5,
@@ -722,7 +1152,17 @@
           "titre": "Chouchou",
           "duree": "2:52",
           "duree_ms": 172080,
-          "mbid": "951aa785-1bb2-437f-8b88-51b7c4a74ebe"
+          "mbid": "951aa785-1bb2-437f-8b88-51b7c4a74ebe",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Vacra",
+              "mbid": "1a22b304-afa9-4d5c-ab0d-c6d717534af7"
+            }
+          ]
         },
         {
           "n": 8,
@@ -764,7 +1204,17 @@
           "titre": "En mieux",
           "duree": "3:01",
           "duree_ms": 180933,
-          "mbid": "04e3e663-0a06-48b4-8082-4d97d228fe8c"
+          "mbid": "04e3e663-0a06-48b4-8082-4d97d228fe8c",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
         },
         {
           "n": 14,
@@ -841,7 +1291,17 @@
           "titre": "Ça mène à rien",
           "duree": "3:19",
           "duree_ms": 198773,
-          "mbid": "2dcdac0d-8aea-4ea7-833e-2d31d510338f"
+          "mbid": "2dcdac0d-8aea-4ea7-833e-2d31d510338f",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
         },
         {
           "n": 25,
@@ -869,7 +1329,17 @@
           "titre": "La Nuit",
           "duree": "2:57",
           "duree_ms": 176973,
-          "mbid": "ae992dc3-21eb-4976-b466-0ec391aec7ac"
+          "mbid": "ae992dc3-21eb-4976-b466-0ec391aec7ac",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "TIF",
+              "mbid": "2a27caa4-6bb0-480a-9968-211502b132c1"
+            }
+          ]
         },
         {
           "n": 29,
@@ -944,7 +1414,17 @@
           "titre": "Jamie Bynoe-Gittens",
           "duree": "2:20",
           "duree_ms": 140253,
-          "mbid": "ffe6c83a-1f9a-4763-85f8-97a3028ea2e3"
+          "mbid": "ffe6c83a-1f9a-4763-85f8-97a3028ea2e3",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "La Rvfleuze",
+              "mbid": "cb96c37d-cb64-48d2-9b67-56a0eafb1e45"
+            }
+          ]
         },
         {
           "n": 5,
@@ -965,7 +1445,17 @@
           "titre": "Sex Model",
           "duree": "2:47",
           "duree_ms": 166933,
-          "mbid": "c180edea-646e-4c9c-802d-e2433767b8dd"
+          "mbid": "c180edea-646e-4c9c-802d-e2433767b8dd",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Theodora",
+              "mbid": "3d519348-d1eb-4e8d-aab4-85ebe819bc46"
+            }
+          ]
         },
         {
           "n": 8,
@@ -986,7 +1476,17 @@
           "titre": "Porte d’Orléans",
           "duree": "3:09",
           "duree_ms": 188520,
-          "mbid": "e9cd80d4-8c0e-4752-967a-c3a3755aea7d"
+          "mbid": "e9cd80d4-8c0e-4752-967a-c3a3755aea7d",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Jolagreen23",
+              "mbid": "efe6a158-93c9-4bcd-899f-a1c9ef2da7dd"
+            }
+          ]
         },
         {
           "n": 11,
@@ -1021,7 +1521,25 @@
           "titre": "Wemby",
           "duree": "3:17",
           "duree_ms": 196653,
-          "mbid": "214263ad-e094-49c8-af82-76f26f56433d"
+          "mbid": "214263ad-e094-49c8-af82-76f26f56433d",
+          "artistes": [
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            },
+            {
+              "nom": "Infinit’",
+              "mbid": "705f2dd9-8e8a-4d43-aa4c-c8bf1049077e"
+            },
+            {
+              "nom": "Limsa d’Aulnay",
+              "mbid": "b789f619-d9c5-4314-a064-8cc3d72f80ed"
+            },
+            {
+              "nom": "Sti",
+              "mbid": "6bf6c038-0ae8-4e24-89c7-b39de573c292"
+            }
+          ]
         },
         {
           "n": 16,
@@ -1048,5 +1566,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-23T10:45:48.175Z"
+  "recupere_le": "2026-12-25T10:52:30.124Z"
 }

@@ -113,6 +113,7 @@ for (const { id, artistes, album: al, titres } of disques) {
       artiste: artistes[0],
       ...(al.deezer ? { deezer: al.deezer } : { mbid: al.mbid }),
       vraiePochette: vraie,
+      ...(vraie && al.pochette.source ? { pochette: al.pochette.source } : {}), // « Deezer » : complément d’un disque MusicBrainz
       type: al.type,
     },
   };

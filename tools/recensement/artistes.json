@@ -42,7 +42,10 @@
         "edition": "e6495e9b-6f56-4d6e-901f-434c34a00712"
       },
       "GOAT",
-      "M.I.L.S 4"
+      {
+        "titre": "M.I.L.S 4",
+        "complement": 891336772
+      }
     ]
   },
   {
@@ -233,7 +236,10 @@
     "nom": "PLK",
     "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57",
     "albums": [
-      "Dedans",
+      {
+        "titre": "Dedans",
+        "complement": 15342915
+      },
       "Ténébreux",
       "Platinum",
       "Polak",
@@ -534,12 +540,25 @@
   {
     "nom": "Bouss",
     "mbid": "a66ba948-aea7-47a2-94f6-5865c39d5047",
-    "albums": ["Depuis le temps", "Et si j’échoue ?", "J’peux pas reculer"]
+    "albums": [
+      "Depuis le temps",
+      {
+        "titre": "Et si j’échoue ?",
+        "complement": 850342142
+      },
+      "J’peux pas reculer"
+    ]
   },
   {
     "nom": "Saïf",
     "mbid": "face138f-6dd9-4d41-b71a-0f363eb6fff8",
-    "albums": ["L’hiver", "Si vous saviez"]
+    "albums": [
+      {
+        "titre": "L’hiver",
+        "complement": 707200531
+      },
+      "Si vous saviez"
+    ]
   },
   {
     "nom": "R2",
@@ -554,7 +573,17 @@
   {
     "nom": "8ruki",
     "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
-    "albums": ["Steam", "Green Lobby", "8GANG", "INT8TION", "POURquoi!!", "Lobby"]
+    "albums": [
+      {
+        "titre": "Steam",
+        "complement": 95943672
+      },
+      "Green Lobby",
+      "8GANG",
+      "INT8TION",
+      "POURquoi!!",
+      "Lobby"
+    ]
   },
   {
     "nom": "Keeqaid",
@@ -614,6 +643,17 @@
   {
     "nom": "Zinée",
     "mbid": "f2459e43-64c8-4aab-8681-0741888f77ae",
-    "albums": ["Futée", "Cobalt", "Osmin", "bil"]
+    "albums": [
+      {
+        "titre": "Futée",
+        "complement": 186140312
+      },
+      {
+        "titre": "Cobalt",
+        "complement": 239488662
+      },
+      "Osmin",
+      "bil"
+    ]
   }
 ]

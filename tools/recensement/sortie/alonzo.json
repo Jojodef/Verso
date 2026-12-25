@@ -70,7 +70,17 @@
           "titre": "Dramatik Music",
           "duree": "4:30",
           "duree_ms": 270333,
-          "mbid": "562f8686-6ed6-4e89-a407-ae4a2d654404"
+          "mbid": "562f8686-6ed6-4e89-a407-ae4a2d654404",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Salif",
+              "mbid": "789edc91-6362-4e92-b8db-cd6b5456b176"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -78,7 +88,17 @@
           "titre": "Chacun son vice",
           "duree": "4:14",
           "duree_ms": 253986,
-          "mbid": "acebdc0a-590e-485b-b3f7-8113649c24bb"
+          "mbid": "acebdc0a-590e-485b-b3f7-8113649c24bb",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Ekla",
+              "mbid": "019e1fa7-62fc-419f-8a55-84d9b9aae2aa"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -126,7 +146,17 @@
           "titre": "C’est vrai",
           "duree": "4:43",
           "duree_ms": 283320,
-          "mbid": "714d5589-e953-4a47-ac12-44e087174bb7"
+          "mbid": "714d5589-e953-4a47-ac12-44e087174bb7",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Psy 4 de la Rime",
+              "mbid": "6be76035-ed0f-4cba-9e7d-a37002814d6a"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -142,7 +172,17 @@
           "titre": "Le Couz",
           "duree": "4:33",
           "duree_ms": 273080,
-          "mbid": "80ae1fbd-c31d-47a6-86d6-b6bf1d7fffb5"
+          "mbid": "80ae1fbd-c31d-47a6-86d6-b6bf1d7fffb5",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Lygne 26",
+              "mbid": "742b995b-8c85-4eba-9ee7-72ff6b2e56a1"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -166,7 +206,17 @@
           "titre": "Interlude",
           "duree": "0:42",
           "duree_ms": 42000,
-          "mbid": "24eda507-b683-4ca3-9dd2-7cedd0076635"
+          "mbid": "24eda507-b683-4ca3-9dd2-7cedd0076635",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Akhenaton",
+              "mbid": "55808e24-5150-4abd-b86b-7c3d7a080da3"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -182,7 +232,21 @@
           "titre": "Urgence",
           "duree": "5:10",
           "duree_ms": 309546,
-          "mbid": "c477285f-5737-4c1d-94a2-5fd57dd3bc4f"
+          "mbid": "c477285f-5737-4c1d-94a2-5fd57dd3bc4f",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Sale Équipe",
+              "mbid": "b95c8b04-1745-4527-b896-1336308c20de"
+            },
+            {
+              "nom": "Ghost Dog",
+              "mbid": "af1244ed-0a72-4f11-a6c1-fcc79f2bc52c"
+            }
+          ]
         }
       ]
     },
@@ -233,7 +297,17 @@
           "titre": "Même tarif",
           "duree": "3:35",
           "duree_ms": 214973,
-          "mbid": "ffbfb874-8cf3-4381-9c5d-c6ebf8dd4ee0"
+          "mbid": "ffbfb874-8cf3-4381-9c5d-c6ebf8dd4ee0",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
         },
         {
           "n": 3,
@@ -254,7 +328,17 @@
           "titre": "Dans son sac",
           "duree": "3:30",
           "duree_ms": 209773,
-          "mbid": "ef4db007-2d18-4378-92ae-9f1a2dee6dda"
+          "mbid": "ef4db007-2d18-4378-92ae-9f1a2dee6dda",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "n": 6,
@@ -275,7 +359,17 @@
           "titre": "Brinks",
           "duree": "4:04",
           "duree_ms": 244160,
-          "mbid": "6a8ef871-8dc9-4080-b15e-63542872ad3c"
+          "mbid": "6a8ef871-8dc9-4080-b15e-63542872ad3c",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Gradur",
+              "mbid": "ee3f3f84-e95f-4381-83b7-8165c022d760"
+            }
+          ]
         },
         {
           "n": 9,
@@ -296,7 +390,17 @@
           "titre": "Bronzé à vie",
           "duree": "3:59",
           "duree_ms": 238667,
-          "mbid": "5114fcbd-4f52-42e5-81f1-45047701e2ca"
+          "mbid": "5114fcbd-4f52-42e5-81f1-45047701e2ca",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Houssein",
+              "mbid": "1028612a-e401-4484-a9dc-a2ae533ac250"
+            }
+          ]
         },
         {
           "n": 12,
@@ -317,7 +421,17 @@
           "titre": "Merci",
           "duree": "3:00",
           "duree_ms": 239653,
-          "mbid": "5f49e37d-5f14-4477-9718-2a52667c70a5"
+          "mbid": "5f49e37d-5f14-4477-9718-2a52667c70a5",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Lacrim",
+              "mbid": "10df38da-1292-4881-bd96-c6dfead3934b"
+            }
+          ]
         },
         {
           "n": 15,
@@ -383,7 +497,17 @@
           "titre": "Ils le savent",
           "duree": "3:31",
           "duree_ms": 211413,
-          "mbid": "890ffc38-142c-475d-ad7d-66da4fe14b02"
+          "mbid": "890ffc38-142c-475d-ad7d-66da4fe14b02",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 4,
@@ -432,7 +556,17 @@
           "titre": "Madame Alonzo",
           "duree": "3:25",
           "duree_ms": 205280,
-          "mbid": "62d947cf-6cc3-4639-aa8c-4bf56ec707f1"
+          "mbid": "62d947cf-6cc3-4639-aa8c-4bf56ec707f1",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Leslie",
+              "mbid": "d8b5e5ff-3bbc-4a1b-a52c-bf6af0c6a7da"
+            }
+          ]
         },
         {
           "n": 11,
@@ -467,7 +601,17 @@
           "titre": "Oh My God",
           "duree": "3:33",
           "duree_ms": 213093,
-          "mbid": "855035e3-7827-4c7f-8b72-9249fd8e046f"
+          "mbid": "855035e3-7827-4c7f-8b72-9249fd8e046f",
+          "artistes": [
+            {
+              "nom": "Spike Miller",
+              "mbid": "fb18f141-5475-493a-98cd-851ec6cba404"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
         }
       ]
     },
@@ -505,7 +649,17 @@
           "titre": "100%",
           "duree": "2:09",
           "duree_ms": 129000,
-          "mbid": "af61dc97-3ef2-4d5c-9af8-265202418624"
+          "mbid": "af61dc97-3ef2-4d5c-9af8-265202418624",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Amel Bent",
+              "mbid": "b40f0299-fa59-41fb-80bb-cbc091c5452f"
+            }
+          ]
         },
         {
           "n": 2,
@@ -540,7 +694,17 @@
           "titre": "La paix n’a pas de prix",
           "duree": "3:50",
           "duree_ms": 230000,
-          "mbid": "bf0dd1d9-241c-4a81-8afd-471c6a27be2a"
+          "mbid": "bf0dd1d9-241c-4a81-8afd-471c6a27be2a",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
         },
         {
           "n": 7,
@@ -554,7 +718,17 @@
           "titre": "Ma famille",
           "duree": "3:50",
           "duree_ms": 230000,
-          "mbid": "4f5486c4-480d-4f25-b11f-76cf321ec764"
+          "mbid": "4f5486c4-480d-4f25-b11f-76cf321ec764",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
         },
         {
           "n": 9,
@@ -568,7 +742,17 @@
           "titre": "Dalé",
           "duree": "3:02",
           "duree_ms": 182000,
-          "mbid": "0ea9f58a-aafa-49f4-96bb-771a67b39db3"
+          "mbid": "0ea9f58a-aafa-49f4-96bb-771a67b39db3",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Lartiste",
+              "mbid": "507ccf29-0d49-4219-a1a2-1b98f8e91ad0"
+            }
+          ]
         },
         {
           "n": 11,
@@ -610,7 +794,17 @@
           "titre": "Feu d’artifice",
           "duree": "2:55",
           "duree_ms": 175000,
-          "mbid": "820ed9b8-dc9e-4467-9755-806db3b2ad41"
+          "mbid": "820ed9b8-dc9e-4467-9755-806db3b2ad41",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "MHD",
+              "mbid": "923b5d99-4020-40d8-9db5-1390986bb4cf"
+            }
+          ]
         },
         {
           "n": 17,
@@ -689,7 +883,17 @@
           "titre": "M.D.V",
           "duree": "2:55",
           "duree_ms": 175253,
-          "mbid": "75ae7410-7c9f-420c-8cc6-88cbde7ac278"
+          "mbid": "75ae7410-7c9f-420c-8cc6-88cbde7ac278",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Dadju",
+              "mbid": "ecca82a9-0b5f-4b01-86aa-6b9fe62b09fe"
+            }
+          ]
         },
         {
           "n": 5,
@@ -710,7 +914,17 @@
           "titre": "C’est Elle",
           "duree": "3:21",
           "duree_ms": 201333,
-          "mbid": "301654d3-66c5-429f-a9e4-07166babc1f5"
+          "mbid": "301654d3-66c5-429f-a9e4-07166babc1f5",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
         },
         {
           "n": 8,
@@ -731,7 +945,17 @@
           "titre": "Sur la moto",
           "duree": "2:46",
           "duree_ms": 166453,
-          "mbid": "bfef88fb-b299-4691-99b0-c6248bb23dbd"
+          "mbid": "bfef88fb-b299-4691-99b0-c6248bb23dbd",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 11,
@@ -766,7 +990,17 @@
           "titre": "Ça a changé",
           "duree": "3:26",
           "duree_ms": 205920,
-          "mbid": "042e4e67-a3d9-48e3-920f-eaad3ad8b108"
+          "mbid": "042e4e67-a3d9-48e3-920f-eaad3ad8b108",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
         },
         {
           "n": 16,
@@ -828,7 +1062,17 @@
           "titre": "Goyard",
           "duree": "3:33",
           "duree_ms": 212547,
-          "mbid": "004d9da2-6e3b-47dd-9391-1d89fe20b0eb"
+          "mbid": "004d9da2-6e3b-47dd-9391-1d89fe20b0eb",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -844,7 +1088,17 @@
           "titre": "280",
           "duree": "3:03",
           "duree_ms": 183360,
-          "mbid": "ce4e0959-da73-4ca5-b465-5fc25e0599ca"
+          "mbid": "ce4e0959-da73-4ca5-b465-5fc25e0599ca",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "ZKR",
+              "mbid": "f6e6bdb9-78fa-4953-9396-40431d75379a"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -852,7 +1106,17 @@
           "titre": "Ami ou ennemi",
           "duree": "3:23",
           "duree_ms": 202720,
-          "mbid": "48934e16-d4ad-41f8-b9df-ba6d75b768d8"
+          "mbid": "48934e16-d4ad-41f8-b9df-ba6d75b768d8",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -868,7 +1132,21 @@
           "titre": "Marié à la street",
           "duree": "3:39",
           "duree_ms": 218600,
-          "mbid": "2a35c278-599a-41ff-bcca-025bc701f755"
+          "mbid": "2a35c278-599a-41ff-bcca-025bc701f755",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Bosh",
+              "mbid": "5ed3a20b-5502-4fa4-8b1b-192aad588942"
+            },
+            {
+              "nom": "DA Uzi",
+              "mbid": "29c7887e-8d12-48a9-8cbb-19ae64f9857b"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -884,7 +1162,17 @@
           "titre": "Mayday",
           "duree": "2:14",
           "duree_ms": 134467,
-          "mbid": "b1238448-1bec-4119-a71a-74ddd54447b2"
+          "mbid": "b1238448-1bec-4119-a71a-74ddd54447b2",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Franglish",
+              "mbid": "ad29aaaf-c93b-4841-8730-380a2c85986a"
+            }
+          ]
         },
         {
           "disque": 1,
@@ -940,7 +1228,17 @@
           "titre": "Comme un loup",
           "duree": "2:57",
           "duree_ms": 177093,
-          "mbid": "2cbe1eff-39bf-454e-a839-7c132ef1e248"
+          "mbid": "2cbe1eff-39bf-454e-a839-7c132ef1e248",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Kofs",
+              "mbid": "745c1d3d-09d7-442a-aec5-a1f755fa82f8"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -948,7 +1246,21 @@
           "titre": "La Seleçao",
           "duree": "3:18",
           "duree_ms": 197520,
-          "mbid": "a23ae42c-cdde-46a8-8a60-6008d3baf7a1"
+          "mbid": "a23ae42c-cdde-46a8-8a60-6008d3baf7a1",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            },
+            {
+              "nom": "Naps",
+              "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -964,7 +1276,21 @@
           "titre": "Dinero",
           "duree": "3:21",
           "duree_ms": 201120,
-          "mbid": "db6efd38-158f-468b-ae72-7e848fce28ed"
+          "mbid": "db6efd38-158f-468b-ae72-7e848fce28ed",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Soolking",
+              "mbid": "530a9937-4229-4d7e-8457-4853d7d5dd7a"
+            },
+            {
+              "nom": "L’Algérino",
+              "mbid": "06197802-6234-4767-89f5-92197b763fe5"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -980,7 +1306,17 @@
           "titre": "Nineta",
           "duree": "2:59",
           "duree_ms": 178587,
-          "mbid": "1518222f-d350-4483-822c-768966886887"
+          "mbid": "1518222f-d350-4483-822c-768966886887",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Soso Maness",
+              "mbid": "4b069a10-27f6-49a4-95bf-09964ada481e"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1004,7 +1340,21 @@
           "titre": "Territoire",
           "duree": "3:04",
           "duree_ms": 184267,
-          "mbid": "fa9951ef-a7ff-45ca-afe1-a3846e0e29be"
+          "mbid": "fa9951ef-a7ff-45ca-afe1-a3846e0e29be",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "SAF",
+              "mbid": "d56050e0-3013-4a1a-bb15-96e34163e51a"
+            },
+            {
+              "nom": "Big Ben",
+              "mbid": "561f7f0f-340a-4bfb-9d81-850eaacfcef0"
+            }
+          ]
         },
         {
           "disque": 2,
@@ -1036,7 +1386,17 @@
           "titre": "Dernière fois",
           "duree": "3:46",
           "duree_ms": 226493,
-          "mbid": "16163671-4e1c-4835-8afb-4a881fc175b4"
+          "mbid": "16163671-4e1c-4835-8afb-4a881fc175b4",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Imen Es",
+              "mbid": "dc51567e-a9fe-4fd1-9724-9d0cca4af0d0"
+            }
+          ]
         }
       ]
     },
@@ -1146,21 +1506,55 @@
           "titre": "TOUT VA BIEN",
           "duree": "3:13",
           "duree_ms": 192960,
-          "mbid": "74d72e8c-b57b-4ed4-9454-e9827fe86cfe"
+          "mbid": "74d72e8c-b57b-4ed4-9454-e9827fe86cfe",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            },
+            {
+              "nom": "Naps",
+              "mbid": "ce155ad5-afc8-4398-bf38-c99f02cd0814"
+            }
+          ]
         },
         {
           "n": 10,
           "titre": "CIAO LA FRANCE",
           "duree": "3:02",
           "duree_ms": 181987,
-          "mbid": "715f320e-2de0-4471-a871-eb54dd9f1fc2"
+          "mbid": "715f320e-2de0-4471-a871-eb54dd9f1fc2",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Skinny Flex",
+              "mbid": "7eebf546-d54c-4ccd-a71f-1b72d53da5d3"
+            }
+          ]
         },
         {
           "n": 11,
           "titre": "J’AI GRANDI",
           "duree": "3:28",
           "duree_ms": 208267,
-          "mbid": "d9756b7c-53b7-471e-b0d9-5eeefd96c0b2"
+          "mbid": "d9756b7c-53b7-471e-b0d9-5eeefd96c0b2",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "FAYV",
+              "mbid": "2b264e54-5049-4f40-9167-bbebbd15e000"
+            }
+          ]
         },
         {
           "n": 12,
@@ -1256,7 +1650,17 @@
           "titre": "Couteau dans le dos",
           "duree": "2:40",
           "duree_ms": 160173,
-          "mbid": "e4a7c5ef-18d1-4cfe-ac45-4cccf1f0d25d"
+          "mbid": "e4a7c5ef-18d1-4cfe-ac45-4cccf1f0d25d",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "GIMS",
+              "mbid": "b2fbd053-4380-412c-95d2-35c6da8f1011"
+            }
+          ]
         },
         {
           "n": 5,
@@ -1277,7 +1681,17 @@
           "titre": "Tableau de bord",
           "duree": "2:32",
           "duree_ms": 152080,
-          "mbid": "aad8af60-c413-4e45-a545-4cb9b0aef144"
+          "mbid": "aad8af60-c413-4e45-a545-4cb9b0aef144",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
         },
         {
           "n": 8,
@@ -1298,7 +1712,17 @@
           "titre": "Toute la Noché",
           "duree": "2:55",
           "duree_ms": 174906,
-          "mbid": "957e78ff-3fc8-4a16-b436-6af272ceaee9"
+          "mbid": "957e78ff-3fc8-4a16-b436-6af272ceaee9",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
         },
         {
           "n": 11,
@@ -1326,7 +1750,17 @@
           "titre": "Scanné",
           "duree": "2:55",
           "duree_ms": 175146,
-          "mbid": "9927e1bb-b120-46d7-9c84-e1dc9e65b865"
+          "mbid": "9927e1bb-b120-46d7-9c84-e1dc9e65b865",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
         },
         {
           "n": 15,
@@ -1374,7 +1808,17 @@
           "titre": "Maintenant",
           "duree": "3:13",
           "duree_ms": 193480,
-          "mbid": "ec5d4ae5-bd8e-4332-9517-6aba1163a967"
+          "mbid": "ec5d4ae5-bd8e-4332-9517-6aba1163a967",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            }
+          ]
         },
         {
           "n": 2,
@@ -1395,21 +1839,51 @@
           "titre": "Nous revoilà",
           "duree": "2:23",
           "duree_ms": 142520,
-          "mbid": "d89d15d2-9f0e-447c-99fa-48ad240f8a5a"
+          "mbid": "d89d15d2-9f0e-447c-99fa-48ad240f8a5a",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Bamby",
+              "mbid": "ea5bf14b-7421-49a0-9132-e938f09dc0d6"
+            }
+          ]
         },
         {
           "n": 5,
           "titre": "Velar",
           "duree": "2:30",
           "duree_ms": 150213,
-          "mbid": "d7e6e94b-05f8-4797-8bcd-e08642d83d36"
+          "mbid": "d7e6e94b-05f8-4797-8bcd-e08642d83d36",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "L2B Gang",
+              "mbid": "fa5e4230-1c4c-439b-b55d-b068899b302e"
+            }
+          ]
         },
         {
           "n": 6,
           "titre": "Oh ma jolie",
           "duree": "2:15",
           "duree_ms": 135107,
-          "mbid": "e25e79d1-6b4a-4c29-9ae6-be84bb82ba9b"
+          "mbid": "e25e79d1-6b4a-4c29-9ae6-be84bb82ba9b",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Guy2Bezbar",
+              "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1"
+            }
+          ]
         },
         {
           "n": 7,
@@ -1430,7 +1904,17 @@
           "titre": "18 carats",
           "duree": "3:00",
           "duree_ms": 180027,
-          "mbid": "0818f94a-460a-47e4-99a1-a7feec650bbe"
+          "mbid": "0818f94a-460a-47e4-99a1-a7feec650bbe",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "RnBoi",
+              "mbid": "cbcf3a20-6178-4837-a37f-f4b6daaabd16"
+            }
+          ]
         },
         {
           "n": 10,
@@ -1451,21 +1935,51 @@
           "titre": "Truc de malade",
           "duree": "2:29",
           "duree_ms": 149333,
-          "mbid": "29cd5b7a-9a4b-434a-8047-974bff7ebea6"
+          "mbid": "29cd5b7a-9a4b-434a-8047-974bff7ebea6",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "KeBlack",
+              "mbid": "d03d13ab-c055-4028-80a1-c1329abf8550"
+            }
+          ]
         },
         {
           "n": 13,
           "titre": "L’avenir est flou",
           "duree": "2:40",
           "duree_ms": 160107,
-          "mbid": "d8963e80-c5cc-4d73-b8d2-1061daf55152"
+          "mbid": "d8963e80-c5cc-4d73-b8d2-1061daf55152",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "Timar",
+              "mbid": "77e39bf6-c28b-46e8-980c-bd6fe5c7d0f7"
+            }
+          ]
         },
         {
           "n": 14,
           "titre": "En goumin",
           "duree": "3:05",
           "duree_ms": 184613,
-          "mbid": "9b5e98e8-7e20-4d04-888a-a66ec3393cd0"
+          "mbid": "9b5e98e8-7e20-4d04-888a-a66ec3393cd0",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            }
+          ]
         },
         {
           "n": 15,
@@ -1493,7 +2007,25 @@
           "titre": "FAGNA BOOSTÉ",
           "duree": "3:14",
           "duree_ms": 194391,
-          "mbid": "9a6f609d-d78a-43e1-95f4-5299f8cc5384"
+          "mbid": "9a6f609d-d78a-43e1-95f4-5299f8cc5384",
+          "artistes": [
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            },
+            {
+              "nom": "SAF",
+              "mbid": "d56050e0-3013-4a1a-bb15-96e34163e51a"
+            },
+            {
+              "nom": "Lebeey",
+              "mbid": "d0cf66b5-0b2b-4c14-a87e-3a67fab5a634"
+            },
+            {
+              "nom": "Le Bigs",
+              "mbid": "d97d6810-7352-47fe-9928-f651a3b95eb1"
+            }
+          ]
         }
       ]
     }

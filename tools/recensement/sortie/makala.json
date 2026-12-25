@@ -1,0 +1,952 @@
+{
+  "id": "makala",
+  "nom": "Makala",
+  "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806",
+  "type": "Person",
+  "pays": "CH",
+  "zone": "Genève",
+  "debut": "1993-03-07",
+  "fin": null,
+  "genres": [
+    "alternative hip hop",
+    "experimental hip hop",
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Jordy Makala, dit Makala, né le 7 mars 1993 à Bienne (Suisse), est un rappeur, compositeur et réalisateur suisse d’origine congolaise.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Makala_(rappeur)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "La Clef",
+      "mbid": "0eaf407c-5a4c-413f-b28f-d3787da47526",
+      "type": "EP",
+      "date": "2013-11-08",
+      "annee": 2013,
+      "edition_utilisee": {
+        "mbid": "7b185aeb-7cf1-413a-8f6d-1a0101323f12",
+        "date": "2013-11-08",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2013-11-08",
+          "pays": "XW",
+          "titres": 11,
+          "precision": "2013 Free Digital Release"
+        },
+        {
+          "date": "2018-10-29",
+          "pays": "XW",
+          "titres": 11,
+          "precision": "2018 Digital Platform Rerelease"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0eaf407c-5a4c-413f-b28f-d3787da47526/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0eaf407c-5a4c-413f-b28f-d3787da47526/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Babidi",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "4e57d227-6009-4028-b004-6f50b0ebec91"
+        },
+        {
+          "n": 2,
+          "titre": "Makala",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "87bb9f5d-c91f-4076-a21f-038ce342eda4"
+        },
+        {
+          "n": 3,
+          "titre": "Arrogant",
+          "duree": "4:58",
+          "duree_ms": 298000,
+          "mbid": "176bf154-e08f-4cf2-ab73-fc077889d88d"
+        },
+        {
+          "n": 4,
+          "titre": "Banderas",
+          "duree": "4:06",
+          "duree_ms": 246000,
+          "mbid": "19a8fdee-aa7d-4979-9837-00126817d19d"
+        },
+        {
+          "n": 5,
+          "titre": "Sacrilège",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "566d5dca-d69b-46ea-992d-d2547731666c"
+        },
+        {
+          "n": 6,
+          "titre": "Black Dracula",
+          "duree": "4:31",
+          "duree_ms": 271000,
+          "mbid": "161d1d04-b7a7-4ea6-8935-51c7f4a44049"
+        },
+        {
+          "n": 7,
+          "titre": "Mamacita",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "595cb0cc-7725-4ff2-b568-ab9038db5e17"
+        },
+        {
+          "n": 8,
+          "titre": "Asie",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "998faddd-c5ff-4e1c-b804-ff6a91daeb77",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Criss",
+              "mbid": "b43a9e12-384b-4510-82d6-99e95dea5f05"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Voce",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "mbid": "8d1b8112-a390-49cf-b1f0-ad3c4214ccc6"
+        },
+        {
+          "n": 10,
+          "titre": "Mexico",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "71b2c545-eaa3-4d7c-8149-6aee37e08475"
+        },
+        {
+          "n": 11,
+          "titre": "Pink Flamingo",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "7c0afc70-1503-4dfe-b344-d7fe3077bb05"
+        }
+      ]
+    },
+    {
+      "titre": "Varaignée, Part. 1",
+      "mbid": "ab04409a-a8fa-40bb-a2b5-6916e96b0464",
+      "type": "Mixtape",
+      "date": "2014-08-24",
+      "annee": 2014,
+      "edition_utilisee": {
+        "mbid": "0c66c6c7-e032-4538-a770-786c37d66849",
+        "date": "2014-08-24",
+        "pays": "CH"
+      },
+      "editions": [
+        {
+          "date": "2014-08-24",
+          "pays": "CH",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ab04409a-a8fa-40bb-a2b5-6916e96b0464/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ab04409a-a8fa-40bb-a2b5-6916e96b0464/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Varaignée",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "5e01d073-6884-41b8-9a40-1e2a9d15c98d"
+        },
+        {
+          "n": 2,
+          "titre": "Jon Snow",
+          "duree": "4:24",
+          "duree_ms": 264000,
+          "mbid": "483d54b8-8fb0-402d-90d2-412d3a48b13c"
+        },
+        {
+          "n": 3,
+          "titre": "Pepele",
+          "duree": "4:29",
+          "duree_ms": 269000,
+          "mbid": "ae306e28-226f-4ea9-ad13-9bba35c9dec6"
+        },
+        {
+          "n": 4,
+          "titre": "Méchant",
+          "duree": "4:28",
+          "duree_ms": 268000,
+          "mbid": "8acff1aa-a401-435b-9252-eaf0c640950f",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Rico Tha Kid",
+              "mbid": "482a96e9-47ff-4547-8fca-78078435cdc0"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Face B",
+          "duree": "3:44",
+          "duree_ms": 224000,
+          "mbid": "a05bf5c5-73bb-4b1b-a8bb-febbcc7a50a4",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Ike",
+              "mbid": "85f40ab9-ab05-4b0b-a935-8d0e5719368c"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Introlude",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "0f2f225a-424f-4a08-a0d8-9175ca8f54bc"
+        },
+        {
+          "n": 7,
+          "titre": "Cadillac",
+          "duree": "5:54",
+          "duree_ms": 354000,
+          "mbid": "4a265d56-ed1b-440c-8159-9bf5ce560d25",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Rico Tha Kid",
+              "mbid": "adc113f8-0fee-4dde-94dc-722d82fa3f6e"
+            },
+            {
+              "nom": "Slim K",
+              "mbid": "fe9ca3c3-79be-46f2-bebf-daa9655456eb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Varaignée, Part. 2",
+      "mbid": "11e6825f-dea7-4b27-8c00-540478f1be37",
+      "type": "Mixtape",
+      "date": "2015-01-04",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "8b4c34ce-880c-448c-b43c-4418d6c2351c",
+        "date": "2015-01-04",
+        "pays": "CH"
+      },
+      "editions": [
+        {
+          "date": "2015-01-04",
+          "pays": "CH",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/11e6825f-dea7-4b27-8c00-540478f1be37/front-250",
+        "url_500": "https://coverartarchive.org/release-group/11e6825f-dea7-4b27-8c00-540478f1be37/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Shivû",
+          "duree": "4:45",
+          "duree_ms": 285000,
+          "mbid": "17a5daac-0f73-4580-a7e4-f73a407485db"
+        },
+        {
+          "n": 2,
+          "titre": "Hastalavista",
+          "duree": "4:22",
+          "duree_ms": 262000,
+          "mbid": "02290338-b930-4488-a11e-d301f3ecb602"
+        },
+        {
+          "n": 3,
+          "titre": "Ekinox",
+          "duree": "1:24",
+          "duree_ms": 84000,
+          "mbid": "dca45993-e59f-49b6-81c6-54d74e620cba"
+        },
+        {
+          "n": 4,
+          "titre": "Golf",
+          "duree": "4:49",
+          "duree_ms": 289000,
+          "mbid": "1d4dd0f1-e277-4094-acfd-a821ea77a953",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Steak mariné",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "9d96760a-c04c-47cd-bb75-23772756ca40",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Williman",
+              "mbid": "d5aca4f5-9acf-4824-a1ad-fd95d2dc41dc"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Escobarz",
+          "duree": "3:42",
+          "duree_ms": 222000,
+          "mbid": "c61dd0e5-1c1b-47d3-ad3e-853778510050"
+        },
+        {
+          "n": 7,
+          "titre": "Trapzik Mumbai",
+          "duree": "4:44",
+          "duree_ms": 284000,
+          "mbid": "84a60ec4-848d-4a6f-bd1e-1b397df1f0bf"
+        },
+        {
+          "n": 8,
+          "titre": "La clef",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "9ee337bd-669c-4554-a68d-9321bd2aa7ab"
+        }
+      ]
+    },
+    {
+      "titre": "Gun Love Fiction",
+      "mbid": "f2b34d2b-9da0-48e7-bf44-8ca5729cf87c",
+      "type": "EP",
+      "date": "2017-06-23",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "0151bba0-21cf-4e9c-8c75-e1167fca964c",
+        "date": "2017-06-23",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-06-23",
+          "pays": "FR",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f2b34d2b-9da0-48e7-bf44-8ca5729cf87c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f2b34d2b-9da0-48e7-bf44-8ca5729cf87c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Piscine privée",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "e67e3f5c-43c1-4760-88d6-3a9b34bb7ab2"
+        },
+        {
+          "n": 2,
+          "titre": "Strike Mood",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "ae4cca0a-6eef-4957-aac5-0b4347aa845b"
+        },
+        {
+          "n": 3,
+          "titre": "Gun Love Fiction",
+          "duree": "4:48",
+          "duree_ms": 288000,
+          "mbid": "8f68c996-0ee0-4b18-b183-15b68b8cc274"
+        },
+        {
+          "n": 4,
+          "titre": "Lazer Malvo",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "97baf66d-32ff-43d1-842d-0b1ab1a29132"
+        },
+        {
+          "n": 5,
+          "titre": "Algenubi",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "2fffe75d-0fd9-4409-82a3-0d68ee2970a9"
+        },
+        {
+          "n": 6,
+          "titre": "Oui oui xtndo",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "359d2b7c-9d1d-4251-b8bd-909052b7c753"
+        }
+      ]
+    },
+    {
+      "titre": "Radio Suicide",
+      "mbid": "0ae10f9a-1103-475b-b2fb-2c5927ea608e",
+      "type": "Album",
+      "date": "2019-06-21",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "592ade2e-c73d-486a-82f0-cf7937f5a430",
+        "date": "2019-06-21",
+        "pays": "CH"
+      },
+      "editions": [
+        {
+          "date": "2019-06-21",
+          "pays": "CH",
+          "titres": 21
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0ae10f9a-1103-475b-b2fb-2c5927ea608e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0ae10f9a-1103-475b-b2fb-2c5927ea608e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Savannah",
+          "duree": "1:33",
+          "duree_ms": 92976,
+          "mbid": "0168a545-98a8-441d-8e15-256cc2089bf0"
+        },
+        {
+          "n": 2,
+          "titre": "ICICÉLAO",
+          "duree": "3:34",
+          "duree_ms": 214063,
+          "mbid": "a1619ede-b46b-4255-8aea-08daafef32a5"
+        },
+        {
+          "n": 3,
+          "titre": "Bankable",
+          "duree": "2:52",
+          "duree_ms": 172121,
+          "mbid": "fc13ebcc-d0da-4dba-96d5-d5ed38748e38"
+        },
+        {
+          "n": 4,
+          "titre": "Goatier",
+          "duree": "2:12",
+          "duree_ms": 131852,
+          "mbid": "7ea401c9-02a0-447e-8d21-38b691d8bcdc"
+        },
+        {
+          "n": 5,
+          "titre": "Fashion Week",
+          "duree": "3:59",
+          "duree_ms": 238589,
+          "mbid": "2ce4cb8b-a9c8-4d12-9c1d-b55e2e181b42",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Rico TK",
+              "mbid": "94889169-717c-4a01-9f0e-3bec92ff5423"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Brigitte Barbade",
+          "duree": "4:35",
+          "duree_ms": 275084,
+          "mbid": "6e3b8112-d16f-4087-af77-97cbdc8206a5"
+        },
+        {
+          "n": 7,
+          "titre": "Big Boy Mak (Bimbo Version)",
+          "duree": "4:03",
+          "duree_ms": 243458,
+          "mbid": "63eae4db-462b-4f3c-9c2e-ba77fcd1c4b9"
+        },
+        {
+          "n": 8,
+          "titre": "Hit Machine",
+          "duree": "3:06",
+          "duree_ms": 185724,
+          "mbid": "f9c28e60-4bcc-4afe-bd5c-69db8bb9a7c5",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Ike Ortiz",
+              "mbid": "eabee777-713b-40be-8994-f0aaef91e309"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Radio Suicide",
+          "duree": "2:22",
+          "duree_ms": 141815,
+          "mbid": "86a0e947-bb1d-4b79-af48-a608305b03b1"
+        },
+        {
+          "n": 10,
+          "titre": "King Pistol",
+          "duree": "4:30",
+          "duree_ms": 269947,
+          "mbid": "bdceb644-d7b5-4681-a8fa-a5f330ed59b1",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Slimka",
+              "mbid": "6143579e-84ab-48dd-b793-969adc283bb1"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Margaret Dry",
+          "duree": "3:31",
+          "duree_ms": 211400,
+          "mbid": "2c7a7523-67df-4e83-af8b-5a7a08c715d2"
+        },
+        {
+          "n": 12,
+          "titre": "Civilisation",
+          "duree": "3:26",
+          "duree_ms": 206277,
+          "mbid": "840e2b24-eb58-4272-8a0e-15865885d101",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Varnish La Piscine",
+              "mbid": "b577c816-134a-45ea-89a9-da1cca59d221"
+            },
+            {
+              "nom": "Mr. Lacroix",
+              "mbid": "0e2d6a47-0fac-45e4-b04b-5ade9d5704c2"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Liberty",
+          "duree": "3:01",
+          "duree_ms": 181058,
+          "mbid": "768204ad-b0e6-41f5-951c-dee3c2c85eed"
+        },
+        {
+          "n": 14,
+          "titre": "Sad Boy",
+          "duree": "2:52",
+          "duree_ms": 172465,
+          "mbid": "6e8d5803-4ed1-4b24-96d6-6213641a9811"
+        },
+        {
+          "n": 15,
+          "titre": "Movie",
+          "duree": "3:04",
+          "duree_ms": 183985,
+          "mbid": "caa33395-2dd2-43dc-8357-3b5237213f83"
+        },
+        {
+          "n": 16,
+          "titre": "McEnroe",
+          "duree": "2:50",
+          "duree_ms": 170465,
+          "mbid": "386521a3-e47e-4024-bc43-1c10351119c5"
+        },
+        {
+          "n": 17,
+          "titre": "Tante VV",
+          "duree": "3:39",
+          "duree_ms": 219004,
+          "mbid": "04f18849-7d00-4111-8547-65d72639de5d"
+        },
+        {
+          "n": 18,
+          "titre": "S.O.S",
+          "duree": "4:05",
+          "duree_ms": 244603,
+          "mbid": "ede07789-120a-4729-a269-176f7cd81130",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Varnish La Piscine",
+              "mbid": "b577c816-134a-45ea-89a9-da1cca59d221"
+            }
+          ]
+        },
+        {
+          "n": 19,
+          "titre": "Nice Smile / Mr. Synopsis",
+          "duree": "3:31",
+          "duree_ms": 210875,
+          "mbid": "ecc525ab-c410-4f3d-8d02-246b4a19c15a"
+        },
+        {
+          "n": 20,
+          "titre": "Le roi de la Floride",
+          "duree": "2:46",
+          "duree_ms": 166334,
+          "mbid": "8aa9d966-8ab1-40f9-ab02-ac70d62fea96"
+        },
+        {
+          "n": 21,
+          "titre": "Outro",
+          "duree": "3:41",
+          "duree_ms": 220974,
+          "mbid": "e81afd1e-a39b-43f5-bde9-fd9acba1382a",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Varnish La Piscine",
+              "mbid": "b577c816-134a-45ea-89a9-da1cca59d221"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Chaos Kiss",
+      "mbid": "346ce963-236c-477d-8d69-ebaab1f3df92",
+      "type": "Album",
+      "date": "2022-04-01",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "3a88f52a-76cd-4166-8fbd-7907f87872f1",
+        "date": "2022-04-01",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-04-01",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/346ce963-236c-477d-8d69-ebaab1f3df92/front-250",
+        "url_500": "https://coverartarchive.org/release-group/346ce963-236c-477d-8d69-ebaab1f3df92/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro X6",
+          "duree": "1:59",
+          "duree_ms": 119000,
+          "mbid": "fcfd0560-00d9-456e-9859-eba28dcd1637",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Varnish La Piscine",
+              "mbid": "b577c816-134a-45ea-89a9-da1cca59d221"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "Intro SLR",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "mbid": "2c984003-02d1-4c17-aab9-b5a79c863b0f"
+        },
+        {
+          "n": 3,
+          "titre": "Viral",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "c7d073e8-0c42-4294-a3de-a22e36d37bec"
+        },
+        {
+          "n": 4,
+          "titre": "Les Barrages",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "722773a4-0ecd-4cc8-8f2c-0a8d7bf94981",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Daejmiy",
+              "mbid": "528a598a-1f2b-4576-93b3-583b67835439"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Budapest",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "c7625a57-e3ce-4bb7-bf84-3f26f384fcf3"
+        },
+        {
+          "n": 6,
+          "titre": "Gurlz Tower",
+          "duree": "3:58",
+          "duree_ms": 238000,
+          "mbid": "1c92c7fe-c8fc-4925-9798-962f03305bf9"
+        },
+        {
+          "n": 7,
+          "titre": "Lards",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "636116f5-7841-4b43-a62d-a9dd988a5290"
+        },
+        {
+          "n": 8,
+          "titre": "ZZ Predator",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "63b7ba93-a661-4084-9123-449670eb0fb3"
+        },
+        {
+          "n": 9,
+          "titre": "Prison Break",
+          "duree": "3:55",
+          "duree_ms": 235000,
+          "mbid": "f836bb57-f78c-49bb-b9f3-a5ffddd39b29"
+        },
+        {
+          "n": 10,
+          "titre": "Boss",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "a5ae63d7-3fec-4516-bd88-d8ccd2c478d2"
+        },
+        {
+          "n": 11,
+          "titre": "Insta Babies",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "5f31e880-9e86-4472-9316-aa779ae775e2"
+        },
+        {
+          "n": 12,
+          "titre": "Roger That",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "98cad444-30c3-4955-9a1d-f009fcff52a7",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Ill",
+              "mbid": "0ce48514-fea5-4d8c-9a3c-590920bc8566"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Belly",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "f795bede-8b17-4bf9-b233-0f5c9d99b713"
+        },
+        {
+          "n": 14,
+          "titre": "Al Dente",
+          "duree": "4:05",
+          "duree_ms": 245000,
+          "mbid": "c5869353-8ef9-478a-aeba-6bcebe1a0e6f"
+        },
+        {
+          "n": 15,
+          "titre": "Film d’action",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "9e92f195-c50e-40fa-97d6-d3e104f6330c",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Varnish La Piscine",
+              "mbid": "b577c816-134a-45ea-89a9-da1cca59d221"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Outrow",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "a50bdc2f-9ea6-4649-ab78-ad5b46b44ff5",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "Mairo",
+              "mbid": "c02f19ae-33b4-44c0-8cbf-d04d7c2ac5ee"
+            },
+            {
+              "nom": "Varnish La Piscine",
+              "mbid": "b577c816-134a-45ea-89a9-da1cca59d221"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "YAMOTO",
+      "mbid": "244c1f54-8663-4e6c-a5fe-e8816bc2535b",
+      "type": "Album",
+      "date": "2026-01-23",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "530eba4d-c183-47d5-9a79-b22e5f1fda00",
+        "date": "2026-01-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-01-23",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/244c1f54-8663-4e6c-a5fe-e8816bc2535b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/244c1f54-8663-4e6c-a5fe-e8816bc2535b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "YAMOTEMA",
+          "duree": "3:47",
+          "duree_ms": 226870,
+          "mbid": "abf3ef6d-d1ba-4c72-a5af-1d9733b0123f"
+        },
+        {
+          "n": 2,
+          "titre": "PRENDS SOIN DE TOI",
+          "duree": "3:20",
+          "duree_ms": 200304,
+          "mbid": "abbd0d3a-cd72-4c7d-8b29-8e8e1e59810d"
+        },
+        {
+          "n": 3,
+          "titre": "TRIBUS DISPARUES",
+          "duree": "4:25",
+          "duree_ms": 265180,
+          "mbid": "44ab190f-fac2-4064-a4b8-76a39b94a698"
+        },
+        {
+          "n": 4,
+          "titre": "LOKETO",
+          "duree": "4:41",
+          "duree_ms": 280543,
+          "mbid": "d338f6fb-e809-44f9-9673-30728444df82"
+        },
+        {
+          "n": 5,
+          "titre": "HOTEL YOTSUYA",
+          "duree": "3:09",
+          "duree_ms": 189307,
+          "mbid": "871b6d9b-d59d-4cf4-b789-279877e12296"
+        },
+        {
+          "n": 6,
+          "titre": "SLO’ JAM",
+          "duree": "4:20",
+          "duree_ms": 259697,
+          "mbid": "123a15c6-554e-4061-ac3e-c57b11d512dd",
+          "artistes": [
+            {
+              "nom": "Makala",
+              "mbid": "631fbbab-7bc2-48d2-a5ae-9ddc71756806"
+            },
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "DEMBOUZ",
+          "duree": "2:44",
+          "duree_ms": 164120,
+          "mbid": "fae8bbf5-aa6a-4c21-bb8b-09913ecc835f"
+        },
+        {
+          "n": 8,
+          "titre": "WHIM MASERATI",
+          "duree": "2:25",
+          "duree_ms": 145084,
+          "mbid": "098ee2f8-cfe8-4ad8-ada1-0353f8ba54f7"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-25T10:46:00.752Z"
+}

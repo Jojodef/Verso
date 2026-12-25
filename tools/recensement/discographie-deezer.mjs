@@ -81,6 +81,31 @@ export function trierDisques(disques, artiste, aujourdhui = new Date().toISOStri
   return { gardees, ecartees };
 }
 
+const duree = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+/**
+ * Complète un disque recensé sur MusicBrainz avec le même disque sur Deezer (`complement` dans artistes.json) : sa pochette
+ * quand Cover Art Archive n'en a pas, et les durées que MusicBrainz ne donne pas (titres au même nom). Rien d'autre.
+ */
+export function completer(album, disque) {
+  const siennes = new Map(disque.pistes.map(t => [base(t.title), Math.max(0, Math.round(Number(t.duration) || 0))]));
+  if (album.titres.filter(t => siennes.has(base(t.titre))).length * 2 < album.titres.length)
+    throw new Error(`« ${album.titre} » : « ${texte(disque.title)} » sur Deezer n’est pas le même disque`);
+  // titre rallongé sur Deezer (« Intro - La pression ») : seulement à la même place d’un disque de même longueur
+  const aSaPlace = (t, i) => {
+    const d = disque.pistes.length === album.titres.length && disque.pistes[i];
+    return d && base(d.title).startsWith(base(t.titre) + '-') ? siennes.get(base(d.title)) : 0;
+  };
+  const titres = album.titres.map((t, i) => {
+    const s = !t.duree && (siennes.get(base(t.titre)) || aSaPlace(t, i));
+    return s ? { ...t, duree: duree(s), duree_ms: s * 1000 } : t;
+  });
+  const img = POCHETTE.test(disque.cover_big || '') ? disque.cover_big : null;
+  const pochette =
+    album.pochette.existe === false && img ? { url_500: img, existe: true, source: 'Deezer' } : album.pochette;
+  return { ...album, titres, pochette };
+}
+
 /** Une parution Deezer au format des fichiers de sortie/ (lu par vers-catalogue.mjs). */
 export function fiche(p) {
   const img = POCHETTE.test(p.cover_big || '') ? p.cover_big : null;
@@ -107,7 +132,7 @@ export function fiche(p) {
           disque: disques > 1 ? t.disk_number : undefined,
           n: t.track_position || i + 1,
           titre: propre(t.title),
-          duree: s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : null,
+          duree: s ? duree(s) : null,
           duree_ms: s ? s * 1000 : null,
           deezer: t.id,
           extrait: !!t.preview,
