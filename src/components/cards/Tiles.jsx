@@ -115,3 +115,23 @@ export function SoundTile({ id, leaving = false }) {
     </article>
   );
 }
+
+/** Place d'une carte de son tant que les notes du compte ne sont pas lues : même gabarit que SoundTile, sans contenu. */
+export function SoundSkeleton() {
+  return (
+    <article className="tl sq" aria-hidden="true">
+      <div className="tlc">
+        <span className="sq-b sq-cv" />
+      </div>
+      <div className="sq-l sq-t">
+        <span className="sq-b" />
+      </div>
+      <div className="sq-l sq-m">
+        <span className="sq-b" />
+      </div>
+      <div className="sq-l sq-r">
+        <span className="sq-b" />
+      </div>
+    </article>
+  );
+}

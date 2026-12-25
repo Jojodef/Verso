@@ -9,7 +9,7 @@ import { isPropKey } from '../store/proposals.js';
 import { supabase } from '../lib/supabase.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import EdCard from '../components/cards/EdCard.jsx';
-import { AlbumTile, SoundTile } from '../components/cards/Tiles.jsx';
+import { AlbumTile, SoundSkeleton, SoundTile } from '../components/cards/Tiles.jsx';
 import { PlCard } from '../components/Proposals.jsx';
 import Search from '../components/Search.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -65,7 +65,7 @@ export default function Home() {
   const f = st.hf;
   const ids = useMemo(() => albumsOf(f), [f]);
   const filter = f === 'all' ? '' : FL[f];
-  const { hidden, leaving } = useHideRated();
+  const { hidden, leaving, attente } = useHideRated();
   const songs = songsWithPl(st),
     sons = soundsOf(
       ids,
@@ -135,8 +135,15 @@ export default function Home() {
             nav({ v: 'cat', cat: 'sons' });
           }}
         />
+        {attente ? (
+          <p className="sr-only" role="status">
+            Lecture de tes notes…
+          </p>
+        ) : null}
         <Row key={f} id="sons" list>
-          {sons.length ? (
+          {attente ? (
+            [1, 2, 3].map(n => <SoundSkeleton key={'sq' + n} />)
+          ) : sons.length ? (
             sons.map(i => <SoundTile key={i} id={i} leaving={leaving(i)} />)
           ) : ratedOf(ids, st.r).length ? (
             <Empty title="Tout est noté ici">Tes notes sont dans « Voir tout », filtre « Notés ».</Empty>

@@ -1,6 +1,6 @@
 /* « Voir tout » de l'accueil : tous les albums, ou tous les sons à noter, du raccourci choisi (st.hf). */
 import { useMemo } from 'react';
-import { AlbumTile, SoundTile } from '../components/cards/Tiles.jsx';
+import { AlbumTile, SoundSkeleton, SoundTile } from '../components/cards/Tiles.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import { useApp } from '../store/AppContext.jsx';
@@ -12,10 +12,11 @@ import { useHideRated } from '../store/useHideRated.js';
 export default function Catalogue() {
   const { st, dispatch } = useApp();
   const nav = useNav();
-  const { hidden, leaving } = useHideRated();
+  const { hidden, leaving, attente } = useHideRated();
   const sons = st.cat === 'sons',
     done = sons && st.sf === 'done'; // sons : à noter, ou déjà notés
   const ids = useMemo(() => albumsOf(st.hf), [st.hf]);
+  const wait = sons && attente; // notes du compte pas encore lues : ni liste ni compte
   const noted = sons ? ratedOf(ids, st.r) : [];
   const list = !sons
     ? sansSingles(ids)
@@ -46,17 +47,25 @@ export default function Catalogue() {
         Découvrir
       </button>
       <h1 className="sec-t mt-1">{!sons ? 'Albums' : done ? 'Sons notés' : 'Sons à noter'}</h1>
-      <p className="mut meta mb-4">
-        {list.length} {sons ? (list.length > 1 ? 'sons' : 'son') : list.length > 1 ? 'albums' : 'album'}
+      <p className="mut meta mb-4" role={wait ? 'status' : undefined}>
+        {wait
+          ? 'Lecture de tes notes…'
+          : `${list.length} ${sons ? (list.length > 1 ? 'sons' : 'son') : list.length > 1 ? 'albums' : 'album'}`}
         {st.hf === 'all' ? '' : ' · ' + FL[st.hf]}
       </p>
       {sons ? (
         <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Sons à noter ou déjà notés">
           {chip('todo', 'À noter')}
-          {chip('done', `Notés (${noted.length})`)}
+          {chip('done', wait ? 'Notés' : `Notés (${noted.length})`)}
         </div>
       ) : null}
-      {list.length ? (
+      {wait ? (
+        <div className="tlg">
+          {[1, 2, 3, 4].map(n => (
+            <SoundSkeleton key={'sq' + n} />
+          ))}
+        </div>
+      ) : list.length ? (
         <div className="tlg" role="list">
           {list.map(i =>
             sons ? <SoundTile key={i} id={i} leaving={!done && leaving(i)} /> : <AlbumTile key={i} id={i} />

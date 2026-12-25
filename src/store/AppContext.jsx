@@ -17,15 +17,18 @@ import {
   syncXp,
 } from '../lib/cloud.js';
 import { dbError } from '../lib/db-error.js';
-import { supabase } from '../lib/supabase.js';
+import { sessionGardee, supabase } from '../lib/supabase.js';
 import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
 import { initialState, reducer } from './reducer.js';
 
 const AppContext = createContext(null);
 
+// session gardée : le compte est « en lecture » dès le premier affichage, pour ne rien montrer que ses notes retireraient
+const depart = () => ({ ...initialState(), cpt: sessionGardee() ? 'lecture' : null });
+
 export function AppProvider({ children }) {
-  const [st, dispatch] = useReducer(reducer, undefined, initialState);
+  const [st, dispatch] = useReducer(reducer, undefined, depart);
   // Compte connecté : `user` (ref, pour les effets) et `last`, la dernière version connue côté serveur de chaque donnée.
   const user = useRef(null);
   const last = useRef({
