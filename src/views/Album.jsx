@@ -17,7 +17,7 @@ import { Upvote } from '../components/cards/StoryCard.jsx';
 import { PropVote, Report, Valid } from '../components/Proposals.jsx';
 import { SpecBadge } from '../components/Prestige.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
-import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
+import { CertTag, DetailHero, DetailStats, DetailTitle, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Avatar, Bdg, Empty, Hb, Wf } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
@@ -494,7 +494,7 @@ export default function Album() {
           {a.kd} · {a.y} · {a.gn}
           <CertTag c={a.certification} />
         </p>
-        <h1 className="dp">{a.t}</h1>
+        <DetailTitle t={a.t} />
         <p className="text-lg">
           <ArtistLinks id={id} />
         </p>

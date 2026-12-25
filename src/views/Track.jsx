@@ -10,7 +10,7 @@ import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { PlCard, SongProposals } from '../components/Proposals.jsx';
-import { CertTag, DetailHero, DetailStats, RateBar } from '../components/DetailParts.jsx';
+import { CertTag, DetailHero, DetailStats, DetailTitle, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
@@ -62,7 +62,7 @@ export default function Track() {
           · {al.y}
           <CertTag c={s.certification} />
         </p>
-        <h1 className="dp">{s.t}</h1>
+        <DetailTitle t={s.t} />
         <p className="text-lg">
           <ArtistLinks id={id} />
         </p>

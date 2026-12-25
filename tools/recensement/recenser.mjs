@@ -38,7 +38,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { completer, discographieDeezer } from './discographie-deezer.mjs';
+import { completer, discographieDeezer, dureeMs } from './discographie-deezer.mjs';
 import { deezer } from '../../scripts/sync-frise.mjs';
 import { pochetteRepond } from './pochette.mjs';
 
@@ -165,8 +165,6 @@ const propre = s =>
     .replace(/\s+/g, ' ')
     .trim();
 const slug = s => cle(s).replace(/ /g, '-');
-const duree = ms =>
-  ms ? Math.floor(ms / 60000) + ':' + String(Math.round((ms % 60000) / 1000) % 60).padStart(2, '0') : null;
 const annee = d => (d && /^\d{4}/.test(d) ? parseInt(d.slice(0, 4), 10) : null);
 
 /** Crédit MusicBrainz (« artist-credit ») : [{ nom, mbid }]. */
@@ -277,7 +275,7 @@ async function detailAlbum(g) {
           disque: disques.length > 1 ? m.position : undefined,
           n: parseInt(t.number, 10) || t.position,
           titre: propre(t.title),
-          duree: duree(t.length),
+          duree: dureeMs(t.length),
           duree_ms: t.length || null,
           mbid: t.recording?.id || null,
           ...(plus && c.length > 1 ? { artistes: c } : {}),

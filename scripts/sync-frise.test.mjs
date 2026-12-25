@@ -60,6 +60,17 @@ test('les éditions d’un disque ont la même base', () => {
   assert.equal(base('Rien (feat. Untel)'), 'rien');
   assert.notEqual(base('M.I.L.S 2.0'), base('M.I.L.S 3.0'));
 });
+test('une édition anniversaire d’un disque déjà au catalogue n’est pas un nouveau disque', () => {
+  const titre = 'Zombie Life (10 Years Anniversary)';
+  assert.equal(base(titre), base('Zombie Life'));
+  const { gardees } = trierParutions([{ id: 1, title: titre, release_date: '2026-11-04', record_type: 'album' }], {
+    depuis: '2026-11-01',
+    jusqua: '2026-12-23',
+    connus: new Set(['album|zombie-life']),
+    vus: new Set(),
+  });
+  assert.deepEqual(gardees, []);
+});
 test('parutions : fenêtre, doublons, rééditions et versions dérivées', () => {
   const p = (id, title, release_date, record_type = 'album') => ({ id, title, release_date, record_type });
   const { gardees } = trierParutions(

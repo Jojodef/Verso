@@ -9,6 +9,7 @@ import { EXTRAITS } from '../src/data/extraits.js';
 import { MEDIAS } from '../src/data/medias.js';
 import { EVENEMENTS, FRISE, SORTIES } from '../src/data/frise-evenements.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from '../src/data/sync-auto.js';
+import { FUSIONS, actuel } from '../src/data/fusions.js';
 import { slug } from '../src/lib/slug.js';
 import { SNEP } from '../src/data/certifications.js';
 import { SNEP_ALBUMS } from '../src/data/certifications-albums.js';
@@ -59,11 +60,11 @@ for (const [id, s] of Object.entries(S)) {
   if (!vus.has(id)) err(id, 'son absent de toute tracklist');
 }
 for (const [id, c] of [...Object.entries(SNEP), ...Object.entries(CERTIFS_AUTO)]) {
-  if (!AL[id] && !S[id]) err(id, 'certification d’un identifiant inconnu (certifications.js)');
+  if (!AL[actuel(id)] && !S[actuel(id)]) err(id, 'certification d’un identifiant inconnu (certifications.js)');
   if (!Object.hasOwn(CERTIFS, c.certification)) err(id, `certification inconnue (${c.certification})`);
 }
 for (const [id, c] of Object.entries(SNEP_ALBUMS)) {
-  if (!AL[id]) err(id, 'certification d’un album inconnu (certifications-albums.js)');
+  if (!AL[actuel(id)]) err(id, 'certification d’un album inconnu (certifications-albums.js)');
   if (!certOf(c.certification)) err(id, `certification inconnue (${c.certification})`);
   if (!/^\d{4}(-\d{2}){0,2}$/.test(c.constat || '')) err(id, `date de constat invalide (${c.constat})`);
   if (!estSourceSnep(c.src)) err(id, 'certification sans source SNEP (certifications-albums.js)');
@@ -76,6 +77,13 @@ for (const [id, m] of Object.entries(MEDIAS)) {
   if (!S[id]) err(id, 'médias d’un identifiant inconnu (medias.js)');
   else if ((m.youtubeUrl && !mediaOf(S[id]).yt) || (m.soundcloudUrl && !mediaOf(S[id]).sc))
     err(id, 'adresse YouTube ou SoundCloud invalide');
+}
+
+// disques fusionnés : l'ancien a disparu, ce qui le remplace existe
+for (const { retire, garde, sons } of FUSIONS) {
+  if (AL[retire] || !AL[garde]) err(retire, `fusion non appliquée vers ${garde} (fusions.js)`);
+  for (const [ancien, neuf] of Object.entries(sons))
+    if (S[ancien] || S[neuf]?.al !== garde) err(ancien, `fusion : ${neuf} n’est pas un son de ${garde} (fusions.js)`);
 }
 
 // plusieurs artistes : au moins deux, connus, sans doublon, le principal en tête ; un son garde ceux de son album

@@ -1,6 +1,7 @@
 /* Lecture et écriture des données d'un compte (profil, notes, avis, favoris, liste, écoutes, explications, XP, punchlines, edits) dans Supabase.
    Chaque fonction d'écriture renvoie null si tout va bien, sinon un message d'erreur. */
 import { AL, P, S, artistLine } from '../data/index.js';
+import { actuel, anciensDe } from '../data/fusions.js';
 import { cleanEdit } from '../store/edits.js';
 import { cleanAnn, cleanPl, isPropKey, propKey } from '../store/proposals.js';
 import { dbError } from './db-error.js';
@@ -15,6 +16,13 @@ const split = k => [TYPE[k[0]], k.slice(2)];
 /** L'album ou le son existe-t-il encore dans le catalogue ? (sinon on ignore la ligne, sans la supprimer du compte) */
 const known = x => Object.hasOwn(x.item_type === 'album' ? AL : S, x.item_id);
 const keyOf = x => PREFIX[x.item_type] + x.item_id;
+
+/** Lignes du compte sous les identifiants d'aujourd'hui (disques fusionnés, data/fusions.js). Les anciennes passent devant :
+ * si un titre a les deux, la ligne du nouvel identifiant l'emporte. */
+const aJour = rows =>
+  [true, false].flatMap(ancienne =>
+    rows.filter(x => (actuel(x.item_id) !== x.item_id) === ancienne).map(x => ({ ...x, item_id: actuel(x.item_id) }))
+  );
 
 /** Marques d'un titre : champ de l'état de l'app → `kind` de la table saves. */
 const SAVES = { f: 'fav', q: 'list', l: 'heard' };
@@ -78,8 +86,9 @@ export async function fetchAccount(uid) {
   ]);
   const err = p.error || l.error;
   if (err) throw err;
-  const r = ratings.filter(known);
-  const marks = kind => Object.fromEntries(saves.filter(x => x.kind === kind && known(x)).map(x => [keyOf(x), true]));
+  const r = aJour(ratings).filter(known),
+    garde = aJour(saves).filter(known);
+  const marks = kind => Object.fromEntries(garde.filter(x => x.kind === kind).map(x => [keyOf(x), true]));
   return {
     username: p.data.username,
     xp: p.data.xp,
@@ -109,7 +118,7 @@ export async function fetchAccount(uid) {
       .filter(x => x.kind !== 'reponse')
       .map(x => cleanAnn({ id: x.id, k: x.punchline_id, kind: x.kind, text: x.text, q: x.quote, d: x.created_at }))
       .filter(Boolean),
-    xe: Object.fromEntries(events.map(x => [x.kind + ':' + x.ref, 1])),
+    xe: Object.fromEntries(events.map(x => [x.kind + ':' + actuel(x.ref), 1])), // pas d'XP une 2e fois après une fusion
     pl: l.data
       .map(x =>
         cleanPl({
@@ -265,8 +274,19 @@ export async function syncRatings(uid, prevR, nextR, prevX, nextX) {
       }
       if (error) return error.message;
     }
-    for (const [t, id] of del) {
-      const { error } = await supabase.from('ratings').delete().eq('user_id', uid).eq('item_type', t).eq('item_id', id);
+    // supprimé : toutes ses lignes ; réécrit : celles restées sous un ancien identifiant, sinon elles reviendraient
+    const perimees = [
+      ...del.map(([t, id]) => [t, [id, ...anciensDe(id)]]),
+      ...up.map(x => [x.item_type, anciensDe(x.item_id)]),
+    ];
+    for (const [t, ids] of perimees) {
+      if (!ids.length) continue;
+      const { error } = await supabase
+        .from('ratings')
+        .delete()
+        .eq('user_id', uid)
+        .eq('item_type', t)
+        .in('item_id', ids);
       if (error) return error.message;
     }
   } catch (e) {
@@ -294,8 +314,13 @@ export async function syncSaves(uid, prev, next) {
         .upsert(add, { onConflict: 'user_id,kind,item_type,item_id', ignoreDuplicates: true });
       if (error) return error.message;
     }
-    for (const x of del) {
-      const { error } = await supabase.from('saves').delete().match(x);
+    for (const { item_id, ...x } of del) {
+      // avec la ligne d'un ancien identifiant, sinon le favori reviendrait
+      const { error } = await supabase
+        .from('saves')
+        .delete()
+        .match(x)
+        .in('item_id', [item_id, ...anciensDe(item_id)]);
       if (error) return error.message;
     }
   } catch (e) {
@@ -365,6 +390,7 @@ export async function fetchCommunity(uid) {
     ux[x.profiles.username] = x.profiles.xp;
   }
   const pc = prop
+    .map(x => ({ ...x, item_id: actuel(x.item_id) }))
     .filter(x => x.profiles && Object.hasOwn(S, x.item_id))
     .map(x => {
       // texte écrit par un autre : mêmes contrôles qu'à la relecture du stockage ; titre et artiste viennent du catalogue

@@ -49,10 +49,10 @@ export const base = t =>
     texte(t)
       .replace(/[([]\s*(feat|ft|avec|with)\b[^)\]]*[)\]]/gi, '')
       .replace(
-        /[([][^)\]]*(edition|édition|réédition|deluxe|bonus|version|remaster|anniversaire|explicit)[^)\]]*[)\]]/gi,
+        /[([][^)\]]*(edition|édition|réédition|deluxe|bonus|version|remaster|anniversaire|anniversary|explicit)[^)\]]*[)\]]/gi,
         ''
       )
-      .replace(/\s+[-–:]\s+[^-–:]*(edition|édition|réédition|deluxe|remaster|anniversaire)[^-–:]*$/i, '')
+      .replace(/\s+[-–:]\s+[^-–:]*(edition|édition|réédition|deluxe|remaster|anniversaire|anniversary)[^-–:]*$/i, '')
   );
 const EDITION = t => base(t) !== slug(texte(t).replace(/[([]\s*(feat|ft|avec|with)\b[^)\]]*[)\]]/gi, ''));
 export const DERIVE =

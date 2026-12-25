@@ -8,6 +8,7 @@ import { CERTIFS } from '../lib/certif.js';
 import { joinNames } from '../lib/names.js';
 import { slug } from '../lib/slug.js';
 import { FRISE as FRISE_MAIN, SORTIES as SORTIES_MAIN } from './frise-evenements.js';
+import { FUSIONS, actuel } from './fusions.js';
 import { ALBUMS_AUTO, CERTIFS_AUTO, EVENEMENTS_AUTO, SONS_AUTO } from './sync-auto.js';
 
 /* Artistes recensés (src/data/recense.js, généré par tools/recensement). */
@@ -23,6 +24,16 @@ const SORTIES_RECENSEES = Object.fromEntries(
 Object.entries(ALBUMS_AUTO).forEach(([id, { sortie, ...a }]) => (AL[id] = a));
 Object.assign(S, SONS_AUTO);
 
+/* Disques en double (voir fusions.js) : la réédition disparaît, ses titres nouveaux passent à la fin du disque gardé. */
+for (const { retire, garde, sons } of FUSIONS) {
+  if (!AL[retire] || !AL[garde]) continue;
+  const bonus = AL[retire].tr.filter(id => !Object.hasOwn(sons, id));
+  bonus.forEach(id => (S[id] = { ...S[id], al: garde }));
+  Object.keys(sons).forEach(id => delete S[id]);
+  AL[garde] = { ...AL[garde], tr: [...AL[garde].tr, ...bonus] };
+  delete AL[retire];
+}
+
 /* Clips YouTube et exclus SoundCloud : champs youtubeUrl / soundcloudUrl ajoutés aux sons (voir medias.js). */
 Object.entries(MEDIAS).forEach(([id, m]) => {
   if (!S[id]) return;
@@ -36,7 +47,7 @@ Object.entries(MEDIAS).forEach(([id, m]) => {
    l'affichage (lib/certif.js). */
 const RANGS = Object.keys(CERTIFS);
 [SNEP, SNEP_ALBUMS, CERTIFS_AUTO].flatMap(Object.entries).forEach(([id, c]) => {
-  const o = AL[id] || S[id];
+  const o = AL[actuel(id)] || S[actuel(id)];
   if (o && !(RANGS.indexOf(o.certification) > RANGS.indexOf(c.certification))) o.certification = c.certification;
 });
 
@@ -58,7 +69,7 @@ export const FRISE = Object.fromEntries(
 export const SORTIES = {
   ...SORTIES_RECENSEES,
   ...SORTIES_MAIN,
-  ...Object.fromEntries(Object.entries(ALBUMS_AUTO).map(([id, a]) => [id, a.sortie])),
+  ...Object.fromEntries(Object.entries(ALBUMS_AUTO).flatMap(([id, a]) => (AL[id] ? [[id, a.sortie]] : []))),
 };
 
 /* Plusieurs artistes crédités. `ar` (et `reel.artiste`) reste l'artiste principal ; `artistIds`, facultatif, les donne tous,
