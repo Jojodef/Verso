@@ -447,6 +447,15 @@ body[data-v='home']::before {
   display: flex;
   align-items: center;
 }
+/* « Mes dernières notes » (profil) : ma note, vinyles et chiffre */
+.srow-ma {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  color: var(--ot);
+  font-size: 0.75rem;
+}
 .srow-n {
   display: flex;
   flex-direction: column;
@@ -810,6 +819,13 @@ body[data-v='home']::before {
   background: color-mix(in srgb, var(--or) 12%, transparent);
   color: var(--tx);
   font-weight: 700;
+}
+/* très petit écran : « Chasseur » tient dans son quart de largeur */
+@media (max-width: 359px) {
+  .lad div {
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
+  }
 }
 
 /* paroles : lignes à décrypter */

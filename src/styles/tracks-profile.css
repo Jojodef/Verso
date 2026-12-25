@@ -2,23 +2,6 @@
    Ordre de chargement : celui de index.html (la cascade en dépend). */
 
 /* les sons à côté des albums (tuiles, fiche d’un son) et onglet Profil */
-.kd {
-  position: absolute;
-  z-index: 3;
-  bottom: 0.5rem;
-  left: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.1rem 0.5rem;
-  border-radius: var(--r-pill);
-  background: #000a;
-  color: #fff;
-  font: 700 0.64rem/1.5 var(--fu);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-}
 .tlk {
   display: block;
   min-width: 0;
@@ -118,7 +101,92 @@
     height: 3.25rem;
     font-size: 1.3rem;
   }
-  .num.pfn {
-    font-size: 1.25rem;
+}
+
+/* les six compteurs du profil : deux lignes de trois sur téléphone, une de six ailleurs ; chiffres sobres, pour ne pas
+   refaire les grands nombres ambre du Récap */
+.pfs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem 0.5rem;
+  margin-block: 1rem;
+  padding-block: 1.1rem;
+  border-block: 1px solid var(--line);
+  text-align: center;
+}
+.pfs > div {
+  display: flex;
+  flex-direction: column-reverse; /* le chiffre au-dessus, le nom lu en premier */
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+.pfs dt {
+  color: var(--mut);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.pfs dd {
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+@media (min-width: 640px) {
+  .pfs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-block: 1.5rem;
+  }
+}
+
+/* onglets du profil : défilement de côté, fondu au bord où il en reste (voir ScrollTabs.jsx) */
+.ptabs {
+  --fade: 24px;
+  display: flex;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.ptabs::-webkit-scrollbar {
+  display: none;
+}
+.ptabs .tab {
+  flex: none;
+  min-height: 2.75rem;
+}
+.ptabs .tab:last-child {
+  margin-right: 0;
+}
+.ptabs.more-r {
+  mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade)), transparent);
+}
+.ptabs.more-l {
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade));
+}
+.ptabs.more-l.more-r {
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+@media (max-width: 639px) {
+  /* bord à bord : les cinq premiers onglets tiennent entiers, même à 320 px */
+  .ptabs {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+  .ptabs .tab {
+    margin-right: 0.8rem;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 359px) {
+  .ptabs {
+    --fade: 14px;
+  }
+  .ptabs .tab {
+    margin-right: 0.45rem;
+    font-size: 0.8125rem;
+  }
+}
+@media (min-width: 640px) {
+  .ptabs {
+    margin-bottom: 1.5rem;
   }
 }

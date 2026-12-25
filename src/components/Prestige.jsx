@@ -1,16 +1,7 @@
 /* Prestige communautaire : vinyle de collection, spécialités par artiste, badges de défricheur (calcul : store/prestige.js). */
 import { useState } from 'react';
 import { useApp } from '../store/AppContext.jsx';
-import {
-  BEST_BONUS,
-  MIN_VOTES,
-  TIERS,
-  pioneer,
-  reputation,
-  specLabel,
-  specialties,
-  specialty,
-} from '../store/prestige.js';
+import { MIN_VOTES, TIERS, pioneer, specLabel, specialties, specialty, vinylOf } from '../store/prestige.js';
 import Icon from './ui/Icon.jsx';
 
 /** Badge discret à côté d'un pseudo : spécialité de `u` sur l'artiste `ar` (un nom, ou plusieurs : la meilleure) ; rien
@@ -34,7 +25,7 @@ export function SpecBadge({ u, ar }) {
 export function PrestigePanel() {
   const { st, dispatch } = useApp();
   const [open, setOpen] = useState(false);
-  const r = reputation(st);
+  const r = vinylOf(st);
   return (
     <section className="pn rc prs" aria-label="Vinyle de collection et badges">
       <div className="prs-a">
@@ -47,9 +38,9 @@ export function PrestigePanel() {
           <div
             className="bar mt-1.5"
             role="progressbar"
-            aria-valuenow={r.pts}
+            aria-valuenow={r.xp}
             aria-valuemin={r.tier[0]}
-            aria-valuemax={r.next ? r.next[0] : r.pts}
+            aria-valuemax={r.next ? r.next[0] : r.xp}
             aria-label={r.next ? 'Progression vers ' + r.next[2] : 'Dernier palier atteint'}
           >
             <i style={{ width: r.pct + '%' }} />
@@ -58,13 +49,13 @@ export function PrestigePanel() {
             {r.next ? (
               <>
                 <b>
-                  <span className="num">{r.pts}</span> / <span className="num">{r.next[0]}</span>
+                  <span className="num">{r.xp}</span> / <span className="num">{r.next[0]}</span>
                 </b>{' '}
-                pts → {r.next[2]}
+                XP → {r.next[2]}
               </>
             ) : (
               <>
-                <b className="num">{r.pts}</b> pts · dernier palier atteint
+                <b className="num">{r.xp}</b> XP · dernier palier atteint
               </>
             )}
           </p>
@@ -87,31 +78,30 @@ export function PrestigePanel() {
   );
 }
 
-/** Contenu du volet : comment on gagne de la réputation, les paliers, les spécialités et le défricheur. */
+/** Contenu du volet : ce qui fait avancer le vinyle, les paliers, les spécialités et le défricheur. */
 function Rules() {
   const { st } = useApp();
-  const r = reputation(st),
+  const r = vinylOf(st),
     specs = specialties(st);
   return (
     <>
       <p className="text-sm">
-        <b className="num">{r.pts}</b> point{r.pts > 1 ? 's' : ''} de réputation
+        <b className="num">{r.xp}</b> XP
         {r.next ? (
           <>
             {' '}
-            · encore <b>{r.next[0] - r.pts}</b> pour <b>{r.next[2]}</b>
+            · encore <b>{r.next[0] - r.xp}</b> pour <b>{r.next[2]}</b>
           </>
         ) : null}
       </p>
       <p className="mut mt-1 text-xs">
-        Seuls les autres t’en donnent : 1 par vote reçu (une punchline proposée compte dès qu’elle est validée),{' '}
-        {BEST_BONUS} de plus par « Meilleure explication ».
+        Le vinyle suit tes XP, le même compteur qu’en haut du profil. Comment en gagner : onglet « Références ».
       </p>
       <ol className="lad" aria-label="Paliers">
         {TIERS.map(t => (
-          <li key={t[1]} className={(r.pts >= t[0] ? 'd' : '') + (t === r.tier ? ' c' : '')}>
+          <li key={t[1]} className={(r.xp >= t[0] ? 'd' : '') + (t === r.tier ? ' c' : '')}>
             <b className="block">{t[2]}</b>
-            {t[0]} pts
+            {t[0]} XP
           </li>
         ))}
       </ol>
