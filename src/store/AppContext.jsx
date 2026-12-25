@@ -20,6 +20,7 @@ import { dbError } from '../lib/db-error.js';
 import { sessionGardee, supabase } from '../lib/supabase.js';
 import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
+import { saveStudio } from './studio.js';
 import { initialState, reducer } from './reducer.js';
 
 const AppContext = createContext(null);
@@ -264,6 +265,18 @@ export function AppProvider({ children }) {
         m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Ton edit reste visible jusqu’à la fermeture de la page.',
       });
   }, [st.ned, st.el, st.user]);
+
+  // le studio d'écoute (disques exposés, thème) reste sur l'appareil, avec ou sans compte
+  const studio = useRef(st.studio);
+  useEffect(() => {
+    if (studio.current === st.studio) return;
+    studio.current = st.studio;
+    if (!saveStudio(st.studio))
+      dispatch({
+        type: 'toast',
+        m: 'Enregistrement impossible : le stockage du navigateur est plein ou bloqué. Ton studio reste tel quel jusqu’à la fermeture de la page.',
+      });
+  }, [st.studio]);
 
   /** Publie un edit sur le compte et attend la réponse : null, ou { aide, brut } à montrer dans le formulaire. */
   const publishEdit = useCallback(async edit => {

@@ -15,14 +15,15 @@ import { RateRow, Vin } from './ui/Vinyl.jsx';
  * l'accueil) ; la certification et « Favori » sont écrits dans le texte (`CertTag`, `FavTag`). Le halo prend
  * `--album-accent` (voir lib/accent.js). `children` : titre et métadonnées.
  * `footer` : bloc sous la pochette et le titre, sur toute la largeur (statistiques).
+ * `press` : gestionnaires d'appui long à poser sur la pochette (fiche album : inspecteur 3D).
  */
-export function DetailHero({ cover, cert, children, footer }) {
+export function DetailHero({ cover, cert, children, footer, press }) {
   const t = certOf(cert);
   return (
     <section className="dh alh">
       {/* halo : couleur de la pochette, et celle de la certification si elle existe */}
       <div className="dh-halo" style={t ? { '--halo2': CERT_HUE[t] } : undefined} aria-hidden="true" />
-      <div className="dh-cover tlc">
+      <div className={press ? 'dh-cover tlc lp' : 'dh-cover tlc'} {...press}>
         <CertDisc c={cert} />
         <Cover a={cover} />
       </div>

@@ -28,6 +28,8 @@ const PATHS = {
   ch: '<path d="M6 9l6 6 6-6"/>',
   dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
   i: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>',
+  // cube : inspecteur 3D
+  '3d': '<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.8 7.4L12 12l8.2-4.6M12 12v9.3"/>',
   // onglets : boussole, guillemets, écran vertical ; « ext » : ouvre un autre site
   co: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   qt: '<path d="M10 7H5v6h5v-1c0 2.4-1.2 4-3.5 5M19 7h-5v6h5v-1c0 2.4-1.2 4-3.5 5"/>',

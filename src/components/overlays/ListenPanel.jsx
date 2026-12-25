@@ -19,15 +19,15 @@ const SRC = {
 export default function ListenPanel() {
   const { st, dispatch } = useApp();
   const nav = useNav();
-  const { p, toggle } = usePlayer();
+  const { hush } = usePlayer();
   const box = useRef(null);
   const lp = st.lp;
   const s = lp && S[lp.s];
   const m = mediaOf(s);
 
-  // un seul son à la fois : à l'ouverture, on met en pause l'extrait officiel de 30 s
+  // un seul son à la fois : à l'ouverture, on met en pause l'extrait officiel de 30 s (ou on abandonne sa recherche)
   useEffect(() => {
-    if (lp && p.on) toggle(p.s);
+    if (lp) hush();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lp?.s, lp?.src]);
   // le focus passe au panneau à l'ouverture (clavier et lecteurs d'écran)

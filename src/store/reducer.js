@@ -20,6 +20,7 @@ import {
 } from './selectors.js';
 import { isClassic } from './artists.js';
 import { cleanEdit, loadLocalEdits } from './edits.js';
+import { cleanStudio, loadStudio } from './studio.js';
 import { NOFILTER } from './filters.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
@@ -113,6 +114,9 @@ export const initialState = () => ({
   lp: null, // panneau d'écoute (clip YouTube / exclu SoundCloud) : { s: id du son, src: 'yt' | 'sc' } ; reste ouvert quand on navigue
   ...loadLocal(), // prop + my (explications des punchlines proposées), gardés dans ce navigateur
   ...loadLocalEdits(), // ned + el, de même
+  studio: loadStudio(), // Studio d'écoute du profil : disques exposés et thème, gardés sur l'appareil (studio.js)
+  studioEdit: false, // fenêtre « Modifier » du studio
+  vi: null, // inspecteur 3D d'une pochette : { al, s, keep }
   // prop : propositions de l'utilisateur, gardées dans le localStorage : { ann: [], pl: [] }
   // retours visuels
   toast: null,
@@ -188,6 +192,8 @@ export function reducer(st, a) {
         pf: null,
         rm: null,
         cc: false,
+        studioEdit: false,
+        vi: null,
         nav: st.nav + 1,
         target: null,
         fx: null,
@@ -219,6 +225,8 @@ export function reducer(st, a) {
         pf: null,
         rm: null,
         cc: false,
+        studioEdit: false,
+        vi: null,
         au: false,
         nav: st.nav + 1,
         target: null,
@@ -477,7 +485,7 @@ export function reducer(st, a) {
         ...st,
         ed: a.id,
         edl: a.list.includes(a.id) ? a.list : [a.id],
-        edtt: EDA(st).find(e => e.id === a.id)?.p === 'TikTok',
+        edtt: !a.facade && EDA(st).find(e => e.id === a.id)?.p === 'TikTok', // facade : la fenêtre annonce d’abord
       };
     case 'edtt':
       return { ...st, edtt: true };
@@ -617,6 +625,22 @@ export function reducer(st, a) {
           tb: 'a',
         };
       return gain(st, n, [['rv', st.al]], 'Tu as écrit un avis sur « ' + AL[st.al].t + ' »', 'Avis publié');
+    }
+    case 'vio': // inspecteur 3D : `s` si le disque est un son, `keep` = l'extrait que la page sait déjà arrêter
+      return AL[a.al] ? { ...st, vi: { al: a.al, s: a.s || null, keep: a.keep || null } } : st;
+    case 'vix':
+      return { ...st, vi: null };
+    case 'roomo': // Studio d'écoute : fenêtre « Modifier »
+      return { ...st, studioEdit: true };
+    case 'roomx':
+      return { ...st, studioEdit: false };
+    case 'roomSave': {
+      // sur Favoris, Écoutés, Ma liste et Récap, la pièce montre le contenu de l'onglet (studio.js, roomOf) : le dire
+      const hidden = ['f', 'l', 'q', 'w'].includes(st.tab);
+      return toast(
+        { ...st, studio: cleanStudio(a.studio), studioEdit: false },
+        hidden ? 'Studio enregistré : tes disques s’affichent sur l’Aperçu' : 'Studio enregistré sur cet appareil'
+      );
     }
     case 'rvo': // ouvre « Noter / Donner mon avis » sur un son
       return S[a.s] ? { ...st, rm: { s: a.s } } : st;

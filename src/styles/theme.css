@@ -441,3 +441,24 @@ body[data-v='tr'] #toast {
   grid-column: 1 / -1;
   justify-self: center;
 }
+
+/* pochette à appui long (inspecteur 3D) : ni menu iOS, ni sélection, ni glisser d'image */
+.lp {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+/* l'image ne reçoit rien : sinon iOS la soulève pour la glisser, et annule l'appui long */
+.lp img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+/* le disque de la fiche, derrière une fenêtre, arrête de changer de teinte */
+body.mo .cdisc.c-triple-diamant {
+  animation-play-state: paused;
+}
+.vx-open {
+  margin-top: 0.55rem;
+}

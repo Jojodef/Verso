@@ -89,7 +89,7 @@ function PlayerBody({ id }) {
   // un seul son à la fois : la vidéo met en pause l'extrait de 30 s et ferme le panneau d'écoute
   useEffect(() => {
     if (!vid) return;
-    if (audio.p.on) audio.toggle(audio.p.s);
+    audio.hush();
     if (st.lp) dispatch({ type: 'lpx' });
   }, [vid]); // eslint-disable-line react-hooks/exhaustive-deps
 

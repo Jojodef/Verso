@@ -126,6 +126,13 @@ export function PlayerProvider({ children }) {
     setP(IDLE);
   }, []);
 
+  /** Une vidéo va jouer : l'extrait se met en pause, et une recherche encore en cours est abandonnée (sinon il
+      démarrerait par-dessus). */
+  const hush = useCallback(() => {
+    if (pRef.current.st === 'load') stop();
+    else audio.current?.pause();
+  }, [stop]);
+
   useEffect(() => (audio.current ? bindVolume(audio.current) : undefined), []);
 
   // événements de la balise audio → état affiché
@@ -235,8 +242,8 @@ export function PlayerProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ p, time: time.current, toggle, play, release, seek, nudge, step, currentFor }),
-    [p, toggle, play, release, seek, nudge, step, currentFor]
+    () => ({ p, time: time.current, toggle, play, release, hush, seek, nudge, step, currentFor }),
+    [p, toggle, play, release, hush, seek, nudge, step, currentFor]
   );
   return <PlayerContext.Provider value={value}>{children}</PlayerContext.Provider>;
 }

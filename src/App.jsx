@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import Header from './components/Header.jsx';
 import TabBar from './components/TabBar.jsx';
 import CollectorCard from './components/overlays/CollectorCard.jsx';
+import Inspector from './components/inspector/Inspector.jsx';
 import AuthModal from './components/overlays/AuthModal.jsx';
 import RateModal from './components/overlays/RateModal.jsx';
 import AnnotateForm from './components/overlays/AnnotateForm.jsx';
@@ -11,6 +12,7 @@ import PostEdit from './components/overlays/PostEdit.jsx';
 import ListenPanel from './components/overlays/ListenPanel.jsx';
 import ProposePunchline from './components/overlays/ProposePunchline.jsx';
 import StoryModal from './components/overlays/StoryModal.jsx';
+import StudioEditor from './components/studio/StudioEditor.jsx';
 import Toast from './components/overlays/Toast.jsx';
 import SvgDefs from './components/SvgDefs.jsx';
 import { fromPath, toPath, toTitle } from './lib/route.js';
@@ -39,7 +41,7 @@ const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */
 function useBodyState(st) {
-  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc);
+  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc || st.studioEdit || st.vi);
   // avant le premier calcul des styles de la nouvelle vue : posé après, tout serait calculé deux fois à chaque navigation
   useLayoutEffect(() => {
     document.body.dataset.v = st.v;
@@ -101,7 +103,9 @@ function useGlobalKeys(st, dispatch) {
     const onKey = e => {
       if (e.key === 'Escape') {
         if (st.cc) dispatch({ type: 'ccx' });
+        else if (st.vi) dispatch({ type: 'vix' });
         else if (st.rm) dispatch({ type: 'rvx' });
+        else if (st.studioEdit) dispatch({ type: 'roomx' });
         else if (st.au) dispatch({ type: 'aux' });
         else if (st.af) dispatch({ type: 'afx' });
         else if (st.pf) dispatch({ type: 'pfx' });
@@ -119,7 +123,7 @@ function useGlobalKeys(st, dispatch) {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [st.cc, st.rm, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
+  }, [st.cc, st.vi, st.rm, st.studioEdit, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
 }
 
 function Shell() {
@@ -150,6 +154,8 @@ function Shell() {
       <ProposePunchline />
       <AuthModal />
       <RateModal />
+      <StudioEditor />
+      <Inspector />
       <CollectorCard />
       <ListenPanel />
       {/* grain argentique 35 mm */}

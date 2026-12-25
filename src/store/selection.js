@@ -39,12 +39,13 @@ export const songsOf = f => (f === 'cl' ? choisis(CLASSIQUES.sons) : null);
 export const sansSingles = ids => ids.filter(i => AL[i].kd !== 'Single');
 
 const secs = d => d.split(':').reduce((t, x) => t * 60 + +x, 0);
-/** Le titre à proposer pour un album : une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
+/** Une vraie chanson (2 à 6 min) plutôt qu'une intro ou un interlude. */
+export const isRealSong = t =>
+  secs(S[t].d) >= 120 && secs(S[t].d) <= 360 && !/\b(intro|outro|interlude|skit|instrumental)\b/i.test(S[t].t);
+/** Le titre à proposer pour un album. */
 const pickSong = (al, skip = () => false) => {
   const l = [...AL[al].tr].sort().filter(t => !skip(t));
-  const real = t =>
-    secs(S[t].d) >= 120 && secs(S[t].d) <= 360 && !/\b(intro|outro|interlude|skit|instrumental)\b/i.test(S[t].t);
-  return l.find(real) || l[0];
+  return l.find(isRealSong) || l[0];
 };
 
 /** Les albums qu'on voit en arrivant sur le carrousel « Albums » : son début (la moitié s'il est court). */
