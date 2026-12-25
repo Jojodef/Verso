@@ -458,10 +458,15 @@ export function reducer(st, a) {
       return { ...st, sy: null };
     case 'styLog':
       return toast(
-        lg(st, `Tu as exporté ${a.image ? 'une image' : 'un edit 2.5D'} de « ${short(lineOf(st, a.k), 36)} »`),
-        a.image
-          ? 'Image exportée : elle est dans tes téléchargements'
-          : 'Edit exporté : la vidéo est dans tes téléchargements'
+        lg(
+          st,
+          `Tu as ${a.shared ? 'partagé' : 'exporté'} ${a.image ? 'une image' : 'un edit 2.5D'} de « ${short(lineOf(st, a.k), 36)} »`
+        ),
+        a.shared
+          ? 'Image partagée'
+          : a.image
+            ? 'Image exportée : elle est dans tes téléchargements'
+            : 'Edit exporté : la vidéo est dans tes téléchargements'
       );
     case 'toast':
       return toast(st, a.m);

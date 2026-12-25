@@ -428,7 +428,7 @@ function StoryBody({ k }) {
       }
       await navigator.share({ files: [shot.file] });
       setReady(null);
-      dispatch({ type: 'styLog', k, image: true });
+      dispatch({ type: 'styLog', k, image: true, shared: true });
     } catch (e) {
       if (gone.current) return;
       setPhase('idle');
