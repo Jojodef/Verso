@@ -195,8 +195,10 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.68rem;
-  opacity: 0.85;
+  color: var(--tx);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .dst .dot {
   flex: none;
@@ -745,8 +747,41 @@
   }
   .trk {
     grid-template-columns: 1.5rem 2.3rem minmax(0, 1fr) auto;
-    grid-template-areas: 'tn pl ti du' 'tn pl ac ac';
+    grid-template-areas: 'tn pl ti du' '. ac ac ac';
     padding: 0.75rem 0.8rem;
+  }
+  /* note et punchlines tiennent sur la même ligne, piste notée avec un avis comprise */
+  .trk > .acts {
+    gap: 0.35rem;
+  }
+  .rpill {
+    gap: 0.3rem;
+    padding-inline: 0.45rem;
+  }
+  .rpill .vr {
+    --vg: 0.1rem;
+  }
+  .rpill .rl {
+    min-width: 0;
+  }
+  .plb {
+    gap: 0.25rem;
+    padding-inline: 0.55rem;
+  }
+}
+@media (max-width: 389px) {
+  .trk {
+    grid-template-areas: 'tn pl ti du' 'ac ac ac ac';
+    padding-inline: 0.6rem;
+  }
+}
+@media (max-width: 359px) {
+  .rpill {
+    padding-inline: 0.35rem;
+  }
+  .plb {
+    padding-inline: 0.45rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -886,8 +921,6 @@ button.rpill {
   .dst dt {
     gap: 0.3rem;
     margin-bottom: 0.1rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.03em;
     white-space: nowrap;
   }
   .dst .dot {
@@ -1008,9 +1041,6 @@ button.rpill {
   }
   .dst {
     padding-inline: 0.4rem;
-  }
-  .dst dt {
-    letter-spacing: 0;
   }
   .dst:not(.main) dd .text-sm {
     font-size: 0.66rem;

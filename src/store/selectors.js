@@ -147,7 +147,6 @@ export const sc = (st, k) => {
   return d ? (a.s * a.n + r) / d : 0;
 };
 export const vts = (st, k) => getA(st, k).k + (st.vt[k] || 0);
-export const top3 = (st, id) => ks(id).sort((a, b) => vts(st, b) - vts(st, a));
 export const keysOf = (st, m) => Object.keys(st[m]).filter(k => st[m][k]);
 
 /* edits postés par les membres */

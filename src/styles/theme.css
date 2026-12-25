@@ -318,6 +318,10 @@ button:hover .lift {
 #mpa {
   white-space: nowrap;
 }
+/* à l'arrêt, l'égaliseur réduit à trois points se lisait comme un titre coupé */
+#mp:not(.run) .eq {
+  display: none;
+}
 body[data-v='al'],
 body[data-v='tr'] {
   padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
@@ -338,26 +342,37 @@ body[data-v='tr'] #toast {
     width: 1.85rem;
     height: 1.85rem;
   }
-  #mp .mpl {
+  /* à côté du temps, seulement la page du titre (Deezer, Apple Music), citée comme sur grand écran */
+  #mp .mst,
+  #mp .msep {
     display: none;
   }
-  /* « appuie encore une fois » doit se lire : il prend la place du temps */
-  #mp.tapme .mpl {
+  /* « appuie encore une fois » et les pannes doivent se lire : le message prend la place du temps */
+  #mp.tapme .mst,
+  #mp.na .mst {
     display: inline;
   }
-  #mp.tapme #mpa {
+  #mp.tapme #mpa,
+  #mp.na #mpa {
     display: none;
   }
-  #mp.tapme .mpt {
+  #mp.tapme .mpt,
+  #mp.na .mpt {
     white-space: normal;
+  }
+  #mp .mpl a {
+    position: relative;
+  }
+  #mp .mpl a::after {
+    content: '';
+    position: absolute;
+    inset: -0.35rem -0.6rem -0.6rem; /* plus facile à toucher au doigt */
   }
   #mpa::after {
     content: none;
   }
   #mp .mpt {
-    overflow: hidden;
     white-space: nowrap;
-    text-overflow: ellipsis;
     font-size: 0.7rem;
   }
   .wfp {

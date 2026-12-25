@@ -34,7 +34,7 @@ function Del({ kind, id }) {
 }
 
 /** « Signaler » la punchline d'un autre, en deux temps comme « Supprimer ». */
-function Report({ id }) {
+export function Report({ id }) {
   const { dispatch } = useApp();
   const [sure, setSure] = useState(false);
   return sure ? (
@@ -75,7 +75,7 @@ export function PropVote({ p }) {
 }
 
 /** Badge « Validée » (3 votes de personnes différentes). */
-function Valid({ id }) {
+export function Valid({ id }) {
   const { st } = useApp();
   return isValid(st, id) && !isHidden(st, id) ? (
     <span className="bdg" title={`Au moins ${VALID_AT} votes de la communauté`}>
