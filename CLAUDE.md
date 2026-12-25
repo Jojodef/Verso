@@ -9,6 +9,7 @@ On n’ajoute pas de visage d’artiste, avec trois exceptions assumées par l�
 - `npm install` (une fois), puis `npm run dev` (développement), `npm run build` (production dans `dist/`), `npm run preview`.
 - `npm run format` lance Prettier (`.prettierrc.json` : guillemets simples, 120 colonnes).
 - `npm test` : tests hors ligne (synchronisation, recensement, liens d’edits, edits enregistrés).
+- `vercel.json` : toute adresse sans fichier rend `index.html` (sinon recharger `/edits` donne un 404 en ligne), sauf sous `/api/` (fonctions) et `/assets/` (un fichier disparu doit rester un 404, pas du HTML). En local, Vite le fait déjà.
 - Avant de rendre une modification : `npm run build` sans erreur, aucune erreur dans la console, pas de défilement horizontal de la page à 320 px, lisible à 1280 px et à 320 px. L’app n’a qu’un thème, le sombre : pas de mode clair, pas de `dark:`.
 - Écris chaque classe Tailwind en entier dans le JSX (jamais `'w-' + n`), sinon elle n’est pas générée.
 - L’ancienne maquette HTML/CSS/JS sans framework a été entièrement portée en React puis supprimée du projet (`import_claude/`). Son archive complète est `verso-projet.zip` (dossier `verso/`), à la racine : à consulter en cas de doute sur un comportement d’origine, sans l’extraire dans le projet.
