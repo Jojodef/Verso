@@ -10,7 +10,7 @@ import { albumsOf } from '../../store/selection.js';
 import { SLOTS, THEMES, albumOf, cleanKey, placeOf, starter, swap } from '../../store/studio.js';
 import { FormBox, FormModal } from '../overlays/forms.jsx';
 import Icon from '../ui/Icon.jsx';
-import { Cover } from '../ui/Media.jsx';
+import Sleeve from './Sleeve.jsx';
 
 /** Albums à proposer avant toute recherche : mes favoris, mes mieux notés, puis les classiques. */
 function suggestions(st) {
@@ -31,7 +31,7 @@ function suggestions(st) {
 function Row({ al, place, children }) {
   return (
     <li className="st-pick">
-      <Cover a={al} alt={false} />
+      <Sleeve a={al} />
       <div className="min-w-0">
         {place ? <p className="mut text-xs">{place}</p> : null}
         <p className="text-sm font-semibold break-words">{AL[al].t}</p>
@@ -87,7 +87,7 @@ function Editor() {
           {count}/{SLOTS}
         </span>
       </h3>
-      <ul>
+      <ul data-room={theme}>
         {slots.map((k, i) =>
           k ? (
             <Row key={k} al={albumOf(k)} place={placeOf(i)}>
@@ -129,7 +129,7 @@ function Editor() {
       {free < 0 ? (
         <p className="mut mt-1.5 text-xs">Les dix places sont prises : retire un disque pour en ajouter un.</p>
       ) : null}
-      <ul aria-label={needle ? 'Résultats' : 'Suggestions'}>
+      <ul data-room={theme} aria-label={needle ? 'Résultats' : 'Suggestions'}>
         {found.map(al => (
           <Row key={al} al={al}>
             {taken.has(al) ? (

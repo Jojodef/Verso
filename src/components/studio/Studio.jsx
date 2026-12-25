@@ -67,7 +67,7 @@ export default function Studio() {
   };
 
   const TV = {
-    off: ['SANS', 'disque', 'Télé éteinte : aucun disque sur la platine'],
+    off: ['CH --', 'vide', 'Télé éteinte : aucun disque sur la platine'],
     clip: ['▶ CLIP', 'YouTube', 'Voir le clip'],
     edit: ['▶ EDIT', tv.edit?.p, `Voir l’edit ${tv.edit?.p} de ce disque`],
     none: ['CH 00', 'sans clip', 'Pas encore de clip ni d’edit : poster un edit'],
