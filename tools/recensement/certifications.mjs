@@ -10,9 +10,9 @@
  *   … --rapport fichier.md   # écrit aussi le résumé dans un fichier
  *
  * Règles : on ne recopie que le SNEP (jamais Wikipédia ni la presse) ; on ajoute ou on monte un niveau, on ne retire jamais.
- * Titres : même titre, ponctuation à part (« MILS » = « M.I.L.S. »). Le SNEP range une réédition sous son nouveau titre :
- * l'ajouter à `reeditions` (sync-frise.config.json), seulement si une source (MusicBrainz, Wikipédia) dit que c'est le même
- * album réédité. Une suite, avec d'autres morceaux, n'en est pas une.
+ * Titres : même titre, ponctuation et zéro devant un numéro à part (« MILS » = « M.I.L.S. », « Vol. 01 » = « VOL.1 »). Le SNEP
+ * range une réédition sous son nouveau titre : l'ajouter à `reeditions` (sync-frise.config.json), seulement si une source
+ * (MusicBrainz, Wikipédia) dit que c'est le même album réédité. Une suite, avec d'autres morceaux, n'en est pas une.
  * Entrée fausse : la retirer du fichier généré et ajouter « certif:<id de l'album> » à `ignorer` (scripts/sync-frise.config.json).
  * Le robots.txt du SNEP refuse les robots d'IA : la lecture en ligne se lance à la main ou par GitHub Actions (case
  * « certifications » du workflow), pas par un assistant.
@@ -45,8 +45,12 @@ export const estSourceSnep = src => {
   }
 };
 
-/** Titre sans ponctuation ni espaces. */
-const serre = t => base(t).replaceAll('-', '');
+/** Titre sans ponctuation, espaces, ni zéro devant un numéro (« Vol. 01 » = « VOL.1 »). */
+const serre = t =>
+  base(t)
+    .split('-')
+    .map(mot => mot.replace(/^0+(?=\d)/, ''))
+    .join('');
 
 /** Album visé, chez un artiste : même titre, sinon à la ponctuation près, sinon le titre d'une réédition déclarée
  *  (`reeditions` : id d'album → titres). Deux disques possibles : l'année de sortie tranche, sinon aucun. */
