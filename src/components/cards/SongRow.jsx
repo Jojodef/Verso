@@ -1,9 +1,11 @@
-/* Un son en ligne, façon tracklist : la petite pochette nue, le titre et les artistes, puis favori, note et écoute de
-   l'extrait à droite (rien sur l'image). Styles : `.slist` et `.srow` dans home-badges-drawer.css. */
+/* Un titre en ligne, façon tracklist : la petite pochette nue, le titre et les artistes (rien sur l'image). `SongRow` met à
+   droite favori, note et écoute de l'extrait ; `NoteRow` (profil), ma note. Styles : `.slist` et `.srow` dans
+   home-badges-drawer.css. */
 import { useEffect, useRef } from 'react';
-import { AL, S } from '../../data/index.js';
+import { AL, S, typeOf } from '../../data/index.js';
 import { fmt } from '../../lib/format.js';
 import { canPreview } from '../../lib/preview.js';
+import { nm } from '../../store/selectors.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { useNav } from '../../store/useNav.js';
@@ -11,6 +13,7 @@ import { ArtistLinks } from '../ArtistLink.jsx';
 import { CertTag } from '../DetailParts.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Cover } from '../ui/Media.jsx';
+import { Vin } from '../ui/Vinyl.jsx';
 import { Heart } from './Tiles.jsx';
 
 /** Où en est l'extrait de cette ligne ; la page du titre (Deezer ou Apple Music) est citée pendant l'écoute. */
@@ -98,6 +101,38 @@ export default function SongRow({ id, leaving = false }) {
             <Icon n={on ? 'q' : 'ca'} fill={on} size={17} />
           </button>
         ) : null}
+      </div>
+    </li>
+  );
+}
+
+/** Un titre que j'ai noté, album ou son (`k` = 'a:…' ou 's:…') : la même ligne, avec ma note à droite. */
+export function NoteRow({ k }) {
+  const { st } = useApp();
+  const nav = useNav();
+  const son = k[0] === 's',
+    id = k.slice(2),
+    al = son ? S[id].al : id;
+  const open = () => nav(son ? { v: 'tr', s: id } : { v: 'al', al: id });
+  return (
+    <li className="srow">
+      <button className="srow-cv" onClick={open} tabIndex={-1} aria-hidden="true">
+        <Cover a={al} alt={false} />
+      </button>
+      <div className="srow-tx">
+        <button className="srow-t" onClick={open}>
+          {nm(k).replaceAll('&', '&\u200B')}
+        </button>
+        <p className="srow-s">
+          <span className={son ? 'kmark son' : 'kmark'}>{son ? 'Son' : typeOf(al)}</span>
+          <span className="srow-ar">
+            <ArtistLinks id={id} />
+          </span>
+        </p>
+      </div>
+      <div className="srow-ma">
+        <Vin v={st.r[k]} z=".8rem" />
+        <span className="meta">{fmt(st.r[k])}</span>
       </div>
     </li>
   );

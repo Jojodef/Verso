@@ -10,7 +10,7 @@ import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { PlCard, SongProposals } from '../components/Proposals.jsx';
-import { CertTag, DetailHero, DetailStats, DetailTitle, RateBar } from '../components/DetailParts.jsx';
+import { CertTag, DetailHero, DetailStats, DetailTitle, FavTag, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
@@ -41,7 +41,6 @@ export default function Track() {
       <DetailHero
         cover={s.al}
         cert={s.certification}
-        fav={!!st.f[k]}
         footer={
           <DetailStats
             v={v}
@@ -68,7 +67,7 @@ export default function Track() {
         </p>
         <MediaBadges id={id} className="mt-1" />
         <p className="mut meta text-sm">
-          Piste {i + 1} sur {al.tr.length} · {s.d}
+          Piste {i + 1} sur {al.tr.length} · {s.d} <FavTag on={!!st.f[k]} />
         </p>
         <div className="mt-3">
           <ListenButton id={id} />

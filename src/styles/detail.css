@@ -8,13 +8,6 @@
 .rbar {
   will-change: transform;
 }
-/* badges posés sur la pochette de l'en-tête : même verre fumé, sans flou */
-.dh .cbadge,
-.dh .sticker {
-  background: rgba(24, 25, 24, 0.78);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
 
 /* ───── 1. en-tête (hero) : surface en verre, halo de la pochette, filet ambré en bas ───── */
 .dh {
@@ -226,6 +219,19 @@
   background: linear-gradient(90deg, rgba(196, 122, 68, 0.2), rgba(255, 255, 255, 0.055) 70%);
   border-color: rgba(230, 225, 214, 0.14);
   border-left-color: #c47a44;
+}
+
+/* « Favori » dans la ligne d'infos */
+.favtag {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid var(--accent-brick);
+  border-radius: var(--r-pill);
+  color: var(--brick-text);
+  font: 700 0.64rem/1.6 var(--fu);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  vertical-align: 0.08em;
 }
 
 /* certification dans la ligne d'infos */
@@ -897,21 +903,6 @@ button.rpill {
   .dh-body p.text-lg {
     font-size: 1rem;
   }
-  .dh-cover .cbadge,
-  .dh-cover .sticker {
-    top: 0.25rem;
-    padding: 0.05rem 0.3rem;
-    font-size: 0.55rem;
-  }
-  .dh-cover .cbadge {
-    left: 0.25rem;
-  }
-  .dh-cover .sticker {
-    top: auto;
-    right: 0.25rem;
-    bottom: 0.25rem;
-  }
-
   /* note moyenne sur une ligne, puis les compteurs en colonnes égales */
   .dstats {
     grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));

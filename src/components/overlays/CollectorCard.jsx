@@ -4,7 +4,7 @@ import { collectorPng, drawCollector } from '../../lib/collector.js';
 import { editFonts } from '../../lib/edit25d.js';
 import { slug } from '../../lib/slug.js';
 import { useApp } from '../../store/AppContext.jsx';
-import { pioneer, reputation, specLabel, specialties } from '../../store/prestige.js';
+import { pioneer, specLabel, specialties, vinylOf } from '../../store/prestige.js';
 import Icon from '../ui/Icon.jsx';
 import { FormBox, FormModal } from './forms.jsx';
 
@@ -13,7 +13,7 @@ function Body() {
   const ref = useRef(null);
   const [busy, setBusy] = useState(false);
   const data = useMemo(() => {
-    const { tier, ok, votes, best } = reputation(st);
+    const { tier, ok, votes, best } = vinylOf(st);
     const badges = [
       ...specialties(st).slice(0, 3).map(specLabel),
       ...pioneer(st)

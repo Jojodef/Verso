@@ -127,50 +127,6 @@
     }
   }
 }
-/* badge */
-.cbadge {
-  position: absolute;
-  z-index: 3;
-  top: 0.5rem;
-  left: 0.5rem;
-  padding: 0.12rem 0.4rem;
-  border-radius: var(--r-cover);
-  font: 700 0.62rem/1.3 var(--f-instr, inherit);
-  letter-spacing: 0.06em;
-  color: #1e1c18;
-  background: #e8c765;
-  border: 1px solid #00000033;
-  box-shadow: 0 1px 4px #0004;
-}
-.cb-platine,
-.cb-double-platine,
-.cb-triple-platine {
-  background: #dfe2e5;
-}
-.cb-diamant,
-.cb-double-diamant {
-  background: #cfeaff;
-}
-.cb-triple-diamant {
-  background: linear-gradient(100deg, #ffc2ee, #fff0b0, #b8ffd6, #b5e8ff);
-}
-.cb-quadruple-diamant {
-  background: linear-gradient(100deg, #ffc2ee, #fff0b0, #b8ffd6, #b5e8ff);
-  border-color: #c47a44;
-}
-/* vrai album certifié : l'étiquette « Réel » passe sous le badge (tous deux en haut à gauche) */
-.tlc .cbadge ~ .bdg {
-  top: 2.1rem;
-}
-.ar-sg.has-cert .bdg:not(.cbadge) {
-  left: auto;
-  right: 0.6rem;
-}
-.ar-sg .cbadge {
-  top: 0.6rem;
-  left: 0.6rem;
-}
-
 /* accueil : grand vinyle derrière le titre (décoratif, sans image au centre) */
 .hero2 {
   position: relative;
@@ -268,7 +224,4 @@
 }
 .c-quadruple-diamant::before {
   background: repeating-radial-gradient(circle, #0000 0 2px, #0000003a 2px 3px);
-}
-.cb-quadruple-diamant {
-  background: var(--gl-bg-d, #181918);
 }

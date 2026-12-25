@@ -1,14 +1,13 @@
-/* Prestige communautaire : réputation (vinyle de collection), spécialités par artiste, badges de défricheur.
-   Tout vient de la validation des autres : votes reçus (explications, punchlines validées) et explications élues, jamais du volume publié. Rien n'est envoyé ni
-   stocké : on recalcule à partir de tables publiques que l'utilisateur ne peut pas falsifier (votes_count tenu par
-   déclencheur, vote pour soi refusé, created_at posé par le serveur ; voir supabase-schema.sql). */
+/* Prestige : le vinyle de collection suit les XP (le même compteur que partout dans l'app). Les spécialités par artiste et
+   les chiffres de la carte viennent de la validation des autres (votes reçus, explications élues) ; les badges de
+   défricheur, de l'ordre des contributions. Rien n'est envoyé ni stocké : on recalcule à partir de tables publiques que
+   l'utilisateur ne peut pas falsifier (votes_count tenu par déclencheur, vote pour soi refusé, created_at posé par le
+   serveur ; voir supabase-schema.sql). */
 import { AL, O, S, artistNamesOf } from '../data/index.js';
 import { propKey } from './proposals.js';
-import { explList, hasBest, isValid, propVotes } from './selectors.js';
+import { explList, hasBest, isValid, propVotes, xo } from './selectors.js';
 
-/** Points de réputation : 1 par vote reçu, plus un bonus par explication élue « Meilleure explication ». */
-export const BEST_BONUS = 5;
-/** Paliers : [points, vinyle (classe .c-…), nom]. */
+/** Paliers : [XP, vinyle (classe .c-…), nom]. */
 export const TIERS = [
   [0, 'none', 'Vinyle Noir'],
   [25, 'or', 'Disque d’Or'],
@@ -85,14 +84,22 @@ function community(st) {
 /** Totaux d'un auteur ('*' = l'utilisateur). */
 const totals = (st, u) => community(st).by.get(u) || blank();
 
-/** Réputation d'un auteur : { pts, votes, ok (explications et punchlines votées), best, tier, next, pct vers le palier suivant }. */
-export function reputation(st, u = '*') {
-  const t = totals(st, u),
-    pts = t.votes + t.best * BEST_BONUS,
-    i = TIERS.findLastIndex(x => pts >= x[0]),
+/**
+ * Vinyle de collection d'un auteur : { xp, tier, next, pct vers le palier suivant } d'après ses XP, et ce que les autres
+ * ont validé : { votes, ok (explications et punchlines votées), best }.
+ */
+export function vinylOf(st, u = '*') {
+  const xp = xo(st, u),
+    i = TIERS.findLastIndex(x => xp >= x[0]),
     tier = TIERS[i],
     next = TIERS[i + 1] || null;
-  return { ...t, pts, tier, next, pct: next ? Math.round(((pts - tier[0]) / (next[0] - tier[0])) * 100) : 100 };
+  return {
+    ...totals(st, u),
+    xp,
+    tier,
+    next,
+    pct: next ? Math.round(((xp - tier[0]) / (next[0] - tier[0])) * 100) : 100,
+  };
 }
 
 /**

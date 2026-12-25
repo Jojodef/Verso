@@ -274,22 +274,6 @@ button {
 .sec-t {
   font-size: clamp(1.4rem, 3.2vw, 1.8rem);
 }
-.sticker {
-  position: absolute;
-  z-index: 3;
-  isolation: isolate;
-  text-transform: uppercase;
-  top: 0.5rem;
-  right: 0.5rem;
-  transform: none;
-  padding: 0.1rem 0.55rem;
-  border-radius: var(--r-cover);
-  background: var(--accent-brick);
-  color: #fff9f0;
-  font: 700 0.66rem/1.5 var(--f-inter);
-  letter-spacing: 0.09em;
-  box-shadow: 0 2px 6px #0009;
-}
 
 /* feutres */
 .pe {

@@ -56,51 +56,15 @@
   backdrop-filter: none;
 }
 
-/* 4. badges posés dans les angles des pochettes (favori, réel, single, certifications) */
+/* 4. badges posés dans les angles des pochettes (réel, single) */
 .tlc .bdg,
-.ar-sg .bdg,
-.cbadge,
-.sticker {
+.ar-sg .bdg {
   background: rgba(24, 25, 24, 0.78); /* sans flou (fluidité) : un peu plus opaque que --gl-bg-d */
   border: 1px solid var(--gl-bd);
   border-style: solid;
   color: var(--gl-ivory);
   box-shadow: inset 0 1px 0 rgba(244, 241, 234, 0.18);
   text-shadow: none;
-}
-.sticker {
-  top: 0.5rem;
-  right: 0.5rem;
-  transform: none;
-  padding: 0.1rem 0.55rem;
-  border-radius: var(--r-cover);
-  font: 700 0.66rem/1.5 var(--f-inter, var(--fu));
-  letter-spacing: 0.09em;
-}
-/* la teinte de la certification reste lisible sur le verre */
-.cb-or,
-.cb-double-or {
-  color: #f0d27a;
-  border-color: #e8c76588;
-}
-.cb-platine,
-.cb-double-platine,
-.cb-triple-platine {
-  color: #e6e9ec;
-  border-color: #d5d9dd88;
-}
-.cb-diamant,
-.cb-double-diamant {
-  color: #cfeaff;
-  border-color: #9fd8ff99;
-}
-.cb-triple-diamant {
-  color: #ffd6f4;
-  border-color: #c9a0ff99;
-}
-.cb-quadruple-diamant {
-  color: #ffe2c2;
-  border-color: #c47a44;
 }
 
 /* 5. panneau d'écoute : verre fumé, textes éclaircis en conséquence */
