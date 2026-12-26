@@ -102,6 +102,12 @@
     "bello-dallas": { "deezer": 144701542, "snep": ["BELLO & DALLAS", "BELLO&DALLAS"] },
     "stony-stone": { "deezer": 71913802, "snep": ["STONY STONE"] },
     "danyl": { "deezer": 75818912, "snep": ["DANYL"] },
-    "mous-k": { "deezer": 14478663, "snep": ["MOUS-K"] }
+    "mous-k": { "deezer": 14478663, "snep": ["MOUS-K"] },
+    "laylow": { "deezer": 4510044, "snep": ["LAYLOW"] },
+    "josman": { "deezer": 7365500, "snep": ["JOSMAN"] },
+    "zola": { "deezer": 13962203, "snep": ["ZOLA"] },
+    "13-block": { "deezer": 7703718, "snep": ["13 BLOCK"] },
+    "zamdane": { "deezer": 13152245, "snep": ["ZAMDANE"] },
+    "luther": { "deezer": 161626742, "snep": ["LUTHER"] }
   }
 }

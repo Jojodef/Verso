@@ -173,9 +173,9 @@ L'app essaie encore Apple Music à la lecture.
 
 ## Derniers albums importés
 
-8 album(s), 0 son(s) avec extrait.
+52 album(s), 490 son(s) avec extrait.
 
-### Sans extrait Deezer (62)
+### Sans extrait Deezer (104)
 
 L'app essaie encore Apple Music à la lecture.
 
@@ -189,20 +189,33 @@ L'app essaie encore Apple Music à la lecture.
 - 113 · Ni barreaux, ni barrières, ni frontières · Le quartier est agité (remix) (4:40) : album absent de Deezer `r2fa85891-cffc8ceb`
 - 113 · Ni barreaux, ni barrières, ni frontières · Association (5:16) : album absent de Deezer `r2fa85891-ca55c348`
 - 113 · Ni barreaux, ni barrières, ni frontières · C’est ici que la vie commence / Têtes brûlées (12:29) : album absent de Deezer `r2fa85891-b27aa637`
-- Danyl · Chulito · La journée pour le faire (1:48) : album absent de Deezer `r56ce2988-3d36b664`
+- 13 Block · XIII · 13 Block Enfoiré (3:24) : album absent de Deezer `r5df7e348-375bfb21`
+- 13 Block · XIII · On smoke (6:03) : album absent de Deezer `r5df7e348-c4d6b67d`
+- 13 Block · XIII · Relève (5:28) : album absent de Deezer `r5df7e348-a7a52b1e`
+- 13 Block · XIII · Ferrari (4:56) : album absent de Deezer `r5df7e348-93a992ae`
+- 13 Block · XIII · 24SUR24 (5:17) : album absent de Deezer `r5df7e348-a5716037`
+- 13 Block · XIII · Blocker (OPRAH) (3:31) : album absent de Deezer `r5df7e348-126a71bb`
+- 13 Block · XIII · J’tavise (4:29) : album absent de Deezer `r5df7e348-1d07d086`
+- 13 Block · XIII · 13ème Sphère (5:35) : album absent de Deezer `r5df7e348-2947c90f`
+- 13 Block · XIII · On cherche les pesos (4:29) : album absent de Deezer `r5df7e348-f54671c8`
+- 13 Block · XIII · On sort les flingues (3:39) : album absent de Deezer `r5df7e348-2cbe3302`
+- 13 Block · XIII · Leve ton 3ème doigt (4:08) : album absent de Deezer `r5df7e348-0fb5d4bf`
+- 13 Block · XIII · Rien qu’on charbonne (3:43) : album absent de Deezer `r5df7e348-013fc15b`
+- 13 Block · XIII · Vendredi 13 (2:29) : album absent de Deezer `r5df7e348-a9672c9d`
 - Danyl · Partition · Barcelona (2:46) : album absent de Deezer `rad84ea27-eed943f0`
-- Danyl · Chulito · Pardon ma belle (2:54) : album absent de Deezer `r56ce2988-13793668`
+- Danyl · Chulito · La journée pour le faire (1:48) : album absent de Deezer `r56ce2988-3d36b664`
 - Danyl · Partition · Adieu (3:07) : album absent de Deezer `rad84ea27-bcaf5526`
-- Danyl · Chulito · C’est pas ma faute (3:00) : album absent de Deezer `r56ce2988-e88fa507`
+- Danyl · Chulito · Pardon ma belle (2:54) : album absent de Deezer `r56ce2988-13793668`
 - Danyl · Partition · Répondeur (3:06) : album absent de Deezer `rad84ea27-bc5d137f`
-- Danyl · Chulito · Fruit de la passion (2:14) : album absent de Deezer `r56ce2988-92413fa9`
+- Danyl · Chulito · C’est pas ma faute (3:00) : album absent de Deezer `r56ce2988-e88fa507`
 - Danyl · Partition · SOS (3:09) : album absent de Deezer `rad84ea27-9b42f434`
-- Danyl · Chulito · Camaïeu (3:12) : album absent de Deezer `r56ce2988-16648d21`
+- Danyl · Chulito · Fruit de la passion (2:14) : album absent de Deezer `r56ce2988-92413fa9`
 - Danyl · Partition · Souvenirs (3:01) : album absent de Deezer `rad84ea27-d5fec72e`
-- Danyl · Chulito · Pili Pili (3:02) : album absent de Deezer `r56ce2988-c935dbad`
+- Danyl · Chulito · Camaïeu (3:12) : album absent de Deezer `r56ce2988-16648d21`
 - Danyl · Partition · Hiver (3:02) : album absent de Deezer `rad84ea27-6b2b1761`
-- Danyl · Chulito · Toutoutou (2:53) : album absent de Deezer `r56ce2988-ec67718b`
+- Danyl · Chulito · Pili Pili (3:02) : album absent de Deezer `r56ce2988-c935dbad`
 - Danyl · Partition · Unité (3:00) : album absent de Deezer `rad84ea27-d2873014`
+- Danyl · Chulito · Toutoutou (2:53) : album absent de Deezer `r56ce2988-ec67718b`
 - H JeuneCrack · 3e Division · Tony Montagne (2:11) : album absent de Deezer `rc73abb69-b4a274c1`
 - H JeuneCrack · 3e Division · Anne Hidalhoe (1:42) : album absent de Deezer `rc73abb69-0bf2c33f`
 - H JeuneCrack · 3e Division · Finesse & Ferb (3:01) : album absent de Deezer `rc73abb69-30625d5a`
@@ -214,6 +227,12 @@ L'app essaie encore Apple Music à la lecture.
 - H JeuneCrack · Cactus Musique · Pamela Anderson (0:00) : album absent de Deezer `rd9aecae4-3bcfedd1`
 - H JeuneCrack · Cactus Musique · Pirlo (0:00) : album absent de Deezer `rd9aecae4-e027038e`
 - H JeuneCrack · Cactus Musique · Cactus (0:00) : album absent de Deezer `rd9aecae4-600edec4`
+- Josman · Echecs positifs · R.A.P. (3:23) : titre absent de l’album Deezer `rdbf62199-6f879a68`
+- Josman · MATRIX · Matrix (Intro) (0:00) : titre absent de l’album Deezer `r22b9fe03-0e2a8524`
+- Josman · J.O.$ · F****d Up 3 (3:21) : titre absent de l’album Deezer `r154b2450-d30e3eee`
+- Josman · M.A.N · BRÛLE (3:31) : album absent de Deezer `r6dc8e640-485a73b4`
+- Josman · M.A.N · MOONROCK (Bonus) (3:28) : album absent de Deezer `r6dc8e640-45c0f0bc`
+- Josman · M.A.N · ANELKA (BONUS) (3:12) : album absent de Deezer `r6dc8e640-adaeb167`
 - Kaaris · 43ème Bima · Intro (Bugsy) (1:10) : album absent de Deezer `r66b0a5a1-ec3aec4b`
 - Kaaris · 43ème Bima · Aides moi, tues moi (3:54) : album absent de Deezer `r66b0a5a1-4922f7cc`
 - Kaaris · 43ème Bima · Déjà vu (4:09) : album absent de Deezer `r66b0a5a1-d7462aab`
@@ -226,6 +245,26 @@ L'app essaie encore Apple Music à la lecture.
 - Kaaris · 43ème Bima · On est chez nous partout (3:53) : album absent de Deezer `r66b0a5a1-64decdc8`
 - Kaaris · 43ème Bima · Mes pulsions (remix) (4:04) : album absent de Deezer `r66b0a5a1-eabe02cc`
 - Kaaris · 43ème Bima · Outro (2:34) : album absent de Deezer `r66b0a5a1-860bc709`
+- Laylow · Roulette Russe · #Ouimonsieurjesais (3:52) : album absent de Deezer `r3ea9f92e-5e4d734c`
+- Laylow · Roulette Russe · Les Oreilles Qui Sifflent (3:25) : album absent de Deezer `r3ea9f92e-368e21cd`
+- Laylow · Roulette Russe · Crime Passionnel (4:47) : album absent de Deezer `r3ea9f92e-a27f3699`
+- Laylow · Roulette Russe · Tu T’Es Dit Que (3:59) : album absent de Deezer `r3ea9f92e-54f10225`
+- Laylow · Roulette Russe · Le Ciel C’Est La Limite (3:43) : album absent de Deezer `r3ea9f92e-e021161d`
+- Laylow · Roulette Russe · 6ème Elément (3:21) : album absent de Deezer `r3ea9f92e-ba09b5aa`
+- Laylow · Roulette Russe · Attrape-Nous Si Tu Peux (2:59) : album absent de Deezer `r3ea9f92e-cebc0b0a`
+- Laylow · Roulette Russe · Roulette Russe (5:19) : album absent de Deezer `r3ea9f92e-88d29bd4`
+- Laylow · Digital Night · J’arrive (0:00) : album absent de Deezer `rc0712841-81888a39`
+- Laylow · Digital Night · Bonne Nouvelle (0:00) : album absent de Deezer `rc0712841-4a864664`
+- Laylow · Digital Night · Skit (0:00) : album absent de Deezer `rc0712841-c6f224ba`
+- Laylow · Digital Night · Birthday (0:00) : album absent de Deezer `rc0712841-f1e3ac34`
+- Laylow · Digital Night · Nikita (0:00) : album absent de Deezer `rc0712841-6dec55b8`
+- Laylow · Digital Night · Champs de ble (0:00) : album absent de Deezer `rc0712841-5e9853df`
+- Laylow · Digital Night · Vie d’enfoiré (0:00) : album absent de Deezer `rc0712841-fe94c5ba`
+- Laylow · Digital Night · Digital Night (0:00) : album absent de Deezer `rc0712841-b431f89e`
+- Laylow · Intense · Megastar (1:59) : titre absent de l’album Deezer `ra1b16b3b-53c534ad`
+- Laylow · Intense · No Destination (SKIT) (0:48) : titre absent de l’album Deezer `ra1b16b3b-7bc6dc00`
+- Laylow · Intense · Surf (6:07) : titre absent de l’album Deezer `ra1b16b3b-2e9d08b5`
+- Laylow · Intense · For my people (4:33) : titre absent de l’album Deezer `ra1b16b3b-1a952a7a`
 - Limsa d’Aulnay · CBT · Seul (3:40) : album absent de Deezer `r304b1e2e-ddc93473`
 - Limsa d’Aulnay · Les Fleurs de Limsa · Prologue (4:51) : album absent de Deezer `ra5f4363d-4298421e`
 - Limsa d’Aulnay · CBT · J’rappe (3:02) : album absent de Deezer `r304b1e2e-9bc793eb`
@@ -241,7 +280,15 @@ L'app essaie encore Apple Music à la lecture.
 - Limsa d’Aulnay · Les Fleurs de Limsa · Ronces (3:17) : album absent de Deezer `ra5f4363d-4c024a9f`
 - Limsa d’Aulnay · Les Fleurs de Limsa · Shinta remix (3:08) : album absent de Deezer `ra5f4363d-7d505365`
 - Limsa d’Aulnay · Les Fleurs de Limsa · Seul remix (3:52) : album absent de Deezer `ra5f4363d-a33936fc`
+- Zamdane · SOLSAD · Alouette (2:49) : titre absent de l’album Deezer `r632cf7ac-8fdeea93`
+- Zamdane · RAHMA · Imagine (2:45) : titre absent de l’album Deezer `rfe9630d9-971b6c46`
+- Zamdane · RAHMA · Belles Paroles (2:57) : titre absent de l’album Deezer `rfe9630d9-55009505`
 
-### Titre écrit autrement sur Deezer (0), à relire
+### Titre écrit autrement sur Deezer (4), à relire
+
+- Josman · MYSTR J.O.$ · « New Hares » (3:18) → « New Hares (Same Sh!t) » (3:18) https://www.deezer.com/track/1198737062
+- Laylow · Mercy · « No Love » (4:39) → « No Love [Oh Na] » (4:39) https://www.deezer.com/track/1794963367
+- Luther · IDD · « Baume à lèvre » (3:21) → « Baume à lèvres » (3:21) https://www.deezer.com/track/1274271662
+- Zamdane · 20’s · « Syncthene » (3:27) → « Synchtene » (3:27) https://www.deezer.com/track/476278672
 
 ### Corrigés à la main (0, extraits-corriges.json)

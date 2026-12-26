@@ -1,0 +1,995 @@
+{
+  "id": "zamdane",
+  "nom": "Zamdane",
+  "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0",
+  "type": "Person",
+  "pays": "MA",
+  "zone": "Marrakech-Menara",
+  "debut": "1997-09-25",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Zamdane, de son vrai nom Ayoub Zaidane, est un rappeur et chanteur marocain d’expression française, né le 25 septembre 1997 à Marrakech.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Zamdane",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Yung D / C",
+      "mbid": "20db1cd6-e1d4-43ab-8d42-d79982250387",
+      "type": "EP",
+      "date": "2018-01-23",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "ab57d91e-9d27-48e6-b8b7-ad972d56aa49",
+        "date": "2018-01-23",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2018-01-23",
+          "pays": null,
+          "titres": 2
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/20db1cd6-e1d4-43ab-8d42-d79982250387/front-250",
+        "url_500": "https://coverartarchive.org/release-group/20db1cd6-e1d4-43ab-8d42-d79982250387/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Passe à l’appart",
+          "duree": "3:04",
+          "duree_ms": 184000,
+          "mbid": "b8813ffb-0e63-4f9a-96b0-582d603c4cad"
+        },
+        {
+          "n": 2,
+          "titre": "Dans L’mal",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "f172a289-0037-4b7c-b4c1-bc96f73c5ceb"
+        }
+      ]
+    },
+    {
+      "titre": "20’s",
+      "mbid": "d346c0e1-766c-4f66-a376-96c79387f626",
+      "type": "Album",
+      "date": "2018-04-27",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "009b6106-14a4-4563-8c3e-ff3821f65b70",
+        "date": "2018-04-27",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-04-27",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d346c0e1-766c-4f66-a376-96c79387f626/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d346c0e1-766c-4f66-a376-96c79387f626/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Deadstar",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "4b615330-2ffe-4b96-960b-cec2f3f4ed52"
+        },
+        {
+          "n": 2,
+          "titre": "Green",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "mbid": "f0622d85-64f1-413f-916b-56a179998d01"
+        },
+        {
+          "n": 3,
+          "titre": "Disaster",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "3e573e9c-b9e0-4c5b-a507-c8a45af4430e"
+        },
+        {
+          "n": 4,
+          "titre": "Fallait",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "00acd18e-a419-48d5-8ad5-ec7713366a0c"
+        },
+        {
+          "n": 5,
+          "titre": "Rolling up",
+          "duree": "3:52",
+          "duree_ms": 232000,
+          "mbid": "02effb24-2d73-4e6b-a155-fd35a20e215a"
+        },
+        {
+          "n": 6,
+          "titre": "Nil",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "mbid": "34aaf2e1-46b7-4951-b2a9-6b1813c6b4f6"
+        },
+        {
+          "n": 7,
+          "titre": "Mektoub",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "2152e090-e273-4285-b38b-53e954bfb742"
+        },
+        {
+          "n": 8,
+          "titre": "Quand j’fume",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "8ddb34bb-56c3-4f5b-8044-1faee2fd53ae"
+        },
+        {
+          "n": 9,
+          "titre": "Syncthene",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "mbid": "324b3fc0-6b67-458e-9735-d11c55669849"
+        },
+        {
+          "n": 10,
+          "titre": "Oh mama",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "d1bcdb5e-c086-44d3-a6ff-8cf7c62a95db"
+        }
+      ]
+    },
+    {
+      "titre": "Affamé",
+      "mbid": "d5fcb56d-f2a2-4fe1-9dcc-6e0c22107fb3",
+      "type": "EP",
+      "date": "2018-12-12",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "162690f5-32a6-404a-b920-a5348e00479c",
+        "date": "2018-12-12",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-12-12",
+          "pays": "FR",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d5fcb56d-f2a2-4fe1-9dcc-6e0c22107fb3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d5fcb56d-f2a2-4fe1-9dcc-6e0c22107fb3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Affamé #1 - Shook",
+          "duree": "3:11",
+          "duree_ms": 191020,
+          "mbid": "dc46cccb-2b39-4911-af1d-3aea5a37c41a"
+        },
+        {
+          "n": 2,
+          "titre": "Affamé #2 - 21",
+          "duree": "3:02",
+          "duree_ms": 181714,
+          "mbid": "8a91f372-a599-49c5-89d6-e59416bbcb3a"
+        },
+        {
+          "n": 3,
+          "titre": "Affamé #3 - No Party",
+          "duree": "2:38",
+          "duree_ms": 157612,
+          "mbid": "ea7dcbfd-84b5-4455-8a3b-6943ce2bf3b1"
+        },
+        {
+          "n": 4,
+          "titre": "Affamé #4 - Survivant",
+          "duree": "3:17",
+          "duree_ms": 197143,
+          "mbid": "2fe7d339-8084-4268-8149-79c1d3ffcd77"
+        },
+        {
+          "n": 5,
+          "titre": "Affamé #5 - Seul",
+          "duree": "3:12",
+          "duree_ms": 191707,
+          "mbid": "877ed12b-3fc9-477d-8b8a-6963c4d592d1"
+        }
+      ]
+    },
+    {
+      "titre": "Z",
+      "mbid": "baefbf06-ecbf-4a8e-a760-2107e4af960c",
+      "type": "Album",
+      "date": "2019-06-14",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "c3964b2e-53de-4f05-a1f4-376c1e7be6d1",
+        "date": "2019-06-14",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-06-14",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/baefbf06-ecbf-4a8e-a760-2107e4af960c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/baefbf06-ecbf-4a8e-a760-2107e4af960c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bulle",
+          "duree": "3:10",
+          "duree_ms": 190222,
+          "mbid": "36e3d5d1-97bd-449a-b333-5f425fdb93c5"
+        },
+        {
+          "n": 2,
+          "titre": "Recommence",
+          "duree": "2:51",
+          "duree_ms": 170769,
+          "mbid": "5df14077-8937-402a-b711-1a7a39e8cee4"
+        },
+        {
+          "n": 3,
+          "titre": "Dans le noir",
+          "duree": "3:12",
+          "duree_ms": 191579,
+          "mbid": "55e800df-1f56-452e-bde0-3228a96c0ae8"
+        },
+        {
+          "n": 4,
+          "titre": "Mémoire",
+          "duree": "3:48",
+          "duree_ms": 228000,
+          "mbid": "996b0757-6924-49c5-ae23-1dc0f687cd04"
+        },
+        {
+          "n": 5,
+          "titre": "Pour mourir",
+          "duree": "3:14",
+          "duree_ms": 193778,
+          "mbid": "1e11e041-aaf5-4206-bd49-b76c4aba0e88"
+        },
+        {
+          "n": 6,
+          "titre": "PP",
+          "duree": "3:18",
+          "duree_ms": 197746,
+          "mbid": "22263f58-a438-4b82-a0da-e4cb01ebccbe"
+        },
+        {
+          "n": 7,
+          "titre": "7",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "7c55f5fd-33b4-4917-aa0f-a136e8100c28"
+        },
+        {
+          "n": 8,
+          "titre": "Ronaldinho",
+          "duree": "2:46",
+          "duree_ms": 165600,
+          "mbid": "96ea44d6-d3a9-4114-b4c1-3115bfb3d0bd"
+        },
+        {
+          "n": 9,
+          "titre": "Sablier",
+          "duree": "3:26",
+          "duree_ms": 205800,
+          "mbid": "ea50686c-1f51-415a-b3aa-1e6563d278b7"
+        },
+        {
+          "n": 10,
+          "titre": "Demain",
+          "duree": "3:04",
+          "duree_ms": 183821,
+          "mbid": "daa1a46f-e53a-497c-b445-960f006da305"
+        }
+      ]
+    },
+    {
+      "titre": "Chrysalis",
+      "mbid": "0908829a-4c31-478e-a311-5237f3e3ca29",
+      "type": "EP",
+      "date": "2020-05-15",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "a6d0cb60-8b3c-4f15-bb8c-2b598b7b618f",
+        "date": "2020-05-15",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2020-05-15",
+          "pays": null,
+          "titres": 5
+        },
+        {
+          "date": "2020-05-28",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0908829a-4c31-478e-a311-5237f3e3ca29/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0908829a-4c31-478e-a311-5237f3e3ca29/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "NTM",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "b40d884c-1f99-474e-bc27-98c5a7ff4eac"
+        },
+        {
+          "n": 2,
+          "titre": "Zéro",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "a5d8f4f4-484b-4c7d-8e3d-07223067858d"
+        },
+        {
+          "n": 3,
+          "titre": "Classe S",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "de36a774-d534-4c6b-a4e5-6824d37bd995"
+        },
+        {
+          "n": 4,
+          "titre": "Padmé",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "1bb4459e-820e-4413-a641-114ce6b8956a"
+        },
+        {
+          "n": 5,
+          "titre": "Paradis",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "f3ed7135-fa96-4ef5-948f-0047f8f0e014"
+        }
+      ]
+    },
+    {
+      "titre": "Affamé - Saison 2",
+      "mbid": "a489730b-7f48-43eb-998c-3390b5de8fbb",
+      "type": "EP",
+      "date": "2021-06-02",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "60540c70-679b-430a-9934-1cf5f9a8e24a",
+        "date": "2021-06-02",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-06-02",
+          "pays": "FR",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a489730b-7f48-43eb-998c-3390b5de8fbb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a489730b-7f48-43eb-998c-3390b5de8fbb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Affamé #6 - Vital",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "2d844bc8-51d5-4870-be30-30aed33668fc"
+        },
+        {
+          "n": 2,
+          "titre": "Affamé #7 - Histoires de la vraie vie",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "96276a7f-dc8d-473b-8e2f-ce32016a4a95"
+        },
+        {
+          "n": 3,
+          "titre": "Affamé #8 - Hayati",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "fce0de9c-177b-4828-a5a3-4f13928fc96b"
+        },
+        {
+          "n": 4,
+          "titre": "Affamé #9 - GRRR",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "c83dae56-632d-407a-b87f-101653042790"
+        },
+        {
+          "n": 5,
+          "titre": "Affamé #10 - Athéna",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "070d8a5d-bbad-4674-be17-9c8abfda6e42"
+        },
+        {
+          "n": 6,
+          "titre": "Affamé #11 - Photogénique (Boosk’Affamé)",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "b0a6e632-82d3-42d1-803d-73dc38c5c9a9"
+        },
+        {
+          "n": 7,
+          "titre": "Affamé #12 - Sentimental",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "cc98a07a-dccd-49db-9d29-22b5372c0ac3"
+        },
+        {
+          "n": 8,
+          "titre": "Affamé #13 - Marseille",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "9933ff17-0200-4916-bb5b-db23ad7abcb8"
+        }
+      ]
+    },
+    {
+      "titre": "Couleur de ma peine",
+      "mbid": "2c619ace-6b8d-44eb-baf6-a297f7c6fe5f",
+      "type": "Album",
+      "date": "2022-02-25",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "5e30a26a-e444-4ee0-bde9-007d1aab8ac8",
+        "date": "2022-02-25",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-02-25",
+          "pays": "XW",
+          "titres": 17
+        },
+        {
+          "date": "2022-02-25",
+          "pays": "FR",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2c619ace-6b8d-44eb-baf6-a297f7c6fe5f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2c619ace-6b8d-44eb-baf6-a297f7c6fe5f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Tout ce qu’il voulait",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "3faa3a2b-df69-439c-b05b-4aa5febcebe9"
+        },
+        {
+          "n": 2,
+          "titre": "Le monde par ma fenêtre",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "d5a3f61e-2b9d-4fb3-a684-c4e491da37e7"
+        },
+        {
+          "n": 3,
+          "titre": "Incomplet comme février",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "4b386711-91ef-4d2e-a906-7b1b6075952b"
+        },
+        {
+          "n": 4,
+          "titre": "1.2.3.4",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "12e3142e-3442-4bfa-b6d9-09e0a15cbf44"
+        },
+        {
+          "n": 5,
+          "titre": "Naïf",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "1314145c-63bb-434e-aa1c-2fe7f8bf3511"
+        },
+        {
+          "n": 6,
+          "titre": "Boyka",
+          "duree": "3:42",
+          "duree_ms": 222000,
+          "mbid": "2d06e7c8-9907-49fa-844b-8af13fa62d88",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Dinos",
+              "mbid": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Lettre à mon Dieu",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "bf0cbf6e-fe12-4f20-b35d-e98a44dec046"
+        },
+        {
+          "n": 8,
+          "titre": "C18",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "1d14aa84-0f00-4e24-82e1-66fe96240a6b"
+        },
+        {
+          "n": 9,
+          "titre": "Stradivarius",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "41e25f7e-bcc2-4eec-94d3-73c2d3540af3"
+        },
+        {
+          "n": 10,
+          "titre": "Fauves",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "90d31a23-dfc7-4911-8783-0ce6421b5b16",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Jazzy Bazz",
+              "mbid": "c6b786b4-0695-4fdc-954d-09612e74d9aa"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Groupie love",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "bea53a80-8cf0-49ad-bbcd-2aa864c9f687"
+        },
+        {
+          "n": 12,
+          "titre": "Flouka",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "f1d638d4-b70e-44a5-ad2d-00dab2ee0478"
+        },
+        {
+          "n": 13,
+          "titre": "Foust l’bando",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "668f88b6-fc5f-49e7-8cc8-7a4764978fcf"
+        },
+        {
+          "n": 14,
+          "titre": "Bonne année",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "eec3710b-8161-43b4-b1fa-efcaa64a4786",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Soso Maness",
+              "mbid": "4b069a10-27f6-49a4-95bf-09964ada481e"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Zhar",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "ab1fb841-622f-4149-b7e2-821c88026d47"
+        },
+        {
+          "n": 16,
+          "titre": "Libre comme une colombe",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "9dd7b787-e749-4af9-8aea-4ff470aefc9b"
+        },
+        {
+          "n": 17,
+          "titre": "Vide quand t’es pas là",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "64b33fd7-7b52-4621-90c0-9b23cb8efdde"
+        }
+      ]
+    },
+    {
+      "titre": "SOLSAD",
+      "mbid": "632cf7ac-ce63-4250-a391-8b013002cd6b",
+      "type": "Album",
+      "date": "2024-02-23",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "0a10d87f-875a-4e10-a14c-eef7eb347554",
+        "date": "2024-02-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-02-23",
+          "pays": "XW",
+          "titres": 10
+        },
+        {
+          "date": "2024-02-23",
+          "pays": "FR",
+          "titres": 20
+        },
+        {
+          "date": "2024-03-01",
+          "pays": "FR",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/632cf7ac-ce63-4250-a391-8b013002cd6b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/632cf7ac-ce63-4250-a391-8b013002cd6b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mouchkila",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "mbid": "549410a7-0109-4e0b-930a-dccdab9f3621"
+        },
+        {
+          "n": 2,
+          "titre": "À ma guise",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "34ad50bc-a49b-439e-9a77-52bad0b7b5a1"
+        },
+        {
+          "n": 3,
+          "titre": "Le grand cirque",
+          "duree": "4:01",
+          "duree_ms": 241000,
+          "mbid": "bbe2c9ca-5e87-4284-ab9e-e57715568801",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Pomme",
+              "mbid": "c75b226d-d643-41dc-a2b7-00c0ff8c8e7b"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Million",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "69a268e8-18b7-45c5-a800-255a382f4a3b"
+        },
+        {
+          "n": 5,
+          "titre": "Printemps",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "a244b611-5899-4d8e-9123-6d905d332f0e"
+        },
+        {
+          "n": 6,
+          "titre": "Alouette",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "8fdeea93-ae5e-4725-9e90-a206b849dbe4",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Boboalam",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "08b865e5-5d4b-47f7-858d-95c780e2a4a2",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "So La Lune",
+              "mbid": "142b484a-599e-4009-a17d-f6107ab9b860"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Un peu de moi",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "75bbdb32-90d4-4602-b7ee-5d9fdeca42d7"
+        },
+        {
+          "n": 9,
+          "titre": "Youm wara youm",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "2c604f8a-fffd-4382-a024-f91b61e26f68",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Kekra",
+              "mbid": "9a91d910-9669-4043-819a-c2567b9a8bd0"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Infini",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "481f8d33-f0de-4cb2-9e6d-71ab540d27fc"
+        }
+      ]
+    },
+    {
+      "titre": "RAHMA",
+      "mbid": "fe9630d9-5155-4ba2-ab95-d352b4064be7",
+      "type": "Album",
+      "date": "2025-05-22",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "705ebef9-77d2-44fa-8384-64348b2da79b",
+        "date": "2025-05-22",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2025-05-22",
+          "pays": "FR",
+          "titres": 18,
+          "precision": "CD release with 2 bonus tracks"
+        },
+        {
+          "date": "2025-05-22",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/fe9630d9-5155-4ba2-ab95-d352b4064be7/front-250",
+        "url_500": "https://coverartarchive.org/release-group/fe9630d9-5155-4ba2-ab95-d352b4064be7/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mais à quel prix ?",
+          "duree": "3:06",
+          "duree_ms": 185520,
+          "mbid": "6eaabf34-133f-4c74-979a-9831b3e16a7a"
+        },
+        {
+          "n": 2,
+          "titre": "Beretta",
+          "duree": "3:02",
+          "duree_ms": 182186,
+          "mbid": "ae7ada50-d47a-4afe-b517-aa214e319b5b"
+        },
+        {
+          "n": 3,
+          "titre": "L’endroit où je suis né",
+          "duree": "2:52",
+          "duree_ms": 172080,
+          "mbid": "b6ed69c1-0e60-47e4-adc8-ce6a666f4eed"
+        },
+        {
+          "n": 4,
+          "titre": "Une balle qui touche le ciel",
+          "duree": "3:32",
+          "duree_ms": 212106,
+          "mbid": "29f87ace-0dd5-4278-befd-a1ff909b83ed"
+        },
+        {
+          "n": 5,
+          "titre": "La vie est belle",
+          "duree": "4:06",
+          "duree_ms": 245520,
+          "mbid": "65e12f61-f9bd-4a08-8799-ca5b888e9ec0",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "La Fève",
+              "mbid": "2c832944-52b6-428e-8d36-5d2cbc7121d9"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Les Jolies Filles",
+          "duree": "2:35",
+          "duree_ms": 155240,
+          "mbid": "0a7528e8-4ea2-47f0-ac06-4a4d2f8a79db",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Magicien",
+          "duree": "3:40",
+          "duree_ms": 219733,
+          "mbid": "09c1d751-c85a-4d04-a767-c6a761dfbff0"
+        },
+        {
+          "n": 8,
+          "titre": "Déviant",
+          "duree": "3:40",
+          "duree_ms": 220186,
+          "mbid": "4a163748-8492-4ac0-b8c5-d1bbfa2d476b"
+        },
+        {
+          "n": 9,
+          "titre": "Dernière Pluie",
+          "duree": "3:19",
+          "duree_ms": 198653,
+          "mbid": "a510b8e7-75a7-4738-9841-dcd2c026949d"
+        },
+        {
+          "n": 10,
+          "titre": "Tu me verras",
+          "duree": "4:43",
+          "duree_ms": 283266,
+          "mbid": "07caf409-8675-4cba-952a-53d9529c1e5f",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Solann",
+              "mbid": "562d445c-f7ee-41d5-bc85-1c39302c9935"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Le Poison",
+          "duree": "3:24",
+          "duree_ms": 204173,
+          "mbid": "4e8e6ccf-558e-44a8-b4a3-5896864d9ee4",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Bleu demain",
+          "duree": "3:00",
+          "duree_ms": 180360,
+          "mbid": "0822b251-a82e-424d-bb40-ce97c1f4727c"
+        },
+        {
+          "n": 13,
+          "titre": "Je t’aime",
+          "duree": "2:51",
+          "duree_ms": 171200,
+          "mbid": "35cee861-2112-4372-a93d-e5682be633f1"
+        },
+        {
+          "n": 14,
+          "titre": "Désolé Mama",
+          "duree": "2:40",
+          "duree_ms": 160013,
+          "mbid": "462bc387-a7c5-4f16-8cd5-8c48ff94e899"
+        },
+        {
+          "n": 15,
+          "titre": "Hero",
+          "duree": "3:52",
+          "duree_ms": 232013,
+          "mbid": "31cfaa71-df34-462b-9470-1c3c9054db4e"
+        },
+        {
+          "n": 16,
+          "titre": "Rahma",
+          "duree": "4:17",
+          "duree_ms": 256986,
+          "mbid": "f81cbd2e-3d22-43cb-af67-2e44f5885600"
+        },
+        {
+          "n": 17,
+          "titre": "Imagine",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "971b6c46-02c6-4f31-a0cf-92029e7377d2"
+        },
+        {
+          "n": 18,
+          "titre": "Belles Paroles",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "55009505-63a9-4f00-a4eb-2474f07524ae"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 10,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T11:51:47.814Z"
+}

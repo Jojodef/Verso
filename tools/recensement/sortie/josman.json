@@ -1,0 +1,1443 @@
+{
+  "id": "josman",
+  "nom": "Josman",
+  "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1992-10-28",
+  "fin": null,
+  "genres": [
+    "cloud rap",
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Josman, nom de scène de José Nzengo, est un rappeur et producteur français, né le 28 octobre 1992 à Vierzon dans le Cher.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Josman",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Echecs positifs",
+      "mbid": "dbf62199-04af-4761-a3ee-749c7b0388ad",
+      "type": "Album",
+      "date": "2015-02-09",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "7d5cecb5-004e-4b00-b58d-7d51c58ac246",
+        "date": "2015-02-09",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-02-09",
+          "pays": "FR",
+          "titres": 9
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/dbf62199-04af-4761-a3ee-749c7b0388ad/front-250",
+        "url_500": "https://coverartarchive.org/release-group/dbf62199-04af-4761-a3ee-749c7b0388ad/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Boss",
+          "duree": "4:14",
+          "duree_ms": 253678,
+          "mbid": "33c108d5-7c98-4672-9fe0-4472fcb47f96"
+        },
+        {
+          "n": 2,
+          "titre": "Censé faire",
+          "duree": "3:53",
+          "duree_ms": 232594,
+          "mbid": "b9951d72-5794-44c7-a2e0-245823b26b2b",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Ol Kainry",
+              "mbid": "7fccd6ba-2ca3-4fbe-954a-941b36c1b6e7"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Mon âme",
+          "duree": "4:08",
+          "duree_ms": 247664,
+          "mbid": "e46f2d2a-13c1-41ca-8283-37293e4867c7"
+        },
+        {
+          "n": 4,
+          "titre": "Cynisme",
+          "duree": "4:27",
+          "duree_ms": 267285,
+          "mbid": "34cd28d9-8e4f-4e8a-8c03-9ffa96fc9a10"
+        },
+        {
+          "n": 5,
+          "titre": "Big Step",
+          "duree": "3:45",
+          "duree_ms": 224772,
+          "mbid": "89508613-2567-4a48-8ac0-8b470fe18786"
+        },
+        {
+          "n": 6,
+          "titre": "Narcisse",
+          "duree": "4:53",
+          "duree_ms": 293076,
+          "mbid": "a35a8e90-d33d-411a-b898-2d283302623d"
+        },
+        {
+          "n": 7,
+          "titre": "L’oiseau rare",
+          "duree": "3:42",
+          "duree_ms": 221983,
+          "mbid": "d3a47cdb-fe08-4c12-972b-c2142d05fae7"
+        },
+        {
+          "n": 8,
+          "titre": "Le contrôle",
+          "duree": "3:51",
+          "duree_ms": 231088,
+          "mbid": "0cd3211b-55d1-4fca-8ee0-a3fa3d1448dd",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Veerus",
+              "mbid": "6abb0855-e6fc-407d-9011-9e23c1500bbc"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "R.A.P.",
+          "duree": "3:23",
+          "duree_ms": 202820,
+          "mbid": "6f879a68-f619-4eb3-90fc-c6ab6de46e86"
+        }
+      ]
+    },
+    {
+      "titre": "MATRIX",
+      "mbid": "22b9fe03-3af1-4dfa-b3fc-95bb0c65de22",
+      "type": "EP",
+      "date": "2016-06-13",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "07d9d1f5-a2a5-4568-9e17-bb4872a60b6a",
+        "date": "2016-06-13",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2016-06-13",
+          "pays": null,
+          "titres": 9
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/22b9fe03-3af1-4dfa-b3fc-95bb0c65de22/front-250",
+        "url_500": "https://coverartarchive.org/release-group/22b9fe03-3af1-4dfa-b3fc-95bb0c65de22/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Matrix (Intro)",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "0e2a8524-4ceb-4ae8-887b-16f17139dadf"
+        },
+        {
+          "n": 2,
+          "titre": "Sprite",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "50c84473-be6e-41cc-bb8b-44d6f3eb0b6b"
+        },
+        {
+          "n": 3,
+          "titre": "Dans Le Vide",
+          "duree": "4:03",
+          "duree_ms": 243000,
+          "mbid": "e26c05a4-bb6c-4963-8116-25ecf6b3ca6c"
+        },
+        {
+          "n": 4,
+          "titre": "A La Fin Du Périple",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "d590df85-7d07-4366-b14b-02a13415e353"
+        },
+        {
+          "n": 5,
+          "titre": "Fucked Up",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "d891afd1-902a-4319-b9db-7d45002f8390"
+        },
+        {
+          "n": 6,
+          "titre": "PussyBoyz",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "6aeef1b8-e91e-4223-8a5a-ce5f095d5fe7"
+        },
+        {
+          "n": 7,
+          "titre": "MONNAI€",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "7689af3e-6edb-41fc-96c1-11c351517307"
+        },
+        {
+          "n": 8,
+          "titre": "Doobie",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "e04e6e2a-f3f2-452b-92eb-243b3726ca9f"
+        },
+        {
+          "n": 9,
+          "titre": "Mauvaises Nouvelles",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "ff199d46-ac18-4493-9336-d6c04bc7d22e"
+        }
+      ]
+    },
+    {
+      "titre": "000$",
+      "mbid": "6a9610df-c90b-4a6f-bb02-9347783163c8",
+      "type": "Album",
+      "date": "2017-06-09",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "e83579dc-2404-4b17-b9c4-830f77ef9de8",
+        "date": "2017-06-09",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-06-09",
+          "pays": "FR",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/6a9610df-c90b-4a6f-bb02-9347783163c8/front-250",
+        "url_500": "https://coverartarchive.org/release-group/6a9610df-c90b-4a6f-bb02-9347783163c8/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Doigt D’Honneur (Intro)",
+          "duree": "3:43",
+          "duree_ms": 223493,
+          "mbid": "eec33acc-032e-44e1-a5ff-c0aecbb2d2a8"
+        },
+        {
+          "n": 2,
+          "titre": "Fucked Up [Part. II]",
+          "duree": "3:32",
+          "duree_ms": 212120,
+          "mbid": "86c0a533-9e53-4b71-8f07-35e9e2353226"
+        },
+        {
+          "n": 3,
+          "titre": "000$",
+          "duree": "3:06",
+          "duree_ms": 185800,
+          "mbid": "d847dd2d-096d-4e75-890a-a418d626ea5c"
+        },
+        {
+          "n": 4,
+          "titre": "La Cage (NSM)",
+          "duree": "3:36",
+          "duree_ms": 215520,
+          "mbid": "50110aec-e85f-444f-949a-1844bf5441e5"
+        },
+        {
+          "n": 5,
+          "titre": "High Life",
+          "duree": "3:31",
+          "duree_ms": 210907,
+          "mbid": "e2885c83-0ad7-43e7-8f99-6fff82704283"
+        },
+        {
+          "n": 6,
+          "titre": "Dans Le Ciel",
+          "duree": "3:47",
+          "duree_ms": 226627,
+          "mbid": "f0b93ca3-ec1d-4ae1-9e6c-fc983a61af08"
+        },
+        {
+          "n": 7,
+          "titre": "OK (Interlude)",
+          "duree": "1:08",
+          "duree_ms": 68440,
+          "mbid": "859fd889-3644-4ec0-ba2a-20106772ce65"
+        },
+        {
+          "n": 8,
+          "titre": "PUFF PUFF PASS",
+          "duree": "2:24",
+          "duree_ms": 144053,
+          "mbid": "d9cc1033-57c6-4cdf-8d08-7de43a8d3bc9"
+        },
+        {
+          "n": 9,
+          "titre": "Vanille",
+          "duree": "3:15",
+          "duree_ms": 194747,
+          "mbid": "d2930202-1b24-470a-b86c-2e5580e3c7eb"
+        },
+        {
+          "n": 10,
+          "titre": "OLY (Ouvre Les Yeux)",
+          "duree": "3:33",
+          "duree_ms": 212827,
+          "mbid": "d126fa7d-81ed-442a-9013-6b051c0a998c"
+        },
+        {
+          "n": 11,
+          "titre": "MEGAZORD",
+          "duree": "3:47",
+          "duree_ms": 227387,
+          "mbid": "c3b4b56d-17ed-41d0-82ac-340ce48c3839"
+        },
+        {
+          "n": 12,
+          "titre": "Au Bout",
+          "duree": "4:01",
+          "duree_ms": 241467,
+          "mbid": "cd120969-27c8-4dff-8009-6fe27385ccbd"
+        },
+        {
+          "n": 13,
+          "titre": "Prendre L’Air",
+          "duree": "3:14",
+          "duree_ms": 194240,
+          "mbid": "b51c8000-5585-465d-872c-6839d3fac9ff"
+        },
+        {
+          "n": 14,
+          "titre": "Merde (Outro)",
+          "duree": "5:07",
+          "duree_ms": 306640,
+          "mbid": "0cb52ef1-e96f-421d-9825-1b10de9af32a"
+        }
+      ]
+    },
+    {
+      "titre": "J.O.$",
+      "mbid": "154b2450-59f7-4b81-8eff-ab3445c7c8ad",
+      "type": "Album",
+      "date": "2018-09-14",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "35c0d14d-75e9-446d-aaee-d5d18e1e676b",
+        "date": "2018-09-14",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-09-14",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/154b2450-59f7-4b81-8eff-ab3445c7c8ad/front-250",
+        "url_500": "https://coverartarchive.org/release-group/154b2450-59f7-4b81-8eff-ab3445c7c8ad/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "F****d Up 3",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "d30e3eee-3cc4-45aa-be9a-80e23ab74105"
+        },
+        {
+          "n": 2,
+          "titre": "Loto",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "f8e50e5f-b74f-4c01-8d54-3dba0a5e5a1c"
+        },
+        {
+          "n": 3,
+          "titre": "DLVrai",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "acf7d6e4-b21d-4d3f-9e59-75c70363082e"
+        },
+        {
+          "n": 4,
+          "titre": "Fais Avec",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "03b183b6-a146-4d64-a92b-fe56f8caa89b"
+        },
+        {
+          "n": 5,
+          "titre": "V&V",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "b99088d0-8fe7-48db-88f3-19ad8cf30115"
+        },
+        {
+          "n": 6,
+          "titre": "TIM€",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "5c64a063-753b-4304-b378-39c81e623120"
+        },
+        {
+          "n": 7,
+          "titre": "BIZ",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "0a02e5a7-872a-430b-b2a6-d04796ffff3a"
+        },
+        {
+          "n": 8,
+          "titre": "Sourcils Froncés",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "9ac6d9c7-ebb5-4a52-88dc-ec09d552c22d"
+        },
+        {
+          "n": 9,
+          "titre": "Un Zder, Un Thé",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "b214a374-d456-41fd-9a4c-e7b3943b361c"
+        },
+        {
+          "n": 10,
+          "titre": "WOW",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "bab09196-e2d2-409c-abfb-3595f38d743e"
+        },
+        {
+          "n": 11,
+          "titre": "XS",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "fc8c917f-12f1-4520-af83-fd9c0bf377dd"
+        },
+        {
+          "n": 12,
+          "titre": "L’Occasion",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "8958ced7-99c2-4988-9fa0-a46b1ee18741"
+        },
+        {
+          "n": 13,
+          "titre": "Jeune N****",
+          "duree": "4:22",
+          "duree_ms": 262000,
+          "mbid": "d47dae98-2fdc-4a32-b4e4-afa447d75c52"
+        },
+        {
+          "n": 14,
+          "titre": "J’aime Bien!",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "802366ae-bc57-4edc-9861-1f1ec90194dc"
+        },
+        {
+          "n": 15,
+          "titre": "Ce soir j’achèterai un Flash",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "2ba72a5b-e265-4b17-9043-5411a04dce2c"
+        },
+        {
+          "n": 16,
+          "titre": "La Plaie",
+          "duree": "4:00",
+          "duree_ms": 240000,
+          "mbid": "694c2a61-c726-4cc4-bed6-1a0cd78a9288"
+        }
+      ]
+    },
+    {
+      "titre": "SPLIT",
+      "mbid": "eb17e579-2c9b-45a0-b8a9-b182af175785",
+      "type": "Album",
+      "date": "2020-03-06",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "eb5e7693-8f2c-40f7-a403-66ae9cadf1d2",
+        "date": "2020-03-06",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-03-06",
+          "pays": "XW",
+          "titres": 23
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/eb17e579-2c9b-45a0-b8a9-b182af175785/front-250",
+        "url_500": "https://coverartarchive.org/release-group/eb17e579-2c9b-45a0-b8a9-b182af175785/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Larmes de sel (Intro)",
+          "duree": "1:39",
+          "duree_ms": 99000,
+          "mbid": "4faa8949-d5a1-4d26-8bba-18442a50ecac"
+        },
+        {
+          "n": 2,
+          "titre": "Petite Bulle",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "9a5af487-5a38-4244-b9a1-5f980c356a9c"
+        },
+        {
+          "n": 3,
+          "titre": "J’allume",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "d451b48d-e6ce-4daa-a58d-346277922909"
+        },
+        {
+          "n": 4,
+          "titre": "Factice",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "13b291e4-094d-40e3-84e8-0096f5eb0d34"
+        },
+        {
+          "n": 5,
+          "titre": "SI tu savais...",
+          "duree": "4:11",
+          "duree_ms": 251000,
+          "mbid": "5ed78e11-2b9d-4e79-a28e-896d343d8655"
+        },
+        {
+          "n": 6,
+          "titre": "Seul",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "380d08c5-4027-445d-a72c-11872405f1ab"
+        },
+        {
+          "n": 7,
+          "titre": "Mauvaise humeur",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "99d2e1b0-944c-47e3-ac77-f7ca35eeed77",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Bambi",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "98e9705d-49e2-4aa6-9038-77b5a6e2bbde"
+        },
+        {
+          "n": 9,
+          "titre": "Feu.Bi",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "d8b9b106-77ef-40d3-aa0b-553bd7980151"
+        },
+        {
+          "n": 10,
+          "titre": "Argent, Drogue & Sexe",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "fce90923-97eb-4a7f-b88d-4c0ffe8a3e50",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Seth Gueko",
+              "mbid": "79303c16-e15f-44aa-98e6-8745741f5793"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Bruce Wayne",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "f11283f8-58a9-48d1-95ba-3622bd225bce",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Lifestyle",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "3963fa14-5e5e-4787-b249-57759a757c2e"
+        },
+        {
+          "n": 13,
+          "titre": "Fleur d’Amour",
+          "duree": "1:42",
+          "duree_ms": 102000,
+          "mbid": "cd1de0de-eaa9-44f6-afb0-1ed9864ee7da"
+        },
+        {
+          "n": 14,
+          "titre": "Bon.Char",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "d43fb2be-9603-4c5e-97d2-99913f41d569"
+        },
+        {
+          "n": 15,
+          "titre": "Mallette",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "71bc8c20-0732-42e4-b31c-f563753bdbfd"
+        },
+        {
+          "n": 16,
+          "titre": "B!tch",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "527a2e51-6344-4b22-baed-6c485836a6da",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "Illégale",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "ba154255-f044-4ae2-98b6-3865fee7506c"
+        },
+        {
+          "n": 18,
+          "titre": "Dégaine",
+          "duree": "3:51",
+          "duree_ms": 231000,
+          "mbid": "9ce77ca1-5c01-4133-a9b4-b216157821e1",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Chily",
+              "mbid": "93b299a2-130d-44ee-b76e-4979fe9277e9"
+            }
+          ]
+        },
+        {
+          "n": 19,
+          "titre": "BAG (Skit)",
+          "duree": "1:18",
+          "duree_ms": 78000,
+          "mbid": "a0937e40-3361-4571-b809-5d45be23f7fb"
+        },
+        {
+          "n": 20,
+          "titre": "Je sais",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "48cad0d5-79b4-4d3e-b1ee-0a7dd98ea6c4"
+        },
+        {
+          "n": 21,
+          "titre": "À notre âge",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "cb850a71-78bc-42aa-aec7-4e90af2972f1"
+        },
+        {
+          "n": 22,
+          "titre": "BabyGirl",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "6ee2453a-cb85-4d8a-8537-9d4e9cf2ef9c"
+        },
+        {
+          "n": 23,
+          "titre": "STOP! (Outro)",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "a757fea1-065f-4f9a-8bae-fb6bb43bef1c"
+        }
+      ]
+    },
+    {
+      "titre": "MYSTR J.O.$",
+      "mbid": "e56d99dc-f7e5-46d9-a038-1dce5b22d201",
+      "type": "EP",
+      "date": "2021-01-29",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "cd24e258-13b9-4c47-a6e0-1025977d4a59",
+        "date": "2021-01-29",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-01-29",
+          "pays": "XW",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/e56d99dc-f7e5-46d9-a038-1dce5b22d201/front-250",
+        "url_500": "https://coverartarchive.org/release-group/e56d99dc-f7e5-46d9-a038-1dce5b22d201/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "F*cked Up 4",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "fa128b44-d981-43b4-9375-d658dbcae541"
+        },
+        {
+          "n": 2,
+          "titre": "Doré",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "f18ae737-dba6-4622-9909-4d5d935382e9"
+        },
+        {
+          "n": 3,
+          "titre": "Décisions",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "e1994cfc-e3e6-4c62-9755-6f3fadc103d7"
+        },
+        {
+          "n": 4,
+          "titre": "SEC",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "6c34eb46-cdc2-420c-9f8e-bc6f795f5fba"
+        },
+        {
+          "n": 5,
+          "titre": "New Hares",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "2c8db42c-9660-43d3-89a5-621269eab0e3"
+        },
+        {
+          "n": 6,
+          "titre": "Goal",
+          "duree": "4:41",
+          "duree_ms": 281000,
+          "mbid": "51841bc2-760a-4008-ac1e-3859889599de"
+        }
+      ]
+    },
+    {
+      "titre": "HHHH",
+      "mbid": "c113ce34-5eea-40cc-b883-71655519aa62",
+      "type": "EP",
+      "date": "2021-06-21",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "058ad539-2309-4aaa-b56c-380d6ecbefb1",
+        "date": "2021-06-21",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-06-21",
+          "pays": "XW",
+          "titres": 4
+        },
+        {
+          "date": "2021-06-21",
+          "pays": null,
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c113ce34-5eea-40cc-b883-71655519aa62/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c113ce34-5eea-40cc-b883-71655519aa62/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Señorita",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "9d8f4d50-fd2b-43b6-ac6c-45ebd256a003"
+        },
+        {
+          "n": 2,
+          "titre": "Best Life",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "64a9dfc7-6f4d-43f5-8831-efc83424502f"
+        },
+        {
+          "n": 3,
+          "titre": "My Love",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "fd485b73-cc0e-4a9f-bdc9-a33fe43f506c",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Tayc",
+              "mbid": "0c980a2b-ca09-4d04-ad80-e7c2ce9621fb"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Toxxxic",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "d417ecfb-555a-44d1-a9dc-ed0c59190b95"
+        }
+      ]
+    },
+    {
+      "titre": "M.A.N",
+      "mbid": "6dc8e640-7068-4788-9504-0610e73ff24c",
+      "type": "Album",
+      "date": "2022-03-18",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "85734b0f-68d2-4cc8-b173-508618812905",
+        "date": "2022-03-18",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-03-18",
+          "pays": "XW",
+          "titres": 19
+        },
+        {
+          "date": "2022-03-18",
+          "pays": "XW",
+          "titres": 17
+        },
+        {
+          "date": "2022-04-15",
+          "pays": null,
+          "titres": 19,
+          "precision": "Bonus"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/6dc8e640-7068-4788-9504-0610e73ff24c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/6dc8e640-7068-4788-9504-0610e73ff24c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "d2c2c046-19c0-401e-9b2f-4815b6bc7a57"
+        },
+        {
+          "n": 2,
+          "titre": "POP",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "aa0ac6b8-172c-4c65-8fcf-aa83eb51adaf",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Guy2Bezbar",
+              "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "PLU$$$",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "49f2bafd-521a-4c9a-883c-d0f624d38bcb"
+        },
+        {
+          "n": 4,
+          "titre": "Fiesta (Interlude)",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "9c5de12b-29a7-4f4a-9a02-ad20abcf242d"
+        },
+        {
+          "n": 5,
+          "titre": "Mort ce soir",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "166a8a8e-c766-442e-9d8a-ffdb575c6571"
+        },
+        {
+          "n": 6,
+          "titre": "L’œil de la Joconde",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "476c5a93-ef24-4086-959b-fe1df913b0f1"
+        },
+        {
+          "n": 7,
+          "titre": "L’eau (Interlude)",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "b13f5241-b71e-438d-a6cd-5d808ddebb98"
+        },
+        {
+          "n": 8,
+          "titre": "AhGars!",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "mbid": "272dcf94-99fe-43a7-9b29-3717f7a16669"
+        },
+        {
+          "n": 9,
+          "titre": "BRÛLE",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "485a73b4-814f-4f46-a042-0babba2f3f1d",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Vaccin",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "1cc315ab-27a3-48af-a5ca-bb8537e0c132",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Sofiane Pamart",
+              "mbid": "04896676-1b8f-4457-9fa6-458c346bc1ae"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Ma Lady",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "d5d4f39f-8925-45dd-9092-2e67afa42a85",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Naza",
+              "mbid": "465cc0d9-9429-471d-bc35-c3def57a9320"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "McQueen / Givenchy",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "0e3775d2-1a93-4326-8fc6-10b1aea0f431"
+        },
+        {
+          "n": 13,
+          "titre": "MOONROCK (Bonus)",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "45c0f0bc-c811-4455-a720-9e2d9b130828"
+        },
+        {
+          "n": 14,
+          "titre": "3ein / Risotto Gambas",
+          "duree": "4:25",
+          "duree_ms": 265000,
+          "mbid": "67b40d6b-cec5-4bea-a85f-597466c8dcde"
+        },
+        {
+          "n": 15,
+          "titre": "Peace, Haine, Love",
+          "duree": "4:01",
+          "duree_ms": 241000,
+          "mbid": "ff1d936a-dd18-489a-b588-1069f7ba439e"
+        },
+        {
+          "n": 16,
+          "titre": "Interdit (Interlude)",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "0865dfe5-d715-4160-acde-ace908206d2e"
+        },
+        {
+          "n": 17,
+          "titre": "ANELKA (BONUS)",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "adaeb167-b868-448c-aebb-3615be5d573a"
+        },
+        {
+          "n": 18,
+          "titre": "Hasta el Cielo",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "fd0ecf51-d341-49d3-94d4-6fbde0e05926",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Eazy Dew",
+              "mbid": "a558cbcd-564e-4aeb-87d3-531e4b88df2c"
+            }
+          ]
+        },
+        {
+          "n": 19,
+          "titre": "La Danse De La Joie",
+          "duree": "4:16",
+          "duree_ms": 256000,
+          "mbid": "420ed151-8306-4f1a-aa2c-4fab475fdea9"
+        }
+      ]
+    },
+    {
+      "titre": "J.000.$",
+      "mbid": "1cfd42c0-2bbf-4ea2-8d2f-2e3e7b5deea5",
+      "type": "Album",
+      "date": "2023-10-28",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "0753f072-6bd0-454c-84b7-767f10231fec",
+        "date": "2023-10-28",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2023-10-28",
+          "pays": "FR",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/1cfd42c0-2bbf-4ea2-8d2f-2e3e7b5deea5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/1cfd42c0-2bbf-4ea2-8d2f-2e3e7b5deea5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Problèmes de Riche",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "0368214e-fb20-434c-9138-f31a47b8037f"
+        },
+        {
+          "n": 2,
+          "titre": "50k€",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "9151cad0-4ffb-48d5-9e31-8a0acb84f092"
+        },
+        {
+          "n": 3,
+          "titre": "Les Flammes",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "72c8f2c5-844b-41ae-93b4-0ee3230104b8"
+        },
+        {
+          "n": 4,
+          "titre": "P.O.V.",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "dcf2daae-eb9a-4fea-a666-9c10eb804a8e"
+        },
+        {
+          "n": 5,
+          "titre": "Yacht & Champagne - Skit",
+          "duree": "1:30",
+          "duree_ms": 90000,
+          "mbid": "538e9e13-c0ba-4355-a117-7144a6061722"
+        },
+        {
+          "n": 6,
+          "titre": "Cohiba",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "7eb8c5f9-e19c-4417-a316-c4ac984ec1f8"
+        },
+        {
+          "n": 7,
+          "titre": "CARLO",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "716b86c7-13c1-4edf-8a07-a3b80d8644f8"
+        },
+        {
+          "n": 8,
+          "titre": "Cotton Club Freestyle - Remix",
+          "duree": "1:10",
+          "duree_ms": 70000,
+          "mbid": "6613e19d-c413-4878-82b8-81553873de5f"
+        },
+        {
+          "n": 9,
+          "titre": "Cocktail",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "7c37be4f-e215-40b0-a24a-52e569d56756"
+        },
+        {
+          "n": 10,
+          "titre": "Apple Pay",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "28dd80d7-15e6-4fde-ab7f-c9d126265201"
+        },
+        {
+          "n": 11,
+          "titre": "Ailleurs",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "fcd32e8c-49cd-41f5-a2cd-dbb6165b48b5"
+        },
+        {
+          "n": 12,
+          "titre": "À feu doux...",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "85905e0f-029a-4206-8342-a26b2a4cff3b"
+        },
+        {
+          "n": 13,
+          "titre": "Rich Music",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "3380e334-f445-44b2-bbf9-77ce7fb688c0"
+        }
+      ]
+    },
+    {
+      "titre": "DOM PERIGNON CRYING",
+      "mbid": "74b4548e-d54a-4200-bc1e-147fe148be05",
+      "type": "Album",
+      "date": "2025-10-31",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "749f3c4a-04ce-4ca0-9eb8-c2ae52ae55d3",
+        "date": "2025-10-31",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-10-31",
+          "pays": "XW",
+          "titres": 13
+        },
+        {
+          "date": "2025-12-12",
+          "pays": null,
+          "titres": 16,
+          "precision": "Bonus"
+        },
+        {
+          "date": "2026-11-01",
+          "pays": "XW",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/74b4548e-d54a-4200-bc1e-147fe148be05/front-250",
+        "url_500": "https://coverartarchive.org/release-group/74b4548e-d54a-4200-bc1e-147fe148be05/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "PANORAMA",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "8adeb089-c1f5-48fc-bf66-12408f1f2c74"
+        },
+        {
+          "n": 2,
+          "titre": "FVCKED UP V",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "f154f766-b5c2-4e0a-8c8d-5b947afaecb9"
+        },
+        {
+          "n": 3,
+          "titre": "DOM PERIGNON CRYING",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "cd3dcb38-1959-491f-bbdd-aa66e7d4ec2a"
+        },
+        {
+          "n": 4,
+          "titre": "SPOTLIGHTS",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "41713fb2-c1c8-48e5-b738-9f5550e767f5"
+        },
+        {
+          "n": 5,
+          "titre": "PLATINUM SNIPER",
+          "duree": "3:36",
+          "duree_ms": 216000,
+          "mbid": "08ec023c-771d-466c-8d1a-e58cdaff26fc"
+        },
+        {
+          "n": 6,
+          "titre": "L’EAU (Part. II)",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "8d1b2a20-c19f-4266-a599-d73d21aee2f4"
+        },
+        {
+          "n": 7,
+          "titre": "NERVEUX 72bpm",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "70521697-90bd-4e04-b590-8ef34ac22024"
+        },
+        {
+          "n": 8,
+          "titre": "AF LA PREMIÈRE",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "00ff7926-8724-44d0-9100-341bba3ed407"
+        },
+        {
+          "n": 9,
+          "titre": "MATEUS",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "e2599560-3a3f-4ee9-a001-09fd960631d6"
+        },
+        {
+          "n": 10,
+          "titre": "SLOPPY TOPPY",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "46593aa6-341c-4cf0-a73a-3926fbf52542",
+          "artistes": [
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Le Crapaud",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "113922ce-6471-4240-a5ce-c894ddbbfa69"
+        },
+        {
+          "n": 12,
+          "titre": "NEW VILLA",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "b25ff8f8-1ff9-416a-984a-ccd27037dad6"
+        },
+        {
+          "n": 13,
+          "titre": "TENDU",
+          "duree": "4:50",
+          "duree_ms": 290000,
+          "mbid": "1c5b614d-6336-49cd-8d53-36984a4da34b"
+        }
+      ]
+    },
+    {
+      "titre": "MEMENTO MORI",
+      "mbid": "c2753e06-9227-4105-892e-cd39abe719a1",
+      "type": "Album",
+      "date": "2026-12-12",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "a86bfabd-1ea7-4093-8a13-622ab0db091b",
+        "date": "2026-12-12",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-12-12",
+          "pays": "XW",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c2753e06-9227-4105-892e-cd39abe719a1/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c2753e06-9227-4105-892e-cd39abe719a1/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Monday",
+          "duree": "3:16",
+          "duree_ms": 196409,
+          "mbid": "3a87841b-c9f7-4351-aff2-8bef08b17fd3"
+        },
+        {
+          "n": 2,
+          "titre": "Comme Toi",
+          "duree": "3:46",
+          "duree_ms": 225813,
+          "mbid": "14fee3ca-016a-4257-81a2-e78d51a1cde0"
+        },
+        {
+          "n": 3,
+          "titre": "Memento MORI",
+          "duree": "2:49",
+          "duree_ms": 169049,
+          "mbid": "5b95389e-6aae-4b7c-ba71-770e1bf05fac"
+        },
+        {
+          "n": 4,
+          "titre": "Mauvaise Météo",
+          "duree": "3:05",
+          "duree_ms": 185190,
+          "mbid": "3e91545b-c512-430b-ba3b-6a23a747f5c5"
+        },
+        {
+          "n": 5,
+          "titre": "Hills",
+          "duree": "3:08",
+          "duree_ms": 188029,
+          "mbid": "b062f926-c5a4-4a0d-a397-a338bb44870e"
+        },
+        {
+          "n": 6,
+          "titre": "4 Chaînes",
+          "duree": "3:10",
+          "duree_ms": 190143,
+          "mbid": "914c5dde-59b8-46f5-8982-a4ab23d75dbc"
+        },
+        {
+          "n": 7,
+          "titre": "NO Weakness",
+          "duree": "2:17",
+          "duree_ms": 137241,
+          "mbid": "ee223807-3f24-4e57-99d2-37645a8994ed"
+        },
+        {
+          "n": 8,
+          "titre": "La Couronne sur le Cadran",
+          "duree": "2:09",
+          "duree_ms": 128618,
+          "mbid": "e8decaa6-a8f6-4787-a993-b84104c87d90"
+        },
+        {
+          "n": 9,
+          "titre": "Streetlights",
+          "duree": "3:10",
+          "duree_ms": 189780,
+          "mbid": "423b8b2b-a6a8-43c9-9603-b819db89cb11"
+        },
+        {
+          "n": 10,
+          "titre": "La Cloche",
+          "duree": "2:23",
+          "duree_ms": 143030,
+          "mbid": "c5a257ac-2760-46c4-b110-b571bc799169"
+        },
+        {
+          "n": 11,
+          "titre": "Même Si On S’aime",
+          "duree": "3:13",
+          "duree_ms": 193426,
+          "mbid": "3ccc904f-68f7-4aaa-a4ca-7e8babb203eb"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 11,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T11:50:01.600Z"
+}

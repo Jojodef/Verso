@@ -1,4 +1,4 @@
-/* Accueil : recherche, « Sélection » (albums et sons), top punchlines, edits, punchlines à décrypter. */
+/* Accueil : recherche, « Recommandé pour toi », « Sélection » (albums et sons), top punchlines, edits, punchlines à décrypter. */
 import { useDeferredValue, useMemo } from 'react';
 import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
@@ -14,6 +14,7 @@ import EdCard from '../components/cards/EdCard.jsx';
 import { AlbumTile, MoreTile } from '../components/cards/Tiles.jsx';
 import SongRow, { SongSkeleton } from '../components/cards/SongRow.jsx';
 import { PlCard } from '../components/Proposals.jsx';
+import Reco from '../components/Reco.jsx';
 import Search from '../components/Search.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
@@ -147,6 +148,8 @@ export default function Home() {
         </div>
         {panel.open ? <FilterPanel className="mx-auto mt-3" /> : null}
       </section>
+
+      <Reco />
 
       <section className="py-4 max-sm:pt-1" aria-labelledby="sel-t">
         <div className="flex flex-wrap items-baseline gap-x-2">
