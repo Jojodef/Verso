@@ -67,15 +67,3 @@ export function AlbumTile({ id, noArtist = false, leaving = false }) {
     </article>
   );
 }
-
-/** Dernière carte d'une rangée écourtée : mène à la page « Voir tout ». */
-export function MoreTile({ onClick, children }) {
-  return (
-    <div className="tl tl-fin" role="listitem">
-      <button onClick={onClick}>
-        {children}
-        <Icon n="r" size={20} />
-      </button>
-    </div>
-  );
-}
