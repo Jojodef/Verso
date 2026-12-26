@@ -18,6 +18,8 @@ import ScrollTabs from '../components/ScrollTabs.jsx';
 import Trophy from '../components/Trophy.jsx';
 import StudioStage from '../components/studio/StudioStage.jsx';
 import ReviewCard from '../components/social/ReviewCard.jsx';
+import Compat from '../components/social/Compat.jsx';
+import Lists from '../components/social/Lists.jsx';
 import { Confirm, FriendButton, tierOf } from '../components/social/parts.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -115,7 +117,7 @@ function Page({ d }) {
             <p className="text-sm">
               {tier[2]} <span className="mut">· {who.xp} XP</span>
             </p>
-            {ens ? (
+            {ens && !(friend && !me) ? (
               <p className="mut mt-1 text-sm">
                 {ens.n} titre{s(ens.n)} noté{s(ens.n)} en commun, {fmt(ens.ecart)} d’écart en moyenne
               </p>
@@ -157,6 +159,8 @@ function Page({ d }) {
         </ul>
       </section>
 
+      {friend && !me && !blocked ? <Compat who={who} reviews={reviews} /> : null}
+
       {blocked ? (
         <Empty title="Tu as bloqué ce membre">
           Vous ne pouvez plus vous demander en ami, ni commenter les avis l’un de l’autre.
@@ -169,6 +173,7 @@ function Page({ d }) {
               ['v', 'Avis'],
               ['r', 'Notes'],
               ['t', 'Son top'],
+              ['m', 'Listes'],
               ['d', 'Disquaire'],
             ]}
             current={tab}
@@ -177,7 +182,15 @@ function Page({ d }) {
               setAll(false);
             }}
           />
-          {tab === 'd' ? (
+          {tab === 'm' ? (
+            friend ? (
+              <Lists uid={who.id} pseudo={who.u} />
+            ) : (
+              <Empty title="Réservé à ses amis" action={<FriendButton who={who} />}>
+                Deviens ami avec @{who.u} pour voir ses listes.
+              </Empty>
+            )
+          ) : tab === 'd' ? (
             !friend ? (
               <Empty title="Réservé à ses amis" action={<FriendButton who={who} />}>
                 Deviens ami avec @{who.u} pour visiter sa pièce.

@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
+import { badge } from '../store/lists.js';
 import { rk } from '../store/selectors.js';
 import AccountMenu from './AccountMenu.jsx';
 import { NAV, navOn } from './nav.js';
 import Search from './Search.jsx';
+import Icon from './ui/Icon.jsx';
 
 export default function Header() {
   const { st } = useApp();
@@ -52,6 +54,19 @@ export default function Header() {
             {' · ' + rk(st.xp)[1]}
           </span>
         </button>
+        {st.user ? (
+          <button
+            type="button"
+            className={'cloche order-2 sm:order-3 lg:order-4' + (st.v === 'notif' ? ' on' : '')}
+            onClick={() => nav({ v: 'notif' })}
+            aria-current={st.v === 'notif' ? 'page' : undefined}
+            aria-label={st.so.nb ? `Notifications : ${st.so.nb} non lue${st.so.nb > 1 ? 's' : ''}` : 'Notifications'}
+            title="Notifications"
+          >
+            <Icon n="be" size={20} />
+            {st.so.nb ? <i aria-hidden="true">{badge(st.so.nb)}</i> : null}
+          </button>
+        ) : null}
         <AccountMenu />
         <Search key={'search' + st.nav} variant="header" />
         <nav

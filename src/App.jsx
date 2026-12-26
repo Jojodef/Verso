@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect } from 'react';
 import Header from './components/Header.jsx';
 import TabBar from './components/TabBar.jsx';
-import CollectorCard from './components/overlays/CollectorCard.jsx';
+import ShareCard from './components/overlays/ShareCard.jsx';
 import Inspector from './components/inspector/Inspector.jsx';
 import AuthModal from './components/overlays/AuthModal.jsx';
 import RateModal from './components/overlays/RateModal.jsx';
+import ListEditor from './components/overlays/ListEditor.jsx';
 import AnnotateForm from './components/overlays/AnnotateForm.jsx';
 import Drawer from './components/overlays/Drawer.jsx';
 import EditPlayer from './components/overlays/EditPlayer.jsx';
@@ -25,7 +26,10 @@ import Disquaire from './views/Disquaire.jsx';
 import Edits from './views/Edits.jsx';
 import Friends from './views/Friends.jsx';
 import Home from './views/Home.jsx';
+import ListPage from './views/ListPage.jsx';
+import Notifications from './views/Notifications.jsx';
 import Member from './views/Member.jsx';
+import Notes from './views/Notes.jsx';
 import Profile from './views/Profile.jsx';
 import Punchlines from './views/Punchlines.jsx';
 import Track from './views/Track.jsx';
@@ -42,6 +46,9 @@ const VIEWS = {
   cat: Catalogue,
   am: Friends,
   mb: Member,
+  li: ListPage,
+  notif: Notifications,
+  notes: Notes,
 };
 const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
@@ -105,7 +112,7 @@ function useHistorySync(st, dispatch) {
       else window.history.replaceState(null, '', path);
     }
     document.title = toTitle(st);
-  }, [st.v, st.al, st.tk, st.ar, st.mb, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [st.v, st.al, st.tk, st.ar, st.mb, st.li, st.vn, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Échap ferme la fenêtre du dessus ; ← → changent d'edit dans le lecteur. */
@@ -116,6 +123,7 @@ function useGlobalKeys(st, dispatch) {
         if (st.cc) dispatch({ type: 'ccx' });
         else if (st.vi) dispatch({ type: 'vix' });
         else if (st.rm) dispatch({ type: 'rvx' });
+        else if (st.le) dispatch({ type: 'lex', esc: true });
         else if (st.au) dispatch({ type: 'aux' });
         else if (st.af) dispatch({ type: 'afx' });
         else if (st.pf) dispatch({ type: 'pfx' });
@@ -134,7 +142,7 @@ function useGlobalKeys(st, dispatch) {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [st.cc, st.vi, st.rm, st.studioEdit, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
+  }, [st.cc, st.vi, st.rm, st.le, st.studioEdit, st.au, st.af, st.pf, st.sy, st.ed, st.nf, st.k, st.lp, dispatch]);
 }
 
 function Shell() {
@@ -150,7 +158,7 @@ function Shell() {
       <Header />
       <main id="app" className="wrap py-6 sm:py-8">
         {/* d’un artiste à l’autre la page repart de zéro (frise et rangées au début, mode de la frise recalculé) */}
-        <View key={st.v === 'ar' ? st.ar : st.v === 'mb' ? st.mb : undefined} />
+        <View key={st.v === 'ar' ? st.ar : st.v === 'mb' ? st.mb : st.v === 'li' ? st.li : undefined} />
       </main>
       <footer className="wrap mut py-10 text-center text-xs">
         Discographies : MusicBrainz et Deezer. Pochettes : Cover Art Archive et Deezer. Présentations : Wikipedia (CC
@@ -165,8 +173,9 @@ function Shell() {
       <ProposePunchline />
       <AuthModal />
       <RateModal />
+      <ListEditor />
       <Inspector />
-      <CollectorCard />
+      <ShareCard />
       <ListenPanel />
       {/* grain argentique 35 mm */}
       <div id="grain" aria-hidden="true" />

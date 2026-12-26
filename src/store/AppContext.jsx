@@ -17,7 +17,7 @@ import {
   syncXp,
 } from '../lib/cloud.js';
 import { dbError } from '../lib/db-error.js';
-import { fetchRelations, fetchStudio, isOld, saveStudioOnline } from '../lib/social.js';
+import { countUnread, fetchRelations, fetchStudio, isOld, saveStudioOnline } from '../lib/social.js';
 import { sessionGardee, supabase } from '../lib/supabase.js';
 import { saveLocalEdits } from './edits.js';
 import { saveLocal } from './proposals.js';
@@ -100,6 +100,23 @@ export function AppProvider({ children }) {
       .then(studio => dispatch({ type: 'studioOnline', uid, studio, keep: studioWaits(uid) }))
       .catch(() => {}); // celui de l'appareil reste affiché, et rien ne part sur le compte
   }, [uid]);
+
+  // pastille des notifications : à la connexion, au retour sur l'onglet, et au plus toutes les 30 s en changeant de page
+  const nbLu = useRef({ uid: null, at: 0 });
+  useEffect(() => {
+    if (!uid) return;
+    const lire = force => {
+      if (!force && nbLu.current.uid === uid && Date.now() - nbLu.current.at < 30000) return;
+      nbLu.current = { uid, at: Date.now() };
+      countUnread(uid)
+        .then(nb => dispatch({ type: 'so', uid, patch: { nb } }))
+        .catch(() => {}); // base pas encore à jour, ou hors ligne : pas de pastille
+    };
+    lire();
+    const retour = () => document.visibilityState === 'visible' && lire(true);
+    document.addEventListener('visibilitychange', retour);
+    return () => document.removeEventListener('visibilitychange', retour);
+  }, [uid, st.nav]);
 
   // edits de tout le monde (lecture publique) : au démarrage, à chaque connexion ou déconnexion, puis à chaque retour sur
   // l'accueil ou la page Edits

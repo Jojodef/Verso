@@ -19,13 +19,15 @@
  *
  * `{ titre, complement: <id d’album Deezer> }` désigne le même disque sur Deezer : on en prend la pochette que Cover Art
  * Archive n’a pas et les durées que MusicBrainz ne donne pas (`completer`, discographie-deezer.mjs).
- * `{ titre, deezerSeul: <id d’album Deezer> }` ajoute un disque absent de MusicBrainz, lu entièrement sur Deezer.
+ * `{ titre, deezerSeul: <id d’album Deezer> }` ajoute un disque absent de MusicBrainz, lu entièrement sur Deezer ; avec
+ * `ajouts: { deezer: <id d’album>, titres }`, quelques titres d’une autre parution sont mis à la suite.
  *
  * `wikidata: 'Q…'` : la fiche de l’artiste quand MusicBrainz ne la relie pas (bio, photo).
  *
  * Repli Deezer : un artiste absent de MusicBrainz, ou qui n'y a ni album ni EP, est lu sur api.deezer.com
  * (discographie-deezer.mjs : albums, EP, singles et compilations). `deezer: <id>` lève un homonyme ; `source: 'deezer'`
- * force le repli, et sans `mbid` MusicBrainz n'est alors pas consulté du tout. Une fois recensé ainsi, un artiste le reste : changer de source changerait les identifiants de ses sons.
+ * force le repli, et sans `mbid` MusicBrainz n'est alors pas consulté du tout. `editions: [<id d’album Deezer>]` prend
+ * cette réédition à la place de la première sortie de même titre (à sa date d'origine). Une fois recensé ainsi, un artiste le reste : changer de source changerait les identifiants de ses sons.
  *
  * Sources (toutes gratuites, sans clé) :
  *   - MusicBrainz           : artistes, albums, pistes, genres (données libres, 1 requête / seconde)
@@ -403,7 +405,7 @@ async function recenser(entree) {
       : { gardes: tous.slice(0, MAX_ALBUMS), manquants: [] };
     manquants = choix.manquants;
     for (const g of choix.gardes) albums.push(await detailAlbum(g));
-    for (const x of seulsDeezer) albums.push(await disqueDeezer(x.deezerSeul, propre(a.name)));
+    for (const x of seulsDeezer) albums.push(await disqueDeezer(x.deezerSeul, propre(a.name), x.ajouts));
   }
   return {
     id: slug(a.name),

@@ -13,8 +13,9 @@ import { PLACES } from './places/index.js';
 const SLOP = { mouse: 5, other: 9 }; // px : en deçà, c'est un clic
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Les gestes. Un doigt (ou la souris) tourne, deux doigts ou la molette zooment ; dans la page, un doigt qui part vers le
-    haut ou le bas la fait défiler (touch-action), en plein écran il incline. */
+/** Les gestes. La souris tourne, la molette zoome. Au doigt, la pièce est **verrouillée** tant que `free` est faux : les
+    glissements vont à la page (touch-action), seul un toucher ouvre ce qu'il vise. `free` (« Explorer la 3D », plein
+    écran, « Modifier ») : un doigt tourne, deux zooment. */
 function useGestures(world, free, onTap) {
   const s = useRef({ p: new Map(), moved: false, turning: false, vx: 0, vy: 0, t: 0, span: 0, mid: null }).current;
   const at = e => {
@@ -40,6 +41,8 @@ function useGestures(world, free, onTap) {
   return {
     onPointerDown: e => {
       if (e.button !== 0) return;
+      // verrouillée : ce doigt n'est pas suivi, mais son toucher reste un clic
+      if (!free && e.pointerType !== 'mouse') return void (s.moved = false);
       const [x, y, r] = at(e);
       if (!s.p.size) Object.assign(s, { moved: false, turning: false, vx: 0, vy: 0 });
       s.p.set(e.pointerId, { x: x * r.width, y: y * r.height, x0: x * r.width, y0: y * r.height });
@@ -67,7 +70,6 @@ function useGestures(world, free, onTap) {
           const gx = x - p.x0,
             gy = y - p.y0;
           if (Math.hypot(gx, gy) < (e.pointerType === 'mouse' ? SLOP.mouse : SLOP.other)) return;
-          if (!free && e.pointerType !== 'mouse' && Math.abs(gy) > Math.abs(gx)) return; // c'est la page qui défile
           s.turning = s.moved = true;
           s.t = e.timeStamp;
           p.x = x;
@@ -168,6 +170,7 @@ export default function World3D({
     canvas = useRef(null),
     world = useRef(null);
   const [big, setBig] = useState(false);
+  const [explore, setExplore] = useState(false); // au doigt : la pièce prend les gestes, la page ne défile plus dessus
   const [pop, open] = usePop(onCover, inspecting, slots.join() + !!onPick);
   const fail = useRef(onFail);
   fail.current = onFail;
@@ -243,7 +246,7 @@ export default function World3D({
       onTv();
     }
   };
-  const gestures = useGestures(world, big || !!onPick, tap);
+  const gestures = useGestures(world, big || explore || !!onPick, tap);
   useWheel(canvas, world, big);
 
   // plein écran : Échap et le défilement de la page
@@ -262,7 +265,9 @@ export default function World3D({
     };
   }, [big]);
   useEffect(() => {
-    if (onPick) setBig(false);
+    if (!onPick) return;
+    setBig(false);
+    setExplore(false);
   }, [!!onPick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const keys = {
@@ -276,7 +281,13 @@ export default function World3D({
   return (
     <div
       ref={box}
-      className={'st-room w3' + (on ? ' on' : '') + (onPick ? ' free' : '') + (big ? ' big' : '')}
+      className={
+        'st-room w3' +
+        (on ? ' on' : '') +
+        (onPick ? ' free' : '') +
+        (big ? ' big' : '') +
+        (explore && !onPick ? ' explore' : '')
+      }
       data-room={theme}
     >
       <canvas
@@ -312,6 +323,12 @@ export default function World3D({
           </>
         )}
       </div>
+      {big || onPick ? null : (
+        <button type="button" className="w3-mode" onClick={() => setExplore(x => !x)}>
+          <Icon n={explore ? 'x' : '3d'} size={16} />
+          {explore ? 'Verrouiller la 3D' : 'Explorer la 3D'}
+        </button>
+      )}
       {big && note ? (
         <p className="w3-note" role="status">
           {note}

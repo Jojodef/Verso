@@ -1,8 +1,21 @@
 /* Profil → Notes & avis : la date d'une note, le tri, les filtres et les pages. npm test */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AL, artistNamesOf } from '../data/index.js';
-import { NOTRI, dansPalier, dateAvis, dateNote, jourCourt, paginer, parArtiste, trier } from './notes.js';
+import { AL, S, artistNamesOf } from '../data/index.js';
+import {
+  NOTRI,
+  VUES,
+  dansPalier,
+  dateAvis,
+  dateNote,
+  grouper,
+  jourCourt,
+  moyenne,
+  paginer,
+  parArtiste,
+  trier,
+} from './notes.js';
+import { fromPath, toPath } from '../lib/route.js';
 import { initialState, reducer } from './reducer.js';
 
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -75,4 +88,36 @@ test('une note garde sa date tant qu’il reste quelque chose sur le titre', () 
   assert.equal(st.sr[son].at, at, 'même texte : même publication');
   st = reducer(st, { type: 'rdel', s: id });
   assert.equal(son in st.rd, false);
+});
+
+test('groupes par album (un son va avec le sien) et par artiste, dans l’ordre de la liste', () => {
+  const [a1, a2] = Object.keys(AL),
+    sons = al => Object.keys(S).filter(id => S[id].al === al),
+    [s1, s2] = sons(a1),
+    liste = ['s:' + s1, 'a:' + a2, 'a:' + a1, 's:' + s2];
+  const g = grouper(liste, 'album');
+  assert.deepEqual(
+    g.map(x => [x.cle, x.al, x.keys]),
+    [
+      [a1, a1, ['s:' + s1, 'a:' + a1, 's:' + s2]],
+      [a2, a2, ['a:' + a2]],
+    ]
+  );
+  const par = grouper(liste, 'artiste');
+  assert.equal(par[0].cle, artistNamesOf(s1)[0]);
+  assert.equal(par.flatMap(x => x.keys).length, liste.length, 'aucun titre perdu ni doublé');
+});
+
+test('moyenne des seuls titres notés', () => {
+  const st = etat({ r: { [x]: 4, [y]: 4.5 } });
+  assert.equal(moyenne(st, [x, y, z]), 4.3);
+  assert.equal(moyenne(st, [z]), 0);
+});
+
+test('« Voir tout » a son adresse et ses vues', () => {
+  for (const vn of ['r', 'v']) assert.deepEqual(fromPath(toPath({ v: 'notes', vn })), { v: 'notes', vn });
+  assert.equal(toPath({ v: 'notes', vn: 'r' }), '/profil/notes');
+  const st = reducer(initialState(), { type: 'go', v: 'notes', vn: 'v' });
+  assert.deepEqual([st.v, st.vn, st.nt.mode], ['notes', 'v', 'liste']);
+  assert.ok(VUES.some(v => v[0] === NOTRI.mode));
 });

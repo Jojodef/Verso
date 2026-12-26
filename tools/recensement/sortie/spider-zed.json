@@ -1,0 +1,861 @@
+{
+  "id": "spider-zed",
+  "nom": "Spider ZED",
+  "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Mes Ex",
+      "mbid": "dd86ec33-b244-4898-ae33-7d1e513d2027",
+      "type": "EP",
+      "date": "2017-02-13",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "3ed80f8b-3ae0-4584-8aa7-6151bcfa56c2",
+        "date": "2017-02-13",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2017-02-13",
+          "pays": null,
+          "titres": 3
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/dd86ec33-b244-4898-ae33-7d1e513d2027/front-250",
+        "url_500": "https://coverartarchive.org/release-group/dd86ec33-b244-4898-ae33-7d1e513d2027/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mes Ex, Pt. 1",
+          "duree": "1:43",
+          "duree_ms": 103000,
+          "mbid": "566561da-0ac1-4309-8c38-7851659b9701"
+        },
+        {
+          "n": 2,
+          "titre": "Mes Ex, Pt. 2",
+          "duree": "1:22",
+          "duree_ms": 82000,
+          "mbid": "14ac6b0a-e652-4b18-b7fe-5b1537d321e9"
+        },
+        {
+          "n": 3,
+          "titre": "Mes Ex, Pt. 3",
+          "duree": "1:37",
+          "duree_ms": 97000,
+          "mbid": "d47bf733-fefa-4890-8bca-4f291f3456d8"
+        }
+      ]
+    },
+    {
+      "titre": "Figurine",
+      "mbid": "06912596-c776-4521-94df-7149b3a4551e",
+      "type": "EP",
+      "date": "2017-10-25",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "10627a22-6924-421e-97e4-84418bb4769e",
+        "date": "2017-10-25",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2017-10-25",
+          "pays": null,
+          "titres": 9
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/06912596-c776-4521-94df-7149b3a4551e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/06912596-c776-4521-94df-7149b3a4551e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bébé sois pas bête",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "0813e998-49e0-49e8-9a4d-b10f0d9c28e3"
+        },
+        {
+          "n": 2,
+          "titre": "Pas Vraiment Moi",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "296cc6c1-b3c8-4bea-879b-557899782f5f",
+          "artistes": [
+            {
+              "nom": "Spider ZED",
+              "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25"
+            },
+            {
+              "nom": "Helix Jr",
+              "mbid": "7d037b2b-f2de-4a52-b63b-74634f5920cf"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Jeux Vidéo",
+          "duree": "1:12",
+          "duree_ms": 72000,
+          "mbid": "e3eaab70-18c6-4d54-be0e-3e2c8e1b29fe"
+        },
+        {
+          "n": 4,
+          "titre": "Sad House",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "faa97c44-aeb2-4801-aff6-39139d225b32"
+        },
+        {
+          "n": 5,
+          "titre": "Comment Faire",
+          "duree": "4:00",
+          "duree_ms": 240000,
+          "mbid": "e41b42e8-d783-4bcb-9986-379fc64f5a1a"
+        },
+        {
+          "n": 6,
+          "titre": "J’t’emmènerai",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "efed0903-37f9-4c80-a702-ff5bb415522d"
+        },
+        {
+          "n": 7,
+          "titre": "Joyeuses Fêtes",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "mbid": "62870e07-696a-478e-93b1-9bde85c6a64c"
+        },
+        {
+          "n": 8,
+          "titre": "Forchetta",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "c0c612bd-a478-41d5-aae2-3911b1c121ed"
+        },
+        {
+          "n": 9,
+          "titre": "Là",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "94dcc341-1ac4-4d28-9fb6-8dc1af000f55"
+        }
+      ]
+    },
+    {
+      "titre": "Pas si sûr",
+      "mbid": "81bdcbdf-8ee8-438a-a4f1-4e154a972281",
+      "type": "EP",
+      "date": "2018-05-16",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "c101dad7-1acf-4452-8c60-05d125fecfaa",
+        "date": "2018-05-16",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-05-16",
+          "pays": "FR",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/81bdcbdf-8ee8-438a-a4f1-4e154a972281/front-250",
+        "url_500": "https://coverartarchive.org/release-group/81bdcbdf-8ee8-438a-a4f1-4e154a972281/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pas si sûr",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "fc1c6707-e034-433b-9cd8-a0059240079b"
+        },
+        {
+          "n": 2,
+          "titre": "Comme Avant",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "0acd0e66-6a58-437c-9667-dff944bbfa9a"
+        },
+        {
+          "n": 3,
+          "titre": "Minerva",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "d4c19aee-f160-4ed7-928f-c4a2f07df877"
+        },
+        {
+          "n": 4,
+          "titre": "Skit Auditeur",
+          "duree": "0:12",
+          "duree_ms": 12000,
+          "mbid": "c8a56a3b-c61d-46e8-b081-c48389cc9d01"
+        },
+        {
+          "n": 5,
+          "titre": "Spider Machin",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "c6ed1219-107e-4d5b-8b52-edee34b65c04"
+        },
+        {
+          "n": 6,
+          "titre": "Peut-être toi",
+          "duree": "1:47",
+          "duree_ms": 107000,
+          "mbid": "39fab7d5-24af-4b54-b2cc-c4738af2d79e"
+        },
+        {
+          "n": 7,
+          "titre": "Dans Mon Coin",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "96a7432d-b9fc-4f32-9ebc-25f54a9413c8"
+        }
+      ]
+    },
+    {
+      "titre": "Bien ou quoi",
+      "mbid": "a2253c59-c660-4475-a8ad-261599fbc647",
+      "type": "EP",
+      "date": "2019-05-17",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "6b206dc0-4c63-488d-accd-7640f7b8ffac",
+        "date": "2019-05-17",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2019-05-17",
+          "pays": "FR",
+          "titres": 7
+        },
+        {
+          "date": "2019-05-17",
+          "pays": "XW",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a2253c59-c660-4475-a8ad-261599fbc647/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a2253c59-c660-4475-a8ad-261599fbc647/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pour du beurre",
+          "duree": "3:22",
+          "duree_ms": 201618,
+          "mbid": "e4aaf7e1-6c00-43a4-9255-b783b21e1075"
+        },
+        {
+          "n": 2,
+          "titre": "Tous les gens",
+          "duree": "2:27",
+          "duree_ms": 147300,
+          "mbid": "bb7e3ca5-3a1c-4faa-9d13-bb00d67b21cf",
+          "artistes": [
+            {
+              "nom": "Spider ZED",
+              "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25"
+            },
+            {
+              "nom": "LEO ROI",
+              "mbid": "069566af-218f-488a-a36d-c4bb5d150121"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Pas le choix",
+          "duree": "2:50",
+          "duree_ms": 170323,
+          "mbid": "40780b98-606a-480e-9da9-f634c50825d1",
+          "artistes": [
+            {
+              "nom": "Spider ZED",
+              "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25"
+            },
+            {
+              "nom": "Inosanti",
+              "mbid": "447894ae-a68f-4312-83b6-0d19c039df13"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Bien ou quoi",
+          "duree": "2:32",
+          "duree_ms": 151812,
+          "mbid": "6be48a9a-0f51-42dd-801a-e91eba9f895f"
+        },
+        {
+          "n": 5,
+          "titre": "Prcq j’ai une meuf",
+          "duree": "2:51",
+          "duree_ms": 170784,
+          "mbid": "0ba08cff-eccc-4ec0-924c-18a296f3614e"
+        },
+        {
+          "n": 6,
+          "titre": "Sous la douche",
+          "duree": "2:00",
+          "duree_ms": 120156,
+          "mbid": "6074003f-31db-4ce9-afc0-1fb0103f49c7"
+        },
+        {
+          "n": 7,
+          "titre": "Rassure-moi",
+          "duree": "2:37",
+          "duree_ms": 156522,
+          "mbid": "2d753e63-9500-4aaf-bc07-dcb1329d656d"
+        }
+      ]
+    },
+    {
+      "titre": "Jeune Intermittent",
+      "mbid": "ba0e3308-41bb-44e0-b9e0-2280eed6e86c",
+      "type": "Album",
+      "date": "2020-11-06",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "d0ad1a3f-fc91-4b7d-953f-80e01a5af2f3",
+        "date": "2020-11-06",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-11-06",
+          "pays": "XW",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ba0e3308-41bb-44e0-b9e0-2280eed6e86c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ba0e3308-41bb-44e0-b9e0-2280eed6e86c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Jeune intermittent",
+          "duree": "1:20",
+          "duree_ms": 80000,
+          "mbid": "2276c029-d704-42ed-8789-c331ed5f3bbf"
+        },
+        {
+          "n": 2,
+          "titre": "C’est pas bien",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "ff1b8201-cf1f-4873-9344-a4ac8a7e0d02",
+          "artistes": [
+            {
+              "nom": "Spider ZED",
+              "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25"
+            },
+            {
+              "nom": "Bigflo & Oli",
+              "mbid": "f4824366-d97b-4929-a970-a94845306f4a"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Toute ma vie",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "mbid": "18fe3414-22d2-4a35-929f-c601e7445095"
+        },
+        {
+          "n": 4,
+          "titre": "Content",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "a035b490-e02c-49f1-bd98-1438ad311a65",
+          "artistes": [
+            {
+              "nom": "Spider ZED",
+              "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25"
+            },
+            {
+              "nom": "Thomas Gauthier",
+              "mbid": "e9956331-8480-4a21-844f-4f6191efcc05"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Yes",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "e2d769b8-6457-4164-8518-aec0c2436ee1"
+        },
+        {
+          "n": 6,
+          "titre": "Toi et moi",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "031c5bc4-8879-4358-9a4d-84b034480afd"
+        },
+        {
+          "n": 7,
+          "titre": "Politique",
+          "duree": "2:05",
+          "duree_ms": 125000,
+          "mbid": "cdc996d6-3304-40d4-b07f-48d0ffd820f5"
+        },
+        {
+          "n": 8,
+          "titre": "Peur de tout",
+          "duree": "1:51",
+          "duree_ms": 111000,
+          "mbid": "05f897df-060b-490b-8415-4c2abc264c13"
+        },
+        {
+          "n": 9,
+          "titre": "Burn Out",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "8156a034-b29a-4189-96eb-5586fdd8c2ce"
+        },
+        {
+          "n": 10,
+          "titre": "Overdose",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "b73e94c4-2309-4c96-8199-63d5a4a15889"
+        },
+        {
+          "n": 11,
+          "titre": "Abonnez-vous",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "c26ad91d-2538-43e2-9d6d-dc4f15e94e70"
+        },
+        {
+          "n": 12,
+          "titre": "Vanessa",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "e8444ca6-cc57-41d2-b398-fc75a00c99f9"
+        },
+        {
+          "n": 13,
+          "titre": "Chaussettes",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "2489545d-0a7f-41a1-be49-01fd533aa7e6"
+        },
+        {
+          "n": 14,
+          "titre": "Oh",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "a4c25059-af5d-48ff-99c0-c104bf6f620c"
+        }
+      ]
+    },
+    {
+      "titre": "Comme un lundi",
+      "mbid": "65f683b3-b54c-4c0e-9127-bd18bfe04a38",
+      "type": "EP",
+      "date": "2021-11-12",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "82c236e0-dea0-459d-965f-3118a70c0a76",
+        "date": "2021-11-12",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-11-12",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/65f683b3-b54c-4c0e-9127-bd18bfe04a38/front-250",
+        "url_500": "https://coverartarchive.org/release-group/65f683b3-b54c-4c0e-9127-bd18bfe04a38/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Avance rapide",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "1de16f83-85ab-498a-be45-8121546f807f"
+        },
+        {
+          "n": 2,
+          "titre": "Ibis Budget",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "d1f25385-573a-455f-b59d-cf1516ed84f7"
+        },
+        {
+          "n": 3,
+          "titre": "Tout ça pour ça",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "dd591e97-fb74-40a0-8639-c23818f64650"
+        },
+        {
+          "n": 4,
+          "titre": "Comme un lundi",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "68d9ff2f-c717-4c81-94d8-3de165b811ed"
+        },
+        {
+          "n": 5,
+          "titre": "Ok",
+          "duree": "1:41",
+          "duree_ms": 101000,
+          "mbid": "b813df06-6fa4-4975-b905-48df6170106d"
+        }
+      ]
+    },
+    {
+      "titre": "Club de cœur",
+      "mbid": "c030fbcb-e1a6-4a3a-9a17-24b85923d0f5",
+      "type": "Album",
+      "date": "2023-01-13",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "8fc17b2b-46d5-4a7a-86bd-1092b7a4f660",
+        "date": "2023-01-13",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-01-13",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c030fbcb-e1a6-4a3a-9a17-24b85923d0f5/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c030fbcb-e1a6-4a3a-9a17-24b85923d0f5/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "En ce moment",
+          "duree": "2:16",
+          "duree_ms": 136094,
+          "mbid": "f7289552-e4fe-4328-864d-3a60ade93ed2"
+        },
+        {
+          "n": 2,
+          "titre": "Moins con",
+          "duree": "2:00",
+          "duree_ms": 119737,
+          "mbid": "f7b46dae-83af-402b-b81c-64c2aa97ee13"
+        },
+        {
+          "n": 3,
+          "titre": "Club de cœur",
+          "duree": "2:38",
+          "duree_ms": 158027,
+          "mbid": "94f4de6c-ace6-42e4-b228-fa6f3077e3f9"
+        },
+        {
+          "n": 4,
+          "titre": "Ce que tu veux",
+          "duree": "3:43",
+          "duree_ms": 222624,
+          "mbid": "d339ef28-b947-4ea4-8aaa-cda224c99b68"
+        },
+        {
+          "n": 5,
+          "titre": "Tous les deux",
+          "duree": "3:19",
+          "duree_ms": 198753,
+          "mbid": "089c62ee-baae-4ef3-9c3f-265b1431a793"
+        },
+        {
+          "n": 6,
+          "titre": "Y’a mon pote",
+          "duree": "2:21",
+          "duree_ms": 140714,
+          "mbid": "aae28044-b4db-46e4-9635-b4d898f72836"
+        },
+        {
+          "n": 7,
+          "titre": "Enfant star",
+          "duree": "2:32",
+          "duree_ms": 151501,
+          "mbid": "bc6f2921-c21b-416a-af67-fec50c5cb51a"
+        },
+        {
+          "n": 8,
+          "titre": "Domaj",
+          "duree": "2:24",
+          "duree_ms": 144033,
+          "mbid": "a78de879-9481-4259-b53c-6301990f3542"
+        },
+        {
+          "n": 9,
+          "titre": "Dans ma tête",
+          "duree": "2:42",
+          "duree_ms": 162306,
+          "mbid": "e1bf1580-1d50-4e53-b86a-8dac9b9d2015"
+        },
+        {
+          "n": 10,
+          "titre": "Pq j’suis comme ça",
+          "duree": "2:41",
+          "duree_ms": 160823,
+          "mbid": "41042814-3baa-4097-a99f-323e10bf7019"
+        },
+        {
+          "n": 11,
+          "titre": "25 ans",
+          "duree": "4:04",
+          "duree_ms": 244237,
+          "mbid": "773625ca-ac44-4035-abe9-ad6f0a99d8f9"
+        },
+        {
+          "n": 12,
+          "titre": "Devenir adulte",
+          "duree": "3:54",
+          "duree_ms": 233831,
+          "mbid": "4b3a40f5-8a37-4121-9855-505411a61c74"
+        }
+      ]
+    },
+    {
+      "titre": "En légende",
+      "mbid": "d16e162a-5fc6-4469-84c6-bd803f2ee778",
+      "type": "Album",
+      "date": "2025-02-21",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "932308eb-51bc-4aa7-92ce-3bfc30d563fc",
+        "date": "2025-02-21",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-02-21",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d16e162a-5fc6-4469-84c6-bd803f2ee778/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d16e162a-5fc6-4469-84c6-bd803f2ee778/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Perdu d’avance",
+          "duree": "1:09",
+          "duree_ms": 69000,
+          "mbid": "59afce21-e390-4898-b4da-e95668dc9833"
+        },
+        {
+          "n": 2,
+          "titre": "Prends le bien",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "mbid": "95c527d9-659d-4149-9c67-c236fe23da49"
+        },
+        {
+          "n": 3,
+          "titre": "30 secondes",
+          "duree": "1:32",
+          "duree_ms": 92000,
+          "mbid": "2a87f4c2-0c2e-45e5-bd88-6d10e51386ed"
+        },
+        {
+          "n": 4,
+          "titre": "Pansement",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "c2366d03-0565-4a1e-82ba-ef6853f2b703"
+        },
+        {
+          "n": 5,
+          "titre": "Cinq du mat",
+          "duree": "1:56",
+          "duree_ms": 116000,
+          "mbid": "85e07c76-f175-4a11-8532-bc24fc9e9a85"
+        },
+        {
+          "n": 6,
+          "titre": "Joue le jeu",
+          "duree": "1:49",
+          "duree_ms": 109000,
+          "mbid": "26419a03-7059-45f0-8e7b-977d61fafd62"
+        },
+        {
+          "n": 7,
+          "titre": "Xari",
+          "duree": "1:49",
+          "duree_ms": 109000,
+          "mbid": "beebb11f-d550-478b-8650-2038869aa608"
+        },
+        {
+          "n": 8,
+          "titre": "Mes Ex, Pt. 4 (Les mouettes)",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "dae2ae22-5760-41b4-9dc3-de0da463f401"
+        },
+        {
+          "n": 9,
+          "titre": "En légende",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "90a8ca75-cd13-41c9-a615-ca956be7cd75"
+        },
+        {
+          "n": 10,
+          "titre": "Les contrôleurs",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "mbid": "a982cd02-c438-45f2-8093-e13e35b63ad5"
+        }
+      ]
+    },
+    {
+      "titre": "l’aéroport",
+      "deezer": 896494482,
+      "type": "EP",
+      "date": "2026-01-30",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/13697b626d737f51cdec3a12b1da97a2/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "l’aéroport",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "deezer": 3771183232,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "mec toxique",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "deezer": 3771183242,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "quoi d’neuf",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "deezer": 3771183252,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "cc cv?",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "deezer": 3771183262,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "les avis",
+      "deezer": 1115112012,
+      "type": "EP",
+      "date": "2026-10-23",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/8a8159603cb5d68715f44bb4c6004698/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "les avis",
+          "duree": "1:58",
+          "duree_ms": 118000,
+          "deezer": 4331590552,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "jtm ou tg",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "deezer": 4331590562,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "ma révolution",
+          "duree": "1:59",
+          "duree_ms": 119000,
+          "deezer": 4331590572,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "de mon mieux",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "deezer": 4331590582,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "envie de rien",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "deezer": 4331590592,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "l’inverse d’un miracle",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "deezer": 4244196202,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 14,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T10:22:39.693Z"
+}
