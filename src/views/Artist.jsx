@@ -1,8 +1,8 @@
 /* Page d'un artiste : présentation, albums et singles, frise horizontale de ses projets, chiffres et thèmes, meilleures punchlines.
    Infos : seulement MusicBrainz / Wikipedia et la frise sourcée ; punchlines : celles des membres. */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AL, genresOf } from '../data/index.js';
-import { photoOf } from '../lib/artist-photo.js';
+import { facePosition, photoOf } from '../lib/artist-photo.js';
 import { fk, note } from '../lib/format.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
@@ -34,17 +34,42 @@ function Stack({ albums }) {
   );
 }
 
-/** Photo de l'artiste en bannière : fondue dans le fond, cadrée sur le visage quand on sait où il est, sinon par le haut. */
+/** Cadre la photo sur le visage (la forme du cadre change avec l'écran). Sans visage connu : par le haut (`object-top`). */
+function useFace(face) {
+  const ref = useRef(null);
+  const [x, y] = face || [];
+  useEffect(() => {
+    const img = ref.current;
+    if (x === undefined) return;
+    const frame = () => {
+      if (img.naturalWidth)
+        img.style.objectPosition = facePosition(
+          [x, y],
+          [img.naturalWidth, img.naturalHeight],
+          [img.clientWidth, img.clientHeight]
+        );
+    };
+    const obs = new ResizeObserver(frame); // appelé aussi dès l'observation
+    obs.observe(img);
+    img.addEventListener('load', frame);
+    return () => {
+      obs.disconnect();
+      img.removeEventListener('load', frame);
+    };
+  }, [x, y]);
+  return ref;
+}
+
+/** Photo de l'artiste en bannière, fondue dans le fond. */
 function Banner({ photo, nom, onError, children }) {
-  // photo libre : `at` donne le visage, qui reste ainsi dans le cadre quelle que soit sa forme
-  const position = !photo.own && photo.at ? `${photo.at[0] * 100}% ${photo.at[1] * 100}%` : undefined;
+  const ref = useFace(photo.own ? null : photo.face);
   return (
     <figure>
       <div className="ar-bn">
         <div className="ar-bn-pic">
           <img
+            ref={ref}
             className="h-full w-full object-cover object-top"
-            style={{ objectPosition: position }}
             src={photo.img}
             alt={'Photo de ' + nom}
             onError={onError}
