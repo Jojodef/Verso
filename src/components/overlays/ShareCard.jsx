@@ -1,12 +1,11 @@
-/* « À partager » : la carte Profil / Palier et le Top 9 du Disquaire, en Story 9:16 ou en carré, dessinées et enregistrées
-   en PNG dans le navigateur (lib/cards.js), et le Disquaire en 3D en photo ou en vidéo (RoomShare.jsx).
-   `st.cc` = 'profil', 'top9' ou 'piece'. */
+/* « À partager » : la carte Profil / Palier, le Top 9 du Disquaire et les cartes Duo, Punchline et Avis, en Story 9:16 ou
+   en carré, dessinées et enregistrées en PNG dans le navigateur (lib/cards.js), et le Disquaire en 3D en photo ou en vidéo
+   (RoomShare.jsx). `st.cc` = 'profil', 'top9', 'piece', 'duo', 'punchline' ou 'avis' (ces trois-là avec `st.ccd`). */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AL, artistLine } from '../../data/index.js';
-import { FORMATS, cardPng, drawCard, hauteur } from '../../lib/cards.js';
+import { FORMATS, cardFonts, cardPng, drawCard, hauteur } from '../../lib/cards.js';
 import { certOf } from '../../lib/certif.js';
 import { loadPic } from '../../lib/edit-pics.js';
-import { editFonts } from '../../lib/edit25d.js';
 import { canShare, telecharger } from '../../lib/files.js';
 import { fmt } from '../../lib/format.js';
 import { slug } from '../../lib/slug.js';
@@ -24,6 +23,26 @@ const CARTES = [
   ['top9', 'Top 9'],
   ['piece', 'Ma pièce'],
 ];
+
+/** Les cartes ouvertes depuis une page : pas de choix d'une autre carte, leurs pochettes et leur phrase d'accueil. */
+const SEULES = {
+  duo: 'Votre compatibilité, en image.',
+  punchline: 'La punchline, en image.',
+  avis: 'La note et l’avis, en image.',
+};
+const disquesDe = (carte, keys, d) =>
+  carte === 'top9' ? keys.map(disqueDe) : carte === 'duo' ? d.disques : d?.al ? [d.al] : [];
+
+/** Le texte de remplacement de l'aperçu. */
+function alt(carte, d, nom) {
+  if (carte === 'top9')
+    return `Mon Top 9 de @${d.me} (${nom}) : ${d.disques.map(x => `${x.titre}, ${x.artiste}`).join(' ; ')}`;
+  if (carte === 'duo') return `Carte Duo de @${d.me} et @${d.ami} : ${d.score} % de compatibilité, ${d.label}`;
+  if (carte === 'punchline') return `Punchline « ${d.line} », ${d.titre}, ${d.artiste}`;
+  if (carte === 'avis')
+    return `${d.titre}, ${d.artiste} : ${d.v ? `${fmt(d.v)} sur 5` : 'sans note'}${d.text ? `, « ${d.text} »` : ''}, par @${d.u}`;
+  return `Carte de @${d.me} : ${d.tier[2]}, ${d.xp} XP, ${d.chiffres.map(c => c.join(' ')).join(', ')}`;
+}
 
 function profilDe(st) {
   const { tier, xp } = vinylOf(st),
@@ -58,10 +77,14 @@ function Body({ lock }) {
   const carte = st.cc;
   const choices = useMemo(() => choix9(st), [st]);
   const [cle, nom, keys] = choices.find(c => c[0] === choix) || choices[0] || ['', '', []];
-  const vide = carte === 'top9' && !keys.length;
+  const vide = carte === 'top9' && !keys.length,
+    ccd = st.ccd,
+    seule = SEULES[carte];
 
   // les pochettes distantes ; une pochette typographique du catalogue (data:) est écrite à la place
-  const urls = carte === 'top9' ? keys.map(k => AL[disqueDe(k)].img).filter(u => !u.startsWith('data:')) : [];
+  const urls = disquesDe(carte, keys, ccd)
+    .map(id => AL[id].img)
+    .filter(u => !u.startsWith('data:'));
   const liste = urls.join(' ');
   useEffect(() => {
     let off = false;
@@ -77,6 +100,10 @@ function Body({ lock }) {
     manquent = urls.filter(u => imgs[u] === null).length;
 
   const data = useMemo(() => {
+    const disque = id => ({ img: imgs[AL[id].img] || null, titre: AL[id].t, artiste: artistLine(id) });
+    if (carte === 'duo') return { ...ccd, disques: ccd.disques.map(disque) };
+    if (carte === 'punchline') return { ...ccd, me: st.me, img: ccd.al ? disque(ccd.al).img : null };
+    if (carte === 'avis') return { ...ccd, img: imgs[AL[ccd.al].img] || null };
     if (carte !== 'top9') return profilDe(st);
     return {
       me: st.me,
@@ -84,17 +111,16 @@ function Body({ lock }) {
       tier: vinylOf(st).tier,
       disques: keys.map(k => {
         const id = disqueDe(k);
-        const cert = certOf(AL[id].certification);
-        return { img: imgs[AL[id].img] || null, titre: AL[id].t, artiste: artistLine(id), cert };
+        return { ...disque(id), cert: certOf(AL[id].certification) };
       }),
     };
-  }, [st, carte, nom, keys, imgs]);
+  }, [st, carte, ccd, nom, keys, imgs]);
 
   useEffect(() => {
     let off = false;
     pret.current = null;
     if (!vide && carte !== 'piece')
-      editFonts().then(() => !off && drawCard(ref.current.getContext('2d'), carte, data, format));
+      cardFonts().then(() => !off && drawCard(ref.current.getContext('2d'), carte, data, format));
     return () => {
       off = true;
     };
@@ -104,11 +130,12 @@ function Body({ lock }) {
   const make = async share => {
     if (busy || attend) return;
     setBusy(true);
-    const name = `verso-${carte}-${slug(st.me) || 'profil'}.png`;
+    const qui = carte === 'duo' ? `${st.me}-${ccd.ami}` : seule ? ccd.titre : st.me;
+    const name = `verso-${carte}-${slug(qui) || 'profil'}.png`;
     try {
       let file = pret.current;
       if (!file) {
-        await editFonts();
+        await cardFonts();
         file = new File([await cardPng(carte, data, format)], name, { type: 'image/png' });
         pret.current = file;
       }
@@ -129,11 +156,17 @@ function Body({ lock }) {
   return (
     <FormBox
       title="À partager"
-      intro={piece ? 'Ton Disquaire en 3D, en photo ou en vidéo.' : `PNG, 1080 × ${hauteur(format)}.`}
+      intro={
+        piece
+          ? 'Ton Disquaire en 3D, en photo ou en vidéo.'
+          : `${seule ? seule + ' ' : ''}PNG, 1080 × ${hauteur(format)}.`
+      }
       onClose={() => dispatch({ type: 'ccx' })}
     >
       <div className="mt-3 flex flex-wrap gap-2">
-        <Seg label="Carte" options={CARTES} value={carte} onPick={c => dispatch({ type: 'cco', carte: c })} />
+        {seule ? null : (
+          <Seg label="Carte" options={CARTES} value={carte} onPick={c => dispatch({ type: 'cco', carte: c })} />
+        )}
         {piece ? null : (
           <Seg label="Format" options={FORMATS.map(f => [f[0], f[1]])} value={format} onPick={setFormat} />
         )}
@@ -151,17 +184,7 @@ function Body({ lock }) {
       ) : (
         <>
           <div className={format === 'carre' ? 'ccv carre' : 'ccv'}>
-            <canvas
-              ref={ref}
-              width={540}
-              height={hauteur(format) / 2}
-              role="img"
-              aria-label={
-                carte === 'top9'
-                  ? `Mon Top 9 de @${data.me} (${nom}) : ${data.disques.map(d => `${d.titre}, ${d.artiste}`).join(' ; ')}`
-                  : `Carte de @${data.me} : ${data.tier[2]}, ${data.xp} XP, ${data.chiffres.map(c => c.join(' ')).join(', ')}`
-              }
-            />
+            <canvas ref={ref} width={540} height={hauteur(format) / 2} role="img" aria-label={alt(carte, data, nom)} />
           </div>
           <p className="mut mt-2 text-sm" role="status">
             {attend

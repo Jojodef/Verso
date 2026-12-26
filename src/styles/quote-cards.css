@@ -147,6 +147,11 @@
 .qc-act .sb {
   min-height: 2.1rem;
 }
+.qc-act .qc-sh {
+  justify-content: center;
+  min-width: 2.4rem;
+  margin-left: auto;
+}
 @media (prefers-reduced-transparency: reduce) {
   body[data-v='home'] .qc {
     background: var(--pn);

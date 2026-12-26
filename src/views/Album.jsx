@@ -19,6 +19,7 @@ import { SpecBadge } from '../components/Prestige.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { useReviews } from '../components/social/MemberReviews.jsx';
 import ReviewCard from '../components/social/ReviewCard.jsx';
+import ShareButton from '../components/ui/ShareButton.jsx';
 import { useLongPress } from '../components/inspector/useLongPress.js';
 import { CertTag, DetailHero, DetailStats, DetailTitle, FavTag, RateBar } from '../components/DetailParts.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -317,6 +318,12 @@ function MyReview({ me, id }) {
           <span className="mut text-xs">{me.d}</span>
         </p>
         <p className="so-txt mt-1.5">{me.t}</p>
+        <div className="so-acts">
+          <ShareButton
+            avis={{ k: 'a:' + id, u: st.me, v: me.n || st.r['a:' + id] || 0, text: me.t }}
+            label="Partager"
+          />
+        </div>
       </div>
     </li>
   );

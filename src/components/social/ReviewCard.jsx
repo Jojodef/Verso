@@ -10,6 +10,7 @@ import { MAX_COMMENT, ago, isHidden } from '../../store/social.js';
 import { useSocial } from '../../store/useSocial.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
+import ShareButton from '../ui/ShareButton.jsx';
 import { Avatar, Cover } from '../ui/Media.jsx';
 import { Jour } from '../ui/NoteDate.jsx';
 import { Vin } from '../ui/Vinyl.jsx';
@@ -198,6 +199,7 @@ export default function ReviewCard({ review: r, subject = false, flat = false, o
             {n ? <span className="meta">{n}</span> : 'Commenter'}
             {n ? <span className="sr-only">commentaire{n > 1 ? 's' : ''}</span> : null}
           </button>
+          <ShareButton avis={{ k: r.k, u: r.u, v: r.v, text: r.text }} />
           {!mine && uid && r.text ? (
             <Confirm
               className="so-act end"

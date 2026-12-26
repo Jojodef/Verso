@@ -424,25 +424,168 @@
 
 /* ── compatibilité ── */
 .cp {
-  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 30rem;
   margin-block: 1rem;
   padding: 1rem;
 }
-.cp-top {
+.cp-duo {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.4rem;
-  margin-top: 0.5rem;
+  align-items: flex-start;
+  justify-content: center;
 }
-.cp-score b {
+.cp-tete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 6.5rem;
+  min-width: 0;
+  font-size: 0.82rem;
+}
+.cp-tete b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cp-av {
+  position: relative;
+  display: inline-flex;
+  border: 2px solid var(--or);
+  border-radius: 50%;
+  padding: 2px;
+}
+.cp-av .so-disc {
+  position: absolute;
+  right: -0.3rem;
+  bottom: -0.3rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  box-shadow:
+    0 0 0 2px var(--pn),
+    inset 0 0 0 1px #ffffff26;
+}
+.cp-fil {
+  flex: 1;
+  max-width: 6rem;
+  margin-top: 2rem;
+  border-top: 2px dotted color-mix(in srgb, var(--or) 70%, transparent);
+}
+.cp-vide {
+  padding: 0.8rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-ctl);
+  text-align: center;
+}
+.cp-an {
+  position: relative;
+  width: 9.5rem;
+  margin-inline: auto;
+}
+.cp-an svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-width: 9;
+}
+.cp-an-f {
+  stroke: var(--line);
+}
+.cp-an-v {
+  stroke: var(--or);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--or) 60%, transparent));
+}
+.cp-an p {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.cp-an b {
+  color: var(--ot);
+  font: 700 2.2rem/1.1 var(--fu);
+}
+.cp-an span {
+  color: var(--mut);
+  font-size: 0.75rem;
+}
+.cp-lab {
+  font: 700 1.15rem/1.3 var(--fu);
+  text-align: center;
+}
+.cp-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--paper);
+}
+.cp-pks {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0 0.6rem 0 0;
+  list-style: none;
+}
+.cp-pks li {
+  flex: 0 1 6rem;
+  min-width: 0;
+}
+.cp-pks button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.cp-pks .cv {
+  position: relative;
+  border-radius: var(--r-cover);
+  box-shadow: 0 8px 16px -8px var(--shadow);
+}
+/* le vinyle noir qui dépasse, derrière la pochette */
+.cp-vn {
+  position: absolute;
+  top: 6%;
+  right: -16%;
+  width: 88%;
+  height: 88%;
+  border: 1px solid color-mix(in srgb, var(--tx) 22%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--or) 0 17%, #0000 18%),
+    repeating-radial-gradient(circle, #0c0c0b 0 3px, #222320 3px 4px);
+}
+.cp-pts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.8rem;
+  text-align: center;
+}
+.cp-pt h3 {
+  color: var(--mut);
+  font-size: 0.75rem;
+}
+.cp-pt b {
   display: block;
   color: var(--ot);
-  font: 700 2.4rem/1.1 var(--fu);
+  font: 700 1.3rem/1.4 var(--fu);
 }
-.cp-score span {
-  color: var(--mut);
-  font-size: 0.8rem;
+.cp-pt button {
+  max-width: 100%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .cp-art {
   display: flex;
@@ -457,20 +600,4 @@
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
   font-size: 0.82rem;
-}
-.cp-titres {
-  padding: 0;
-  list-style: none;
-}
-.cp-titres li {
-  padding-block: 0.3rem;
-  border-bottom: 1px solid var(--line);
-}
-.cp-titres button {
-  display: block;
-  max-width: 100%;
-  text-align: left;
-  font-size: 0.88rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
 }

@@ -4,6 +4,7 @@ import { AL } from '../../data/index.js';
 import { useApp } from '../../store/AppContext.jsx';
 import ArtistLink, { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
+import ShareButton from '../ui/ShareButton.jsx';
 import { Cover } from '../ui/Media.jsx';
 
 /** Longue punchline, plus petit corps : la carte garde une hauteur raisonnable. */
@@ -60,6 +61,7 @@ export default function QuoteCard({ k, n, line, al, son, title, artist, vote, ex
           <Icon n={explique ? 'e' : 'pl'} size={15} />
           {explique ? 'Explication' : 'Expliquer'}
         </button>
+        <ShareButton punchline={k} className="sb qc-sh" size={15} />
       </div>
       {children}
     </article>

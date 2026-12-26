@@ -117,7 +117,8 @@ export const initialState = () => ({
   user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = sans compte
   cpt: null, // session ouverte mais compte en cours de lecture ('lecture') ou illisible ({ aide, brut }) ; sinon null
   au: false, // fenêtre de connexion / inscription ouverte
-  cc: false, // fenêtre de partage ouverte : 'profil', 'top9' ou 'piece' (le Disquaire en 3D)
+  cc: false, // fenêtre de partage ouverte : 'profil', 'top9', 'piece' (le Disquaire en 3D), 'duo', 'punchline' ou 'avis'
+  ccd: null, // ce que montre une carte 'duo', 'punchline' ou 'avis' (donné à l'ouverture)
   rm: null, // fenêtre « Noter / Donner mon avis » d'un son : { s }
   // fenêtres ouvertes
   k: null, // tiroir d'annotation : clé de la punchline
@@ -772,8 +773,15 @@ function reduire(st, a) {
       delete sr[key];
       return toast({ ...st, rm: null, r: bump(st.r, key, 0), sr }, 'Note et avis supprimés');
     }
-    case 'cco': // à partager : 'profil', 'top9' ou 'piece'
-      return { ...st, cc: a.carte === 'top9' || a.carte === 'piece' ? a.carte : 'profil' };
+    case 'cco': {
+      // à partager ; 'duo', 'punchline' et 'avis' viennent avec ce qu'elles montrent (`data`)
+      const avec = ['duo', 'punchline', 'avis'].includes(a.carte) && a.data;
+      return {
+        ...st,
+        cc: avec || a.carte === 'top9' || a.carte === 'piece' ? a.carte : 'profil',
+        ccd: avec ? a.data : null,
+      };
+    }
     case 'ccx':
       return { ...st, cc: false };
     case 'leo': // « Nouvelle liste » ou, avec `list`, « Modifier la liste »

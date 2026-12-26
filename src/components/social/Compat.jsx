@@ -1,83 +1,149 @@
-/* « Vos goûts » sur la page d'un ami : score, écart moyen, titres notés en commun et artistes partagés (compat.js). */
+/* « Compatibilité » sur la page d'un ami : les deux avatars et leur disque de palier, l'anneau du score, les disques en
+   commun, le plus gros accord et désaccord, et la carte « Duo » à partager (calculs : store/compat.js). */
 import { useMemo } from 'react';
+import { AL } from '../../data/index.js';
 import { fmt } from '../../lib/format.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { useNav } from '../../store/useNav.js';
-import { MIN_COMMUNS, compatibilite } from '../../store/compat.js';
+import { compatibilite } from '../../store/compat.js';
+import { vinylOf } from '../../store/prestige.js';
 import { nm } from '../../store/selectors.js';
 import ArtistLink from '../ArtistLink.jsx';
+import Icon from '../ui/Icon.jsx';
+import { Avatar, Cover } from '../ui/Media.jsx';
+import { tierOf } from './parts.jsx';
 
 const s = n => (n > 1 ? 's' : '');
-const note = v => fmt(v);
+const court = n => String(n).replace('.', ','); // « 5 », « 4,5 »
 
-/** Des titres que vous avez notés tous les deux, avec vos deux notes. */
-function Titres({ titre, lignes, u }) {
-  const nav = useNav();
-  if (!lignes.length) return null;
+function Tete({ u, tier, qui }) {
   return (
-    <div className="min-w-0">
-      <h3 className="mb-1 text-sm font-bold">{titre}</h3>
-      <ul className="cp-titres">
-        {lignes.map(x => (
-          <li key={x.k}>
-            <button
-              type="button"
-              onClick={() => nav(x.k[0] === 's' ? { v: 'tr', s: x.k.slice(2) } : { v: 'al', al: x.k.slice(2) })}
-            >
-              {nm(x.k)}
-            </button>
-            <span className="mut text-xs">
-              toi <b className="num">{note(x.moi)}</b> · @{u} <b className="num">{note(x.lui)}</b>
-            </span>
-          </li>
-        ))}
-      </ul>
+    <div className="cp-tete">
+      <span className="cp-av">
+        <Avatar u={u} z="3.6rem" />
+        <i className={'so-disc c-' + tier[1]} title={tier[2]} role="img" aria-label={tier[2]} />
+      </span>
+      <b>{qui}</b>
+    </div>
+  );
+}
+
+/** L'anneau : 100 unités de tour, dont `score` en ambre. */
+function Anneau({ score }) {
+  return (
+    <div className="cp-an">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle className="cp-an-f" cx="60" cy="60" r="52" />
+        {score ? (
+          <circle
+            className="cp-an-v"
+            cx="60"
+            cy="60"
+            r="52"
+            pathLength="100"
+            strokeDasharray={`${score} 100`}
+            transform="rotate(-90 60 60)"
+          />
+        ) : null}
+      </svg>
+      <p>
+        <b className="num">{score}&nbsp;%</b>
+        <span>compatibles</span>
+      </p>
+    </div>
+  );
+}
+
+/** Un titre qui résume : le plus gros accord ou le plus gros désaccord. */
+function Point({ titre, x, chiffre }) {
+  const nav = useNav();
+  return (
+    <div className="cp-pt">
+      <h3>{titre}</h3>
+      <b className="num">{chiffre}</b>
+      <button
+        type="button"
+        onClick={() => nav(x.k[0] === 's' ? { v: 'tr', s: x.k.slice(2) } : { v: 'al', al: x.k.slice(2) })}
+      >
+        {nm(x.k)}
+      </button>
     </div>
   );
 }
 
 export default function Compat({ who, reviews }) {
-  const { st } = useApp();
+  const { st, dispatch } = useApp();
+  const nav = useNav();
   const c = useMemo(() => compatibilite(st.r, reviews), [st.r, reviews]);
+  const moi = vinylOf(st).tier,
+    lui = tierOf(who.xp),
+    accord = c.accords[0],
+    choc = c.desaccords[0];
+  const partager = () =>
+    dispatch({
+      type: 'cco',
+      carte: 'duo',
+      data: { me: st.me, tier: moi, ami: who.u, tierAmi: lui, score: c.score, label: c.label, disques: c.pochettes },
+    });
   return (
     <section className="pn cp" aria-labelledby="cp-h">
       <h2 id="cp-h" className="sec-h">
-        Vos goûts
+        Compatibilité
       </h2>
-      {!c.n ? (
-        <p className="mut mt-2 text-sm">
-          Aucun titre noté par vous deux pour l’instant : note ce que @{who.u} a noté pour vous comparer.
-        </p>
+      <div className="cp-duo">
+        <Tete u={st.me} tier={moi} qui="Toi" />
+        <span className="cp-fil" aria-hidden="true" />
+        <Tete u={who.u} tier={lui} qui={'@' + who.u} />
+      </div>
+      {c.score === null ? (
+        <div className="cp-vide">
+          <p className="font-bold">Pas encore assez d’écoutes en commun</p>
+          <p className="mut text-sm">
+            {c.n
+              ? `${c.n} titre${s(c.n)} noté${s(c.n)} par vous deux : il en faut 3.`
+              : `Note ce que @${who.u} a noté pour vous comparer.`}
+          </p>
+        </div>
       ) : (
         <>
-          <div className="cp-top">
-            {c.score === null ? null : (
-              <p className="cp-score">
-                <b className="num">{c.score}&nbsp;%</b>
-                <span>compatibles</span>
-              </p>
-            )}
-            <p className="min-w-0 text-sm">
-              <b>
-                {c.n} titre{s(c.n)}
-              </b>{' '}
-              noté{s(c.n)} en commun
-              <span className="mut">
-                {' '}
-                ({c.albums} album{s(c.albums)}, {c.sons} son{s(c.sons)})
-              </span>
-              <br />
-              Écart moyen : <b className="num">{fmt(Math.round(c.ecart * 10) / 10)}</b> sur 5
-              <br />
-              <span className="mut text-xs">
-                {c.score === null
-                  ? `Un score à partir de ${MIN_COMMUNS} titres en commun.`
-                  : 'Calculé sur vos notes communes : 0 point d’écart = 100 %, 3 points ou plus = 0 %.'}
-              </span>
-            </p>
+          <Anneau score={c.score} />
+          <p className="cp-lab">{c.label}</p>
+          <p className="mut text-center text-xs">
+            {c.n} titre{s(c.n)} noté{s(c.n)} en commun ({c.albums} album{s(c.albums)}, {c.sons} son{s(c.sons)}), écart
+            moyen {fmt(Math.round(c.ecart * 10) / 10)} sur 5
+          </p>
+          <div className="cp-carte">
+            <ul className="cp-pks" aria-label="Albums en commun">
+              {c.pochettes.map(id => (
+                <li key={id}>
+                  <button type="button" onClick={() => nav({ v: 'al', al: id })} aria-label={AL[id].t}>
+                    <i className="cp-vn" aria-hidden="true" />
+                    <Cover a={id} alt={false} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {accord || choc ? (
+              <div className="cp-pts">
+                {accord ? (
+                  <Point
+                    titre="Plus gros accord"
+                    x={accord}
+                    chiffre={
+                      accord.moi === accord.lui
+                        ? `${fmt(accord.moi)}/5 chacun`
+                        : `${fmt(accord.moi)} et ${fmt(accord.lui)}`
+                    }
+                  />
+                ) : null}
+                {choc ? (
+                  <Point titre="Plus gros désaccord" x={choc} chiffre={`${court(choc.moi)} vs ${court(choc.lui)}`} />
+                ) : null}
+              </div>
+            ) : null}
           </div>
           {c.artistes.length ? (
-            <div className="mt-3">
+            <div>
               <h3 className="text-sm font-bold">Artistes que vous aimez tous les deux</h3>
               <ul className="cp-art">
                 {c.artistes.map(a => (
@@ -86,15 +152,15 @@ export default function Compat({ who, reviews }) {
                   </li>
                 ))}
               </ul>
-              <p className="mut mt-1 text-xs">D’après vos titres notés 4 ou plus.</p>
             </div>
           ) : null}
-          {c.accords.length || c.desaccords.length ? (
-            <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              <Titres titre="Vous êtes d’accord" lignes={c.accords} u={who.u} />
-              <Titres titre="Ça se discute" lignes={c.desaccords} u={who.u} />
-            </div>
-          ) : null}
+          <p className="mut text-xs">
+            Calculée sur vos notes : les titres notés par les deux, et les artistes que chacun note 4 ou plus.
+          </p>
+          <button type="button" className="btn justify-center" onClick={partager} aria-haspopup="dialog">
+            <Icon n="sh" />
+            Partager la carte Duo
+          </button>
         </>
       )}
     </section>
