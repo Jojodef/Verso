@@ -1,32 +1,20 @@
-/* Images qui peuvent remplacer l'icône d'un visuel : pochette de l'album, photo de l'artiste (fournie : data/photos-maison.js,
-   sinon libre : data/photos.js). */
+/* Images qui peuvent remplacer l'icône d'un visuel : pochette de l'album, photo de l'artiste (lib/artist-photo.js). */
 import { useEffect, useState } from 'react';
 import { AL, O, S } from '../data/index.js';
-import { PHOTOS_MAISON } from '../data/photos-maison.js';
-import { PHOTOS } from '../data/photos.js';
+import { photoOf } from './artist-photo.js';
 import { loadPic } from './edit-pics.js';
 import { slug } from './slug.js';
 
 /** Sources d'une punchline : { cover, artist, real }. p = punchline proposée, sinon k vient du catalogue. */
 export function sourcesOf(k, p, artist) {
   const al = AL[S[p ? p.s : O[k]]?.al],
-    id = slug(artist),
-    own = Object.hasOwn(PHOTOS_MAISON, id) ? PHOTOS_MAISON[id] : null,
-    ph = !own && Object.hasOwn(PHOTOS, id) ? PHOTOS[id] : null;
+    ph = photoOf(slug(artist));
   return {
     real: !!al?.reel,
     cover: al ? { key: al.img, url: al.img } : null,
-    artist: own
-      ? { key: own.img, url: own.img, at: own.at, page: own.page || undefined, credit: own.credit || undefined }
-      : ph
-        ? {
-            key: ph.img,
-            url: ph.img,
-            at: ph.at,
-            page: ph.page,
-            credit: `Photo : ${ph.by}, ${ph.lic}, recadrée et retouchée`,
-          }
-        : null,
+    artist: ph
+      ? { key: ph.img, url: ph.img, at: ph.at, page: ph.page || undefined, credit: ph.credit || undefined }
+      : null,
   };
 }
 
