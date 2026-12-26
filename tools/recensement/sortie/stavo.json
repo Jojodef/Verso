@@ -1,0 +1,500 @@
+{
+  "id": "stavo",
+  "nom": "Stavo",
+  "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "Sevran",
+  "debut": "1992-09-01",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "trap"
+  ],
+  "bio": {
+    "texte": "Stavo, né Romuald Gomes le 1er septembre 1992 dans le 18e arrondissement de Paris, est un rappeur et auteur-compositeur français d’origine congolo-angolaise, ancien membre du groupe 13 Block.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Stavo_(rappeur)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Kipsta",
+      "mbid": "fb11ab8c-7e63-45e0-8ef8-3f830d6edd45",
+      "type": "EP",
+      "date": "2021-12-16",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "d47d33d5-78b1-4e58-80c4-c0b05b059531",
+        "date": "2021-12-16",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2021-12-16",
+          "pays": "XW",
+          "titres": 4
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/fb11ab8c-7e63-45e0-8ef8-3f830d6edd45/front-250",
+        "url_500": "https://coverartarchive.org/release-group/fb11ab8c-7e63-45e0-8ef8-3f830d6edd45/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Kipsta",
+          "duree": "3:28",
+          "duree_ms": 207720,
+          "mbid": "2671369a-99a0-4b88-8dfc-de1d2a0d6258"
+        },
+        {
+          "n": 2,
+          "titre": "Quechua",
+          "duree": "2:29",
+          "duree_ms": 148920,
+          "mbid": "7657c4b2-1034-4778-b718-6ce3e957625f"
+        },
+        {
+          "n": 3,
+          "titre": "Kalenji",
+          "duree": "2:31",
+          "duree_ms": 150640,
+          "mbid": "06091aa7-78d7-47a9-905a-90fb6dd1a433"
+        },
+        {
+          "n": 4,
+          "titre": "Artengo",
+          "duree": "3:11",
+          "duree_ms": 191453,
+          "mbid": "988e9564-d102-4a5e-93ab-1426227ad356"
+        }
+      ]
+    },
+    {
+      "titre": "TVX",
+      "mbid": "ee7fcd58-c89f-44ef-8459-e50da63cb413",
+      "type": "Album",
+      "date": "2022-11-11",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "3bb9c9ab-cf24-4aad-969c-aceee4eb6a99",
+        "date": "2022-11-11",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-11-11",
+          "pays": "XW",
+          "titres": 17
+        },
+        {
+          "date": "2023-01-27",
+          "pays": "XW",
+          "titres": 22,
+          "precision": "Reissue with 5 bonus tracks"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ee7fcd58-c89f-44ef-8459-e50da63cb413/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ee7fcd58-c89f-44ef-8459-e50da63cb413/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Silencieux",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "0f181215-3509-4701-b789-4e481d40574d"
+        },
+        {
+          "n": 2,
+          "titre": "Federer",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "0a37ec7f-5564-44e6-bdb0-bbdbbe47fee3"
+        },
+        {
+          "n": 3,
+          "titre": "Full Bectance",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "a377a992-822a-4a38-9115-6ccd01938b84"
+        },
+        {
+          "n": 4,
+          "titre": "Roue Libre",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "c42abdc0-8021-41ea-8692-7333750ebc2e",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "1PLIKÉ140",
+              "mbid": "012da0e5-f3cd-40bf-913d-25cc973d0408"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Bidonvilles",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "1f6d6b83-eb08-42c8-8a2a-16936409298c"
+        },
+        {
+          "n": 6,
+          "titre": "IDF Waze",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "9b00a71a-4e17-4c17-ad40-bf2f5015f880"
+        },
+        {
+          "n": 7,
+          "titre": "Formule 1",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "efefa754-db11-4a3f-a9c8-d1b0feb36390",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "OG Johnson",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "4aba12b1-1c86-4d08-a956-6abb33bd4a10"
+        },
+        {
+          "n": 9,
+          "titre": "Kilomètre",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "a205e2bd-e243-4f7e-88e5-d946525082f8"
+        },
+        {
+          "n": 10,
+          "titre": "Triade",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "d0ba4350-7917-49c9-91e2-5d0ab186603d",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Zefor",
+              "mbid": "b8e9808d-6594-40a1-955f-fdde01939031"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Ché ap",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "bf6c65f5-f603-4a65-b4e0-2ea6fe6182e0"
+        },
+        {
+          "n": 12,
+          "titre": "HLM Ville",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "56266b10-7d35-44cd-996e-4c961da23b9b"
+        },
+        {
+          "n": 13,
+          "titre": "Michigan",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "ac57a8e2-e1e7-45ef-b36f-7317fbe86908",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Iveco",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "dba3bd04-8c0c-43f0-b282-23c94dde965a"
+        },
+        {
+          "n": 15,
+          "titre": "Réunion",
+          "duree": "3:44",
+          "duree_ms": 224000,
+          "mbid": "007b941d-b119-4a0b-89ae-7f5b62fda3c9",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Grosse Auto",
+          "duree": "4:00",
+          "duree_ms": 240000,
+          "mbid": "a97af095-01a7-4697-8eaf-17b75a2dd1db",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Scrom",
+              "mbid": "ffce2fba-bf13-43e4-b4fe-288de5ae245e"
+            },
+            {
+              "nom": "Popo",
+              "mbid": "eff8a778-9ba3-4cbc-8a6e-feb4045ec1ee"
+            },
+            {
+              "nom": "Antaya Lex",
+              "mbid": "ad1cbddd-098e-4145-a48c-bea6ff1d8f1f"
+            },
+            {
+              "nom": "Olazermi",
+              "mbid": "3204bae9-e6cb-47b0-be54-1b1eb3681096"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "Cabinet",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "da284520-1f10-4a2e-9712-e8b11cf152e8"
+        }
+      ]
+    },
+    {
+      "titre": "Il était une fois éviter la misère",
+      "mbid": "974d9bff-4f3c-4714-b53f-2f746520a4cb",
+      "type": "Album",
+      "date": "2024-05-15",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "cfba97fb-d1de-4594-b604-409956c6d1ee",
+        "date": "2024-05-15",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-05-15",
+          "pays": "XW",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/974d9bff-4f3c-4714-b53f-2f746520a4cb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/974d9bff-4f3c-4714-b53f-2f746520a4cb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "PIB",
+          "duree": "1:52",
+          "duree_ms": 112000,
+          "mbid": "44abd624-e051-4999-b7d6-713ddb6bb286"
+        },
+        {
+          "n": 2,
+          "titre": "FEDERER 2",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "0ec61a6e-bf89-4933-8783-18873fe8fe43"
+        },
+        {
+          "n": 3,
+          "titre": "COMMERCE",
+          "duree": "2:05",
+          "duree_ms": 125000,
+          "mbid": "541f855b-83fd-41aa-a899-587b2113cdf4",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Josman",
+              "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "EN PORSCHE",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "49b27d61-00ca-44e9-adcd-da442062a0a9"
+        },
+        {
+          "n": 5,
+          "titre": "STAVOIR",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "7ed25a51-3e9c-44a4-8a1f-98e742f39830"
+        },
+        {
+          "n": 6,
+          "titre": "ES LA VIDA",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "7718bbce-9415-4f1a-9950-52e2ddcfd585"
+        },
+        {
+          "n": 7,
+          "titre": "LE TERRAIN TOURNE",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "3a9e092a-f15a-462e-8aa2-67944ce6ca9c",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "PARCHEMIN",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "e7a78829-d930-4ee3-8793-22f37c4c9211"
+        },
+        {
+          "n": 9,
+          "titre": "OUTRO (il était)",
+          "duree": "1:42",
+          "duree_ms": 102000,
+          "mbid": "13613fce-93c7-4266-ab1b-dfd9c442d678"
+        },
+        {
+          "n": 10,
+          "titre": "CHEMIN LONG",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "4f2f1000-bff3-4472-84a8-9ee4f3c63d4e"
+        },
+        {
+          "n": 11,
+          "titre": "TRACEUR 900",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "78580669-54a4-44b0-bf61-2a6906d178df"
+        },
+        {
+          "n": 12,
+          "titre": "SÉMINAIRE",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "d75648a5-5bff-4c5b-8bef-00573653522c"
+        },
+        {
+          "n": 13,
+          "titre": "RÉSEAU",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "83919c6a-63df-4e5c-a773-b24723888a69"
+        },
+        {
+          "n": 14,
+          "titre": "HIT D’HIVER",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "a7b0fccc-eb99-4673-a219-11afe678aab9",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Osirus Jack",
+              "mbid": "d46628cf-fa87-4d47-8608-aae0f5e12880"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "BIPOLARITÉ",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "bd6d295f-2ba6-41d9-89d9-0c8e942eb842"
+        },
+        {
+          "n": 16,
+          "titre": "CALCIO (interlude)",
+          "duree": "1:27",
+          "duree_ms": 87000,
+          "mbid": "6db4354c-024a-4c96-94c1-66d10dc28283"
+        },
+        {
+          "n": 17,
+          "titre": "RAIDBULL",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "84981e43-b743-4398-b4d3-b4ef230775a4",
+          "artistes": [
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Lesram",
+              "mbid": "a20a43a5-d390-4c58-8d81-aaecfbcf6213"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "titre": "DOC 3",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "bfc5660a-cb7c-4ad0-aae6-122e1da0ecfa"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 5,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:57:03.349Z"
+}

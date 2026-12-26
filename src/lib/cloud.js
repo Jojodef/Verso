@@ -45,7 +45,7 @@ export async function fetchAccount(uid) {
     readAll(() =>
       supabase
         .from('ratings')
-        .select('item_type, item_id, score, review, reviewed_at, listened_on')
+        .select('item_type, item_id, score, review, reviewed_at, listened_on, created_at')
         .eq('user_id', uid)
         .order('created_at')
         .order('id')
@@ -100,6 +100,8 @@ export async function fetchAccount(uid) {
         .filter(x => x.review || x.listened_on)
         .map(x => [keyOf(x), { text: x.review || '', date: x.listened_on || '', at: x.reviewed_at || '' }])
     ),
+    // date de chaque ligne : « Noté le … » et l'ordre de « Profil → Notes & avis »
+    rd: Object.fromEntries(r.map(x => [keyOf(x), x.created_at])),
     f: marks(SAVES.f),
     q: marks(SAVES.q),
     l: marks(SAVES.l),

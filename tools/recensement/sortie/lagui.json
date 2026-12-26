@@ -1,0 +1,290 @@
+{
+  "id": "lagui",
+  "nom": "Lagui",
+  "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "En attendant En Croix",
+      "mbid": "942c94be-77cd-4c8f-8636-02ffdccc8505",
+      "type": "EP",
+      "date": "2026-02-05",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "205e02b8-90d2-493a-b8ea-5faef2151d25",
+        "date": "2026-02-05",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2026-02-05",
+          "pays": "FR",
+          "titres": 9
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/942c94be-77cd-4c8f-8636-02ffdccc8505/front-250",
+        "url_500": "https://coverartarchive.org/release-group/942c94be-77cd-4c8f-8636-02ffdccc8505/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "STREET PLANT",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "a590b157-df7b-4250-bbe4-cde960c1297f"
+        },
+        {
+          "n": 2,
+          "titre": "30 DE SPÉ",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "4eecbfea-d4a4-4c0f-9f40-ae1f2dc58f14"
+        },
+        {
+          "n": 3,
+          "titre": "100K",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "6a8dc121-dd0b-4cda-8dee-cfa4219f8bb3"
+        },
+        {
+          "n": 4,
+          "titre": "ARROGANT",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "0922bdf8-5629-4e5a-b547-eb27de1ae683"
+        },
+        {
+          "n": 5,
+          "titre": "MANIER LES ARMES",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "e4004865-ca01-4025-a07b-8810a851c500"
+        },
+        {
+          "n": 6,
+          "titre": "GROSSE TASPÉ",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "a4572ac1-7ea8-4992-9d2a-7be9c3116b45"
+        },
+        {
+          "n": 7,
+          "titre": "CIRO",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "83c69f3f-d18e-4cf9-93d1-812dbeb0419d"
+        },
+        {
+          "n": 8,
+          "titre": "SKORPION",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "ed847323-d3e5-4580-a14d-d6b3109bf24c"
+        },
+        {
+          "n": 9,
+          "titre": "AUX ARMES",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "e0bcd95a-5fab-4579-9170-3044213059da"
+        }
+      ]
+    },
+    {
+      "titre": "En Croix",
+      "mbid": "0986d762-9e1a-4b77-9960-f229f60b0584",
+      "type": "Album",
+      "date": "2026-06-19",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "24457d1c-11e4-4488-839c-fe203a2582cf",
+        "date": "2026-06-19",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-06-19",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0986d762-9e1a-4b77-9960-f229f60b0584/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0986d762-9e1a-4b77-9960-f229f60b0584/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Capo",
+          "duree": "2:33",
+          "duree_ms": 152542,
+          "mbid": "773042a9-6c3a-4811-97ee-fbd8c1c053de"
+        },
+        {
+          "n": 2,
+          "titre": "Mandat de dépôt",
+          "duree": "2:28",
+          "duree_ms": 147556,
+          "mbid": "b74cbfc3-c088-4988-8b48-b58ea09c1df1",
+          "artistes": [
+            {
+              "nom": "Lagui",
+              "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5"
+            },
+            {
+              "nom": "Jul",
+              "mbid": "8e6c44df-06fc-4852-83d0-ef0efed6630a"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Grosse salope",
+          "duree": "3:06",
+          "duree_ms": 185739,
+          "mbid": "91726a1a-4cab-4f0b-8675-10bd2b2fb135"
+        },
+        {
+          "n": 4,
+          "titre": "Olivia valere",
+          "duree": "2:47",
+          "duree_ms": 166780,
+          "mbid": "2daaf053-9b3d-4a05-9a89-cc803c65fcca"
+        },
+        {
+          "n": 5,
+          "titre": "Maracanã",
+          "duree": "2:37",
+          "duree_ms": 157440,
+          "mbid": "112e7b37-48c9-4795-84ae-06b865d02737"
+        },
+        {
+          "n": 6,
+          "titre": "La Donneuse",
+          "duree": "2:52",
+          "duree_ms": 171707,
+          "mbid": "5991571f-ab0d-4a30-ad90-a04e6750dc57",
+          "artistes": [
+            {
+              "nom": "Lagui",
+              "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Grillade",
+          "duree": "2:44",
+          "duree_ms": 163902,
+          "mbid": "837e4c6a-1c6a-4d8f-9c79-29acae63d25b"
+        },
+        {
+          "n": 8,
+          "titre": "1 min",
+          "duree": "2:54",
+          "duree_ms": 174194,
+          "mbid": "7c916955-e7ea-4f39-8d81-8711c969e2e5"
+        },
+        {
+          "n": 9,
+          "titre": "Gros cave",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "b58d4503-aada-4af3-bc39-79b81ef74507",
+          "artistes": [
+            {
+              "nom": "Lagui",
+              "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5"
+            },
+            {
+              "nom": "Niaks",
+              "mbid": "9621ddc4-2ce0-4a36-ba39-3951659b5c83"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Barceloneta",
+          "duree": "1:52",
+          "duree_ms": 111724,
+          "mbid": "353f79f2-6b59-4956-9cfa-5d2ff7a8e769"
+        },
+        {
+          "n": 11,
+          "titre": "Convoi",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "be367d2e-c8b3-4366-9a01-64a46bd3f7bf"
+        },
+        {
+          "n": 12,
+          "titre": "Bob marley",
+          "duree": "2:31",
+          "duree_ms": 151385,
+          "mbid": "6ea236ab-8a3a-4f2a-955c-db229eef43c7",
+          "artistes": [
+            {
+              "nom": "Lagui",
+              "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5"
+            },
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Cagoule",
+          "duree": "3:06",
+          "duree_ms": 185635,
+          "mbid": "dce227ec-2dcf-4fc4-b96c-b16afb6900c2"
+        },
+        {
+          "n": 14,
+          "titre": "Mapessa",
+          "duree": "2:48",
+          "duree_ms": 167805,
+          "mbid": "70338325-1089-4854-b9c1-7f8f76675c1f"
+        },
+        {
+          "n": 15,
+          "titre": "Millions",
+          "duree": "3:15",
+          "duree_ms": 194526,
+          "mbid": "1d671b91-189a-4f3f-89b5-916845906b68"
+        },
+        {
+          "n": 16,
+          "titre": "C’était écrit",
+          "duree": "2:42",
+          "duree_ms": 161778,
+          "mbid": "0ef81362-199e-473a-a564-47e3e5182070"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 2,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:57:03.354Z"
+}

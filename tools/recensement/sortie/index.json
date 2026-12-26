@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-25T15:21:11.991Z",
+  "genere_le": "2026-12-26T09:57:03.355Z",
   "artistes": [
     {
       "id": "iam",
@@ -399,6 +399,69 @@
       "mbid": "c932ab00-88b3-4833-822e-921e9ff4f7d9",
       "albums": 7,
       "titres": 90
+    },
+    {
+      "id": "113",
+      "nom": "113",
+      "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6",
+      "albums": 6,
+      "titres": 91
+    },
+    {
+      "id": "sniper",
+      "nom": "Sniper",
+      "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9",
+      "albums": 5,
+      "titres": 79
+    },
+    {
+      "id": "arsenik",
+      "nom": "Ärsenik",
+      "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2",
+      "albums": 2,
+      "titres": 33
+    },
+    {
+      "id": "diam-s",
+      "nom": "Diam’s",
+      "mbid": "abd74614-27a9-40c5-85e3-0d429f8fb834",
+      "albums": 4,
+      "titres": 62
+    },
+    {
+      "id": "th",
+      "nom": "TH",
+      "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31",
+      "albums": 6,
+      "titres": 69
+    },
+    {
+      "id": "huntrill",
+      "nom": "Huntrill",
+      "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0",
+      "albums": 7,
+      "titres": 66
+    },
+    {
+      "id": "alpha-wann",
+      "nom": "Alpha Wann",
+      "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
+      "albums": 6,
+      "titres": 76
+    },
+    {
+      "id": "stavo",
+      "nom": "Stavo",
+      "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6",
+      "albums": 3,
+      "titres": 39
+    },
+    {
+      "id": "lagui",
+      "nom": "Lagui",
+      "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5",
+      "albums": 2,
+      "titres": 25
     }
   ]
 }

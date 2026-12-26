@@ -10,7 +10,7 @@ import { usePlayer } from '../store/PlayerContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { useSocial } from '../store/useSocial.js';
 import { modalOpen } from '../store/selectors.js';
-import { ago, commun, isBlocked, relationWith } from '../store/social.js';
+import { commun, isBlocked, relationWith } from '../store/social.js';
 import { albumOf, platterTrack } from '../store/studio.js';
 import KeyTile from '../components/cards/KeyTile.jsx';
 import { NoteRow } from '../components/cards/SongRow.jsx';
@@ -21,7 +21,11 @@ import ReviewCard from '../components/social/ReviewCard.jsx';
 import { Confirm, FriendButton, tierOf } from '../components/social/parts.jsx';
 import { Empty } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
+import { Jour } from '../components/ui/NoteDate.jsx';
 import { Vin } from '../components/ui/Vinyl.jsx';
+
+/** La date d'une note d'un membre : celle de l'écoute s'il l'a donnée, sinon celle de la note. */
+const Vue = ({ r }) => <Jour mot={r.ecoute ? 'Écouté' : 'Noté'} iso={r.ecoute || r.noted} />;
 
 /** Le Disquaire d'un ami : la même pièce que la mienne, qu'on visite sans rien y changer. */
 function Room({ who, studio }) {
@@ -192,6 +196,9 @@ function Page({ d }) {
                   <div key={r.k} className="min-w-0">
                     <KeyTile k={r.k} />
                     <Vin v={r.v} z=".85rem" />
+                    <p>
+                      <Vue r={r} />
+                    </p>
                   </div>
                 ))}
               </div>
@@ -208,7 +215,7 @@ function Page({ d }) {
                     <NoteRow key={r.id} k={r.k}>
                       <p className="so-line mt-1">
                         <Vin v={r.v} z=".9rem" />
-                        <time className="mut text-xs">{ago(r.at)}</time>
+                        <Vue r={r} />
                       </p>
                     </NoteRow>
                   )

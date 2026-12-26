@@ -173,13 +173,39 @@ L'app essaie encore Apple Music à la lecture.
 
 ## Derniers albums importés
 
-62 album(s), 781 son(s) avec extrait.
+46 album(s), 512 son(s) avec extrait.
 
-### Sans extrait Deezer (40)
+### Sans extrait Deezer (66)
 
 L'app essaie encore Apple Music à la lecture.
 
-- GIMS · Subliminal · Outsider (4:00) : titre absent de l’album Deezer `rafe54039-5b20debb`
+- 113 · Ni barreaux, ni barrières, ni frontières · Prologue (0:56) : album absent de Deezer `r2fa85891-524f39cf`
+- 113 · Ni barreaux, ni barrières, ni frontières · Jack-Potes (3:18) : album absent de Deezer `r2fa85891-c4e56eb5`
+- 113 · Ni barreaux, ni barrières, ni frontières · Truc de fou (4:15) : album absent de Deezer `r2fa85891-bad1dbc1`
+- 113 · Ni barreaux, ni barrières, ni frontières · Tome II (0:43) : album absent de Deezer `r2fa85891-90ee315c`
+- 113 · Ni barreaux, ni barrières, ni frontières · Parti en fumée (L’esprit ruff) (4:09) : album absent de Deezer `r2fa85891-02b72ed9`
+- 113 · Ni barreaux, ni barrières, ni frontières · Les Évadés (5:35) : album absent de Deezer `r2fa85891-2bead89d`
+- 113 · Ni barreaux, ni barrières, ni frontières · Tome III (0:21) : album absent de Deezer `r2fa85891-491db233`
+- 113 · Ni barreaux, ni barrières, ni frontières · Le quartier est agité (remix) (4:40) : album absent de Deezer `r2fa85891-cffc8ceb`
+- 113 · Ni barreaux, ni barrières, ni frontières · Association (5:16) : album absent de Deezer `r2fa85891-ca55c348`
+- 113 · Ni barreaux, ni barrières, ni frontières · C’est ici que la vie commence / Têtes brûlées (12:29) : album absent de Deezer `r2fa85891-b27aa637`
+- 113 · Les Princes de la ville · Intro (1:15) : album absent de Deezer `rf5345164-3b84b3e0`
+- 113 · Les Princes de la ville · Ouais gros (4:00) : album absent de Deezer `rf5345164-35bad417`
+- 113 · Les Princes de la ville · 1001 nuits (4:05) : album absent de Deezer `rf5345164-4696906c`
+- 113 · Les Princes de la ville · Tonton des îles (3:20) : album absent de Deezer `rf5345164-10e7cfc2`
+- 113 · Les Princes de la ville · Les regrets restent (4:59) : album absent de Deezer `rf5345164-501f3540`
+- 113 · Les Princes de la ville · Hold Up (5:02) : album absent de Deezer `rf5345164-bcc58e5e`
+- 113 · Les Princes de la ville · Réservoir Drogue (4:37) : album absent de Deezer `rf5345164-202a9415`
+- 113 · Les Princes de la ville · Jackpotes 2000 (5:51) : album absent de Deezer `rf5345164-2494a6a4`
+- 113 · Les Princes de la ville · Face à la police (4:05) : album absent de Deezer `rf5345164-4694e4f5`
+- 113 · Les Princes de la ville · Sans retour (4:27) : album absent de Deezer `rf5345164-0fb7e8bd`
+- 113 · Les Princes de la ville · Les Princes de la ville (12:07) : album absent de Deezer `rf5345164-3544de1c`
+- 113 · 113 fout la merde · Outro (2:12) : titre absent de l’album Deezer `rd7f81f17-0558958e`
+- 113 · Dans l’urgence · On roule, on rôde (remix) (4:42) : album absent de Deezer `redcaeb9f-a6eed302`
+- Ärsenik · Quelques gouttes suffisent… · Bienvenue au 6ème chaudron (4:25) : titre absent de l’album Deezer `r7e66079e-ec8c40c7`
+- Ärsenik · Quelque chose a survécu… · Putain de poésie (5:06) : titre absent de l’album Deezer `r396d6ff9-053c30a9`
+- Ärsenik · Quelque chose a survécu… · Shaolin / 6ème Chaudron (remix) (5:42) : titre absent de l’album Deezer `r396d6ff9-700a3879`
+- Diam’s · Dans ma bulle · Ma France à moi (4:33) : titre absent de l’album Deezer `rc23d7036-f3023d2f`
 - H JeuneCrack · 3e Division · Tony Montagne (2:11) : album absent de Deezer `rc73abb69-b4a274c1`
 - H JeuneCrack · 3e Division · Anne Hidalhoe (1:42) : album absent de Deezer `rc73abb69-0bf2c33f`
 - H JeuneCrack · 3e Division · Finesse & Ferb (3:01) : album absent de Deezer `rc73abb69-30625d5a`
@@ -218,35 +244,18 @@ L'app essaie encore Apple Music à la lecture.
 - Limsa d’Aulnay · Les Fleurs de Limsa · Ronces (3:17) : album absent de Deezer `ra5f4363d-4c024a9f`
 - Limsa d’Aulnay · Les Fleurs de Limsa · Shinta remix (3:08) : album absent de Deezer `ra5f4363d-7d505365`
 - Limsa d’Aulnay · Les Fleurs de Limsa · Seul remix (3:52) : album absent de Deezer `ra5f4363d-a33936fc`
-- Ninho · GOAT · St Pancras (2:43) : titre absent de l’album Deezer `rb5490899-e3e4a597`
+- Sniper · À toute épreuve · Blood Diamondz (4:54) : titre absent de l’album Deezer `r7eb57d7c-0b9b9ba3`
 
-### Titre écrit autrement sur Deezer (26), à relire
+### Titre écrit autrement sur Deezer (9), à relire
 
-- GIMS · Subliminal · « J’m tire » (4:12) → « J'me tire » (4:10) https://www.deezer.com/track/72717406
-- GIMS · Mon cœur avait raison · « Intro » (1:30) → « Intro (Pilule bleue) » (1:29) https://www.deezer.com/track/106095082
-- GIMS · Mon cœur avait raison · « Brisé » (3:38) → « Brisé (Pilule bleue) » (3:38) https://www.deezer.com/track/106095084
-- GIMS · Mon cœur avait raison · « Est-ce que tu m’aimes ? » (3:57) → « Est-ce que tu m'aimes ? (Pilule bleue) » (3:56) https://www.deezer.com/track/106095086
-- GIMS · Mon cœur avait raison · « Contradiction » (3:41) → « Contradiction (feat. Barack Adama) (Pilule bleue) » (3:41) https://www.deezer.com/track/106095088
-- GIMS · Mon cœur avait raison · « Hasta Luego » (3:28) → « Hasta Luego (Pilule bleue) » (3:28) https://www.deezer.com/track/106095090
-- GIMS · Mon cœur avait raison · « Habibi » (3:33) → « Habibi (Pilule bleue) » (3:33) https://www.deezer.com/track/106095092
-- GIMS · Mon cœur avait raison · « Je te pardonne » (4:05) → « Je te pardonne (Pilule bleue) » (4:05) https://www.deezer.com/track/106095094
-- GIMS · Mon cœur avait raison · « Laissez passer » (4:25) → « Laissez passer (Pilule bleue) » (4:25) https://www.deezer.com/track/106095096
-- GIMS · Mon cœur avait raison · « Number One » (3:39) → « Number One (feat. H Magnum) (Pilule bleue) » (3:39) https://www.deezer.com/track/106095098
-- GIMS · Mon cœur avait raison · « Mon cœur avait raison » (4:03) → « Mon coeur avait raison (Pilule bleue) » (4:02) https://www.deezer.com/track/106095100
-- GIMS · Mon cœur avait raison · « Sapés comme jamais » (3:27) → « Sapés comme jamais (feat. Niska) (Pilule bleue) » (3:27) https://www.deezer.com/track/106095102
-- GIMS · Mon cœur avait raison · « Cadeaux » (4:12) → « Cadeaux (Pilule bleue) » (4:11) https://www.deezer.com/track/106095104
-- GIMS · Mon cœur avait raison · « Sans retro » (3:58) → « Sans rétro (feat. Dadju) (Pilule bleue) » (3:58) https://www.deezer.com/track/106095106
-- GIMS · Mon cœur avait raison · « Tu vas me manquer » (4:11) → « Tu vas me manquer (Pilule bleue) » (4:11) https://www.deezer.com/track/106095108
-- GIMS · Mon cœur avait raison · « Je te pardonne » (3:33) → « Je te pardonne (feat. Sia) (Pilule bleue) » (3:33) https://www.deezer.com/track/106095110
-- GIMS · Mon cœur avait raison · « Intro » (1:44) → « Intro (Pilule rouge) » (1:44) https://www.deezer.com/track/106095112
-- GIMS · Mon cœur avait raison · « Melynda Gates » (3:20) → « Melynda Gates (Pilule rouge) » (3:19) https://www.deezer.com/track/106095116
-- GIMS · Mon cœur avait raison · « Longue vie » (4:36) → « Longue vie (feat. Lefa) (Pilule rouge) » (4:35) https://www.deezer.com/track/106095118
-- GIMS · Mon cœur avait raison · « Angelina » (3:05) → « Angelina (feat. Laurent Twins) (Pilule rouge) » (3:05) https://www.deezer.com/track/106095120
-- GIMS · Mon cœur avait raison · « Richard Mille » (2:57) → « Richard Mille (feat. Insolent) (Pilule rouge) » (2:57) https://www.deezer.com/track/108043384
-- GIMS · Mon cœur avait raison · « La main du roi » (2:31) → « La main du roi (Pilule rouge) » (2:30) https://www.deezer.com/track/106095126
-- GIMS · Mon cœur avait raison · « Sofitelo » (4:08) → « Sofitelo (Pilule rouge) » (4:08) https://www.deezer.com/track/106095128
-- GIMS · Mon cœur avait raison · « Mayweather » (4:48) → « Mayweather (feat. Djuna Family) (Pilule rouge) » (4:48) https://www.deezer.com/track/106095130
-- La Fève · BIGLAF · « Passeport » (1:33) → « PASSPORT » (1:33) https://www.deezer.com/track/2968167281
-- Makala · Varaignée, Part. 2 · « Trapzik Mumbai » (4:44) → « Mumbaï » (4:43) https://www.deezer.com/track/573663962
+- 113 · 113 Degrés · « Un jour de paix » (4:07) → « Jour de paix (feat. Black Rénégat) » (4:06) https://www.deezer.com/track/542488
+- 113 · 113 Degrés · « Juste un mic » (4:15) → « Avec juste un mic » (4:14) https://www.deezer.com/track/542490
+- 113 · 113 Degrés · « Avec peu de moyens » (6:00) → « Peu de moyens » (6:00) https://www.deezer.com/track/542497
+- Alpha Wann · Alph Lauren 3 · « Shangai » (2:43) → « Shanghai » (2:42) https://www.deezer.com/track/2679985182
+- Alpha Wann · don dada mixtape, vol 1 · « piston vs pacers » (3:21) → « pistons vs pacers » (3:21) https://www.deezer.com/track/2692428562
+- Diam’s · Premier mandat · « C’est toi qui m’gêne » (3:56) → « C'est toi qui m'gênes » (3:56) https://www.deezer.com/track/3437806
+- Diam’s · Dans ma bulle · « Me revoilà » (4:46) → « Me Revoilà (avec Jacky Brown) » (4:46) https://www.deezer.com/track/14597841
+- Sniper · Gravé dans la roche · « Panam All Starz » (7:48) → « Panam Hall Starz (feat. 113, Diam's, G.Kill, Haroun, Mano Kid Sam, Salif, Sinik, Skadrille, Tandem & Zoxea) » (7:48) https://www.deezer.com/track/15555008
+- Sniper · Trait pour trait · « Il était une fois » (5:38) → « Il était une foi » (5:38) https://www.deezer.com/track/15555032
 
 ### Corrigés à la main (0, extraits-corriges.json)

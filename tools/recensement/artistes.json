@@ -590,7 +590,10 @@
       "INT8TION",
       "POURquoi!!",
       "Lobby",
-      { "titre": "R.E.P", "deezerSeul": 598186952 }
+      {
+        "titre": "R.E.P",
+        "deezerSeul": 598186952
+      }
     ],
     "wikidata": "Q141446546"
   },
@@ -665,5 +668,98 @@
       "bil"
     ],
     "wikidata": "Q121298160"
+  },
+  {
+    "nom": "113",
+    "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6",
+    "albums": [
+      "Ni barreaux, ni barrières, ni frontières",
+      "Les Princes de la ville",
+      "113 fout la merde",
+      "Dans l’urgence",
+      "113 Degrés",
+      "Universel"
+    ]
+  },
+  {
+    "nom": "Sniper",
+    "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9",
+    "albums": [
+      "Du rire aux larmes",
+      "Gravé dans la roche",
+      "Trait pour trait",
+      "À toute épreuve",
+      "Personnalité suspecte, Vol. 1"
+    ]
+  },
+  {
+    "nom": "Ärsenik",
+    "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2",
+    "albums": ["Quelques gouttes suffisent…", "Quelque chose a survécu…"]
+  },
+  {
+    "nom": "Diam’s",
+    "mbid": "abd74614-27a9-40c5-85e3-0d429f8fb834",
+    "albums": ["Premier mandat", "Brut de femme", "Dans ma bulle", "S.O.S."]
+  },
+  {
+    "nom": "TH",
+    "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31",
+    "albums": [
+      "SIGNAL",
+      "SIGNAL II",
+      "E-TRAP",
+      {
+        "titre": "ALGORITHME",
+        "ajouts": {
+          "edition": "9178cc5a-3518-4413-bc30-a58a6388e356",
+          "titres": [
+            "COLE PALMER",
+            "TERRAIN VAGUE",
+            "42 BIS BOULEVARD MAGELLAN",
+            "SAGITTAIRE",
+            "MODE SPORT",
+            "CHAMEAUNIX"
+          ]
+        }
+      },
+      "GRÜNT #70",
+      "E-MUSIC"
+    ]
+  },
+  {
+    "nom": "Huntrill",
+    "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0",
+    "albums": [
+      "Nouvelle Trap",
+      "Trillsaison",
+      "BigSTRaat",
+      "SKIIPACK",
+      "REPLICA 2",
+      "Nouvelle Trap 2",
+      "LE BRUIT DE LA MACHINE À BILLETS"
+    ]
+  },
+  {
+    "nom": "Alpha Wann",
+    "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
+    "albums": [
+      "Alph Lauren",
+      "Alph Lauren 2",
+      "Alph Lauren 3",
+      "UNE MAIN LAVE L’AUTRE",
+      "don dada mixtape, vol 1",
+      "DU PAIN ET DES JEUX"
+    ]
+  },
+  {
+    "nom": "Stavo",
+    "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6",
+    "albums": ["Kipsta", "TVX", "Il était une fois éviter la misère"]
+  },
+  {
+    "nom": "Lagui",
+    "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5",
+    "albums": ["En attendant En Croix", "En Croix"]
   }
 ]

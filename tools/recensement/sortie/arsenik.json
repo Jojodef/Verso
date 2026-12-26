@@ -1,0 +1,421 @@
+{
+  "id": "arsenik",
+  "nom": "Ärsenik",
+  "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1992",
+  "fin": "2026",
+  "genres": [
+    "hip hop",
+    "boom bap"
+  ],
+  "bio": {
+    "texte": "Ärsenik est un groupe de rap français, membre du collectif Secteur Ä, originaire du quartier de la Cerisaie à Villiers-le-Bel, dans le Val-d’Oise. Formé en 1992, Ärsenik se composait de deux frères d’origine brazza-congolaise, Lino et Calbo.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/%C3%84rsenik",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Quelques gouttes suffisent…",
+      "mbid": "7e66079e-d7cc-35fc-b23a-bc868eaeed81",
+      "type": "Album",
+      "date": "1998-06-08",
+      "annee": 1998,
+      "edition_utilisee": {
+        "mbid": "e6a5f71e-6659-4ed4-b2fc-386fd63c46cd",
+        "date": "1998-06-08",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "1998-06-08",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "1998",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "1998",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2003-03-03",
+          "pays": "XW",
+          "titres": 16,
+          "precision": "explicit"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7e66079e-d7cc-35fc-b23a-bc868eaeed81/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7e66079e-d7cc-35fc-b23a-bc868eaeed81/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:37",
+          "duree_ms": 97000,
+          "mbid": "dcbb33b4-37ee-4637-a8ea-cb1ef83104d4"
+        },
+        {
+          "n": 2,
+          "titre": "Boxe avec les mots",
+          "duree": "4:18",
+          "duree_ms": 258000,
+          "mbid": "c86a312e-0754-49ff-b566-2e2d291f415e"
+        },
+        {
+          "n": 3,
+          "titre": "Sexe, pouvoir & biftons",
+          "duree": "5:20",
+          "duree_ms": 320000,
+          "mbid": "b142951b-8aa0-495c-a2cf-cf8fec206681"
+        },
+        {
+          "n": 4,
+          "titre": "Par où t’es rentré, je t’ai pas vu sortir",
+          "duree": "4:24",
+          "duree_ms": 264000,
+          "mbid": "fb6dc5d4-6e0c-460e-8b82-fbea997eee31",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "Passi",
+              "mbid": "d26817d3-9b70-432f-ab90-6b3928028048"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Jour 2 tonnerre",
+          "duree": "4:51",
+          "duree_ms": 291000,
+          "mbid": "4ce7ec1d-3d08-44fc-aff4-3766147cd7e3"
+        },
+        {
+          "n": 6,
+          "titre": "Quelques gouttes suffisent",
+          "duree": "4:52",
+          "duree_ms": 292000,
+          "mbid": "4c0fcffe-6162-4724-b8d3-867c26132438"
+        },
+        {
+          "n": 7,
+          "titre": "Bienvenue au 6ème chaudron",
+          "duree": "4:25",
+          "duree_ms": 265000,
+          "mbid": "ec8c40c7-9474-4701-ba74-fd61eddbee9b",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "Armaguédon",
+              "mbid": "e82bb01d-3be1-48a5-9897-3ffc3cd83108"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Chrysanthèmes",
+          "duree": "4:48",
+          "duree_ms": 288000,
+          "mbid": "cd714986-44a7-4f2b-9c5f-55f55ed5d6a5"
+        },
+        {
+          "n": 9,
+          "titre": "Partout la même",
+          "duree": "5:47",
+          "duree_ms": 347000,
+          "mbid": "dc78bfb8-284a-426c-a945-55f38c48c317",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "Neg’Marrons",
+              "mbid": "574ec9d0-334e-438e-93e0-255642b1b325"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Affaires de famille",
+          "duree": "4:58",
+          "duree_ms": 298000,
+          "mbid": "4f76f76d-6c49-40d1-bf38-45639c915d21",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "Doc Gynéco",
+              "mbid": "c01fbe95-f464-44d0-ada2-6ee6108699bc"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Interlude",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "06715dd6-4e00-4b5b-b521-99c08bb41843"
+        },
+        {
+          "n": 12,
+          "titre": "Une saison blanche et sèche",
+          "duree": "4:49",
+          "duree_ms": 289000,
+          "mbid": "b64b5816-68c5-469d-9c42-f5787a438a60"
+        },
+        {
+          "n": 13,
+          "titre": "Ils m’appellent",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "0dd69c35-9212-4679-a52a-f57d97718e5d"
+        },
+        {
+          "n": 14,
+          "titre": "Un monde parfait",
+          "duree": "5:22",
+          "duree_ms": 322000,
+          "mbid": "9d9fc589-974e-4129-89a6-02983106c003",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "MC Janik",
+              "mbid": "00234c79-27ab-4158-afa0-9d9b133c8f83"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "La rue t’observe",
+          "duree": "4:42",
+          "duree_ms": 282000,
+          "mbid": "512f769a-6c33-4fba-9e83-c36362cc73ec"
+        },
+        {
+          "n": 16,
+          "titre": "Boxe avec les mots (remix K.O. technique)",
+          "duree": "4:26",
+          "duree_ms": 266000,
+          "mbid": "14f4a22e-6243-4ba5-950d-70cfa91bce5d"
+        }
+      ]
+    },
+    {
+      "titre": "Quelque chose a survécu…",
+      "mbid": "396d6ff9-d35d-3af9-b13a-7d2b34565494",
+      "type": "Album",
+      "date": "2002-04-19",
+      "annee": 2002,
+      "edition_utilisee": {
+        "mbid": "54f30512-1427-40ce-9d12-ed9d3ab9a154",
+        "date": "2002-04-19",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2002-04-19",
+          "pays": "FR",
+          "titres": 17,
+          "precision": "Limited edition with bonus track"
+        },
+        {
+          "date": "2002-04-19",
+          "pays": "FR",
+          "titres": 16,
+          "precision": "Regular release / 16 tracks"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/396d6ff9-d35d-3af9-b13a-7d2b34565494/front-250",
+        "url_500": "https://coverartarchive.org/release-group/396d6ff9-d35d-3af9-b13a-7d2b34565494/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Quelque chose a survécu…",
+          "duree": "2:58",
+          "duree_ms": 177733,
+          "mbid": "2447b29b-4ee1-415b-a4c9-96ce263b63f3"
+        },
+        {
+          "n": 2,
+          "titre": "P.O.I.S.O.N.",
+          "duree": "4:11",
+          "duree_ms": 250600,
+          "mbid": "00893bca-3a43-4096-905f-5262e251754f"
+        },
+        {
+          "n": 3,
+          "titre": "Putain de poésie",
+          "duree": "5:06",
+          "duree_ms": 305666,
+          "mbid": "053c30a9-8038-44b0-a655-ef3d69d3f9c5"
+        },
+        {
+          "n": 4,
+          "titre": "J’t’emmerde",
+          "duree": "3:45",
+          "duree_ms": 225360,
+          "mbid": "f1216eec-e90f-4389-9bd1-2773efe6ae30"
+        },
+        {
+          "n": 5,
+          "titre": "Rue de la haine",
+          "duree": "5:28",
+          "duree_ms": 327533,
+          "mbid": "4e1e8c22-fa70-458f-8105-f7f89a14d44e"
+        },
+        {
+          "n": 6,
+          "titre": "Les anges aux poings serrés",
+          "duree": "4:02",
+          "duree_ms": 241773,
+          "mbid": "9baabc6f-c400-4f83-a376-1e68dcc91e39"
+        },
+        {
+          "n": 7,
+          "titre": "Regarde le monde",
+          "duree": "5:02",
+          "duree_ms": 301666,
+          "mbid": "5c1c0ac8-e8c1-473d-ba9e-4939cf7e68dd"
+        },
+        {
+          "n": 8,
+          "titre": "Monsieur qui ?",
+          "duree": "4:16",
+          "duree_ms": 256026,
+          "mbid": "f1330428-ec39-46cb-94ef-e9c8095815e7"
+        },
+        {
+          "n": 9,
+          "titre": "Rester vivant",
+          "duree": "3:42",
+          "duree_ms": 221506,
+          "mbid": "016db723-63a3-42c3-8f8e-d150aa19e7ed",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "Makwa",
+              "mbid": "1236c24e-1829-4b12-bbac-fd4361b76404"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Pousse les watts",
+          "duree": "3:46",
+          "duree_ms": 225733,
+          "mbid": "296584a6-da6f-40d4-9ee7-0781e3d7d350"
+        },
+        {
+          "n": 11,
+          "titre": "Thérapie de groupe",
+          "duree": "6:01",
+          "duree_ms": 361226,
+          "mbid": "b083cc0f-3552-4d71-b01a-c492ccf86972",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "T.Killa",
+              "mbid": "329df76b-b3d5-4e52-af8b-bd968f1272a7"
+            },
+            {
+              "nom": "Kazkami",
+              "mbid": "f38a4577-7ae1-46fe-820b-763cdedd72ed"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "On n’a plus trop de temps",
+          "duree": "5:04",
+          "duree_ms": 303733,
+          "mbid": "c944322e-e45b-4076-be54-745b13b85fa9"
+        },
+        {
+          "n": 13,
+          "titre": "Ghetto Blaster",
+          "duree": "5:15",
+          "duree_ms": 314866,
+          "mbid": "20f02e35-9691-4429-9c35-3d81f5135cec"
+        },
+        {
+          "n": 14,
+          "titre": "Paradis assassiné",
+          "duree": "3:28",
+          "duree_ms": 208106,
+          "mbid": "3e1b3475-11fa-44d9-8d3f-1962de55e54e"
+        },
+        {
+          "n": 15,
+          "titre": "Shaolin / 6ème Chaudron (remix)",
+          "duree": "5:42",
+          "duree_ms": 341733,
+          "mbid": "700a3879-d675-4400-8b16-e022f46fd0a6",
+          "artistes": [
+            {
+              "nom": "Ärsenik",
+              "mbid": "201ac6bb-c268-4e9d-9390-5305512d5ee2"
+            },
+            {
+              "nom": "RZA",
+              "mbid": "29c28ac3-27c5-4822-8eb6-0af89a3a7240"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "2.0.0.2. (beats monstres)",
+          "duree": "3:32",
+          "duree_ms": 212133,
+          "mbid": "49bde8f9-bc63-4af8-9714-fc923c38eeba"
+        },
+        {
+          "n": 17,
+          "titre": "J’t’emmerde (remix)",
+          "duree": "6:15",
+          "duree_ms": 374760,
+          "mbid": "bca17498-7f8f-4790-965a-171a42a49496"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 2,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:56:51.277Z"
+}

@@ -1,0 +1,1249 @@
+{
+  "id": "113",
+  "nom": "113",
+  "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "113 est un groupe de rap français, originaire de Vitry-sur-Seine, dans le Val-de-Marne. Formé en 1994, il se compose de trois amis : Rim’K, AP et Mokobé.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/113_(groupe)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Ni barreaux, ni barrières, ni frontières",
+      "mbid": "2fa85891-0174-3463-9f5c-b8452eca2072",
+      "type": "EP",
+      "date": "1998-02-05",
+      "annee": 1998,
+      "edition_utilisee": {
+        "mbid": "899252be-41b8-404c-ab21-483bbde46e01",
+        "date": "1998-02-05",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "1998-02-05",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2fa85891-0174-3463-9f5c-b8452eca2072/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2fa85891-0174-3463-9f5c-b8452eca2072/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Prologue",
+          "duree": "0:56",
+          "duree_ms": 56000,
+          "mbid": "524f39cf-5498-4308-81cd-384193cdfd95"
+        },
+        {
+          "n": 2,
+          "titre": "Jack-Potes",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "c4e56eb5-aad8-45f6-ba47-c8b7c3a188b3"
+        },
+        {
+          "n": 3,
+          "titre": "Truc de fou",
+          "duree": "4:15",
+          "duree_ms": 255000,
+          "mbid": "bad1dbc1-67ca-4bb1-ae81-49e0715449c5",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Doudou Masta",
+              "mbid": "803360e5-c62b-476c-bdbd-8402df3bae63"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Tome II",
+          "duree": "0:43",
+          "duree_ms": 43000,
+          "mbid": "90ee315c-5765-408e-9a93-66cf18606ba6"
+        },
+        {
+          "n": 5,
+          "titre": "Parti en fumée (L’esprit ruff)",
+          "duree": "4:09",
+          "duree_ms": 249000,
+          "mbid": "02b72ed9-8570-4a1c-90b4-ec636defe95c"
+        },
+        {
+          "n": 6,
+          "titre": "Les Évadés",
+          "duree": "5:35",
+          "duree_ms": 335000,
+          "mbid": "2bead89d-abaa-495b-9947-7642996152b8",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Rohff",
+              "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823"
+            },
+            {
+              "nom": "OGB",
+              "mbid": "3a1719db-4fca-4ae2-9bc2-700c8a8e42e7"
+            },
+            {
+              "nom": "Mokem",
+              "mbid": "9cea104e-16e4-4e7b-b1c9-d4aa9decc1b9"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Tome III",
+          "duree": "0:21",
+          "duree_ms": 21000,
+          "mbid": "491db233-7bab-46b3-b080-80ef99a12362"
+        },
+        {
+          "n": 8,
+          "titre": "Le quartier est agité (remix)",
+          "duree": "4:40",
+          "duree_ms": 280000,
+          "mbid": "cffc8ceb-1a93-49c5-9805-c7b5d3d6f748"
+        },
+        {
+          "n": 9,
+          "titre": "Association",
+          "duree": "5:16",
+          "duree_ms": 316000,
+          "mbid": "ca55c348-a1ab-469d-9670-88aaad8a0508",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Kery James",
+              "mbid": "cf33388f-96db-4f15-83eb-f5faacbf8f99"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "C’est ici que la vie commence / Têtes brûlées",
+          "duree": "12:29",
+          "duree_ms": 749000,
+          "mbid": "b27aa637-b2c8-4e2a-9710-ec9479fce7a0",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Different Teep",
+              "mbid": "12dde592-5a0f-4ec4-a1b3-d5b625bf1ee6"
+            },
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Les Princes de la ville",
+      "mbid": "f5345164-322d-323c-ba76-12e836a07ff9",
+      "type": "Album",
+      "date": "1999-10",
+      "annee": 1999,
+      "edition_utilisee": {
+        "mbid": "f615be98-0e2f-4984-a3d5-18a268ae2f4a",
+        "date": "1999-10",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "1999-10",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "1999",
+          "pays": "FR",
+          "titres": 13
+        },
+        {
+          "date": "2000-10",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": null,
+          "pays": "CA",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f5345164-322d-323c-ba76-12e836a07ff9/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f5345164-322d-323c-ba76-12e836a07ff9/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:15",
+          "duree_ms": 75493,
+          "mbid": "3b84b3e0-b6fe-4756-b064-758e48ed63ba"
+        },
+        {
+          "n": 2,
+          "titre": "Ouais gros",
+          "duree": "4:00",
+          "duree_ms": 240466,
+          "mbid": "35bad417-184e-4950-80b3-4520cd94e754"
+        },
+        {
+          "n": 3,
+          "titre": "1001 nuits",
+          "duree": "4:05",
+          "duree_ms": 245280,
+          "mbid": "4696906c-407b-415e-85c2-ebe911570e45",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Big Red",
+              "mbid": "6e0a6d34-b60f-4c78-9654-317588799aa6"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Tonton des îles",
+          "duree": "3:20",
+          "duree_ms": 199560,
+          "mbid": "10e7cfc2-3fd1-4582-8f8e-56bea1af497a"
+        },
+        {
+          "n": 5,
+          "titre": "Les regrets restent",
+          "duree": "4:59",
+          "duree_ms": 299333,
+          "mbid": "501f3540-628d-477f-9579-04cd867f82d9",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Boss One",
+              "mbid": "26c4c4fd-010a-41ff-a86d-890de97bbeb9"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Hold Up",
+          "duree": "5:02",
+          "duree_ms": 302293,
+          "mbid": "bcc58e5e-212b-4fb5-99eb-4e67f5d24edf",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Intouchable",
+              "mbid": "e1172e95-bc91-4815-be5e-a083a9359628"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Réservoir Drogue",
+          "duree": "4:37",
+          "duree_ms": 276666,
+          "mbid": "202a9415-b192-4459-afe4-7f7f88b6176b"
+        },
+        {
+          "n": 8,
+          "titre": "Jackpotes 2000",
+          "duree": "5:51",
+          "duree_ms": 351080,
+          "mbid": "2494a6a4-59b6-4ca8-996f-2a1999dadb1a"
+        },
+        {
+          "n": 9,
+          "titre": "Face à la police",
+          "duree": "4:05",
+          "duree_ms": 244693,
+          "mbid": "4694e4f5-d843-40d0-b779-6b611c31fa76",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Faya Dem",
+              "mbid": "d120912d-1201-4017-94f4-8d8c22a65c04"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Tonton du bled",
+          "duree": "4:55",
+          "duree_ms": 295346,
+          "mbid": "5d03f555-cb36-4767-a0ff-9e9b9170bc99"
+        },
+        {
+          "n": 11,
+          "titre": "Main dans la main",
+          "duree": "4:11",
+          "duree_ms": 251480,
+          "mbid": "e379cae2-713e-462a-ad87-8ab7cc1c8e63",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "113 Clan",
+              "mbid": "66fda4a3-4e26-42f2-ae36-77b3da85bd4e"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Sans retour",
+          "duree": "4:27",
+          "duree_ms": 266613,
+          "mbid": "0fb7e8bd-c56d-41d4-865a-89f200a54d2d"
+        },
+        {
+          "n": 13,
+          "titre": "Les Princes de la ville",
+          "duree": "12:07",
+          "duree_ms": 727346,
+          "mbid": "3544de1c-0cbe-47c0-87c3-90908e23b8ce"
+        }
+      ]
+    },
+    {
+      "titre": "113 fout la merde",
+      "mbid": "d7f81f17-26ec-3349-9b74-b1d24e05fe94",
+      "type": "Album",
+      "date": "2002",
+      "annee": 2002,
+      "edition_utilisee": {
+        "mbid": "34b028a7-35ec-4d70-ab2f-fabff73cda4e",
+        "date": "2002",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2002",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2002",
+          "pays": "CA",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/d7f81f17-26ec-3349-9b74-b1d24e05fe94/front-250",
+        "url_500": "https://coverartarchive.org/release-group/d7f81f17-26ec-3349-9b74-b1d24e05fe94/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Danger (intro)",
+          "duree": "1:08",
+          "duree_ms": 67893,
+          "mbid": "af2d7775-72d3-496a-8b2c-a4cf37de6465"
+        },
+        {
+          "n": 2,
+          "titre": "De l’autre côté de la rue",
+          "duree": "4:17",
+          "duree_ms": 256773,
+          "mbid": "9647345c-f73c-4811-ba2c-493dc47b8d63"
+        },
+        {
+          "n": 3,
+          "titre": "Traffic",
+          "duree": "3:50",
+          "duree_ms": 229760,
+          "mbid": "aa8cddd1-b326-40fa-92b8-656698e42154",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Daddy Mory",
+              "mbid": "f4cfae6a-7238-4f8c-b0d0-da633d32b7e9"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Le Guide du loubard",
+          "duree": "5:16",
+          "duree_ms": 315666,
+          "mbid": "ca9f5e9f-b2ab-4e36-82f1-09e58e802657"
+        },
+        {
+          "n": 5,
+          "titre": "Les Bronzés",
+          "duree": "4:15",
+          "duree_ms": 255333,
+          "mbid": "bd1ab8dc-6de7-4f6c-bba8-a68ade67bff8"
+        },
+        {
+          "n": 6,
+          "titre": "Pas de paroles en l’air",
+          "duree": "1:14",
+          "duree_ms": 74333,
+          "mbid": "f6fcdc3a-c868-469d-8a4f-1bcbc32abae7"
+        },
+        {
+          "n": 7,
+          "titre": "113 fout la merde",
+          "duree": "3:56",
+          "duree_ms": 235973,
+          "mbid": "36cc8eb6-de83-4c34-bbe9-9257e20f7e0f",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Thomas Bangalter",
+              "mbid": "122a2714-24f8-4046-a532-64064b5076d2"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "10ème Bougie",
+          "duree": "4:15",
+          "duree_ms": 255493,
+          "mbid": "f5e5b269-5236-4271-b2e6-a8f40651b522"
+        },
+        {
+          "n": 9,
+          "titre": "Désert",
+          "duree": "1:25",
+          "duree_ms": 84600,
+          "mbid": "fda70676-1af2-40b4-890a-f03bdff9ea21"
+        },
+        {
+          "n": 10,
+          "titre": "On roule, on rôde",
+          "duree": "4:39",
+          "duree_ms": 278840,
+          "mbid": "0af30dba-7661-4a30-9f0f-2d91e642dcb8",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            },
+            {
+              "nom": "Don Choa",
+              "mbid": "bc383677-5e2b-49e0-bc7d-5d8e093a95c4"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "La Familia",
+          "duree": "4:20",
+          "duree_ms": 260493,
+          "mbid": "ac3a7bee-a9fb-4532-94c9-ff6def442a44"
+        },
+        {
+          "n": 12,
+          "titre": "Assoce de…",
+          "duree": "3:30",
+          "duree_ms": 210106,
+          "mbid": "1f6865b4-44f1-4a3a-ab12-04ed4b33f910",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Rohff",
+              "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823"
+            },
+            {
+              "nom": "Karlito",
+              "mbid": "a06ad45e-e171-4712-8246-21e2b0123272"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Militant",
+          "duree": "3:48",
+          "duree_ms": 227826,
+          "mbid": "1adbffbc-978b-4be2-b3c5-fa14293b5d53"
+        },
+        {
+          "n": 14,
+          "titre": "Outro",
+          "duree": "2:12",
+          "duree_ms": 131906,
+          "mbid": "0558958e-7a87-41a7-bbd7-8c2f6ab3ab1a"
+        },
+        {
+          "n": 15,
+          "titre": "37°2",
+          "duree": "2:32",
+          "duree_ms": 151866,
+          "mbid": "ffb24872-49cf-42a5-b07b-bfbdd75c8fcd"
+        }
+      ]
+    },
+    {
+      "titre": "Dans l’urgence",
+      "mbid": "edcaeb9f-b773-3051-a07e-0e3a38b800b8",
+      "type": "Album",
+      "date": "2003-04-08",
+      "annee": 2003,
+      "edition_utilisee": {
+        "mbid": "7bca7cb5-e623-35a5-8abb-a5c093b01d21",
+        "date": "2003-04-08",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2003-04-08",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2003",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/edcaeb9f-b773-3051-a07e-0e3a38b800b8/front-250",
+        "url_500": "https://coverartarchive.org/release-group/edcaeb9f-b773-3051-a07e-0e3a38b800b8/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "À l’échelle du monde",
+          "duree": "4:49",
+          "duree_ms": 289160,
+          "mbid": "ac4a81a2-0dea-40f4-8f57-bd50b7650bb0"
+        },
+        {
+          "n": 2,
+          "titre": "Au summum",
+          "duree": "4:51",
+          "duree_ms": 291226,
+          "mbid": "05399062-a346-46e5-a63d-647750c7c9e3"
+        },
+        {
+          "n": 3,
+          "titre": "Traffic",
+          "duree": "3:48",
+          "duree_ms": 227786,
+          "mbid": "aa8cddd1-b326-40fa-92b8-656698e42154",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Daddy Mory",
+              "mbid": "f4cfae6a-7238-4f8c-b0d0-da633d32b7e9"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Banlieue",
+          "duree": "3:19",
+          "duree_ms": 199480,
+          "mbid": "73b9ef83-17a6-49c2-afcb-4d3508e0c67a",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "10ème Bougie",
+          "duree": "4:16",
+          "duree_ms": 255680,
+          "mbid": "f5e5b269-5236-4271-b2e6-a8f40651b522"
+        },
+        {
+          "n": 6,
+          "titre": "De l’autre côté de la rue",
+          "duree": "4:16",
+          "duree_ms": 256200,
+          "mbid": "9647345c-f73c-4811-ba2c-493dc47b8d63"
+        },
+        {
+          "n": 7,
+          "titre": "Clando",
+          "duree": "3:21",
+          "duree_ms": 200800,
+          "mbid": "03419cdf-f4d2-4f42-a6d9-f31c556e8efd",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Cheb Mami",
+              "mbid": "634ef2ec-ffe2-4846-ba68-156f852bf5cb"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Le Guide du loubard",
+          "duree": "5:16",
+          "duree_ms": 315733,
+          "mbid": "ca9f5e9f-b2ab-4e36-82f1-09e58e802657"
+        },
+        {
+          "n": 9,
+          "titre": "Assoce de…",
+          "duree": "3:28",
+          "duree_ms": 208466,
+          "mbid": "1f6865b4-44f1-4a3a-ab12-04ed4b33f910",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Rohff",
+              "mbid": "f4a92aac-995b-47ab-80a5-33218a3e7823"
+            },
+            {
+              "nom": "Karlito",
+              "mbid": "a06ad45e-e171-4712-8246-21e2b0123272"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "La Familia",
+          "duree": "4:18",
+          "duree_ms": 258146,
+          "mbid": "ac3a7bee-a9fb-4532-94c9-ff6def442a44"
+        },
+        {
+          "n": 11,
+          "titre": "Voix du Mali",
+          "duree": "5:30",
+          "duree_ms": 330213,
+          "mbid": "eb4f6607-9386-408d-b715-11146f69a353",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Oumou Sangaré",
+              "mbid": "2013f3af-51a3-404d-9afc-91b3f277ea4e"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "On roule, on rôde",
+          "duree": "4:39",
+          "duree_ms": 278613,
+          "mbid": "0af30dba-7661-4a30-9f0f-2d91e642dcb8",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            },
+            {
+              "nom": "Don Choa",
+              "mbid": "bc383677-5e2b-49e0-bc7d-5d8e093a95c4"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Militant",
+          "duree": "3:47",
+          "duree_ms": 226893,
+          "mbid": "1adbffbc-978b-4be2-b3c5-fa14293b5d53"
+        },
+        {
+          "n": 14,
+          "titre": "10 minutes chrono",
+          "duree": "4:13",
+          "duree_ms": 253080,
+          "mbid": "7035b9f5-1209-48ed-80f4-d0db35f42ec0"
+        },
+        {
+          "n": 15,
+          "titre": "113 fout la merde",
+          "duree": "3:54",
+          "duree_ms": 234413,
+          "mbid": "36cc8eb6-de83-4c34-bbe9-9257e20f7e0f",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Thomas Bangalter",
+              "mbid": "122a2714-24f8-4046-a532-64064b5076d2"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "On roule, on rôde (remix)",
+          "duree": "4:42",
+          "duree_ms": 282107,
+          "mbid": "a6eed302-411d-468c-a8ff-7f8380491e2c",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            },
+            {
+              "nom": "Don Choa",
+              "mbid": "bc383677-5e2b-49e0-bc7d-5d8e093a95c4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "113 Degrés",
+      "mbid": "a12a9d52-93c5-304e-abcb-652087735266",
+      "type": "Album",
+      "date": "2005-11-14",
+      "annee": 2005,
+      "edition_utilisee": {
+        "mbid": "c3f08041-415b-48af-8fbf-35e925f55fb2",
+        "date": "2005-11-14",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2005-11-14",
+          "pays": "FR",
+          "titres": 21,
+          "precision": "CD + DVD Version"
+        },
+        {
+          "date": "2005-11-14",
+          "pays": "FR",
+          "titres": 21
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a12a9d52-93c5-304e-abcb-652087735266/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a12a9d52-93c5-304e-abcb-652087735266/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La Grenade (intro)",
+          "duree": "1:51",
+          "duree_ms": 111000,
+          "mbid": "fb422c64-ae9f-40b0-b330-074389e6dbd5"
+        },
+        {
+          "n": 2,
+          "titre": "Marginal",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "8de2649f-2634-41f6-9617-11fe8f6d313e"
+        },
+        {
+          "n": 3,
+          "titre": "36 Quai des Orfèvres",
+          "duree": "4:16",
+          "duree_ms": 256000,
+          "mbid": "d30ba372-5a2c-44a5-bbaf-fe2247eb3b7c"
+        },
+        {
+          "n": 4,
+          "titre": "On sait l’faire",
+          "duree": "4:23",
+          "duree_ms": 263000,
+          "mbid": "ba93063f-d117-44ef-9801-de7c4f992000",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Booba",
+              "mbid": "785c0e9c-89f6-4bf4-8296-443a46632d62"
+            },
+            {
+              "nom": "Le Rat Luciano",
+              "mbid": "efe85b46-488f-4fbf-adf8-a9ca1cf26d0b"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Tapis rouge",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "43ea47c4-de86-41ec-85fb-f6f8852e356e",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Lil’ Loo",
+              "mbid": "abc47746-ca27-4ba9-b0e4-25f843540e32"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Trop puissant",
+          "duree": "4:17",
+          "duree_ms": 257000,
+          "mbid": "38a4597c-c7cf-48ae-a024-9882bb4e1438"
+        },
+        {
+          "n": 7,
+          "titre": "On est ensemble",
+          "duree": "4:31",
+          "duree_ms": 271000,
+          "mbid": "20aa6e03-925f-45cc-9717-a75ed499cd31",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Molaré",
+              "mbid": "050fdd4e-ca69-41b2-9987-7db604733e92"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Un jour de paix",
+          "duree": "4:07",
+          "duree_ms": 247000,
+          "mbid": "a7235a51-ea54-4163-b713-41c40e3bc669",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Blacko",
+              "mbid": "e070ca6a-05e6-42b2-a3e9-d0e6efb39b78"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "De Niro (interlude)",
+          "duree": "1:24",
+          "duree_ms": 84000,
+          "mbid": "6737c4df-b290-45f6-9454-9aba86ee9019"
+        },
+        {
+          "n": 10,
+          "titre": "Juste un mic",
+          "duree": "4:15",
+          "duree_ms": 255000,
+          "mbid": "92f6fa0e-7314-4316-b41a-c1ec2716a042"
+        },
+        {
+          "n": 11,
+          "titre": "Radio Taulard",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "90bfbf37-e03e-4eb7-8ec7-b7693e06e838"
+        },
+        {
+          "n": 12,
+          "titre": "Mutinerie",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "ec03d184-388f-4ba0-9c7e-138cf37337cd"
+        },
+        {
+          "n": 13,
+          "titre": "L’école du crime",
+          "duree": "4:08",
+          "duree_ms": 248000,
+          "mbid": "05adafe0-9bc9-4ad4-85bc-c153d6e850ef",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Mobb Deep",
+              "mbid": "d75d1f08-bbb8-4eae-9877-399ca9121197"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Partir loin",
+          "duree": "4:07",
+          "duree_ms": 247000,
+          "mbid": "69396d9a-a646-40c0-94f0-982c821cf17f",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Reda Taliani",
+              "mbid": "e474c744-f2f8-4fc3-9b47-24b3b63959a8"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Tire-toi vite",
+          "duree": "4:08",
+          "duree_ms": 248000,
+          "mbid": "61c3c309-a788-4440-8f8d-e3bbc17f45c7",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Buju Banton",
+              "mbid": "9f525d0b-3911-4c83-b0d1-e90aa1fd2d14"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Pacino (interlude)",
+          "duree": "0:52",
+          "duree_ms": 52000,
+          "mbid": "15592664-5e22-4476-a1be-72aa1cf3ee11"
+        },
+        {
+          "n": 17,
+          "titre": "Avec peu de moyens",
+          "duree": "6:00",
+          "duree_ms": 360000,
+          "mbid": "b2227751-4403-467c-94ad-07b845e9627a"
+        },
+        {
+          "n": 18,
+          "titre": "C’est même pas la peine",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "03ee97e9-4041-4937-af2f-56bb18769138",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Demon One",
+              "mbid": "a6ddcf75-2ffc-44e8-9f16-3ec47a1d3887"
+            }
+          ]
+        },
+        {
+          "n": 19,
+          "titre": "Vitry nocturne",
+          "duree": "6:28",
+          "duree_ms": 388000,
+          "mbid": "a7338037-449a-4e34-831f-723d4f703616",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Vitry Allstar",
+              "mbid": "057edccc-a50e-448c-970f-7bd70c95db21"
+            }
+          ]
+        },
+        {
+          "n": 20,
+          "titre": "Cercle familial",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "mbid": "541b6543-3494-425f-929f-ce1c809ce143"
+        },
+        {
+          "n": 21,
+          "titre": "Un truc en moi",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "6e4906be-056b-4122-ae4c-eec8756eb3a2"
+        }
+      ]
+    },
+    {
+      "titre": "Universel",
+      "mbid": "6525b870-3f85-41d3-913e-92e4a73d5702",
+      "type": "Album",
+      "date": "2010-12-03",
+      "annee": 2010,
+      "edition_utilisee": {
+        "mbid": "29bdafad-c726-42bf-b29b-0b6471623256",
+        "date": "2010-12-03",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2010-12-03",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2010-12-03",
+          "pays": "FR",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/6525b870-3f85-41d3-913e-92e4a73d5702/front-250",
+        "url_500": "https://coverartarchive.org/release-group/6525b870-3f85-41d3-913e-92e4a73d5702/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Une prise",
+          "duree": "4:21",
+          "duree_ms": 261000,
+          "mbid": "38527850-a5c2-4e27-9415-c5fff38969e5"
+        },
+        {
+          "n": 2,
+          "titre": "Accélère",
+          "duree": "4:50",
+          "duree_ms": 290000,
+          "mbid": "d3997932-8943-4219-b2bb-fd8f3d63afd4"
+        },
+        {
+          "n": 3,
+          "titre": "Dinguerie",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "42600c6e-d6f3-4d83-a360-b9605aacfcea"
+        },
+        {
+          "n": 4,
+          "titre": "On pense à vous",
+          "duree": "4:12",
+          "duree_ms": 252000,
+          "mbid": "4769766c-5704-4ba5-9171-1fc8e5c73fc1",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Amel Bent",
+              "mbid": "b40f0299-fa59-41fb-80bb-cbc091c5452f"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Dubaï",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "2237dbad-bbf9-445c-9b4f-8b8922be34e4",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Cheb Bilal",
+              "mbid": "879554ac-9d50-4a4f-84c5-07609854f1bb"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Aïe aïe aïe",
+          "duree": "5:00",
+          "duree_ms": 300000,
+          "mbid": "4efbb596-4ae2-4cd3-b04d-37aabde507f5"
+        },
+        {
+          "n": 7,
+          "titre": "Texas Hold’em",
+          "duree": "4:03",
+          "duree_ms": 243000,
+          "mbid": "8d17ff8e-e07f-4a39-b9b8-7c8fcfe9af90",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Benjamin Biolay",
+              "mbid": "f0c58dc1-8262-410e-a38b-e4f92e14759a"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Canicule",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "c77ada4a-c76f-4b95-a15a-178fd2507fdf"
+        },
+        {
+          "n": 9,
+          "titre": "On va décoller",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "4c52368c-0cdc-4e1f-a2cb-7dc1165a1d8f",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Magic System",
+              "mbid": "1d919a5e-1515-4e5f-b327-415398083098"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Demain j’arrête",
+          "duree": "4:18",
+          "duree_ms": 258000,
+          "mbid": "51848659-2ec5-4a7d-9902-4f24a5226cee"
+        },
+        {
+          "n": 11,
+          "titre": "C’est qui le gros ?",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "024cbb6a-2134-4208-a25d-314c12e744a9"
+        },
+        {
+          "n": 12,
+          "titre": "A l’ancienne",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "322e2cc1-9900-4316-bd0a-9ee072444832"
+        },
+        {
+          "n": 13,
+          "titre": "Bledi",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "d7d10d3e-6a3b-4f30-bcc3-22a78996ce6a"
+        },
+        {
+          "n": 14,
+          "titre": "G.A.V.",
+          "duree": "4:23",
+          "duree_ms": 263000,
+          "mbid": "038a2110-271f-4947-8f3d-d008105c5cd6"
+        },
+        {
+          "n": 15,
+          "titre": "We Be Hot",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "9d5d06fa-9258-457e-a170-75f6024d8433",
+          "artistes": [
+            {
+              "nom": "113",
+              "mbid": "32dc3f24-253c-47ef-9f7c-157f8442f4a6"
+            },
+            {
+              "nom": "Flavor Flav",
+              "mbid": "813c1586-f7d5-42d1-94bb-cd2abb42f507"
+            },
+            {
+              "nom": "Wealstarr",
+              "mbid": "bc58497b-e24d-40df-8e82-9303efdb1c3f"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "J’ai besoin de ça",
+          "duree": "5:06",
+          "duree_ms": 306000,
+          "mbid": "77eb686b-83ff-4e71-a109-388903e1afb9"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:56:51.259Z"
+}

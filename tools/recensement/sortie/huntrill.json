@@ -1,0 +1,761 @@
+{
+  "id": "huntrill",
+  "nom": "Huntrill",
+  "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1995-01-03",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Nouvelle Trap",
+      "mbid": "ec9da8cf-aa1c-402a-984b-e40b050ed24a",
+      "type": "Album",
+      "date": "2019-05-10",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "6ceaf7da-8482-4026-9793-97ebd2b06d68",
+        "date": "2019-05-10",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2019-05-10",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ec9da8cf-aa1c-402a-984b-e40b050ed24a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ec9da8cf-aa1c-402a-984b-e40b050ed24a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Tesla",
+          "duree": "3:09",
+          "duree_ms": 188996,
+          "mbid": "43a3b3a4-6aa9-41c7-929c-44f4fd7259c9"
+        },
+        {
+          "n": 2,
+          "titre": "Margiela",
+          "duree": "2:41",
+          "duree_ms": 160504,
+          "mbid": "b4bf03ff-3b5f-4a58-ba6a-a581d6b63f3f"
+        },
+        {
+          "n": 3,
+          "titre": "Edition Limitée",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "2307c7e9-95c2-4a23-9adb-4996e6acb1a8"
+        },
+        {
+          "n": 4,
+          "titre": "AlexHunter Wang",
+          "duree": "3:38",
+          "duree_ms": 218006,
+          "mbid": "5ddfe9fe-3e95-4c98-86af-0eae5a014b59"
+        },
+        {
+          "n": 5,
+          "titre": "PTSD",
+          "duree": "3:11",
+          "duree_ms": 190759,
+          "mbid": "1d459e9c-8c44-400d-a374-2601c70bd2af"
+        },
+        {
+          "n": 6,
+          "titre": "BMPA",
+          "duree": "2:59",
+          "duree_ms": 179339,
+          "mbid": "eb3ac9c8-09ca-4d30-97b1-83d6edc89d39"
+        },
+        {
+          "n": 7,
+          "titre": "Brille la Night",
+          "duree": "2:43",
+          "duree_ms": 163200,
+          "mbid": "18016111-a39a-4db2-87a9-5040e1f4563d"
+        },
+        {
+          "n": 8,
+          "titre": "Nouveau Schlass",
+          "duree": "2:48",
+          "duree_ms": 168290,
+          "mbid": "528fe3c4-891d-4ffd-b7f7-db8e2354f2c6"
+        }
+      ]
+    },
+    {
+      "titre": "Trillsaison",
+      "mbid": "3114861b-51ce-4e18-a6a6-0e2d4bf5c4ae",
+      "type": "EP",
+      "date": "2020-12-11",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "5fc9d753-e3ee-4dca-85e1-a3c8a8462a6f",
+        "date": "2020-12-11",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-12-11",
+          "pays": "XW",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3114861b-51ce-4e18-a6a6-0e2d4bf5c4ae/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3114861b-51ce-4e18-a6a6-0e2d4bf5c4ae/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Le Plug",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "8935ae7b-6f73-491f-a1f8-a286fc523a05"
+        },
+        {
+          "n": 2,
+          "titre": "2.55 (fuck la drill 3)",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "4b5f5978-450c-4bda-97ba-0bbb59bde737"
+        },
+        {
+          "n": 3,
+          "titre": "C’est fait",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "7b133053-dd8f-43a6-a339-950c60674a7d"
+        },
+        {
+          "n": 4,
+          "titre": "SLS",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "3bdab63a-9df3-4a1d-b174-03e4be6977a4"
+        },
+        {
+          "n": 5,
+          "titre": "Margiela au pluriel",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "5d483853-c774-4ffc-89eb-f92b559b7ac5"
+        },
+        {
+          "n": 6,
+          "titre": "Riche pas honnête",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "e64fd904-1240-4750-a66a-1bbf9d38a017"
+        }
+      ]
+    },
+    {
+      "titre": "BigSTRaat",
+      "mbid": "b5122cc5-fbb1-49be-a297-86e74aee56b3",
+      "type": "Album",
+      "date": "2022-06-24",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "912edde2-1b83-473d-a49f-0ed9995882fd",
+        "date": "2022-06-24",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-06-24",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b5122cc5-fbb1-49be-a297-86e74aee56b3/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b5122cc5-fbb1-49be-a297-86e74aee56b3/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "longueDistance.",
+          "duree": "3:06",
+          "duree_ms": 186006,
+          "mbid": "3a8bfccf-4445-4cfa-b4fa-e1bdc232c2dc",
+          "artistes": [
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            },
+            {
+              "nom": "Hologram Lo’",
+              "mbid": "f3d01a40-f9eb-477e-b404-2e2d128f7d37"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "pasSommeil.",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "1227885b-7637-4dae-85e3-8c3bea7b08b5"
+        },
+        {
+          "n": 3,
+          "titre": "distrokid.",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "mbid": "204053df-4113-43ba-9ee6-e96a0452146d"
+        },
+        {
+          "n": 4,
+          "titre": "addict.",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "119d27e0-d417-4cb7-8c4b-02ef58a2a682"
+        },
+        {
+          "n": 5,
+          "titre": "zigZag.",
+          "duree": "3:15",
+          "duree_ms": 195483,
+          "mbid": "65bdafa5-32ed-4882-ba2b-b52ad01ae532",
+          "artistes": [
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            },
+            {
+              "nom": "Ratu$",
+              "mbid": "c815302c-3cea-471a-ac95-976c101b3c85"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "sectaire.",
+          "duree": "2:53",
+          "duree_ms": 172974,
+          "mbid": "5a901166-cf7e-4adc-8565-a0ba6b49b2c0"
+        },
+        {
+          "n": 7,
+          "titre": "faux9.",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "d20c1afb-0e63-4845-828a-57f98e934d87"
+        },
+        {
+          "n": 8,
+          "titre": "amiri.",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "858e79a1-7ade-4964-99ec-dbbe597340ea"
+        },
+        {
+          "n": 9,
+          "titre": "thugFeelings. (INTERNUDES)",
+          "duree": "2:51",
+          "duree_ms": 171087,
+          "mbid": "6b541cdb-f8b7-4aeb-b505-af28c497e731"
+        },
+        {
+          "n": 10,
+          "titre": "martyByrde.",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "46a674c5-b1fe-4566-a3f8-dcef48e06c05",
+          "artistes": [
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            },
+            {
+              "nom": "Rounhaa",
+              "mbid": "1c1d1ff4-d8b9-47d0-832a-c26914e2cec3"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "caj.",
+          "duree": "3:13",
+          "duree_ms": 193019,
+          "mbid": "5d891a60-ddc6-43e3-839b-1fa6b9155416"
+        },
+        {
+          "n": 12,
+          "titre": "TERMINAL7",
+          "duree": "3:56",
+          "duree_ms": 236382,
+          "mbid": "27e299f7-d4a6-4ba8-a323-7672263b99af"
+        }
+      ]
+    },
+    {
+      "titre": "SKIIPACK",
+      "mbid": "f3905454-63ad-4984-b732-b5c37cb9cdea",
+      "type": "EP",
+      "date": "2022-12-16",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "67422ff5-a99e-4f76-957e-4e3269c5ce72",
+        "date": "2022-12-16",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-12-16",
+          "pays": "XW",
+          "titres": 4
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f3905454-63ad-4984-b732-b5c37cb9cdea/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f3905454-63ad-4984-b732-b5c37cb9cdea/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "fuckLaJerseyDrill.",
+          "duree": "1:45",
+          "duree_ms": 105000,
+          "mbid": "19732509-cef5-4c5c-a22f-c85e9eef314b"
+        },
+        {
+          "n": 2,
+          "titre": "phillipePlein. (Fuck La Drill 4)",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "bb581efc-f693-491b-8a06-15a5cb88cd60"
+        },
+        {
+          "n": 3,
+          "titre": "meilleurRappeurFrançais. (Fuck La Drill 5)",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "c0adac71-6d2a-47d8-97ff-6c3f87bc8f78"
+        },
+        {
+          "n": 4,
+          "titre": "assezDeBeef.",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "mbid": "85bb7b54-af95-4f2a-af89-9811ddfaca6b"
+        }
+      ]
+    },
+    {
+      "titre": "REPLICA 2",
+      "mbid": "a38eac0d-647c-4e1a-b3ac-86aa46a3b6c4",
+      "artistes": [
+        {
+          "nom": "Hologram Lo’",
+          "mbid": "f3d01a40-f9eb-477e-b404-2e2d128f7d37"
+        },
+        {
+          "nom": "Huntrill",
+          "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+        }
+      ],
+      "type": "Album",
+      "date": "2024-05-17",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "96ecb9c0-f0df-49d6-9c8c-ed41b2244357",
+        "date": "2024-05-17",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-05-17",
+          "pays": "XW",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a38eac0d-647c-4e1a-b3ac-86aa46a3b6c4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a38eac0d-647c-4e1a-b3ac-86aa46a3b6c4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "STRIP",
+          "duree": "2:50",
+          "duree_ms": 169861,
+          "mbid": "c0abe589-47b6-4b94-85b7-5e5ac3c5b431"
+        },
+        {
+          "n": 2,
+          "titre": "REPLIC44",
+          "duree": "2:56",
+          "duree_ms": 176221,
+          "mbid": "ccb588bd-f9c5-4407-8534-dfe2e0fda65b"
+        },
+        {
+          "n": 3,
+          "titre": "Le biff et moi",
+          "duree": "2:25",
+          "duree_ms": 145358,
+          "mbid": "581e16b9-90dc-4852-8400-4654b921d893"
+        },
+        {
+          "n": 4,
+          "titre": "SUPPLIER",
+          "duree": "2:34",
+          "duree_ms": 153873,
+          "mbid": "c523104d-6d27-4d99-b974-f51a3423672b"
+        },
+        {
+          "n": 5,
+          "titre": "LV dans le BOLT",
+          "duree": "3:01",
+          "duree_ms": 181276,
+          "mbid": "2baf88e5-1bac-4797-a24f-1de65d8cf7a1"
+        },
+        {
+          "n": 6,
+          "titre": "Tarif groupé",
+          "duree": "2:33",
+          "duree_ms": 152687,
+          "mbid": "4bf7a5b1-54d5-4ff7-93c0-6928ad22df21",
+          "artistes": [
+            {
+              "nom": "Hologram Lo’",
+              "mbid": "f3d01a40-f9eb-477e-b404-2e2d128f7d37"
+            },
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            },
+            {
+              "nom": "Tedax Max",
+              "mbid": "216037a8-3396-462c-a022-bccd9a0329d4"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "A.K.A MARGI",
+          "duree": "3:32",
+          "duree_ms": 211542,
+          "mbid": "8250bd89-a020-4eb2-bc77-5c0d520ffa8a"
+        },
+        {
+          "n": 8,
+          "titre": "TRISTESSE QUI COÛTE CHÈRE",
+          "duree": "2:52",
+          "duree_ms": 171595,
+          "mbid": "89a6c896-41f4-4d0c-9fad-05916f58580b"
+        },
+        {
+          "n": 9,
+          "titre": "Rotschild Flow",
+          "duree": "2:42",
+          "duree_ms": 161626,
+          "mbid": "2af37bb2-bfaf-4aa3-9829-e3f378a9535c"
+        },
+        {
+          "n": 10,
+          "titre": "Bitcoin",
+          "duree": "3:19",
+          "duree_ms": 199226,
+          "mbid": "2948be83-32c1-4d9b-86a7-f40de5bbfdcd",
+          "artistes": [
+            {
+              "nom": "Hologram Lo’",
+              "mbid": "f3d01a40-f9eb-477e-b404-2e2d128f7d37"
+            },
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Le jour de la signature",
+          "duree": "2:50",
+          "duree_ms": 169946,
+          "mbid": "42ba1972-616c-4f90-8d87-7fcfb9076388"
+        }
+      ]
+    },
+    {
+      "titre": "Nouvelle Trap 2",
+      "mbid": "df0af13b-c475-4d14-9be8-55c55eb2dd53",
+      "type": "Album",
+      "date": "2024-11-29",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "95f54b26-ccff-4311-addb-d2e4b7860efe",
+        "date": "2024-11-29",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-11-29",
+          "pays": "XW",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/df0af13b-c475-4d14-9be8-55c55eb2dd53/front-250",
+        "url_500": "https://coverartarchive.org/release-group/df0af13b-c475-4d14-9be8-55c55eb2dd53/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "NOUVEAU PLUG",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "8b2a46ad-d8f8-4ea9-8ab3-aee03d0f3e77"
+        },
+        {
+          "n": 2,
+          "titre": "DYBALA",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "2024eaa1-e58b-49c4-9528-c28357ec7cf7"
+        },
+        {
+          "n": 3,
+          "titre": "Rep FREDO SANTANA",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "mbid": "aad5fc2e-9b21-4794-9695-e073c293e05e"
+        },
+        {
+          "n": 4,
+          "titre": "MAASTRICHT",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "85961482-56bc-4f89-9a73-593988d3f7d0"
+        },
+        {
+          "n": 5,
+          "titre": "APPUIE-TÊTE",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "mbid": "d338e707-47ab-4fe0-8af6-782652b3f199"
+        },
+        {
+          "n": 6,
+          "titre": "SUR LE DOS (FREESTYLE)",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "mbid": "d29d8383-03e3-4d2d-8d2c-c916f67b886f"
+        },
+        {
+          "n": 7,
+          "titre": "MONOGRAMME",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "bf55df96-2b85-4827-bc1a-316e3e09c54f"
+        },
+        {
+          "n": 8,
+          "titre": "FRRRSCHT.bip",
+          "duree": "2:16",
+          "duree_ms": 136000,
+          "mbid": "9e891ee1-c3fd-4b6e-8515-cd8735aa1dfe"
+        },
+        {
+          "n": 9,
+          "titre": "HO HISSE!",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "e4ef7fbd-6613-45f0-81ae-a95cd91a1a87",
+          "artistes": [
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            },
+            {
+              "nom": "EDGE",
+              "mbid": "8031c13b-f2f7-4702-9b5d-fdd9d19a866e"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "J’RECOMPTE",
+          "duree": "2:10",
+          "duree_ms": 130000,
+          "mbid": "d8eb76e6-5c55-4731-9cb3-5376c8356b60"
+        },
+        {
+          "n": 11,
+          "titre": "WHOLE LOTTA RACKsss",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "ef1fcd6e-9378-4b31-b2e7-c0db3c802ee1"
+        }
+      ]
+    },
+    {
+      "titre": "LE BRUIT DE LA MACHINE À BILLETS",
+      "mbid": "9f958a98-9360-4ea4-b7a8-8ba552c4b381",
+      "type": "Album",
+      "date": "2025-11-28",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "89f1febe-0f01-4125-a5ef-e60acb770b7f",
+        "date": "2025-11-28",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-11-28",
+          "pays": "XW",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/9f958a98-9360-4ea4-b7a8-8ba552c4b381/front-250",
+        "url_500": "https://coverartarchive.org/release-group/9f958a98-9360-4ea4-b7a8-8ba552c4b381/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Dior & Céline",
+          "duree": "2:31",
+          "duree_ms": 151071,
+          "mbid": "e34eafc4-372b-4d43-a6e4-af9313ed8b05"
+        },
+        {
+          "n": 2,
+          "titre": "30 Jours Après",
+          "duree": "2:26",
+          "duree_ms": 145929,
+          "mbid": "6ef3c9cf-e21d-4b19-871b-c414fa099802"
+        },
+        {
+          "n": 3,
+          "titre": "SRT",
+          "duree": "2:05",
+          "duree_ms": 124714,
+          "mbid": "c6f0fc67-4b92-4a46-99d7-04d0a2b305c8"
+        },
+        {
+          "n": 4,
+          "titre": "NOBU Trip",
+          "duree": "2:19",
+          "duree_ms": 139420,
+          "mbid": "34588879-02b8-425d-be89-a36779919a09"
+        },
+        {
+          "n": 5,
+          "titre": "Type de Piétons",
+          "duree": "1:09",
+          "duree_ms": 69214,
+          "mbid": "532fe79a-1708-41de-bf2b-a317f97d4f40"
+        },
+        {
+          "n": 6,
+          "titre": "4x4 NOIR",
+          "duree": "2:34",
+          "duree_ms": 154152,
+          "mbid": "69ecef15-5a24-49f8-b43c-d8377b8fbd39"
+        },
+        {
+          "n": 7,
+          "titre": "RACCKKS DU COVID",
+          "duree": "2:00",
+          "duree_ms": 120000,
+          "mbid": "629a899c-2e21-40a8-a5c2-c0e4935731f8"
+        },
+        {
+          "n": 8,
+          "titre": "SUR LE Ski",
+          "duree": "2:44",
+          "duree_ms": 163500,
+          "mbid": "6b5f70bd-a0ea-4c4b-8c94-cb1631082221"
+        },
+        {
+          "n": 9,
+          "titre": "Riche Pas Célèbre",
+          "duree": "2:50",
+          "duree_ms": 169714,
+          "mbid": "d399c449-3dec-4e27-b807-1c8e417bc98c"
+        },
+        {
+          "n": 10,
+          "titre": "Gucci EN 2010",
+          "duree": "2:58",
+          "duree_ms": 177577,
+          "mbid": "1d0dc0f5-ed05-43f1-b9a0-d8917c21447e"
+        },
+        {
+          "n": 11,
+          "titre": "TROIS SOLEILS",
+          "duree": "3:38",
+          "duree_ms": 218491,
+          "mbid": "9759cf98-5e4e-4723-8567-7bb9ce7537a2",
+          "artistes": [
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Veust",
+              "mbid": "c8e45988-7551-469e-bf11-bbc5e5b1ca14"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "BRÉSILIEN",
+          "duree": "2:36",
+          "duree_ms": 156085,
+          "mbid": "858171fc-9ebc-42c1-9468-cd053aa165a2"
+        },
+        {
+          "n": 13,
+          "titre": "ANTICAPITALISTE",
+          "duree": "2:14",
+          "duree_ms": 134304,
+          "mbid": "ba045d35-3e00-4a69-9f06-5df7327540ea"
+        },
+        {
+          "n": 14,
+          "titre": "Le Fleuriste",
+          "duree": "2:25",
+          "duree_ms": 144793,
+          "mbid": "c492b413-29ad-48a5-ad24-ee1b07a3c208"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:57:03.335Z"
+}

@@ -1,0 +1,720 @@
+{
+  "id": "th",
+  "nom": "TH",
+  "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [
+    "experimental hip hop",
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "SIGNAL",
+      "mbid": "ff8b9558-5bdb-40ee-a807-bf9e11537010",
+      "type": "EP",
+      "date": "2023-10-20",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "36b2e9b7-fa12-4765-9cb3-14ebf0278518",
+        "date": "2023-10-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2023-10-20",
+          "pays": "FR",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ff8b9558-5bdb-40ee-a807-bf9e11537010/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ff8b9558-5bdb-40ee-a807-bf9e11537010/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "BVM",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "d1af08af-276d-4717-81b1-b514f8aca1cd"
+        },
+        {
+          "n": 2,
+          "titre": "ROBOT CHIEN",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "95b5a943-2b50-4ba5-be45-2cc3c685b034"
+        },
+        {
+          "n": 3,
+          "titre": "ASTON MARTIN VALKYRIE",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "dcdb99e9-4d5a-41b2-ba89-6b991e98e0a1"
+        },
+        {
+          "n": 4,
+          "titre": "LE CHIRURGIEN",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "bb88afd1-d176-48ba-a0d2-ac591366c69b"
+        },
+        {
+          "n": 5,
+          "titre": "EUROSTAR",
+          "duree": "2:02",
+          "duree_ms": 122000,
+          "mbid": "97c38f3b-12f1-45ae-abd9-cc6edf679ee5"
+        },
+        {
+          "n": 6,
+          "titre": "SATAN II",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "b34ad2da-f07e-41f1-bdd2-f6c4adc04292"
+        }
+      ]
+    },
+    {
+      "titre": "SIGNAL II",
+      "mbid": "03e76b6d-fe0f-47d3-bccc-c11052b51df9",
+      "type": "EP",
+      "date": "2024-02-09",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "2475d668-f653-42c8-942a-d744fa2116eb",
+        "date": "2024-02-09",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-02-09",
+          "pays": "XW",
+          "titres": 7
+        },
+        {
+          "date": "2024-02-09",
+          "pays": "FR",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/03e76b6d-fe0f-47d3-bccc-c11052b51df9/front-250",
+        "url_500": "https://coverartarchive.org/release-group/03e76b6d-fe0f-47d3-bccc-c11052b51df9/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "ESP",
+          "duree": "1:31",
+          "duree_ms": 91000,
+          "mbid": "d005307a-3aac-40fb-b336-73f6c31a849b"
+        },
+        {
+          "n": 2,
+          "titre": "DOUDOU",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "228013f1-c365-4e44-99ee-f72004e0a691"
+        },
+        {
+          "n": 3,
+          "titre": "OVNI",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "0daaf084-dea0-4a68-b7b7-051ede70c674"
+        },
+        {
+          "n": 4,
+          "titre": "ADN",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "934e12f5-4039-4de0-bc9b-57e0ccb9cfcf"
+        },
+        {
+          "n": 5,
+          "titre": "MKHITARYAN",
+          "duree": "1:52",
+          "duree_ms": 112000,
+          "mbid": "75ef0684-af97-4f24-a7da-f147345fb2d5"
+        },
+        {
+          "n": 6,
+          "titre": "SUN TZU",
+          "duree": "1:56",
+          "duree_ms": 116000,
+          "mbid": "3e944bcd-e0b7-4fd9-9eff-493e693ab4b7"
+        },
+        {
+          "n": 7,
+          "titre": "MADÈRE",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "046b0d16-617d-412f-9cb0-fba5e93ce4f1"
+        }
+      ]
+    },
+    {
+      "titre": "E-TRAP",
+      "mbid": "c6ea2862-095a-4691-8530-1e8dbd2c105a",
+      "type": "EP",
+      "date": "2024-06-07",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "3426850f-3376-4b65-bfe2-3eccc592a361",
+        "date": "2024-06-07",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-06-07",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c6ea2862-095a-4691-8530-1e8dbd2c105a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c6ea2862-095a-4691-8530-1e8dbd2c105a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "À PANAME C’EST LA COURSE",
+          "duree": "2:01",
+          "duree_ms": 121093,
+          "mbid": "817f3c85-f8e0-44ce-95f6-38e99cc84fd7"
+        },
+        {
+          "n": 2,
+          "titre": "AB***KA***",
+          "duree": "3:07",
+          "duree_ms": 187147,
+          "mbid": "e624e5db-4220-4457-94be-084152575f4d"
+        },
+        {
+          "n": 3,
+          "titre": "E-MOTION",
+          "duree": "2:10",
+          "duree_ms": 130147,
+          "mbid": "feb5c69e-9720-44e5-9955-2f8642d0c4c0"
+        },
+        {
+          "n": 4,
+          "titre": "BLUESTORM",
+          "duree": "3:02",
+          "duree_ms": 182360,
+          "mbid": "3a2ad7a7-d267-410f-b44f-238308974cd1"
+        },
+        {
+          "n": 5,
+          "titre": "OCHO CINCO",
+          "duree": "2:08",
+          "duree_ms": 128093,
+          "mbid": "21ff0ef8-5883-4559-86d8-9005e5be578c"
+        },
+        {
+          "n": 6,
+          "titre": "DÉLINQUANCE JUVENILE",
+          "duree": "4:22",
+          "duree_ms": 261893,
+          "mbid": "3e92a9bf-5516-42b9-b10a-bd19ea4680c6",
+          "artistes": [
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            },
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "ISUZU",
+          "duree": "2:30",
+          "duree_ms": 150227,
+          "mbid": "1fbe4b0f-2e1d-4871-b257-112678e60313",
+          "artistes": [
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "PILULE",
+          "duree": "3:45",
+          "duree_ms": 224627,
+          "mbid": "ee7c33c0-63a7-4a7c-b6c4-3b4fdab64abd"
+        },
+        {
+          "n": 9,
+          "titre": "CANETTE ENERGISANTE",
+          "duree": "2:49",
+          "duree_ms": 168667,
+          "mbid": "113e8588-2860-4e6c-a5ab-d7ccf6052806"
+        },
+        {
+          "n": 10,
+          "titre": "LE TERRAIN",
+          "duree": "2:32",
+          "duree_ms": 152453,
+          "mbid": "07f58279-733c-465c-90cb-60bbffd0c4d8"
+        },
+        {
+          "n": 11,
+          "titre": "LE MALHEUR DES UNS FAIT LE BONHEUR DES AUTRES",
+          "duree": "2:04",
+          "duree_ms": 124067,
+          "mbid": "d941270f-3617-40de-8bd3-4939b0da15ec"
+        },
+        {
+          "n": 12,
+          "titre": "LES 12 TRAVAUX D’HERCULE",
+          "duree": "1:25",
+          "duree_ms": 85360,
+          "mbid": "032b6aac-783b-436e-9dcf-75c61dc9ee76"
+        }
+      ]
+    },
+    {
+      "titre": "ALGORITHME",
+      "mbid": "f8779429-64bf-4148-83b0-f2b7de3e1091",
+      "type": "Mixtape",
+      "date": "2025-04-18",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "ac000347-39ce-40f8-86b0-f43b8f2f12a7",
+        "date": "2025-04-18",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-04-18",
+          "pays": "XW",
+          "titres": 12
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f8779429-64bf-4148-83b0-f2b7de3e1091/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f8779429-64bf-4148-83b0-f2b7de3e1091/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "47 PHIL FODEN",
+          "duree": "4:08",
+          "duree_ms": 248000,
+          "mbid": "7efee182-ef72-4b19-ac7f-9c588b06093d"
+        },
+        {
+          "n": 2,
+          "titre": "PÉTROLE",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "6e4e6607-a0ea-4c30-9b4e-5dcd5fc9342d"
+        },
+        {
+          "n": 3,
+          "titre": "GUADALAJARA",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "mbid": "624206bf-1ae8-4961-990b-c21fc256c41e"
+        },
+        {
+          "n": 4,
+          "titre": "METRO STATION",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "ae7a00e8-2845-4706-affa-5d468ae6fc9e"
+        },
+        {
+          "n": 5,
+          "titre": "LVDB",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "1f3862ac-27cc-411a-b25a-37f9e938a006"
+        },
+        {
+          "n": 6,
+          "titre": "UBER EATS",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "476223b3-dc90-430c-9e9f-ca35935de339"
+        },
+        {
+          "n": 7,
+          "titre": "LUNDI",
+          "duree": "2:10",
+          "duree_ms": 130000,
+          "mbid": "e431da1c-1ad7-40cd-b1f8-cd2456770332"
+        },
+        {
+          "n": 8,
+          "titre": "MEDUSA",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "7804359a-9713-4a38-aab3-b5daf868d04f"
+        },
+        {
+          "n": 9,
+          "titre": "LA CROISIÈRE S’AMUSE",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "6568b97e-f1b0-43b8-a915-17e7a765e399"
+        },
+        {
+          "n": 10,
+          "titre": "POKÉMON",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "34684063-c270-42f7-ad8d-6ba36a1fa2ca"
+        },
+        {
+          "n": 11,
+          "titre": "RED NOTICE",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "92baab6b-10f0-49ea-8d7c-f2ac027d9047"
+        },
+        {
+          "n": 12,
+          "titre": "ALGORITHME",
+          "duree": "3:42",
+          "duree_ms": 222000,
+          "mbid": "9a4ba138-96c0-4181-a8f7-8fdff157e566"
+        },
+        {
+          "n": 13,
+          "titre": "COLE PALMER",
+          "duree": "2:24",
+          "duree_ms": 144428,
+          "mbid": "0a3fee01-15f0-4c0f-98aa-1c3de46f4c63"
+        },
+        {
+          "n": 14,
+          "titre": "TERRAIN VAGUE",
+          "duree": "2:09",
+          "duree_ms": 128622,
+          "mbid": "fd48fe53-afba-4f8c-b424-1fcf72317af1"
+        },
+        {
+          "n": 15,
+          "titre": "42 BIS BOULEVARD MAGELLAN",
+          "duree": "3:59",
+          "duree_ms": 239088,
+          "mbid": "fc64a580-cc86-4969-b1bb-815a70330a09",
+          "artistes": [
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            },
+            {
+              "nom": "Zed",
+              "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "SAGITTAIRE",
+          "duree": "2:41",
+          "duree_ms": 160621,
+          "mbid": "772fe087-4f4f-46c6-912c-f9f0654a9351"
+        },
+        {
+          "n": 17,
+          "titre": "MODE SPORT",
+          "duree": "3:34",
+          "duree_ms": 214476,
+          "mbid": "7eb57272-7b18-4881-8569-09bc44ac72e8",
+          "artistes": [
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            },
+            {
+              "nom": "Kekra",
+              "mbid": "9a91d910-9669-4043-819a-c2567b9a8bd0"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "titre": "CHAMEAUNIX",
+          "duree": "2:52",
+          "duree_ms": 171631,
+          "mbid": "2710dc93-959a-4bf5-9f97-e00046dda2e7"
+        }
+      ]
+    },
+    {
+      "titre": "GRÜNT #70",
+      "mbid": "0fecd1ca-4601-4b0e-9200-9ee4dd673444",
+      "type": "EP",
+      "date": "2025-08-08",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "f20cac5a-f814-4f31-a81d-1970ca20c27d",
+        "date": "2025-08-08",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-08-08",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/0fecd1ca-4601-4b0e-9200-9ee4dd673444/front-250",
+        "url_500": "https://coverartarchive.org/release-group/0fecd1ca-4601-4b0e-9200-9ee4dd673444/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "A317 SUR LA E17",
+          "duree": "1:16",
+          "duree_ms": 75776,
+          "mbid": "4a265529-070c-40bb-9fad-086759c5f22f"
+        },
+        {
+          "n": 2,
+          "titre": "COLLIN MAILLARD",
+          "duree": "2:24",
+          "duree_ms": 144043,
+          "mbid": "ca6353cb-6524-4df4-8444-4f2fe9f8478a"
+        },
+        {
+          "n": 3,
+          "titre": "INTERSTELLAR",
+          "duree": "2:48",
+          "duree_ms": 167936,
+          "mbid": "e9e4bc4d-1076-42eb-addf-4fb6e54c6f81"
+        },
+        {
+          "n": 4,
+          "titre": "SYLVESTER STALLONE",
+          "duree": "1:38",
+          "duree_ms": 98304,
+          "mbid": "eb371f2f-678d-4416-a9e2-9f127c7f7d88"
+        },
+        {
+          "n": 5,
+          "titre": "L’HOMME À DENTS DE SABRE",
+          "duree": "1:53",
+          "duree_ms": 112640,
+          "mbid": "23f41ffd-9240-480f-92a6-b6d10f481236"
+        },
+        {
+          "n": 6,
+          "titre": "MIAM MIAM MIAM",
+          "duree": "2:32",
+          "duree_ms": 152235,
+          "mbid": "9970cae4-111b-4ee5-8d1e-d17b451f1c64"
+        },
+        {
+          "n": 7,
+          "titre": "CLARENCE SEEDORF",
+          "duree": "2:29",
+          "duree_ms": 148821,
+          "mbid": "f90899e2-3291-47ac-b8c4-3c566aa18af7"
+        },
+        {
+          "n": 8,
+          "titre": "VOLKSWAGEN",
+          "duree": "1:36",
+          "duree_ms": 96256,
+          "mbid": "43bad2bf-7f00-4279-862e-b109235cd5d7"
+        },
+        {
+          "n": 9,
+          "titre": "FEMME ARAIGNÉE",
+          "duree": "2:14",
+          "duree_ms": 134485,
+          "mbid": "531d2b1a-20f8-4342-9bd3-495be0b12ceb"
+        },
+        {
+          "n": 10,
+          "titre": "ESPRIT CRIMINEL",
+          "duree": "2:59",
+          "duree_ms": 178859,
+          "mbid": "1b9303c1-083a-4884-8b92-50d400e92c29"
+        }
+      ]
+    },
+    {
+      "titre": "E-MUSIC",
+      "mbid": "7a62ef91-3697-47da-9a24-50f0f9e66503",
+      "type": "Album",
+      "date": "2026-04-03",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "3c73e445-fc9c-4f8e-9964-40dffed94bd6",
+        "date": "2026-04-03",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-04-03",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7a62ef91-3697-47da-9a24-50f0f9e66503/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7a62ef91-3697-47da-9a24-50f0f9e66503/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "COBALT",
+          "duree": "3:52",
+          "duree_ms": 232062,
+          "mbid": "b20fc069-0608-4856-a6bd-f7cf25252fa4"
+        },
+        {
+          "n": 2,
+          "titre": "5 ÉTOILES",
+          "duree": "2:24",
+          "duree_ms": 143807,
+          "mbid": "7f570bca-3757-4ff2-8c09-4d3db1af7505"
+        },
+        {
+          "n": 3,
+          "titre": "BRAD PITT",
+          "duree": "2:41",
+          "duree_ms": 161322,
+          "mbid": "71574e19-ae9a-4985-9447-094ba918072b"
+        },
+        {
+          "n": 4,
+          "titre": "22%",
+          "duree": "1:24",
+          "duree_ms": 83715,
+          "mbid": "05f1e20c-04bb-40da-90e5-eadb6c5fb74e"
+        },
+        {
+          "n": 5,
+          "titre": "CENTRE COMMERCIAL",
+          "duree": "2:23",
+          "duree_ms": 143232,
+          "mbid": "86e416fd-0f5c-42be-be4c-537261add45f"
+        },
+        {
+          "n": 6,
+          "titre": "VIENS ON PART",
+          "duree": "2:33",
+          "duree_ms": 152586,
+          "mbid": "4177e420-9d59-4826-8a59-743f84cad48b"
+        },
+        {
+          "n": 7,
+          "titre": "TIK TAK",
+          "duree": "2:21",
+          "duree_ms": 140990,
+          "mbid": "ac1044b3-a2d3-4123-9fe1-ad7ba02d5a5b"
+        },
+        {
+          "n": 8,
+          "titre": "$$$UICIDE",
+          "duree": "3:01",
+          "duree_ms": 180746,
+          "mbid": "af0ea546-cbcc-453f-a584-6bf55203c5a6"
+        },
+        {
+          "n": 9,
+          "titre": "49.3 COUP DE CROSS",
+          "duree": "2:45",
+          "duree_ms": 164720,
+          "mbid": "7bee527c-d7fb-410c-9f85-2eec14d40831",
+          "artistes": [
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            },
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "TU VAS TE FAIRE DRIVE-BY UN VENDREDI",
+          "duree": "2:15",
+          "duree_ms": 135017,
+          "mbid": "9e30c137-6ddc-4a5f-bf34-f102ec4c1ad1"
+        },
+        {
+          "n": 11,
+          "titre": "BANGER",
+          "duree": "2:27",
+          "duree_ms": 146579,
+          "mbid": "e1872dfb-32bb-46f9-981e-27914dcdaff3"
+        },
+        {
+          "n": 12,
+          "titre": "DALLAS COWBOYS",
+          "duree": "2:33",
+          "duree_ms": 153378,
+          "mbid": "fd0ea3da-e803-4280-8839-d64c02a10e20"
+        },
+        {
+          "n": 13,
+          "titre": "ELECTRAP",
+          "duree": "2:36",
+          "duree_ms": 156152,
+          "mbid": "d7df636e-b2b7-4a26-a8ff-a3b301a57837"
+        },
+        {
+          "n": 14,
+          "titre": "CHAISE ÉLECTRIQUE",
+          "duree": "3:06",
+          "duree_ms": 185869,
+          "mbid": "9e3352b9-b8a5-4673-9d0f-9fd75de745d9"
+        },
+        {
+          "n": 15,
+          "titre": "TAPIS ROUGE",
+          "duree": "2:52",
+          "duree_ms": 172478,
+          "mbid": "9b5872e0-a1fd-403c-8a7b-be69a1a122a7"
+        },
+        {
+          "n": 16,
+          "titre": "LA FORÊT DES BÂTIMENTS",
+          "duree": "2:27",
+          "duree_ms": 147477,
+          "mbid": "ea96c210-1dd8-42f2-a633-c138ed579509"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:57:03.321Z"
+}

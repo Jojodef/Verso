@@ -8,6 +8,7 @@ import { useApp } from '../store/AppContext.jsx';
 import Acts from './ui/Acts.jsx';
 import Icon from './ui/Icon.jsx';
 import { Cover } from './ui/Media.jsx';
+import MaDate from './ui/NoteDate.jsx';
 import { RateRow, Vin } from './ui/Vinyl.jsx';
 
 /**
@@ -121,6 +122,7 @@ export function RateBar({ k, m }) {
             </button>
           ) : null}
         </RateRow>
+        <MaDate k={k} className="mt-1 block text-xs" />
         <p className="mut mt-1 text-xs">Touche la moitié gauche d’un vinyle pour un demi-point.</p>
       </div>
       <div className="rbar-a">
