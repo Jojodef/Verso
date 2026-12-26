@@ -10,6 +10,7 @@ import Icon from './ui/Icon.jsx';
 import { Cover } from './ui/Media.jsx';
 import MaDate from './ui/NoteDate.jsx';
 import { RateRow, Vin } from './ui/Vinyl.jsx';
+import ShareButton from './ui/ShareButton.jsx';
 
 /**
  * En-tête : pochette `cover` (identifiant d'album), nue, avec derrière le vinyle de sa certification (comme sur
@@ -120,6 +121,14 @@ export function RateBar({ k, m }) {
               <Icon n={review ? 'c' : 'pl'} size={13} />
               {review ? 'Modifier mon avis' : 'Avis'}
             </button>
+          ) : null}
+          {st.r[k] || review ? (
+            <ShareButton
+              avis={{ k, u: st.me, v: st.r[k] || 0, text: st.sr[k]?.text }}
+              className="sb"
+              size={13}
+              label="Partager"
+            />
           ) : null}
         </RateRow>
         <MaDate k={k} className="mt-1 block text-xs" />

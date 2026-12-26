@@ -1,10 +1,18 @@
 /* Cartes à partager, dessinées sur <canvas> dans le navigateur, en Story (1080 × 1920) ou en carré (1080 × 1080) :
      carte « profil » : { me, tier: [seuil, vinyle, nom], xp, chiffres: [[valeur, libellé], …], badges: [texte, …] }
      carte « top9 » :   { me, sous, tier, disques: [{ img | null, titre, artiste, cert | null }, …] } (neuf au plus)
-   Les deux ont la même ambiance : mur charbon, halo ambré, étagères de bois. En Story, tout ce qui se lit tient entre
+     carte « duo » :    { me, ami, score, label, disques: [{ img | null, titre, artiste }, …] } (trois au plus)
+     carte « punchline » : { me, line, titre, artiste, img | null }
+     carte « avis » :   { u, titre, artiste, v (0 à 5), text, img | null }
+   Toutes ont la même ambiance : mur charbon, halo ambré, étagères de bois. En Story, tout ce qui se lit tient entre
    y ≈ 250 et 1520, hors des barres des réseaux. */
 import { CERT_HUE } from './certif.js';
-import { AMBER, CREAM, INK, W, alpha, font, grainOf, mix } from './edit25d.js';
+import { canvas } from './edit-kit.js';
+import { AMBER, CREAM, INK, W, alpha, editFonts, font, grainOf, mix } from './edit25d.js';
+
+/** Les polices des cartes, prêtes avant de dessiner (les citations prennent la graisse 500 de Newsreader). */
+export const cardFonts = () =>
+  Promise.all([editFonts(), document.fonts.load('500 40px Newsreader', 'AÉ’«“').catch(() => {})]);
 
 /** [clé, nom, hauteur] */
 export const FORMATS = [
@@ -496,16 +504,340 @@ export function drawPiece(g, scene, d, format) {
   g.restore();
 }
 
+/* ── cartes « duo », « punchline » et « avis » ── */
+
+const lyr = (size, weight = 500) => `${weight} ${size}px Newsreader, Georgia, serif`;
+
+/** Un avatar à initiales, cerclé d'ambre. */
+function avatar(g, u, x, y, r) {
+  g.save();
+  ombre(g, 30, 0, 14, 0.55);
+  rond(g, x, y, r);
+  g.fillStyle = '#262C27';
+  g.fill();
+  g.restore();
+  g.lineWidth = r * 0.08;
+  g.strokeStyle = AMBER;
+  rond(g, x, y, r);
+  g.stroke();
+  g.textAlign = 'center';
+  g.fillStyle = CREAM;
+  g.font = font(r * 0.8);
+  g.fillText(u.slice(0, 2).toUpperCase(), x, y + r * 0.04);
+}
+
+const DUO = {
+  story: { titre: 290, av: [516, 108], nom: 676, an: [908, 168], label: 1134, c: 224, bas: 1420, logo: 1512 },
+  carre: { titre: 62, av: [190, 76], nom: 298, an: [472, 138], label: 648, c: 210, bas: 940, logo: 1018 },
+};
+
+function duo(g, d, format) {
+  const P = DUO[format],
+    [ay, ar] = P.av,
+    [cy, r] = P.an;
+  g.fillStyle = mix(AMBER, CREAM, 0.3);
+  g.font = ui(format === 'story' ? 30 : 26, 700);
+  espace(g, 'CARTE DUO', W / 2, P.titre, 7);
+
+  // les deux avatars et le fil pointillé
+  g.save();
+  g.setLineDash([3, 16]);
+  g.lineCap = 'round';
+  g.lineWidth = 6;
+  g.strokeStyle = alpha(AMBER, 0.85);
+  g.beginPath();
+  g.moveTo(290 + ar, ay);
+  g.lineTo(W - 290 - ar, ay);
+  g.stroke();
+  g.restore();
+  [
+    [d.me, 290],
+    [d.ami, W - 290],
+  ].forEach(([u, x]) => {
+    avatar(g, u, x, ay, ar);
+    g.textAlign = 'center';
+    g.fillStyle = CREAM;
+    fit(g, s => ui(s, 700), '@' + u, 36, 420);
+    g.fillText('@' + u, x, P.nom);
+  });
+
+  // l'anneau lumineux
+  g.lineWidth = r * 0.11;
+  g.strokeStyle = alpha(CREAM, 0.12);
+  rond(g, W / 2, cy, r);
+  g.stroke();
+  if (d.score) {
+    g.save();
+    g.shadowColor = alpha(AMBER, 0.85);
+    g.shadowBlur = 34 * (g.canvas.width / W);
+    g.strokeStyle = mix(AMBER, CREAM, 0.12);
+    g.lineCap = 'round';
+    g.beginPath();
+    g.arc(W / 2, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * d.score) / 100);
+    g.stroke();
+    g.restore();
+  }
+  g.textAlign = 'center';
+  g.fillStyle = CREAM;
+  g.font = font(r * 0.62);
+  g.fillText(`${d.score} %`, W / 2, cy - r * 0.09);
+  g.fillStyle = mix(AMBER, CREAM, 0.35);
+  g.font = ui(r * 0.135, 700);
+  espace(g, 'COMPATIBILITÉ', W / 2, cy + r * 0.38, 3);
+
+  g.textAlign = 'center';
+  g.fillStyle = CREAM;
+  g.font = ui(format === 'story' ? 52 : 40, 700);
+  g.fillText(d.label, W / 2, P.label);
+
+  // les disques en commun, sur leur étagère
+  const n = d.disques.length,
+    c = P.c,
+    gap = 66,
+    large = n * c + (n - 1) * gap,
+    x0 = (W - large) / 2 - 12;
+  if (n) {
+    etagere(g, W / 2 - (3 * c + 2 * gap) / 2 - 44, P.bas, 3 * c + 2 * gap + 88);
+    for (let i = 0; i < n; i++) pochette(g, d.disques[i], x0 + i * (c + gap), P.bas - c, c, true);
+  }
+  g.font = font(48);
+  const w = g.measureText('VERSO /').width;
+  g.textAlign = 'left';
+  g.fillStyle = CREAM;
+  g.fillText('VERSO ', (W - w) / 2, P.logo);
+  g.fillStyle = AMBER;
+  g.fillText('/', (W - w) / 2 + g.measureText('VERSO ').width, P.logo);
+}
+
+/** La pochette en fond, très floue : réduite à quelques pixels puis agrandie (`ctx.filter` n'existe pas partout). */
+function floute(g, img, h) {
+  const petit = canvas(18, Math.round((18 * h) / W)),
+    moyen = canvas(120, Math.round((120 * h) / W));
+  const p = petit.getContext('2d'),
+    m = moyen.getContext('2d');
+  p.imageSmoothingQuality = m.imageSmoothingQuality = g.imageSmoothingQuality = 'high';
+  const k = Math.max(petit.width / img.naturalWidth, petit.height / img.naturalHeight),
+    w = img.naturalWidth * k,
+    t = img.naturalHeight * k;
+  p.drawImage(img, (petit.width - w) / 2, (petit.height - t) / 2, w, t);
+  m.drawImage(petit, 0, 0, moyen.width, moyen.height);
+  g.drawImage(moyen, 0, 0, W, h);
+  g.fillStyle = alpha(INK, 0.7);
+  g.fillRect(0, 0, W, h);
+  const vignette = g.createRadialGradient(W / 2, h / 2, W * 0.3, W / 2, h / 2, Math.hypot(W, h) / 2);
+  vignette.addColorStop(0, alpha(AMBER, 0));
+  vignette.addColorStop(0.62, alpha(AMBER, 0.16));
+  vignette.addColorStop(1, 'rgba(12,8,5,.82)');
+  g.fillStyle = vignette;
+  g.fillRect(0, 0, W, h);
+}
+
+/** Le texte au plus grand corps qui tient en `large` × `haut` ; au plus petit, il est coupé par « … ». */
+function bloc(g, texte, large, haut, max, min, face = lyr) {
+  let size = max,
+    l;
+  for (;;) {
+    g.font = face(size);
+    l = lignes(g, texte, large, 99);
+    if (l.length * size * 1.32 <= haut || size <= min) break;
+    size -= 2;
+  }
+  const n = Math.max(1, Math.floor(haut / (size * 1.32)));
+  // lignes équilibrées : on resserre tant que le nombre de lignes ne change pas, pour ne pas laisser un mot seul
+  if (l.length > 1 && l.length <= n)
+    for (let w = large - 20; w > large * 0.6; w -= 20) {
+      if (lignes(g, texte, w, 99).length > l.length) break;
+      large = w;
+    }
+  return { size, pas: size * 1.32, l: lignes(g, texte, large, n) };
+}
+
+/** « titre — artiste » en deux lignes, puis le pseudo et la marque, centrés. */
+function signature(g, d, u, { titre, artiste, pseudo, logo }) {
+  g.textAlign = 'center';
+  if (titre) {
+    g.fillStyle = CREAM;
+    fit(g, s => ui(s, 700), d.titre, 44, 900);
+    g.fillText(lignes(g, d.titre, 900, 1)[0], W / 2, titre);
+    g.fillStyle = mix(CREAM, INK, 0.25);
+    g.font = ui(32, 500);
+    g.fillText(lignes(g, '— ' + d.artiste, 900, 1)[0], W / 2, artiste);
+  }
+  g.textAlign = 'center';
+  g.fillStyle = mix(AMBER, CREAM, 0.3);
+  fit(g, s => ui(s, 700), '@' + u, 34, 800);
+  g.fillText('@' + u, W / 2, pseudo);
+  g.font = font(46);
+  const w = g.measureText('VERSO /').width;
+  g.textAlign = 'left';
+  g.fillStyle = CREAM;
+  g.fillText('VERSO ', (W - w) / 2, logo);
+  g.fillStyle = AMBER;
+  g.fillText('/', (W - w) / 2 + g.measureText('VERSO ').width, logo);
+}
+
+const CITATION = {
+  story: { zone: [460, 1180], titre: 1302, artiste: 1356, pseudo: 1430, logo: 1502 },
+  carre: { zone: [180, 720], titre: 812, artiste: 862, pseudo: 932, logo: 1008 },
+};
+
+function punchline(g, d, format) {
+  const P = CITATION[format],
+    [haut, bas] = P.zone,
+    t = bloc(g, d.line, 840, bas - haut - 200, format === 'story' ? 88 : 72, 34),
+    total = t.l.length * t.pas,
+    y0 = (haut + bas - total) / 2 + t.pas / 2;
+  g.fillStyle = AMBER;
+  g.font = lyr(240);
+  g.textAlign = 'left';
+  g.fillText('“', 96, y0 - t.pas / 2 - 30);
+  g.textAlign = 'right';
+  g.fillText('”', W - 96, y0 + total - t.pas / 2 + 130);
+  g.textAlign = 'center';
+  g.fillStyle = CREAM;
+  g.font = lyr(t.size);
+  g.save();
+  ombre(g, 18, 0, 4, 0.6);
+  t.l.forEach((l, i) => g.fillText(l, W / 2, y0 + i * t.pas));
+  g.restore();
+  signature(g, d, d.me, P);
+}
+
+const AVIS = {
+  story: {
+    pochette: [270, 520],
+    titre: 852,
+    artiste: 902,
+    notes: [996, 40],
+    zone: [1066, 1390],
+    pseudo: 1444,
+    logo: 1508,
+  },
+  carre: { pochette: [56, 372], titre: 484, artiste: 530, notes: [612, 34], zone: [672, 900], pseudo: 944, logo: 1014 },
+};
+
+/** La note en cinq vinyles : ambre pour les pleins, la moitié gauche pour un demi-point, un contour pour le reste. */
+function vinyles(g, v, y, r) {
+  const gap = r * 0.45;
+  for (let i = 0; i < 5; i++) {
+    const x = W / 2 + (i - 2) * (2 * r + gap),
+      part = Math.max(0, Math.min(1, v - i));
+    rond(g, x, y, r);
+    g.fillStyle = alpha(CREAM, 0.1);
+    g.fill();
+    if (part) {
+      g.save();
+      g.beginPath();
+      g.rect(x - r, y - r, part < 1 ? r : 2 * r, 2 * r);
+      g.clip();
+      rond(g, x, y, r);
+      g.fillStyle = AMBER;
+      g.fill();
+      g.restore();
+    }
+    g.lineWidth = 1.5;
+    g.strokeStyle = 'rgba(12,10,8,.4)';
+    [0.82, 0.66, 0.5].forEach(q => {
+      rond(g, x, y, r * q);
+      g.stroke();
+    });
+    g.lineWidth = 2;
+    g.strokeStyle = alpha(part ? AMBER : CREAM, part ? 0.9 : 0.35);
+    rond(g, x, y, r);
+    g.stroke();
+    [
+      [0.34, INK],
+      [0.08, part ? AMBER : alpha(CREAM, 0.5)],
+    ].forEach(([q, f]) => {
+      rond(g, x, y, r * q);
+      g.fillStyle = f;
+      g.fill();
+    });
+  }
+}
+
+function avis(g, d, format) {
+  const P = AVIS[format],
+    [py, c] = P.pochette,
+    x = (W - c) / 2 - c * 0.14;
+  // le vinyle noir dépasse à droite, derrière la pochette
+  const cx = x + c * 0.8,
+    cy = py + c / 2,
+    r = c * 0.48;
+  g.save();
+  ombre(g, 30, 8, 16, 0.6);
+  rond(g, cx, cy, r);
+  g.fillStyle = matiere(g, cx, cy, null);
+  g.fill();
+  g.restore();
+  g.lineWidth = 1.2;
+  g.strokeStyle = alpha(CREAM, 0.14);
+  for (let q = r - 6; q > r * 0.42; q -= 10) {
+    rond(g, cx, cy, q);
+    g.stroke();
+  }
+  [
+    [0.34, AMBER],
+    [0.03, INK],
+  ].forEach(([q, f]) => {
+    rond(g, cx, cy, r * q);
+    g.fillStyle = f;
+    g.fill();
+  });
+  pochette(g, d, x, py, c);
+
+  g.textAlign = 'center';
+  g.fillStyle = CREAM;
+  fit(g, s => ui(s, 700), d.titre, 46, 920);
+  g.fillText(lignes(g, d.titre, 920, 1)[0], W / 2, P.titre);
+  g.fillStyle = mix(CREAM, INK, 0.25);
+  g.font = ui(30, 500);
+  g.fillText(lignes(g, d.artiste, 920, 1)[0], W / 2, P.artiste);
+
+  const [ny, nr] = P.notes,
+    [haut, bas] = P.zone;
+  // sans avis écrit, la note prend le milieu de la place
+  if (d.v) vinyles(g, d.v, d.text ? ny : (ny + bas) / 2, d.text ? nr : nr * 1.35);
+  if (d.text) {
+    const t = bloc(g, `«\u00a0${d.text.replace(/\s+/g, ' ')}\u00a0»`, 900, bas - haut, 46, 28),
+      y0 = (d.v ? (haut + bas) / 2 : (ny + bas) / 2) - (t.l.length * t.pas) / 2 + t.pas / 2;
+    g.textAlign = 'center';
+    g.fillStyle = CREAM;
+    g.font = lyr(t.size);
+    t.l.forEach((l, i) => g.fillText(l, W / 2, y0 + i * t.pas));
+  }
+  signature(g, d, d.u, { pseudo: P.pseudo, logo: P.logo });
+}
+
+/** La scène de chaque carte : le mur, puis son contenu. */
+function scene(g, carte, d, format) {
+  const h = hauteur(format);
+  if (carte === 'top9') {
+    fond(g, h, TOP9[format].rangs[1] - TOP9[format].c / 2);
+    top9(g, d, format);
+  } else if (carte === 'duo') {
+    fond(g, h, DUO[format].an[0]);
+    duo(g, d, format);
+  } else if (carte === 'punchline') {
+    fond(g, h, h * 0.42);
+    if (d.img) floute(g, d.img, h);
+    punchline(g, d, format);
+  } else if (carte === 'avis') {
+    fond(g, h, AVIS[format].pochette[0] + AVIS[format].pochette[1] / 2);
+    avis(g, d, format);
+  } else {
+    fond(g, h, PROFIL[format].disque[0]); // la lampe, derrière le disque
+    profil(g, d, format);
+  }
+}
+
 export function drawCard(ctx, carte, d, format) {
   const g = ctx,
     h = hauteur(format);
   g.save();
   g.setTransform(g.canvas.width / W, 0, 0, g.canvas.height / h, 0, 0);
   g.textBaseline = 'middle';
-  const P = carte === 'top9' ? TOP9[format] : PROFIL[format];
-  fond(g, h, carte === 'top9' ? P.rangs[1] - P.c / 2 : P.disque[0]); // la lampe, derrière le mur ou le disque
-  if (carte === 'top9') top9(g, d, format);
-  else profil(g, d, format);
+  scene(g, carte, d, format);
   g.globalAlpha = 0.6;
   g.fillStyle = g.createPattern(grainOf(1), 'repeat');
   g.fillRect(0, 0, W, h);
