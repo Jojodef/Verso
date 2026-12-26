@@ -14,9 +14,9 @@ export default function Disquaire() {
         <>
           <div className="flex flex-wrap items-center justify-between gap-x-3">
             <h1 className="dp text-3xl sm:text-5xl">Disquaire</h1>
-            <button type="button" className="so-act" onClick={() => dispatch({ type: 'cco', carte: 'top9' })}>
+            <button type="button" className="so-act" onClick={() => dispatch({ type: 'cco', carte: 'piece' })}>
               <Icon n="sh" size={15} />
-              Partager mon Top 9
+              Partager ma pièce
             </button>
           </div>
           <ScrollTabs

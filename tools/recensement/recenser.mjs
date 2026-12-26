@@ -287,14 +287,6 @@ async function detailAlbum(g) {
     );
   };
   const titres = choix ? await pistesDe(choix.id) : [];
-  if (g.ajouts) {
-    const autre = await pistesDe(g.ajouts.edition);
-    for (const voulu of g.ajouts.titres) {
-      const t = autre.find(x => cle(x.titre) === cle(voulu));
-      if (!t) throw new Error(`« ${g.title} » : « ${voulu} » introuvable dans l'édition ${g.ajouts.edition}`);
-      titres.push({ ...t, disque: undefined, n: titres.length + 1 });
-    }
-  }
   const base = `https://coverartarchive.org/release-group/${g.id}`;
   const album = {
     titre: propre(g.title),
@@ -318,10 +310,22 @@ async function detailAlbum(g) {
     },
     titres,
   };
-  if (!g.complement) return album;
-  const id = Number(g.complement);
-  const pistes = (await deezer(`album/${id}/tracks?limit=500`)).data || [];
-  return completer(album, { ...(await deezer(`album/${id}`)), pistes });
+  let fait = album;
+  if (g.complement) {
+    const id = Number(g.complement);
+    const pistes = (await deezer(`album/${id}/tracks?limit=500`)).data || [];
+    fait = completer(album, { ...(await deezer(`album/${id}`)), pistes });
+  }
+  // après le contrôle « même disque » : une réédition peut apporter plus de titres que l'édition Deezer de départ n'en a
+  if (g.ajouts) {
+    const autre = await pistesDe(g.ajouts.edition);
+    for (const voulu of g.ajouts.titres) {
+      const t = autre.find(x => cle(x.titre) === cle(voulu));
+      if (!t) throw new Error(`« ${g.title} » : « ${voulu} » introuvable dans l'édition ${g.ajouts.edition}`);
+      fait.titres.push({ ...t, disque: undefined, n: fait.titres.length + 1 });
+    }
+  }
+  return fait;
 }
 
 /** Identifiant Deezer d'un artiste déjà recensé ainsi, sinon null : il garde la même source et le même compte. */

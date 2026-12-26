@@ -38,7 +38,8 @@
 .ccv.carre {
   width: min(100%, 19rem, calc(100vh - 17rem));
 }
-.ccv canvas {
+.ccv canvas:not([hidden]),
+.ccv video {
   display: block;
   width: 100%;
   height: auto;

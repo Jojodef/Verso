@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AL, S, typeOf } from '../data/index.js';
+import { AL, S, genresOf, typeOf } from '../data/index.js';
 import { albumsOf, sansSingles, soundsOf } from './selection.js';
-import { NOFILTER, activeCount, albumsFiltered, family, soundsRated, soundsToRate } from './filters.js';
+import { NOFILTER, activeCount, albumsFiltered, family, panelCount, soundsRated, soundsToRate } from './filters.js';
 
 const ids = albumsOf('all');
 const rien = () => false;
@@ -65,4 +65,20 @@ test('filtres : ma note, sur les albums comme sur les sons', () => {
   assert.deepEqual(soundsRated(ids, r, f({ note: '4' })), [s1]);
   assert.deepEqual(soundsRated(ids, r, f({ note: '3' })).sort(), [s1, s2].sort());
   assert.deepEqual(soundsRated(ids, r, f({ note: 'none' })), []);
+});
+
+test('filtres : par sous-genre, avec les autres filtres ; un disque sans sous-genre connu n’en a aucun', () => {
+  const ids = Object.keys(AL),
+    trap = albumsFiltered(ids, { ...NOFILTER, genre: 'trap' }, {});
+  assert.ok(trap.length > 20);
+  assert.ok(trap.every(al => genresOf(al).includes('trap')));
+  const annee = String(AL[trap[0]].y);
+  assert.ok(
+    albumsFiltered(ids, { ...NOFILTER, genre: 'trap', year: annee }, {}).every(al => String(AL[al].y) === annee)
+  );
+  const sons = soundsToRate(ids, [], { ...NOFILTER, genre: 'drill' }, () => false);
+  assert.ok(sons.length && sons.every(s => genresOf(S[s].al).includes('drill')));
+  // le sous-genre compte pour « Aucun album avec ces filtres », pas sur le bouton « Filtres »
+  assert.equal(activeCount({ ...NOFILTER, genre: 'trap' }), 1);
+  assert.equal(panelCount({ ...NOFILTER, genre: 'trap' }), 0);
 });

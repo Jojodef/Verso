@@ -47,7 +47,8 @@ function typographic(x, al, p) {
 
 /** makeCovers(anisotropy, done) : `done()` est appelé quand une image est arrivée (il faut redessiner la scène). */
 export function makeCovers(anisotropy, done) {
-  const all = new Map(); // album → { tex, x, ok, dead }
+  const all = new Map(), // album → { tex, x, ok, dead }
+    pending = new Set(); // les images encore attendues
   let palette = null;
 
   const paint = (al, c) => {
@@ -61,7 +62,13 @@ export function makeCovers(anisotropy, done) {
     const im = new Image();
     im.crossOrigin = 'anonymous';
     im.decoding = 'async';
+    let fini;
+    const attente = new Promise(ok => (fini = ok));
+    pending.add(attente);
+    attente.then(() => pending.delete(attente));
+    im.onerror = fini; // la typographique est déjà là
     im.onload = () => {
+      fini();
       if (c.dead) return;
       const k = Math.max(SIZE / im.naturalWidth, SIZE / im.naturalHeight),
         w = im.naturalWidth * k,
@@ -71,10 +78,11 @@ export function makeCovers(anisotropy, done) {
       c.tex.needsUpdate = true;
       done();
     };
-    im.src = src; // en cas d'erreur, la typographique est déjà là
+    im.src = src;
   };
 
   return {
+    ready: () => Promise.all(pending),
     /** Texture de la pochette d'un album : la typographique tout de suite, l'image dès qu'elle arrive. */
     get(al) {
       let c = all.get(al);

@@ -405,17 +405,35 @@ function pochette(g, d, x, y, c, noir) {
   g.strokeRect(x + 1, y + 1, c - 2, c - 2);
 }
 
+/** Le pied d'une carte, de x à x + large : le disque de palier en miniature, le pseudo, le palier et la marque. */
+function pied(g, d, x, large, y, r) {
+  disc(g, x + r, y, r, d.tier[1]);
+  g.textAlign = 'left';
+  g.fillStyle = CREAM;
+  fit(g, font, '@' + d.me, r * 1.3, large - 320);
+  g.fillText('@' + d.me, x + 2 * r + 20, y - r * 0.36);
+  g.fillStyle = mix(HUE[d.tier[1]], INK, 0.25);
+  g.font = ui(r * 0.68, 600);
+  g.fillText(d.tier[2], x + 2 * r + 20, y + r * 0.68);
+  marque(g, x + large, y, r * 1.2, true);
+}
+
+/** Le titre d'une carte en lettres écartées, et son sous-titre ambré. */
+function entete(g, titre, sous, P, story) {
+  g.fillStyle = CREAM;
+  g.font = font(story ? 54 : 44);
+  espace(g, titre, W / 2, P.titre, story ? 16 : 13);
+  g.fillStyle = mix(AMBER, CREAM, 0.3);
+  g.font = ui(story ? 27 : 23, 700);
+  espace(g, sous.toUpperCase(), W / 2, P.sous, 5);
+}
+
 function top9(g, d, format) {
   const P = TOP9[format],
     { c, gap, x } = P,
     large = 3 * c + 2 * gap;
 
-  g.fillStyle = CREAM;
-  g.font = font(format === 'story' ? 54 : 44);
-  espace(g, 'MON TOP 9', W / 2, P.titre, format === 'story' ? 16 : 13);
-  g.fillStyle = mix(AMBER, CREAM, 0.3);
-  g.font = ui(format === 'story' ? 27 : 23, 700);
-  espace(g, d.sous.toUpperCase(), W / 2, P.sous, 5);
+  entete(g, 'MON TOP 9', d.sous, P, format === 'story');
 
   P.rangs.forEach((bas, rang) => {
     etagere(g, x - 36, bas, large + 72);
@@ -426,17 +444,56 @@ function top9(g, d, format) {
     }
   });
 
-  // le pied : le disque de palier, le pseudo, la marque
-  const bord = x - 36;
-  disc(g, bord + P.r, P.pied, P.r, d.tier[1]);
-  g.textAlign = 'left';
-  g.fillStyle = CREAM;
-  fit(g, font, '@' + d.me, P.r * 1.3, large - 250);
-  g.fillText('@' + d.me, bord + 2 * P.r + 20, P.pied - P.r * 0.36);
-  g.fillStyle = mix(HUE[d.tier[1]], INK, 0.25);
-  g.font = ui(P.r * 0.68, 600);
-  g.fillText(d.tier[2], bord + 2 * P.r + 20, P.pied + P.r * 0.68);
-  marque(g, bord + large + 72, P.pied, P.r * 1.2, true);
+  pied(g, d, x - 36, large + 72, P.pied, P.r);
+}
+
+/* ── « ma pièce » : le Disquaire en 3D (world/film.js), dans le même habit que les cartes. { me, tier, titre, artiste } ── */
+
+/** La place laissée à la scène : `lift` la monte (pixels de l'image), `margin` recule la caméra. */
+export const PIECE = { story: { lift: 46, margin: 1.11 }, carre: { lift: -22, margin: 1.36 } };
+/* titre, sous-titre et ligne de la platine en haut ; le pied en bas */
+const HABIT = {
+  story: { titre: 290, sous: 348, platine: 396, pied: 1476, r: 34, x: 52 },
+  carre: { titre: 68, sous: 110, platine: 152, pied: 1014, r: 30, x: 124 },
+};
+
+/** Un voile sombre sous le texte : dense du bord de l'image jusqu'à `plein`, éteint à `fin`. */
+function voile(g, bord, plein, fin) {
+  const v = g.createLinearGradient(0, bord, 0, fin);
+  v.addColorStop(0, alpha(INK, 0.94));
+  v.addColorStop((plein - bord) / (fin - bord), alpha(INK, 0.76));
+  v.addColorStop(1, alpha(INK, 0));
+  g.fillStyle = v;
+  g.fillRect(0, Math.min(bord, fin), W, Math.abs(fin - bord));
+}
+
+export function drawPiece(g, scene, d, format) {
+  const h = hauteur(format),
+    P = HABIT[format];
+  g.save();
+  g.setTransform(g.canvas.width / W, 0, 0, g.canvas.height / h, 0, 0);
+  g.textBaseline = 'middle';
+  fond(g, h, h / 2 - PIECE[format].lift); // la lampe, derrière la pièce
+  g.drawImage(scene, 0, 0, W, h);
+  // le grain passe sous le texte et la scène reste nette entre les deux voiles
+  g.globalAlpha = 0.45;
+  g.fillStyle = g.createPattern(grainOf(1), 'repeat');
+  g.fillRect(0, 0, W, h);
+  g.globalAlpha = 1;
+  voile(g, 0, P.platine, P.platine + 80);
+  voile(g, h, P.pied - P.r - 20, P.pied - P.r - 110);
+
+  entete(g, 'MON DISQUAIRE', d.titre ? 'Sur la platine' : d.tier[2], P, format === 'story');
+  if (d.titre) {
+    const ligne = `${d.titre} · ${d.artiste}`,
+      large = W - 2 * P.x - 40;
+    g.textAlign = 'center';
+    g.fillStyle = CREAM;
+    fit(g, s => ui(s, 600), ligne, format === 'story' ? 36 : 30, large);
+    g.fillText(lignes(g, ligne, large, 1)[0], W / 2, P.platine);
+  }
+  pied(g, d, P.x, W - 2 * P.x, P.pied, P.r);
+  g.restore();
 }
 
 export function drawCard(ctx, carte, d, format) {

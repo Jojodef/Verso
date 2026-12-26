@@ -853,18 +853,14 @@ export const videoType = sound =>
     : (sound ? AUDIO_TYPES : TYPES).find(t => MediaRecorder.isTypeSupported(t)) || null;
 
 /**
- * Enregistre l'edit en 1080 × 1920, dans le navigateur et en temps réel. `signal` annule. Renvoie { blob, ext }.
- * `sound` (facultatif) : son à enregistrer avec l'image (`track.record()`, lib/local-audio.js).
+ * Enregistre `c` pendant `dur` secondes, en temps réel : `paint(t)` y dessine chaque image. `signal` annule. Renvoie
+ * { blob, ext }. `sound` (facultatif) : son à enregistrer avec l'image (`track.record()`, lib/local-audio.js).
  * L'onglet doit rester affiché : caché, le navigateur ne dessine plus et la vidéo serait figée (erreur « hidden »).
  */
-export async function exportEdit(board, look, meta, { onProgress, signal, sound }) {
+export async function recordCanvas(c, { dur, paint, onProgress, signal, sound }) {
   const type = videoType(!!sound);
   if (!type) throw new Error('unsupported');
-  await editFonts();
-  const c = canvas(W, H),
-    ctx = c.getContext('2d', { alpha: false });
-  board.scenes.forEach(x => drawEdit(ctx, board, look, meta, x.start + x.dur - 0.01)); // prépare décors et objets
-  drawEdit(ctx, board, look, meta, 0);
+  paint(0);
   const stream = c.captureStream(30);
   if (sound) stream.addTrack(sound.media);
   const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 12_000_000 }),
@@ -879,13 +875,13 @@ export async function exportEdit(board, look, meta, { onProgress, signal, sound 
     rec.start(500);
     await new Promise((ok, ko) => {
       const t0 = performance.now();
-      sound?.begin(board.dur);
+      sound?.begin(dur);
       const step = now => {
         if (signal.aborted) return ko(new DOMException('annulé', 'AbortError'));
         const t = Math.max(0, (now - t0) / 1000);
-        if (t >= board.dur) return ok();
-        drawEdit(ctx, board, look, meta, t);
-        onProgress(t / board.dur);
+        if (t >= dur) return ok();
+        paint(t);
+        onProgress(t / dur);
         requestAnimationFrame(step);
       };
       onHide = () => document.hidden && ko(new Error('hidden'));
@@ -899,7 +895,21 @@ export async function exportEdit(board, look, meta, { onProgress, signal, sound 
     if (rec.state !== 'inactive') rec.stop();
     stream.getTracks().forEach(x => x.stop());
     sound?.end();
-    freeScale(1);
   }
   return { blob: new Blob(parts, { type: type.split(';')[0] }), ext: type.includes('mp4') ? 'mp4' : 'webm' };
+}
+
+/** Enregistre l'edit en 1080 × 1920, dans le navigateur (voir recordCanvas). */
+export async function exportEdit(board, look, meta, { onProgress, signal, sound }) {
+  if (!videoType(!!sound)) throw new Error('unsupported');
+  await editFonts();
+  const c = canvas(W, H),
+    ctx = c.getContext('2d', { alpha: false });
+  board.scenes.forEach(x => drawEdit(ctx, board, look, meta, x.start + x.dur - 0.01)); // prépare décors et objets
+  try {
+    const paint = t => drawEdit(ctx, board, look, meta, t);
+    return await recordCanvas(c, { dur: board.dur, paint, onProgress, signal, sound });
+  } finally {
+    freeScale(1);
+  }
 }

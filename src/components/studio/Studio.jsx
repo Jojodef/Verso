@@ -8,7 +8,7 @@ import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
 import { vinylOf } from '../../store/prestige.js';
 import { modalOpen, nm } from '../../store/selectors.js';
-import { albumOf, platterTrack, slotsOf, tvOf } from '../../store/studio.js';
+import { OSD, albumOf, platterTrack, slotsOf, tvOf } from '../../store/studio.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import StudioEditor from './StudioEditor.jsx';
@@ -88,13 +88,13 @@ export default function Studio({ head }) {
     else if (tv.kind === 'none') dispatch({ type: 'npo', al: tv.al, s: tv.s });
   };
 
-  // ce que l'écran affiche, et ce que dit le bouton : une seule ligne courte, l'écran est petit
-  const [osd, tvLabel] = {
-    off: ['CH --', 'Télé éteinte : aucun disque sur la platine'],
-    clip: ['▶CLIP', 'Voir le clip'],
-    edit: ['▶EDIT', `Voir l’edit ${tv.edit?.p} de ce disque`],
-    none: ['CH 00', 'Pas encore de clip ni d’edit : poster un edit'],
-  }[tv.kind];
+  const osd = OSD[tv.kind],
+    tvLabel = {
+      off: 'Télé éteinte : aucun disque sur la platine',
+      clip: 'Voir le clip',
+      edit: `Voir l’edit ${tv.edit?.p} de ce disque`,
+      none: 'Pas encore de clip ni d’edit : poster un edit',
+    }[tv.kind];
 
   const status = !mine
     ? null

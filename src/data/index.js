@@ -5,6 +5,7 @@ import { MEDIAS } from './medias.js';
 import { SNEP } from './certifications.js';
 import { SNEP_ALBUMS } from './certifications-albums.js';
 import { CERTIFS } from '../lib/certif.js';
+import { GENRES } from './genres.js';
 import { joinNames } from '../lib/names.js';
 import { slug } from '../lib/slug.js';
 import { FRISE as FRISE_MAIN, SORTIES as SORTIES_MAIN } from './frise-evenements.js';
@@ -83,6 +84,9 @@ export const artistIdsOf = id => {
 };
 /** Type de projet tel qu'on l'écrit : le recensement distingue la mixtape (`reel.type`), que `kd` range avec les albums. */
 export const typeOf = al => AL[al].reel?.type || AL[al].kd;
+
+/** Les sous-genres d'un disque (voir genres.js, généré) ; vide quand aucune source n'en donne. */
+export const genresOf = al => GENRES[al]?.split(' ') || [];
 /** Leurs noms, dans le même ordre. */
 export const artistNamesOf = id => {
   const main = AL[S[id] ? S[id].al : id].ar,

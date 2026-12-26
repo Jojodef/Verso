@@ -25,6 +25,7 @@ function serviceWorker() {
       // hors ligne) restent hors de la liste
       const faits = Object.keys(bundle)
         .filter(f => /^assets\/.*\.(js|css|woff2|png)$/.test(f) && !/cutout|ort[.-]|World3D/.test(f))
+        .filter(f => !bundle[f].moduleIds?.some(id => id.includes('/node_modules/three/')))
         .sort();
       const fichiers = ['/', ...[...faits, ...PUBLICS].map(f => '/' + f)];
       const version = createHash('sha256').update(fichiers.join()).update(String(bundle['index.html'].source));
