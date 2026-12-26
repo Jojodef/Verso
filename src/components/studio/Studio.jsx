@@ -209,8 +209,9 @@ export default function Studio({ head }) {
           </button>
         </div>
         <p className="mut mt-2 text-xs">
-          {slots.some(Boolean) ? 'Touche une pochette pour la voir en 3D. ' : ''}Fais glisser pour tourner autour, pince
-          ou utilise la molette pour zoomer.
+          {slots.some(Boolean) ? 'Touche une pochette pour la voir en 3D. ' : ''}
+          <span className="st-aide-s">Fais glisser pour tourner autour, pince ou utilise la molette pour zoomer.</span>
+          <span className="st-aide-d">Au doigt, touche « Explorer la 3D » pour tourner autour et zoomer.</span>
         </p>
         <p className="mut mt-1 text-xs">
           <b className="text-tx">{tier[2]}</b> au mur

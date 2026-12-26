@@ -1060,9 +1060,38 @@ button.st-rec:hover .st-in {
 }
 
 @media (max-width: 359px) {
+  .st-acts {
+    gap: 0.35rem;
+  }
   .st-acts .chip {
     flex: 1 1 auto;
     justify-content: center;
+    padding-inline: 0.55rem;
+  }
+}
+
+/* au téléphone, la pièce laisse voir ses commandes sans défiler : moins haute, et les boutons juste sous elle. La
+   retenue (22rem) compte l'en-tête, le titre et le choix, les boutons et la barre d'onglets */
+@media (max-width: 639px) {
+  .st:not(.editing) .st-view .st-room:not(.big) {
+    height: clamp(13rem, calc(100svh - 22rem), 48svh);
+  }
+  .st:not(.editing) .st-view .st-room:is(.w3, .st-wait):not(.big) {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  /* la pièce dessinée garde ses proportions : ses boutons sont en pourcentages */
+  .st:not(.editing) .st-view .st-room:not(.w3, .st-wait) {
+    width: auto;
+  }
+  .st:not(.editing) .st-info {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.5rem;
+  }
+  .st:not(.editing) .st-acts {
+    order: -1;
+    margin: 0 0 0.75rem;
   }
 }
 
@@ -1317,7 +1346,8 @@ button.st-rec:hover .st-in {
   width: 100%;
   height: 100%;
   outline: none;
-  touch-action: pan-y;
+  /* verrouillée : le doigt fait défiler (et zoome) la page ; `.explore`, plus bas, donne les gestes à la pièce */
+  touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -1425,8 +1455,58 @@ body.w3-big #app {
   font-size: 0.8rem;
 }
 .free .w3-c,
-.big .w3-c {
+.big .w3-c,
+.explore .w3-c {
   touch-action: none;
+}
+.w3.explore {
+  border-color: var(--or);
+}
+/* « Explorer / Verrouiller la 3D » : seulement là où un doigt peut toucher */
+.w3-mode {
+  position: absolute;
+  top: 0.6rem;
+  right: max(0.6rem, env(safe-area-inset-right, 0px));
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--pn) 82%, transparent);
+  color: var(--tx);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.explore .w3-mode {
+  border-color: var(--or);
+  color: var(--ot);
+}
+@media (any-pointer: coarse) {
+  .w3-mode {
+    display: inline-flex;
+  }
+}
+@media (max-width: 359px) {
+  .w3-mode {
+    top: 0.35rem;
+    right: 0.35rem;
+    min-height: 2.25rem;
+    padding: 0 0.65rem;
+    font-size: 0.75rem;
+  }
+}
+.st-aide-d {
+  display: none;
+}
+@media (pointer: coarse) {
+  .st:has(.w3) .st-aide-s {
+    display: none;
+  }
+  .st:has(.w3) .st-aide-d {
+    display: inline;
+  }
 }
 
 /* une fenêtre recouvre la pièce : rien n'y tourne pour personne (et son flou serait recalculé à chaque image) */
