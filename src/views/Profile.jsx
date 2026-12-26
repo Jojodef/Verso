@@ -1,6 +1,6 @@
 /* Profil : l'identité, le disque de palier en 3D et les chiffres clés, puis cinq rubriques. `st.tab` dit laquelle, et
    laquelle de ses pages (GROUPS) : toute l'app peut y mener par `nav({ v: 'prof', tab: 'f' })`. */
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { S, O, RK, XP } from '../data/index.js';
 import { rename } from '../lib/social.js';
 import { fmt } from '../lib/format.js';
@@ -10,19 +10,22 @@ import { useSocial } from '../store/useSocial.js';
 import { EDA, badges, keysOf, rk } from '../store/selectors.js';
 import { vinylOf } from '../store/prestige.js';
 import { recapOf } from '../store/recap.js';
-import { PSEUDO, ago, cleanPseudo, friendsOf, receivedOf } from '../store/social.js';
+import { PSEUDO, cleanPseudo, friendsOf, receivedOf } from '../store/social.js';
+import { NOTRI, trier } from '../store/notes.js';
 import { SLOTS, bestOf } from '../store/studio.js';
 import ArtistLink from '../components/ArtistLink.jsx';
 import { EdGrid } from '../components/cards/EdCard.jsx';
 import KeyTile from '../components/cards/KeyTile.jsx';
 import { NoteRow } from '../components/cards/SongRow.jsx';
 import { Rules } from '../components/Prestige.jsx';
+import NotesList from '../components/NotesList.jsx';
 import { ProposalsTab } from '../components/Proposals.jsx';
 import ScrollTabs from '../components/ScrollTabs.jsx';
 import Trophy from '../components/Trophy.jsx';
 import Feed from '../components/social/Feed.jsx';
 import { Avatar, Bdg, Empty, Hb } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
+import MaDate from '../components/ui/NoteDate.jsx';
 import { RateRow, Vin } from '../components/ui/Vinyl.jsx';
 
 const nbAlbums = a => a.filter(k => k[0] === 'a').length;
@@ -67,7 +70,7 @@ const GROUPS = [
   ],
 ];
 
-/** Notes, favoris, écoutés ou liste d'envies en liste compacte, filtrable Tout / Albums / Sons. */
+/** Favoris, écoutés ou liste d'envies en liste compacte, filtrable Tout / Albums / Sons. */
 function KeyList({ keys, none, extra }) {
   const { st, dispatch } = useApp();
   if (!keys.length) return none;
@@ -277,47 +280,6 @@ function Recap() {
   );
 }
 
-/** Mes avis écrits, le plus récent d'abord. */
-function MyReviews() {
-  const { st, dispatch } = useApp();
-  const nav = useNav();
-  const L = Object.entries(st.sr)
-    .filter(([, x]) => x.text)
-    .sort((a, b) => (b[1].at || '9').localeCompare(a[1].at || '9')); // sans date : il vient d'être écrit
-  if (!L.length)
-    return (
-      <Empty title="Aucun avis pour l’instant">
-        Écris-en un depuis la page d’un album, ou en notant un son : les autres membres pourront y réagir.
-      </Empty>
-    );
-  return (
-    <ul className="slist un max-w-3xl">
-      {L.map(([k, x]) => (
-        <NoteRow key={k} k={k}>
-          {st.r[k] ? (
-            <span className="mt-1 block">
-              <Vin v={st.r[k]} z=".9rem" />
-            </span>
-          ) : null}
-          <p className="so-txt mt-1.5 text-sm">{x.text}</p>
-          <p className="so-acts">
-            {x.at ? <time className="mut text-xs">{ago(x.at)}</time> : null}
-            <button
-              type="button"
-              className="so-act"
-              onClick={() =>
-                k[0] === 's' ? dispatch({ type: 'rvo', s: k.slice(2) }) : nav({ v: 'al', al: k.slice(2), tb: 'a' })
-              }
-            >
-              {k[0] === 's' ? 'Modifier' : 'Voir les réactions'}
-            </button>
-          </p>
-        </NoteRow>
-      ))}
-    </ul>
-  );
-}
-
 /** Un bloc de l'aperçu : titre, contenu, et le lien vers la suite. */
 function Block({ title, to, onTo, children }) {
   return (
@@ -342,9 +304,11 @@ function Overview({ rt, fv }) {
       <Block title="Dernières notes" to="Toutes mes notes" onTo={() => tab('r')}>
         {rt.length ? (
           <ul className="slist un">
-            {rt.slice(0, 5).map(k => (
-              <NoteRow key={k} k={k} />
-            ))}
+            {trier(st, rt, NOTRI)
+              .slice(0, 5)
+              .map(k => (
+                <NoteRow key={k} k={k} />
+              ))}
           </ul>
         ) : (
           <Empty
@@ -461,6 +425,54 @@ function Pseudo() {
   );
 }
 
+/** La barre des rubriques reste sous l'en-tête pendant qu'on fait défiler. Changer de rubrique alors qu'elle est collée
+    ramène au début de la rubrique choisie, et pas au milieu. */
+function Rubriques({ tab, current, onPick }) {
+  const repere = useRef(null),
+    remonter = useRef(false);
+  // hauteur de l'en-tête (elle change avec la largeur) : la barre se colle dessous, et .pf-liste s'arrête sous les deux
+  useEffect(() => {
+    const hd = document.querySelector('.hd');
+    if (!hd) return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hd', hd.offsetHeight + 'px'));
+    ro.observe(hd);
+    return () => ro.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    if (!remonter.current) return;
+    remonter.current = false;
+    repere.current.scrollIntoView();
+  }, [tab]);
+  const choisir = k => {
+    if (k === current) return;
+    const haut = document.querySelector('.hd')?.getBoundingClientRect().bottom || 0;
+    remonter.current = repere.current.getBoundingClientRect().top < haut;
+    onPick(k);
+  };
+  return (
+    <>
+      <div ref={repere} className="pf-repere" aria-hidden="true" />
+      <div className="pf-nav">
+        <ScrollTabs
+          label="Rubriques du profil"
+          tabs={GROUPS.map(([k, t]) => [
+            k,
+            k === 'n' ? (
+              <>
+                Notes<span className="max-[359px]:sr-only"> &amp; avis</span>
+              </>
+            ) : (
+              t
+            ),
+          ])}
+          current={current}
+          onPick={choisir}
+        />
+      </div>
+    </>
+  );
+}
+
 /** En-tête : qui je suis, où j'en suis, et les deux endroits où aller. */
 function Head({ rt, fv }) {
   const { st, dispatch } = useApp();
@@ -561,13 +573,8 @@ export default function Profile() {
 
   const body = {
     a: () => <Overview rt={rt} fv={fv} />,
-    r: () => (
-      <KeyList
-        keys={rt}
-        none={<Empty title="Aucune note pour l’instant">Note un album ou un son : il apparaît ici.</Empty>}
-      />
-    ),
-    v: () => <MyReviews />,
+    r: () => <NotesList vue="r" />,
+    v: () => <NotesList vue="v" />,
     f: () => (
       <KeyList
         keys={fv}
@@ -589,6 +596,7 @@ export default function Profile() {
         extra={k => (
           <div className="mt-1">
             <RateRow k={k} z="1.15rem" />
+            <MaDate k={k} className="srow-d" />
           </div>
         )}
       />
@@ -649,21 +657,7 @@ export default function Profile() {
   return (
     <>
       <Head rt={rt} fv={fv} />
-      <ScrollTabs
-        label="Rubriques du profil"
-        tabs={GROUPS.map(([k, t]) => [
-          k,
-          k === 'n' ? (
-            <>
-              Notes<span className="max-[359px]:sr-only"> &amp; avis</span>
-            </>
-          ) : (
-            t
-          ),
-        ])}
-        current={g[0]}
-        onPick={k => k !== g[0] && go(GROUPS.find(x => x[0] === k)[2][0][0])}
-      />
+      <Rubriques tab={st.tab} current={g[0]} onPick={k => go(GROUPS.find(x => x[0] === k)[2][0][0])} />
       {g[2].length > 1 ? (
         <div className="pf-sub" role="group" aria-label={g[1]}>
           {g[2].map(([k, t]) => (

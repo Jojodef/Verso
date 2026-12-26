@@ -99,7 +99,8 @@ export async function rename(uid, username) {
 
 /* ── avis des membres ── */
 
-const RATING = 'id, item_type, item_id, score, review, reviewed_at, created_at, likes_count, comments_count';
+const RATING =
+  'id, item_type, item_id, score, review, reviewed_at, listened_on, created_at, likes_count, comments_count';
 /** Mes « feu » parmi ces avis : { <id>: true }. */
 async function ownFires(uid, ids) {
   if (!uid || !ids.length) return {};

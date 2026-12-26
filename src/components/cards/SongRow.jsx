@@ -12,6 +12,7 @@ import { useNav } from '../../store/useNav.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import { CertTag } from '../DetailParts.jsx';
 import Icon from '../ui/Icon.jsx';
+import MaDate from '../ui/NoteDate.jsx';
 import { Cover } from '../ui/Media.jsx';
 import { Vin } from '../ui/Vinyl.jsx';
 import { Heart } from './Tiles.jsx';
@@ -106,8 +107,8 @@ export default function SongRow({ id, leaving = false }) {
   );
 }
 
-/** Un album ou un son du profil (`k` = 'a:…' ou 's:…') : la même ligne, avec ma note à droite s'il en a une. `children` :
-    sous les artistes, à la place de la note de droite (vinyles cliquables des « Écoutés »). */
+/** Un album ou un son du profil (`k` = 'a:…' ou 's:…') : la même ligne, avec ma note à droite et sa date s'il en a une.
+    `children` : sous les artistes, à la place des deux (vinyles cliquables des « Écoutés », note d'un membre). */
 export function NoteRow({ k, children }) {
   const { st } = useApp();
   const nav = useNav();
@@ -130,7 +131,7 @@ export function NoteRow({ k, children }) {
             <ArtistLinks id={id} />
           </span>
         </p>
-        {children}
+        {children || <MaDate k={k} className="srow-d" />}
       </div>
       {!children && st.r[k] ? (
         <div className="srow-ma">

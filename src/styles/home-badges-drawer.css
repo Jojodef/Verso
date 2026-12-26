@@ -438,6 +438,12 @@ body[data-v='home']::before {
 .srow-ar {
   min-width: 0;
 }
+.srow-d {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--mut);
+  font-size: 0.75rem;
+}
 .srow-st {
   margin-top: 0.2rem;
   font-size: 0.75rem;

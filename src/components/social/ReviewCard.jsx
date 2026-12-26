@@ -11,6 +11,7 @@ import { useSocial } from '../../store/useSocial.js';
 import { ArtistLinks } from '../ArtistLink.jsx';
 import Icon from '../ui/Icon.jsx';
 import { Avatar, Cover } from '../ui/Media.jsx';
+import { Jour } from '../ui/NoteDate.jsx';
 import { Vin } from '../ui/Vinyl.jsx';
 import { Confirm, MemberLink } from './parts.jsx';
 
@@ -155,7 +156,10 @@ export default function ReviewCard({ review: r, subject = false, flat = false })
           <MemberLink u={r.u} />
           {subject ? <span className="mut text-sm">a {r.text ? 'donné son avis' : 'noté'}</span> : null}
           {!subject && r.v ? <Vin v={r.v} z=".85rem" /> : null}
-          <time className="mut text-xs">{ago(r.at)}</time>
+          <time className="mut text-xs" dateTime={r.at}>
+            {ago(r.at)}
+          </time>
+          <Jour mot="Écouté" iso={r.ecoute} />
         </p>
         {subject ? (
           <div className="so-sub">

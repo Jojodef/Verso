@@ -87,6 +87,84 @@
   padding-inline: 0.5rem;
   white-space: nowrap;
 }
+/* les rubriques restent sous l'en-tête (--hd : sa hauteur, posée par Profile.jsx) */
+.pf-nav {
+  position: sticky;
+  top: calc(var(--hd, 4rem) + env(safe-area-inset-top, 0px) - 1px);
+  z-index: 30;
+  margin-bottom: 1rem;
+  background: var(--paper);
+}
+.pf-nav .ptabs {
+  margin-bottom: 0;
+}
+.pf-repere,
+.pf-liste {
+  scroll-margin-top: calc(var(--hd, 4rem) + env(safe-area-inset-top, 0px));
+}
+/* la liste s'arrête sous l'en-tête et la barre des rubriques */
+.pf-liste {
+  scroll-margin-top: calc(var(--hd, 4rem) + env(safe-area-inset-top, 0px) + 3.25rem);
+}
+/* Notes & avis : tri, note et artiste, puis les pages */
+.pf-barre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  max-width: 48rem;
+  margin-bottom: 0.75rem;
+}
+.pf-barre .fi {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--r-ctl);
+  font-size: 1rem; /* plus petit, iOS agrandit la page à la saisie */
+}
+.pf-barre .fsel select {
+  padding-inline: 0.65rem 1.6rem;
+}
+@media (min-width: 360px) {
+  .pf-barre {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); /* « Moins bonne note » en entier */
+  }
+  .pf-art {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 640px) {
+  .pf-barre {
+    grid-template-columns: 12rem 12rem minmax(0, 1fr);
+  }
+  .pf-art {
+    grid-column: auto;
+  }
+}
+.pf-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: 48rem;
+  margin-top: 1.25rem;
+}
+.pf-pages p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.pf-pages .mut {
+  font-size: 0.75rem;
+}
+.pf-pages .btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 /* les pages d'une rubrique : un sélecteur d'un seul tenant */
 .pf-sub {
   display: flex;

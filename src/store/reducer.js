@@ -22,12 +22,14 @@ import { isClassic } from './artists.js';
 import { cleanEdit, loadLocalEdits } from './edits.js';
 import { cleanKey, cleanStudio, loadStudio } from './studio.js';
 import { NOFILTER } from './filters.js';
+import { NOTRI, dater } from './notes.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
 /** Profil vide : sans compte, ou compte tout neuf. */
 const blank = () => ({
   r: {},
   sr: {}, // avis écrits et dates d'écoute, sons et albums : { 's:<son>': { text, date, at } } (at = date de publication)
+  rd: {}, // date de chaque note, avis ou écoute : { 'a:al2': <ISO> } (created_at du compte ; voir dater, notes.js)
   l: {},
   f: {},
   q: {},
@@ -91,6 +93,7 @@ export const initialState = () => ({
   sf: 'todo', // « Voir tout » des sons : 'todo' (à noter) ou 'done' (notés)
   ef: 'all',
   pk: 'all',
+  nt: NOTRI, // Profil → Notes & avis : tri, filtres et page (notes.js)
   fi: NOFILTER, // filtres de « Découvrir » et « Voir tout » (voir filters.js)
   hv: 'all', // format montré par « Sélection » sur Découvrir : 'all', 'albums' ou 'sons'
   // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil
@@ -195,6 +198,12 @@ const studioChanged = ({ studioEdit: d, studio }) =>
 const leaveStudio = st => ({ studioEdit: null, studioKept: studioChanged(st) ? st.studioEdit : st.studioKept });
 
 export function reducer(st, a) {
+  const n = reduire(st, a);
+  // les dates ne suivent que les notes et les avis : rien à recalculer pour le reste
+  return n.r === st.r && n.sr === st.sr && n.rd === st.rd ? n : dater(n);
+}
+
+function reduire(st, a) {
   switch (a.type) {
     case 'go': {
       const { v, al, tab, s, tb, k } = a;
@@ -717,7 +726,9 @@ export function reducer(st, a) {
       const prev = st.sr[key];
       if ((prev?.text || '') !== text || (prev?.date || '') !== date) {
         const sr = { ...st.sr };
-        if (text || date) sr[key] = { text, date };
+        // la publication ne change de date que si le texte change, comme dans la base
+        const at = text === prev?.text ? prev.at : new Date().toISOString();
+        if (text || date) sr[key] = text ? { text, date, at } : { text, date };
         else delete sr[key];
         n.sr = sr;
         if (text && text !== prev?.text) n = lg(n, 'Tu as donné ton avis sur « ' + S[s].t + ' »');
@@ -782,6 +793,7 @@ export function reducer(st, a) {
           xp: a.xp,
           r: a.r,
           sr: a.sr,
+          rd: a.rd || {},
           f: a.f,
           q: a.q,
           l: a.l,

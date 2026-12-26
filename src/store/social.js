@@ -41,7 +41,8 @@ export const isBlocked = (st, id) => st.so.bl.some(b => b.id === id);
 export const isHidden = (st, who, id) => isBlocked(st, who) || st.so.sig.includes(id);
 
 const TYPE = { album: 'a:', single: 's:' };
-/** Ligne `ratings` d'un membre → { id, uid, u, xp, k: 'a:…' | 's:…', v: note ou 0, text, at, n: commentaires, fire }. */
+/** Ligne `ratings` d'un membre → { id, uid, u, xp, k: 'a:…' | 's:…', v: note ou 0, text, at, ecoute: date d'écoute ou '',
+ *  noted: date de la note, n: commentaires, fire }. */
 export function toReview(x, own = {}) {
   const k = cleanKey((TYPE[x?.item_type] || '') + x?.item_id),
     who = toMember(x?.profiles && { id: x.user_id, ...x.profiles });
@@ -57,6 +58,8 @@ export function toReview(x, own = {}) {
     v,
     text,
     at: (text && x.reviewed_at) || x.created_at,
+    ecoute: x.listened_on || '',
+    noted: x.created_at,
     n: num(x.comments_count),
     fire: Math.max(0, num(x.likes_count) - (own[x.id] ? 1 : 0)), // ceux des autres ; le mien est dans `on`
     on: !!own[x.id],
