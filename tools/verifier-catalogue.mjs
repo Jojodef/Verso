@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Contrôle la structure du catalogue (hors ligne, instantané) : npm run verifier
    À lancer après chaque import. Code de sortie 1 s'il y a une erreur ; les « à compléter » ne bloquent pas. */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { AL, ARTISTES, O, P, S, artistIdsOf } from '../src/data/index.js';
 import { PHOTOS } from '../src/data/photos.js';
 import { PHOTOS_MAISON } from '../src/data/photos-maison.js';
@@ -181,6 +181,12 @@ for (const c of new Set(cles.filter((c, i) => !c || cles.indexOf(c) !== i)))
   err(c || '?', 'événement en double ou sans clé (sync-auto.js)');
 
 const artistesReels = new Set(Object.keys(AL).flatMap(id => (AL[id].reel ? artistIdsOf(id) : [])));
+// un fichier déposé dans public/artistes/ n'est pris en compte que s'il porte le nom d'un artiste
+for (const f of readdirSync(new URL('../public/artistes', import.meta.url))) {
+  if (f.startsWith('.') || f.endsWith('.md')) continue;
+  const m = /^([a-z0-9-]+)\.(webp|png|jpg)$/.exec(f);
+  if (!m || !slugsReels.has(m[1])) err('public/artistes', `${f} : attendu <identifiant d'artiste>.webp, .jpg ou .png`);
+}
 // photos fournies à la main : un artiste du catalogue, et le fichier doit être là
 for (const [id, p] of Object.entries(PHOTOS_MAISON)) {
   if (!slugsReels.has(id)) err('photos-maison', `${id} n'est pas un artiste du catalogue`);

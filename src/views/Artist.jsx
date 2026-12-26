@@ -1,12 +1,13 @@
 /* Page d'un artiste : présentation, albums et singles, frise horizontale de ses projets, chiffres et thèmes, meilleures punchlines.
    Infos : seulement MusicBrainz / Wikipedia et la frise sourcée ; punchlines : celles des membres. */
 import { useState } from 'react';
-import { AL } from '../data/index.js';
-import { PHOTOS_MAISON } from '../data/photos-maison.js';
+import { AL, genresOf } from '../data/index.js';
+import { photoOf } from '../lib/artist-photo.js';
 import { fk, note } from '../lib/format.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { artistInfo } from '../store/artists.js';
+import { SOUS_GENRES } from '../store/filters.js';
 import { avg, plVotes, rankPl, songsWithPl } from '../store/selectors.js';
 import ArtistTimeline from '../components/ArtistTimeline.jsx';
 import { PlCard } from '../components/Proposals.jsx';
@@ -33,22 +34,46 @@ function Stack({ albums }) {
   );
 }
 
-/** Photo fournie pour l'artiste : portrait 4:5, calé en haut pour ne jamais couper la tête. */
-function Portrait({ photo, nom }) {
+/** Photo de l'artiste en bannière : fondue dans le fond, cadrée sur le visage quand on sait où il est, sinon par le haut. */
+function Banner({ photo, nom, onError, children }) {
+  // photo libre : `at` donne le visage, qui reste ainsi dans le cadre quelle que soit sa forme
+  const position = !photo.own && photo.at ? `${photo.at[0] * 100}% ${photo.at[1] * 100}%` : undefined;
   return (
-    <figure className="ar-photo">
-      <div className="ar-photo-c">
-        <img
-          className="h-full w-full object-cover object-top"
-          src={photo.img}
-          alt={'Portrait de ' + nom}
-          width="662"
-          height="828"
-        />
+    <figure>
+      <div className="ar-bn">
+        <div className="ar-bn-pic">
+          <img
+            className="h-full w-full object-cover object-top"
+            style={{ objectPosition: position }}
+            src={photo.img}
+            alt={'Photo de ' + nom}
+            onError={onError}
+          />
+        </div>
+        <div className="ar-bn-body">{children}</div>
       </div>
-      {photo.credit ? <figcaption className="mut mt-2 text-center text-xs">{photo.credit}</figcaption> : null}
+      {photo.credit ? (
+        <figcaption className="mut mt-1 text-right text-xs">
+          {photo.page ? (
+            <a href={photo.page} target="_blank" rel="noopener noreferrer">
+              {photo.credit}
+            </a>
+          ) : (
+            photo.credit
+          )}
+        </figcaption>
+      ) : null}
     </figure>
   );
+}
+
+/** Sous-genres des disques de l'artiste, les plus fréquents d'abord ; sans aucun, ses genres. */
+function tagsDe(albums, genres) {
+  const n = new Map();
+  for (const al of albums) for (const g of genresOf(al)) n.set(g, (n.get(g) || 0) + 1);
+  const noms = new Map(SOUS_GENRES);
+  const tags = [...n].sort((a, b) => b[1] - a[1]).map(([g]) => noms.get(g));
+  return tags.length ? tags.slice(0, 4) : genres;
 }
 
 function Stat({ n, label, children }) {
@@ -112,6 +137,7 @@ export default function Artist() {
   const nav = useNav();
   const [allGuests, setAllGuests] = useState(false);
   const [deborde, setDeborde] = useState(false); // les disques ne tiennent pas tous à l'écran
+  const [broken, setBroken] = useState(''); // adresse d'une photo qui n'a pas chargé
   const info = artistInfo(st.ar);
   if (!info)
     return (
@@ -152,6 +178,28 @@ export default function Artist() {
   // sans date de début connue, on ne dit ni depuis quand, ni depuis combien d'années
   const ans = debut ? (fin || new Date().getFullYear()) - debut : 0;
   const lieu = lieuDe(reel?.zone, reel?.pays);
+  const found = photoOf(st.ar);
+  const photo = found && found.img !== broken ? found : null; // une photo qui ne charge pas : en-tête sans photo
+  const entete = (
+    <>
+      <p className="mut meta text-sm">
+        Artiste{lieu ? ` · ${lieu}` : ''}
+        {debut ? (fin ? ` · actif de ${debut} à ${fin}` : ` · actif depuis ${debut}`) : ''}
+        {ans > 0 ? ` (${ans} an${ans > 1 ? 's' : ''})` : ''}
+      </p>
+      <h1 className="dp ar-nom">{nom}</h1>
+      <p className="mt-1 text-sm">
+        {albums.length} {surVerso}
+      </p>
+      <p className="mt-2 flex flex-wrap items-center gap-2">
+        {tagsDe(albums, genres).map(g => (
+          <span key={g} className="chip">
+            {g}
+          </span>
+        ))}
+      </p>
+    </>
+  );
 
   return (
     <>
@@ -159,47 +207,37 @@ export default function Artist() {
         <button onClick={() => nav({ v: 'home' })}>Découvrir</button> › <span>{nom}</span>
       </nav>
 
-      <section className="ar-hero">
-        {Object.hasOwn(PHOTOS_MAISON, st.ar) ? (
-          <Portrait photo={PHOTOS_MAISON[st.ar]} nom={nom} />
-        ) : (
+      {photo ? (
+        <Banner key={photo.img} photo={photo} nom={nom} onError={() => setBroken(photo.img)}>
+          {entete}
+        </Banner>
+      ) : (
+        <section className="ar-hero">
           <Stack albums={albums} />
-        )}
-        <div className="min-w-0 flex-1" style={{ minWidth: 'min(100%,18rem)' }}>
-          <p className="mut meta text-sm">
-            Artiste{lieu ? ` · ${lieu}` : ''}
-            {debut ? (fin ? ` · actif de ${debut} à ${fin}` : ` · actif depuis ${debut}`) : ''}
-            {ans > 0 ? ` (${ans} an${ans > 1 ? 's' : ''})` : ''}
-          </p>
-          <h1 className="dp ar-nom">{nom}</h1>
-          <p className="mt-2 flex flex-wrap items-center gap-2">
-            {genres.map(g => (
-              <span key={g} className="chip">
-                {g}
+          <div className="min-w-0 flex-1" style={{ minWidth: 'min(100%,18rem)' }}>
+            {entete}
+          </div>
+        </section>
+      )}
+      {reel ? (
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed">
+          {reel.bio ? (
+            <>
+              {reel.bio.texte}{' '}
+              <span className="mut text-xs">
+                Source :{' '}
+                <a className="lnk" href={reel.bio.source} target="_blank" rel="noopener noreferrer">
+                  Wikipedia
+                </a>
+                , {reel.bio.licence}.
               </span>
-            ))}
-          </p>
-          {reel ? (
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed">
-              {reel.bio ? (
-                <>
-                  {reel.bio.texte}{' '}
-                  <span className="mut text-xs">
-                    Source :{' '}
-                    <a className="lnk" href={reel.bio.source} target="_blank" rel="noopener noreferrer">
-                      Wikipedia
-                    </a>
-                    , {reel.bio.licence}.
-                  </span>
-                </>
-              ) : (
-                <span className="mut">Pas de présentation trouvée pour cet artiste.</span>
-              )}
-              <Sources reel={reel} />
-            </p>
-          ) : null}
-        </div>
-      </section>
+            </>
+          ) : (
+            <span className="mut">Pas de présentation trouvée pour cet artiste.</span>
+          )}
+          <Sources reel={reel} />
+        </p>
+      ) : null}
 
       <section className="mt-10" aria-labelledby="ar-disco">
         <div className="mb-1 flex flex-wrap items-end gap-x-4 gap-y-1">

@@ -1,4 +1,4 @@
-/* Verso · src/styles/artist.css   Pages d'artistes : lien d'un nom, en-tête avec pile de pochettes ou portrait, rangée
+/* Verso · src/styles/artist.css   Pages d'artistes : lien d'un nom, en-tête avec bannière photo ou pile de pochettes, rangée
    d'albums, chiffres, frise.
    Couleurs : uniquement les variables du thème (--pn, --line, --tx, --mut, --or, --ot, --b1…, --u1…). */
 
@@ -86,24 +86,70 @@
   margin-right: -2.5rem;
 }
 
-/* photo fournie (data/photos-maison.js) : portrait détouré sur une lueur ambre, centré sur petit écran */
-.ar-photo {
-  flex: none;
-  width: 12.5rem;
+/* bannière photo (lib/artist-photo.js) : la photo se fond dans le charbon. Petit écran : photo en haut, le nom sur son
+   bas fondu ; dès 640 px : le texte à gauche sur fond plein, la photo à droite (jamais de texte sur la photo nette) */
+.ar-bn {
+  position: relative;
+  isolation: isolate;
 }
-.ar-photo-c {
-  aspect-ratio: 4 / 5;
+.ar-bn-pic {
+  position: relative;
+  height: min(24rem, 112vw);
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  background:
-    radial-gradient(75% 60% at 50% 32%, color-mix(in srgb, var(--or) 34%, transparent), transparent 72%), var(--pn);
-  box-shadow: 0 14px 28px var(--shadow);
+  /* pas d'arrondi : les bords se fondent, et un coin arrondi laisserait filer un liseré */
+  /* la lueur ne se voit que derrière une photo détourée */
+  background: radial-gradient(70% 60% at 50% 35%, color-mix(in srgb, var(--or) 30%, transparent), transparent 75%);
 }
-@media (max-width: 639px) {
-  .ar-photo {
-    width: min(15rem, 70vw);
-    margin-inline: auto;
+.ar-bn-pic img {
+  filter: sepia(0.22) saturate(0.95) brightness(0.95);
+}
+/* teinte ambre et fondus vers le fond */
+.ar-bn-pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      var(--paper) 0,
+      color-mix(in srgb, var(--paper) 93%, transparent) 5.5rem,
+      color-mix(in srgb, var(--paper) 55%, transparent) 8.5rem,
+      transparent 13rem
+    ),
+    linear-gradient(to right, var(--paper), transparent 14%, transparent 86%, var(--paper)),
+    linear-gradient(to bottom, var(--paper), transparent 12%), color-mix(in srgb, var(--or) 9%, transparent);
+}
+.ar-bn-body {
+  position: relative;
+  margin-top: -5rem;
+  text-shadow: 0 1px 8px var(--paper);
+}
+@media (min-width: 640px) {
+  .ar-bn {
+    display: flex;
+    align-items: flex-end;
+    min-height: 24rem;
+  }
+  .ar-bn-pic {
+    position: absolute;
+    inset: 0 0 0 46%;
+    height: auto;
+    z-index: -1;
+  }
+  .ar-bn-pic::after {
+    background:
+      linear-gradient(to right, var(--paper), color-mix(in srgb, var(--paper) 60%, transparent) 14%, transparent 38%),
+      linear-gradient(to left, var(--paper), transparent 12%), linear-gradient(to top, var(--paper), transparent 30%),
+      linear-gradient(to bottom, var(--paper), transparent 12%), color-mix(in srgb, var(--or) 9%, transparent);
+  }
+  .ar-bn-body {
+    width: 46%;
+    margin-top: 0;
+    padding-bottom: 1.25rem;
+  }
+  .ar-bn-body .ar-nom {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
   }
 }
 

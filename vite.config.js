@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -40,6 +40,8 @@ function serviceWorker() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), serviceWorker()],
+  // photos d'artistes déposées : lues à la construction (au lancement en développement), voir src/lib/artist-photo.js
+  define: { __PHOTOS_DEPOSEES__: JSON.stringify(readdirSync(new URL('public/artistes', import.meta.url))) },
   worker: { format: 'es' }, // le détourage (src/lib/cutout.worker.js) charge son moteur en module
   optimizeDeps: { include: ['onnxruntime-web/wasm'] },
 });
