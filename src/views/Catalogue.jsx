@@ -8,7 +8,7 @@ import { useApp } from '../store/AppContext.jsx';
 import { songsWithPl } from '../store/selectors.js';
 import { FL, albumsOf, songsOf } from '../store/selection.js';
 import { activeCount, albumsFiltered, soundsRated, soundsToRate, wantsRated } from '../store/filters.js';
-import { FilterButton, FilterPanel, NoMatch, useFilterPanel } from '../components/Filters.jsx';
+import { FilterButton, FilterPanel, GenreChips, NoMatch, useFilterPanel } from '../components/Filters.jsx';
 import { useNav } from '../store/useNav.js';
 import { useHideRated } from '../store/useHideRated.js';
 import { useProgressive } from '../store/useProgressive.js';
@@ -83,6 +83,7 @@ export default function Catalogue() {
         ) : null}
         <FilterButton {...panel} />
       </div>
+      <GenreChips className="gauche mb-4" />
       {panel.open ? <FilterPanel className="mb-5" /> : null}
       {wait ? (
         <ul className="slist">

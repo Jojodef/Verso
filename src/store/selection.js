@@ -4,7 +4,7 @@ import { CLASSIQUES } from '../data/classiques.js';
 import { releaseOf } from './artists.js';
 
 /** Raccourcis de l'accueil (st.hf). */
-export const FL = { all: 'Rap FR', cl: 'Classiques', new: 'Sorties récentes' };
+export const FL = { all: 'Tout', cl: 'Classiques', new: 'Sorties récentes' };
 /** Sorties des 12 derniers mois ; une date incomplète (année seule) compte à partir de son premier jour. */
 const isNew = al => Date.now() - Date.parse(releaseOf(al)) < 365 * 864e5;
 const IN = { all: () => true, new: isNew };

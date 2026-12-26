@@ -16,6 +16,8 @@ import { SNEP } from '../src/data/certifications.js';
 import { SNEP_ALBUMS } from '../src/data/certifications-albums.js';
 import { CERTIFS, certOf } from '../src/lib/certif.js';
 import { estSourceSnep } from './recensement/certifications.mjs';
+import { GENRES } from '../src/data/genres.js';
+import { SOUS_GENRES } from './recensement/genres.mjs';
 import { mediaOf } from '../src/lib/media.js';
 
 const SOLOS = JSON.parse(readFileSync(new URL('./recensement/solos.json', import.meta.url), 'utf8'));
@@ -207,6 +209,12 @@ for (const k of Object.keys(P)) {
       k,
       `punchline absente ou périmée dans supabase-schema.sql (attendu : ('${k}', ${ouverte}), puis relancer le fichier)`
     );
+}
+
+// sous-genres (genres.js, généré) : des disques du catalogue et des clés que les puces connaissent
+for (const [id, g] of Object.entries(GENRES)) {
+  if (!AL[actuel(id)]) err(id, 'sous-genre d’un disque inconnu (genres.js)');
+  if (!g.split(' ').every(k => Object.hasOwn(SOUS_GENRES, k))) err(id, `sous-genre inconnu (${g})`);
 }
 
 const reels = Object.values(AL).filter(a => a.reel);

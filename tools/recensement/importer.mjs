@@ -136,6 +136,12 @@ async function principal() {
     } catch (e) {
       console.warn(`! labels non mis à jour (${e.message}) : relance npm run recenser:labels -- --nouveaux`);
     }
+    try {
+      lancer('tools/recensement/genres.mjs', '--nouveaux'); // les filtres de sous-genres
+      mettreEnForme(['src/data/genres.js']);
+    } catch (e) {
+      console.warn(`! sous-genres non mis à jour (${e.message}) : relance npm run recenser:genres -- --nouveaux`);
+    }
   }
 
   const i = args.indexOf('--rapport');

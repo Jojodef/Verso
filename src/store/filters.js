@@ -1,8 +1,22 @@
-/* Filtres de « Découvrir » et « Voir tout » (st.fi) : type de disque, année, certification, ma note. */
-import { AL, S, typeOf } from '../data/index.js';
+/* Filtres de « Découvrir » et « Voir tout » (st.fi) : sous-genre (les puces), puis type de disque, année, certification
+   et ma note (le volet « Filtres »). */
+import { AL, S, genresOf, typeOf } from '../data/index.js';
 import { ratedOf, sansSingles, soundsOf } from './selection.js';
 
-export const NOFILTER = { type: '', year: '', cert: '', note: '' };
+export const NOFILTER = { genre: '', type: '', year: '', cert: '', note: '' };
+
+/** Les puces de sous-genre, dans l'ordre affiché ; les clés sont celles de tools/recensement/genres.mjs. */
+export const SOUS_GENRES = [
+  ['trap', 'Trap'],
+  ['drill', 'Drill'],
+  ['boombap', 'Boom bap'],
+  ['cloud', 'Cloud & plugg'],
+  ['hard', 'Hardcore'],
+  ['conscient', 'Conscient'],
+  ['pop', 'Pop rap & R&B'],
+  ['afro', 'Afro & dancehall'],
+  ['alt', 'Alternatif'],
+];
 
 const YEARS = [...new Set(Object.values(AL).map(a => String(a.y)))].sort().reverse();
 /** Nom et choix de chaque filtre ; le premier choix (vide) ne filtre rien. */
@@ -14,12 +28,17 @@ export const FILTERS = {
 };
 
 export const activeCount = f => Object.values(f).filter(Boolean).length;
+/** Ceux du volet « Filtres » seulement : le sous-genre a ses puces, toujours visibles. */
+export const panelCount = f => Object.keys(FILTERS).filter(k => f[k]).length;
 /** Une note minimale est demandée : on ne montre que des titres notés. */
 export const wantsRated = f => !!f.note && f.note !== 'none';
 /** « 2× platine » est du platine, « 3× diamant » du diamant. */
 export const family = c => c?.split('-').pop() || '';
 
-const disc = (al, f) => (!f.type || typeOf(al) === f.type) && (!f.year || String(AL[al].y) === f.year);
+const disc = (al, f) =>
+  (!f.genre || genresOf(al).includes(f.genre)) &&
+  (!f.type || typeOf(al) === f.type) &&
+  (!f.year || String(AL[al].y) === f.year);
 const certified = (o, f) => !f.cert || family(o.certification) === f.cert;
 /** `gone` : noté, et son sursis d'affichage fini (voir useHideRated). */
 const mine = (v, note, gone) => !note || (note === 'none' ? !gone : v >= +note);

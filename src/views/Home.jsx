@@ -6,7 +6,7 @@ import { useNav } from '../store/useNav.js';
 import { useHideRated } from '../store/useHideRated.js';
 import { FL, albumsOf, ratedOf, sansPochettesVues, songsOf } from '../store/selection.js';
 import { activeCount, albumsFiltered, soundsRated, soundsToRate, wantsRated } from '../store/filters.js';
-import { FilterButton, FilterPanel, NoMatch, useFilterPanel } from '../components/Filters.jsx';
+import { FilterButton, FilterPanel, GenreChips, NoMatch, useFilterPanel } from '../components/Filters.jsx';
 import { isPropKey } from '../store/proposals.js';
 import { supabase } from '../lib/supabase.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
@@ -138,6 +138,7 @@ export default function Home() {
           ))}
           <FilterButton {...panel} className="chip big" />
         </div>
+        <GenreChips className="mt-3 max-sm:mt-2" />
         {panel.open ? <FilterPanel className="mx-auto mt-3" /> : null}
       </section>
 

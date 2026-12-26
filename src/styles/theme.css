@@ -442,6 +442,45 @@ body[data-v='tr'] #toast {
   justify-self: center;
 }
 
+/* sous-genres : une ligne qu'on fait glisser sur téléphone, plusieurs ensuite. Centrée par des marges automatiques : un
+   `justify-content: center` couperait les premières puces dès que la ligne déborde. */
+.gchips {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding-block: 2px; /* le contour de focus */
+}
+.gchips::-webkit-scrollbar {
+  display: none;
+}
+.gchips .chip {
+  flex: none;
+}
+.gchips > :first-child {
+  margin-left: auto;
+}
+.gchips > :last-child {
+  margin-right: auto;
+}
+.gchips.gauche > :first-child {
+  margin-left: 0;
+}
+@media (min-width: 640px) {
+  .gchips {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .gchips > :first-child,
+  .gchips > :last-child {
+    margin-inline: 0;
+  }
+  .gchips.gauche {
+    justify-content: flex-start;
+  }
+}
+
 /* pochette à appui long (inspecteur 3D) : ni menu iOS, ni sélection, ni glisser d'image */
 .lp {
   -webkit-touch-callout: none;
