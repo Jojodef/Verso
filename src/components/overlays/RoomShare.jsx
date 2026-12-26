@@ -46,7 +46,7 @@ export default function RoomShare({ lock }) {
     theme = (st.studioEdit || st.studio).theme;
   const data = {
     me: st.me,
-    palier: tier[2],
+    tier,
     titre: key ? nm(key) : '',
     artiste: key ? artistLine(albumOf(key)) : '',
   };
