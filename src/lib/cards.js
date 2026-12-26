@@ -1,7 +1,9 @@
 /* Cartes à partager, dessinées sur <canvas> dans le navigateur, en Story (1080 × 1920) ou en carré (1080 × 1080) :
      carte « profil » : { me, tier: [seuil, vinyle, nom], xp, chiffres: [[valeur, libellé], …], badges: [texte, …] }
-     carte « top9 » :   { me, titre, disques: [{ img | null, titre, artiste }, …] } (neuf au plus)
-   En Story, tout ce qui se lit tient entre y ≈ 250 et 1520, hors des barres des réseaux. */
+     carte « top9 » :   { me, sous, tier, disques: [{ img | null, titre, artiste, cert | null }, …] } (neuf au plus)
+   Les deux ont la même ambiance : mur charbon, halo ambré, étagères de bois. En Story, tout ce qui se lit tient entre
+   y ≈ 250 et 1520, hors des barres des réseaux. */
+import { CERT_HUE } from './certif.js';
 import { AMBER, CREAM, INK, W, alpha, font, grainOf, mix } from './edit25d.js';
 
 /** [clé, nom, hauteur] */
@@ -20,41 +22,129 @@ const DISC = {
 const HUE = { none: CREAM, or: '#E8C765', platine: '#D5D9DD', diamant: '#9FD8FF' };
 const ui = (size, weight = 600) => `${weight} ${size}px "Instrument Sans", system-ui, sans-serif`;
 
+/** Les ombres d'un canvas se comptent en pixels réels : à multiplier par l'échelle (aperçu 0,5, PNG 1). */
+function ombre(g, flou, dx, dy, opacite) {
+  const k = g.canvas.width / W;
+  g.shadowColor = `rgba(0,0,0,${opacite})`;
+  g.shadowBlur = flou * k;
+  g.shadowOffsetX = dx * k;
+  g.shadowOffsetY = dy * k;
+}
+
+const rond = (g, x, y, r) => {
+  g.beginPath();
+  g.arc(x, y, r, 0, 7);
+};
+
+/** Un dégradé en diagonale d'un carré de centre (x, y) : `stops` = [[position, couleur], …]. */
+function biais(g, x, y, r, stops) {
+  const d = g.createLinearGradient(x - r, y - r, x + r, y + r);
+  stops.forEach(([p, c]) => d.addColorStop(p, c));
+  return d;
+}
+
+/** Le disque de palier : matière, sillons, puis le relief (chanfrein et reflet). */
 function disc(g, x, y, r, kind) {
   const c = g.createConicGradient(0.35, x, y),
     L = DISC[kind];
   L.forEach((v, i) => c.addColorStop(i / (L.length - 1), v));
   g.save();
-  g.shadowColor = 'rgba(0,0,0,.6)';
-  g.shadowBlur = 70 * (g.canvas.width / W);
-  g.shadowOffsetY = 26 * (g.canvas.width / W);
-  g.beginPath();
-  g.arc(x, y, r, 0, 7);
+  ombre(g, r * 0.34, r * 0.05, r * 0.12, 0.65);
+  rond(g, x, y, r);
   g.fillStyle = c;
   g.fill();
   g.restore();
   // sillons
   g.lineWidth = 1.5;
-  g.strokeStyle = kind === 'none' ? 'rgba(230,225,214,.09)' : 'rgba(20,18,14,.2)';
-  for (let q = r * 0.4; q < r - 6; q += 7) {
-    g.beginPath();
-    g.arc(x, y, q, 0, 7);
+  g.strokeStyle = kind === 'none' ? 'rgba(230,225,214,.11)' : 'rgba(20,18,14,.2)';
+  for (let q = r * 0.4; q < r - 6; q += Math.max(4, r * 0.032)) {
+    rond(g, x, y, q);
     g.stroke();
   }
+  // le chanfrein : clair en haut à gauche, sombre en bas à droite
+  g.lineWidth = Math.max(3, r * 0.035);
+  g.strokeStyle = biais(g, x, y, r, [
+    [0, 'rgba(255,255,255,.6)'],
+    [0.5, 'rgba(255,255,255,.04)'],
+    [1, 'rgba(0,0,0,.55)'],
+  ]);
+  rond(g, x, y, r - g.lineWidth / 2);
+  g.stroke();
+  // la lumière de la lampe, en haut à gauche
+  const eclat = g.createRadialGradient(x - r * 0.4, y - r * 0.45, 0, x - r * 0.4, y - r * 0.45, r * 0.95);
+  eclat.addColorStop(0, `rgba(255,248,232,${kind === 'none' ? 0.16 : 0.3})`);
+  eclat.addColorStop(1, 'rgba(255,248,232,0)');
+  g.fillStyle = eclat;
+  rond(g, x, y, r);
+  g.fill();
+  // l'étiquette, un peu enfoncée
   [
     [0.35, INK],
     [0.33, AMBER],
     [0.035, INK],
   ].forEach(([q, f]) => {
-    g.beginPath();
-    g.arc(x, y, r * q, 0, 7);
+    rond(g, x, y, r * q);
     g.fillStyle = f;
     g.fill();
   });
   g.fillStyle = INK;
   g.textAlign = 'center';
   g.font = font(r * 0.13);
-  g.fillText('VERSO/', x, y - r * 0.16);
+  if (r > 60) g.fillText('VERSO/', x, y - r * 0.16);
+}
+
+/** Une étagère de bois ambré, de x à x + w ; les objets se posent à la hauteur y. */
+function etagere(g, x, y, w) {
+  const creux = 12; // profondeur vue du dessus
+  // ce qu'elle assombrit sur le mur
+  const bas = g.createLinearGradient(0, y + 24, 0, y + 72);
+  bas.addColorStop(0, 'rgba(0,0,0,.5)');
+  bas.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = bas;
+  g.beginPath();
+  g.moveTo(x + 4, y + 24);
+  g.lineTo(x + w - 4, y + 24);
+  g.lineTo(x + w - 26, y + 72);
+  g.lineTo(x + 26, y + 72);
+  g.fill();
+  // le dessus, en perspective
+  const dessus = g.createLinearGradient(0, y - creux, 0, y + 8);
+  dessus.addColorStop(0, '#6b3d1f');
+  dessus.addColorStop(1, '#b4743f');
+  g.fillStyle = dessus;
+  g.beginPath();
+  g.moveTo(x + 16, y - creux);
+  g.lineTo(x + w - 16, y - creux);
+  g.lineTo(x + w, y + 8);
+  g.lineTo(x, y + 8);
+  g.fill();
+  // le chant
+  g.save();
+  ombre(g, 22, 0, 12, 0.5);
+  const chant = g.createLinearGradient(0, y + 8, 0, y + 26);
+  chant.addColorStop(0, '#9a5c2f');
+  chant.addColorStop(1, '#55301a');
+  g.fillStyle = chant;
+  g.fillRect(x, y + 8, w, 18);
+  g.restore();
+  g.fillStyle = 'rgba(255,214,160,.55)';
+  g.fillRect(x, y + 8, w, 2);
+  // le fil du bois
+  g.fillStyle = 'rgba(40,20,8,.18)';
+  for (let i = 0; i < 7; i++)
+    g.fillRect(x + 24 + ((i * 211) % (w - 180)), y + 13 + ((i * 5) % 10), 60 + ((i * 37) % 90), 1.5);
+}
+
+/** Des lettres écartées, centrées sur x (`letterSpacing` n'existe pas sur tous les navigateurs). */
+function espace(g, texte, x, y, ecart) {
+  const lettres = [...texte],
+    larges = lettres.map(c => g.measureText(c).width);
+  let p = x - (larges.reduce((a, b) => a + b, 0) + ecart * (lettres.length - 1)) / 2;
+  g.textAlign = 'left';
+  lettres.forEach((c, i) => {
+    g.fillText(c, p, y);
+    p += larges[i] + ecart;
+  });
 }
 
 /** Réduit le corps jusqu'à ce que le texte tienne dans `max`. */
@@ -75,25 +165,29 @@ function marque(g, x, y, size, droite) {
   g.fillText('/', x0 + w + 4, y);
 }
 
-function fond(g, h) {
+/** Le mur : charbon, une lampe ambrée centrée à la hauteur `cy`, les coins qui s'éteignent. */
+function fond(g, h, cy = h * 0.42) {
   g.fillStyle = INK;
   g.fillRect(0, 0, W, h);
-  const halo = g.createRadialGradient(W / 2, h * 0.3, 80, W / 2, h * 0.3, 900);
-  halo.addColorStop(0, alpha(AMBER, 0.34));
-  halo.addColorStop(0.5, alpha(AMBER, 0.1));
+  const halo = g.createRadialGradient(W / 2, cy, 40, W / 2, cy, 800);
+  halo.addColorStop(0, alpha(AMBER, 0.46));
+  halo.addColorStop(0.34, alpha(AMBER, 0.22));
+  halo.addColorStop(0.68, alpha(AMBER, 0.06));
   halo.addColorStop(1, alpha(AMBER, 0));
   g.fillStyle = halo;
   g.fillRect(0, 0, W, h);
-  g.strokeStyle = alpha(CREAM, 0.16);
-  g.lineWidth = 3;
-  g.strokeRect(36, 36, W - 72, h - 72);
+  const coins = g.createRadialGradient(W / 2, h / 2, h * 0.3, W / 2, h / 2, Math.hypot(W, h) / 2);
+  coins.addColorStop(0, 'rgba(0,0,0,0)');
+  coins.addColorStop(1, 'rgba(0,0,0,.45)');
+  g.fillStyle = coins;
+  g.fillRect(0, 0, W, h);
 }
 
 /* ── carte « profil » ── */
 
 const PROFIL = {
-  story: { tete: 290, disque: [575, 215], nom: 912, palier: 1032, xp: 1112, ligne: 1175, badges: 1432 },
-  carre: { tete: 100, disque: [338, 172], nom: 622, palier: 725, xp: 798, ligne: 852, badges: 0 },
+  story: { tete: 290, disque: [558, 208], nom: 924, palier: 1040, xp: 1116, ligne: 1180, badges: 1434 },
+  carre: { tete: 100, disque: [322, 162], nom: 628, palier: 726, xp: 798, ligne: 844, badges: 0 },
 };
 
 function profil(g, d, format) {
@@ -104,7 +198,10 @@ function profil(g, d, format) {
   g.font = ui(30, 700);
   g.fillStyle = mix(CREAM, INK, 0.25);
   g.fillText('MON PALIER', W - 92, P.tete + 2);
-  disc(g, W / 2, P.disque[0], P.disque[1], kind);
+  // le disque, posé sur son étagère
+  const [cy, r] = P.disque;
+  etagere(g, W / 2 - r - 110, cy + r - 2, 2 * r + 220);
+  disc(g, W / 2, cy, r, kind);
 
   g.textAlign = 'center';
   g.fillStyle = CREAM;
@@ -117,19 +214,27 @@ function profil(g, d, format) {
   g.font = ui(46, 700);
   g.fillText(`${d.xp.toLocaleString('fr-FR')} XP`, W / 2, P.xp);
 
-  // chiffres clés
-  g.fillStyle = alpha(CREAM, 0.2);
-  g.fillRect(92, P.ligne, W - 184, 3);
-  g.fillRect(92, P.ligne + 186, W - 184, 3);
+  // chiffres clés : une plaque chacun
+  const pas = (W - 184 - 40) / d.chiffres.length;
   d.chiffres.forEach(([n, label], i) => {
-    const pas = (W - 184) / d.chiffres.length,
-      x = 92 + pas * (i + 0.5);
+    const x = 92 + i * (pas + 20);
+    g.save();
+    ombre(g, 30, 0, 14, 0.45);
+    g.beginPath();
+    g.roundRect(x, P.ligne, pas, 182, 14);
+    g.fillStyle = '#232422';
+    g.fill();
+    g.restore();
+    g.strokeStyle = alpha(CREAM, 0.14);
+    g.lineWidth = 2;
+    g.stroke();
+    g.textAlign = 'center';
     g.font = font(84);
     g.fillStyle = AMBER;
-    g.fillText(String(n), x, P.ligne + 74);
+    g.fillText(String(n), x + pas / 2, P.ligne + 74);
     g.fillStyle = mix(CREAM, INK, 0.2);
     fit(g, s => ui(s), label, 28, pas - 20);
-    g.fillText(label, x, P.ligne + 146);
+    g.fillText(label, x + pas / 2, P.ligne + 142);
   });
 
   if (!P.badges) return;
@@ -168,9 +273,10 @@ function profil(g, d, format) {
 
 /* ── carte « top 9 » ── */
 
+/* titre et sous-titre ; `c` : côté d'une pochette ; x : bord gauche du mur ; `rangs` : le bas de chaque rangée */
 const TOP9 = {
-  story: { titre: 292, x: 60, y: 372, cote: 960, pied: 1412 },
-  carre: { titre: 100, x: 141, y: 160, cote: 798, pied: 0 },
+  story: { titre: 292, sous: 350, c: 272, gap: 44, x: 88, rangs: [690, 1032, 1374], pied: 1476, r: 34 },
+  carre: { titre: 70, sous: 112, c: 224, gap: 44, x: 160, rangs: [378, 658, 938], pied: 1014, r: 30 },
 };
 
 /** Découpe un texte en lignes de `max` de large, `n` au plus (la dernière finit par « … » s'il en reste). */
@@ -191,12 +297,48 @@ function lignes(g, texte, max, n) {
   });
 }
 
-/** Une pochette, entière et nue ; sans image, le titre et l'artiste écrits ; place vide en pointillés. */
-function pochette(g, d, x, y, c) {
+/** La couleur d'un disque certifié, en reflets ; sans certification, le vinyle noir. */
+function matiere(g, x, y, cert) {
+  const c = g.createConicGradient(0.2, x, y),
+    hue = cert && CERT_HUE[cert];
+  const tons = hue
+    ? [mix(hue, INK, 0.45), hue, mix(hue, '#ffffff', 0.45), hue, mix(hue, INK, 0.45), mix(hue, '#ffffff', 0.3)]
+    : ['#0f0f0e', '#3a3b38', '#111110', '#0f0f0e', '#31322f', '#111110'];
+  [...tons, tons[0]].forEach((v, i) => c.addColorStop(i / tons.length, v));
+  return c;
+}
+
+/** Le vinyle à moitié sorti, derrière la pochette, par le coin haut droit. */
+function galette(g, x, y, c, cert) {
+  const cx = x + c / 2 + 40,
+    cy = y + c / 2 - 16,
+    r = c * 0.49;
   g.save();
-  g.beginPath();
-  g.roundRect(x, y, c, c, 6);
+  ombre(g, 18, 4, 8, 0.55);
+  rond(g, cx, cy, r);
+  g.fillStyle = matiere(g, cx, cy, cert);
+  g.fill();
+  g.restore();
+  g.lineWidth = 1.2;
+  g.strokeStyle = cert ? 'rgba(20,18,14,.3)' : alpha(CREAM, 0.2);
+  for (let q = r - 4; q > r - 34; q -= 6) {
+    rond(g, cx, cy, q);
+    g.stroke();
+  }
+  rond(g, cx, cy, r);
+  g.strokeStyle = alpha(CREAM, cert ? 0.45 : 0.28);
+  g.stroke();
+}
+
+/**
+ * Une pochette posée : ombre sur le mur, tranche (haut et droite), image entière, reflet du plastique et fil clair sur le
+ * bord. Rien n'est écrit dessus ; sans image, le titre et l'artiste ; place vide en pointillés.
+ */
+function pochette(g, d, x, y, c, noir) {
   if (!d) {
+    g.save();
+    g.beginPath();
+    g.roundRect(x, y, c, c, 4);
     g.setLineDash([12, 10]);
     g.strokeStyle = alpha(CREAM, 0.22);
     g.lineWidth = 3;
@@ -204,6 +346,27 @@ function pochette(g, d, x, y, c) {
     g.restore();
     return;
   }
+  if (d.cert || noir) galette(g, x, y, c, d.cert);
+  const e = 9; // épaisseur de la pochette
+
+  g.save();
+  ombre(g, 38, 14, 18, 0.65);
+  g.fillStyle = '#141413';
+  g.fillRect(x, y, c, c);
+  g.restore();
+  const tranche = (pts, couleur) => {
+    g.beginPath();
+    pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py)));
+    g.closePath();
+    g.fillStyle = couleur;
+    g.fill();
+  };
+  tranche([[x, y], [x + e, y - e], [x + c + e, y - e], [x + c, y]], '#6d6a61'); // prettier-ignore
+  tranche([[x + c, y], [x + c + e, y - e], [x + c + e, y + c - e], [x + c, y + c]], '#2b2a27'); // prettier-ignore
+
+  g.save();
+  g.beginPath();
+  g.rect(x, y, c, c);
   g.clip();
   if (d.img) {
     const k = Math.max(c / d.img.naturalWidth, c / d.img.naturalHeight),
@@ -222,35 +385,58 @@ function pochette(g, d, x, y, c) {
     g.font = ui(c * 0.075, 500);
     g.fillText(lignes(g, d.artiste, c - 30, 1)[0], x + c / 2, y + c * 0.85);
   }
+  // le plastique : un voile de lumière en haut à gauche et un trait de brillance
+  g.fillStyle = biais(g, x + c / 2, y + c / 2, c / 2, [
+    [0, 'rgba(255,255,255,.17)'],
+    [0.3, 'rgba(255,255,255,.04)'],
+    [0.44, 'rgba(255,255,255,0)'],
+    [0.485, 'rgba(255,255,255,.09)'],
+    [0.53, 'rgba(255,255,255,0)'],
+    [1, 'rgba(0,0,0,.12)'],
+  ]);
+  g.fillRect(x, y, c, c);
   g.restore();
+  g.lineWidth = 2;
+  g.strokeStyle = biais(g, x + c / 2, y + c / 2, c / 2, [
+    [0, 'rgba(255,255,255,.55)'],
+    [0.5, 'rgba(255,255,255,.14)'],
+    [1, 'rgba(255,255,255,.22)'],
+  ]);
+  g.strokeRect(x + 1, y + 1, c - 2, c - 2);
 }
 
 function top9(g, d, format) {
   const P = TOP9[format],
-    gap = 12,
-    c = (P.cote - gap * 2) / 3;
-  g.textAlign = 'center';
+    { c, gap, x } = P,
+    large = 3 * c + 2 * gap;
+
   g.fillStyle = CREAM;
-  fit(g, font, d.titre.toUpperCase(), 70, 880);
-  g.fillText(d.titre.toUpperCase(), W / 2, P.titre);
-  for (let i = 0; i < 9; i++)
-    pochette(g, d.disques[i], P.x + (i % 3) * (c + gap), P.y + Math.floor(i / 3) * (c + gap), c);
-  if (P.pied) {
-    g.textAlign = 'center';
-    g.fillStyle = CREAM;
-    fit(g, font, '@' + d.me, 62, 880);
-    g.fillText('@' + d.me, W / 2, P.pied);
-    g.font = font(44);
-    const demi = (g.measureText('VERSO/').width + 4) / 2;
-    marque(g, W / 2 - demi, P.pied + 82, 44);
-  } else {
-    const y = P.y + P.cote + 44;
-    g.textAlign = 'left';
-    g.fillStyle = CREAM;
-    fit(g, font, '@' + d.me, 40, 520);
-    g.fillText('@' + d.me, P.x, y);
-    marque(g, P.x + P.cote, y, 40, true);
-  }
+  g.font = font(format === 'story' ? 54 : 44);
+  espace(g, 'MON TOP 9', W / 2, P.titre, format === 'story' ? 16 : 13);
+  g.fillStyle = mix(AMBER, CREAM, 0.3);
+  g.font = ui(format === 'story' ? 27 : 23, 700);
+  espace(g, d.sous.toUpperCase(), W / 2, P.sous, 5);
+
+  P.rangs.forEach((bas, rang) => {
+    etagere(g, x - 36, bas, large + 72);
+    // de droite à gauche : la tranche d'une pochette passe devant le vinyle de sa voisine
+    for (let col = 0; col < 3; col++) {
+      const i = rang * 3 + col;
+      pochette(g, d.disques[i], x + col * (c + gap), bas - c, c, i === 2 || i === 3 || i === 7);
+    }
+  });
+
+  // le pied : le disque de palier, le pseudo, la marque
+  const bord = x - 36;
+  disc(g, bord + P.r, P.pied, P.r, d.tier[1]);
+  g.textAlign = 'left';
+  g.fillStyle = CREAM;
+  fit(g, font, '@' + d.me, P.r * 1.3, large - 250);
+  g.fillText('@' + d.me, bord + 2 * P.r + 20, P.pied - P.r * 0.36);
+  g.fillStyle = mix(HUE[d.tier[1]], INK, 0.25);
+  g.font = ui(P.r * 0.68, 600);
+  g.fillText(d.tier[2], bord + 2 * P.r + 20, P.pied + P.r * 0.68);
+  marque(g, bord + large + 72, P.pied, P.r * 1.2, true);
 }
 
 export function drawCard(ctx, carte, d, format) {
@@ -259,7 +445,8 @@ export function drawCard(ctx, carte, d, format) {
   g.save();
   g.setTransform(g.canvas.width / W, 0, 0, g.canvas.height / h, 0, 0);
   g.textBaseline = 'middle';
-  fond(g, h);
+  const P = carte === 'top9' ? TOP9[format] : PROFIL[format];
+  fond(g, h, carte === 'top9' ? P.rangs[1] - P.c / 2 : P.disque[0]); // la lampe, derrière le mur ou le disque
   if (carte === 'top9') top9(g, d, format);
   else profil(g, d, format);
   g.globalAlpha = 0.6;

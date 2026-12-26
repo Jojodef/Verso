@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AL, artistLine } from '../../data/index.js';
 import { FORMATS, cardPng, drawCard, hauteur } from '../../lib/cards.js';
+import { certOf } from '../../lib/certif.js';
 import { loadPic } from '../../lib/edit-pics.js';
 import { editFonts } from '../../lib/edit25d.js';
 import { fmt } from '../../lib/format.js';
@@ -87,13 +88,15 @@ function Body() {
     if (carte !== 'top9') return profilDe(st);
     return {
       me: st.me,
-      titre: cle === 'favoris' ? 'Mes favoris' : 'Mon Top 9',
+      sous: nom,
+      tier: vinylOf(st).tier,
       disques: keys.map(k => {
         const id = disqueDe(k);
-        return { img: imgs[AL[id].img] || null, titre: AL[id].t, artiste: artistLine(id) };
+        const cert = certOf(AL[id].certification);
+        return { img: imgs[AL[id].img] || null, titre: AL[id].t, artiste: artistLine(id), cert };
       }),
     };
-  }, [st, carte, cle, keys, imgs]);
+  }, [st, carte, nom, keys, imgs]);
 
   useEffect(() => {
     let off = false;
@@ -166,7 +169,7 @@ function Body() {
               role="img"
               aria-label={
                 carte === 'top9'
-                  ? `${data.titre} de @${data.me} (${nom}) : ${data.disques.map(d => `${d.titre}, ${d.artiste}`).join(' ; ')}`
+                  ? `Mon Top 9 de @${data.me} (${nom}) : ${data.disques.map(d => `${d.titre}, ${d.artiste}`).join(' ; ')}`
                   : `Carte de @${data.me} : ${data.tier[2]}, ${data.xp} XP, ${data.chiffres.map(c => c.join(' ')).join(', ')}`
               }
             />
