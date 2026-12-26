@@ -7,7 +7,7 @@ import { fmt } from '../lib/format.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { useSocial } from '../store/useSocial.js';
-import { EDA, badges, keysOf, rk } from '../store/selectors.js';
+import { EDA, badges, keysOf, nm, rk } from '../store/selectors.js';
 import { vinylOf } from '../store/prestige.js';
 import { recapOf } from '../store/recap.js';
 import { PSEUDO, cleanPseudo, friendsOf, receivedOf } from '../store/social.js';
@@ -48,6 +48,7 @@ const GROUPS = [
     [
       ['f', 'Favoris'],
       ['q', 'Ma liste'],
+      ['n', 'À noter'],
       ['l', 'Écoutés'],
       ['m', 'Mes listes'],
       ['e', 'Edits'],
@@ -107,6 +108,47 @@ function KeyList({ keys, none, extra }) {
         <Empty title="Rien dans ce filtre">Passe sur « Tout » pour tout revoir.</Empty>
       )}
     </>
+  );
+}
+
+/** Ce que je viens de noter reste un instant (ms) : on voit la note, et un second appui ne tombe pas sur la ligne suivante. */
+const SURSIS = 700;
+
+/** « À noter » : une note posée ici (ou ailleurs) retire la ligne. */
+function ANoter() {
+  const { st, dispatch } = useApp();
+  const keys = keysOf(st, 'n').reverse();
+  const [vus, setVus] = useState(keys);
+  // les lignes affichées : les marques d'aujourd'hui, et à leur place celles qu'on vient de noter
+  const partis = vus.filter(k => !st.n[k] && st.r[k]);
+  const montres = [...new Set([...vus.filter(k => st.n[k] || st.r[k]), ...keys])];
+  const cle = keys.join(' ');
+  useEffect(() => {
+    const t = setTimeout(() => setVus(cle ? cle.split(' ') : []), partis.length ? SURSIS : 0);
+    return () => clearTimeout(t);
+  }, [cle, partis.length]);
+  return (
+    <KeyList
+      keys={montres}
+      none={
+        <Empty title="Rien à noter pour l’instant">
+          Sur la page d’un album ou d’un son, appuie sur « À noter » : il t’attend ici.
+        </Empty>
+      }
+      extra={k => (
+        <div className="mt-1">
+          <RateRow k={k} z="1.6rem" />
+          <button
+            className="lnk text-xs"
+            onClick={() => dispatch({ type: 'tg', m: 'n', key: k })}
+            aria-label={`Retirer « ${nm(k)} » de « À noter »`}
+            disabled={!st.n[k]}
+          >
+            Retirer
+          </button>
+        </div>
+      )}
+    />
   );
 }
 
@@ -568,7 +610,8 @@ export default function Profile() {
   const fv = keysOf(st, 'f').reverse(),
     rt = keysOf(st, 'r').reverse(),
     pk = keysOf(st, 'pr'),
-    le = EDA(st).filter(e => st.el[e.id] || e.u === '*');
+    le = EDA(st).filter(e => st.el[e.id] || e.u === '*'),
+    aNoter = keysOf(st, 'n').length;
   const g = GROUPS.find(x => x[2].some(p => p[0] === st.tab)) || GROUPS[0],
     page = g[2].some(p => p[0] === st.tab) ? st.tab : 'a';
   const go = tab => dispatch({ type: 'set', patch: { tab } });
@@ -613,6 +656,7 @@ export default function Profile() {
         }
       />
     ),
+    n: () => <ANoter />,
     m: () => <Lists uid={st.user?.id} mine />,
     e: () =>
       le.length ? (
@@ -666,6 +710,7 @@ export default function Profile() {
           {g[2].map(([k, t]) => (
             <button key={k} type="button" aria-pressed={page === k} onClick={() => go(k)}>
               {t}
+              {k === 'n' && aNoter ? <span className="meta ml-1 opacity-70">{aNoter}</span> : null}
             </button>
           ))}
         </div>

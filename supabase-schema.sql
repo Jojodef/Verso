@@ -69,15 +69,19 @@ create trigger ratings_review_date before insert or update on public.ratings
   for each row execute function public.ratings_review_date();
 
 -- ───────────────────────── saves ─────────────────────────
--- Une ligne = un favori (fav), un titre de « Ma liste » (list) ou un titre écouté (heard). Retirer = supprimer la ligne.
+-- Une ligne = un favori (fav), un titre de « Ma liste » (list), un titre écouté (heard) ou mis de côté pour être noté
+-- (rate, « À noter »). Retirer = supprimer la ligne.
 create table if not exists public.saves (
   user_id     uuid not null default auth.uid() references public.profiles (id) on delete cascade,
-  kind        text not null check (kind in ('fav', 'list', 'heard')),
+  kind        text not null check (kind in ('fav', 'list', 'heard', 'rate')),
   item_type   text not null check (item_type in ('album', 'single')),
   item_id     text not null check (char_length(item_id) between 1 and 60),
   created_at  timestamptz not null default now(),
   primary key (user_id, kind, item_type, item_id)
 );
+-- base créée avant « À noter » : la liste des sortes s'élargit (sans effet si c'est déjà fait)
+alter table public.saves drop constraint if exists saves_kind_check;
+alter table public.saves add constraint saves_kind_check check (kind in ('fav', 'list', 'heard', 'rate'));
 
 -- ───────────────────────── catalogue des punchlines ─────────────────────────
 -- Identifiants des punchlines du site (champ `l` des sons) ; is_open = « à décrypter » (sans explication dans le catalogue).

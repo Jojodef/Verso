@@ -75,7 +75,7 @@ export default function Track() {
         </div>
       </DetailHero>
 
-      <RateBar k={k} m="flq" />
+      <RateBar k={k} m="flqn" />
 
       <MiniPlayer a={s.al} />
 

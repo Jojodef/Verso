@@ -39,6 +39,7 @@ export function AppProvider({ children }) {
     f: {},
     q: {},
     l: {},
+    n: {},
     my: {},
     ev: {},
     pv: {},
@@ -185,14 +186,14 @@ export function AppProvider({ children }) {
     enqueue(uid => syncRatings(uid, p.r, st.r, p.sr, st.sr));
   }, [st.r, st.sr, enqueue]);
 
-  // favoris, liste, écoutes
+  // favoris, liste, écoutes, « À noter »
   useEffect(() => {
     const p = last.current;
-    if (!user.current || (st.f === p.f && st.q === p.q && st.l === p.l)) return;
-    const next = { f: st.f, q: st.q, l: st.l };
+    if (!user.current || (st.f === p.f && st.q === p.q && st.l === p.l && st.n === p.n)) return;
+    const next = { f: st.f, q: st.q, l: st.l, n: st.n };
     last.current = { ...p, ...next };
     enqueue(uid => syncSaves(uid, p, next));
-  }, [st.f, st.q, st.l, enqueue]);
+  }, [st.f, st.q, st.l, st.n, enqueue]);
 
   // punchlines proposées : ajouts et suppressions ; avant les explications, qui peuvent porter sur l'une d'elles
   useEffect(() => {

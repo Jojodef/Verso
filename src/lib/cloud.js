@@ -25,7 +25,7 @@ const aJour = rows =>
   );
 
 /** Marques d'un titre : champ de l'état de l'app → `kind` de la table saves. */
-const SAVES = { f: 'fav', q: 'list', l: 'heard' };
+const SAVES = { f: 'fav', q: 'list', l: 'heard', n: 'rate' };
 
 const PAGE = 1000; // Supabase renvoie 1000 lignes au plus par requête : au-delà, on lit page par page
 async function readAll(query) {
@@ -105,6 +105,7 @@ export async function fetchAccount(uid) {
     f: marks(SAVES.f),
     q: marks(SAVES.q),
     l: marks(SAVES.l),
+    n: marks(SAVES.n),
     ev,
     pv,
     el,
@@ -297,7 +298,7 @@ export async function syncRatings(uid, prevR, nextR, prevX, nextX) {
   return null;
 }
 
-/** Enregistre les favoris (f), la liste (q) et les écoutes (l) ajoutés ou retirés entre deux états { f, q, l }. */
+/** Enregistre les favoris (f), la liste (q), les écoutes (l) et « À noter » (n) ajoutés ou retirés entre deux états. */
 export async function syncSaves(uid, prev, next) {
   const add = [],
     del = [];
@@ -309,12 +310,22 @@ export async function syncSaves(uid, prev, next) {
       (next[m][k] ? add : del).push({ user_id: uid, kind, item_type, item_id });
     }
   }
+  const ajouter = rows =>
+    supabase.from('saves').upsert(rows, { onConflict: 'user_id,kind,item_type,item_id', ignoreDuplicates: true });
   try {
-    if (add.length) {
-      const { error } = await supabase
-        .from('saves')
-        .upsert(add, { onConflict: 'user_id,kind,item_type,item_id', ignoreDuplicates: true });
+    // « À noter » part à part : tant que le schéma n'est pas relancé, la base le refuse, et le reste doit passer
+    const autres = add.filter(x => x.kind !== SAVES.n),
+      aNoter = add.filter(x => x.kind === SAVES.n);
+    if (autres.length) {
+      const { error } = await ajouter(autres);
       if (error) return error.message;
+    }
+    if (aNoter.length) {
+      const { error } = await ajouter(aNoter);
+      if (error)
+        return error.code === '23514'
+          ? '« À noter » demande de relancer supabase-schema.sql dans Supabase.'
+          : error.message;
     }
     for (const { item_id, ...x } of del) {
       // avec la ligne d'un ancien identifiant, sinon le favori reviendrait

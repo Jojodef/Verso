@@ -287,7 +287,8 @@
 }
 /* favori : verre fumé ; liste : bordure et teinte ambre */
 .rbar .ab[data-a='f'],
-.rbar .ab[data-a='l'] {
+.rbar .ab[data-a='l'],
+.rbar .ab[data-a='n'] {
   border: 1.5px solid color-mix(in srgb, var(--tx) 22%, transparent);
   background: color-mix(in srgb, var(--tx) 7%, transparent);
 }

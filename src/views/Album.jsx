@@ -529,7 +529,7 @@ export default function Album() {
         </button>
       </DetailHero>
 
-      <RateBar k={k} m="fq" />
+      <RateBar k={k} m="fqn" />
 
       <MiniPlayer a={id} />
 
