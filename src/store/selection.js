@@ -48,7 +48,7 @@ const pickSong = (al, skip = () => false) => {
   return l.find(isRealSong) || l[0];
 };
 
-/** Les albums qu'on voit en arrivant sur le carrousel « Albums » : son début (la moitié s'il est court). */
+/** Les premiers albums de la liste, ceux qu'on voit en arrivant (la moitié si elle est courte). */
 export const frontOf = ids => {
   const row = sansSingles(ids);
   return new Set(row.slice(0, Math.min(12, Math.ceil(row.length / 2))));
@@ -56,7 +56,7 @@ export const frontOf = ids => {
 
 /**
  * Sons à noter : ceux qui ont des punchlines (`known`) puis un titre par album (`ids`, déjà alternés), sans ceux que
- * `hidden` écarte (déjà notés). Les albums en tête du carrousel passent après les autres, pour ne pas
+ * `hidden` écarte (déjà notés). Les premiers albums de la liste passent après les autres, pour ne pas
  * montrer deux fois la même pochette. Un album dont le titre proposé est écarté revient en bout de liste avec un autre.
  */
 export const soundsOf = (ids, known, hidden = () => false) => {
@@ -73,7 +73,7 @@ export const soundsOf = (ids, known, hidden = () => false) => {
 export const ratedOf = (ids, r) => ids.flatMap(al => AL[al].tr.filter(s => r['s:' + s]));
 
 /**
- * Vue « Tout » de Découvrir : un son par album, et aucun d'un album déjà dans le carrousel juste au-dessus (`shown`), pour
+ * Vue « Tout » de Découvrir : un son par album, et aucun d'un album déjà dans l'aperçu juste au-dessus (`shown`), pour
  * ne pas voir deux fois la même pochette.
  */
 export const sansPochettesVues = (songs, shown) => {
