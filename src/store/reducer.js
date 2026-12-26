@@ -34,6 +34,7 @@ const blank = () => ({
   l: {},
   f: {},
   q: {},
+  n: {}, // « À noter » : mis de côté pour les noter plus tard ; une note les en retire (voir `noted`)
   pr: {},
   vt: {},
   c: {},
@@ -192,9 +193,17 @@ const gain = (before, st, events, why, done) => {
   return toast(s, m, 'Voir mes références', 'x');
 };
 
-const TG_LOG = { f: 'Tu as ajouté aux favoris', l: 'Tu as écouté', q: 'Tu as ajouté à ta liste' };
-const TG_TOAST = { f: 'Ajouté à tes favoris', l: 'Marqué comme écouté', q: 'Ajouté à ta liste' };
-const TG_LINK = { f: 'Voir mes favoris', l: 'Voir mes écoutes', q: 'Voir ma liste' };
+const TG_LOG = { f: 'Tu as ajouté aux favoris', l: 'Tu as écouté', q: 'Tu as ajouté à ta liste', n: 'Tu veux noter' };
+const TG_TOAST = {
+  f: 'Ajouté à tes favoris',
+  l: 'Marqué comme écouté',
+  q: 'Ajouté à ta liste',
+  n: 'Mis dans « À noter »',
+};
+const TG_LINK = { f: 'Voir mes favoris', l: 'Voir mes écoutes', q: 'Voir ma liste', n: 'Voir « À noter »' };
+
+/** Un titre noté n'est plus « à noter ». */
+const noted = (st, key) => (st.n[key] ? { ...st, n: bump(st.n, key, false) } : st);
 
 /** Le brouillon du studio diffère-t-il de ce qui est enregistré ? */
 const studioChanged = ({ studioEdit: d, studio }) =>
@@ -281,6 +290,7 @@ function reduire(st, a) {
       let n = { ...st, r: bump(st.r, key, nv) };
       if (nv) {
         n.l = bump(st.l, key, true);
+        n = noted(n, key);
         n = lg(n, 'Tu as noté « ' + nm(key) + ' » ' + fmt(nv) + ' sur 5');
         n = fx(n, key);
         // un son : la note est enregistrée tout de suite, l'avis reste à un clic
@@ -728,6 +738,7 @@ function reduire(st, a) {
         n.r = bump(st.r, key, v);
         if (v) {
           n.l = bump(st.l, key, true);
+          n = noted(n, key);
           n = lg(n, 'Tu as noté « ' + S[s].t + ' » ' + fmt(v) + ' sur 5');
           n = fx(n, key);
         }
@@ -816,6 +827,10 @@ function reduire(st, a) {
           rd: a.rd || {},
           f: a.f,
           q: a.q,
+          // noté depuis un autre appareil resté ouvert : la marque n'a plus lieu d'être, et sa ligne sera retirée
+          n: Object.keys(a.n || {}).some(k => a.r[k])
+            ? Object.fromEntries(Object.entries(a.n).filter(([k]) => !a.r[k]))
+            : a.n || {},
           l: a.l,
           my: a.my,
           ev: a.ev,

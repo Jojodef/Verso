@@ -34,6 +34,7 @@ const PATHS = {
   cr: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>',
   am: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.100.8 3.500 2.700 3.500 5.500"/>',
   mo: '<path d="M5 12h14"/>',
+  hg: '<path d="M6 3h12M6 21h12M8 3v4l4 5-4 5v4M16 3v4l-4 5 4 5v4"/>', // sablier : « À noter »
   ho: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>',
   // vues de « Voir tout » (notes) : liste, grille, groupes
   li: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
