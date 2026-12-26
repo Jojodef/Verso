@@ -29,6 +29,7 @@ import Home from './views/Home.jsx';
 import ListPage from './views/ListPage.jsx';
 import Notifications from './views/Notifications.jsx';
 import Member from './views/Member.jsx';
+import Notes from './views/Notes.jsx';
 import Profile from './views/Profile.jsx';
 import Punchlines from './views/Punchlines.jsx';
 import Track from './views/Track.jsx';
@@ -47,6 +48,7 @@ const VIEWS = {
   mb: Member,
   li: ListPage,
   notif: Notifications,
+  notes: Notes,
 };
 const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
@@ -110,7 +112,7 @@ function useHistorySync(st, dispatch) {
       else window.history.replaceState(null, '', path);
     }
     document.title = toTitle(st);
-  }, [st.v, st.al, st.tk, st.ar, st.mb, st.li, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [st.v, st.al, st.tk, st.ar, st.mb, st.li, st.vn, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Échap ferme la fenêtre du dessus ; ← → changent d'edit dans le lecteur. */

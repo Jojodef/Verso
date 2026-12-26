@@ -1,5 +1,5 @@
 /* Adresses du site ⇄ état de navigation (v, al, tk, ar, cat). Une adresse inconnue donne null (on reste sur l'accueil).
-   /  /punchlines  /edits  /disquaire  /profil  /albums  /sons  /album/:id  /son/:id  /artiste/:id
+   /  /punchlines  /edits  /disquaire  /profil  /profil/notes  /profil/avis  /albums  /sons  /album/:id  /son/:id  /artiste/:id
    /amis  /membre/:pseudo  /liste/:id  /notifications */
 import { AL, S } from '../data/index.js';
 import { actuel } from '../data/fusions.js';
@@ -26,15 +26,17 @@ export function toPath(st) {
   if (st.v === 'ar' && st.ar) return '/artiste/' + encodeURIComponent(st.ar);
   if (st.v === 'mb' && st.mb) return '/membre/' + encodeURIComponent(st.mb);
   if (st.v === 'li' && st.li) return '/liste/' + encodeURIComponent(st.li);
+  if (st.v === 'notes') return st.vn === 'v' ? '/profil/avis' : '/profil/notes';
   return PATH[st.v] || '/';
 }
 
-/** Morceau d'état (v, al, tk, ar, cat) pour une adresse, ou null si elle ne correspond à aucune page. */
+/** Morceau d'état (v, al, tk, ar, cat, vn) pour une adresse, ou null si elle ne correspond à aucune page. */
 export function fromPath(pathname) {
   const p = pathname.replace(/\/+$/, '') || '/';
   if (p === '/') return { v: 'home' };
   if (TOP[p]) return { v: TOP[p] };
   if (p === '/albums' || p === '/sons') return { v: 'cat', cat: p.slice(1) };
+  if (p === '/profil/notes' || p === '/profil/avis') return { v: 'notes', vn: p === '/profil/avis' ? 'v' : 'r' };
   let m, id;
   try {
     m = p.match(/^\/(album|son|artiste|membre|liste)\/([^/]+)$/);
@@ -65,16 +67,20 @@ export function toTitle(st) {
             ? st.cat === 'sons'
               ? 'Sons à noter'
               : 'Albums'
-            : st.v === 'mb'
-              ? '@' + st.mb
-              : {
-                  pl: 'Punchlines',
-                  ed: 'Edits',
-                  dq: 'Disquaire',
-                  prof: 'Profil',
-                  am: 'Amis',
-                  li: 'Liste',
-                  notif: 'Notifications',
-                }[st.v];
+            : st.v === 'notes'
+              ? st.vn === 'v'
+                ? 'Mes avis'
+                : 'Mes notes'
+              : st.v === 'mb'
+                ? '@' + st.mb
+                : {
+                    pl: 'Punchlines',
+                    ed: 'Edits',
+                    dq: 'Disquaire',
+                    prof: 'Profil',
+                    am: 'Amis',
+                    li: 'Liste',
+                    notif: 'Notifications',
+                  }[st.v];
   return n ? n + ' · Verso' : TITLE;
 }

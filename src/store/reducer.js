@@ -82,6 +82,7 @@ export const initialState = () => ({
   cat: 'albums',
   tk: Object.keys(S)[0],
   tab: 'a',
+  vn: 'r', // « Voir tout » des notes ('r') ou des avis ('v')
   am: 'fil', // page Amis : 'fil', 'amis' ou 'demandes'
   mb: null, // page d'un membre : son pseudo
   mbv: false, // sa page s'ouvre sur son Disquaire
@@ -97,7 +98,7 @@ export const initialState = () => ({
   sf: 'todo', // « Voir tout » des sons : 'todo' (à noter) ou 'done' (notés)
   ef: 'all',
   pk: 'all',
-  nt: NOTRI, // Profil → Notes & avis : tri, filtres et page (notes.js)
+  nt: NOTRI, // « Voir tout » des notes et des avis : tri, filtres, vue et page (notes.js)
   fi: NOFILTER, // filtres de « Découvrir » et « Voir tout » (voir filters.js)
   hv: 'all', // format montré par « Sélection » sur Découvrir : 'all', 'albums' ou 'sons'
   // page demandée par l'adresse (chargement direct, F5) ; une adresse inconnue laisse l'accueil
@@ -237,6 +238,7 @@ function reduire(st, a) {
       if (v === 'am') n.am = a.am || 'fil';
       if (v === 'mb') Object.assign(n, { mb: a.mb, mbv: !!a.visit });
       if (v === 'li') n.li = a.li;
+      if (v === 'notes') n.vn = a.vn === 'v' ? 'v' : 'r';
       if (v === 'tr') {
         n.tk = s;
         n.al = S[s].al;

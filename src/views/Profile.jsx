@@ -18,7 +18,7 @@ import { EdGrid } from '../components/cards/EdCard.jsx';
 import KeyTile from '../components/cards/KeyTile.jsx';
 import { NoteRow } from '../components/cards/SongRow.jsx';
 import { Rules } from '../components/Prestige.jsx';
-import NotesList from '../components/NotesList.jsx';
+import { NotesApercu } from '../components/NotesList.jsx';
 import { ProposalsTab } from '../components/Proposals.jsx';
 import ScrollTabs from '../components/ScrollTabs.jsx';
 import Trophy from '../components/Trophy.jsx';
@@ -303,7 +303,7 @@ function Overview({ rt, fv }) {
   const tab = t => dispatch({ type: 'set', patch: { tab: t } });
   return (
     <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
-      <Block title="Dernières notes" to="Toutes mes notes" onTo={() => tab('r')}>
+      <Block title="Dernières notes" to="Toutes mes notes" onTo={() => nav({ v: 'notes', vn: 'r' })}>
         {rt.length ? (
           <ul className="slist un">
             {trier(st, rt, NOTRI)
@@ -432,7 +432,7 @@ function Pseudo() {
 function Rubriques({ tab, current, onPick }) {
   const repere = useRef(null),
     remonter = useRef(false);
-  // hauteur de l'en-tête (elle change avec la largeur) : la barre se colle dessous, et .pf-liste s'arrête sous les deux
+  // hauteur de l'en-tête (elle change avec la largeur) : la barre se colle dessous
   useEffect(() => {
     const hd = document.querySelector('.hd');
     if (!hd) return;
@@ -575,8 +575,8 @@ export default function Profile() {
 
   const body = {
     a: () => <Overview rt={rt} fv={fv} />,
-    r: () => <NotesList vue="r" />,
-    v: () => <NotesList vue="v" />,
+    r: () => <NotesApercu vue="r" />,
+    v: () => <NotesApercu vue="v" />,
     f: () => (
       <KeyList
         keys={fv}

@@ -1,10 +1,19 @@
-/* Mes notes et mes avis : leur date, puis le tri, les filtres et les pages de « Profil → Notes & avis ». Pur (testé par
-   notes.test.mjs). Comme sur un journal d'écoute, la date qui compte pour une note est celle de l'écoute quand je l'ai
+/* Mes notes et mes avis : leur date, puis le tri, les filtres, les vues et les pages de « Voir tout » (Notes & avis du
+   profil). Pur (testé par notes.test.mjs). Comme sur un journal d'écoute, la date qui compte pour une note est celle de l'écoute quand je l'ai
    donnée, sinon celle de la note ; pour un avis, celle de sa publication. */
-import { artistNamesOf } from '../data/index.js';
+import { AL, S, artistNamesOf } from '../data/index.js';
 import { nz } from '../lib/format.js';
 
 export const PAR_PAGE = 20;
+/** Combien de notes ou d'avis l'onglet du profil montre avant « Voir tout ». */
+export const APERCU = 6;
+
+/** Les vues de « Voir tout » : [clé, nom, icône, lignes par page]. En groupes, on compte les groupes. */
+export const VUES = [
+  ['liste', 'Liste', 'li', PAR_PAGE],
+  ['grille', 'Grille', 'gr', 60],
+  ['groupes', 'Par artiste ou album', 'gp', PAR_PAGE],
+];
 
 export const TRIS = [
   ['recent', 'Plus récents'],
@@ -22,8 +31,10 @@ export const PALIERS = [
   ['0', 'Moins de 3', 0.5, 2.5],
 ];
 
-/** Réglages de la page (st.nt, gardés le temps de la visite). `vue` : la liste dont `page` est la page ('r' ou 'v'). */
-export const NOTRI = { tri: 'recent', note: '', art: '', page: 1, vue: 'r' };
+/** Réglages de « Voir tout » (st.nt, gardés le temps de la visite). `vue` : la liste dont `page` est la page ('r' ou 'v').
+    `mode` : liste, grille ou groupes ; `par` : les groupes se font par 'album' ou par 'artiste' ; `ouverts` : ceux qu'on a
+    dépliés (voir `cleGroupe`). */
+export const NOTRI = { tri: 'recent', note: '', art: '', page: 1, vue: 'r', mode: 'liste', par: 'album', ouverts: [] };
 
 /** 'AAAA-MM-JJ' à l'heure d'ici ; une date d'écoute est déjà un jour, elle ne change pas de fuseau. */
 const jourDe = x => {
@@ -98,6 +109,29 @@ export function paginer(liste, page, par = PAR_PAGE) {
     p = Math.min(pages, Math.max(1, Math.floor(page) || 1)),
     debut = (p - 1) * par;
   return { page: p, pages, lignes: liste.slice(debut, debut + par), debut, fin: Math.min(liste.length, debut + par) };
+}
+
+/**
+ * Une liste de titres ('a:…', 's:…') rangée par album (un son va avec le sien) ou par artiste (le principal) :
+ * [{ cle, al, keys }], `al` étant un album du groupe (pour la pochette). Les groupes suivent le tri : chacun prend la
+ * place de son premier titre, et garde l'ordre de la liste.
+ */
+export function grouper(liste, par) {
+  const groupes = new Map();
+  for (const k of liste) {
+    const id = k.slice(2),
+      al = k[0] === 's' ? S[id].al : id,
+      cle = par === 'artiste' ? artistNamesOf(id)[0] : al;
+    if (!groupes.has(cle)) groupes.set(cle, { cle, al: AL[al] ? al : null, keys: [] });
+    groupes.get(cle).keys.push(k);
+  }
+  return [...groupes.values()];
+}
+
+/** La note moyenne des titres notés d'une liste, ou 0. */
+export function moyenne(st, keys) {
+  const v = keys.map(k => st.r[k] || 0).filter(Boolean);
+  return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : 0;
 }
 
 /**

@@ -98,15 +98,208 @@
 .pf-nav .ptabs {
   margin-bottom: 0;
 }
-.pf-repere,
-.pf-liste {
+.pf-repere {
   scroll-margin-top: calc(var(--hd, 4rem) + env(safe-area-inset-top, 0px));
 }
-/* la liste s'arrête sous l'en-tête et la barre des rubriques */
-.pf-liste {
-  scroll-margin-top: calc(var(--hd, 4rem) + env(safe-area-inset-top, 0px) + 3.25rem);
+/* Notes & avis : le titre de l'aperçu et « Voir tout » */
+.nt-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
 }
-/* Notes & avis : tri, note et artiste, puis les pages */
+.nt-tete .btn {
+  flex: none;
+}
+/* « Voir tout » : la page est toute à la liste, centrée sur grand écran. Le titre et Notes / Avis, puis
+   Tout / Albums / Sons et le choix de la vue */
+.nt-page {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+.nt-page .pf-barre,
+.nt-page .pf-pages {
+  max-width: none;
+}
+.nt-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.nt-top .pf-sub {
+  margin-bottom: 0;
+}
+.nt-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.nt-outils .pf-fs {
+  margin-bottom: 0;
+}
+.nt-vues {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--pn);
+}
+.nt-vues button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.25rem;
+  border-radius: var(--r-pill);
+  color: var(--mut);
+}
+.nt-vues button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--or) 18%, var(--pn));
+  color: var(--ot);
+}
+/* la liste, un peu plus serrée que dans le reste du site */
+.nt-l .srow,
+.nt-gs-l .srow {
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  padding-block: 0.4rem;
+}
+.nt-l .srow-cv,
+.nt-gs-l .srow-cv {
+  width: 2.6rem;
+}
+/* la grille : trois colonnes au téléphone */
+.nt-gr {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem 0.6rem;
+}
+@media (min-width: 640px) {
+  .nt-gr {
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 1.25rem 1rem;
+  }
+}
+.nt-c {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  text-align: left;
+}
+.nt-c > .cv {
+  width: 100%;
+  margin-bottom: 0.15rem;
+}
+.nt-ct {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+/* les groupes : une section par album ou par artiste */
+.nt-par {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.25rem;
+}
+.nt-par .pf-sub {
+  margin-bottom: 0;
+}
+.nt-gh {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.65rem;
+  width: 100%;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.nt-gt {
+  display: block;
+  overflow-wrap: break-word;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.nt-gs {
+  display: block;
+  color: var(--mut);
+  font-size: 0.78rem;
+}
+.nt-gh > .ic {
+  color: var(--mut);
+  transition: rotate 0.15s ease;
+}
+.nt-gh[aria-expanded='true'] > .ic {
+  rotate: 180deg;
+}
+.nt-gl {
+  margin-left: 1.3rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid color-mix(in srgb, var(--or) 45%, transparent);
+}
+/* dans la section d'un album : ni la pochette ni les artistes à chaque ligne */
+.nt-gs-l .srow.nu {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+/* petit téléphone : Tout / Albums / Sons et les trois vues sur une seule ligne */
+@media (max-width: 359px) {
+  .nt-outils {
+    gap: 0 0.4rem;
+  }
+  .nt-outils .pf-fs {
+    gap: 0.55rem;
+  }
+  .nt-outils .pf-f {
+    font-size: 0.78rem;
+  }
+  .nt-vues {
+    padding: 2px;
+  }
+  .nt-vues button {
+    width: 1.85rem;
+    height: 2rem;
+  }
+}
+/* loin dans la liste : « Retour en haut », au-dessus de la barre d'onglets */
+.nt-haut {
+  position: fixed;
+  right: max(0.9rem, env(safe-area-inset-right, 0px));
+  bottom: calc(var(--tabbar, 0px) + env(safe-area-inset-bottom, 0px) + 0.9rem);
+  z-index: 35;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pn) 92%, transparent);
+  color: var(--tx);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt-gh > .ic {
+    transition: none;
+  }
+}
+/* tri, note et artiste, puis les pages */
 .pf-barre {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

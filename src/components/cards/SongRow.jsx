@@ -2,7 +2,7 @@
    droite favori, note et écoute de l'extrait ; `NoteRow` (profil), ma note. Styles : `.slist` et `.srow` dans
    home-badges-drawer.css. */
 import { useEffect, useRef } from 'react';
-import { AL, S, typeOf } from '../../data/index.js';
+import { AL, S, artistLine, typeOf } from '../../data/index.js';
 import { fmt } from '../../lib/format.js';
 import { canPreview } from '../../lib/preview.js';
 import { nm } from '../../store/selectors.js';
@@ -108,8 +108,10 @@ export default function SongRow({ id, leaving = false }) {
 }
 
 /** Un album ou un son du profil (`k` = 'a:…' ou 's:…') : la même ligne, avec ma note à droite et sa date s'il en a une.
-    `children` : sous les artistes, à la place des deux (vinyles cliquables des « Écoutés », note d'un membre). */
-export function NoteRow({ k, rang, children }) {
+    `children` : sous les artistes, à la place des deux (vinyles cliquables des « Écoutés », note d'un membre). Dans une
+    section repliable, `dans` est son album (sa pochette n'est pas répétée) et `de` les artistes déjà écrits en tête (ils
+    ne sont redits que s'ils diffèrent). */
+export function NoteRow({ k, rang, dans, de, children }) {
   const { st } = useApp();
   const nav = useNav();
   const son = k[0] === 's',
@@ -117,24 +119,28 @@ export function NoteRow({ k, rang, children }) {
     al = son ? S[id].al : id;
   const open = () => nav(son ? { v: 'tr', s: id } : { v: 'al', al: id });
   return (
-    <li className={rang ? 'srow li-r' : 'srow'}>
+    <li className={rang ? 'srow li-r' : dans ? 'srow nu' : 'srow'}>
       {rang ? (
         <span className="li-n num" aria-label={`Numéro ${rang}`}>
           {rang}
         </span>
       ) : null}
-      <button className="srow-cv" onClick={open} tabIndex={-1} aria-hidden="true">
-        <Cover a={al} alt={false} />
-      </button>
+      {dans ? null : (
+        <button className="srow-cv" onClick={open} tabIndex={-1} aria-hidden="true">
+          <Cover a={al} alt={false} />
+        </button>
+      )}
       <div className="srow-tx">
         <button className="srow-t" onClick={open}>
           {nm(k).replaceAll('&', '&\u200B')}
         </button>
         <p className="srow-s">
           <span className={son ? 'kmark son' : 'kmark'}>{son ? 'Son' : typeOf(al)}</span>
-          <span className="srow-ar">
-            <ArtistLinks id={id} />
-          </span>
+          {de === artistLine(id) ? null : (
+            <span className="srow-ar">
+              <ArtistLinks id={id} />
+            </span>
+          )}
         </p>
         {children || <MaDate k={k} className="srow-d" />}
       </div>
