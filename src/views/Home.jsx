@@ -1,4 +1,4 @@
-/* Accueil : recherche, « Recommandé pour toi », « Sélection » (albums et sons), top punchlines, edits, punchlines à décrypter. */
+/* Accueil : recherche, « Sélection » (albums et sons), « Recommandé pour toi », top punchlines, edits, punchlines à décrypter. */
 import { useDeferredValue, useMemo } from 'react';
 import { S } from '../data/index.js';
 import { useApp } from '../store/AppContext.jsx';
@@ -11,7 +11,7 @@ import { isPropKey } from '../store/proposals.js';
 import { supabase } from '../lib/supabase.js';
 import { EDA, edLk, explList, propOf, rankPl, songsWithPl } from '../store/selectors.js';
 import EdCard from '../components/cards/EdCard.jsx';
-import { AlbumTile, MoreTile } from '../components/cards/Tiles.jsx';
+import { AlbumTile } from '../components/cards/Tiles.jsx';
 import SongRow, { SongSkeleton } from '../components/cards/SongRow.jsx';
 import { PlCard } from '../components/Proposals.jsx';
 import Reco from '../components/Reco.jsx';
@@ -20,21 +20,16 @@ import Icon from '../components/ui/Icon.jsx';
 import { Cover, Empty } from '../components/ui/Media.jsx';
 import { Arrows, Row } from '../components/ui/Row.jsx';
 
-// au plus, par rangée : monter tout le catalogue d'un coup gelait le téléphone ; « Voir tout » montre le reste
-const ALBUMS = 24; // carrousel (vue « Tout ») et grille (vue « Albums »)
-// carrousel des « Classiques » : leurs sons viennent de la même liste, il en faut hors du carrousel pour la liste du dessous
-const UNE_CLASSIQUES = 8;
-const SOUNDS = 24; // vue « Sons »
-const SONS_TOUT = 8; // vue « Tout » : une courte liste, le reste dans « Voir tout »
-const DABORD = 6; // cartes au premier affichage : de quoi remplir l'écran, le reste suit
+// un aperçu court : deux rangées de trois albums (une de six sur grand écran) et six sons ; « Voir tout » montre le reste
+const APERCU = 6;
 const VUES = [
   ['all', 'Tout'],
   ['albums', 'Albums'],
   ['sons', 'Sons'],
 ];
 
-/** Intitulé d'une catégorie, un lien « Voir tout » à droite et, pour une rangée, les flèches (grand écran). */
-function ShelfHead({ id, row, title, hint, onAll }) {
+/** Intitulé d'une catégorie et un lien « Voir tout » à droite. */
+function ShelfHead({ id, title, hint, onAll }) {
   return (
     <div className="mb-1 flex items-center gap-3">
       <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
@@ -47,7 +42,6 @@ function ShelfHead({ id, row, title, hint, onAll }) {
         Voir tout
         <Icon n="r" size={14} />
       </button>
-      {row ? <Arrows target={row} /> : null}
     </div>
   );
 }
@@ -99,11 +93,9 @@ export default function Home() {
   const notes = useMemo(() => (rated ? soundsRated(ids, st.r, fi) : []), [rated, ids, st.r, fi]);
   const view = st.hv,
     pool = rated ? notes : aNoter,
-    une = picked ? UNE_CLASSIQUES : ALBUMS, // albums du carrousel
-    // en vue « Tout », ni les albums du carrousel ni deux fois la même pochette
-    songList = view === 'all' ? sansPochettesVues(pool, albums.slice(0, une)) : pool,
-    sons = songList.slice(0, view === 'all' ? SONS_TOUT : SOUNDS),
-    rangee = f + Object.values(fi).join(); // change avec les filtres : la rangée repart du début
+    // en vue « Tout », ni les albums de l'aperçu ni deux fois la même pochette
+    songList = view === 'all' ? sansPochettesVues(pool, albums.slice(0, APERCU)) : pool,
+    sons = songList.slice(0, APERCU);
   const voirAlbums = () => nav({ v: 'cat', cat: 'albums' }),
     voirSons = () => {
       dispatch({ type: 'set', patch: { sf: rated ? 'done' : 'todo' } });
@@ -149,8 +141,6 @@ export default function Home() {
         {panel.open ? <FilterPanel className="mx-auto mt-3" /> : null}
       </section>
 
-      <Reco />
-
       <section className="py-4 max-sm:pt-1" aria-labelledby="sel-t">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <h2 id="sel-t" className="sec-t scroll-mt-28">
@@ -168,35 +158,15 @@ export default function Home() {
 
         {view !== 'sons' ? (
           <div className="mt-4">
-            <ShelfHead id="une-t" title="Albums" row={view === 'all' ? 'une' : null} onAll={voirAlbums} />
+            <ShelfHead id="une-t" title="Albums" onAll={voirAlbums} />
             {filtre && !albums.length ? (
               <NoMatch quoi="album" />
-            ) : view === 'all' ? (
-              <Row key={rangee} id="une" list>
-                {albums.slice(0, tout ? une : DABORD).map(i => (
+            ) : (
+              <div className="tlg ap mt-3" role="list" aria-labelledby="une-t">
+                {albums.slice(0, APERCU).map(i => (
                   <AlbumTile key={i} id={i} leaving={fi.note === 'none' && disque.leaving(i)} />
                 ))}
-                {tout && albums.length > une ? (
-                  <MoreTile key="tous" onClick={voirAlbums}>
-                    Voir les {albums.length} albums
-                  </MoreTile>
-                ) : null}
-              </Row>
-            ) : (
-              <>
-                <div className="tlg mt-3" role="list">
-                  {albums.slice(0, tout ? ALBUMS : DABORD).map(i => (
-                    <AlbumTile key={i} id={i} leaving={fi.note === 'none' && disque.leaving(i)} />
-                  ))}
-                </div>
-                {tout && albums.length > ALBUMS ? (
-                  <div className="mt-6 text-center">
-                    <button className="btn s" onClick={voirAlbums}>
-                      Voir les {albums.length} albums
-                    </button>
-                  </div>
-                ) : null}
-              </>
+              </div>
             )}
           </div>
         ) : null}
@@ -210,26 +180,17 @@ export default function Home() {
                   Lecture de tes notes…
                 </p>
                 <ul className="slist">
-                  {[1, 2, 3].map(n => (
+                  {Array.from({ length: APERCU }, (_, n) => (
                     <SongSkeleton key={'sq' + n} />
                   ))}
                 </ul>
               </>
             ) : sons.length ? (
-              <>
-                <ul className="slist">
-                  {sons.slice(0, tout ? sons.length : DABORD).map(i => (
-                    <SongRow key={i} id={i} leaving={!rated && leaving(i)} />
-                  ))}
-                </ul>
-                {tout && view === 'sons' && pool.length > SOUNDS ? (
-                  <div className="mt-5 text-center">
-                    <button className="btn s" onClick={voirSons}>
-                      Voir les {pool.length} sons
-                    </button>
-                  </div>
-                ) : null}
-              </>
+              <ul className="slist">
+                {sons.map(i => (
+                  <SongRow key={i} id={i} leaving={!rated && leaving(i)} />
+                ))}
+              </ul>
             ) : pool.length ? (
               <div className="py-4">
                 <p className="mut text-sm">Les sons de ces albums sont déjà juste au-dessus.</p>
@@ -247,6 +208,8 @@ export default function Home() {
           </div>
         ) : null}
       </section>
+
+      <Reco />
 
       {tout ? (
         <>
