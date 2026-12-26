@@ -872,5 +872,91 @@
       "Insolent",
       "Mode de vie"
     ]
+  },
+  {
+    "nom": "Laylow",
+    "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
+    "deezer": 4510044,
+    "albums": [
+      "Roulette Russe",
+      "Digital Night",
+      { "titre": "Mercy", "complement": 328408307 },
+      { "titre": "Digitalova", "complement": 328408437 },
+      { "titre": ".RAW", "complement": 328408897 },
+      { "titre": ".RAW-Z", "complement": 401994317 },
+      { "titre": "TRINITY", "complement": 132387622 },
+      { "titre": "L’Étrange Histoire de Mr. Anderson", "complement": 242115042 },
+      { "titre": "Intense", "complement": 1160911501 }
+    ]
+  },
+  {
+    "nom": "Josman",
+    "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130",
+    "deezer": 7365500,
+    "albums": [
+      { "titre": "Echecs positifs", "complement": 9503256 },
+      { "titre": "MATRIX", "complement": 221376332 },
+      { "titre": "000$", "complement": 221376342 },
+      { "titre": "J.O.$", "complement": 221376362 },
+      { "titre": "SPLIT", "complement": 133497362 },
+      { "titre": "MYSTR J.O.$", "complement": 197920732 },
+      { "titre": "HHHH", "complement": 550240272 },
+      { "titre": "M.A.N", "complement": 302453847 },
+      { "titre": "J.000.$", "complement": 500899311 },
+      { "titre": "DOM PERIGNON CRYING", "complement": 845826972 },
+      { "titre": "MEMENTO MORI", "complement": 1158990671 }
+    ]
+  },
+  {
+    "nom": "Zola",
+    "mbid": "3648e742-f0d1-4b8c-9e38-316a82f85fc0",
+    "deezer": 13962203,
+    "albums": [
+      { "titre": "Cicatrices", "complement": 90909262 },
+      { "titre": "Survie", "complement": 190418782 },
+      { "titre": "DIAMANT DU BLED", "complement": 442727617 },
+      { "titre": "Frères Ennemis", "complement": 541954032 }
+    ]
+  },
+  {
+    "nom": "13 Block",
+    "mbid": "ee281c14-5420-478c-899e-52beed04ae8a",
+    "deezer": 7703718,
+    "albums": [
+      "XIII",
+      { "titre": "Violence urbaine émeute", "complement": 12185022 },
+      { "titre": "Ultrap", "complement": 157802952 },
+      { "titre": "Triple S", "complement": 59037782 },
+      { "titre": "BLO", "complement": 115864822 },
+      { "titre": "BLO II", "complement": 188863672 }
+    ]
+  },
+  {
+    "nom": "Zamdane",
+    "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0",
+    "deezer": 13152245,
+    "albums": [
+      { "titre": "Yung D / C", "complement": 55722022 },
+      { "titre": "20’s", "complement": 59548922 },
+      { "titre": "Affamé", "complement": 81060972 },
+      { "titre": "Z", "complement": 99929842 },
+      { "titre": "Chrysalis", "complement": 147591302 },
+      { "titre": "Affamé - Saison 2", "complement": 235589752 },
+      { "titre": "Couleur de ma peine", "complement": 297583682 },
+      { "titre": "SOLSAD", "complement": 552755952 },
+      { "titre": "RAHMA", "complement": 759027201 }
+    ]
+  },
+  {
+    "nom": "Luther",
+    "mbid": "1a30ade9-0c3a-4d7d-b127-507d7883fb28",
+    "deezer": 161626742,
+    "albums": [
+      { "titre": "Trame", "complement": 155206652 },
+      { "titre": "IDD", "complement": 214549002 },
+      { "titre": "GARÇON", "complement": 321671087 },
+      { "titre": "EXIT", "complement": 543014082 },
+      { "titre": "Shelf", "complement": 1066927981 }
+    ]
   }
 ]

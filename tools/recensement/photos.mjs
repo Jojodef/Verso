@@ -48,8 +48,9 @@ const CADRE = {
   werenoi: [0.5, 0.33, 0.9],
 };
 
-// photo de l'article Wikipédia, que la fiche Wikidata ne donne pas : vérifiée à la main
-const CHOIX = { '8ruki': '8ruki.jpg' };
+// fichier vérifié à la main, que la recherche ne trouve pas : photo de l'article Wikipédia absente de la fiche Wikidata
+// (8ruki), ou fiche Wikidata d'un artiste sans biographie ici (Danyl)
+const CHOIX = { '8ruki': '8ruki.jpg', danyl: 'DanylMonthey.jpg' };
 // photo de la fiche Wikidata qui ne montre pas l'artiste convenablement : pas d'entrée (Diam's, un saut à l'élastique)
 const ECARTEES = new Set(['diam-s']);
 

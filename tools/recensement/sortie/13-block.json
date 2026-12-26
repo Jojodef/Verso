@@ -1,0 +1,897 @@
+{
+  "id": "13-block",
+  "nom": "13 Block",
+  "mbid": "ee281c14-5420-478c-899e-52beed04ae8a",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "2012",
+  "fin": "2022-11-16",
+  "genres": [
+    "drill",
+    "hip hop",
+    "trap"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "XIII",
+      "mbid": "5df7e348-f394-413f-943b-e4e3bf1095e4",
+      "type": "Mixtape",
+      "date": "2014-04-18",
+      "annee": 2014,
+      "edition_utilisee": {
+        "mbid": "4bf336de-ea57-4fd2-9170-25aabd70f650",
+        "date": "2014-04-18",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2014-04-18",
+          "pays": "XW",
+          "titres": 13,
+          "precision": "Free Digital Release"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5df7e348-f394-413f-943b-e4e3bf1095e4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5df7e348-f394-413f-943b-e4e3bf1095e4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "13 Block Enfoiré",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "375bfb21-4757-4a4d-b971-4bac974b26ae"
+        },
+        {
+          "n": 2,
+          "titre": "On smoke",
+          "duree": "6:03",
+          "duree_ms": 363000,
+          "mbid": "c4d6b67d-67f7-4d88-a022-fb8fec0a1c5e"
+        },
+        {
+          "n": 3,
+          "titre": "Relève",
+          "duree": "5:28",
+          "duree_ms": 328000,
+          "mbid": "a7a52b1e-32ab-4343-9e76-264e105ba8e8"
+        },
+        {
+          "n": 4,
+          "titre": "Ferrari",
+          "duree": "4:56",
+          "duree_ms": 296000,
+          "mbid": "93a992ae-4ea6-4ae2-9e8c-1210d0a20de3"
+        },
+        {
+          "n": 5,
+          "titre": "24SUR24",
+          "duree": "5:17",
+          "duree_ms": 317000,
+          "mbid": "a5716037-c1bf-447c-b98c-546485c5c799"
+        },
+        {
+          "n": 6,
+          "titre": "Blocker (OPRAH)",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "126a71bb-cb98-4913-8e10-14d44771fa84"
+        },
+        {
+          "n": 7,
+          "titre": "J’tavise",
+          "duree": "4:29",
+          "duree_ms": 269000,
+          "mbid": "1d07d086-a6b7-490a-8079-3552d0018ed3"
+        },
+        {
+          "n": 8,
+          "titre": "13ème Sphère",
+          "duree": "5:35",
+          "duree_ms": 335000,
+          "mbid": "2947c90f-f6cf-4951-a527-b656f2337f39"
+        },
+        {
+          "n": 9,
+          "titre": "On cherche les pesos",
+          "duree": "4:29",
+          "duree_ms": 269000,
+          "mbid": "f54671c8-722b-49cf-9db7-0abb23b8a457"
+        },
+        {
+          "n": 10,
+          "titre": "On sort les flingues",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "2cbe3302-3a9b-463b-bd57-4647018a4995"
+        },
+        {
+          "n": 11,
+          "titre": "Leve ton 3ème doigt",
+          "duree": "4:08",
+          "duree_ms": 248000,
+          "mbid": "0fb5d4bf-a82f-4e27-b2a6-c59e5d257c36"
+        },
+        {
+          "n": 12,
+          "titre": "Rien qu’on charbonne",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "013fc15b-704d-4bef-9a30-84117eedcff8"
+        },
+        {
+          "n": 13,
+          "titre": "Vendredi 13",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "mbid": "a9672c9d-7495-4831-9dd2-230b31e0b550"
+        }
+      ]
+    },
+    {
+      "titre": "Violence urbaine émeute",
+      "mbid": "b58d4e59-c63b-4878-ae60-0a86e5906090",
+      "type": "Mixtape",
+      "date": "2016-03-04",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "1111c353-0811-4597-8e4e-bec455b5401c",
+        "date": "2016-03-04",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2016-03-04",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b58d4e59-c63b-4878-ae60-0a86e5906090/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b58d4e59-c63b-4878-ae60-0a86e5906090/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Vue",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "7f98ef27-eca0-4bfd-be92-6268ba6cb59a"
+        },
+        {
+          "n": 2,
+          "titre": "Crack Spot",
+          "duree": "4:36",
+          "duree_ms": 276000,
+          "mbid": "ba697889-d5e0-42f4-80c6-8edc66ca6fb1"
+        },
+        {
+          "n": 3,
+          "titre": "Insomnie",
+          "duree": "4:22",
+          "duree_ms": 262000,
+          "mbid": "928be96a-38c6-43a1-9eea-1976ab7bf37f"
+        },
+        {
+          "n": 4,
+          "titre": "Vrai Négro",
+          "duree": "4:44",
+          "duree_ms": 284000,
+          "mbid": "64f1b667-3e15-4e73-8dff-3f2b48c64163"
+        },
+        {
+          "n": 5,
+          "titre": "Implication",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "3c148787-923e-4782-95eb-37310c959997",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "Gino Marley",
+              "mbid": "6cd6b638-e80f-4d2d-a99f-bb5403047d32"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Truand",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "712a4ec3-9c63-440b-8eb0-0946762db7d5"
+        },
+        {
+          "n": 7,
+          "titre": "Guerriers",
+          "duree": "4:49",
+          "duree_ms": 289000,
+          "mbid": "24a1b4a5-bd56-4071-aa50-1da5040de25f"
+        },
+        {
+          "n": 8,
+          "titre": "2,3 Kils",
+          "duree": "4:21",
+          "duree_ms": 261000,
+          "mbid": "fee76886-6eaf-4200-8440-d2a3c6915da4"
+        },
+        {
+          "n": 9,
+          "titre": "F.S.R",
+          "duree": "4:03",
+          "duree_ms": 243000,
+          "mbid": "61eb4ab0-5348-48ec-abd9-21da2ef94b9e"
+        },
+        {
+          "n": 10,
+          "titre": "Dans mon étrangère",
+          "duree": "4:47",
+          "duree_ms": 287000,
+          "mbid": "0d9550e1-f21a-42ba-a370-22625f7a03aa"
+        },
+        {
+          "n": 11,
+          "titre": "Libérez",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "4f046556-d4b4-4ca4-938a-422d56a29ff8"
+        },
+        {
+          "n": 12,
+          "titre": "L.K.T.E.B",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "32d9e486-b548-4941-b35e-58a42a98ae4a"
+        },
+        {
+          "n": 13,
+          "titre": "Hors la loi",
+          "duree": "4:56",
+          "duree_ms": 296000,
+          "mbid": "07fbce6b-6624-437b-88e3-c4e4984f3e13"
+        },
+        {
+          "n": 14,
+          "titre": "Pas de boss",
+          "duree": "4:38",
+          "duree_ms": 278000,
+          "mbid": "410a3493-de66-43a4-96fb-ba0a4e5bd16f"
+        },
+        {
+          "n": 15,
+          "titre": "Olaskurt",
+          "duree": "4:56",
+          "duree_ms": 296000,
+          "mbid": "aed496f2-b3d7-4917-9e5c-ea8c67441f4b"
+        },
+        {
+          "n": 16,
+          "titre": "Vers l’enfer",
+          "duree": "4:03",
+          "duree_ms": 243000,
+          "mbid": "600f4c38-dcc4-4451-ae96-27e64fcf3ca0"
+        }
+      ]
+    },
+    {
+      "titre": "Ultrap",
+      "mbid": "2ad54bcd-4403-45f8-a09d-27722da053bf",
+      "type": "Mixtape",
+      "date": "2016-09-09",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "2847f7a7-8cea-4996-be0b-272061f9af72",
+        "date": "2016-09-09",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2016-09-09",
+          "pays": "XW",
+          "titres": 10,
+          "precision": "Original Free Download Digital Release"
+        },
+        {
+          "date": "2020-07-03",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2ad54bcd-4403-45f8-a09d-27722da053bf/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2ad54bcd-4403-45f8-a09d-27722da053bf/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "DIEZ",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "05293b9b-e023-4129-ab13-ad58f1b4b4b0"
+        },
+        {
+          "n": 2,
+          "titre": "J’me rappelle",
+          "duree": "4:25",
+          "duree_ms": 265000,
+          "mbid": "640ede9c-bfad-4bc6-9ca0-8bfb9a90f537"
+        },
+        {
+          "n": 3,
+          "titre": "Ville",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "b2d7eea2-8145-4a9e-b17d-1d5b2022fe97"
+        },
+        {
+          "n": 4,
+          "titre": "Ralis Rapta",
+          "duree": "3:47",
+          "duree_ms": 227000,
+          "mbid": "00beff53-4f23-44d3-a347-9dced74b294e"
+        },
+        {
+          "n": 5,
+          "titre": "DRUG’Z",
+          "duree": "4:24",
+          "duree_ms": 264000,
+          "mbid": "7738bf7f-4a28-4f4c-b8ff-d1c7508e7e6d"
+        },
+        {
+          "n": 6,
+          "titre": "Streaming",
+          "duree": "3:40",
+          "duree_ms": 220000,
+          "mbid": "1e689888-6c0b-4ae2-aa4f-bf887fca84a9"
+        },
+        {
+          "n": 7,
+          "titre": "Mains sales",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "fb653838-7295-4067-b843-1ef9696025d6",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Griezmann",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "96d20815-41dd-44ee-806c-42fcfa07ca14"
+        },
+        {
+          "n": 9,
+          "titre": "PDV",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "f01ef0d0-c2ad-4439-8b71-dabf52b9175e",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "Cheu-B",
+              "mbid": "ed955e7f-eff6-4ca4-88f4-99fe4b338097"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "13ème vie",
+          "duree": "4:19",
+          "duree_ms": 259000,
+          "mbid": "c4883f1a-eefa-4495-a469-ba0b963727ca"
+        }
+      ]
+    },
+    {
+      "titre": "Triple S",
+      "mbid": "561592e6-176c-4c10-af7f-644f2a514301",
+      "type": "Mixtape",
+      "date": "2018-04-06",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "119235e7-eedf-4f51-99a1-13e0cea6a34d",
+        "date": "2018-04-06",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2018-04-06",
+          "pays": "XW",
+          "titres": 11
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/561592e6-176c-4c10-af7f-644f2a514301/front-250",
+        "url_500": "https://coverartarchive.org/release-group/561592e6-176c-4c10-af7f-644f2a514301/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Don Pablo",
+          "duree": "4:23",
+          "duree_ms": 263000,
+          "mbid": "4ca74c7d-f936-48ee-aaaa-3612e837cd21"
+        },
+        {
+          "n": 2,
+          "titre": "Somme",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "7e8035dc-e8c6-43bb-a486-d53d5bfd149f"
+        },
+        {
+          "n": 3,
+          "titre": "Binks",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "252c2db2-c26e-4571-91a1-148018ca5316"
+        },
+        {
+          "n": 4,
+          "titre": "Calibre",
+          "duree": "4:12",
+          "duree_ms": 252000,
+          "mbid": "d1e7035b-cef6-4b5b-a548-6d38d29fdbc1"
+        },
+        {
+          "n": 5,
+          "titre": "A1 A3",
+          "duree": "3:38",
+          "duree_ms": 218000,
+          "mbid": "d752d3ec-1a20-43d1-bd9c-5f2b247b2a46"
+        },
+        {
+          "n": 6,
+          "titre": "Mood (interlude)",
+          "duree": "1:26",
+          "duree_ms": 86000,
+          "mbid": "c36c5c88-6543-4e24-ad5f-025353bfd92d"
+        },
+        {
+          "n": 7,
+          "titre": "Vide",
+          "duree": "4:02",
+          "duree_ms": 242000,
+          "mbid": "ffa84eac-17de-4541-a82f-0dbccedeaaac"
+        },
+        {
+          "n": 8,
+          "titre": "Sale",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "2066c1a1-7edc-4c43-b4b7-c30bad40dc56"
+        },
+        {
+          "n": 9,
+          "titre": "Triple S",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "a6fce334-d2d9-4510-8926-35f1784cdd91"
+        },
+        {
+          "n": 10,
+          "titre": "Twerk",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "2c73a593-ef33-4f37-8077-7d4a5d504808"
+        },
+        {
+          "n": 11,
+          "titre": "Point d’interrogation",
+          "duree": "4:11",
+          "duree_ms": 251000,
+          "mbid": "f4ab1dad-4e0c-418b-913d-e7d9824c3bed"
+        }
+      ]
+    },
+    {
+      "titre": "BLO",
+      "mbid": "b1b67899-6f19-4700-b199-ba7f825a4752",
+      "type": "Album",
+      "date": "2019-04-26",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "6c7c539b-e160-4dd5-9175-25f99e5feb89",
+        "date": "2019-04-26",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2019-04-26",
+          "pays": "XW",
+          "titres": 19
+        },
+        {
+          "date": "2019-10-25",
+          "pays": "XW",
+          "titres": 24,
+          "precision": "Digital Reissue - 5 bonus tracks"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b1b67899-6f19-4700-b199-ba7f825a4752/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b1b67899-6f19-4700-b199-ba7f825a4752/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "93 Gangstérisme",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "e3baae85-0735-442c-8732-3eeb60925fdd"
+        },
+        {
+          "n": 2,
+          "titre": "Zidane",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "5449d266-1832-43a4-93ae-a1bbe504b7fb"
+        },
+        {
+          "n": 3,
+          "titre": "CR",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "acaf7347-dc0b-474d-a766-8065e09c5652"
+        },
+        {
+          "n": 4,
+          "titre": "Fuck le 17",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "d62b4abd-5775-4f68-b0bc-da745caf1bed"
+        },
+        {
+          "n": 5,
+          "titre": "Amis d’avant",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "58ed103f-a405-4ab5-8640-9c37d5331b7f"
+        },
+        {
+          "n": 6,
+          "titre": "Petit cœur",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "ec413c7b-cbfd-498c-bf10-0c9b3346e405"
+        },
+        {
+          "n": 7,
+          "titre": "Où je vais",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "ae91c686-4ed5-47d4-8939-6fc33ca68040"
+        },
+        {
+          "n": 8,
+          "titre": "Pas vu pas pris",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "39d96276-20f8-4b27-a000-8b836680e00b"
+        },
+        {
+          "n": 9,
+          "titre": "Binks 2.0",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "d1c6cc04-86f2-4834-97b6-782ac0598a80"
+        },
+        {
+          "n": 10,
+          "titre": "Pente noire",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "a3c7b1b5-8eb1-485e-a442-db9b4353fa75"
+        },
+        {
+          "n": 11,
+          "titre": "Ghetto",
+          "duree": "3:50",
+          "duree_ms": 230000,
+          "mbid": "e9b3d8db-2fc8-4b08-8708-62d90bdca01c"
+        },
+        {
+          "n": 12,
+          "titre": "Métagorique",
+          "duree": "3:03",
+          "duree_ms": 183000,
+          "mbid": "4dedd398-1add-4d58-9c34-dca2abe85a21"
+        },
+        {
+          "n": 13,
+          "titre": "Si j’avais",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "mbid": "a0e1fc32-e1bd-40de-9739-df7ebaabb623"
+        },
+        {
+          "n": 14,
+          "titre": "Ouais",
+          "duree": "3:41",
+          "duree_ms": 221000,
+          "mbid": "d8235a37-e235-40b7-849f-8ff4e5b986ab"
+        },
+        {
+          "n": 15,
+          "titre": "Bombarder",
+          "duree": "3:57",
+          "duree_ms": 237000,
+          "mbid": "017df8aa-fc3b-4255-b4d4-8fbd3692833d"
+        },
+        {
+          "n": 16,
+          "titre": "3h36",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "9074b440-9ed1-45c5-be7a-edb9493a28f0"
+        },
+        {
+          "n": 17,
+          "titre": "Affaires",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "c325af3a-89ba-44f4-b0cc-72928331bf62"
+        },
+        {
+          "n": 18,
+          "titre": "C’est pas mon cas",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "327549ec-7977-4b8d-91c6-a9280071ab99"
+        },
+        {
+          "n": 19,
+          "titre": "Des choses à dire",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "01ccb40f-bd79-4dd2-9a73-fd721707d020"
+        }
+      ]
+    },
+    {
+      "titre": "BLO II",
+      "mbid": "93fec652-6c58-4229-bed4-b8e0b3ba4050",
+      "type": "Album",
+      "date": "2020-11-27",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "13a96e0e-89ad-43e5-8fab-85c1baa8a07b",
+        "date": "2020-11-27",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-11-27",
+          "pays": "FR",
+          "titres": 19
+        },
+        {
+          "date": "2020-11-27",
+          "pays": "XW",
+          "titres": 19
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/93fec652-6c58-4229-bed4-b8e0b3ba4050/front-250",
+        "url_500": "https://coverartarchive.org/release-group/93fec652-6c58-4229-bed4-b8e0b3ba4050/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Les dodanes",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "a7336979-2560-41a5-9fdb-1f9ed4005bc2"
+        },
+        {
+          "n": 2,
+          "titre": "Tieks",
+          "duree": "3:23",
+          "duree_ms": 203000,
+          "mbid": "2f630124-bcd0-431d-998a-99383f8c81c8",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Heps ou Plata",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "2b594c79-92dc-425f-bb41-211b0ac593d8"
+        },
+        {
+          "n": 4,
+          "titre": "Riina Toto",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "d3ce28da-5f16-498f-a00c-02508ef0b8d6",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "Maes",
+              "mbid": "74def643-c770-470d-a0b5-21c0fa60069e"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Babi",
+          "duree": "4:19",
+          "duree_ms": 259000,
+          "mbid": "6d3abde1-9853-435e-ab82-8130061a211c"
+        },
+        {
+          "n": 6,
+          "titre": "La ramasse",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "a8b38727-e880-49ca-bb3d-ffdd9b57c6f1"
+        },
+        {
+          "n": 7,
+          "titre": "Diplomatico",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "mbid": "79b8b536-fbdf-481e-9e55-c3a44d201e1f"
+        },
+        {
+          "n": 8,
+          "titre": "Kobe",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "506927b6-ddd6-4e1b-942c-5d4c65aef953",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Akira",
+          "duree": "3:30",
+          "duree_ms": 210000,
+          "mbid": "16d26552-8ec0-4e30-aaee-835aaa57fc60"
+        },
+        {
+          "n": 10,
+          "titre": "Bendo",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "0661badf-80b0-461a-9eba-6f4073130c96"
+        },
+        {
+          "n": 11,
+          "titre": "Énervé",
+          "duree": "3:39",
+          "duree_ms": 219000,
+          "mbid": "8d3ce37f-73ef-4cd6-a553-53e2d93b4b96"
+        },
+        {
+          "n": 12,
+          "titre": "Pavel",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "460a3254-1776-4e4d-8868-6d8e7321a1de",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Je me démerde",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "fcce3ee1-ffd7-49a2-96b4-339e540e2b03"
+        },
+        {
+          "n": 14,
+          "titre": "Aminata",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "dfbb3a34-c2b8-4910-bbbb-03c38ed4a205",
+          "artistes": [
+            {
+              "nom": "13 Block",
+              "mbid": "ee281c14-5420-478c-899e-52beed04ae8a"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "S.W.P.V",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "mbid": "3c7e0187-0eb8-4161-bccf-70a06c89059b"
+        },
+        {
+          "n": 16,
+          "titre": "Traitres",
+          "duree": "3:42",
+          "duree_ms": 222000,
+          "mbid": "652de149-a5e5-4a2a-b0e5-2470626ce3b6"
+        },
+        {
+          "n": 17,
+          "titre": "Moula",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "mbid": "542ccfc7-c0a3-433c-95c2-0ec295a5a413"
+        },
+        {
+          "n": 18,
+          "titre": "Oiseaux",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "1a43bb26-fd53-4f58-8053-57120289657c"
+        },
+        {
+          "n": 19,
+          "titre": "Sacrifices",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "5e4466f6-dfdf-498e-8dcb-c806384ffdda"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T11:51:41.856Z"
+}

@@ -54,6 +54,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Festival_des_Vieilles_Charrues_2018_-_Damso_-_009_(cropped).jpg',
     at: [0.5, 0.34, 0.9],
   },
+  danyl: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/DanylMonthey.jpg/960px-DanylMonthey.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:DanylMonthey.jpg',
+  },
   dinos: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Dinos_Rappeur.jpg/960px-Dinos_Rappeur.jpg',
     by: 'Doctornoss',
@@ -117,6 +123,12 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Jolagreen23.jpg',
   },
+  josman: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/NDLE2023Josman_1.jpg/960px-NDLE2023Josman_1.jpg',
+    by: 'Selbymay',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:NDLE2023Josman_1.jpg',
+  },
   jul: {
     img: 'https://upload.wikimedia.org/wikipedia/commons/0/08/JUL_-_Julien_Mari_2018.jpg',
     by: 'Tigrouas135',
@@ -170,6 +182,12 @@ export const PHOTOS = {
     lic: 'CC BY 3.0',
     page: 'https://commons.wikimedia.org/wiki/File:Lacrim_en_2012.png',
     at: [0.55, 0.38, 0.75],
+  },
+  laylow: {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Laylow2.jpg',
+    by: 'Owen Da Silva-Manière',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Laylow2.jpg',
   },
   'limsa-d-aulnay': {
     img: 'https://upload.wikimedia.org/wikipedia/commons/9/93/Limsa.jpg',
@@ -306,6 +324,12 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Werenoi.jpg',
     at: [0.5, 0.33, 0.9],
   },
+  zamdane: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Zamdane_Moulin_Rouge_Wikipedia.jpg/960px-Zamdane_Moulin_Rouge_Wikipedia.jpg',
+    by: 'Pointzipraw',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Zamdane_Moulin_Rouge_Wikipedia.jpg',
+  },
   ziak: {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/ZiakNeuchatel.jpg/960px-ZiakNeuchatel.jpg',
     by: 'J24N',
@@ -317,5 +341,11 @@ export const PHOTOS = {
     by: 'Benjamin Stephan',
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:Zin%C3%A9e,_Francofolies_2022.jpg',
+  },
+  zola: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/ZolaConcert.jpg/960px-ZolaConcert.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:ZolaConcert.jpg',
   },
 };

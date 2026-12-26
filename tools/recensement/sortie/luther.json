@@ -1,0 +1,497 @@
+{
+  "id": "luther",
+  "nom": "Luther",
+  "mbid": "1a30ade9-0c3a-4d7d-b127-507d7883fb28",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "2003",
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Trame",
+      "mbid": "211da8c2-aa03-42da-bb32-0d4de035dedc",
+      "type": "Album",
+      "date": "2020-06-22",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "511d6ff3-66eb-4751-88d3-d1e21735e4aa",
+        "date": "2020-06-22",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-06-22",
+          "pays": "FR",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/211da8c2-aa03-42da-bb32-0d4de035dedc/front-250",
+        "url_500": "https://coverartarchive.org/release-group/211da8c2-aa03-42da-bb32-0d4de035dedc/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Maille",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "d67137a5-4e5c-403f-9cba-8240e8961409"
+        },
+        {
+          "n": 2,
+          "titre": "Hégemon",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "mbid": "c224fa8e-9935-4648-a438-fa08ff85592f"
+        },
+        {
+          "n": 3,
+          "titre": "Dinar",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "df938677-bb37-4121-993f-07bfc330a219",
+          "artistes": [
+            {
+              "nom": "Luther",
+              "mbid": "1a30ade9-0c3a-4d7d-b127-507d7883fb28"
+            },
+            {
+              "nom": "Bu$hi",
+              "mbid": "100616d1-c61c-4de8-8e99-9ea2e19578db"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Le faire",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "dcc43eb0-0440-48ca-8b56-af09bb2c09c5"
+        },
+        {
+          "n": 5,
+          "titre": "Savane",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "6d6aebeb-438c-4c03-b34a-5ff015f5269b"
+        },
+        {
+          "n": 6,
+          "titre": "VVS",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "mbid": "302d313f-8f42-42f9-abb6-d256ffc8feb8"
+        },
+        {
+          "n": 7,
+          "titre": "Kamado",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "8e3a6ea5-514c-4e6c-8df1-20161deda64f"
+        },
+        {
+          "n": 8,
+          "titre": "Trame (Outro)",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "1b41959b-67f1-4cbf-a10a-7aada5e5f515"
+        }
+      ]
+    },
+    {
+      "titre": "IDD",
+      "mbid": "edde8cb9-1c09-4d00-be94-d62c9dcdaa5d",
+      "type": "EP",
+      "date": "2021-03-20",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "939cf3ec-2fda-417d-8ed0-8bc6cb912a19",
+        "date": "2021-03-20",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2021-03-20",
+          "pays": "FR",
+          "titres": 6
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/edde8cb9-1c09-4d00-be94-d62c9dcdaa5d/front-250",
+        "url_500": "https://coverartarchive.org/release-group/edde8cb9-1c09-4d00-be94-d62c9dcdaa5d/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "mbid": "8034d94f-b5cf-4c0d-b9a3-06a067bd51af"
+        },
+        {
+          "n": 2,
+          "titre": "Yuto & Yugi",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "68135638-45b8-4059-965d-970f9e2d56a6"
+        },
+        {
+          "n": 3,
+          "titre": "20 Mach/s (interlude)",
+          "duree": "1:35",
+          "duree_ms": 95000,
+          "mbid": "1e61d5ba-20ef-4722-80d2-dfeef0f32192"
+        },
+        {
+          "n": 4,
+          "titre": "Finesse",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "mbid": "6f5486c3-bdad-4f50-a659-eecef509baff"
+        },
+        {
+          "n": 5,
+          "titre": "Baume à lèvre",
+          "duree": "3:21",
+          "duree_ms": 201000,
+          "mbid": "6ac8b70b-f675-4b58-9ee6-a4e5e364c5ec"
+        },
+        {
+          "n": 6,
+          "titre": "Chrysant3mes",
+          "duree": "2:16",
+          "duree_ms": 136000,
+          "mbid": "fb8f80fc-c137-447f-bd3c-10f8ce6ec67e"
+        }
+      ]
+    },
+    {
+      "titre": "GARÇON",
+      "mbid": "583a18b2-5e03-44d0-b08f-8d49c505f10f",
+      "type": "Album",
+      "date": "2022-06-03",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "e08fa6ba-bb7f-40db-939c-0480a6a32554",
+        "date": "2022-06-03",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-06-03",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/583a18b2-5e03-44d0-b08f-8d49c505f10f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/583a18b2-5e03-44d0-b08f-8d49c505f10f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "PK TU M’APL ?",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "78e4b3f1-743a-48d9-86ff-79490ebfd90b"
+        },
+        {
+          "n": 2,
+          "titre": "ALAKAZAM",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "7fc42a22-c470-4c2c-976e-54224555ad59"
+        },
+        {
+          "n": 3,
+          "titre": "BLAKE & MORTIMER",
+          "duree": "1:39",
+          "duree_ms": 99000,
+          "mbid": "9c8b4ba6-744a-4ebf-8c1d-f224fe1b4191"
+        },
+        {
+          "n": 4,
+          "titre": "MA VIE D’AVANT",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "8fe6b3b3-4816-42dc-a404-ac105d92aef9"
+        },
+        {
+          "n": 5,
+          "titre": "LESSGUI",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "b6b256ea-ce30-4e37-a808-a02049f3590f"
+        },
+        {
+          "n": 6,
+          "titre": "LE SANG",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "0166be38-7bff-4de5-a668-7ef28597a640"
+        },
+        {
+          "n": 7,
+          "titre": "TORIEL - VENI VIDI VIDE",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "7c9bac05-77bd-44c4-8b23-8e82de547b30"
+        },
+        {
+          "n": 8,
+          "titre": "GARÇON",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "556faa81-92b8-437e-8dba-f33da3905c60"
+        }
+      ]
+    },
+    {
+      "titre": "EXIT",
+      "mbid": "4e7f8951-9641-406b-a17a-acdfa59d2845",
+      "type": "Album",
+      "date": "2024-03-01",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "adb3f712-0dd1-4245-b6c0-89554ce3c280",
+        "date": "2024-03-01",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-03-01",
+          "pays": "XW",
+          "titres": 10
+        },
+        {
+          "date": "2024-03",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4e7f8951-9641-406b-a17a-acdfa59d2845/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4e7f8951-9641-406b-a17a-acdfa59d2845/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "PABO",
+          "duree": "1:36",
+          "duree_ms": 96000,
+          "mbid": "2eaa72b9-731f-445a-b40a-538684bed9d0"
+        },
+        {
+          "n": 2,
+          "titre": "ROUGE GORON",
+          "duree": "1:43",
+          "duree_ms": 103000,
+          "mbid": "4e5d4e2f-1280-45cc-b20c-77de16f97316"
+        },
+        {
+          "n": 3,
+          "titre": "MOSSY COBBLESTONE",
+          "duree": "2:10",
+          "duree_ms": 130000,
+          "mbid": "28eec5dd-c5a7-4e9e-b744-30b87ad407e5"
+        },
+        {
+          "n": 4,
+          "titre": "T3",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "de9e6f3d-c605-48c7-92e5-fe575034b11a"
+        },
+        {
+          "n": 5,
+          "titre": "JOURNAL DE QUÊTES",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "361cc930-797f-4590-9d68-ecea0d71b488"
+        },
+        {
+          "n": 6,
+          "titre": "SEUIL",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "8bd75587-e7f5-42d3-a08b-f72536d38e74"
+        },
+        {
+          "n": 7,
+          "titre": "uSQUAD",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "a0c37200-34c9-464a-a128-aca0b3b9fefc"
+        },
+        {
+          "n": 8,
+          "titre": "CHÂTEAU FORT",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "02e9b79b-fc24-4242-bd8d-6dbae811f47c"
+        },
+        {
+          "n": 9,
+          "titre": "LOOK",
+          "duree": "1:43",
+          "duree_ms": 103000,
+          "mbid": "892a279e-47de-474a-997b-25f8df9a9bff"
+        },
+        {
+          "n": 10,
+          "titre": "ALED",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "mbid": "80a013f9-5778-45de-8d98-3eb1284ff1d6"
+        }
+      ]
+    },
+    {
+      "titre": "Shelf",
+      "mbid": "785a5265-ba1e-4c15-8355-db4928ed0f7b",
+      "type": "Album",
+      "date": "2026-09-18",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "1950a705-30cc-432d-a272-1646ea1e0028",
+        "date": "2026-09-18",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-09-18",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/785a5265-ba1e-4c15-8355-db4928ed0f7b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/785a5265-ba1e-4c15-8355-db4928ed0f7b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "dog",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "mbid": "98db8256-1f6a-4d11-9cf4-3bddc5750a4f"
+        },
+        {
+          "n": 2,
+          "titre": "rentier",
+          "duree": "3:51",
+          "duree_ms": 231000,
+          "mbid": "ef026835-26ee-452e-b269-0a2f9445976e"
+        },
+        {
+          "n": 3,
+          "titre": "Foam",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "84e7082a-eb98-42ab-af8c-2ffc12965b00"
+        },
+        {
+          "n": 4,
+          "titre": "creeper",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "3653c8ff-a6ac-4b68-b6df-bb827841c12d"
+        },
+        {
+          "n": 5,
+          "titre": "seed",
+          "duree": "1:08",
+          "duree_ms": 68000,
+          "mbid": "6998a6bc-50ff-4163-8443-472d285bc81e"
+        },
+        {
+          "n": 6,
+          "titre": "Gogo Monster",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "mbid": "0f608256-08e1-4069-96bf-5de083629969"
+        },
+        {
+          "n": 7,
+          "titre": "boredom anthem - hein ?",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "c735cc7e-b5fa-460f-ad27-0ee71ba3fb5b"
+        },
+        {
+          "n": 8,
+          "titre": "Sunday",
+          "duree": "1:22",
+          "duree_ms": 82000,
+          "mbid": "992ce332-7e94-4f91-bbd7-9b5941bb248d"
+        },
+        {
+          "n": 9,
+          "titre": "fongicide",
+          "duree": "2:31",
+          "duree_ms": 151000,
+          "mbid": "7c59595e-9898-4fed-b347-68687217c9aa"
+        },
+        {
+          "n": 10,
+          "titre": "bracelet",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "33001f5c-1a8d-422f-9542-f6fb7a0db494"
+        },
+        {
+          "n": 11,
+          "titre": "I hate my job",
+          "duree": "1:12",
+          "duree_ms": 72000,
+          "mbid": "759dfa9b-4a3b-410f-af06-095351ea706f"
+        },
+        {
+          "n": 12,
+          "titre": "Haemolacria",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "aa617c4b-4ede-45d0-bbfb-f2d92411036b"
+        },
+        {
+          "n": 13,
+          "titre": "0 - The Fool ?",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "8d06d41e-2f86-4b19-b64d-6876930884d3"
+        },
+        {
+          "n": 14,
+          "titre": "bonté",
+          "duree": "2:02",
+          "duree_ms": 122000,
+          "mbid": "5a169870-69ba-4e17-a805-6169106b25c1"
+        },
+        {
+          "n": 15,
+          "titre": "shelf",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "mbid": "fb2ecbb5-48e5-4414-af3c-3f2057f369e9"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T11:52:00.556Z"
+}

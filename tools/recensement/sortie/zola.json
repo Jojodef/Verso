@@ -1,0 +1,762 @@
+{
+  "id": "zola",
+  "nom": "Zola",
+  "mbid": "3648e742-f0d1-4b8c-9e38-316a82f85fc0",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1999-11-16",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Zola, né Aurélien N’Zuzi Zola le 16 novembre 1999 à Évry-Courcouronnes en Essonne est un rappeur et chanteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Zola_(rappeur)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Cicatrices",
+      "mbid": "c8dba77c-590f-4e9a-bdc9-b060e687e99f",
+      "type": "Album",
+      "date": "2019-04-05",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "828f3a33-a691-4f92-8b24-79a16a882cd3",
+        "date": "2019-04-05",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2019-04-05",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c8dba77c-590f-4e9a-bdc9-b060e687e99f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c8dba77c-590f-4e9a-bdc9-b060e687e99f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Baby Boy",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "2c6895ad-9299-4c67-bce2-95b6f8c99e21"
+        },
+        {
+          "n": 2,
+          "titre": "Fuckboi",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "8f46d62e-62c5-4560-9e9a-f10e8ef13bb3"
+        },
+        {
+          "n": 3,
+          "titre": "Mojo",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "d3f2dac7-8360-4bfd-87ad-4a95df046c83"
+        },
+        {
+          "n": 4,
+          "titre": "Ouais ouais",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "68d934e7-d07e-42df-819e-c6a2c1aa92bf"
+        },
+        {
+          "n": 5,
+          "titre": "Jamais",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "319d03ab-fc88-4a74-8b04-2bba5c5b048d"
+        },
+        {
+          "n": 6,
+          "titre": "Club",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "fcac9ee6-1c14-4ce9-8009-822e15040248"
+        },
+        {
+          "n": 7,
+          "titre": "Papers",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "9d643923-68ae-4c01-92cf-85928733e8df",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3648e742-f0d1-4b8c-9e38-316a82f85fc0"
+            },
+            {
+              "nom": "Ninho",
+              "mbid": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Extasy",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "b05221b3-dc90-49fe-9a38-de82a222ec43"
+        },
+        {
+          "n": 9,
+          "titre": "Kinshasa",
+          "duree": "3:32",
+          "duree_ms": 212000,
+          "mbid": "0e4a6912-a211-4f29-bfce-f6b40482b42f"
+        },
+        {
+          "n": 10,
+          "titre": "Astroboy",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "83cf4c5e-10b4-4473-9806-0fb02a5b5b14"
+        },
+        {
+          "n": 11,
+          "titre": "Zolabeille",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "2ae7cb0c-1773-4f25-bba2-b12b6a59172b"
+        },
+        {
+          "n": 12,
+          "titre": "7.65",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "794130c1-6b39-4510-8739-1a2202fd1366"
+        },
+        {
+          "n": 13,
+          "titre": "Alloicizolaski4",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "mbid": "be881f53-23b2-4005-9995-8c35f7122934",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3648e742-f0d1-4b8c-9e38-316a82f85fc0"
+            },
+            {
+              "nom": "Noname",
+              "mbid": "843e1da9-3ce9-43f6-b6aa-6367d12361f2"
+            },
+            {
+              "nom": "Key Largo",
+              "mbid": "c843a1e8-67e5-416e-859b-eee3eb03394d"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "L1 L2",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "ede2a89e-33f7-4afc-a026-b1f36b1069bf"
+        },
+        {
+          "n": 15,
+          "titre": "Cicatrices",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "257f86af-69c6-4e47-ad56-9aebad69b1be"
+        },
+        {
+          "n": 16,
+          "titre": "B.A.L",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "9c934bcb-f13f-4c20-bb5f-38d4aeb0fca6"
+        }
+      ]
+    },
+    {
+      "titre": "Survie",
+      "mbid": "ce77f781-5cbb-4079-ac04-2a4da620eb8c",
+      "type": "Album",
+      "date": "2020-11-20",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "0061bb1e-6dd2-4106-a4c7-ed78b2bcef03",
+        "date": "2020-11-20",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-11-20",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2020-11-20",
+          "pays": "FR",
+          "titres": 17,
+          "precision": "Édition deluxe #1"
+        },
+        {
+          "date": "2020-11-20",
+          "pays": "FR",
+          "titres": 49,
+          "precision": "Édition deluxe"
+        },
+        {
+          "date": "2020-11-20",
+          "pays": "FR",
+          "titres": 17,
+          "precision": "Édition deluxe #2"
+        },
+        {
+          "date": "2020-12-18",
+          "pays": "AL",
+          "titres": 19,
+          "precision": "Deluxe Version"
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ce77f781-5cbb-4079-ac04-2a4da620eb8c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ce77f781-5cbb-4079-ac04-2a4da620eb8c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Le sauveur",
+          "duree": "2:44",
+          "duree_ms": 164000,
+          "mbid": "9121837b-fc76-4f15-beb9-e76f685ed9c2"
+        },
+        {
+          "n": 2,
+          "titre": "Pistou",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "4bf87ae1-4cec-4e26-9ae0-260105e39077"
+        },
+        {
+          "n": 3,
+          "titre": "Papillon",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "mbid": "8cea0e46-52f7-4983-96bc-f14bb78190d6"
+        },
+        {
+          "n": 4,
+          "titre": "Ma jolie",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "62983e1a-2a89-45ee-b6a6-a8bf78487770",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "TLMA",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "57aa3031-95c4-4051-bb38-543a07188fb6"
+        },
+        {
+          "n": 6,
+          "titre": "Wow",
+          "duree": "2:18",
+          "duree_ms": 138000,
+          "mbid": "0815c73c-c43f-401f-b8a1-a820c31c1d03"
+        },
+        {
+          "n": 7,
+          "titre": "Madame",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "5e099126-06d2-4dfc-bb4a-131ff475f9d0"
+        },
+        {
+          "n": 8,
+          "titre": "Pollos hermanos",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "28ce4a76-9f01-4e44-be3f-b9d92dbd5f92"
+        },
+        {
+          "n": 9,
+          "titre": "9113",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "8ef3c308-1917-4cf4-ab1f-6b0ebb08fa59",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "SCH",
+              "mbid": "070a4a70-705b-41ba-a30a-cac559c781f8"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Bro bro",
+          "duree": "2:24",
+          "duree_ms": 144000,
+          "mbid": "a81f1aca-4828-4e56-bf26-2f5e7600c0fa"
+        },
+        {
+          "n": 11,
+          "titre": "Mula",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "949977ca-68aa-4f2f-9b0f-01ca65beaaa1"
+        },
+        {
+          "n": 12,
+          "titre": "Money train",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "8ea2f835-be84-4b6f-a85d-0ff6b240b1c8"
+        },
+        {
+          "n": 13,
+          "titre": "Tu connais l’gang",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "d9de9853-3e15-448b-a489-c5964d4bc5f8"
+        },
+        {
+          "n": 14,
+          "titre": "Cache cash",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "7f369c73-5acc-44b0-9ffe-1ef108a27767"
+        },
+        {
+          "n": 15,
+          "titre": "Les puristes",
+          "duree": "2:08",
+          "duree_ms": 128000,
+          "mbid": "a326f9ab-c7ea-4280-8cd0-0588e612c5de"
+        }
+      ]
+    },
+    {
+      "titre": "DIAMANT DU BLED",
+      "mbid": "ddf0a366-2209-47bf-8497-4bb628a9298b",
+      "type": "Album",
+      "date": "2023-03-17",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "08f9e821-f7c6-438a-999c-01e0f581b6b4",
+        "date": "2023-03-17",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2023-03-17",
+          "pays": null,
+          "titres": 18
+        },
+        {
+          "date": "2023-03-17",
+          "pays": "XW",
+          "titres": 15
+        },
+        {
+          "date": "2023-03-17",
+          "pays": "AF",
+          "titres": 16
+        },
+        {
+          "date": "2023-05-26",
+          "pays": null,
+          "titres": 25
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ddf0a366-2209-47bf-8497-4bb628a9298b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ddf0a366-2209-47bf-8497-4bb628a9298b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "NOCHEY",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "a0e84438-5886-41f5-abcb-38972cbc2276"
+        },
+        {
+          "n": 2,
+          "titre": "AMBER",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "b97036d7-4d87-42c9-8600-e645f6a48ffd"
+        },
+        {
+          "n": 3,
+          "titre": "COEUR DE ICE",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "ba51b1d1-3127-447f-b65c-f2c3996fe8ef",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "L’ARMOIRE",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "83151d41-9a9d-4f13-b447-16b6dcad4a29"
+        },
+        {
+          "n": 5,
+          "titre": "FROSTIES",
+          "duree": "1:50",
+          "duree_ms": 110000,
+          "mbid": "090d78f9-4747-41a8-ae4a-51f158ba131f"
+        },
+        {
+          "n": 6,
+          "titre": "ZAZA",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "61f306dd-c020-4d65-bb5c-4e5ec94e1a4a"
+        },
+        {
+          "n": 7,
+          "titre": "BRÛLURES INDIENNES",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "0466e0a1-1876-450f-a1d6-414760d7de52"
+        },
+        {
+          "n": 8,
+          "titre": "TOUTE LA JOURNÉE",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "ed810ddd-7a93-4a54-88de-71d1ac8fcfac",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Tiakola",
+              "mbid": "2bd0c272-dd22-4395-8381-18fa2fa59f1e"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "CARTIER PANTHÈRE",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "fb8b95e5-e597-4470-b7ec-32ce759e2ae7"
+        },
+        {
+          "n": 10,
+          "titre": "ENVIE7VIE",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "mbid": "8a74a77e-0f51-4147-8c5c-f226b30ed6dc"
+        },
+        {
+          "n": 11,
+          "titre": "GORGÉE POUR LES MORTS",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "5b6e762a-c885-499e-8e4f-11ce7e707391"
+        },
+        {
+          "n": 12,
+          "titre": "ELECTRO",
+          "duree": "1:26",
+          "duree_ms": 86000,
+          "mbid": "84a1ab4b-bcaf-4e11-bec7-8659cc81eb04"
+        },
+        {
+          "n": 13,
+          "titre": "MAKE UP",
+          "duree": "2:16",
+          "duree_ms": 136000,
+          "mbid": "c6ad3ab2-5937-4d95-84db-6101724282ab"
+        },
+        {
+          "n": 14,
+          "titre": "CÔTÉ HUBLOT",
+          "duree": "3:16",
+          "duree_ms": 196000,
+          "mbid": "47e9a060-dc53-4fd3-88c8-47374ea7f248"
+        },
+        {
+          "n": 15,
+          "titre": "LA LUMIÈRE",
+          "duree": "3:28",
+          "duree_ms": 208000,
+          "mbid": "3e2c4c53-2a2b-431a-b654-57e11776e7a4"
+        },
+        {
+          "n": 16,
+          "titre": "DÈS LE MATIN",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "59118a94-52e0-453e-b7d4-955578351d57"
+        },
+        {
+          "n": 17,
+          "titre": "URGENCE",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "3da93579-891a-4ff3-9415-d35d68b2f898"
+        },
+        {
+          "n": 18,
+          "titre": "SLIME",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "mbid": "165d6299-77e0-46cd-b070-2da6ea5f797e"
+        }
+      ]
+    },
+    {
+      "titre": "Frères Ennemis",
+      "mbid": "cdb503a1-c62e-4a4a-827f-1f26593a3d66",
+      "artistes": [
+        {
+          "nom": "Zola",
+          "mbid": "3648e742-f0d1-4b8c-9e38-316a82f85fc0"
+        },
+        {
+          "nom": "Koba LaD",
+          "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+        }
+      ],
+      "type": "Mixtape",
+      "date": "2024-01-26",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "1da88a00-956f-48bc-81e0-c0a582dc9407",
+        "date": "2024-01-26",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-01-26",
+          "pays": "XW",
+          "titres": 11
+        },
+        {
+          "date": "2024-02-09",
+          "pays": "XW",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/cdb503a1-c62e-4a4a-827f-1f26593a3d66/front-250",
+        "url_500": "https://coverartarchive.org/release-group/cdb503a1-c62e-4a4a-827f-1f26593a3d66/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Aller sans retour",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "5a7fedb7-4094-4497-82fe-81ece90a2d89",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "Amiri jeans",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "mbid": "9476051e-3bc2-43de-8551-2283e479c059",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Temps en temps",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "mbid": "f0a04105-0220-443e-bc8a-90ffdf2a6365",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "C’est non",
+          "duree": "2:36",
+          "duree_ms": 156000,
+          "mbid": "6b0c9486-0729-42c4-9cda-5e837364791f",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Parano",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "b8c63357-d0e3-431f-9b07-d937528e3204",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Synthèse",
+          "duree": "3:05",
+          "duree_ms": 185000,
+          "mbid": "2b7a8c55-3085-4ed1-8ede-0e1e26ef92d1"
+        },
+        {
+          "n": 7,
+          "titre": "Mexicana",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "mbid": "3da74dfe-6e2f-452d-937e-792ad9a1b6aa"
+        },
+        {
+          "n": 8,
+          "titre": "Un billet",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "mbid": "7daa154c-c798-45c4-8792-dba70d834ffb",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Roulette russe",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "mbid": "6d2f5dfd-c36e-414a-ab4b-2d7020f575c2",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Dans la nuit",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "76894396-0ecf-4b02-b9fc-9d5c12ee13b8",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Frères ennemis",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "c2e89c6b-5291-4da4-9ab7-82139839df89",
+          "artistes": [
+            {
+              "nom": "Zola",
+              "mbid": "3134d99c-a372-424a-9f65-d2dacfdccaba"
+            },
+            {
+              "nom": "Koba LaD",
+              "mbid": "52315221-8b06-4fb1-bfd3-16057aa4f9e1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 4,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T11:50:04.540Z"
+}

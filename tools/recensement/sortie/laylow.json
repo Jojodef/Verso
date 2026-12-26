@@ -1,0 +1,1327 @@
+{
+  "id": "laylow",
+  "nom": "Laylow",
+  "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1993-03-12",
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": {
+    "texte": "Laylow, né le 12 mars 1993 à Toulouse (Haute-Garonne), est un rappeur et chanteur français.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Laylow",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Roulette Russe",
+      "mbid": "3ea9f92e-bbb8-4d09-a4fe-271800fc0db4",
+      "artistes": [
+        {
+          "nom": "Laylow",
+          "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+        },
+        {
+          "nom": "Sir’klo",
+          "mbid": "8cb3197b-fca4-4490-9831-9ca4110cb7ec"
+        }
+      ],
+      "type": "Album",
+      "date": "2013-02-08",
+      "annee": 2013,
+      "edition_utilisee": {
+        "mbid": "c7aeae37-686a-4295-a11c-20b7ee68fd0c",
+        "date": "2013-02-08",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2013-02-08",
+          "pays": null,
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3ea9f92e-bbb8-4d09-a4fe-271800fc0db4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3ea9f92e-bbb8-4d09-a4fe-271800fc0db4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "#Ouimonsieurjesais",
+          "duree": "3:52",
+          "duree_ms": 231693,
+          "mbid": "5e4d734c-56b2-4581-832b-dab4c3315462"
+        },
+        {
+          "n": 2,
+          "titre": "Les Oreilles Qui Sifflent",
+          "duree": "3:25",
+          "duree_ms": 204800,
+          "mbid": "368e21cd-9caa-41ea-a320-dc29bd2543fa"
+        },
+        {
+          "n": 3,
+          "titre": "Crime Passionnel",
+          "duree": "4:47",
+          "duree_ms": 287173,
+          "mbid": "a27f3699-a788-4b51-93a0-2acf2a816a48"
+        },
+        {
+          "n": 4,
+          "titre": "Tu T’Es Dit Que",
+          "duree": "3:59",
+          "duree_ms": 238720,
+          "mbid": "54f10225-f162-4536-b254-dba0eb25b878"
+        },
+        {
+          "n": 5,
+          "titre": "Le Ciel C’Est La Limite",
+          "duree": "3:43",
+          "duree_ms": 222853,
+          "mbid": "e021161d-eb0f-49a0-b05a-61951a2204c6"
+        },
+        {
+          "n": 6,
+          "titre": "6ème Elément",
+          "duree": "3:21",
+          "duree_ms": 200800,
+          "mbid": "ba09b5aa-ac5c-415b-81f3-edae2fdbd570"
+        },
+        {
+          "n": 7,
+          "titre": "Attrape-Nous Si Tu Peux",
+          "duree": "2:59",
+          "duree_ms": 178853,
+          "mbid": "cebc0b0a-5197-4493-9d1d-26979d8f7179",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Sir’klo",
+              "mbid": "8cb3197b-fca4-4490-9831-9ca4110cb7ec"
+            },
+            {
+              "nom": "Wit.",
+              "mbid": "b101b3a9-ee16-47ad-8647-55588dbcff28"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Roulette Russe",
+          "duree": "5:19",
+          "duree_ms": 318573,
+          "mbid": "88d29bd4-c828-4b99-a482-480c5c528436"
+        }
+      ]
+    },
+    {
+      "titre": "Digital Night",
+      "mbid": "c0712841-b735-4eb4-95dd-d86eff80269e",
+      "artistes": [
+        {
+          "nom": "Wit.",
+          "mbid": "b101b3a9-ee16-47ad-8647-55588dbcff28"
+        },
+        {
+          "nom": "Laylow",
+          "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+        }
+      ],
+      "type": "EP",
+      "date": "2015-09-15",
+      "annee": 2015,
+      "edition_utilisee": {
+        "mbid": "a5cfb93d-7e3f-42a4-ba83-a07e4d25df0b",
+        "date": "2015-09-15",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2015-09-15",
+          "pays": "FR",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c0712841-b735-4eb4-95dd-d86eff80269e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c0712841-b735-4eb4-95dd-d86eff80269e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "J’arrive",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "81888a39-518f-465f-8aa4-08c00d0b76ac"
+        },
+        {
+          "n": 2,
+          "titre": "Bonne Nouvelle",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "4a864664-385a-456f-95f3-f42b03591a02"
+        },
+        {
+          "n": 3,
+          "titre": "Skit",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "c6f224ba-9760-4cb6-859a-9929d918a994"
+        },
+        {
+          "n": 4,
+          "titre": "Birthday",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "f1e3ac34-4a61-4ff8-a617-1e6b0aec58f6"
+        },
+        {
+          "n": 5,
+          "titre": "Nikita",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "6dec55b8-5f00-42e8-bc23-6b177eb23f80"
+        },
+        {
+          "n": 6,
+          "titre": "Champs de ble",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "5e9853df-d472-4192-9ad3-5f2baab0610a"
+        },
+        {
+          "n": 7,
+          "titre": "Vie d’enfoiré",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "fe94c5ba-1d2b-4205-926e-2abf27d6ec76"
+        },
+        {
+          "n": 8,
+          "titre": "Digital Night",
+          "duree": null,
+          "duree_ms": null,
+          "mbid": "b431f89e-b8ba-48b6-8b81-1a2c20c1c886"
+        }
+      ]
+    },
+    {
+      "titre": "Mercy",
+      "mbid": "2785fce9-63ab-43e0-8ab0-16f482fe3562",
+      "type": "EP",
+      "date": "2016-12-09",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "bf2547b6-43ab-4220-9380-b8948d325a01",
+        "date": "2016-12-09",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2016-12-09",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/2785fce9-63ab-43e0-8ab0-16f482fe3562/front-250",
+        "url_500": "https://coverartarchive.org/release-group/2785fce9-63ab-43e0-8ab0-16f482fe3562/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Mercy",
+          "duree": "3:01",
+          "duree_ms": 181333,
+          "mbid": "c0b29dda-a845-47a0-9dd8-0b3a342ed71e"
+        },
+        {
+          "n": 2,
+          "titre": "Oto",
+          "duree": "4:01",
+          "duree_ms": 241316,
+          "mbid": "36901573-691d-4a97-a127-80cccfb093c3"
+        },
+        {
+          "n": 3,
+          "titre": "Amor",
+          "duree": "4:22",
+          "duree_ms": 262000,
+          "mbid": "1bc13561-4ae6-45ea-bcbb-46cb05de66a8"
+        },
+        {
+          "n": 4,
+          "titre": "Division Rouge",
+          "duree": "4:50",
+          "duree_ms": 290000,
+          "mbid": "48f11f5c-e576-4d62-88ef-6f482d45570f"
+        },
+        {
+          "n": 5,
+          "titre": "Toyotarola",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "e3a713c7-ee79-46e1-a9d1-fb180cb620eb"
+        },
+        {
+          "n": 6,
+          "titre": "No Love",
+          "duree": "4:39",
+          "duree_ms": 278710,
+          "mbid": "1cc9d040-38d5-4590-b3c3-3caa4dc44fb5"
+        },
+        {
+          "n": 7,
+          "titre": "Lime",
+          "duree": "4:00",
+          "duree_ms": 240077,
+          "mbid": "b4f9dca0-1ba1-4495-aa14-983958dfda05"
+        },
+        {
+          "n": 8,
+          "titre": "Promi",
+          "duree": "5:27",
+          "duree_ms": 327477,
+          "mbid": "d233358f-628a-43cc-8137-1756d0d3bd81"
+        },
+        {
+          "n": 9,
+          "titre": "Gtmotors",
+          "duree": "4:49",
+          "duree_ms": 289346,
+          "mbid": "5c69e6e1-97da-418f-ab2a-1b3fe627d878"
+        },
+        {
+          "n": 10,
+          "titre": "10’",
+          "duree": "3:58",
+          "duree_ms": 238065,
+          "mbid": "a2d2aedf-e64f-4ede-a218-26addbddf2ec"
+        }
+      ]
+    },
+    {
+      "titre": "Digitalova",
+      "mbid": "b5ab0f19-795e-4799-b94c-7aa4ef716759",
+      "type": "EP",
+      "date": "2017-07-05",
+      "annee": 2017,
+      "edition_utilisee": {
+        "mbid": "e8f3f34b-1f23-4571-9d13-753c46335ea6",
+        "date": "2017-07-05",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2017-07-05",
+          "pays": "FR",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b5ab0f19-795e-4799-b94c-7aa4ef716759/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b5ab0f19-795e-4799-b94c-7aa4ef716759/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bionic",
+          "duree": "4:15",
+          "duree_ms": 255363,
+          "mbid": "a9f8c4bc-297a-4c7c-9dfb-aba8db77c965"
+        },
+        {
+          "n": 2,
+          "titre": "Ignore",
+          "duree": "4:03",
+          "duree_ms": 243071,
+          "mbid": "0cbabe2d-aa9d-4adf-9c3f-40e62ae36184"
+        },
+        {
+          "n": 3,
+          "titre": "Gogo",
+          "duree": "4:05",
+          "duree_ms": 244625,
+          "mbid": "5135c763-90f9-462d-9d46-5edec3b0533f",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Jok’Air",
+              "mbid": "7f7e87b2-7680-42f5-8ad0-d0af6555212e"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Villa sur la côte",
+          "duree": "3:52",
+          "duree_ms": 231757,
+          "mbid": "439fe617-37fd-4259-a31c-4c5c1f37b094"
+        },
+        {
+          "n": 5,
+          "titre": "Enlève le shirt (interlude)",
+          "duree": "2:34",
+          "duree_ms": 153706,
+          "mbid": "a397db09-5abb-45ed-bbd4-839541ea3065",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Sir’klo",
+              "mbid": "8cb3197b-fca4-4490-9831-9ca4110cb7ec"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Digitalova",
+          "duree": "3:23",
+          "duree_ms": 203291,
+          "mbid": "2c465d46-b361-4896-b372-6cf409f98dbe"
+        },
+        {
+          "n": 7,
+          "titre": "Bad Romance",
+          "duree": "3:36",
+          "duree_ms": 215989,
+          "mbid": "398adbc4-37e6-4cb8-a7ff-847fa0138240"
+        },
+        {
+          "n": 8,
+          "titre": "Digital Vice City",
+          "duree": "4:47",
+          "duree_ms": 287080,
+          "mbid": "b1c28356-d735-4380-93b1-39ed1859d2d1"
+        },
+        {
+          "n": 9,
+          "titre": "Wavy",
+          "duree": "3:50",
+          "duree_ms": 230498,
+          "mbid": "4cae3fb3-5bc9-4b06-8c71-2974c40bb6a3"
+        },
+        {
+          "n": 10,
+          "titre": "Malentendu",
+          "duree": "4:23",
+          "duree_ms": 263151,
+          "mbid": "eced1a9c-62bf-4521-9360-82fd871ec376"
+        }
+      ]
+    },
+    {
+      "titre": ".RAW",
+      "mbid": "922fcda7-edbb-4814-bea7-d29b9a49a453",
+      "type": "EP",
+      "date": "2018-06-19",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "d52efe18-bef2-4761-97a2-3a1009c71b55",
+        "date": "2018-06-19",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2018-06-19",
+          "pays": null,
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/922fcda7-edbb-4814-bea7-d29b9a49a453/front-250",
+        "url_500": "https://coverartarchive.org/release-group/922fcda7-edbb-4814-bea7-d29b9a49a453/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": ".RAW",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "mbid": "d8f4672e-3063-40fd-b1cf-2f35f235b4b3"
+        },
+        {
+          "n": 2,
+          "titre": "Ciudad",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "52216ba2-41d5-4cfd-844a-9a85e764f4be"
+        },
+        {
+          "n": 3,
+          "titre": "Elephant",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "61d44de7-ca48-40a5-9d7d-566031feaeb3"
+        },
+        {
+          "n": 4,
+          "titre": "Pk tu m’interesse",
+          "duree": "3:46",
+          "duree_ms": 226000,
+          "mbid": "8b725c00-57ca-4bf5-ae60-c61f02b32962"
+        },
+        {
+          "n": 5,
+          "titre": "Médaille",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "9bcaca76-7ad2-4db9-a1f3-d4cb4c258a77"
+        },
+        {
+          "n": 6,
+          "titre": "Action Men",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "828e7d35-7773-4cda-868c-2a073f36a612",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Wit.",
+              "mbid": "b101b3a9-ee16-47ad-8647-55588dbcff28"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Y2",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "ead7f239-f4e5-4b3d-9643-0ec21fc14b00"
+        },
+        {
+          "n": 8,
+          "titre": "Draxter",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "mbid": "0d811757-a82a-4282-b5d3-baac64b26b78"
+        },
+        {
+          "n": 9,
+          "titre": "Hi-Fi",
+          "duree": "4:46",
+          "duree_ms": 286000,
+          "mbid": "4c03a23c-b0da-4548-b560-753efeaebb49"
+        },
+        {
+          "n": 10,
+          "titre": "Avenue",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "870679f0-d83b-4912-84f1-84cf3bf2a799"
+        }
+      ]
+    },
+    {
+      "titre": ".RAW-Z",
+      "mbid": "b2185410-4aae-4be3-be70-0c3a9f78932a",
+      "type": "EP",
+      "date": "2018-12-07",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "f98f22f6-0bcc-4ddd-91da-f615a4d83c55",
+        "date": "2018-12-07",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2018-12-07",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b2185410-4aae-4be3-be70-0c3a9f78932a/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b2185410-4aae-4be3-be70-0c3a9f78932a/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Hello .RAW-Z",
+          "duree": "1:47",
+          "duree_ms": 107000,
+          "mbid": "6bf41753-28fc-4e48-a424-3db31d6086be"
+        },
+        {
+          "n": 2,
+          "titre": "Z-Machine",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "mbid": "09b131b6-d295-4c0c-988d-cfd527c20a92",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Wit.",
+              "mbid": "b101b3a9-ee16-47ad-8647-55588dbcff28"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Maladresse",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "5162ba4c-8a3c-498b-9c55-5ca1435c8afe"
+        },
+        {
+          "n": 4,
+          "titre": "Prince de sang-mêlé",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "53b49f5b-a8af-4c76-b024-9dc98fa0b2cb"
+        },
+        {
+          "n": 5,
+          "titre": "Visa",
+          "duree": "3:54",
+          "duree_ms": 234000,
+          "mbid": "d0d26a46-8551-4ed3-93d6-92bf7777fcd4",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Madd",
+              "mbid": "0facc85e-c9b0-4807-b777-81465b0f72a1"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Amy",
+          "duree": "3:26",
+          "duree_ms": 206000,
+          "mbid": "8fe38bcb-b43c-4c28-aa59-b00d68a0bc07"
+        },
+        {
+          "n": 7,
+          "titre": "Bruit de couloir",
+          "duree": "2:55",
+          "duree_ms": 175000,
+          "mbid": "17e6b409-6d6d-42a2-bfd6-452c5dd2839f"
+        },
+        {
+          "n": 8,
+          "titre": "I Don’t : Need U / Know",
+          "duree": "7:10",
+          "duree_ms": 430000,
+          "mbid": "9d6aa86e-2857-4c62-a97c-9a33026af6c8"
+        },
+        {
+          "n": 9,
+          "titre": "Vent de l’est",
+          "duree": "2:25",
+          "duree_ms": 145000,
+          "mbid": "9c3a4f14-4439-4c3b-8837-509ee9643424"
+        },
+        {
+          "n": 10,
+          "titre": "Swish",
+          "duree": "3:44",
+          "duree_ms": 224000,
+          "mbid": "7c30cc05-1af5-4b14-b58c-85607bcf10fe"
+        }
+      ]
+    },
+    {
+      "titre": "TRINITY",
+      "mbid": "fe48bf42-1bae-4338-b3f0-afcf814ee891",
+      "type": "Album",
+      "date": "2020-02-28",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "be5ee6c3-8d8a-420e-9a48-f161d2a58e2c",
+        "date": "2020-02-28",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-02-28",
+          "pays": "FR",
+          "titres": 22
+        },
+        {
+          "date": "2020-02-28",
+          "pays": "XW",
+          "titres": 22
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/fe48bf42-1bae-4338-b3f0-afcf814ee891/front-250",
+        "url_500": "https://coverartarchive.org/release-group/fe48bf42-1bae-4338-b3f0-afcf814ee891/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Initialisation",
+          "duree": "0:32",
+          "duree_ms": 32000,
+          "mbid": "5110c0c5-6d66-473f-bfba-8bd2b24edd53"
+        },
+        {
+          "n": 2,
+          "titre": "MEGATRON",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "1cf86697-d7d3-4381-a661-705bfc010a11"
+        },
+        {
+          "n": 3,
+          "titre": "DEHORS DANS LA NIGHT",
+          "duree": "4:16",
+          "duree_ms": 256000,
+          "mbid": "be631025-75fb-4215-b22a-67a31f986323"
+        },
+        {
+          "n": 4,
+          "titre": "HILLZ",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "mbid": "602479b3-dfb9-4fe3-be86-ab4a9aa5623d",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "PLUG",
+          "duree": "3:25",
+          "duree_ms": 205000,
+          "mbid": "6bf70824-99c5-4b9f-8c7c-df6030b4ffae",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Jok’Air",
+              "mbid": "7f7e87b2-7680-42f5-8ad0-d0af6555212e"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Menu principal",
+          "duree": "0:31",
+          "duree_ms": 31000,
+          "mbid": "c5b43fc1-5a39-48e5-9f07-af29f7ee3137"
+        },
+        {
+          "n": 7,
+          "titre": "PIRANHA BABY",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "mbid": "a342f219-6c5d-4a2b-9db5-25b830712950"
+        },
+        {
+          "n": 8,
+          "titre": "TRINITYVILLE",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "mbid": "5bd8b490-a369-4282-ae94-07a314ce7833"
+        },
+        {
+          "n": 9,
+          "titre": "Mieux vaut pas regarder, Pt. 1",
+          "duree": "0:23",
+          "duree_ms": 23000,
+          "mbid": "9e540dee-dce3-4ae4-b4ed-29c0a4e5c3ff"
+        },
+        {
+          "n": 10,
+          "titre": "VAMONOS",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "mbid": "fd9a8ad4-94a8-4946-8284-ef508b7a23a3",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "AKANIZER",
+          "duree": "1:43",
+          "duree_ms": 103000,
+          "mbid": "8bb27575-3214-4914-bdeb-a361f0b042fd"
+        },
+        {
+          "n": 12,
+          "titre": "BURNING MAN",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "5726f570-f649-49e0-9807-7a8f56cb510f",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Lomepal",
+              "mbid": "5386511f-b7bd-4058-9b5e-2c5dc426e1c9"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Il était une fois sous l’eau",
+          "duree": "0:48",
+          "duree_ms": 48000,
+          "mbid": "78762325-5043-466f-9986-26e85dfd860d"
+        },
+        {
+          "n": 14,
+          "titre": "LONGUE VIE...",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "7d5f65bc-616f-4d50-8155-07dabe283fea"
+        },
+        {
+          "n": 15,
+          "titre": "Mieux vaut pas regarder, Pt. 2",
+          "duree": "1:32",
+          "duree_ms": 92000,
+          "mbid": "77ce36f2-d252-42bb-8dfc-ea8a9cf0a73d"
+        },
+        {
+          "n": 16,
+          "titre": "...DE BÂTARD",
+          "duree": "4:13",
+          "duree_ms": 253000,
+          "mbid": "456ea51b-3fe2-41aa-87d9-289f965abbd6",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Wit.",
+              "mbid": "b101b3a9-ee16-47ad-8647-55588dbcff28"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "Tentative de reconnexion",
+          "duree": "0:28",
+          "duree_ms": 28000,
+          "mbid": "6a68dd57-8aa6-461d-903d-2e544c12bcdd"
+        },
+        {
+          "n": 18,
+          "titre": "POIZON",
+          "duree": "3:37",
+          "duree_ms": 217000,
+          "mbid": "868363d7-f1da-4a4c-b8e4-53d6f2bbc6bf"
+        },
+        {
+          "n": 19,
+          "titre": "NAKRé",
+          "duree": "3:56",
+          "duree_ms": 236000,
+          "mbid": "31baec48-1ba7-4ddd-ab85-ded7171e1309"
+        },
+        {
+          "n": 20,
+          "titre": "MILLION FLOWERZ",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "mbid": "1a1548b4-52c8-488b-9666-f8ec15e81ad3"
+        },
+        {
+          "n": 21,
+          "titre": "Manuel d’utilisation",
+          "duree": "0:57",
+          "duree_ms": 57000,
+          "mbid": "77138809-f112-474e-ab76-1bb56e6b9fd5"
+        },
+        {
+          "n": 22,
+          "titre": "LOGICIEL TRISTE",
+          "duree": "3:43",
+          "duree_ms": 223000,
+          "mbid": "867a2ffb-2d9c-4b15-b62f-590c15f0abbe"
+        }
+      ]
+    },
+    {
+      "titre": "L’Étrange Histoire de Mr. Anderson",
+      "mbid": "dc77df8f-4bda-47fb-aaa9-5e5380b5594e",
+      "type": "Album",
+      "date": "2021-07-16",
+      "annee": 2021,
+      "edition_utilisee": {
+        "mbid": "fa65b0a4-fec9-4f21-8976-14184124a707",
+        "date": "2021-07-16",
+        "pays": "AF"
+      },
+      "editions": [
+        {
+          "date": "2021-07-16",
+          "pays": "AF",
+          "titres": 20
+        },
+        {
+          "date": "2021",
+          "pays": "XE",
+          "titres": 20
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/dc77df8f-4bda-47fb-aaa9-5e5380b5594e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/dc77df8f-4bda-47fb-aaa9-5e5380b5594e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "UN RÊVE ÉTRANGE",
+          "duree": "1:56",
+          "duree_ms": 116000,
+          "mbid": "ad57deca-7b5d-40bb-9b02-11380423ea82"
+        },
+        {
+          "n": 2,
+          "titre": "Bonsoir mon vieil ami",
+          "duree": "1:32",
+          "duree_ms": 92000,
+          "mbid": "4dff7372-94f1-46b9-93fa-536f63ca2b3d"
+        },
+        {
+          "n": 3,
+          "titre": "IVERSON",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "fc9a6478-af88-4277-9f8d-f3e04b224866"
+        },
+        {
+          "n": 4,
+          "titre": "WINDOW SHOPPER PART. 1",
+          "duree": "1:35",
+          "duree_ms": 95000,
+          "mbid": "762fc89b-9f7f-47e1-b235-d86d01bf297f"
+        },
+        {
+          "n": 5,
+          "titre": "Tu veux déjà me dire au revoir ?",
+          "duree": "1:06",
+          "duree_ms": 66000,
+          "mbid": "568ef25e-9d97-44ed-a661-b5f0dcedc817"
+        },
+        {
+          "n": 6,
+          "titre": "R9R‐LINE",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "4585869e-2aee-4757-bce2-1b698f64bd04",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Damso",
+              "mbid": "71ff695e-896a-4043-aea4-93eadde08d09"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Ça va pas être possible…",
+          "duree": "0:52",
+          "duree_ms": 52000,
+          "mbid": "e5b6d4be-21ad-4eb4-9461-c0f8c46a9cfa"
+        },
+        {
+          "n": 8,
+          "titre": "WINDOW SHOPPER PART. 2",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "f3e60b50-a07b-4a28-aa52-a057cc9374f6",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Hamza",
+              "mbid": "6a2244c9-3122-454e-b83d-b23e2968884e"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "STUNTMEN",
+          "duree": "3:33",
+          "duree_ms": 213000,
+          "mbid": "c68a890a-d5d5-4735-8bc7-106fe8ca6188",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Wit.",
+              "mbid": "b101b3a9-ee16-47ad-8647-55588dbcff28"
+            },
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "NightShop BlaBla",
+          "duree": "1:35",
+          "duree_ms": 95000,
+          "mbid": "019bec2d-8f0a-44c9-9de5-f010bcdf12cb"
+        },
+        {
+          "n": 11,
+          "titre": "VOIR LE MONDE BRÛLER",
+          "duree": "5:15",
+          "duree_ms": 315000,
+          "mbid": "c0e3964a-31d0-41be-9283-9e8284a1bc64"
+        },
+        {
+          "n": 12,
+          "titre": "QUE LA PLUIE",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "mbid": "64f02a02-6ef5-4587-a27d-6f21d050ea70"
+        },
+        {
+          "n": 13,
+          "titre": "+ De pluie…",
+          "duree": "1:17",
+          "duree_ms": 77000,
+          "mbid": "c2680743-a857-488f-bb61-72bdb230d02b"
+        },
+        {
+          "n": 14,
+          "titre": "SPÉCIAL",
+          "duree": "3:51",
+          "duree_ms": 231000,
+          "mbid": "dbc83e23-a86e-42ec-b37c-0afa5f4d053c",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            },
+            {
+              "nom": "Fousheé",
+              "mbid": "a298565e-d43e-46c4-b35c-bfe131258815"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "LOST FOREST",
+          "duree": "4:35",
+          "duree_ms": 275000,
+          "mbid": "9371ea36-5edf-4ebc-9411-330fbfc5d2f4"
+        },
+        {
+          "n": 16,
+          "titre": "C’est eux contre nous",
+          "duree": "1:23",
+          "duree_ms": 83000,
+          "mbid": "52ebf8f3-e2de-4089-ba49-b07c7e6815d5"
+        },
+        {
+          "n": 17,
+          "titre": "HELP !!!",
+          "duree": "1:59",
+          "duree_ms": 119000,
+          "mbid": "28f1ab21-1774-4d44-bb2b-145c25efa125"
+        },
+        {
+          "n": 18,
+          "titre": "Tu comprends maintenant ?",
+          "duree": "1:22",
+          "duree_ms": 82000,
+          "mbid": "259c1d12-af1d-4e28-9b93-0389e889f7e9"
+        },
+        {
+          "n": 19,
+          "titre": "FALLEN ANGELS",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "mbid": "4d5bf262-5caf-4038-ad58-3cdb0570d5eb",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "slowthai",
+              "mbid": "333e76b4-9606-4fd3-bcb3-8e7660bb4d96"
+            }
+          ]
+        },
+        {
+          "n": 20,
+          "titre": "UNE HISTOIRE ÉTRANGE",
+          "duree": "4:37",
+          "duree_ms": 277000,
+          "mbid": "4e49c82a-67a5-457c-a6d3-8d81e135fdfa"
+        }
+      ]
+    },
+    {
+      "titre": "Intense",
+      "mbid": "a1b16b3b-3002-48cb-816d-dd4b22c05f56",
+      "type": "Album",
+      "date": "2026-12-04",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "6aefc44a-b8ae-44f3-b764-5b1c9b03aab9",
+        "date": "2026-12-04",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-12-04",
+          "pays": "XW",
+          "titres": 17,
+          "precision": "Black Edition"
+        },
+        {
+          "date": "2026-12-04",
+          "pays": "XW",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/a1b16b3b-3002-48cb-816d-dd4b22c05f56/front-250",
+        "url_500": "https://coverartarchive.org/release-group/a1b16b3b-3002-48cb-816d-dd4b22c05f56/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Eglise et Grillz",
+          "duree": "3:45",
+          "duree_ms": 225053,
+          "mbid": "d21d5fa0-11b2-4f39-a07e-a447977fd748"
+        },
+        {
+          "n": 2,
+          "titre": "Toro",
+          "duree": "2:33",
+          "duree_ms": 152613,
+          "mbid": "f623de39-f8b9-49de-b973-2ac905ae9424"
+        },
+        {
+          "n": 3,
+          "titre": "Megastar",
+          "duree": "1:59",
+          "duree_ms": 119160,
+          "mbid": "53c534ad-c5bc-413e-9cec-c8e781f0f337",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Wata",
+          "duree": "2:22",
+          "duree_ms": 141880,
+          "mbid": "24717f24-1e0f-4e03-8e29-ada14b902d7c",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Beenie Man",
+              "mbid": "0d85b9f2-802d-48bb-aa85-6a9668869053"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "No Destination (SKIT)",
+          "duree": "0:48",
+          "duree_ms": 47680,
+          "mbid": "7bc6dc00-caa1-4e5a-8935-37a44d004b0b",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Blackhaine",
+              "mbid": "c1151fbd-6cbc-4c8b-b286-235a1869e56a"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Geushtown",
+          "duree": "2:55",
+          "duree_ms": 174653,
+          "mbid": "b86e0be8-6a97-41d7-aa1c-ddb155779cf3"
+        },
+        {
+          "n": 7,
+          "titre": "Les ailes",
+          "duree": "2:56",
+          "duree_ms": 175786,
+          "mbid": "afa584de-6c4f-46a0-b715-a44a8c12a1db"
+        },
+        {
+          "n": 8,
+          "titre": "Intense",
+          "duree": "4:50",
+          "duree_ms": 290466,
+          "mbid": "aaffbc2e-b924-4fd1-9896-e568a5725140"
+        },
+        {
+          "n": 9,
+          "titre": "Le commun des mortels",
+          "duree": "3:27",
+          "duree_ms": 207186,
+          "mbid": "b7dab1ec-8933-475b-8e96-1e42d3ca36f9",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "Snuggle",
+              "mbid": "6ce0d77d-d3a3-45b4-afd7-bda9d91d7d8f"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Gwoaah",
+          "duree": "3:59",
+          "duree_ms": 239186,
+          "mbid": "ebb02225-cc0e-4768-84dd-6a6aad475d7f"
+        },
+        {
+          "n": 11,
+          "titre": "</3",
+          "duree": "2:55",
+          "duree_ms": 175346,
+          "mbid": "82deab9f-4e68-40d4-9bb4-c725c7ca8048"
+        },
+        {
+          "n": 12,
+          "titre": "4ever",
+          "duree": "3:46",
+          "duree_ms": 226440,
+          "mbid": "32aa5816-3d94-4cc4-a7e5-23334c22f25d"
+        },
+        {
+          "n": 13,
+          "titre": "Sign",
+          "duree": "3:59",
+          "duree_ms": 239293,
+          "mbid": "dfbc4f8c-9468-4d6f-9e26-9dd322a160f8",
+          "artistes": [
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            },
+            {
+              "nom": "FKA twigs",
+              "mbid": "1e4e9db7-5068-4a9c-bdd0-5777e47172c8"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Surf",
+          "duree": "6:07",
+          "duree_ms": 367066,
+          "mbid": "2e9d08b5-f41f-44cc-aa89-b583e701c643"
+        },
+        {
+          "n": 15,
+          "titre": "Bestfriend",
+          "duree": "3:46",
+          "duree_ms": 226200,
+          "mbid": "d652fbee-8428-45e2-bc27-72cffa27d245"
+        },
+        {
+          "n": 16,
+          "titre": "For my people",
+          "duree": "4:33",
+          "duree_ms": 272853,
+          "mbid": "1a952a7a-769f-4094-b37f-4061e2ffd290"
+        },
+        {
+          "n": 17,
+          "titre": "Le chameau, le lion et l’enfant",
+          "duree": "5:36",
+          "duree_ms": 336333,
+          "mbid": "98e88388-9764-4a6b-a536-6b91c486b151"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 9,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T11:49:53.841Z"
+}

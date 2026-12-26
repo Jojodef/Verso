@@ -4,7 +4,7 @@
 import { anciensDe } from '../data/fusions.js';
 import { toList, toNotif } from '../store/lists.js';
 import { likePattern, sansDoublon, toMember, toRelation, toReview } from '../store/social.js';
-import { cleanStudio } from '../store/studio.js';
+import { cleanKey, cleanStudio } from '../store/studio.js';
 import { supabase } from './supabase.js';
 
 /** La base n'a pas encore reçu la dernière version de supabase-schema.sql (table, colonne ou lien absent). */
@@ -219,6 +219,27 @@ export async function removeComment(id) {
 /** `what` : { rating_id } ou { comment_id }. */
 export const report = (uid, what) =>
   run(supabase.from('social_reports').insert({ user_id: uid, ...what }), { 23505: 'Tu l’as déjà signalé.' });
+
+/** Les titres que ces membres (mes amis) ont notés `min` et plus : [{ k: 'a:…' | 's:…', v, uid }], les 300 plus
+ *  récents. Les notes sont publiques. */
+export async function fetchFriendsTop(ids, min) {
+  const rows = await run(
+    supabase
+      .from('ratings')
+      .select('user_id, item_type, item_id, score')
+      .in('user_id', ids.slice(0, 100)) // une adresse trop longue serait refusée
+      .gte('score', min)
+      .order('created_at', { ascending: false })
+      .limit(300)
+  );
+  return sansDoublon(rows)
+    .map(x => ({
+      k: cleanKey((x.item_type === 'album' ? 'a:' : 's:') + x.item_id),
+      v: Number(x.score),
+      uid: x.user_id,
+    }))
+    .filter(x => x.k);
+}
 
 /* ── studio partagé et fil ── */
 

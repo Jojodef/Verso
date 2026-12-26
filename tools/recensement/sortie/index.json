@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-26T10:29:41.092Z",
+  "genere_le": "2026-12-26T11:52:00.559Z",
   "artistes": [
     {
       "id": "iam",
@@ -518,6 +518,48 @@
       "mbid": null,
       "albums": 10,
       "titres": 43
+    },
+    {
+      "id": "laylow",
+      "nom": "Laylow",
+      "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
+      "albums": 9,
+      "titres": 115
+    },
+    {
+      "id": "josman",
+      "nom": "Josman",
+      "mbid": "d6f204c1-ea79-4ad0-bac3-862faad14130",
+      "albums": 11,
+      "titres": 137
+    },
+    {
+      "id": "zola",
+      "nom": "Zola",
+      "mbid": "3648e742-f0d1-4b8c-9e38-316a82f85fc0",
+      "albums": 4,
+      "titres": 60
+    },
+    {
+      "id": "13-block",
+      "nom": "13 Block",
+      "mbid": "ee281c14-5420-478c-899e-52beed04ae8a",
+      "albums": 6,
+      "titres": 88
+    },
+    {
+      "id": "zamdane",
+      "nom": "Zamdane",
+      "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0",
+      "albums": 9,
+      "titres": 85
+    },
+    {
+      "id": "luther",
+      "nom": "Luther",
+      "mbid": "1a30ade9-0c3a-4d7d-b127-507d7883fb28",
+      "albums": 5,
+      "titres": 47
     }
   ]
 }
