@@ -979,6 +979,168 @@
           "duree": "2:57",
           "duree_ms": 177000,
           "mbid": "55009505-63a9-4f00-a4eb-2474f07524ae"
+        },
+        {
+          "n": 19,
+          "titre": "Bendo Na Bendo",
+          "duree": "2:02",
+          "duree_ms": 121986,
+          "mbid": "5f56e616-f9e8-4673-9288-1719f7bcb548"
+        },
+        {
+          "n": 20,
+          "titre": "Fille sans père",
+          "duree": "2:45",
+          "duree_ms": 164986,
+          "mbid": "ac395b87-c667-4afa-834c-a3aad829ebca"
+        },
+        {
+          "n": 21,
+          "titre": "M’approcher du soleil",
+          "duree": "4:17",
+          "duree_ms": 256773,
+          "mbid": "7a63e015-e0d0-4488-8b32-ff06c1f8e9b2"
+        },
+        {
+          "n": 22,
+          "titre": "Gilet pare-balles",
+          "duree": "2:53",
+          "duree_ms": 173026,
+          "mbid": "9dec811c-82a4-4f24-83c8-9ef4f34b9e8e",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "a6el",
+              "mbid": "21ee6b45-bff1-4afe-9fc7-e3471f4b2d80"
+            }
+          ]
+        },
+        {
+          "n": 23,
+          "titre": "Like U",
+          "duree": "2:16",
+          "duree_ms": 136026,
+          "mbid": "524f664a-23e9-4206-9de8-516c5478d1bd"
+        },
+        {
+          "n": 24,
+          "titre": "J’en rêvais",
+          "duree": "3:02",
+          "duree_ms": 181680,
+          "mbid": "e6f72f9f-6e58-4743-957f-6f5b29ca6620",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Danyl",
+              "mbid": "f058880d-3d9e-48cd-9d62-ed09e0e6fb0b"
+            }
+          ]
+        },
+        {
+          "n": 25,
+          "titre": "La fierté de mon papa",
+          "duree": "2:43",
+          "duree_ms": 163173,
+          "mbid": "b87e4430-d0c4-4831-b6dd-ec4cfdfe1fd7",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Lagui",
+              "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5"
+            }
+          ]
+        },
+        {
+          "n": 26,
+          "titre": "Près de moi",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "mbid": "dab5d912-8df1-4cea-a329-dfe35ecee64b"
+        },
+        {
+          "n": 27,
+          "titre": "4ever",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "b3f16141-5b1c-47fb-913a-87a654d58831",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
+        },
+        {
+          "n": 28,
+          "titre": "Dandan",
+          "duree": "2:36",
+          "duree_ms": 156213,
+          "mbid": "f84bee6b-6024-4ce6-a4e4-c7e76b71ef7d",
+          "artistes": [
+            {
+              "nom": "Zamdane",
+              "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0"
+            },
+            {
+              "nom": "Manal",
+              "mbid": "38940693-d952-424b-b729-5a9d8f9e5081"
+            }
+          ]
+        },
+        {
+          "n": 29,
+          "titre": "Rêves",
+          "duree": "2:33",
+          "duree_ms": 152946,
+          "mbid": "d56b05c5-ace5-457e-9a80-b33bb78eff00"
+        },
+        {
+          "n": 30,
+          "titre": "Princesse de Babel",
+          "duree": "2:13",
+          "duree_ms": 132653,
+          "mbid": "303b44c4-e606-454c-85db-57a1af7b6fb0"
+        },
+        {
+          "n": 31,
+          "titre": "En mémoire de nos premiers jours",
+          "duree": "2:09",
+          "duree_ms": 128613,
+          "mbid": "c4378f15-93c8-48fd-bb57-0bb4e99a938e"
+        },
+        {
+          "n": 32,
+          "titre": "Été solitaire",
+          "duree": "2:44",
+          "duree_ms": 163690,
+          "mbid": "26d5d8bd-1776-43fe-a8c8-5caad58efb21"
+        },
+        {
+          "n": 33,
+          "titre": "Bad Day",
+          "duree": "2:46",
+          "duree_ms": 166360,
+          "mbid": "3e5fd82c-8fdd-4e7f-a65b-11715659576d"
+        },
+        {
+          "n": 34,
+          "titre": "Akira",
+          "duree": "2:47",
+          "duree_ms": 166773,
+          "mbid": "b72c3d4b-b250-43ce-b0a6-c56c9c276bba"
         }
       ]
     }
@@ -991,5 +1153,5 @@
     "Wikidata",
     "Wikipedia"
   ],
-  "recupere_le": "2026-12-26T11:51:47.814Z"
+  "recupere_le": "2026-12-26T13:46:31.781Z"
 }

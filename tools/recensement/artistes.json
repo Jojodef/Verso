@@ -944,7 +944,31 @@
       { "titre": "Affamé - Saison 2", "complement": 235589752 },
       { "titre": "Couleur de ma peine", "complement": 297583682 },
       { "titre": "SOLSAD", "complement": 552755952 },
-      { "titre": "RAHMA", "complement": 759027201 }
+      {
+        "titre": "RAHMA",
+        "complement": 759027201,
+        "ajouts": {
+          "edition": "567d9763-f497-491b-8820-0bee6dd320ed",
+          "titres": [
+            "Bendo Na Bendo",
+            "Fille sans père",
+            "M'approcher du soleil",
+            "Gilet pare-balles",
+            "Like U",
+            "J'en rêvais",
+            "La fierté de mon papa",
+            "Près de moi",
+            "4ever",
+            "Dandan",
+            "Rêves",
+            "Princesse de Babel",
+            "En mémoire de nos premiers jours",
+            "Été solitaire",
+            "Bad Day",
+            "Akira"
+          ]
+        }
+      }
     ]
   },
   {

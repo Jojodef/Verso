@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-26T11:52:00.559Z",
+  "genere_le": "2026-12-26T13:46:31.783Z",
   "artistes": [
     {
       "id": "iam",
@@ -548,18 +548,18 @@
       "titres": 88
     },
     {
-      "id": "zamdane",
-      "nom": "Zamdane",
-      "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0",
-      "albums": 9,
-      "titres": 85
-    },
-    {
       "id": "luther",
       "nom": "Luther",
       "mbid": "1a30ade9-0c3a-4d7d-b127-507d7883fb28",
       "albums": 5,
       "titres": 47
+    },
+    {
+      "id": "zamdane",
+      "nom": "Zamdane",
+      "mbid": "64baacc9-13bb-4722-bf2e-10f2b4073fa0",
+      "albums": 9,
+      "titres": 101
     }
   ]
 }
