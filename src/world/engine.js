@@ -59,9 +59,11 @@ function bake(root) {
 
 /**
  * canvas ; places : les lieux ; palette : les couleurs de l'ambiance ; onLost() : la carte graphique nous a lâchés.
+ * fixed (le film, film.js) : { width, height, lift, margin }, un canvas hors de la page, dessiné à la demande seulement
+ * (`advance`, `shoot`) ; `lift` monte l'image (pixels), `margin` recule la caméra.
  * Lève une erreur si WebGL n'est pas là : l'appelant montre alors la pièce dessinée.
  */
-export function makeWorld({ canvas, places, palette, still = false, onLost }) {
+export function makeWorld({ canvas, places, palette, still = false, onLost, fixed }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
@@ -86,10 +88,11 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     dead = false,
     fit = 8;
   // vue de plus haut, la pièce s'étale : on recule un peu pour qu'elle tienne
-  const distance = () => fit * orbit.zoom * (1 + 0.12 * Math.max(0, orbit.pitch - here.place.view.pitch));
+  const distance = () =>
+    fit * (fixed?.margin || 1) * orbit.zoom * (1 + 0.12 * Math.max(0, orbit.pitch - here.place.view.pitch));
   const wake = () => {
     dirty = true;
-    if (!raf && shown && !dead) {
+    if (!raf && shown && !dead && !fixed) {
       last = 0;
       raf = requestAnimationFrame(frame);
     }
@@ -169,7 +172,7 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     }
     fit = b;
   };
-  const maxRatio = () => Math.min(window.devicePixelRatio || 1, 2);
+  const maxRatio = () => (fixed ? 1 : Math.min(window.devicePixelRatio || 1, 2));
   let ratio = maxRatio(), // baisse si l'appareil peine (watchSpeed) : seulement pendant le mouvement
     sharp = 0,
     size = '';
@@ -178,8 +181,8 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     renderer.render(scene, camera);
   };
   const resize = () => {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight,
+    const w = fixed ? fixed.width : canvas.clientWidth,
+      h = fixed ? fixed.height : canvas.clientHeight,
       now = w + ' ' + h;
     if (!w || !h || now === size) return;
     const first = !size;
@@ -189,6 +192,7 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     measure();
+    if (fixed?.lift) camera.setViewOffset(w, h, 0, fixed.lift, w, h); // après la mesure, qui suppose l'image centrée
     if (!first) draw(); // changer de taille vide le canvas : on redessine avant qu'il s'affiche
     wake();
   };
@@ -208,20 +212,8 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
     }
     n = slowCount = 0;
   };
-  function frame(now) {
-    raf = 0;
-    if (dead || !shown) return;
-    if (sharp) {
-      clearTimeout(sharp);
-      sharp = 0;
-      if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
-    }
-    const dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60;
-    if (skip) {
-      skip = false; // une image sur deux quand seul le disque tourne
-      raf = requestAnimationFrame(frame);
-      return;
-    }
+  /** Fait avancer de dt secondes tout ce qui bouge : caméra, couleurs, murs, modules. */
+  function advance(dt) {
     const moving = step(orbit, dt, still);
     let more = moving,
       slow = false;
@@ -241,6 +233,23 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
       if (r === 'slow') slow = true;
       else if (r) more = true;
     }
+    return { more, slow };
+  }
+  function frame(now) {
+    raf = 0;
+    if (dead || !shown) return;
+    if (sharp) {
+      clearTimeout(sharp);
+      sharp = 0;
+      if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
+    }
+    const dt = last ? Math.min((now - last) / 1000, 0.1) : 1 / 60;
+    if (skip) {
+      skip = false; // une image sur deux quand seul le disque tourne
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    const { more, slow } = advance(dt);
     if (last && more) watchSpeed(now - last);
     last = now;
     draw();
@@ -335,6 +344,16 @@ export function makeWorld({ canvas, places, palette, still = false, onLost }) {
       wake();
     },
     pick,
+    advance,
+    /** Une image à la demande, la caméra posée en `v` = { yaw, pitch, zoom, x, y, z }, après dt secondes d'animation. */
+    shoot(v, dt) {
+      Object.assign(orbit, v);
+      Object.assign(orbit.g, v);
+      advance(dt);
+      draw();
+    },
+    /** Les pochettes demandées sont arrivées (ou ont échoué). */
+    ready: () => covers.ready(),
     /** Le mur d'un emplacement est-il debout ? Sinon on y revient. */
     face(i) {
       const spot = here.spots.get(i);

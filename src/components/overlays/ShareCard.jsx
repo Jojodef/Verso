@@ -1,10 +1,12 @@
-/* « Cartes à partager » : la carte Profil / Palier et le Top 9 du Disquaire, en Story 9:16 ou en carré, dessinées et
-   enregistrées en PNG dans le navigateur (lib/cards.js). `st.cc` = 'profil' ou 'top9'. */
+/* « À partager » : la carte Profil / Palier et le Top 9 du Disquaire, en Story 9:16 ou en carré, dessinées et enregistrées
+   en PNG dans le navigateur (lib/cards.js), et le Disquaire en 3D en photo ou en vidéo (RoomShare.jsx).
+   `st.cc` = 'profil', 'top9' ou 'piece'. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AL, artistLine } from '../../data/index.js';
 import { FORMATS, cardPng, drawCard, hauteur } from '../../lib/cards.js';
 import { loadPic } from '../../lib/edit-pics.js';
 import { editFonts } from '../../lib/edit25d.js';
+import { canShare, telecharger } from '../../lib/files.js';
 import { fmt } from '../../lib/format.js';
 import { slug } from '../../lib/slug.js';
 import { useApp } from '../../store/AppContext.jsx';
@@ -12,11 +14,14 @@ import { pioneer, specLabel, specialties, vinylOf } from '../../store/prestige.j
 import { recapOf } from '../../store/recap.js';
 import { choix9, disqueDe } from '../../store/top9.js';
 import Icon from '../ui/Icon.jsx';
+import Seg from '../ui/Seg.jsx';
+import RoomShare from './RoomShare.jsx';
 import { FormBox, FormModal } from './forms.jsx';
 
 const CARTES = [
   ['profil', 'Profil'],
   ['top9', 'Top 9'],
+  ['piece', 'Ma pièce'],
 ];
 
 function profilDe(st) {
@@ -41,20 +46,7 @@ function profilDe(st) {
   };
 }
 
-/** Une rangée de boutons dont un seul est choisi. */
-function Seg({ label, options, value, onPick }) {
-  return (
-    <div className="seg" role="group" aria-label={label}>
-      {options.map(([v, nom]) => (
-        <button key={v} type="button" aria-pressed={v === value} onClick={() => onPick(v)}>
-          {nom}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function Body() {
+function Body({ lock }) {
   const { st, dispatch } = useApp();
   const ref = useRef(null),
     pret = useRef(null); // le fichier déjà calculé, pour un second appui sur « Partager » (Safari)
@@ -98,19 +90,14 @@ function Body() {
   useEffect(() => {
     let off = false;
     pret.current = null;
-    if (!vide) editFonts().then(() => !off && drawCard(ref.current.getContext('2d'), carte, data, format));
+    if (!vide && carte !== 'piece')
+      editFonts().then(() => !off && drawCard(ref.current.getContext('2d'), carte, data, format));
     return () => {
       off = true;
     };
   }, [carte, data, format, vide]);
 
-  const canShare = useMemo(() => {
-    try {
-      return !!navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] });
-    } catch {
-      return false;
-    }
-  }, []);
+  const partage = useMemo(() => canShare('image/png', 'a.png'), []);
   const make = async share => {
     if (busy || attend) return;
     setBusy(true);
@@ -124,9 +111,7 @@ function Body() {
       }
       if (share) await navigator.share({ files: [file] });
       else {
-        const url = URL.createObjectURL(file);
-        Object.assign(document.createElement('a'), { href: url, download: name }).click();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        telecharger(file);
         dispatch({ type: 'toast', m: 'Image téléchargée' });
       }
     } catch (e) {
@@ -137,22 +122,26 @@ function Body() {
     setBusy(false);
   };
 
+  const piece = carte === 'piece';
   return (
     <FormBox
-      title="Cartes à partager"
-      intro={`PNG, 1080 × ${hauteur(format)}.`}
+      title="À partager"
+      intro={piece ? 'Ton Disquaire en 3D, en photo ou en vidéo.' : `PNG, 1080 × ${hauteur(format)}.`}
       onClose={() => dispatch({ type: 'ccx' })}
     >
       <div className="mt-3 flex flex-wrap gap-2">
         <Seg label="Carte" options={CARTES} value={carte} onPick={c => dispatch({ type: 'cco', carte: c })} />
-        <Seg label="Format" options={FORMATS.map(f => [f[0], f[1]])} value={format} onPick={setFormat} />
+        {piece ? null : (
+          <Seg label="Format" options={FORMATS.map(f => [f[0], f[1]])} value={format} onPick={setFormat} />
+        )}
       </div>
+      {piece ? <RoomShare lock={lock} /> : null}
       {carte === 'top9' && choices.length > 1 ? (
         <div className="mt-2 flex flex-wrap gap-2">
           <Seg label="Disques montrés" options={choices.map(c => [c[0], c[1]])} value={cle} onPick={setChoix} />
         </div>
       ) : null}
-      {vide ? (
+      {piece ? null : vide ? (
         <p className="mut mt-4 text-sm">
           Encore rien à montrer : note des albums, mets-en en favori ou choisis ta vitrine dans le Disquaire.
         </p>
@@ -185,7 +174,7 @@ function Body() {
               <Icon n="dl" />
               Télécharger le PNG
             </button>
-            {canShare ? (
+            {partage ? (
               <button className="ab" onClick={() => make(true)}>
                 <Icon n="sh" />
                 Partager
@@ -200,9 +189,10 @@ function Body() {
 
 export default function ShareCard() {
   const { st, dispatch } = useApp();
+  const lock = useRef(false); // une vidéo s'enregistre : un clic à côté ne la jette pas
   return (
-    <FormModal id="ccm" open={!!st.cc} label="Cartes à partager" onBackdrop={() => dispatch({ type: 'ccx' })}>
-      <Body />
+    <FormModal id="ccm" open={!!st.cc} label="À partager" onBackdrop={() => lock.current || dispatch({ type: 'ccx' })}>
+      <Body lock={lock} />
     </FormModal>
   );
 }

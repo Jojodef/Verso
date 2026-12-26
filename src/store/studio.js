@@ -163,6 +163,9 @@ export function platterTrack(st, key, playing) {
   return key?.[0] === 'a' && playing && S[playing]?.al === key.slice(2) ? playing : trackFor(st, key);
 }
 
+/** Ce que l'écran de la télé affiche, selon ce qu'elle peut ouvrir : une seule ligne courte, l'écran est petit. */
+export const OSD = { off: 'CH --', clip: '▶CLIP', edit: '▶EDIT', none: 'CH 00' };
+
 /**
  * Ce que la télé peut ouvrir pour un disque : le clip officiel s'il est dans les données, sinon les edits publiés sur ce
  * disque (ceux du titre posé d'abord), sinon rien. Jamais de vidéo inventée.

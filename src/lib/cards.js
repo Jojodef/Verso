@@ -253,6 +253,60 @@ function top9(g, d, format) {
   }
 }
 
+/* ── « ma pièce » : le Disquaire en 3D (world/film.js), habillé. { me, palier, titre, artiste } ── */
+
+/** La place laissée à la scène : montée en Story (la légende tient dessous), reculée en carré. */
+export const PIECE = { story: { lift: 70, margin: 1.09 }, carre: { lift: 6, margin: 1.34 } };
+const HABIT = {
+  story: { tete: 285, pseudo: 366, legende: 1400, titre: 1452, sous: 1506 },
+  carre: { tete: 82, pseudo: 152, legende: 926, titre: 972, sous: 1022 },
+};
+
+/** Un voile sombre sous le texte : dense du bord de l'image jusqu'à `plein`, éteint à `fin`. */
+function voile(g, bord, plein, fin) {
+  const v = g.createLinearGradient(0, bord, 0, fin);
+  v.addColorStop(0, alpha(INK, 0.95));
+  v.addColorStop((plein - bord) / (fin - bord), alpha(INK, 0.82));
+  v.addColorStop(1, alpha(INK, 0));
+  g.fillStyle = v;
+  g.fillRect(0, Math.min(bord, fin), W, Math.abs(fin - bord));
+}
+
+export function drawPiece(g, scene, d, format) {
+  const h = hauteur(format),
+    P = HABIT[format];
+  g.save();
+  g.setTransform(g.canvas.width / W, 0, 0, g.canvas.height / h, 0, 0);
+  g.textBaseline = 'middle';
+  fond(g, h);
+  g.drawImage(scene, 0, 0, W, h);
+  voile(g, 0, P.pseudo - 30, P.pseudo + 90);
+  voile(g, h, P.legende + 30, P.legende - 90);
+
+  marque(g, 92, P.tete, 58);
+  g.textAlign = 'right';
+  g.font = ui(30, 700);
+  g.fillStyle = mix(CREAM, INK, 0.2);
+  g.fillText('MON DISQUAIRE', W - 92, P.tete + 2);
+  g.textAlign = 'center';
+  g.fillStyle = CREAM;
+  fit(g, font, '@' + d.me, 68, 880);
+  g.fillText('@' + d.me, W / 2, P.pseudo);
+
+  g.fillStyle = AMBER;
+  g.font = ui(28, 700);
+  g.fillText(d.titre ? 'SUR LA PLATINE' : 'AU MUR', W / 2, P.legende);
+  g.fillStyle = CREAM;
+  const titre = d.titre || d.palier;
+  fit(g, font, titre, 58, 880);
+  g.fillText(lignes(g, titre, 880, 1)[0], W / 2, P.titre);
+  const sous = d.titre ? `${d.artiste} · ${d.palier}` : '';
+  g.fillStyle = mix(CREAM, INK, 0.2);
+  fit(g, s => ui(s, 500), sous, 32, 880);
+  g.fillText(lignes(g, sous, 880, 1)[0] || '', W / 2, P.sous);
+  g.restore();
+}
+
 export function drawCard(ctx, carte, d, format) {
   const g = ctx,
     h = hauteur(format);
