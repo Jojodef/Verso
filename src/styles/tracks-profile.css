@@ -89,54 +89,6 @@
   }
 }
 
-/* avatar en tête du profil, plus petit sur téléphone pour remonter la carte et les notes */
-.av.pfa {
-  width: 4.5rem;
-  height: 4.5rem;
-  font-size: 1.8rem;
-}
-@media (max-width: 639px) {
-  .av.pfa {
-    width: 3.25rem;
-    height: 3.25rem;
-    font-size: 1.3rem;
-  }
-}
-
-/* les six compteurs du profil : deux lignes de trois sur téléphone, une de six ailleurs ; chiffres sobres, pour ne pas
-   refaire les grands nombres ambre du Récap */
-.pfs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem 0.5rem;
-  margin-block: 1rem;
-  padding-block: 1.1rem;
-  border-block: 1px solid var(--line);
-  text-align: center;
-}
-.pfs > div {
-  display: flex;
-  flex-direction: column-reverse; /* le chiffre au-dessus, le nom lu en premier */
-  justify-content: flex-end;
-  gap: 0.2rem;
-}
-.pfs dt {
-  color: var(--mut);
-  font-size: 0.75rem;
-  line-height: 1.35;
-}
-.pfs dd {
-  font-size: 1.35rem;
-  font-weight: 500;
-  line-height: 1.2;
-}
-@media (min-width: 640px) {
-  .pfs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    margin-block: 1.5rem;
-  }
-}
-
 /* onglets du profil : défilement de côté, fondu au bord où il en reste (voir ScrollTabs.jsx) */
 .ptabs {
   --fade: 24px;
@@ -172,8 +124,8 @@
     padding-inline: 16px;
   }
   .ptabs .tab {
-    margin-right: 0.8rem;
-    font-size: 0.875rem;
+    margin-right: 0.35rem;
+    font-size: 0.8125rem;
   }
 }
 @media (max-width: 359px) {
@@ -181,8 +133,15 @@
     --fade: 14px;
   }
   .ptabs .tab {
-    margin-right: 0.45rem;
-    font-size: 0.8125rem;
+    margin-right: 0.15rem;
+    font-size: 0.78rem;
+  }
+}
+/* quatre onglets ou moins : la place ne manque pas */
+@media (max-width: 639px) {
+  .ptabs:not(:has(> :nth-child(5))) .tab {
+    margin-right: 0.9rem;
+    font-size: 0.875rem;
   }
 }
 @media (min-width: 640px) {

@@ -1,6 +1,6 @@
-/* Studio d'écoute du profil : les 10 disques exposés (1 sur la platine, 9 sur les trois étagères), le thème de la
-   pièce, et ce que la pièce montre selon l'onglet. Le choix et le thème sont gardés sur l'appareil (aucune table Supabase
-   pour eux) ; ce qu'on relit est revérifié. */
+/* Studio d'écoute du Disquaire : les 10 disques exposés (1 sur la platine, 9 sur les trois étagères), le thème de la
+   pièce, ce que la pièce montre (`st.dq`) et le disque qu'on a posé sur la platine (`st.deck`). Le choix des disques et le
+   thème sont gardés sur l'appareil (aucune table Supabase pour eux) ; ce qu'on relit est revérifié. */
 import { AL, S } from '../data/index.js';
 import { CLASSIQUES } from '../data/classiques.js';
 import { actuel } from '../data/fusions.js';
@@ -9,6 +9,8 @@ import { EDA, keysOf } from './selectors.js';
 import { albumsOf, isRealSong } from './selection.js';
 
 export const STUDIO_KEY = 'verso-studio';
+/** Un studio par compte sur le même appareil : celui d'un membre ne doit pas passer au suivant. */
+const keyFor = uid => (uid ? STUDIO_KEY + ':' + uid : STUDIO_KEY);
 const VERSION = 1;
 export const SLOTS = 10;
 /** Place de l'emplacement i : la platine, puis les étagères de haut en bas, trois disques chacune. */
@@ -57,18 +59,27 @@ export function cleanStudio(x) {
   return { theme, slots };
 }
 
-export function loadStudio() {
+export function loadStudio(uid) {
   try {
-    const d = JSON.parse(localStorage.getItem(STUDIO_KEY));
+    // chaque compte a le sien ; à sa première connexion ici, il part de celui fait sans compte
+    const d = JSON.parse((uid && localStorage.getItem(keyFor(uid))) || localStorage.getItem(STUDIO_KEY));
     return d?.v === VERSION ? cleanStudio(d) : defaultStudio();
   } catch {
     return defaultStudio();
   }
 }
-/** true si l'écriture a réussi. */
-export function saveStudio(studio) {
+/** Le studio de ce compte a-t-il été enregistré ici sans arriver sur le compte ? */
+export function studioWaits(uid) {
   try {
-    localStorage.setItem(STUDIO_KEY, JSON.stringify({ v: VERSION, ...studio }));
+    return JSON.parse(localStorage.getItem(keyFor(uid)))?.wait === true;
+  } catch {
+    return false;
+  }
+}
+/** true si l'écriture a réussi. `wait` : pas encore arrivé sur le compte. */
+export function saveStudio(studio, uid, wait = false) {
+  try {
+    localStorage.setItem(keyFor(uid), JSON.stringify({ v: VERSION, ...studio, wait }));
     return true;
   } catch {
     return false;
@@ -92,8 +103,17 @@ export const bestOf = st =>
     .sort((a, b) => (a[0][0] === 'a' ? 0 : 1) - (b[0][0] === 'a' ? 0 : 1) || b[1] - a[1])
     .map(x => x[0]);
 
+/** Ce que la pièce peut montrer : [clé de `st.dq`, nom]. */
+export const SHELVES_OF = [
+  ['a', 'Vitrine'],
+  ['f', 'Favoris'],
+  ['l', 'Écoutés'],
+  ['q', 'Ma liste'],
+  ['w', 'Mon top'],
+];
+
 /**
- * Ce que la pièce montre pour l'onglet `tab` du profil : { source, slots }.
+ * Ce que la pièce montre pour `tab` (une clé de SHELVES_OF) : { source, slots }.
  * Favoris et Écoutés : les plus récents, le dernier sur la platine. Ma liste : sur les étagères, la platine reste libre. Récap : mes mieux notés, albums puis sons. Ailleurs : ma vitrine (source 'mine', ou 'classics').
  */
 export function roomOf(st, tab) {
@@ -112,6 +132,15 @@ export function swap(slots, i) {
   return out;
 }
 
+/** La pièce telle qu'on la voit : la source choisie, le disque posé à la main venu sur la platine. */
+export function slotsOf(st) {
+  const draft = st.studioEdit;
+  if (draft) return { source: 'draft', slots: draft.slots || starter() };
+  const room = roomOf(st, st.dq),
+    i = st.deck ? room.slots.indexOf(st.deck) : -1;
+  return i > 0 ? { source: room.source, slots: swap(room.slots, i) } : room;
+}
+
 /** Le titre qu'on écoute pour un disque : le son lui-même, sinon de l'album mon favori, mon mieux noté, son classique. */
 export function trackFor(st, key) {
   if (!key) return null;
@@ -128,6 +157,12 @@ export function trackFor(st, key) {
   );
 }
 
+/** Le titre de la platine : celui de ce disque déjà chargé (`playing`), sinon `trackFor`. Des notes ou des favoris qui
+    arrivent du compte pendant l'écoute ne doivent pas la couper. */
+export function platterTrack(st, key, playing) {
+  return key?.[0] === 'a' && playing && S[playing]?.al === key.slice(2) ? playing : trackFor(st, key);
+}
+
 /**
  * Ce que la télé peut ouvrir pour un disque : le clip officiel s'il est dans les données, sinon les edits publiés sur ce
  * disque (ceux du titre posé d'abord), sinon rien. Jamais de vidéo inventée.
@@ -142,4 +177,14 @@ export function tvOf(st, key) {
     .filter(e => e.al === al)
     .sort((a, b) => (b.s === track) - (a.s === track));
   return list.length ? { kind: 'edit', edit: list[0], list: list.map(e => e.id) } : { kind: 'none', al, s: track };
+}
+
+/** Pose un album à la place `at` du brouillon (sinon à la première libre) : { slots, at } avec la place suivante à
+    remplir, ou la même quand on en remplace un (on peut en essayer plusieurs d'affilée). Null s'il n'y a pas de place. */
+export function place(slots, al, at) {
+  const i = at ?? slots.indexOf(null);
+  if (i < 0 || slots.some(k => k && albumOf(k) === al)) return null;
+  const next = slots.map((k, j) => (j === i ? 'a:' + al : k)),
+    free = next.indexOf(null);
+  return { slots: next, at: at === null || at === undefined ? null : slots[i] ? i : free < 0 ? i : free };
 }

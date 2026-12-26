@@ -1,14 +1,17 @@
-/* La pièce du Studio d'écoute : un diorama isométrique posé au milieu de son cadre (deux murs épais, une dalle, de l'air
-   tout autour). Mur de gauche, la galerie : trois étagères de trois pochettes, et à leur pied le bac de réserve et une
-   plante. Mur de droite, le coin hi-fi : la console (deux enceintes, la platine, la télé cathodique), la
-   pochette en cours et le disque de palier. Au milieu : le tapis, le pouf, le casque, une pile de disques et la suspension.
-   Le décor est un SVG (lumière, ombres, matières) ; les pochettes, le disque qui tourne, l'écran et les boutons sont du HTML
-   posé dessus, en pourcentages, dans les mêmes coordonnées. Rien n'est jamais dessiné sur une pochette. Styles et
+/* La pièce dessinée du Studio d'écoute, montrée quand la vraie 3D n'est pas possible (StudioStage.jsx) : un diorama isométrique posé au milieu de son cadre (deux murs épais, une dalle, de l'air
+   tout autour), qu'on incline en glissant (useTilt.js) : les murs, le sol et la suspension, puis les pochettes, puis les
+   meubles sont sur trois plans à des profondeurs différentes. Mur de gauche, la galerie : trois étagères de trois
+   pochettes, et à leur pied le bac de réserve et une plante. Mur de droite, le coin hi-fi : la console (deux enceintes,
+   la platine, la télé cathodique), la pochette en cours et le disque de palier. Au milieu : le tapis, le pouf, le casque,
+   une pile de disques et la suspension.
+   Le décor est en SVG (lumière, ombres, matières) ; les pochettes, le disque qui tourne, l'écran et les boutons sont du
+   HTML posé dessus, en pourcentages, dans les mêmes coordonnées. Rien n'est jamais dessiné sur une pochette. Styles et
    ambiances : studio.css. */
 import { albumOf, placeOf } from '../../store/studio.js';
 import { nm } from '../../store/selectors.js';
 import Sleeve from './Sleeve.jsx';
-import { useLongPress } from '../inspector/useLongPress.js';
+import { usePop } from './usePop.js';
+import { useTilt } from './useTilt.js';
 
 const W = 452,
   H = 500,
@@ -480,21 +483,25 @@ function Light() {
   );
 }
 
-/** Les liserés LED, sous les étagères et la console (transparents hors « Nocturne Néon ») : un voile et un trait fin. */
-function Leds() {
-  const shelves = SHELVES.map(h => `M${pts([L(196, 11, h - 6), L(24, 11, h - 6)])}`).join(''),
-    console_ = `M${pts([R(14, 49, 8), R(201, 49, 8)])}`;
+/** Les liserés LED (transparents hors « Nocturne Néon ») : un voile et un trait fin, sous les étagères… */
+function ShelfLeds() {
+  const d = SHELVES.map(h => `M${pts([L(196, 11, h - 6), L(24, 11, h - 6)])}`).join('');
   return (
-    <>
-      <g className="st-neon-1">
-        <path d={shelves} />
-        <path d={shelves} />
-      </g>
-      <g className="st-neon-2">
-        <path d={console_} />
-        <path d={console_} />
-      </g>
-    </>
+    <g className="st-neon-1">
+      <path d={d} />
+      <path d={d} />
+    </g>
+  );
+}
+
+/** … et sous la console. */
+function ConsoleLed() {
+  const d = `M${pts([R(14, 49, 8), R(201, 49, 8)])}`;
+  return (
+    <g className="st-neon-2">
+      <path d={d} />
+      <path d={d} />
+    </g>
   );
 }
 
@@ -510,8 +517,9 @@ function Pendant() {
   );
 }
 
-/* le cadre montré : la pièce et de l'air autour, pour qu'elle flotte au milieu (aspect-ratio de .st-room) */
-const VIEW = { x: -6, y: -10, w: W + 12, h: H + 30 };
+/* le cadre montré : la pièce et de l'air autour, pour qu'elle flotte au milieu et puisse s'incliner sans sortir
+   (aspect-ratio de .st-room) */
+const VIEW = { x: 0, y: -4, w: W, h: H + 20 };
 
 /** Place d'un élément : centre [x, y] dans la pièce, largeur w, hauteur t, en pourcentages du cadre. */
 const at = ([x, y], w, t = w) => ({
@@ -538,10 +546,20 @@ function Trophy({ tier, label }) {
   );
 }
 
+/** Un calque de décor, aux coordonnées de la pièce. */
+function Layer({ children }) {
+  return (
+    <svg className="st-decor" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
 /**
  * slots : les dix clés (platine, puis les étagères) ; on : l'extrait joue ; tv : { kind, label } ; osd : ce qu'affiche
- * l'écran ; onFill : ouvrir le choix depuis un emplacement vide (sinon il ne se dessine pas) ; onPick(i), onSleeve(),
- * onDeck(), onTv(), onInspect(i) : appui long sur une pochette.
+ * l'écran ; onFill : ouvrir le choix depuis un emplacement vide (sinon il ne se dessine pas) ; onCover(i) : une pochette
+ * touchée (l'inspecteur) ; inspecting : la fenêtre de l'inspecteur est ouverte ; deckOff : rien à lancer ; onDeck(),
+ * onTv().
  */
 export default function StudioRoom({
   theme,
@@ -552,112 +570,136 @@ export default function StudioRoom({
   tv,
   osd,
   deckLabel,
-  onPick,
-  onSleeve,
+  onCover,
+  inspecting,
   onDeck,
+  deckOff,
   onTv,
   onFill,
-  onInspect,
+  picked,
+  onPick,
 }) {
   const deck = slots[0];
-  const press = useLongPress();
+  const tilt = useTilt();
+  const [pop, popOut] = usePop(onCover, inspecting, slots.join() + !!onPick),
+    open = onPick || popOut,
+    fill = onPick || onFill;
   return (
-    <div className={on ? 'st-room on' : 'st-room'} data-room={theme}>
-      <svg className="st-decor" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} aria-hidden="true">
-        <Defs />
-        <Shell />
-        <Floor />
-        <Walls slots={slots} />
-        <Beam />
-        <Crate />
-        <Plant />
-        <Console />
-        <Pouf />
-        <Floorstuff />
-        <Light />
-        <Leds />
-        <Pendant />
-      </svg>
+    <div className={on ? 'st-room lp on' : 'st-room lp'} data-room={theme} {...tilt.handlers}>
+      <div className="st-cam">
+        <div ref={tilt.dio} className="st-dio">
+          {/* murs et sol */}
+          <div className="st-lay st-z0">
+            <Layer>
+              <Defs />
+              <Shell />
+              <Floor />
+              <Walls slots={slots} />
+              <ShelfLeds />
+              {/* la suspension est au fond : sur un plan plus proche, son faisceau voilerait une pochette */}
+              <Beam />
+              <Pendant />
+            </Layer>
+          </div>
 
-      {/* dessus de la platine : le disque et le bras, à plat */}
-      <span className="st-plate" style={at(R(133, 26, 59), 50)} aria-hidden="true">
-        {deck ? (
-          <span key={deck} className="st-drop">
-            <span className="st-vinyl" />
-          </span>
-        ) : null}
-        <i className="st-pivot" />
-        <i className="st-arm" />
-      </span>
-      <button
-        type="button"
-        className="st-hit"
-        style={at(R(135, 26, 59), 70, 44)}
-        onClick={onDeck}
-        aria-label={deckLabel}
-        aria-pressed={on}
-      />
+          {/* ce qui est aux murs */}
+          <div className="st-lay st-z1">
+            <Trophy tier={tier} label={tierLabel} />
+            {SPOTS.map((spot, i) => {
+              const key = slots[i],
+                cls = 'st-rec st-' + spot.wall,
+                style = at(spot.point, spot.w);
+              // une place vide ne se dessine que si on peut y mettre un disque
+              if (!key)
+                return fill ? (
+                  <button
+                    key={i}
+                    type="button"
+                    className={cls + (picked === i ? ' st-void st-here' : ' st-void')}
+                    style={style}
+                    onClick={() => fill(i)}
+                    aria-label={`${placeOf(i)} : emplacement libre, choisir un disque`}
+                  >
+                    <span aria-hidden="true">+</span>
+                  </button>
+                ) : null;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className={cls + (pop === i ? ' pop' : '') + (picked === i ? ' st-here' : '')}
+                  style={style}
+                  onClick={() => open(i)}
+                  aria-haspopup="dialog"
+                  aria-label={`${placeOf(i)} : voir « ${nm(key)} » en 3D`}
+                  title={nm(key)}
+                >
+                  {/* la clé remonte l'élément : la pochette qui change de place rejoue son arrivée */}
+                  <span key={key} className="st-in">
+                    <Sleeve a={albumOf(key)} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-      <Trophy tier={tier} label={tierLabel} />
-      {SPOTS.map((spot, i) => {
-        const key = slots[i],
-          cls = 'st-rec lp st-' + spot.wall,
-          style = at(spot.point, spot.w);
-        // une place vide ne se dessine que si on peut y mettre un disque
-        if (!key)
-          return onFill ? (
-            <button
-              key={i}
-              type="button"
-              className={cls + ' st-void'}
-              style={style}
-              onClick={onFill}
-              aria-label={`${placeOf(i)} : emplacement libre, choisir un disque`}
-            >
-              <span aria-hidden="true">+</span>
-            </button>
-          ) : null;
-        return (
-          <button
-            key={i}
-            type="button"
-            className={cls}
-            style={style}
-            {...press(() => onInspect(i))}
-            onClick={() => (i ? onPick(i) : onSleeve())}
-            aria-label={i ? `${placeOf(i)} : poser « ${nm(key)} » sur la platine` : `Voir la fiche de « ${nm(key)} »`}
-            title={nm(key)}
-          >
-            {/* la clé remonte l'élément : la pochette qui change de place rejoue son arrivée */}
-            <span key={key} className="st-in">
-              <Sleeve a={albumOf(key)} />
+          {/* les meubles et ce qui est dessus */}
+          <div className="st-lay st-z2">
+            <Layer>
+              <Crate />
+              <Plant />
+              <Console />
+              <Pouf />
+              <Floorstuff />
+              <Light />
+              <ConsoleLed />
+            </Layer>
+
+            {/* dessus de la platine : le disque et le bras, à plat */}
+            <span className="st-plate" style={at(R(133, 26, 59), 50)} aria-hidden="true">
+              {deck ? (
+                <span key={deck} className="st-drop">
+                  <span className="st-vinyl" />
+                </span>
+              ) : null}
+              <i className="st-pivot" />
+              <i className="st-arm" />
             </span>
-          </button>
-        );
-      })}
+            <button
+              type="button"
+              className="st-hit"
+              style={at(R(135, 26, 59), 70, 44)}
+              onClick={onDeck}
+              disabled={deckOff}
+              aria-label={deckLabel}
+              aria-pressed={on}
+            />
 
-      {/* télé */}
-      <button
-        type="button"
-        className="st-set st-r"
-        style={at(R(82, 34, 79), 52, 52)}
-        onClick={onTv}
-        disabled={tv.kind === 'off'}
-        aria-label={tv.label}
-      >
-        <span className="st-screen">
-          <span className="st-osd">{osd}</span>
-          <span className="st-eq" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          <span key={deck || 'off'} className="st-snow" />
-          <span className="st-glare" />
-        </span>
-        <i className="st-led" />
-      </button>
+            {/* télé */}
+            <button
+              type="button"
+              className="st-set st-r"
+              style={at(R(82, 34, 79), 52, 52)}
+              onClick={onTv}
+              disabled={tv.kind === 'off'}
+              aria-label={tv.label}
+            >
+              <span className="st-screen">
+                <span className="st-osd">{osd}</span>
+                <span className="st-eq" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span key={deck || 'off'} className="st-snow" />
+                <span className="st-glare" />
+              </span>
+              <i className="st-led" />
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

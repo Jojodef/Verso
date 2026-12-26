@@ -1,6 +1,6 @@
-/* Verso · src/styles/studio.css : le Studio d'écoute du profil (components/studio/). La pièce garde le rapport 464 × 530 et
-   ses tailles sont en cqw : tout suit sa largeur. Rien n'est posé sur les pochettes : ni reflet, ni filtre, ni fond flou, et
-   seuls le disque et l'écran bougent (transformations, donc sans redessiner la pièce). */
+/* Verso · src/styles/studio.css : le Studio d'écoute du Disquaire (components/studio/). La pièce garde le rapport 452 × 520
+   et ses tailles sont en cqw : tout suit sa largeur. Rien n'est posé sur les pochettes : ni reflet, ni filtre, ni fond flou.
+   Ne bougent que le disque, l'écran et l'inclinaison (des transformations, donc sans redessiner la pièce). */
 
 /* ambiances : cadre, murs, sol, bois, lumière, pochettes de secours ([data-room] sert aussi à la fenêtre « Modifier »).
    « Charbon & Ambre » est la base ; les trois autres ne redisent que ce qu'elles changent. */
@@ -116,13 +116,13 @@
   --rm-cap-r: #8a7657;
   --rm-floor: #986a45;
   --rm-floor-line: #3a24134d;
-  --rm-rug: #93423a;
+  --rm-rug: #7f4034;
   --rm-rug-line: #e7b48ea6;
   --rm-wood-top: #c08c58;
   --rm-wood-front: #a26a3c;
   --rm-wood-side: #7d4e2a;
   --rm-leg: #6b4022;
-  --rm-pouf: #86362f;
+  --rm-pouf: #743429;
   --rm-pouf-side: #662621;
   --rm-grain: #4a2a1057;
   --rm-deck-top: #efe5cf;
@@ -202,42 +202,116 @@
   --rm-i4: #efede5;
 }
 
-/* la section : la vignette et sa légende ; sur grand écran, la légende passe à côté */
-.st {
-  margin: 1.25rem -8px 0.5rem;
+/* la page : le titre et le choix, la pièce, puis la platine et ses commandes ; sur grand écran, la pièce à gauche */
+body[data-v='dq'] #app {
+  padding-top: 0.75rem;
+  /* deux colonnes selon la place de la page, pas de l'écran : le panneau d'écoute en prend (listen-panel.css) */
+  container-type: inline-size;
 }
+.st {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.st-head h1 {
+  margin-bottom: 0.25rem;
+}
+.st-view {
+  margin-inline: 0;
+}
+/* aussi grande que la largeur le permet, sans dépasser la hauteur de l'écran (téléphone couché) */
 .st-room {
   position: relative;
-  aspect-ratio: 464 / 530;
+  width: min(100%, max(18rem, calc((100svh - 9rem) * 452 / 520)));
+  margin-inline: auto;
+  aspect-ratio: 452 / 520;
   overflow: hidden;
   container-type: inline-size;
   border: 1px solid var(--line);
   border-radius: var(--r-card);
   background: radial-gradient(115% 90% at 34% 36%, var(--rm-bg-1), var(--rm-bg-2) 78%);
+  cursor: grab;
+}
+/* au doigt, le glissement vertical reste le défilement de la page */
+.st-room.lp {
+  touch-action: pan-y pinch-zoom;
+}
+.st-room.turning,
+.st-room.turning button {
+  cursor: grabbing;
 }
 .st-info {
-  padding: 0.75rem 8px 0;
+  padding-top: 0.75rem;
+}
+@media (max-width: 639px) {
+  .st-view {
+    margin-inline: -16px;
+  }
+  .st-room {
+    border-inline: 0;
+    border-radius: 0;
+  }
 }
 @media (min-width: 640px) {
   .st {
-    margin-inline: 0;
-    max-width: 32rem;
-  }
-  .st-info {
-    padding-inline: 0;
+    max-width: 40rem;
+    margin-inline: auto;
   }
 }
-@media (min-width: 900px) {
+@container (min-width: 52rem) {
   .st {
-    display: grid;
-    grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
-    gap: 2rem;
-    align-items: center;
-    max-width: none;
+    --piece: min(40rem, max(22rem, calc((100svh - 8rem) * 452 / 520)));
+    grid-template-columns: minmax(0, var(--piece)) minmax(25rem, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 2rem;
+    max-width: calc(var(--piece) + 32rem);
+  }
+  .st-view {
+    grid-area: 1 / 1 / 5 / 2;
+  }
+  .st-room {
+    width: 100%;
+  }
+  .st-head {
+    grid-area: 2 / 2;
   }
   .st-info {
+    grid-area: 3 / 2;
     padding-top: 0;
   }
+}
+
+/* La pièce pivote dans son cadre, qui reste droit (useTilt.js). Chaque plan est à plat : ils sont parallèles, le
+   navigateur les range par profondeur et ils ne se croisent jamais (pas de scintillement). L'échelle compense la
+   perspective : à plat, tout tombe exactement à sa place. */
+.st-cam {
+  position: absolute;
+  inset: 0;
+  perspective: 240cqw;
+}
+.st-dio {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.st-lay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateZ(calc(var(--z) * 1cqw)) scale(calc(1 - var(--z) / 240));
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.st-lay button {
+  pointer-events: auto;
+}
+.st-z0 {
+  --z: 0;
+}
+.st-z1 {
+  --z: 1; /* à peine : plus loin du mur, les pochettes quittent leurs étagères quand on incline */
+}
+.st-z2 {
+  --z: 6;
 }
 
 /* décor : la coque */
@@ -598,11 +672,23 @@
   display: block;
   width: 100%;
   height: 100%;
-  animation: st-arrive 0.45s ease both;
-  transition: translate 0.15s;
+  animation: st-arrive 0.45s ease backwards;
+  transition:
+    translate 0.15s,
+    transform 0.23s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 button.st-rec:hover .st-in {
   translate: 0 -5%;
+}
+/* touchée, la pochette sort du mur avant que l'inspecteur s'ouvre (POP, StudioRoom.jsx), puis y retourne */
+.st-rec.pop {
+  z-index: 1;
+}
+.st-rec.pop .st-in {
+  transform: perspective(460px) translate3d(0, -7%, 60px) rotateY(-18deg);
+}
+.st-room .st-rec.pop .cv {
+  box-shadow: 4px 12px 18px -6px var(--rm-drop);
 }
 .st-room .cv {
   width: 100%;
@@ -978,45 +1064,78 @@ button.st-rec:hover .st-in {
     flex: 1 1 auto;
     justify-content: center;
   }
-  .st-pick {
-    column-gap: 0.45rem;
-  }
-  .st-pick .chip {
-    padding-inline: 0.55rem;
-    font-size: 0.75rem;
-  }
 }
 
-/* fenêtre « Modifier » */
-/* sous 16 px, iOS agrandit la page quand on touche le champ */
-#st-q {
-  font-size: 1rem;
+/* « Modifier », en direct (StudioEditor.jsx) : à côté de la pièce sur grand écran, sous elle ailleurs */
+.st-here .st-in {
+  translate: 0 -5%;
 }
-.st-themes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+.st-here,
+.st-void.st-here {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
 }
-.st-theme {
+.st.editing > .st-head,
+.st.editing > .st-info {
+  display: none;
+}
+.se {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.se-h {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.se-h h2 {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+.se-h .btn {
+  min-height: 2.5rem;
+  padding: 0.35rem 1rem;
+  font-size: 0.9rem;
+}
+.se-b {
+  padding-top: 0.75rem;
+}
+.se-t {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.se-themes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.se-themes button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.2rem;
   border: 1.5px solid var(--line);
   border-radius: var(--r-ctl);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   line-height: 1.2;
-  text-align: left;
+  text-align: center;
 }
-.st-theme[aria-pressed='true'] {
+.se-themes button[aria-pressed='true'] {
   border-color: var(--or);
   color: var(--ot);
 }
 .st-sw {
   flex: none;
   display: flex;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 2.6rem;
+  height: 1.5rem;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--r-cover);
@@ -1031,20 +1150,283 @@ button.st-rec:hover .st-in {
 .st-sw i:nth-child(3) {
   background: var(--rm-light);
 }
-.st-pick {
+.se-places {
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 0.65rem;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin-top: 0.5rem;
 }
-
+.se-places button {
+  border-radius: var(--r-cover);
+  outline-offset: 2px;
+}
+.se-places button[aria-pressed='true'] {
+  outline: 2px solid var(--or);
+}
 .st-hole {
-  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  width: 100%;
   aspect-ratio: 1;
   border: 1.5px dashed var(--line);
   border-radius: var(--r-cover);
+  color: var(--mut);
+}
+.se-here {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+}
+.se-here > p {
+  flex: 1;
+}
+/* sous 16 px, iOS agrandit la page quand on touche le champ */
+#st-q {
+  font-size: 1rem;
+}
+.se-list {
+  margin-top: 0.3rem;
+}
+.se-list button {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.se-list button:disabled {
+  opacity: 0.5;
+}
+.se-add {
+  padding-right: 0.25rem;
+  color: var(--ot);
+  font-size: 0.72rem;
+}
+@container (min-width: 52rem) {
+  .st.editing {
+    grid-template-rows: auto;
+  }
+  .st.editing .st-view {
+    grid-area: 1 / 1;
+  }
+  .se {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    height: 0;
+    min-height: 100%;
+  }
+  .se-b {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    padding: 0.75rem 0.5rem 1rem 0.2rem;
+  }
+}
+@media (max-width: 899px), (max-height: 480px) and (orientation: landscape) {
+  body.ste {
+    overflow: hidden;
+  }
+  /* un conteneur retiendrait les éléments fixes à l'intérieur de la page */
+  body.ste #app {
+    container-type: normal;
+  }
+  body.ste .st.editing > .st-view {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 80;
+    height: 42svh;
+    margin: 0;
+    padding: env(safe-area-inset-top, 0px) 0 var(--r-card);
+    background: var(--paper);
+  }
+  body.ste .st-view .st-room {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-inline: 0;
+    border-radius: 0;
+  }
+  /* la pièce est petite : les doigts suffisent pour zoomer, on ne garde que le retour à la vue de départ */
+  /* la pièce dessinée garde ses proportions : ses boutons sont en pourcentages */
+  body.ste .st-view .st-room:not(.w3) {
+    width: auto;
+    aspect-ratio: 452 / 520;
+  }
+  .st.editing .w3-bar {
+    bottom: 0.5rem;
+  }
+  .st.editing .w3-bar button:not(:last-child) {
+    display: none;
+  }
+  .st.editing .se {
+    position: fixed;
+    height: auto;
+    min-height: 0;
+    inset: 42svh 0 0;
+    z-index: 81;
+    padding: 0.7rem max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--line);
+    border-radius: var(--r-card) var(--r-card) 0 0;
+    margin-top: calc(-1 * var(--r-card));
+    background: var(--pn);
+  }
+  .se-b {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem 3px calc(2rem + env(safe-area-inset-bottom, 0px));
+    margin-inline: -3px;
+  }
+  /* le clavier ouvert prend la moitié de l'écran : la pièce se fait plus petite */
+  .st.editing:has(.se.typing) > .st-view {
+    height: 26svh !important;
+  }
+  .st.editing .se.typing {
+    top: 26svh;
+  }
+}
+/* téléphone couché : la pièce à gauche, le réglage à droite */
+@media (max-height: 480px) and (orientation: landscape) {
+  body.ste .st.editing > .st-view,
+  .st.editing:has(.se.typing) > .st-view {
+    inset: 0 50% 0 0;
+    height: 100% !important;
+    padding-bottom: 0;
+  }
+  .st.editing .se,
+  .st.editing .se.typing {
+    inset: 0 0 0 50%;
+    margin-top: 0;
+    border-radius: 0;
+  }
+}
+
+/* la pièce en vraie 3D (src/world/) */
+.w3 {
+  overflow: hidden;
+}
+.w3-c {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.w3-c.turning {
+  cursor: grabbing !important;
+}
+.w3:has(.w3-c:focus-visible) {
+  border-color: var(--or);
+}
+.w3-bar {
+  position: absolute;
+  right: max(0.6rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 0.35rem;
+}
+.w3-bar button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pn) 82%, transparent);
+  color: var(--tx);
+}
+@media (max-width: 639px) {
+  /* de part et d'autre de la pointe de la pièce ; entre les deux, le doigt reste sur elle */
+  .w3-bar {
+    left: 0.6rem;
+    pointer-events: none;
+  }
+  .w3-bar button {
+    pointer-events: auto;
+  }
+  .w3-bar button:nth-child(2) {
+    margin-right: auto;
+  }
+  .st.editing .w3-bar {
+    left: auto;
+  }
+}
+@media (max-width: 359px) {
+  .se-h h2 {
+    font-size: 1rem;
+  }
+  .se-h .btn {
+    padding-inline: 0.65rem;
+  }
+}
+.w3-keys button {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.w3-keys button:focus-visible {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 13rem);
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--r-ctl);
+  background: var(--pn);
+  color: var(--tx);
+  font-size: 0.8rem;
+  text-align: left;
+  opacity: 1;
+}
+.st-wait {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--mut);
+  font-size: 0.85rem;
+  text-align: center;
+}
+body.w3-big {
+  overflow: hidden;
+}
+body.w3-big #app {
+  container-type: normal;
+}
+.st-room.big {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.w3-note {
+  position: absolute;
+  left: 1rem;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--pn) 88%, transparent);
+  font-size: 0.8rem;
+}
+.free .w3-c,
+.big .w3-c {
+  touch-action: none;
 }
 
 /* une fenêtre recouvre la pièce : rien n'y tourne pour personne (et son flou serait recalculé à chaque image) */

@@ -8,6 +8,7 @@ import { albumAccent } from '../lib/accent.js';
 import { duDisque, leDisque } from '../lib/kind.js';
 import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { ListenButton, MediaBadges } from '../components/Listen.jsx';
+import { SongReviews } from '../components/social/MemberReviews.jsx';
 import MiniPlayer from '../components/MiniPlayer.jsx';
 import { PlCard, SongProposals } from '../components/Proposals.jsx';
 import { CertTag, DetailHero, DetailStats, DetailTitle, FavTag, RateBar } from '../components/DetailParts.jsx';
@@ -142,6 +143,8 @@ export default function Track() {
           </Empty>
         )}
       </section>
+
+      <SongReviews id={id} />
 
       <section className="mt-10">
         <div className="mb-3 flex flex-wrap items-end gap-x-4 gap-y-1">

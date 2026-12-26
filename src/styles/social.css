@@ -1,0 +1,235 @@
+/* Verso · src/styles/social.css   Amis, page d'un membre, fil, avis avec « feu » et commentaires. */
+.so-u {
+  max-width: 100%;
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.so-u:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.so-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.5rem;
+}
+.so-line .so-u,
+.so-line b {
+  font-size: 0.92rem;
+}
+.so-txt {
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+/* actions discrètes sous un avis, un commentaire ou un titre */
+.so-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+  margin-top: 0.15rem;
+}
+.so-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  color: var(--mut);
+  font-size: 0.8rem;
+}
+.so-act:not(:disabled):hover {
+  color: var(--tx);
+}
+.so-act.on {
+  color: var(--ot);
+}
+.so-act.sure {
+  color: var(--err);
+  font-weight: 600;
+}
+.so-act.end {
+  margin-left: auto;
+}
+.so-act:disabled {
+  cursor: default;
+}
+/* une carte du fil */
+.so-feed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.so-card {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0 0.8rem;
+  padding: 1rem 0 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.so-card:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.so-sub {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+}
+.so-cv {
+  display: block;
+  width: 100%;
+}
+.so-cvs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 4.2rem));
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.so-pal {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.so-pal .so-disc {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.so-disc {
+  display: inline-block;
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0d0d0c 0 7%, var(--cd-label, #8a5a34) 8% 32%, #0000 33%), var(--cd-bg);
+  box-shadow: inset 0 0 0 1px #ffffff26;
+}
+.so-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--mut);
+  font-size: 0.78rem;
+}
+/* commentaires */
+.so-com {
+  margin: 0.2rem 0 0.8rem;
+  padding: 0.7rem 0 0 0.9rem;
+  border-left: 2px solid var(--line);
+}
+.so-com ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.so-com li {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0 0.6rem;
+}
+.so-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.so-form .fi {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.6rem;
+  max-height: 9rem;
+  font-size: 1rem;
+  resize: none;
+  field-sizing: content;
+}
+/* membres en liste */
+.so-list {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.so-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+}
+.so-row:first-child {
+  border-top: 0;
+}
+.so-row > div:nth-child(2) {
+  flex: 1 1 7rem;
+}
+.so-row-a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.so-ami {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ot);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.so-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+/* demandes en attente : compteur, et point sur l'avatar */
+.so-nb {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: var(--r-pill);
+  background: var(--accent-brick);
+  color: #fff;
+  font: 600 0.72rem/1 var(--fu);
+}
+.pfb {
+  position: relative;
+}
+.so-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--accent-amber);
+}
+.so-room {
+  max-width: 44rem;
+}
+/* « Mes amis peuvent visiter mon studio » */
+.se-share {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.se-share input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  accent-color: var(--accent-amber);
+}

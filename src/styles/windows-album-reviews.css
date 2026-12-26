@@ -401,6 +401,7 @@ body.mo {
   margin: 0;
 }
 .dist {
+  align-self: start;
   display: grid;
   gap: 0.25rem;
   color: var(--mut);

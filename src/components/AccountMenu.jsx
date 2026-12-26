@@ -3,13 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
+import { receivedOf } from '../store/social.js';
 import { Avatar } from './ui/Media.jsx';
 
-/* onglets de la page profil */
 const LINKS = [
-  ['Mon profil', 'a'],
-  ['Mes favoris', 'f'],
-  ['Ma liste', 'q'],
+  ['Mon profil', { v: 'prof', tab: 'a' }],
+  ['Mes amis', { v: 'am' }],
+  ['Mes favoris', { v: 'prof', tab: 'f' }],
+  ['Ma liste', { v: 'prof', tab: 'q' }],
 ];
 
 export default function AccountMenu() {
@@ -19,6 +20,7 @@ export default function AccountMenu() {
   const [busy, setBusy] = useState(false);
   const box = useRef(null);
   const bubble = useRef(null);
+  const asks = receivedOf(st).length;
   const show = open && !!st.user;
 
   // clic à l'extérieur, focus clavier sorti du menu, ou Échap (sans fermer aussi ce qu'il y a derrière)
@@ -63,11 +65,16 @@ export default function AccountMenu() {
         aria-haspopup={st.user ? undefined : 'dialog'}
         aria-expanded={st.user ? show : undefined}
         aria-controls={show ? 'acm' : undefined}
-        aria-label={st.user ? 'Mon compte, @' + st.me : 'Se connecter ou créer un compte'}
+        aria-label={
+          st.user
+            ? 'Mon compte, @' + st.me + (asks ? `, ${asks} demande${asks > 1 ? 's' : ''} d’ami` : '')
+            : 'Se connecter ou créer un compte'
+        }
         aria-current={st.v === 'prof' ? 'page' : undefined}
         title={st.user ? '@' + st.me : 'Se connecter'}
       >
         <Avatar u={st.me} z="1.9rem" />
+        {asks ? <i className="so-dot" /> : null}
       </button>
       {show ? (
         <div id="acm" className="acm pn">
@@ -79,15 +86,16 @@ export default function AccountMenu() {
             </div>
           </div>
           <hr />
-          {LINKS.map(([label, tab]) => (
+          {LINKS.map(([label, to]) => (
             <button
-              key={tab}
+              key={label}
               onClick={() => {
                 setOpen(false);
-                nav({ v: 'prof', tab });
+                nav(to.v === 'am' ? { v: 'am', am: asks ? 'demandes' : 'fil' } : to);
               }}
             >
               {label}
+              {asks && to.v === 'am' ? <span className="so-nb">{asks}</span> : null}
             </button>
           ))}
           {/* pas encore de réglages : la place est prête */}

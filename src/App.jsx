@@ -12,17 +12,20 @@ import PostEdit from './components/overlays/PostEdit.jsx';
 import ListenPanel from './components/overlays/ListenPanel.jsx';
 import ProposePunchline from './components/overlays/ProposePunchline.jsx';
 import StoryModal from './components/overlays/StoryModal.jsx';
-import StudioEditor from './components/studio/StudioEditor.jsx';
 import Toast from './components/overlays/Toast.jsx';
 import SvgDefs from './components/SvgDefs.jsx';
 import { fromPath, toPath, toTitle } from './lib/route.js';
 import { AppProvider, useApp } from './store/AppContext.jsx';
+import { modalOpen } from './store/selectors.js';
 import { PlayerProvider } from './store/PlayerContext.jsx';
 import Album from './views/Album.jsx';
 import Artist from './views/Artist.jsx';
 import Catalogue from './views/Catalogue.jsx';
+import Disquaire from './views/Disquaire.jsx';
 import Edits from './views/Edits.jsx';
+import Friends from './views/Friends.jsx';
 import Home from './views/Home.jsx';
+import Member from './views/Member.jsx';
 import Profile from './views/Profile.jsx';
 import Punchlines from './views/Punchlines.jsx';
 import Track from './views/Track.jsx';
@@ -31,17 +34,20 @@ const VIEWS = {
   home: Home,
   pl: Punchlines,
   ed: Edits,
+  dq: Disquaire,
   prof: Profile,
   al: Album,
   tr: Track,
   ar: Artist,
   cat: Catalogue,
+  am: Friends,
+  mb: Member,
 };
 const typing = el => /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
 
 /** États posés sur <body> et lus par le CSS : vue courante, fenêtre ouverte, grande recherche de l'accueil sortie de l'écran. */
 function useBodyState(st) {
-  const modal = !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc || st.studioEdit || st.vi);
+  const modal = modalOpen(st);
   // avant le premier calcul des styles de la nouvelle vue : posé après, tout serait calculé deux fois à chaque navigation
   useLayoutEffect(() => {
     document.body.dataset.v = st.v;
@@ -49,6 +55,11 @@ function useBodyState(st) {
   useEffect(() => {
     document.body.classList.toggle('mo', modal);
   }, [modal]);
+  // « Modifier mon studio » : sur téléphone, la pièce est épinglée en haut et le réglage dessous (studio.css)
+  const editing = !!st.studioEdit;
+  useEffect(() => {
+    document.body.classList.toggle('ste', editing);
+  }, [editing]);
   // panneau d'écoute ouvert : sur grand écran, la page lui laisse sa place (voir listen-panel.css)
   const listening = !!st.lp;
   useEffect(() => {
@@ -94,7 +105,7 @@ function useHistorySync(st, dispatch) {
       else window.history.replaceState(null, '', path);
     }
     document.title = toTitle(st);
-  }, [st.v, st.al, st.tk, st.ar, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [st.v, st.al, st.tk, st.ar, st.mb, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Échap ferme la fenêtre du dessus ; ← → changent d'edit dans le lecteur. */
@@ -105,7 +116,6 @@ function useGlobalKeys(st, dispatch) {
         if (st.cc) dispatch({ type: 'ccx' });
         else if (st.vi) dispatch({ type: 'vix' });
         else if (st.rm) dispatch({ type: 'rvx' });
-        else if (st.studioEdit) dispatch({ type: 'roomx' });
         else if (st.au) dispatch({ type: 'aux' });
         else if (st.af) dispatch({ type: 'afx' });
         else if (st.pf) dispatch({ type: 'pfx' });
@@ -113,6 +123,7 @@ function useGlobalKeys(st, dispatch) {
         else if (st.ed) dispatch({ type: 'edx' });
         else if (st.nf) dispatch({ type: 'npx' });
         else if (st.k) dispatch({ type: 'closeDr' });
+        else if (st.studioEdit) dispatch({ type: 'roomx', esc: true });
         else if (st.lp) dispatch({ type: 'lpx' });
         return;
       }
@@ -139,7 +150,7 @@ function Shell() {
       <Header />
       <main id="app" className="wrap py-6 sm:py-8">
         {/* d’un artiste à l’autre la page repart de zéro (frise et rangées au début, mode de la frise recalculé) */}
-        <View key={st.v === 'ar' ? st.ar : undefined} />
+        <View key={st.v === 'ar' ? st.ar : st.v === 'mb' ? st.mb : undefined} />
       </main>
       <footer className="wrap mut py-10 text-center text-xs">
         Discographies : MusicBrainz et Deezer. Pochettes : Cover Art Archive et Deezer. Présentations : Wikipedia (CC
@@ -154,7 +165,6 @@ function Shell() {
       <ProposePunchline />
       <AuthModal />
       <RateModal />
-      <StudioEditor />
       <Inspector />
       <CollectorCard />
       <ListenPanel />

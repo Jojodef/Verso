@@ -20,7 +20,7 @@ import {
 } from '../../lib/vinyl3d.js';
 import { useApp } from '../../store/AppContext.jsx';
 import { usePlayer } from '../../store/PlayerContext.jsx';
-import { trackFor } from '../../store/studio.js';
+import { platterTrack, slotsOf, trackFor } from '../../store/studio.js';
 import { useNav } from '../../store/useNav.js';
 import Sleeve from '../studio/Sleeve.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -289,8 +289,9 @@ function Back({ al, s }) {
   );
 }
 
-/** al : l'album ; s : le son, si le disque inspecté en est un ; keep : le titre que la page sait déjà arrêter. */
-export default function VinylInspector3D({ al, s, keep }) {
+/** al : l'album ; s : le son, si le disque inspecté en est un ; keep : le titre que la page sait déjà arrêter ; deck : la
+    clé du disque quand on vient du Disquaire (on peut le poser sur la platine). */
+export default function VinylInspector3D({ al, s, keep, deck }) {
   const { st, dispatch } = useApp();
   const nav = useNav();
   const { p, toggle, release } = usePlayer();
@@ -300,15 +301,22 @@ export default function VinylInspector3D({ al, s, keep }) {
   const a = AL[al],
     tier = certOf(a.certification) || 'none';
 
-  // l'extrait : celui de ce disque déjà en cours, sinon le son inspecté, sinon le titre que jouerait la platine
+  // l'extrait : au Disquaire, celui que jouera la platine ; ailleurs, celui de ce disque déjà en cours, sinon le son
+  // inspecté, sinon le titre que jouerait la platine
   const here = !!p.s && S[p.s]?.al === al,
-    track = here ? p.s : s || trackFor(st, 'a:' + al),
+    track = deck ? platterTrack(st, deck, p.s) : here ? p.s : s || trackFor(st, 'a:' + al),
     mine = p.s === track,
     on = mine && p.on,
-    heard = canPreview(track);
+    heard = canPreview(track),
+    // au Disquaire seulement : ce disque est-il sur la platine ?
+    placed = !!deck && slotsOf(st).slots[0] === deck,
+    place = !!deck && !placed; // le bouton le pose, en plus de lancer l'extrait
   const started = useRef(null);
   const listen = () => {
-    if (!mine) started.current = track;
+    if (place) {
+      dispatch({ type: 'deck', key: deck });
+      if (on || !heard) return; // il joue déjà, ou il n'y a rien à entendre : on ne fait que le poser
+    } else if (!deck && !mine) started.current = track; // au Disquaire, c'est la pièce qui arrêtera ce qu'elle joue
     toggle(track);
   };
   // fermer arrête ce qui a été lancé d'ici, sauf si la page en dessous a sa propre commande pour l'arrêter
@@ -329,7 +337,9 @@ export default function VinylInspector3D({ al, s, keep }) {
     else nav({ v: 'al', al });
   };
   const status = !mine
-    ? null
+    ? placed
+      ? 'Ce disque est sur la platine.'
+      : null
     : p.tap
       ? 'Extrait prêt : appuie encore une fois sur « Écouter »'
       : p.st === 'load'
@@ -405,13 +415,13 @@ export default function VinylInspector3D({ al, s, keep }) {
       <div className="vx-row">
         <button
           type="button"
-          className="btn s"
+          className={place ? 'btn s vx-place' : 'btn s'}
           onClick={listen}
-          disabled={!heard || (mine && p.st === 'none')}
+          disabled={!place && (!heard || (mine && p.st === 'none'))}
           aria-busy={mine && p.st === 'load'}
         >
-          <Icon n={on ? 'q' : 'p'} fill size={14} />
-          {on ? 'Pause' : 'Écouter'}
+          <Icon n={on && !place ? 'q' : 'p'} fill size={14} />
+          {place ? (heard ? 'Écouter / Poser sur la platine' : 'Poser sur la platine') : on ? 'Pause' : 'Écouter'}
         </button>
         <button type="button" className="chip" onClick={see}>
           Voir la fiche

@@ -1,0 +1,196 @@
+/* Verso · src/styles/profile.css   En-tête du profil (le mien et celui d'un membre), pages d'une rubrique. */
+.pn.pf-h {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1rem 1rem;
+  background:
+    radial-gradient(26rem 14rem at 12% 0, color-mix(in srgb, var(--or) 13%, transparent), transparent 70%), var(--pn);
+}
+.pf-id {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.pf-me {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font: 700 1.3rem/1.25 var(--fu);
+}
+.pf-me span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pf-ed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pf-ed .fi {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.4rem;
+  font-size: 1rem;
+}
+.pf-tr {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+}
+.pf-ti {
+  font: 700 1.15rem/1.25 var(--fu);
+}
+.pf-st {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+.pf-st.trois {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pf-h.mb .pf-st {
+  margin-bottom: -0.5rem;
+  border-bottom: 0;
+}
+.pf-st li + li {
+  border-left: 1px solid var(--line);
+}
+.pf-st li > * {
+  display: grid;
+  width: 100%;
+  padding: 0.7rem 0.2rem;
+  text-align: center;
+}
+.pf-st b {
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.pf-st span {
+  color: var(--mut);
+  font-size: 0.75rem;
+}
+.pf-st button:hover span {
+  color: var(--tx);
+}
+.pf-go {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.pf-go .btn {
+  justify-content: center;
+  padding-inline: 0.5rem;
+  white-space: nowrap;
+}
+/* les pages d'une rubrique : un sélecteur d'un seul tenant */
+.pf-sub {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--pn);
+}
+.pf-sub button {
+  min-height: 2.25rem;
+  padding: 0 0.95rem;
+  border-radius: var(--r-pill);
+  color: var(--mut);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pf-sub button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--or) 18%, var(--pn));
+  color: var(--ot);
+}
+/* Tout / Albums / Sons : un simple filtre, plus discret que le sélecteur */
+.pf-fs {
+  display: flex;
+  gap: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.pf-f {
+  min-height: 2.25rem;
+  color: var(--mut);
+  font-size: 0.85rem;
+}
+.pf-f.on {
+  color: var(--tx);
+  font-weight: 600;
+}
+.slist.un {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sec-h {
+  font: 700 1.1rem/1.3 var(--fu);
+}
+@media (max-width: 359px) {
+  .srow-s.kt-s {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.2rem;
+  }
+  .pn.pf-h {
+    gap: 0.8rem;
+    padding-inline: 0.8rem;
+  }
+  .pf-h .tro {
+    --t: 6.2rem;
+  }
+  .pf-tr {
+    gap: 1rem;
+  }
+  .pf-go .btn {
+    gap: 0.35rem;
+    font-size: 0.85rem;
+  }
+  .pf-sub button {
+    padding: 0 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+@media (min-width: 800px) {
+  .pn.pf-h {
+    grid-template: 'id tr' auto 'st tr' auto 'go tr' auto / minmax(0, 1fr) minmax(0, 25rem);
+    gap: 1.25rem 3rem;
+    margin-bottom: 1.75rem;
+    padding: 1.6rem 1.8rem;
+    background:
+      radial-gradient(30rem 18rem at 68% 40%, color-mix(in srgb, var(--or) 14%, transparent), transparent 70%),
+      var(--pn);
+  }
+  .pf-id {
+    grid-area: id;
+  }
+  .pf-tr {
+    grid-area: tr;
+    gap: 2rem;
+  }
+  .pf-st {
+    grid-area: st;
+  }
+  .pf-go {
+    grid-area: go;
+    grid-template-columns: repeat(2, minmax(0, 13rem));
+  }
+  .pf-h .tro {
+    --t: 10.5rem;
+  }
+  .pf-me {
+    font-size: 1.8rem;
+  }
+  /* un membre : pas de boutons à gauche, le disque et le nom en tête */
+  .pn.pf-h.mb {
+    background:
+      radial-gradient(30rem 18rem at 9% 40%, color-mix(in srgb, var(--or) 14%, transparent), transparent 70%), var(--pn);
+    grid-template: 'tr' auto 'st' auto / minmax(0, 1fr);
+  }
+}

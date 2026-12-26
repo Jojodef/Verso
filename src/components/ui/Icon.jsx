@@ -28,9 +28,18 @@ const PATHS = {
   ch: '<path d="M6 9l6 6 6-6"/>',
   dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
   i: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>',
+  // vue 3D : dézoomer, vue de départ, plein écran
+  // flamme (« feu »), crayon, amis
+  fe: '<path d="M12 3c.6 3.6 5.5 5.6 5.5 10.7a5.5 5.5 0 0 1-11 0c0-2.2 1-3.7 2.2-4.8.2 1.6.9 2.4 1.7 2.8C10.2 8.600 10.700 5.300 12 3z"/>',
+  cr: '<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/>',
+  am: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.100.8 3.500 2.700 3.500 5.500"/>',
+  mo: '<path d="M5 12h14"/>',
+  ho: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>',
+  fs: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   // cube : inspecteur 3D
   '3d': '<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3zM3.8 7.4L12 12l8.2-4.6M12 12v9.3"/>',
-  // onglets : boussole, guillemets, écran vertical ; « ext » : ouvre un autre site
+  // onglets : boussole, guillemets, écran vertical, platine ; « ext » : ouvre un autre site
+  tt: '<rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="9.5" cy="12" r="4.5"/><path d="M9.5 12h.01M17.5 8v5.5l-1.8 2.2"/>',
   co: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   qt: '<path d="M10 7H5v6h5v-1c0 2.4-1.2 4-3.5 5M19 7h-5v6h5v-1c0 2.4-1.2 4-3.5 5"/>',
   vd: '<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/>',

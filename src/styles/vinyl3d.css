@@ -4,7 +4,7 @@
   /* pas de flou sous une scène qui bouge : trop cher sur un téléphone */
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: #050505f7; /* presque opaque : la page ne doit pas se lire derrière le titre */
+  background: #050505fd; /* presque opaque : la page ne doit pas se lire derrière le titre */
 }
 .vx {
   --w: min(84vw, 46vh, 21rem); /* le côté de la pochette */
@@ -371,6 +371,13 @@
 .vx-row .btn:disabled {
   opacity: 0.45;
 }
+/* « Écouter / Poser sur la platine » : une ligne à lui sur un téléphone, les autres boutons ne restent pas seuls */
+@media (max-width: 479px) {
+  .vx-row .btn.vx-place {
+    flex-basis: 100%;
+    max-width: 17rem;
+  }
+}
 @media (max-width: 359px) {
   .vx-row {
     gap: 0.35rem;
@@ -392,7 +399,7 @@
   .vx {
     --w: min(44vw, 74vh, 21rem);
     display: grid;
-    grid-template-columns: calc(var(--w) * 1.25) minmax(0, 15rem);
+    grid-template-columns: calc(var(--w) * 1.25) minmax(0, 17rem);
     grid-template-rows: 1fr auto auto 1fr; /* la colonne de droite reste groupée au milieu */
     justify-content: center;
     align-content: center;
