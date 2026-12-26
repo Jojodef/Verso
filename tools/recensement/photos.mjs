@@ -50,6 +50,8 @@ const CADRE = {
 
 // photo de l'article Wikipédia, que la fiche Wikidata ne donne pas : vérifiée à la main
 const CHOIX = { '8ruki': '8ruki.jpg' };
+// photo de la fiche Wikidata qui ne montre pas l'artiste convenablement : pas d'entrée (Diam's, un saut à l'élastique)
+const ECARTEES = new Set(['diam-s']);
 
 async function api(hote, params) {
   for (let essai = 0; ; essai++) {
@@ -78,7 +80,7 @@ const deja = NOUVEAUX ? (await import('../../src/data/photos.js')).PHOTOS : {};
 const artistes = [];
 for (const f of (await readdir(SORTIE)).filter(x => x.endsWith('.json') && x !== 'index.json').sort()) {
   const a = JSON.parse(await readFile(join(SORTIE, f), 'utf8'));
-  if (deja[a.id]) continue;
+  if (deja[a.id] || ECARTEES.has(a.id)) continue;
   const page = /^https:\/\/(fr|en)\.wikipedia\.org\/wiki\/(.+)$/.exec(a.bio?.source || '');
   artistes.push({
     id: a.id,

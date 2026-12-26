@@ -1,0 +1,839 @@
+{
+  "id": "sniper",
+  "nom": "Sniper",
+  "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9",
+  "type": "Group",
+  "pays": "FR",
+  "zone": "Deuil-la-Barre",
+  "debut": "1997",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "conscious hip hop"
+  ],
+  "bio": {
+    "texte": "Sniper est un groupe de hip-hop français, originaire de Deuil-la-Barre, dans le Val-d’Oise, formé en 1997. Il est composé de Tunisiano et d’Aketo. Blacko en est un ancien membre. DJ Boudj faisait également partie du groupe pour les deux premiers albums, DJ ROC-J lui a succédé.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Sniper_(groupe)",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Du rire aux larmes",
+      "mbid": "85456807-63cd-3f21-9766-831d344cc32c",
+      "type": "Album",
+      "date": "2001-01-30",
+      "annee": 2001,
+      "edition_utilisee": {
+        "mbid": "e733a7a7-4903-4877-956a-f99f07f15045",
+        "date": "2001-01-30",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2001-01-30",
+          "pays": "XW",
+          "titres": 19
+        },
+        {
+          "date": "2001-01",
+          "pays": "FR",
+          "titres": 18
+        },
+        {
+          "date": "2001-11-27",
+          "pays": "FR",
+          "titres": 22
+        },
+        {
+          "date": "2003-11-19",
+          "pays": "DE",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/85456807-63cd-3f21-9766-831d344cc32c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/85456807-63cd-3f21-9766-831d344cc32c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:34",
+          "duree_ms": 94373,
+          "mbid": "9927e06d-87aa-499a-937a-c03052c0ab31"
+        },
+        {
+          "n": 2,
+          "titre": "Sniper processus",
+          "duree": "4:18",
+          "duree_ms": 257747,
+          "mbid": "2d79c2c8-b978-4305-86e6-6f89a8f3107c"
+        },
+        {
+          "n": 3,
+          "titre": "Pris pour cible",
+          "duree": "4:04",
+          "duree_ms": 243800,
+          "mbid": "c710b7fe-98db-4f51-89a6-c4ef64e3388a"
+        },
+        {
+          "n": 4,
+          "titre": "Faut de tout pour faire un monde",
+          "duree": "4:48",
+          "duree_ms": 287640,
+          "mbid": "29383616-2138-4d36-b1b8-d55e4181ef29"
+        },
+        {
+          "n": 5,
+          "titre": "Intro le crew est de sortie",
+          "duree": "0:29",
+          "duree_ms": 28787,
+          "mbid": "24adaf1d-835c-4c8d-abf1-1f4b7769aa58"
+        },
+        {
+          "n": 6,
+          "titre": "Le crew est de sortie",
+          "duree": "4:31",
+          "duree_ms": 270747,
+          "mbid": "3ee4b148-48a1-4231-bc55-e36e9937f7e9"
+        },
+        {
+          "n": 7,
+          "titre": "Intro tribal poursuite",
+          "duree": "0:41",
+          "duree_ms": 41293,
+          "mbid": "4dc202c3-77b9-462c-a381-561204fee347"
+        },
+        {
+          "n": 8,
+          "titre": "Tribal poursuite",
+          "duree": "4:41",
+          "duree_ms": 280707,
+          "mbid": "3a631de0-f50f-4ba2-9e31-d00362d196fe"
+        },
+        {
+          "n": 9,
+          "titre": "La France",
+          "duree": "6:18",
+          "duree_ms": 377960,
+          "mbid": "d510cccb-bfb1-49d5-a7bd-edf3eceef131"
+        },
+        {
+          "n": 10,
+          "titre": "Intro du rire aux larmes",
+          "duree": "1:04",
+          "duree_ms": 64280,
+          "mbid": "70ec6396-444a-493a-aed2-645bfeb2250e"
+        },
+        {
+          "n": 11,
+          "titre": "Du rire aux larmes",
+          "duree": "5:01",
+          "duree_ms": 300680,
+          "mbid": "1bfc3ff1-eff5-41be-8254-4bf2a4156421"
+        },
+        {
+          "n": 12,
+          "titre": "Aketo vs. Tunisiano",
+          "duree": "4:04",
+          "duree_ms": 244427,
+          "mbid": "7301796a-eae6-4ada-9ea0-b41ea89e9446"
+        },
+        {
+          "n": 13,
+          "titre": "La Sentence",
+          "duree": "4:01",
+          "duree_ms": 240707,
+          "mbid": "f63cd794-ab2e-4eba-a994-cdfeecc196e3"
+        },
+        {
+          "n": 14,
+          "titre": "Quand on te dit",
+          "duree": "3:56",
+          "duree_ms": 235800,
+          "mbid": "adbf4ecd-b395-4dcd-8924-a143df310896",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Jmi Sissoko",
+              "mbid": "d0d98f35-0de0-4b47-8281-c810af4f12e8"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Aketo solo",
+          "duree": "4:15",
+          "duree_ms": 254533,
+          "mbid": "b008aa48-42c1-462e-b086-991c2cf4e0de"
+        },
+        {
+          "n": 16,
+          "titre": "Fait divers",
+          "duree": "5:01",
+          "duree_ms": 301480,
+          "mbid": "e2707994-23e0-4847-8a8a-870ade1d5688"
+        },
+        {
+          "n": 17,
+          "titre": "La Rumba",
+          "duree": "4:19",
+          "duree_ms": 259467,
+          "mbid": "64f369bd-2f59-4ea0-8885-7d7a1ea6dd5b"
+        },
+        {
+          "n": 18,
+          "titre": "On s’en sort bien",
+          "duree": "4:05",
+          "duree_ms": 245000,
+          "mbid": "ebce518c-6f71-4173-a278-ba732bd73e0a"
+        },
+        {
+          "n": 19,
+          "titre": "Mauvais fils",
+          "duree": "3:45",
+          "duree_ms": 225020,
+          "mbid": "bd6794b2-10c1-44b5-93f5-bf4d960376ef"
+        }
+      ]
+    },
+    {
+      "titre": "Gravé dans la roche",
+      "mbid": "5218473e-1bb9-3f95-a45b-36d60db0c85d",
+      "type": "Album",
+      "date": "2003-05",
+      "annee": 2003,
+      "edition_utilisee": {
+        "mbid": "c2d9a68b-f5a2-4266-8099-4e3f02f0c291",
+        "date": "2003-05",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2003-05",
+          "pays": "FR",
+          "titres": 16
+        },
+        {
+          "date": "2007-03-05",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/5218473e-1bb9-3f95-a45b-36d60db0c85d/front-250",
+        "url_500": "https://coverartarchive.org/release-group/5218473e-1bb9-3f95-a45b-36d60db0c85d/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "mbid": "9f27e488-83bc-44d0-8538-cdeffb17612f"
+        },
+        {
+          "n": 2,
+          "titre": "Processus 2003",
+          "duree": "5:25",
+          "duree_ms": 325440,
+          "mbid": "75b7d0c2-de3e-453c-916e-3ce4a3f9c9d8"
+        },
+        {
+          "n": 3,
+          "titre": "Visions chaotiques",
+          "duree": "7:22",
+          "duree_ms": 441786,
+          "mbid": "21486a91-1ad9-4029-b42d-a9472b9b6d10"
+        },
+        {
+          "n": 4,
+          "titre": "Gravé dans la roche",
+          "duree": "4:46",
+          "duree_ms": 285893,
+          "mbid": "cf6cfaed-a3b1-4365-ba2b-e273c7f71af4"
+        },
+        {
+          "n": 5,
+          "titre": "Pourquoi",
+          "duree": "5:07",
+          "duree_ms": 306800,
+          "mbid": "f703fd68-95e9-4405-8ce5-c72d4bdc2478"
+        },
+        {
+          "n": 6,
+          "titre": "Recette maison",
+          "duree": "3:50",
+          "duree_ms": 229573,
+          "mbid": "40fcd428-67b5-4ba1-b2ca-d7aefcf0c719"
+        },
+        {
+          "n": 7,
+          "titre": "Y a pas de mérite",
+          "duree": "4:06",
+          "duree_ms": 246493,
+          "mbid": "c60943f8-5456-414c-9199-3019f944a12c"
+        },
+        {
+          "n": 8,
+          "titre": "Sans (re)pères",
+          "duree": "5:01",
+          "duree_ms": 301240,
+          "mbid": "6e75c5a9-ef62-46b3-bf17-f15a1b0fe4cf"
+        },
+        {
+          "n": 9,
+          "titre": "Ce que j’ai sur le cœur",
+          "duree": "5:12",
+          "duree_ms": 311720,
+          "mbid": "74c53524-1e37-4e7d-84f1-da9e9e340707"
+        },
+        {
+          "n": 10,
+          "titre": "35 Heures",
+          "duree": "3:47",
+          "duree_ms": 227493,
+          "mbid": "132dd5ff-a955-4296-8693-663f900ef8b0"
+        },
+        {
+          "n": 11,
+          "titre": "Hall Story",
+          "duree": "5:52",
+          "duree_ms": 352386,
+          "mbid": "a063872e-b51d-4cc4-a366-b92fd1dea30a"
+        },
+        {
+          "n": 12,
+          "titre": "Entre deux",
+          "duree": "4:04",
+          "duree_ms": 244106,
+          "mbid": "26e9316b-a38e-42ce-ba66-e9863a88fd89",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Leïla Rami",
+              "mbid": "267a647d-3c6b-4bce-9e7d-c8da59aef554"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Trop vite",
+          "duree": "5:37",
+          "duree_ms": 337133,
+          "mbid": "663280ea-8380-4179-bb2a-1b5c21594d34"
+        },
+        {
+          "n": 14,
+          "titre": "Jeteur de pierres",
+          "duree": "6:17",
+          "duree_ms": 377280,
+          "mbid": "e3dce4fc-aae8-4606-ad9e-a0346a2f6173"
+        },
+        {
+          "n": 15,
+          "titre": "Interlude micro ouvert",
+          "duree": "1:49",
+          "duree_ms": 109240,
+          "mbid": "33ebc56f-cff7-4e3a-bf3c-7d9d9a485bc0"
+        },
+        {
+          "n": 16,
+          "titre": "Panam All Starz",
+          "duree": "7:48",
+          "duree_ms": 468414,
+          "mbid": "34ad746f-3f5d-42c0-8170-b7af76909405"
+        }
+      ]
+    },
+    {
+      "titre": "Trait pour trait",
+      "mbid": "f3917cdc-5a12-3cc3-a695-5d112fd6a562",
+      "type": "Album",
+      "date": "2006-05-22",
+      "annee": 2006,
+      "edition_utilisee": {
+        "mbid": "54675b6c-04e1-483b-9676-5295ba6d2f0b",
+        "date": "2006-05-22",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2006-05-22",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2006-12-11",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f3917cdc-5a12-3cc3-a695-5d112fd6a562/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f3917cdc-5a12-3cc3-a695-5d112fd6a562/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "S.N.I.",
+          "duree": "4:23",
+          "duree_ms": 263426,
+          "mbid": "44e85971-b367-4394-9728-7a95cb9f6f02"
+        },
+        {
+          "n": 2,
+          "titre": "Dans mon monde",
+          "duree": "4:23",
+          "duree_ms": 263186,
+          "mbid": "99dcd361-fa2b-41e0-90b0-cf9e43a523a9"
+        },
+        {
+          "n": 3,
+          "titre": "Trait pour trait",
+          "duree": "4:30",
+          "duree_ms": 270400,
+          "mbid": "92750eb2-4f0f-4b40-bf78-1b59a60e26da"
+        },
+        {
+          "n": 4,
+          "titre": "Eldorado (feat. Faada Freddy Daara)",
+          "duree": "6:35",
+          "duree_ms": 395053,
+          "mbid": "fda315b8-9640-45c1-9901-a1ac6b535abb"
+        },
+        {
+          "n": 5,
+          "titre": "Zamalia",
+          "duree": "4:17",
+          "duree_ms": 256800,
+          "mbid": "919a1de6-fb87-474f-8b56-ee990995e40e"
+        },
+        {
+          "n": 6,
+          "titre": "Génération Tanguy",
+          "duree": "4:42",
+          "duree_ms": 281800,
+          "mbid": "a3b1042e-7968-45eb-8a58-950db287112d"
+        },
+        {
+          "n": 7,
+          "titre": "Donne tout",
+          "duree": "4:32",
+          "duree_ms": 271573,
+          "mbid": "a376d58a-1e05-428d-9606-5ac6b3e2c021"
+        },
+        {
+          "n": 8,
+          "titre": "La France (itinéraire d’une polémique) (feat. Ici & Olivier Cachin)",
+          "duree": "6:41",
+          "duree_ms": 401146,
+          "mbid": "f391c1c6-48fa-4dbb-a763-b90aba9fd97a"
+        },
+        {
+          "n": 9,
+          "titre": "Hommes de loi",
+          "duree": "5:31",
+          "duree_ms": 331133,
+          "mbid": "dbd16a3d-eaa2-422f-bb71-74a61df66228"
+        },
+        {
+          "n": 10,
+          "titre": "Il était une fois",
+          "duree": "5:38",
+          "duree_ms": 338146,
+          "mbid": "e377fe26-8943-4ef4-adb6-94bec66d2f23"
+        },
+        {
+          "n": 11,
+          "titre": "Radio",
+          "duree": "1:15",
+          "duree_ms": 75253,
+          "mbid": "6f65c328-3f33-4bf2-96c4-911ed2cb4371"
+        },
+        {
+          "n": 12,
+          "titre": "Retour aux sources",
+          "duree": "5:25",
+          "duree_ms": 325333,
+          "mbid": "e4d59c47-c8cb-4711-89b8-311d95ce352b"
+        },
+        {
+          "n": 13,
+          "titre": "Elle",
+          "duree": "5:35",
+          "duree_ms": 335426,
+          "mbid": "6161f21a-d383-4368-a893-8bc73f3f1da0"
+        },
+        {
+          "n": 14,
+          "titre": "Brûle (feat. Joey Starr)",
+          "duree": "4:41",
+          "duree_ms": 281226,
+          "mbid": "919ad481-66a8-48f5-9ed8-13c6c0dfc87d"
+        },
+        {
+          "n": 15,
+          "titre": "Fallait que je te dise",
+          "duree": "9:37",
+          "duree_ms": 576760,
+          "mbid": "1d7438a1-8cb0-4eaf-8745-6a480fa5ef37"
+        }
+      ]
+    },
+    {
+      "titre": "À toute épreuve",
+      "mbid": "7eb57d7c-7266-4853-8922-68ef42f4ab31",
+      "type": "Album",
+      "date": "2011-09-26",
+      "annee": 2011,
+      "edition_utilisee": {
+        "mbid": "d900e7fc-73a0-494c-8e9a-9cc501d408d6",
+        "date": "2011-09-26",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2011-09-26",
+          "pays": "FR",
+          "titres": 14
+        },
+        {
+          "date": "2011-10-03",
+          "pays": "FR",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7eb57d7c-7266-4853-8922-68ef42f4ab31/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7eb57d7c-7266-4853-8922-68ef42f4ab31/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "À toute épreuve (Processus 2011)",
+          "duree": "4:12",
+          "duree_ms": 252000,
+          "mbid": "2c840034-72a5-458e-b962-243c8e577ff7"
+        },
+        {
+          "n": 2,
+          "titre": "Chienne de vie",
+          "duree": "4:52",
+          "duree_ms": 292000,
+          "mbid": "3623a467-79c4-4b17-8248-8f52af7a0001",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Leck",
+              "mbid": "d67b0e5b-5e81-43ed-9322-3c9d3e232ace"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Arabia",
+          "duree": "5:27",
+          "duree_ms": 327000,
+          "mbid": "68d97138-0231-408a-aa9b-c4a931667feb",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Reda Taliani",
+              "mbid": "e474c744-f2f8-4fc3-9b47-24b3b63959a8"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Blood Diamondz",
+          "duree": "4:54",
+          "duree_ms": 294000,
+          "mbid": "0b9b9ba3-f6b0-4ed5-8673-0980a3c48778",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Sexion d’Assaut",
+              "mbid": "129249d7-4521-4b1e-b48d-88e21b8eeca5"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "La Gueule de l’emploi",
+          "duree": "4:05",
+          "duree_ms": 245000,
+          "mbid": "321cfb94-0bfd-4f38-8dca-045817c4dc60"
+        },
+        {
+          "n": 6,
+          "titre": "Mentalité française",
+          "duree": "4:52",
+          "duree_ms": 292000,
+          "mbid": "30ed2bd6-36c1-40d7-a050-5d724b6a54cb"
+        },
+        {
+          "n": 7,
+          "titre": "Ange et démon",
+          "duree": "4:22",
+          "duree_ms": 262000,
+          "mbid": "80a8778f-431c-4ff9-90b5-b0097d330c1f",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Jmi Sissoko",
+              "mbid": "d0d98f35-0de0-4b47-8281-c810af4f12e8"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Blues de la tess",
+          "duree": "4:08",
+          "duree_ms": 248000,
+          "mbid": "0182f850-99a9-43aa-b2c7-181ea2eefebc"
+        },
+        {
+          "n": 9,
+          "titre": "J’te parle",
+          "duree": "4:30",
+          "duree_ms": 270000,
+          "mbid": "c0f6793c-db04-4992-ba4d-a426b0af0dfc",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "J’essaye d’oublier",
+          "duree": "5:04",
+          "duree_ms": 304000,
+          "mbid": "81f80c0c-5c34-4d62-abb0-99b6673c4621"
+        },
+        {
+          "n": 11,
+          "titre": "Fadela",
+          "duree": "4:06",
+          "duree_ms": 246000,
+          "mbid": "30f3d88f-83b4-46be-a040-093878e5b6d6"
+        },
+        {
+          "n": 12,
+          "titre": "Thérapie",
+          "duree": "4:17",
+          "duree_ms": 257000,
+          "mbid": "c6e04bbc-572d-47bc-89dd-6f97a6581036",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Anahy",
+              "mbid": "e38ebd3d-7697-4eb3-9a39-48b3dc27731f"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Tout le monde lève les bras",
+          "duree": "3:35",
+          "duree_ms": 215000,
+          "mbid": "2af17847-2c36-46df-a08a-873264792d3a"
+        },
+        {
+          "n": 14,
+          "titre": "Jugement dernier",
+          "duree": "4:10",
+          "duree_ms": 250000,
+          "mbid": "1a75a2f7-7766-46a3-aff6-db8b3f070c03"
+        }
+      ]
+    },
+    {
+      "titre": "Personnalité suspecte, Vol. 1",
+      "mbid": "8ab50df7-d502-456a-9a61-d70e8544620f",
+      "type": "Album",
+      "date": "2018-10-19",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "59600b1e-875e-41f8-957f-b12e42147e5e",
+        "date": "2018-10-19",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-10-19",
+          "pays": "FR",
+          "titres": 15
+        },
+        {
+          "date": "2018-10-19",
+          "pays": "FR",
+          "titres": 15
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8ab50df7-d502-456a-9a61-d70e8544620f/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8ab50df7-d502-456a-9a61-d70e8544620f/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Je suis",
+          "duree": "4:05",
+          "duree_ms": 245133,
+          "mbid": "54c9c189-e3e9-4c63-a911-0347ea6d7009"
+        },
+        {
+          "n": 2,
+          "titre": "Grandis pas trop vite",
+          "duree": "4:00",
+          "duree_ms": 240293,
+          "mbid": "b0b30b3b-e033-4c64-b2dc-6d030f168776"
+        },
+        {
+          "n": 3,
+          "titre": "Adama",
+          "duree": "4:22",
+          "duree_ms": 262160,
+          "mbid": "911d7cf6-76cb-46da-a82d-0ff3939a8227"
+        },
+        {
+          "n": 4,
+          "titre": "Le doigt ou ça fait mal",
+          "duree": "3:50",
+          "duree_ms": 229600,
+          "mbid": "b020cafd-7d7d-40c1-ac19-92b200ab6b69"
+        },
+        {
+          "n": 5,
+          "titre": "Le cœur est cassé",
+          "duree": "5:06",
+          "duree_ms": 306267,
+          "mbid": "57075632-10ae-4a71-972a-4cc4a8cb0091"
+        },
+        {
+          "n": 6,
+          "titre": "Ça va aller",
+          "duree": "4:51",
+          "duree_ms": 290787,
+          "mbid": "087d6bc1-0ad0-4ed0-b589-ff32ec602b68",
+          "artistes": [
+            {
+              "nom": "Sniper",
+              "mbid": "88ad74d6-2dde-496f-86f3-722ff9274ea9"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Sablier",
+          "duree": "3:57",
+          "duree_ms": 237413,
+          "mbid": "ce73559b-dab9-41f5-99fe-0f789462ae53"
+        },
+        {
+          "n": 8,
+          "titre": "Mama",
+          "duree": "5:41",
+          "duree_ms": 341240,
+          "mbid": "7fdb91bc-802a-42f7-acde-f31948c6a52f"
+        },
+        {
+          "n": 9,
+          "titre": "Imagine",
+          "duree": "3:56",
+          "duree_ms": 236427,
+          "mbid": "b153a46c-cb15-44ec-a2d1-55508988dd17"
+        },
+        {
+          "n": 10,
+          "titre": "Jaloux",
+          "duree": "3:44",
+          "duree_ms": 224200,
+          "mbid": "5a90ea92-526a-477e-83ee-24d845d5c761"
+        },
+        {
+          "n": 11,
+          "titre": "Empire",
+          "duree": "5:26",
+          "duree_ms": 326133,
+          "mbid": "4a8bb7c7-1c73-4778-abcb-14111397a035"
+        },
+        {
+          "n": 12,
+          "titre": "Je m’en bats les steaks",
+          "duree": "3:30",
+          "duree_ms": 209867,
+          "mbid": "bd26d388-51b5-4fb8-bfd4-5ffdba1c0beb"
+        },
+        {
+          "n": 13,
+          "titre": "Vos sourires",
+          "duree": "4:52",
+          "duree_ms": 291733,
+          "mbid": "35f6739b-6fe6-4800-a290-2e6b4eeb6d8d"
+        },
+        {
+          "n": 14,
+          "titre": "Ego",
+          "duree": "3:29",
+          "duree_ms": 208867,
+          "mbid": "3e8679d6-4d80-4957-ba00-2b27dd4b8dc4"
+        },
+        {
+          "n": 15,
+          "titre": "Pardonnez moi",
+          "duree": "4:23",
+          "duree_ms": 263240,
+          "mbid": "25e21f20-269c-4d1f-8dca-338f6e14c6f6"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 5,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:56:51.271Z"
+}

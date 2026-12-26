@@ -85,6 +85,15 @@
     "keeqaid": { "deezer": 144228682, "snep": ["KEEQAID"] },
     "jeanjass": { "deezer": 5838830, "snep": ["JEANJASS"] },
     "makala": { "deezer": 536194, "snep": ["MAKALA"] },
-    "zinee": { "deezer": 84898762, "snep": ["ZINÉE"] }
+    "zinee": { "deezer": 84898762, "snep": ["ZINÉE"] },
+    "113": { "deezer": 252, "snep": ["113"] },
+    "sniper": { "deezer": 460, "snep": ["SNIPER"] },
+    "arsenik": { "deezer": 14497, "snep": ["ARSENIK", "ÄRSENIK"] },
+    "diam-s": { "deezer": 388, "snep": ["DIAM'S"] },
+    "th": { "deezer": 219251975, "snep": ["TH"] },
+    "huntrill": { "deezer": 13797255, "snep": ["HUNTRILL"] },
+    "alpha-wann": { "deezer": 4428187, "snep": ["ALPHA WANN"] },
+    "stavo": { "deezer": 12175486, "snep": ["STAVO"] },
+    "lagui": { "deezer": 353796462, "snep": ["LAGUI"] }
   }
 }

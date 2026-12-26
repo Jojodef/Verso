@@ -1,0 +1,970 @@
+{
+  "id": "alpha-wann",
+  "nom": "Alpha Wann",
+  "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1989-07-02",
+  "fin": null,
+  "genres": [
+    "hip hop",
+    "conscious hip hop",
+    "east coast hip hop"
+  ],
+  "bio": {
+    "texte": "Alpha Wann, né le 2 juillet 1989 dans le 14e arrondissement de Paris, est un rappeur (auteur-interprète) français. Il est membre de l’ancien groupe 1995 et du collectif L’Entourage.",
+    "langue": "fr",
+    "source": "https://fr.wikipedia.org/wiki/Alpha_Wann",
+    "licence": "CC BY-SA 4.0"
+  },
+  "albums": [
+    {
+      "titre": "Alph Lauren",
+      "mbid": "93c283e0-0233-475b-9768-ea310bff4031",
+      "type": "EP",
+      "date": "2014-01-20",
+      "annee": 2014,
+      "edition_utilisee": {
+        "mbid": "02401d65-49d0-43af-8993-782e0e944f98",
+        "date": "2014-01-20",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2014-01-20",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/93c283e0-0233-475b-9768-ea310bff4031/front-250",
+        "url_500": "https://coverartarchive.org/release-group/93c283e0-0233-475b-9768-ea310bff4031/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Flingtro",
+          "duree": "2:23",
+          "duree_ms": 142640,
+          "mbid": "7ddbabd9-204c-4889-a009-b9e32df7dc53"
+        },
+        {
+          "n": 2,
+          "titre": "Double P majuscule",
+          "duree": "3:14",
+          "duree_ms": 193893,
+          "mbid": "88fb1ba9-a77e-4300-955d-735325e6af65"
+        },
+        {
+          "n": 3,
+          "titre": "L’histoire d’un type bien",
+          "duree": "2:49",
+          "duree_ms": 168520,
+          "mbid": "dbfe19a6-c439-44dd-9ccd-87d07bc50a1f"
+        },
+        {
+          "n": 4,
+          "titre": "Hydroponie",
+          "duree": "3:54",
+          "duree_ms": 233587,
+          "mbid": "80a32380-401c-4ef1-bec1-a6ef59a75bcb"
+        },
+        {
+          "n": 5,
+          "titre": "Quand on chausse les crampons",
+          "duree": "3:36",
+          "duree_ms": 216440,
+          "mbid": "61132b8c-fbde-44b1-9485-1ae6d9c22019",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Monsieur Nov",
+              "mbid": "39b9f98b-0cde-4aee-9f9f-72098ae2e6e3"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Steven Seagal",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "mbid": "58d4d5f0-a486-416d-96c1-29dccc5fb109"
+        },
+        {
+          "n": 7,
+          "titre": "Bustour",
+          "duree": "4:49",
+          "duree_ms": 289307,
+          "mbid": "d9a95fa1-4dd0-4716-b34c-5b476519c34c"
+        },
+        {
+          "n": 8,
+          "titre": "Parle moi de benef’",
+          "duree": "2:49",
+          "duree_ms": 168667,
+          "mbid": "1d311766-2320-4cba-a07e-838e0d9085b6"
+        }
+      ]
+    },
+    {
+      "titre": "Alph Lauren 2",
+      "mbid": "6ec2cd04-5bbd-4430-a014-ac51ac051eeb",
+      "type": "EP",
+      "date": "2016-01-15",
+      "annee": 2016,
+      "edition_utilisee": {
+        "mbid": "0fa56467-3c95-41b3-84d7-39928d5dbd6a",
+        "date": "2016-01-15",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2016-01-15",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/6ec2cd04-5bbd-4430-a014-ac51ac051eeb/front-250",
+        "url_500": "https://coverartarchive.org/release-group/6ec2cd04-5bbd-4430-a014-ac51ac051eeb/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Protocole",
+          "duree": "4:15",
+          "duree_ms": 255493,
+          "mbid": "ebd9d758-39eb-42dc-9900-21113d113036"
+        },
+        {
+          "n": 2,
+          "titre": "1,2,3",
+          "duree": "3:23",
+          "duree_ms": 202707,
+          "mbid": "c674a0f8-250e-41ca-bca4-44f8bb3d674e"
+        },
+        {
+          "n": 3,
+          "titre": "Sous marin",
+          "duree": "3:31",
+          "duree_ms": 211147,
+          "mbid": "54441a41-0adf-4c75-8261-854513d68166"
+        },
+        {
+          "n": 4,
+          "titre": "A deux pas",
+          "duree": "3:46",
+          "duree_ms": 226280,
+          "mbid": "d60c4b5b-3ee5-4f07-945d-12bd363e65f3",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Barcelone",
+          "duree": "4:18",
+          "duree_ms": 257653,
+          "mbid": "10642842-2d14-485b-9f2e-bb076ceef614"
+        },
+        {
+          "n": 6,
+          "titre": "Lunettes noires",
+          "duree": "4:23",
+          "duree_ms": 263000,
+          "mbid": "dfafea18-a2b4-4b65-b03e-4d53589626bf",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "S.Pri Noir",
+              "mbid": "372176dc-1588-4f9b-922f-fbe04f6e7fea"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Vortex",
+          "duree": "3:31",
+          "duree_ms": 210667,
+          "mbid": "bfec70bb-5d20-4831-bf3b-54fd979252b4"
+        },
+        {
+          "n": 8,
+          "titre": "Alph Lauren",
+          "duree": "4:39",
+          "duree_ms": 279187,
+          "mbid": "da704c01-878d-4953-8a7b-d491424ed741"
+        }
+      ]
+    },
+    {
+      "titre": "Alph Lauren 3",
+      "mbid": "b7cc20ba-9836-4071-a6d7-9376eb65da61",
+      "type": "EP",
+      "date": "2018-04-06",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "bb41a88a-6af4-486d-93e8-0790dacc9fbf",
+        "date": "2018-04-06",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2018-04-06",
+          "pays": "XW",
+          "titres": 8
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/b7cc20ba-9836-4071-a6d7-9376eb65da61/front-250",
+        "url_500": "https://coverartarchive.org/release-group/b7cc20ba-9836-4071-a6d7-9376eb65da61/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Paire de Prada",
+          "duree": "2:22",
+          "duree_ms": 142000,
+          "mbid": "65d2affd-db75-46f7-9b15-53a50a8446d8"
+        },
+        {
+          "n": 2,
+          "titre": "R5 et Murcielago",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "30b58c13-a086-4254-83e3-c56e600ddcd2"
+        },
+        {
+          "n": 3,
+          "titre": "Courchevel",
+          "duree": "3:53",
+          "duree_ms": 233000,
+          "mbid": "8f77997d-2b6a-42c5-912c-efa387a05e6f",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "K.S.A",
+              "mbid": "2960a1d8-e998-4b6b-be43-0dfd7c55b0a9"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Louvre",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "mbid": "b362b462-7f4a-47fb-a301-736b736fce29"
+        },
+        {
+          "n": 5,
+          "titre": "Saint-Domingue",
+          "duree": "3:13",
+          "duree_ms": 193000,
+          "mbid": "9b144ed1-2cda-4ab2-b5ce-485137b58d86"
+        },
+        {
+          "n": 6,
+          "titre": "Kim K",
+          "duree": "3:34",
+          "duree_ms": 214000,
+          "mbid": "088534ea-d48c-4202-a24f-a31ab1015d4f",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Doums",
+              "mbid": "1a38eb50-a481-439b-8f03-1a4ea511d682"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Turban",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "mbid": "452d4447-8b64-4e92-a32c-0c132892c5bd"
+        },
+        {
+          "n": 8,
+          "titre": "Shangai",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "19de8ea4-cd3b-4b30-a672-bc4afdfaff59"
+        }
+      ]
+    },
+    {
+      "titre": "UNE MAIN LAVE L’AUTRE",
+      "mbid": "3da50b06-ce33-4197-9ca6-182c06c65f45",
+      "type": "Album",
+      "date": "2018-09-21",
+      "annee": 2018,
+      "edition_utilisee": {
+        "mbid": "88e95ea5-b609-4f8b-b0cb-69896eef2f47",
+        "date": "2018-09-21",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2018-09-21",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2018-09-21",
+          "pays": "FR",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/3da50b06-ce33-4197-9ca6-182c06c65f45/front-250",
+        "url_500": "https://coverartarchive.org/release-group/3da50b06-ce33-4197-9ca6-182c06c65f45/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "LE PIÈGE",
+          "duree": "3:36",
+          "duree_ms": 216200,
+          "mbid": "6d5f23eb-abbf-480e-8de6-79264fdd0d94"
+        },
+        {
+          "n": 2,
+          "titre": "STARSKY & HUTCH",
+          "duree": "2:22",
+          "duree_ms": 142427,
+          "mbid": "59c29f97-0f60-43cb-81c6-1db2bccdcca7"
+        },
+        {
+          "n": 3,
+          "titre": "STUPÉFIANT ET NOIR",
+          "duree": "3:09",
+          "duree_ms": 189440,
+          "mbid": "2b1784e1-75ce-4ad8-9412-b1186d8a9321"
+        },
+        {
+          "n": 4,
+          "titre": "FLAMME OLYMPIQUE",
+          "duree": "3:01",
+          "duree_ms": 180773,
+          "mbid": "ab46c802-9d17-4319-83f3-bc9216f25086"
+        },
+        {
+          "n": 5,
+          "titre": "LE TOUR",
+          "duree": "2:54",
+          "duree_ms": 174480,
+          "mbid": "767124ba-28c7-4078-ba5a-3a1cf8d8d8bf",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Infinit’",
+              "mbid": "705f2dd9-8e8a-4d43-aa4c-c8bf1049077e"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "CASCADE (Remix)",
+          "duree": "3:31",
+          "duree_ms": 211213,
+          "mbid": "ebf5f93a-f421-4b9e-8851-d8c558314460"
+        },
+        {
+          "n": 7,
+          "titre": "PARACHUTE CHANEL",
+          "duree": "4:00",
+          "duree_ms": 240427,
+          "mbid": "64924674-7499-4ae3-a504-1b044a86bc55",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Sneazzy",
+              "mbid": "721fb557-32d7-4dbb-ac24-6cfac6f2266d"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "LANGAGE CRYPTÉ",
+          "duree": "3:39",
+          "duree_ms": 219027,
+          "mbid": "90eafe5b-a2d0-42ee-8b19-051a83fa3bd0"
+        },
+        {
+          "n": 9,
+          "titre": "POUR CELLES",
+          "duree": "3:03",
+          "duree_ms": 183480,
+          "mbid": "4baecdde-2f58-4656-96e0-deb870dda3b1"
+        },
+        {
+          "n": 10,
+          "titre": "OLIVE & TOM",
+          "duree": "2:48",
+          "duree_ms": 167827,
+          "mbid": "03dd80e0-ab00-40d3-b1c3-9a85d4fae9eb"
+        },
+        {
+          "n": 11,
+          "titre": "1500",
+          "duree": "5:03",
+          "duree_ms": 302907,
+          "mbid": "65c7f39a-c698-47a8-a337-3337508f271e",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Og L’enf",
+              "mbid": "bddae284-97fb-4099-bab5-fca1db47ac6d"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "ÇA VA ENSEMBLE",
+          "duree": "6:59",
+          "duree_ms": 418780,
+          "mbid": "2518a7db-2bb5-47ad-90e2-b472468fc3c8"
+        },
+        {
+          "n": 13,
+          "titre": "CONTREX",
+          "duree": "2:10",
+          "duree_ms": 130413,
+          "mbid": "a0cd19a4-c9ae-4671-a990-4b9dc5f9dd69"
+        },
+        {
+          "n": 14,
+          "titre": "LA LUMIÈRE DANS LE NOIR",
+          "duree": "2:49",
+          "duree_ms": 168773,
+          "mbid": "af4ac927-f536-4956-bf3b-ff5a859ac94a",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Doums",
+              "mbid": "1a38eb50-a481-439b-8f03-1a4ea511d682"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "FUGEES",
+          "duree": "3:00",
+          "duree_ms": 180213,
+          "mbid": "231a69ff-0607-41a7-bfd0-1f8b61e573c8",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Diabi",
+              "mbid": "c6eb0744-5b7f-429f-81dc-7bddcb88c6bf"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "UNE MAIN LAVE L’AUTRE",
+          "duree": "3:03",
+          "duree_ms": 182920,
+          "mbid": "e097fe63-1acb-41a6-b5a2-aa6a12ad308f"
+        },
+        {
+          "n": 17,
+          "titre": "MACRO",
+          "duree": "3:43",
+          "duree_ms": 223107,
+          "mbid": "185fcb89-7aa5-4f93-9805-491db7ac563a"
+        }
+      ]
+    },
+    {
+      "titre": "don dada mixtape, vol 1",
+      "mbid": "cd5f771c-be41-46ff-a6c0-b5bfdaa2e09e",
+      "type": "Mixtape",
+      "date": "2020-12-18",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "7d4252c3-c700-40f5-b348-1c8ad16ed782",
+        "date": "2020-12-18",
+        "pays": "FR"
+      },
+      "editions": [
+        {
+          "date": "2020-12-18",
+          "pays": "FR",
+          "titres": 17
+        },
+        {
+          "date": "2020-12-18",
+          "pays": "XW",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/cd5f771c-be41-46ff-a6c0-b5bfdaa2e09e/front-250",
+        "url_500": "https://coverartarchive.org/release-group/cd5f771c-be41-46ff-a6c0-b5bfdaa2e09e/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "mitsubishi",
+          "duree": "1:27",
+          "duree_ms": 87400,
+          "mbid": "f031e703-d1a9-4c6a-b890-faa76b289fe2"
+        },
+        {
+          "n": 2,
+          "titre": "philly flingo",
+          "duree": "2:54",
+          "duree_ms": 173760,
+          "mbid": "f6990e28-93fa-4773-b596-2e48b328ac9e"
+        },
+        {
+          "n": 3,
+          "titre": "soldat tue soldat",
+          "duree": "3:04",
+          "duree_ms": 184066,
+          "mbid": "67bc541b-0788-4089-ad5f-d44083488133",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Kaaris",
+              "mbid": "81920682-bb79-4b62-afa8-fe8dece0227c"
+            },
+            {
+              "nom": "Infinit’",
+              "mbid": "705f2dd9-8e8a-4d43-aa4c-c8bf1049077e"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "ny à fond",
+          "duree": "2:48",
+          "duree_ms": 168186,
+          "mbid": "0f5e4063-4d19-48d1-a03d-048a3d8aa3ab",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Freeze Corleone",
+              "mbid": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "san andreas",
+          "duree": "3:07",
+          "duree_ms": 186880,
+          "mbid": "0cce9af8-810a-4501-9d56-1cee0fec59d8",
+          "artistes": [
+            {
+              "nom": "Lesram",
+              "mbid": "a20a43a5-d390-4c58-8d81-aaecfbcf6213"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "trapchat",
+          "duree": "2:50",
+          "duree_ms": 169866,
+          "mbid": "fc0755ca-4348-4741-8851-eea772a325a5",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Veust",
+              "mbid": "c8e45988-7551-469e-bf11-bbc5e5b1ca14"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "velux",
+          "duree": "2:20",
+          "duree_ms": 140360,
+          "mbid": "d16a3299-dbae-4e52-8f39-30b108c99ff2"
+        },
+        {
+          "n": 8,
+          "titre": "fahrenheit 451",
+          "duree": "1:45",
+          "duree_ms": 104893,
+          "mbid": "062253cf-1f24-4bdf-8b45-5cc5c9a87274"
+        },
+        {
+          "n": 9,
+          "titre": "apdl",
+          "duree": "2:42",
+          "duree_ms": 162160,
+          "mbid": "ab19d547-1a82-4058-b315-bac5d746f14f"
+        },
+        {
+          "n": 10,
+          "titre": "super swishstyle 2",
+          "duree": "1:47",
+          "duree_ms": 106920,
+          "mbid": "4f97698e-b05b-48b9-b150-974c140d1c3e"
+        },
+        {
+          "n": 11,
+          "titre": "aaa",
+          "duree": "2:45",
+          "duree_ms": 164680,
+          "mbid": "857f41dc-49d4-4adf-8200-9b743c3815f2",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "dirty dancing",
+          "duree": "2:50",
+          "duree_ms": 169573,
+          "mbid": "bacf80f9-c4fa-4c74-89ab-9bf725c51254",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Deen Burbigo",
+              "mbid": "9a9f6faf-22cf-432a-9453-6dc5b72d982a"
+            },
+            {
+              "nom": "Infinit’",
+              "mbid": "705f2dd9-8e8a-4d43-aa4c-c8bf1049077e"
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "piston vs pacers",
+          "duree": "3:21",
+          "duree_ms": 201493,
+          "mbid": "88d800be-6481-4a70-b758-f4f03cd32a51",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Kalash Criminel",
+              "mbid": "f83c5385-84ae-413c-8057-18d2f4fcac67"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "malevil",
+          "duree": "3:25",
+          "duree_ms": 205413,
+          "mbid": "08950df5-6ba7-49db-83ce-0177fd10c601"
+        },
+        {
+          "n": 15,
+          "titre": "carrelage italien",
+          "duree": "3:00",
+          "duree_ms": 179973,
+          "mbid": "c65bd9f6-7c37-4591-b4ae-14169fb85e69"
+        },
+        {
+          "n": 16,
+          "titre": "3095 pt2",
+          "duree": "3:17",
+          "duree_ms": 196893,
+          "mbid": "4c6a6461-3fe8-41d8-969d-bb73cd48bca2",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "3010",
+              "mbid": "7971e621-2181-4319-a55d-a979a71ce3ec"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "la lune attire la mer",
+          "duree": "3:09",
+          "duree_ms": 189400,
+          "mbid": "42533725-5042-48b9-be9b-fabc95d7fd60"
+        }
+      ]
+    },
+    {
+      "titre": "DU PAIN ET DES JEUX",
+      "mbid": "817631f3-6c65-4cc4-8aad-6a335b9e8553",
+      "type": "Album",
+      "date": "2026-12-10",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "e2988a73-7cbb-41c8-8576-a201418da956",
+        "date": "2026-12-10",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-12-10",
+          "pays": "XW",
+          "titres": 18
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/817631f3-6c65-4cc4-8aad-6a335b9e8553/front-250",
+        "url_500": "https://coverartarchive.org/release-group/817631f3-6c65-4cc4-8aad-6a335b9e8553/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "CONAKRY TOKYO",
+          "duree": "0:57",
+          "duree_ms": 56773,
+          "mbid": "5d1babd0-440a-4856-8f63-7db9b555ab8a"
+        },
+        {
+          "n": 2,
+          "titre": "PLAN B",
+          "duree": "3:04",
+          "duree_ms": 184227,
+          "mbid": "65edadc2-001c-4490-a205-3852cb7f4b0a"
+        },
+        {
+          "n": 3,
+          "titre": "DU PAIN ET DES JEUX",
+          "duree": "2:54",
+          "duree_ms": 174493,
+          "mbid": "980a3b18-08db-4a3e-b911-be09be78ada7"
+        },
+        {
+          "n": 4,
+          "titre": "KENSHIN",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "3c3b7935-78da-4f1b-88fb-bbe1f71a3a1e"
+        },
+        {
+          "n": 5,
+          "titre": "JUMANJI",
+          "duree": "2:42",
+          "duree_ms": 162027,
+          "mbid": "889f238f-68c7-42b4-afdf-67a27f33cf99",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Laylow",
+              "mbid": "b04c952c-16c4-41ad-bd62-ace5047cdf6e"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "BOUBOU ACNE",
+          "duree": "2:11",
+          "duree_ms": 131493,
+          "mbid": "19d73cd9-9400-4d2b-8c39-37420d16814e"
+        },
+        {
+          "n": 7,
+          "titre": "NO SKIP FREESTYLE",
+          "duree": "2:06",
+          "duree_ms": 126000,
+          "mbid": "cc127493-a2bf-4ec1-8824-1c907354a6b9"
+        },
+        {
+          "n": 8,
+          "titre": "MERCURY",
+          "duree": "2:43",
+          "duree_ms": 162600,
+          "mbid": "fc165a63-8f5b-439a-a351-4ea29428c054"
+        },
+        {
+          "n": 9,
+          "titre": "R.I.P.",
+          "duree": "2:28",
+          "duree_ms": 148040,
+          "mbid": "074f178c-4aac-4186-8df2-379c6bd0960d"
+        },
+        {
+          "n": 10,
+          "titre": "BARZ DE FER",
+          "duree": "2:14",
+          "duree_ms": 133987,
+          "mbid": "7caaa5a2-a16c-4313-a77d-bddcfc7a7182",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Jungle Jack",
+              "mbid": "f52ac7bf-958b-4ba2-9335-ee4cbc504227"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "SOLO AU RESTAURANT",
+          "duree": "2:07",
+          "duree_ms": 126987,
+          "mbid": "05329086-6bb6-4477-ae6b-30aa8a1270a4"
+        },
+        {
+          "n": 12,
+          "titre": "TROIS 7",
+          "duree": "2:15",
+          "duree_ms": 135120,
+          "mbid": "ac989a2f-02b0-4f37-a9aa-7381f9f9f43a"
+        },
+        {
+          "n": 13,
+          "titre": "SCHENGEN ELDORADO",
+          "duree": "3:21",
+          "duree_ms": 201147,
+          "mbid": "374589eb-2adc-4b87-9707-b56bdad483ac"
+        },
+        {
+          "n": 14,
+          "titre": "SHANGHAI PT.2",
+          "duree": "3:40",
+          "duree_ms": 220493,
+          "mbid": "8f8263bd-5bd6-48c0-943a-c6d5d77d72fe"
+        },
+        {
+          "n": 15,
+          "titre": "SPLINTER CELL",
+          "duree": "2:42",
+          "duree_ms": 161613,
+          "mbid": "3302f561-f909-4ff8-b0f7-c8d831c437e5",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "TH",
+              "mbid": "3282ae38-928c-4c57-8e8e-26de565c2d31"
+            },
+            {
+              "nom": "Stavo",
+              "mbid": "adadcf63-1d54-4173-b2ad-4f89b4aef2a6"
+            },
+            {
+              "nom": "Huntrill",
+              "mbid": "0eedac7c-83e7-4f12-acd2-3b73c5b754c0"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "MULTIPLEX",
+          "duree": "3:17",
+          "duree_ms": 196680,
+          "mbid": "82aa7529-d4ec-4926-b21f-5e62d03cdb9c"
+        },
+        {
+          "n": 17,
+          "titre": "RÉPONDEUR",
+          "duree": "2:13",
+          "duree_ms": 133213,
+          "mbid": "693b6f4a-7471-4274-985e-943682e9cb33",
+          "artistes": [
+            {
+              "nom": "Alpha Wann",
+              "mbid": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680"
+            },
+            {
+              "nom": "Nekfeu",
+              "mbid": "d721866d-5640-44ee-87f7-23dd062abd8a"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "titre": "LES ÉMOTIONS C’EST COMME LES CHIENS",
+          "duree": "2:56",
+          "duree_ms": 176107,
+          "mbid": "2a78824b-b778-4eba-9b93-e49746f92e59"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 7,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T09:57:03.342Z"
+}

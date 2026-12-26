@@ -15,6 +15,18 @@ export const PHOTOS = {
     page: 'https://commons.wikimedia.org/wiki/File:Alonzo,_lors_du_concert_du_ZEVENT_2025_-_04.jpg',
     at: [0.63, 0.5, 0.95],
   },
+  'alpha-wann': {
+    img: 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Alphawann.jpg',
+    by: 'Owendsm',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:Alphawann.jpg',
+  },
+  arsenik: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%C3%84rsenik_en_2015.png/960px-%C3%84rsenik_en_2015.png',
+    by: 'Cashville TV',
+    lic: 'CC BY 3.0',
+    page: 'https://commons.wikimedia.org/wiki/File:%C3%84rsenik_en_2015.png',
+  },
   'aya-nakamura': {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Aya_Nakamura_IMG_4756_%28cropped%29.jpg/960px-Aya_Nakamura_IMG_4756_%28cropped%29.jpg',
     by: 'Mathis.aclr',
@@ -254,6 +266,12 @@ export const PHOTOS = {
     lic: 'CC BY-SA 4.0',
     page: 'https://commons.wikimedia.org/wiki/File:SDMconcert.jpg',
     at: [0.62, 0.33, 0.75],
+  },
+  stavo: {
+    img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/StavoFribourg.jpg/960px-StavoFribourg.jpg',
+    by: 'J24N',
+    lic: 'CC BY-SA 4.0',
+    page: 'https://commons.wikimedia.org/wiki/File:StavoFribourg.jpg',
   },
   'supreme-ntm': {
     img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Supreme_NTM_festivalbeauregard_jbquentin2019.jpg/960px-Supreme_NTM_festivalbeauregard_jbquentin2019.jpg',
