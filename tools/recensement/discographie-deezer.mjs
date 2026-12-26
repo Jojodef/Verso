@@ -81,6 +81,32 @@ export function trierDisques(disques, artiste, aujourdhui = new Date().toISOStri
   return { gardees, ecartees };
 }
 
+/**
+ * `editions` d'une entrée : des identifiants d'albums Deezer qui remplacent la première sortie de même titre (le même
+ * disque, avec des titres ajoutés après coup). La date reste celle de la première sortie.
+ */
+export function choisirEditions(disques, editions = []) {
+  return editions.reduce((liste, id) => {
+    const voulue = liste.find(p => p.id === id);
+    if (!voulue) throw new Error(`édition Deezer ${id} : introuvable chez cet artiste`);
+    const memes = liste.filter(p => p.record_type !== 'single' && base(p.title) === base(voulue.title));
+    const date = memes.map(p => p.release_date).sort()[0];
+    return liste
+      .filter(p => p === voulue || !memes.includes(p))
+      .map(p => (p === voulue ? { ...p, release_date: date } : p));
+  }, disques);
+}
+
+/** `ajouts` d'un disque Deezer : quelques titres pris sur une autre parution, mis à la suite. */
+export function ajouter(pistes, autres, titres) {
+  const plus = titres.map((titre, i) => {
+    const t = autres.find(x => slug(texte(x.title)) === slug(titre));
+    if (!t) throw new Error(`« ${titre} » introuvable sur l’autre parution`);
+    return { ...t, disk_number: pistes.at(-1)?.disk_number, track_position: pistes.length + i + 1 };
+  });
+  return [...pistes, ...plus];
+}
+
 /** « 3:07 », à partir d'un nombre entier de secondes. */
 const duree = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 /** Durée d'un titre donnée en millisecondes (MusicBrainz), null si inconnue. On arrondit à la seconde avant de découper,
@@ -176,8 +202,9 @@ const lireDisque = async id => ({
  * Un disque que MusicBrainz n'a pas (`{ titre, deezerSeul: <id d'album Deezer> }` dans artistes.json) : tout vient de
  * Deezer, avec les mêmes identifiants que le repli. Refusé si l'artiste n'en est pas un des principaux.
  */
-export async function disqueDeezer(id, nom) {
+export async function disqueDeezer(id, nom, ajouts) {
   const disque = await lireDisque(id);
+  if (ajouts) disque.pistes = ajouter(disque.pistes, (await lireDisque(ajouts.deezer)).pistes, ajouts.titres);
   if (!estSien(disque, nom) || !disque.pistes.length)
     throw new Error(`disque Deezer ${id} : « ${texte(disque.title)} » n’est pas un disque de ${nom}`);
   return fiche(await pistesEtCredits(disque));
@@ -186,19 +213,20 @@ export async function disqueDeezer(id, nom) {
 /**
  * La discographie d'une entrée d'artistes.json : { id, nom, albums, ecartees, autres, introuvables }, ou null si Deezer ne
  * connaît pas ce nom. `albums` de l'entrée (facultatif) : les titres choisis ; un titre absent est signalé, jamais remplacé.
+ * `affiche` (facultatif) : l'écriture du nom à montrer, quand Deezer le colle (« Bello&Dallas »).
  */
 export async function discographieDeezer(entree) {
   const a = await trouver(entree);
   if (!a) return null;
   const disques = [];
   for (const p of await parutions(a.id)) disques.push(await lireDisque(p.id));
-  const { gardees, ecartees } = trierDisques(disques, a.id);
+  const { gardees, ecartees } = trierDisques(choisirEditions(disques, entree.editions), a.id);
   const voulus = entree.albums?.map(x => (typeof x === 'string' ? x : x.titre));
   const choisies = voulus ? gardees.filter(p => voulus.some(t => base(t) === base(p.title))) : gardees;
   for (const p of choisies) await pistesEtCredits(p);
   return {
     id: a.id,
-    nom: a.nom,
+    nom: entree.affiche || a.nom,
     albums: choisies.map(fiche),
     ecartees,
     autres: a.autres.map(x => ({ deezer: x.id, fans: x.nb_fan })),

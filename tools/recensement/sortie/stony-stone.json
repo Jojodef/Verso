@@ -1,0 +1,463 @@
+{
+  "id": "stony-stone",
+  "nom": "Stony Stone",
+  "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "AVANT LES YEUX",
+      "mbid": "db0226e1-64fb-467b-91b6-829810c6bd7b",
+      "artistes": [
+        {
+          "nom": "Stony Stone",
+          "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9"
+        },
+        {
+          "nom": "Houdi",
+          "mbid": "08629d18-2a02-4f41-87fe-7129e7dff06e"
+        }
+      ],
+      "type": "EP",
+      "date": "2023-04-28",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "c8b8dddb-81af-4163-acca-2973bb97bdc6",
+        "date": "2023-05-17",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2023-05-17",
+          "pays": null,
+          "titres": 9
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/db0226e1-64fb-467b-91b6-829810c6bd7b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/db0226e1-64fb-467b-91b6-829810c6bd7b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "INTRO",
+          "duree": "0:58",
+          "duree_ms": 58000,
+          "mbid": "7cb76598-2ae3-4d03-a366-3683a8a63e8f"
+        },
+        {
+          "n": 2,
+          "titre": "PAS NORMAL",
+          "duree": "2:57",
+          "duree_ms": 177000,
+          "mbid": "601542f0-f8cf-4a49-a0d9-2900ecf85351"
+        },
+        {
+          "n": 3,
+          "titre": "HNINA",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "mbid": "ac899ece-18c5-4bd3-9a52-31383403ca7d",
+          "artistes": [
+            {
+              "nom": "Stony Stone",
+              "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9"
+            },
+            {
+              "nom": "Houdi",
+              "mbid": "08629d18-2a02-4f41-87fe-7129e7dff06e"
+            },
+            {
+              "nom": "Ghost Killer Track",
+              "mbid": "3f25df93-e629-48dc-807c-bc19e829f2db"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "CALCULS",
+          "duree": "1:55",
+          "duree_ms": 115000,
+          "mbid": "8b66f785-49ea-4758-aee7-932bd93e540a"
+        },
+        {
+          "n": 5,
+          "titre": "MILLION",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "4b8aebe5-5ede-4453-8ebc-7b3ac271a120"
+        },
+        {
+          "n": 6,
+          "titre": "LE TEMPS",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "mbid": "8a9ae604-caf3-4f09-955b-d95f849ba7d1"
+        },
+        {
+          "n": 7,
+          "titre": "BRUME",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "mbid": "558427c1-e4fb-43bc-9947-bc32b5b7b747"
+        },
+        {
+          "n": 8,
+          "titre": "AQUA",
+          "duree": "3:22",
+          "duree_ms": 202000,
+          "mbid": "febf4ace-b21c-475a-8d2a-2fe53a118bf8"
+        },
+        {
+          "n": 9,
+          "titre": "AUTRE PART",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "c22a20c6-634e-4ebe-92dd-670f4936d8ef"
+        }
+      ]
+    },
+    {
+      "titre": "ROUGE RED ROSSO",
+      "mbid": "58cf94d1-0d56-419d-85a4-50752246b583",
+      "type": "EP",
+      "date": "2023-11-10",
+      "annee": 2023,
+      "edition_utilisee": {
+        "mbid": "30645ee8-7bb1-42d2-9872-f037f4d081dd",
+        "date": "2023-11-10",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2023-11-10",
+          "pays": "XW",
+          "titres": 4
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/58cf94d1-0d56-419d-85a4-50752246b583/front-250",
+        "url_500": "https://coverartarchive.org/release-group/58cf94d1-0d56-419d-85a4-50752246b583/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "MARK LANDERS",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "46f23e0f-0126-4d2c-b838-f2b38f379ad4"
+        },
+        {
+          "n": 2,
+          "titre": "APPELLE-MOI",
+          "duree": "2:32",
+          "duree_ms": 152000,
+          "mbid": "9fdfd439-74ba-4070-bf2d-227d274477a8",
+          "artistes": [
+            {
+              "nom": "Stony Stone",
+              "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9"
+            },
+            {
+              "nom": "Kosei",
+              "mbid": "041591a7-014d-4421-a379-8dc81f7c3e0b"
+            },
+            {
+              "nom": "Khali",
+              "mbid": "b5c72510-11b4-45ce-afed-f8c54570cc84"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "MILILI",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "7af7a498-786e-49c6-aedf-76e22371e687"
+        },
+        {
+          "n": 4,
+          "titre": "SORS DE MA TÊTE",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "mbid": "2724145a-1577-4954-a5ef-ccc7c0b16056"
+        }
+      ]
+    },
+    {
+      "titre": "Bougie dans le noir",
+      "mbid": "58161011-74b8-4323-a520-5b693e92afc0",
+      "artistes": [
+        {
+          "nom": "Stony Stone",
+          "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9"
+        },
+        {
+          "nom": "Boumidjal X",
+          "mbid": "c6c7aeed-b57e-4db4-ac4e-b8901ea50b8e"
+        }
+      ],
+      "type": "Album",
+      "date": "2025-11-28",
+      "annee": 2025,
+      "edition_utilisee": {
+        "mbid": "0529c76b-ce26-4167-907a-08c7cd2c03e1",
+        "date": "2025-11-28",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2025-11-28",
+          "pays": "XW",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/58161011-74b8-4323-a520-5b693e92afc0/front-250",
+        "url_500": "https://coverartarchive.org/release-group/58161011-74b8-4323-a520-5b693e92afc0/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bougie dans le noir",
+          "duree": "2:53",
+          "duree_ms": 172939,
+          "mbid": "0ecf6e3d-1d7a-4030-8a1e-95928c95e448"
+        },
+        {
+          "n": 2,
+          "titre": "Dans ma bulle",
+          "duree": "2:55",
+          "duree_ms": 175432,
+          "mbid": "6fd645ca-64b3-4026-8dab-9246b6eaa1db"
+        },
+        {
+          "n": 3,
+          "titre": "Walou",
+          "duree": "3:33",
+          "duree_ms": 212978,
+          "mbid": "d2e85ef4-d86f-45e0-8c14-a7898146a213"
+        },
+        {
+          "n": 4,
+          "titre": "Makélélé",
+          "duree": "3:10",
+          "duree_ms": 190000,
+          "mbid": "cd5e0194-da2d-4947-9ac5-02cfa75ab016"
+        },
+        {
+          "n": 5,
+          "titre": "Mauvais",
+          "duree": "3:08",
+          "duree_ms": 188459,
+          "mbid": "149263a8-a06a-4592-958f-2c90fb6167c6",
+          "artistes": [
+            {
+              "nom": "Stony Stone",
+              "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9"
+            },
+            {
+              "nom": "Boumidjal X",
+              "mbid": "c6c7aeed-b57e-4db4-ac4e-b8901ea50b8e"
+            },
+            {
+              "nom": "TK",
+              "mbid": "ce1d406a-5396-4be2-889f-370f3642a17f"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "S’en aller",
+          "duree": "2:43",
+          "duree_ms": 162581,
+          "mbid": "f43fc583-b4d6-42d1-8673-943149e5ff3d"
+        },
+        {
+          "n": 7,
+          "titre": "Timinik",
+          "duree": "2:42",
+          "duree_ms": 161704,
+          "mbid": "9e0328c5-9981-42b9-8108-ed6f52c67281",
+          "artistes": [
+            {
+              "nom": "Stony Stone",
+              "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9"
+            },
+            {
+              "nom": "Boumidjal X",
+              "mbid": "c6c7aeed-b57e-4db4-ac4e-b8901ea50b8e"
+            },
+            {
+              "nom": "Danyl",
+              "mbid": "f058880d-3d9e-48cd-9d62-ed09e0e6fb0b"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "RIP",
+          "duree": "3:17",
+          "duree_ms": 196917,
+          "mbid": "b42f41d1-47ed-4376-9919-a2603cfa9bd3"
+        },
+        {
+          "n": 9,
+          "titre": "Mon asile",
+          "duree": "2:56",
+          "duree_ms": 175878,
+          "mbid": "3f53a30f-f9f0-43a6-9d3a-b6e72aedef6d"
+        },
+        {
+          "n": 10,
+          "titre": "Dans mon verre",
+          "duree": "1:30",
+          "duree_ms": 89837,
+          "mbid": "87fa6d56-9456-4a6c-b359-bdddd17d8c21"
+        },
+        {
+          "n": 11,
+          "titre": "Autour de moi",
+          "duree": "2:38",
+          "duree_ms": 158050,
+          "mbid": "34e55156-097e-4eff-bcc1-36adf922bc0f"
+        },
+        {
+          "n": 12,
+          "titre": "À cœur",
+          "duree": "2:13",
+          "duree_ms": 132668,
+          "mbid": "a09e714f-691c-45b2-9b45-b9a9b290f67f"
+        },
+        {
+          "n": 13,
+          "titre": "Melodyne",
+          "duree": "2:33",
+          "duree_ms": 152813,
+          "mbid": "3ec4a2a8-d110-4569-9c38-d15fa1e4fc67",
+          "artistes": [
+            {
+              "nom": "Stony Stone",
+              "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9"
+            },
+            {
+              "nom": "Boumidjal X",
+              "mbid": "c6c7aeed-b57e-4db4-ac4e-b8901ea50b8e"
+            },
+            {
+              "nom": "Gisèle",
+              "mbid": "0d1995ab-ec8b-4204-8b03-f4fe4741fd62"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Paradis",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "mbid": "ab08179f-6e91-45ab-b1ed-9c86f66c91f7"
+        }
+      ]
+    },
+    {
+      "titre": "5H02",
+      "deezer": 330335257,
+      "type": "EP",
+      "date": "2020-06-18",
+      "annee": 2020,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/751fe04e801255ef7d9bb7566e9a8550/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Baraka",
+          "duree": "3:17",
+          "duree_ms": 197000,
+          "deezer": 1803111187,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Stony Stone",
+              "deezer": 71913802
+            },
+            {
+              "nom": "Tymar",
+              "deezer": 52561172
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "titre": "La guerre ou l’amour",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "deezer": 1803111197,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Détestable",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "deezer": 1803111207,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Sur la table",
+          "duree": "2:39",
+          "duree_ms": 159000,
+          "deezer": 1803111217,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Stony Stone",
+              "deezer": 71913802
+            },
+            {
+              "nom": "Moonk MC",
+              "deezer": 98276472
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Substance",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "deezer": 1803111227,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Seattle",
+          "duree": "2:12",
+          "duree_ms": 132000,
+          "deezer": 1803111237,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 3,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T10:24:37.126Z"
+}

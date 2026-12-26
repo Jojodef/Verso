@@ -35,6 +35,9 @@
   min-width: 11rem;
   margin: 0.9rem auto 0;
 }
+.ccv.carre {
+  width: min(100%, 19rem, calc(100vh - 17rem));
+}
 .ccv canvas {
   display: block;
   width: 100%;

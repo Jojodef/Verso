@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ajouter,
   choisirArtiste,
+  choisirEditions,
   completer,
   creditDeezer,
   dureeMs,
@@ -183,4 +185,38 @@ test('un disque désigné à la main doit être un disque de l’artiste', () =>
   assert.ok(estSien(disque, 'Myth Syzer'));
   assert.ok(!estSien(disque, 'Invité'));
   assert.ok(!estSien(disque, 'Jul'));
+});
+
+test('éditions : la réédition demandée remplace la première sortie, à sa date', () => {
+  const disques = [
+    disque(1, 'album', 'Fuga', '2025-12-19', ['A']),
+    disque(2, 'album', 'Fuga', '2026-02-09', ['A', 'B']),
+    disque(3, 'single', 'B', '2026-01-01'),
+  ];
+  const r = choisirEditions(disques, [2]);
+  assert.deepEqual(
+    r.map(p => [p.id, p.release_date]),
+    [
+      [2, '2025-12-19'],
+      [3, '2026-01-01'],
+    ]
+  );
+  // le single dont le titre n'est que sur la réédition ne fait pas un second morceau
+  assert.deepEqual(
+    trierDisques(r, 7, '2026-12-01').gardees.map(p => p.id),
+    [2]
+  );
+  assert.throws(() => choisirEditions(disques, [9]), /introuvable/);
+});
+
+test('ajouts : un titre pris sur une autre parution, à la suite ; absent = erreur', () => {
+  const [a, b] = [disque(1, 'ep', 'A', '2026-01-01', ['Un']), disque(2, 'ep', 'B', '2026-02-01', ['Deux', 'Trois'])];
+  assert.deepEqual(
+    ajouter(a.pistes, b.pistes, ['trois']).map(t => [t.id, t.title, t.track_position]),
+    [
+      [10, 'Un', 1],
+      [21, 'Trois', 2],
+    ]
+  );
+  assert.throws(() => ajouter(a.pistes, b.pistes, ['Quatre']), /introuvable/);
 });

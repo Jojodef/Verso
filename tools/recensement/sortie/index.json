@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-26T09:57:03.355Z",
+  "genere_le": "2026-12-26T10:29:41.092Z",
   "artistes": [
     {
       "id": "iam",
@@ -462,6 +462,62 @@
       "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5",
       "albums": 2,
       "titres": 25
+    },
+    {
+      "id": "spider-zed",
+      "nom": "Spider ZED",
+      "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25",
+      "albums": 10,
+      "titres": 77
+    },
+    {
+      "id": "typhee",
+      "nom": "Typhee",
+      "mbid": "43a788b7-35f9-4b84-99ed-72837d4e3978",
+      "albums": 3,
+      "titres": 36
+    },
+    {
+      "id": "nayte",
+      "nom": "Nayte",
+      "mbid": "c3814031-fbea-4e71-9b8b-47392c8df52e",
+      "albums": 1,
+      "titres": 5
+    },
+    {
+      "id": "zed",
+      "nom": "Zed",
+      "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f",
+      "albums": 3,
+      "titres": 58
+    },
+    {
+      "id": "stony-stone",
+      "nom": "Stony Stone",
+      "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9",
+      "albums": 4,
+      "titres": 33
+    },
+    {
+      "id": "danyl",
+      "nom": "Danyl",
+      "mbid": "f058880d-3d9e-48cd-9d62-ed09e0e6fb0b",
+      "albums": 4,
+      "titres": 40
+    },
+    {
+      "id": "mous-k",
+      "nom": "Mous-K",
+      "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e",
+      "albums": 7,
+      "titres": 107
+    },
+    {
+      "id": "bello-dallas",
+      "nom": "Bello & Dallas",
+      "mbid": null,
+      "albums": 10,
+      "titres": 43
     }
   ]
 }

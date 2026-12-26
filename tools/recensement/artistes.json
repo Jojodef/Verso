@@ -761,5 +761,116 @@
     "nom": "Lagui",
     "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5",
     "albums": ["En attendant En Croix", "En Croix"]
+  },
+  {
+    "nom": "Spider ZED",
+    "mbid": "bf50defb-258b-4ba3-a8f1-bb8da21a9e25",
+    "albums": [
+      "Mes Ex",
+      "Figurine",
+      "Pas si sûr",
+      "Bien ou quoi",
+      "Jeune Intermittent",
+      "Comme un lundi",
+      "Club de cœur",
+      "En légende",
+      {
+        "titre": "l’aéroport",
+        "deezerSeul": 896494482
+      },
+      {
+        "titre": "les avis",
+        "deezerSeul": 1115112012,
+        "ajouts": {
+          "deezer": 1062366472,
+          "titres": ["l’inverse d’un miracle"]
+        }
+      }
+    ]
+  },
+  {
+    "nom": "Typhee",
+    "mbid": "43a788b7-35f9-4b84-99ed-72837d4e3978",
+    "albums": [
+      {
+        "titre": "Estrellas",
+        "deezerSeul": 1115965112
+      },
+      {
+        "titre": "T.Y",
+        "deezerSeul": 1030795082
+      },
+      "Vega"
+    ]
+  },
+  {
+    "nom": "Nayte",
+    "mbid": "c3814031-fbea-4e71-9b8b-47392c8df52e",
+    "albums": ["GALLERY"]
+  },
+  {
+    "nom": "Zed",
+    "mbid": "751e029b-b5e3-458d-a828-9d0ca3874c0f",
+    "deezer": 2957,
+    "albums": [
+      "SOIXVNT3",
+      {
+        "titre": "Malcom",
+        "edition": "0f9e30a7-6829-4ad3-8438-d1b5074447b3"
+      },
+      {
+        "titre": "NEPHILIM",
+        "deezerSeul": 1153491311
+      }
+    ]
+  },
+  {
+    "nom": "Bello & Dallas",
+    "affiche": "Bello & Dallas",
+    "source": "deezer",
+    "deezer": 144701542,
+    "editions": [915331721, 1121483182]
+  },
+  {
+    "nom": "Stony Stone",
+    "mbid": "41e31514-dd88-461e-922f-b6fe6c6418f9",
+    "albums": [
+      {
+        "titre": "5H02",
+        "deezerSeul": 330335257
+      },
+      "AVANT LES YEUX",
+      "ROUGE RED ROSSO",
+      "Bougie dans le noir"
+    ]
+  },
+  {
+    "nom": "Danyl",
+    "mbid": "f058880d-3d9e-48cd-9d62-ed09e0e6fb0b",
+    "albums": [
+      "Partition",
+      "Chulito",
+      "KHEDMA 3",
+      {
+        "titre": "ZMIG EXPANSION",
+        "deezerSeul": 1123090612
+      }
+    ]
+  },
+  {
+    "nom": "Mous-K",
+    "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e",
+    "albums": [
+      "La Quicka",
+      "Tour 23",
+      "La Quicka, Vol. II",
+      "La Quicka, Vol. 3",
+      {
+        "titre": "Enfant de la Calle",
+        "deezerSeul": 1145020081
+      },
+      "Insolent",
+      "Mode de vie"
+    ]
   }
 ]

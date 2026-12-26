@@ -173,9 +173,9 @@ L'app essaie encore Apple Music à la lecture.
 
 ## Derniers albums importés
 
-46 album(s), 512 son(s) avec extrait.
+8 album(s), 0 son(s) avec extrait.
 
-### Sans extrait Deezer (66)
+### Sans extrait Deezer (62)
 
 L'app essaie encore Apple Music à la lecture.
 
@@ -189,23 +189,20 @@ L'app essaie encore Apple Music à la lecture.
 - 113 · Ni barreaux, ni barrières, ni frontières · Le quartier est agité (remix) (4:40) : album absent de Deezer `r2fa85891-cffc8ceb`
 - 113 · Ni barreaux, ni barrières, ni frontières · Association (5:16) : album absent de Deezer `r2fa85891-ca55c348`
 - 113 · Ni barreaux, ni barrières, ni frontières · C’est ici que la vie commence / Têtes brûlées (12:29) : album absent de Deezer `r2fa85891-b27aa637`
-- 113 · Les Princes de la ville · Intro (1:15) : album absent de Deezer `rf5345164-3b84b3e0`
-- 113 · Les Princes de la ville · Ouais gros (4:00) : album absent de Deezer `rf5345164-35bad417`
-- 113 · Les Princes de la ville · 1001 nuits (4:05) : album absent de Deezer `rf5345164-4696906c`
-- 113 · Les Princes de la ville · Tonton des îles (3:20) : album absent de Deezer `rf5345164-10e7cfc2`
-- 113 · Les Princes de la ville · Les regrets restent (4:59) : album absent de Deezer `rf5345164-501f3540`
-- 113 · Les Princes de la ville · Hold Up (5:02) : album absent de Deezer `rf5345164-bcc58e5e`
-- 113 · Les Princes de la ville · Réservoir Drogue (4:37) : album absent de Deezer `rf5345164-202a9415`
-- 113 · Les Princes de la ville · Jackpotes 2000 (5:51) : album absent de Deezer `rf5345164-2494a6a4`
-- 113 · Les Princes de la ville · Face à la police (4:05) : album absent de Deezer `rf5345164-4694e4f5`
-- 113 · Les Princes de la ville · Sans retour (4:27) : album absent de Deezer `rf5345164-0fb7e8bd`
-- 113 · Les Princes de la ville · Les Princes de la ville (12:07) : album absent de Deezer `rf5345164-3544de1c`
-- 113 · 113 fout la merde · Outro (2:12) : titre absent de l’album Deezer `rd7f81f17-0558958e`
-- 113 · Dans l’urgence · On roule, on rôde (remix) (4:42) : album absent de Deezer `redcaeb9f-a6eed302`
-- Ärsenik · Quelques gouttes suffisent… · Bienvenue au 6ème chaudron (4:25) : titre absent de l’album Deezer `r7e66079e-ec8c40c7`
-- Ärsenik · Quelque chose a survécu… · Putain de poésie (5:06) : titre absent de l’album Deezer `r396d6ff9-053c30a9`
-- Ärsenik · Quelque chose a survécu… · Shaolin / 6ème Chaudron (remix) (5:42) : titre absent de l’album Deezer `r396d6ff9-700a3879`
-- Diam’s · Dans ma bulle · Ma France à moi (4:33) : titre absent de l’album Deezer `rc23d7036-f3023d2f`
+- Danyl · Chulito · La journée pour le faire (1:48) : album absent de Deezer `r56ce2988-3d36b664`
+- Danyl · Partition · Barcelona (2:46) : album absent de Deezer `rad84ea27-eed943f0`
+- Danyl · Chulito · Pardon ma belle (2:54) : album absent de Deezer `r56ce2988-13793668`
+- Danyl · Partition · Adieu (3:07) : album absent de Deezer `rad84ea27-bcaf5526`
+- Danyl · Chulito · C’est pas ma faute (3:00) : album absent de Deezer `r56ce2988-e88fa507`
+- Danyl · Partition · Répondeur (3:06) : album absent de Deezer `rad84ea27-bc5d137f`
+- Danyl · Chulito · Fruit de la passion (2:14) : album absent de Deezer `r56ce2988-92413fa9`
+- Danyl · Partition · SOS (3:09) : album absent de Deezer `rad84ea27-9b42f434`
+- Danyl · Chulito · Camaïeu (3:12) : album absent de Deezer `r56ce2988-16648d21`
+- Danyl · Partition · Souvenirs (3:01) : album absent de Deezer `rad84ea27-d5fec72e`
+- Danyl · Chulito · Pili Pili (3:02) : album absent de Deezer `r56ce2988-c935dbad`
+- Danyl · Partition · Hiver (3:02) : album absent de Deezer `rad84ea27-6b2b1761`
+- Danyl · Chulito · Toutoutou (2:53) : album absent de Deezer `r56ce2988-ec67718b`
+- Danyl · Partition · Unité (3:00) : album absent de Deezer `rad84ea27-d2873014`
 - H JeuneCrack · 3e Division · Tony Montagne (2:11) : album absent de Deezer `rc73abb69-b4a274c1`
 - H JeuneCrack · 3e Division · Anne Hidalhoe (1:42) : album absent de Deezer `rc73abb69-0bf2c33f`
 - H JeuneCrack · 3e Division · Finesse & Ferb (3:01) : album absent de Deezer `rc73abb69-30625d5a`
@@ -244,18 +241,7 @@ L'app essaie encore Apple Music à la lecture.
 - Limsa d’Aulnay · Les Fleurs de Limsa · Ronces (3:17) : album absent de Deezer `ra5f4363d-4c024a9f`
 - Limsa d’Aulnay · Les Fleurs de Limsa · Shinta remix (3:08) : album absent de Deezer `ra5f4363d-7d505365`
 - Limsa d’Aulnay · Les Fleurs de Limsa · Seul remix (3:52) : album absent de Deezer `ra5f4363d-a33936fc`
-- Sniper · À toute épreuve · Blood Diamondz (4:54) : titre absent de l’album Deezer `r7eb57d7c-0b9b9ba3`
 
-### Titre écrit autrement sur Deezer (9), à relire
-
-- 113 · 113 Degrés · « Un jour de paix » (4:07) → « Jour de paix (feat. Black Rénégat) » (4:06) https://www.deezer.com/track/542488
-- 113 · 113 Degrés · « Juste un mic » (4:15) → « Avec juste un mic » (4:14) https://www.deezer.com/track/542490
-- 113 · 113 Degrés · « Avec peu de moyens » (6:00) → « Peu de moyens » (6:00) https://www.deezer.com/track/542497
-- Alpha Wann · Alph Lauren 3 · « Shangai » (2:43) → « Shanghai » (2:42) https://www.deezer.com/track/2679985182
-- Alpha Wann · don dada mixtape, vol 1 · « piston vs pacers » (3:21) → « pistons vs pacers » (3:21) https://www.deezer.com/track/2692428562
-- Diam’s · Premier mandat · « C’est toi qui m’gêne » (3:56) → « C'est toi qui m'gênes » (3:56) https://www.deezer.com/track/3437806
-- Diam’s · Dans ma bulle · « Me revoilà » (4:46) → « Me Revoilà (avec Jacky Brown) » (4:46) https://www.deezer.com/track/14597841
-- Sniper · Gravé dans la roche · « Panam All Starz » (7:48) → « Panam Hall Starz (feat. 113, Diam's, G.Kill, Haroun, Mano Kid Sam, Salif, Sinik, Skadrille, Tandem & Zoxea) » (7:48) https://www.deezer.com/track/15555008
-- Sniper · Trait pour trait · « Il était une fois » (5:38) → « Il était une foi » (5:38) https://www.deezer.com/track/15555032
+### Titre écrit autrement sur Deezer (0), à relire
 
 ### Corrigés à la main (0, extraits-corriges.json)

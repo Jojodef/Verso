@@ -134,13 +134,13 @@ function Comments({ review, onCount, text, setText }) {
   );
 }
 
-export default function ReviewCard({ review: r, subject = false, flat = false }) {
+export default function ReviewCard({ review: r, subject = false, flat = false, opened = false }) {
   const { st, dispatch } = useApp();
   const { act, uid, busy } = useSocial();
   const nav = useNav();
   const [on, setOn] = useState(r.on),
     [n, setN] = useState(r.n),
-    [open, setOpen] = useState(false),
+    [open, setOpen] = useState(opened),
     [draft, setDraft] = useState(''); // le commentaire commencé, gardé si on referme
   const mine = r.uid === uid,
     son = r.k[0] === 's',

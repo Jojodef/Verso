@@ -1,0 +1,1195 @@
+{
+  "id": "mous-k",
+  "nom": "Mous-K",
+  "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [
+    "hip hop"
+  ],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "La Quicka",
+      "mbid": "c3aa5edf-1047-48fc-9371-006eada3477c",
+      "type": "Mixtape",
+      "date": "2019-09-27",
+      "annee": 2019,
+      "edition_utilisee": {
+        "mbid": "9b5b0a58-718b-459b-903f-d5a2a5347260",
+        "date": "2019-09-27",
+        "pays": "AD"
+      },
+      "editions": [
+        {
+          "date": "2019-09-27",
+          "pays": "AD",
+          "titres": 17
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/c3aa5edf-1047-48fc-9371-006eada3477c/front-250",
+        "url_500": "https://coverartarchive.org/release-group/c3aa5edf-1047-48fc-9371-006eada3477c/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "J’voulais",
+          "duree": "2:02",
+          "duree_ms": 122013,
+          "mbid": "c482cc65-604e-4130-9a42-9e6ef641898e"
+        },
+        {
+          "n": 2,
+          "titre": "À qui la faute",
+          "duree": "3:01",
+          "duree_ms": 181227,
+          "mbid": "480954b8-aa7e-441b-bb4d-47051a39e34f"
+        },
+        {
+          "n": 3,
+          "titre": "On opère",
+          "duree": "2:55",
+          "duree_ms": 175493,
+          "mbid": "cbd787ca-d001-40eb-a136-b18a8f27f808"
+        },
+        {
+          "n": 4,
+          "titre": "Mentalité bessel",
+          "duree": "3:14",
+          "duree_ms": 194253,
+          "mbid": "210ef7d8-7cb5-41af-bc09-9f533e284285"
+        },
+        {
+          "n": 5,
+          "titre": "Trois",
+          "duree": "3:07",
+          "duree_ms": 187333,
+          "mbid": "d168a3c9-f658-4891-8318-cdc374b9aeae"
+        },
+        {
+          "n": 6,
+          "titre": "Atlanta",
+          "duree": "2:52",
+          "duree_ms": 172267,
+          "mbid": "7d28a858-8c50-4bc3-9f68-725708112620"
+        },
+        {
+          "n": 7,
+          "titre": "Hazi",
+          "duree": "3:09",
+          "duree_ms": 189467,
+          "mbid": "d932042f-12bb-4cb0-939f-513976450bdc",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "FSK",
+              "mbid": "b8df868f-e426-49d3-a790-e23160a287e2"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "titre": "Nécessité",
+          "duree": "3:29",
+          "duree_ms": 209280,
+          "mbid": "c3606002-29a5-4abd-835a-87ab93e079de"
+        },
+        {
+          "n": 9,
+          "titre": "Commission rogatoire",
+          "duree": "2:06",
+          "duree_ms": 125613,
+          "mbid": "7b4077db-ecbb-4296-979b-004ce78f7455"
+        },
+        {
+          "n": 10,
+          "titre": "OK USA #8",
+          "duree": "2:55",
+          "duree_ms": 175200,
+          "mbid": "d86248ba-019c-4ad0-a5a5-7168b2cb98e0",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Elams",
+              "mbid": "4be27618-12d9-429a-8c47-744b240ba72f"
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "titre": "Cogiter",
+          "duree": "3:53",
+          "duree_ms": 232773,
+          "mbid": "976ac8d5-c00b-4fb9-9fdb-8fb97d5b7ae4"
+        },
+        {
+          "n": 12,
+          "titre": "Maman",
+          "duree": "3:14",
+          "duree_ms": 193653,
+          "mbid": "25341c95-4527-47c7-86c7-c41cd5dd8462"
+        },
+        {
+          "n": 13,
+          "titre": "Pardonnez-moi",
+          "duree": "3:19",
+          "duree_ms": 199387,
+          "mbid": "6015ea65-03bb-4051-9264-66640815f626"
+        },
+        {
+          "n": 14,
+          "titre": "Ma vie",
+          "duree": "4:03",
+          "duree_ms": 243227,
+          "mbid": "975e07b0-7dcd-4705-aad8-fad2c8651ed3"
+        },
+        {
+          "n": 15,
+          "titre": "Quartier",
+          "duree": "3:22",
+          "duree_ms": 202213,
+          "mbid": "e18ce5ec-4f1b-4ae7-bf51-9bd8ebdb2e74"
+        },
+        {
+          "n": 16,
+          "titre": "Mélina",
+          "duree": "3:22",
+          "duree_ms": 201653,
+          "mbid": "d39ef4b9-550c-47dd-bf81-8c74f20d74fe"
+        },
+        {
+          "n": 17,
+          "titre": "Zuzu",
+          "duree": "2:13",
+          "duree_ms": 132560,
+          "mbid": "26a5174e-18fb-4320-86c2-82b2a3f8f793"
+        }
+      ]
+    },
+    {
+      "titre": "Tour 23",
+      "mbid": "49b756e4-52a8-42bb-a162-8eb7d19283da",
+      "type": "Album",
+      "date": "2020-11-27",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "ac05d1a0-b2bf-4c9b-85d5-3b25ec14521a",
+        "date": "2020-11-27",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-11-27",
+          "pays": "XW",
+          "titres": 19
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/49b756e4-52a8-42bb-a162-8eb7d19283da/front-250",
+        "url_500": "https://coverartarchive.org/release-group/49b756e4-52a8-42bb-a162-8eb7d19283da/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:00",
+          "duree_ms": 120040,
+          "mbid": "e0f70d0a-3abe-4d9a-a641-8be33df1268f"
+        },
+        {
+          "n": 2,
+          "titre": "Tous les jours",
+          "duree": "2:44",
+          "duree_ms": 164120,
+          "mbid": "927fc02e-7c29-4efd-b6b0-06cea4187a80"
+        },
+        {
+          "n": 3,
+          "titre": "Petit Prince",
+          "duree": "4:00",
+          "duree_ms": 240067,
+          "mbid": "6269586d-7a0d-4aba-af80-4f00b5225d3d"
+        },
+        {
+          "n": 4,
+          "titre": "M’envoler",
+          "duree": "2:34",
+          "duree_ms": 154280,
+          "mbid": "ef848280-1875-4a52-8577-fd4da1bde37a"
+        },
+        {
+          "n": 5,
+          "titre": "Parano",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "mbid": "d16b8901-51a7-443d-a2e1-e5b6bb7d42d9"
+        },
+        {
+          "n": 6,
+          "titre": "Les vrais, les faux",
+          "duree": "3:49",
+          "duree_ms": 229400,
+          "mbid": "1a60ceb7-eb66-4e5a-8a0e-dae7f5399901"
+        },
+        {
+          "n": 7,
+          "titre": "Mirroir",
+          "duree": "3:10",
+          "duree_ms": 190053,
+          "mbid": "cba78139-e249-4783-a718-c50daf820d97"
+        },
+        {
+          "n": 8,
+          "titre": "Interlude",
+          "duree": "3:12",
+          "duree_ms": 192053,
+          "mbid": "e4200ed2-7f11-432c-bfaa-f87c3357d4e3"
+        },
+        {
+          "n": 9,
+          "titre": "On part à la guerre",
+          "duree": "3:23",
+          "duree_ms": 203200,
+          "mbid": "2c0b03b8-66c5-4fc2-98be-fee7fadec137",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Bosh",
+              "mbid": "5ed3a20b-5502-4fa4-8b1b-192aad588942"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "À la base",
+          "duree": "2:43",
+          "duree_ms": 163360,
+          "mbid": "4b8c690a-7f55-4773-8fbf-fe1f90dae5c7"
+        },
+        {
+          "n": 11,
+          "titre": "Mélancodrill",
+          "duree": "3:16",
+          "duree_ms": 195573,
+          "mbid": "ae506fb2-5211-49d4-b8e2-a06c512863f5",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Negrito",
+              "mbid": "789e6880-8d1f-47f5-aa26-e49ac831af7f"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Fais ta money",
+          "duree": "3:32",
+          "duree_ms": 212440,
+          "mbid": "2b1cd70f-99e2-49a1-815a-8ab6690136ae"
+        },
+        {
+          "n": 13,
+          "titre": "Mama",
+          "duree": "3:30",
+          "duree_ms": 209773,
+          "mbid": "2f88321d-d574-432f-a885-5e911e2bbecb"
+        },
+        {
+          "n": 14,
+          "titre": "Boy",
+          "duree": "3:12",
+          "duree_ms": 192467,
+          "mbid": "d8cfac01-9f79-482c-8e16-799f64e17e27",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Nawelle Seridji",
+              "mbid": "f3d3444d-ca52-44da-ab7c-d45dd966b3e4"
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Anonymat",
+          "duree": "2:59",
+          "duree_ms": 179213,
+          "mbid": "0faddf9f-2860-4efd-98b0-77d27d7e8cd1",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Rémy",
+              "mbid": "bebd909b-9d0f-4745-b320-3ef1a7e934e4"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Dark",
+          "duree": "2:58",
+          "duree_ms": 178133,
+          "mbid": "d48a2c55-2dcd-485a-bb8a-1a411bb4ee52"
+        },
+        {
+          "n": 17,
+          "titre": "Elle me rend fou",
+          "duree": "2:43",
+          "duree_ms": 163173,
+          "mbid": "2b59ef82-8b54-45c4-8de1-a8b4a2656dc5",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Anas",
+              "mbid": "11121793-1629-429f-9cc9-4fe871179adb"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "titre": "L’Eenfant du pays",
+          "duree": "3:09",
+          "duree_ms": 189147,
+          "mbid": "2bb0e41a-87ba-40aa-a82a-8a6d515b82dd"
+        },
+        {
+          "n": 19,
+          "titre": "Ma destinée",
+          "duree": "2:13",
+          "duree_ms": 133120,
+          "mbid": "97a5b625-8e85-40bf-8c63-71f1b5a4d811"
+        }
+      ]
+    },
+    {
+      "titre": "La Quicka, Vol. II",
+      "mbid": "9490689b-67d7-4c8f-ad4b-a20f21010aec",
+      "type": "Mixtape",
+      "date": "2022-09-23",
+      "annee": 2022,
+      "edition_utilisee": {
+        "mbid": "f7416903-da99-4b5c-875f-54c2ada3a39e",
+        "date": "2022-09-23",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2022-09-23",
+          "pays": "XW",
+          "titres": 14
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/9490689b-67d7-4c8f-ad4b-a20f21010aec/front-250",
+        "url_500": "https://coverartarchive.org/release-group/9490689b-67d7-4c8f-ad4b-a20f21010aec/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "1:43",
+          "duree_ms": 102857,
+          "mbid": "6c254c23-9961-4328-b9f5-df7828dc3bd4"
+        },
+        {
+          "n": 2,
+          "titre": "Sommes",
+          "duree": "2:42",
+          "duree_ms": 162207,
+          "mbid": "959444cf-5bef-49a1-9bde-4f1572403fa5"
+        },
+        {
+          "n": 3,
+          "titre": "J’me rappelle",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "mbid": "920d01e4-4981-43d8-8c99-721d3a31d365"
+        },
+        {
+          "n": 4,
+          "titre": "Te amo",
+          "duree": "2:38",
+          "duree_ms": 157500,
+          "mbid": "8f88da7b-9933-463d-af05-0db7312c69bc",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Gambino La MG",
+              "mbid": "9ec53f69-9207-4489-b095-6d79391583ec"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Petit frère",
+          "duree": "3:10",
+          "duree_ms": 190050,
+          "mbid": "97a74514-9454-4be3-9509-14ae52fbd1f5"
+        },
+        {
+          "n": 6,
+          "titre": "Au fond",
+          "duree": "2:54",
+          "duree_ms": 173793,
+          "mbid": "657f72d5-71ad-4be0-b301-e3a113f5192e"
+        },
+        {
+          "n": 7,
+          "titre": "Le Génie",
+          "duree": "2:20",
+          "duree_ms": 140488,
+          "mbid": "d1202c91-bf8f-45ff-bfdb-709b33ceca85"
+        },
+        {
+          "n": 8,
+          "titre": "TP",
+          "duree": "2:30",
+          "duree_ms": 150126,
+          "mbid": "a27078a4-dfcc-4ee9-a326-1b0a65289109",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Silly Boy Blue",
+              "mbid": "f5b7c5e9-461d-456b-9c44-545cf1a3d37d"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Petit prince",
+          "duree": "2:52",
+          "duree_ms": 171840,
+          "mbid": "901210e7-020a-4f80-b46c-0930fe3d185a"
+        },
+        {
+          "n": 10,
+          "titre": "Depuis le départ",
+          "duree": "3:57",
+          "duree_ms": 236900,
+          "mbid": "d7216d68-0c18-4e84-86fd-3ffb4f463890"
+        },
+        {
+          "n": 11,
+          "titre": "Prends la tête",
+          "duree": "2:52",
+          "duree_ms": 171887,
+          "mbid": "09a44355-e921-498c-b53d-97b04b9497bf",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "GRIIMAACE",
+              "mbid": "b4b5b4a9-5ac2-466c-a436-b9ebf523abcc"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "OK USA #10",
+          "duree": "3:00",
+          "duree_ms": 180067,
+          "mbid": "f894d661-443a-4182-8751-10fe79eb60be"
+        },
+        {
+          "n": 13,
+          "titre": "Côté bogota",
+          "duree": "6:08",
+          "duree_ms": 367714,
+          "mbid": "bd44489f-c866-4033-8732-10d91a4a2091",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Montconseil",
+              "mbid": "5942240a-e026-45aa-870b-27f14c3740d4"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Merci",
+          "duree": "2:59",
+          "duree_ms": 179155,
+          "mbid": "0dac8bee-2f25-4a91-ac8f-c99f2aca1ef0"
+        }
+      ]
+    },
+    {
+      "titre": "La Quicka, Vol. 3",
+      "mbid": "4e865c8f-7edf-4f90-bab1-937131f70283",
+      "type": "Mixtape",
+      "date": "2024-11-08",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "c40202dd-68e5-4404-9a84-59a5c69d83bd",
+        "date": "2024-11-08",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2024-11-08",
+          "pays": "XW",
+          "titres": 13
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/4e865c8f-7edf-4f90-bab1-937131f70283/front-250",
+        "url_500": "https://coverartarchive.org/release-group/4e865c8f-7edf-4f90-bab1-937131f70283/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro quand j’y pense",
+          "duree": "3:23",
+          "duree_ms": 202667,
+          "mbid": "b2fb000c-7680-4423-8308-0fa36fef9092"
+        },
+        {
+          "n": 2,
+          "titre": "Freestyle 25 piges",
+          "duree": "1:56",
+          "duree_ms": 116364,
+          "mbid": "b7f4025a-d245-4619-bce7-676a56684b85"
+        },
+        {
+          "n": 3,
+          "titre": "Freestyle 24 piges",
+          "duree": "3:35",
+          "duree_ms": 215226,
+          "mbid": "91a9f2e5-3d0e-4b4a-92dd-f679f1d87abd"
+        },
+        {
+          "n": 4,
+          "titre": "Franck Lucas",
+          "duree": "3:45",
+          "duree_ms": 225000,
+          "mbid": "93cb1b76-35cf-4b9c-b561-c91c6d702265"
+        },
+        {
+          "n": 5,
+          "titre": "Franklin Saint",
+          "duree": "3:35",
+          "duree_ms": 215092,
+          "mbid": "724b1da6-f964-4988-8f18-dcd4e4451feb"
+        },
+        {
+          "n": 6,
+          "titre": "Bumpy johnson",
+          "duree": "2:41",
+          "duree_ms": 161143,
+          "mbid": "a77b062c-6d03-4b5f-9646-5683ca5b3554"
+        },
+        {
+          "n": 7,
+          "titre": "El chapo",
+          "duree": "2:37",
+          "duree_ms": 156912,
+          "mbid": "9e58d139-1d56-4fb4-97d9-b93ee6c135e0"
+        },
+        {
+          "n": 8,
+          "titre": "1991",
+          "duree": "2:57",
+          "duree_ms": 176601,
+          "mbid": "a4fcddb6-11eb-4fa7-8765-e0e2f299ccf8",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "BatBat",
+              "mbid": "b4addba0-32aa-4cd8-9de8-acaeeedbd2e5"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Cailler",
+          "duree": "3:06",
+          "duree_ms": 185522,
+          "mbid": "44e1e6ea-6975-4613-8ba3-09bb12e950e1",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Jumper Oskwa",
+              "mbid": "15f614d7-ee57-415c-9839-58e4a0b97d98"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "RS6",
+          "duree": "3:23",
+          "duree_ms": 202817,
+          "mbid": "04a72f51-ea78-44d0-bd0d-de37fee81d22"
+        },
+        {
+          "n": 11,
+          "titre": "Tout donner",
+          "duree": "2:37",
+          "duree_ms": 157003,
+          "mbid": "a22ac0f8-ea23-415c-be0b-bf1a2e4c4ed5"
+        },
+        {
+          "n": 12,
+          "titre": "Napoli",
+          "duree": "3:39",
+          "duree_ms": 219481,
+          "mbid": "f02b7dcf-1cbc-4496-a22d-93209febed38"
+        },
+        {
+          "n": 13,
+          "titre": "Maladie",
+          "duree": "4:34",
+          "duree_ms": 273913,
+          "mbid": "aa32dd81-5456-462c-ae79-6a1101137904"
+        }
+      ]
+    },
+    {
+      "titre": "Insolent",
+      "mbid": "98d406bd-b23e-404c-9a21-f9ebe9e58f8b",
+      "type": "Album",
+      "date": "2026-05-15",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "35534fb3-a57f-42ea-951f-eacf7576a3c6",
+        "date": "2026-05-15",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-05-15",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/98d406bd-b23e-404c-9a21-f9ebe9e58f8b/front-250",
+        "url_500": "https://coverartarchive.org/release-group/98d406bd-b23e-404c-9a21-f9ebe9e58f8b/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pipo",
+          "duree": "2:14",
+          "duree_ms": 134087,
+          "mbid": "ef403660-cdc2-47da-bbd9-c886f90afc87"
+        },
+        {
+          "n": 2,
+          "titre": "20 Ans",
+          "duree": "2:56",
+          "duree_ms": 176471,
+          "mbid": "a0d0a5dc-726a-4e27-889d-8855d993e5c3"
+        },
+        {
+          "n": 3,
+          "titre": "René Caovilla",
+          "duree": "2:51",
+          "duree_ms": 171290,
+          "mbid": "8ea60b7a-f0c9-4420-9722-395bb51f39b4"
+        },
+        {
+          "n": 4,
+          "titre": "Panthère",
+          "duree": "2:10",
+          "duree_ms": 130019,
+          "mbid": "9e0ba5f7-502e-49c7-bbd3-d124546e747c"
+        },
+        {
+          "n": 5,
+          "titre": "Vacances",
+          "duree": "2:54",
+          "duree_ms": 174135,
+          "mbid": "ca890e78-40aa-404a-8b1e-10ccb78f88b9",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "PLK",
+              "mbid": "55304866-1b79-4365-a6b1-961c95e9fc57"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Life",
+          "duree": "2:45",
+          "duree_ms": 165000,
+          "mbid": "15da22f8-d99d-4cc2-9353-8516653b90e6",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Gazo",
+              "mbid": "dae7d996-38fe-4578-bf75-1e2510f522bb"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Fast Track Freestyle",
+          "duree": "3:19",
+          "duree_ms": 198857,
+          "mbid": "748dff13-d7d2-47a2-84e2-6a53d39e403a"
+        },
+        {
+          "n": 8,
+          "titre": "Pile Ou Face",
+          "duree": "2:57",
+          "duree_ms": 177049,
+          "mbid": "7e87d6ee-9c91-423f-bd17-a7516bc96198"
+        },
+        {
+          "n": 9,
+          "titre": "Shopping",
+          "duree": "2:55",
+          "duree_ms": 174532,
+          "mbid": "96fae99b-497e-436e-b4d1-acb675782553",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Genezio",
+              "mbid": "609a9087-2c79-4a1f-bf5b-9927f5173911"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Gibraltar",
+          "duree": "2:50",
+          "duree_ms": 169624,
+          "mbid": "12b27112-63bb-4e91-837f-c66966333dba"
+        },
+        {
+          "n": 11,
+          "titre": "Covid 19",
+          "duree": "2:56",
+          "duree_ms": 175999,
+          "mbid": "85c02535-f108-415a-913b-0f6f5daafbd9",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Alonzo",
+              "mbid": "9ff87295-bdfc-46fc-b605-456cc39d84ca"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Freestyle Moovie",
+          "duree": "2:16",
+          "duree_ms": 135509,
+          "mbid": "b99fda3c-c3b4-41aa-aa22-36cd44f2bb76"
+        },
+        {
+          "n": 13,
+          "titre": "Sicar",
+          "duree": "3:15",
+          "duree_ms": 194692,
+          "mbid": "c0cca29c-0413-4abe-b70b-d4e222cec49a",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Guy2Bezbar",
+              "mbid": "368f3a86-e100-44e3-a65e-3f93b60a0cc1"
+            }
+          ]
+        },
+        {
+          "n": 14,
+          "titre": "Lagertha",
+          "duree": "2:35",
+          "duree_ms": 154894,
+          "mbid": "f5f8e5f4-5ae4-4e19-b289-be0157e6f1b6"
+        },
+        {
+          "n": 15,
+          "titre": "Le Bon Samaritain",
+          "duree": "4:23",
+          "duree_ms": 262557,
+          "mbid": "4b351116-ea24-4e45-8c60-fc1df111a62c"
+        },
+        {
+          "n": 16,
+          "titre": "Cole Palmer",
+          "duree": "2:11",
+          "duree_ms": 130746,
+          "mbid": "bbf9081f-db54-44d9-a8c7-672d05b7b01c"
+        }
+      ]
+    },
+    {
+      "titre": "Mode de vie",
+      "mbid": "f0d7cf69-2c65-42d6-ad16-94ad7e7c9bcd",
+      "type": "Album",
+      "date": "2026-12-04",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "ab41e6d7-36f5-479b-a389-825d4cbf24f2",
+        "date": "2026-12-04",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-12-04",
+          "pays": "XW",
+          "titres": 16
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/f0d7cf69-2c65-42d6-ad16-94ad7e7c9bcd/front-250",
+        "url_500": "https://coverartarchive.org/release-group/f0d7cf69-2c65-42d6-ad16-94ad7e7c9bcd/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Présidentielle",
+          "duree": "2:56",
+          "duree_ms": 176147,
+          "mbid": "963d6205-9755-451f-bc85-999bad8db420"
+        },
+        {
+          "n": 2,
+          "titre": "La rue me tuera",
+          "duree": "2:44",
+          "duree_ms": 164032,
+          "mbid": "37fdeb30-69b1-449c-a809-10def779a064"
+        },
+        {
+          "n": 3,
+          "titre": "Gandhi",
+          "duree": "2:43",
+          "duree_ms": 163361,
+          "mbid": "cff59b91-16ff-4ff3-9efc-a22f17e32356",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Lagui",
+              "mbid": "e75d1477-2303-4a2b-b1d5-7e754cd745a5"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Emilio",
+          "duree": "2:50",
+          "duree_ms": 169846,
+          "mbid": "661f0f93-7881-453d-8695-b3d783c3eab0"
+        },
+        {
+          "n": 5,
+          "titre": "Papel Music",
+          "duree": "3:06",
+          "duree_ms": 186402,
+          "mbid": "59c35c19-1f8a-4e8e-b7bf-2c27a5281a76"
+        },
+        {
+          "n": 6,
+          "titre": "Traître",
+          "duree": "2:28",
+          "duree_ms": 148173,
+          "mbid": "3d6cb661-58e2-4942-ab73-5880284c35f6"
+        },
+        {
+          "n": 7,
+          "titre": "Hushpuppi",
+          "duree": "2:37",
+          "duree_ms": 156804,
+          "mbid": "14bb65a5-7b7a-4989-8bf3-0084d11664d5"
+        },
+        {
+          "n": 8,
+          "titre": "Maudit",
+          "duree": "3:26",
+          "duree_ms": 206379,
+          "mbid": "ece43ec9-1e10-424d-9ea0-8ed675dd7b1a"
+        },
+        {
+          "n": 9,
+          "titre": "Criminel",
+          "duree": "3:03",
+          "duree_ms": 182769,
+          "mbid": "aefa148d-696d-4e18-b464-1b544ce024f4",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "SDM",
+              "mbid": "ee5acbd5-d291-4fe1-a06a-88060b131b77"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "titre": "Quand je vais partir",
+          "duree": "3:05",
+          "duree_ms": 184615,
+          "mbid": "8dfc1f44-4d3a-4434-8f48-9733b3f74c36"
+        },
+        {
+          "n": 11,
+          "titre": "Essonnes G",
+          "duree": "2:58",
+          "duree_ms": 178286,
+          "mbid": "2cfe9ce4-c973-415d-aebb-b99a1d66ec10",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Niska",
+              "mbid": "e369e789-6f07-4ce8-a70f-e136bc57bf3b"
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "titre": "Sport de riche",
+          "duree": "2:53",
+          "duree_ms": 172537,
+          "mbid": "0fb25cea-977c-4991-9a3c-adc03ba09db3"
+        },
+        {
+          "n": 13,
+          "titre": "Paul Meyer",
+          "duree": "2:30",
+          "duree_ms": 149965,
+          "mbid": "498e00ac-b5d7-48f5-a059-948c4976541c"
+        },
+        {
+          "n": 14,
+          "titre": "Les Dalton",
+          "duree": "2:40",
+          "duree_ms": 160000,
+          "mbid": "f20e0036-729a-41a8-841d-9d511d1a514d"
+        },
+        {
+          "n": 15,
+          "titre": "La dernière fois",
+          "duree": "2:42",
+          "duree_ms": 162105,
+          "mbid": "e559b3f2-15a8-457e-81a0-defe9a99be08",
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "mbid": "badb21aa-95f3-4883-bfc4-ff75737b3b6e"
+            },
+            {
+              "nom": "Leto",
+              "mbid": "635e50a0-3c8f-4675-a0e6-9e3555cc4e0a"
+            }
+          ]
+        },
+        {
+          "n": 16,
+          "titre": "Père castor",
+          "duree": "2:43",
+          "duree_ms": 163404,
+          "mbid": "026ae94f-6b9f-4dc1-9e50-f0509838a814"
+        }
+      ]
+    },
+    {
+      "titre": "Enfant de la Calle",
+      "deezer": 1145020081,
+      "type": "Album",
+      "date": "2025-10-17",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/0ffa67ad103d4721d564c370697394cb/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Intro",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "deezer": 4409328141,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Bienvenue sur le J",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "deezer": 4409328151,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "PGP",
+          "duree": "3:55",
+          "duree_ms": 235000,
+          "deezer": 4409328161,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Samedi soir",
+          "duree": "3:27",
+          "duree_ms": 207000,
+          "deezer": 4409328171,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Cramer",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "deezer": 4409328181,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "deezer": 14478663
+            },
+            {
+              "nom": "Fresh laDouille",
+              "deezer": 424138341
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "titre": "Interlude (Insolent)",
+          "duree": "1:19",
+          "duree_ms": 79000,
+          "deezer": 4409328191,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Mykonos",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "deezer": 4409328201,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Money d’échange",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "deezer": 4409328211,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Mous-K",
+              "deezer": 14478663
+            },
+            {
+              "nom": "Uzi",
+              "deezer": 81532692
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "No Scam",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "deezer": 4409328221,
+          "extrait": true
+        },
+        {
+          "n": 10,
+          "titre": "Photo",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "deezer": 4409328231,
+          "extrait": true
+        },
+        {
+          "n": 11,
+          "titre": "Horloge",
+          "duree": "1:49",
+          "duree_ms": 109000,
+          "deezer": 4409328241,
+          "extrait": true
+        },
+        {
+          "n": 12,
+          "titre": "L’histoire de ma vie",
+          "duree": "4:23",
+          "duree_ms": 263000,
+          "deezer": 4409328251,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 6,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T10:25:56.726Z"
+}

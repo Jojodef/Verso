@@ -1,0 +1,463 @@
+{
+  "id": "typhee",
+  "nom": "Typhee",
+  "mbid": "43a788b7-35f9-4b84-99ed-72837d4e3978",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Vega",
+      "mbid": "7984faa8-5f2a-41b5-9a35-fd5b83d79f32",
+      "type": "Album",
+      "date": "2026-10-16",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "5422661d-3eff-4ecc-ad58-e4f7b70cdeb7",
+        "date": "2026-10-16",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-10-16",
+          "pays": "XW",
+          "titres": 10
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/7984faa8-5f2a-41b5-9a35-fd5b83d79f32/front-250",
+        "url_500": "https://coverartarchive.org/release-group/7984faa8-5f2a-41b5-9a35-fd5b83d79f32/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Quand les mœurs",
+          "duree": "2:38",
+          "duree_ms": 157616,
+          "mbid": "4862badd-c55f-437e-b9d0-d89fd2a4505b"
+        },
+        {
+          "n": 2,
+          "titre": "La chance ou l’talent",
+          "duree": "2:36",
+          "duree_ms": 155550,
+          "mbid": "e0e630d6-099f-4c71-885b-4947111d59f7",
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "mbid": "43a788b7-35f9-4b84-99ed-72837d4e3978"
+            },
+            {
+              "nom": "Soprano",
+              "mbid": "e52815f0-0db9-49b2-acb7-1af6b2dfa936"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Sirènes",
+          "duree": "2:53",
+          "duree_ms": 172554,
+          "mbid": "1424844a-3c68-47c4-a82d-d47cd9dae69a"
+        },
+        {
+          "n": 4,
+          "titre": "Reset",
+          "duree": "2:56",
+          "duree_ms": 175901,
+          "mbid": "16a816f5-0e4b-4735-b13f-944889a40ba8"
+        },
+        {
+          "n": 5,
+          "titre": "Rendez-vous",
+          "duree": "2:46",
+          "duree_ms": 165599,
+          "mbid": "dd92b08d-ff9c-432a-9cab-57738208760a"
+        },
+        {
+          "n": 6,
+          "titre": "Tonton salim",
+          "duree": "0:54",
+          "duree_ms": 54015,
+          "mbid": "9b489613-d9d8-4c3e-ad3a-f61f5ca9147c"
+        },
+        {
+          "n": 7,
+          "titre": "J’viendrais pas pour danser",
+          "duree": "2:39",
+          "duree_ms": 159414,
+          "mbid": "81e85cb1-ff02-41f6-9573-4e79a4f8ba7c"
+        },
+        {
+          "n": 8,
+          "titre": "Trouve l’arme",
+          "duree": "2:54",
+          "duree_ms": 173609,
+          "mbid": "45d1ac4e-75f6-4075-98bc-c85cc052a4e9"
+        },
+        {
+          "n": 9,
+          "titre": "Vega",
+          "duree": "2:50",
+          "duree_ms": 169795,
+          "mbid": "2983b771-df06-46d3-865f-41143928bf06"
+        },
+        {
+          "n": 10,
+          "titre": "S’octroient les plaisirs",
+          "duree": "2:57",
+          "duree_ms": 176998,
+          "mbid": "c23c40d7-991e-4441-bd95-ba5ad3010a12"
+        }
+      ]
+    },
+    {
+      "titre": "Estrellas",
+      "deezer": 1115965112,
+      "type": "Album",
+      "date": "2025-02-08",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/f7b2d889b01b39105948fd711730b52b/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Le temps que ça passe",
+          "duree": "2:16",
+          "duree_ms": 136000,
+          "deezer": 4333719072,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Mauvais Penchants",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "deezer": 4333719082,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Messir",
+              "deezer": 123772212
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "titre": "Soupe au Pistou",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "deezer": 4333719092,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Adil KO",
+          "duree": "2:27",
+          "duree_ms": 147000,
+          "deezer": 4333719102,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "L’as",
+              "deezer": 286156891
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "titre": "Printemps",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "deezer": 4333719112,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Jour Nouveau",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "deezer": 4333719122,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Eniah",
+              "deezer": 357067972
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "titre": "Marchands Novices",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "deezer": 4333719132,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Les Bas-fonds d’Europe",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 4333719142,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Garrinsha",
+              "deezer": 52006192
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "titre": "Episode 3",
+          "duree": "3:15",
+          "duree_ms": 195000,
+          "deezer": 4333719152,
+          "extrait": true
+        },
+        {
+          "n": 10,
+          "titre": "Problèmes en Moins",
+          "duree": "2:35",
+          "duree_ms": 155000,
+          "deezer": 4333719162,
+          "extrait": true
+        },
+        {
+          "n": 11,
+          "titre": "Serpent",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "deezer": 4333719172,
+          "extrait": true
+        },
+        {
+          "n": 12,
+          "titre": "Comme Hier",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "deezer": 4333719182,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Celo",
+              "deezer": 524874
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "titre": "Lolita",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "deezer": 4333719192,
+          "extrait": true
+        },
+        {
+          "n": 14,
+          "titre": "Mimosa",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "deezer": 4333719202,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Khara",
+              "deezer": 1134768
+            }
+          ]
+        },
+        {
+          "n": 15,
+          "titre": "Estrellas",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "deezer": 4333719212,
+          "extrait": true
+        },
+        {
+          "n": 16,
+          "titre": "La merde ou s’tailler",
+          "duree": "2:19",
+          "duree_ms": 139000,
+          "deezer": 4333719232,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Mehdi Miklo",
+              "deezer": 133164272
+            }
+          ]
+        },
+        {
+          "n": 17,
+          "titre": "Quelle Importance ?",
+          "duree": "2:51",
+          "duree_ms": 171000,
+          "deezer": 4333719252,
+          "extrait": true
+        },
+        {
+          "n": 18,
+          "titre": "Diaporama",
+          "duree": "3:20",
+          "duree_ms": 200000,
+          "deezer": 4333719262,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Kena Womo",
+              "deezer": 67950162
+            }
+          ]
+        },
+        {
+          "n": 19,
+          "titre": "Paire de Ciseaux",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "deezer": 4333719272,
+          "extrait": true
+        },
+        {
+          "n": 20,
+          "titre": "Faites entrer l’Soleil",
+          "duree": "3:11",
+          "duree_ms": 191000,
+          "deezer": 4333719282,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Baddack",
+              "deezer": 120874442
+            }
+          ]
+        },
+        {
+          "n": 21,
+          "titre": "Tokyo",
+          "duree": "2:34",
+          "duree_ms": 154000,
+          "deezer": 4333719292,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "T.Y",
+      "deezer": 1030795082,
+      "type": "EP",
+      "date": "2026-07-20",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/59c46f8b5ee32b44fda6625f3376ceb0/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Compte Privé",
+          "duree": "1:59",
+          "duree_ms": 119000,
+          "deezer": 4158322542,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Sacré",
+          "duree": "2:38",
+          "duree_ms": 158000,
+          "deezer": 4158322552,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Entre Beausoleil et Malpassé",
+          "duree": "1:42",
+          "duree_ms": 102000,
+          "deezer": 4158322562,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Les Garçons Bruns",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 4158322572,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "P’tit Kawa",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 4158322582,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Typhee",
+              "deezer": 213769577
+            },
+            {
+              "nom": "Desouza",
+              "deezer": 5927159
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 1,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T10:22:59.929Z"
+}

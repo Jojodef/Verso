@@ -23,6 +23,7 @@ import { ProposalsTab } from '../components/Proposals.jsx';
 import ScrollTabs from '../components/ScrollTabs.jsx';
 import Trophy from '../components/Trophy.jsx';
 import Feed from '../components/social/Feed.jsx';
+import Lists from '../components/social/Lists.jsx';
 import { Avatar, Bdg, Empty, Hb } from '../components/ui/Media.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import MaDate from '../components/ui/NoteDate.jsx';
@@ -48,6 +49,7 @@ const GROUPS = [
       ['f', 'Favoris'],
       ['q', 'Ma liste'],
       ['l', 'Écoutés'],
+      ['m', 'Mes listes'],
       ['e', 'Edits'],
     ],
   ],
@@ -611,6 +613,7 @@ export default function Profile() {
         }
       />
     ),
+    m: () => <Lists uid={st.user?.id} mine />,
     e: () =>
       le.length ? (
         <EdGrid edits={le} />

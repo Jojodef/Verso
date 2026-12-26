@@ -109,7 +109,7 @@ export default function SongRow({ id, leaving = false }) {
 
 /** Un album ou un son du profil (`k` = 'a:…' ou 's:…') : la même ligne, avec ma note à droite et sa date s'il en a une.
     `children` : sous les artistes, à la place des deux (vinyles cliquables des « Écoutés », note d'un membre). */
-export function NoteRow({ k, children }) {
+export function NoteRow({ k, rang, children }) {
   const { st } = useApp();
   const nav = useNav();
   const son = k[0] === 's',
@@ -117,7 +117,12 @@ export function NoteRow({ k, children }) {
     al = son ? S[id].al : id;
   const open = () => nav(son ? { v: 'tr', s: id } : { v: 'al', al: id });
   return (
-    <li className="srow">
+    <li className={rang ? 'srow li-r' : 'srow'}>
+      {rang ? (
+        <span className="li-n num" aria-label={`Numéro ${rang}`}>
+          {rang}
+        </span>
+      ) : null}
       <button className="srow-cv" onClick={open} tabIndex={-1} aria-hidden="true">
         <Cover a={al} alt={false} />
       </button>

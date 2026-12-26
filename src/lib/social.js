@@ -2,6 +2,7 @@
    Les droits sont dans supabase-schema.sql (« VOLET SOCIAL »). Chaque lecture lance une erreur si elle échoue ; chaque
    écriture attend la réponse et lance une erreur dont `message` se montre tel quel. */
 import { anciensDe } from '../data/fusions.js';
+import { toList, toNotif } from '../store/lists.js';
 import { likePattern, sansDoublon, toMember, toRelation, toReview } from '../store/social.js';
 import { cleanStudio } from '../store/studio.js';
 import { supabase } from './supabase.js';
@@ -258,3 +259,64 @@ export async function fetchFeed(uid, before, n = FEED_PAGE) {
   const own = await ownFires(uid, rows.map(x => x.ratings?.id).filter(Boolean));
   return { rows, own, next: rows.length === n ? rows.at(-1).created_at : null };
 }
+
+/* ── listes personnelles ── */
+
+const LIST =
+  'id, user_id, title, description, items, created_at, updated_at, profiles!lists_user_id_fkey(username, xp)';
+/** Les listes d'un membre (les miennes, ou celles d'un ami), la dernière modifiée d'abord. La base ne rend rien aux autres. */
+export async function fetchLists(uid) {
+  const rows = await run(
+    supabase.from('lists').select(LIST).eq('user_id', uid).order('updated_at', { ascending: false }).limit(50)
+  );
+  return rows.map(toList).filter(Boolean);
+}
+/** Une liste par son identifiant ; null si elle n'existe pas ou ne m'est pas ouverte. */
+export async function fetchList(id) {
+  const [x] = await run(supabase.from('lists').select(LIST).eq('id', id).limit(1));
+  return toList(x);
+}
+/** Crée (`id` nul) ou modifie une liste ; rend son identifiant. */
+export async function saveList(uid, id, values) {
+  const q = id
+    ? supabase.from('lists').update(values).eq('id', id)
+    : supabase.from('lists').insert({ user_id: uid, ...values });
+  const rows = await run(q.select('id'));
+  if (!rows.length) throw new Error('Cette liste n’existe plus.');
+  return rows[0].id;
+}
+export async function removeList(id) {
+  const rows = await run(supabase.from('lists').delete().eq('id', id).select('id'));
+  if (!rows.length) throw new Error('Cette liste est déjà supprimée.');
+}
+
+/* ── notifications ── */
+
+const NOTIF = `id, actor_id, kind, friendship_id, created_at, read_at, actor:profiles!notifications_actor_id_fkey(username, xp), ratings!notifications_rating_id_fkey(${RATING}), rating_comments!notifications_comment_id_fkey(text)`;
+/** Combien de notifications pas encore lues. */
+export async function countUnread(uid) {
+  const { count, error } = await supabase
+    .from('notifications')
+    .select('id', { count: 'exact', head: true })
+    .eq('user_id', uid)
+    .is('read_at', null);
+  if (error) throw error;
+  return count || 0;
+}
+/** Mes 50 dernières notifications. `me` : { id, username, xp }. */
+export async function fetchNotifs(me) {
+  const rows = await run(
+    supabase.from('notifications').select(NOTIF).eq('user_id', me.id).order('id', { ascending: false }).limit(50)
+  );
+  return rows.map(x => toNotif(x, me)).filter(Boolean);
+}
+/** Marque comme lues les notifications jusqu'à `dernier` (celles qu'on vient de voir, pas les suivantes). */
+export const markRead = (uid, dernier) =>
+  run(
+    supabase
+      .from('notifications')
+      .update({ read_at: new Date().toISOString() })
+      .eq('user_id', uid)
+      .is('read_at', null)
+      .lte('id', dernier)
+  );

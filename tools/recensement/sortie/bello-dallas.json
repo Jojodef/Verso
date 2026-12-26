@@ -1,0 +1,519 @@
+{
+  "id": "bello-dallas",
+  "nom": "Bello & Dallas",
+  "mbid": null,
+  "deezer": 144701542,
+  "type": null,
+  "pays": null,
+  "zone": null,
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Export",
+      "deezer": 727678311,
+      "type": "Single",
+      "date": "2024-07-27",
+      "annee": 2024,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/2d43c4248b60094247420581571f80be/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Export",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 3279308811,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Balafre",
+      "deezer": 727678381,
+      "type": "Single",
+      "date": "2024-11-03",
+      "annee": 2024,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/32717733b943c985ea8051db9d3d6fab/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Balafre",
+          "duree": "2:09",
+          "duree_ms": 129000,
+          "deezer": 3279309261,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Gabbana & Moschi",
+      "deezer": 727678291,
+      "type": "Single",
+      "date": "2024-12-27",
+      "annee": 2024,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/ceff75959bc463abc29bccc6e8da6c1d/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Gabbana & Moschi",
+          "duree": "2:41",
+          "duree_ms": 161000,
+          "deezer": 3279308701,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Bottega",
+      "deezer": 746728491,
+      "type": "Single",
+      "date": "2025-05-02",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/196b3bafad6c2907858e2737eed3068f/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bottega",
+          "duree": "2:59",
+          "duree_ms": 179000,
+          "deezer": 3337149971,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Sappe Italienne",
+      "deezer": 766386481,
+      "type": "Single",
+      "date": "2025-06-13",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/9f46e5231a8b463ce30d59dbc59192eb/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Sappe Italienne",
+          "duree": "2:29",
+          "duree_ms": 149000,
+          "deezer": 3396278751,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Le P’tit",
+      "deezer": 788423561,
+      "type": "Single",
+      "date": "2025-07-25",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/b2db4e0b4e028f19452045ce4f360ae8/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Le P’tit",
+          "duree": "2:04",
+          "duree_ms": 124000,
+          "deezer": 3461019881,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Fédéraux",
+      "deezer": 814953071,
+      "type": "Single",
+      "date": "2025-09-12",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/3d0b39546455cc1c8f27862854a31eda/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Fédéraux",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "deezer": 3537677691,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Pilon Gras",
+      "deezer": 834598442,
+      "type": "Single",
+      "date": "2025-10-22",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/1df353daadc5566be8a6ad3c7597eecc/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Pilon Gras",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "deezer": 3592724762,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "FUGA",
+      "deezer": 915331721,
+      "type": "Album",
+      "date": "2025-12-19",
+      "annee": 2025,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/bc493b9a1bf6736d6e70f82cecdc6d04/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "DLP",
+          "duree": "2:58",
+          "duree_ms": 178000,
+          "deezer": 3833487221,
+          "extrait": true
+        },
+        {
+          "n": 2,
+          "titre": "Fernando",
+          "duree": "3:29",
+          "duree_ms": 209000,
+          "deezer": 3833487231,
+          "extrait": true
+        },
+        {
+          "n": 3,
+          "titre": "Sokar",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "deezer": 3833487241,
+          "extrait": true
+        },
+        {
+          "n": 4,
+          "titre": "Malaisie",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "deezer": 3833487251,
+          "extrait": true
+        },
+        {
+          "n": 5,
+          "titre": "Moskito",
+          "duree": "2:07",
+          "duree_ms": 127000,
+          "deezer": 3833487261,
+          "extrait": true
+        },
+        {
+          "n": 6,
+          "titre": "Jouets de Téhéran",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "deezer": 3833487271,
+          "extrait": true
+        },
+        {
+          "n": 7,
+          "titre": "Mosseba (Think)",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "deezer": 3833487281,
+          "extrait": true
+        },
+        {
+          "n": 8,
+          "titre": "Détroit",
+          "duree": "3:19",
+          "duree_ms": 199000,
+          "deezer": 3833487291,
+          "extrait": true
+        },
+        {
+          "n": 9,
+          "titre": "120 U",
+          "duree": "3:14",
+          "duree_ms": 194000,
+          "deezer": 3833487301,
+          "extrait": true
+        },
+        {
+          "n": 10,
+          "titre": "Salou",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "deezer": 3833487311,
+          "extrait": true
+        },
+        {
+          "n": 11,
+          "titre": "Maria",
+          "duree": "2:48",
+          "duree_ms": 168000,
+          "deezer": 3833487321,
+          "extrait": true
+        }
+      ]
+    },
+    {
+      "titre": "Sarah B.",
+      "deezer": 1121483182,
+      "type": "Album",
+      "date": "2026-06-05",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/7892b6cbd78bac873b5726e6b02c7a0b/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "Décembre",
+          "duree": "2:20",
+          "duree_ms": 140000,
+          "deezer": 4347994372,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "Zoro",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "deezer": 4347994382,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "Salam",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 4347994392,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "PEJ",
+          "duree": "2:52",
+          "duree_ms": 172000,
+          "deezer": 4347994402,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "Mariée",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "deezer": 4347994412,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 6,
+          "titre": "Tanja",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 4347994422,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 7,
+          "titre": "Prohibé",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "deezer": 4347994432,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 8,
+          "titre": "Belvedere",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "deezer": 4347994442,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 9,
+          "titre": "Araignée",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "deezer": 4347994452,
+          "extrait": true
+        },
+        {
+          "disque": 1,
+          "n": 10,
+          "titre": "Andale",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 4347994462,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "Sales mômes",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 4347994472,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "Météo",
+          "duree": "3:08",
+          "duree_ms": 188000,
+          "deezer": 4347994482,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 3,
+          "titre": "Chéla",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "deezer": 4347994492,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 4,
+          "titre": "Démon",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "deezer": 4347994502,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 5,
+          "titre": "Contaminé",
+          "duree": "3:18",
+          "duree_ms": 198000,
+          "deezer": 4347994512,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 6,
+          "titre": "PILI PILI",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "deezer": 4347994522,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 7,
+          "titre": "Arena de Cuba",
+          "duree": "2:30",
+          "duree_ms": 150000,
+          "deezer": 4347994532,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 8,
+          "titre": "Face à la mer (Freestyle Booska-P)",
+          "duree": "2:56",
+          "duree_ms": 176000,
+          "deezer": 4347994542,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 9,
+          "titre": "MJ",
+          "duree": "2:50",
+          "duree_ms": 170000,
+          "deezer": 4347994552,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 10,
+          "titre": "Carolina Herrera",
+          "duree": "2:16",
+          "duree_ms": 136000,
+          "deezer": 4347994562,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 11,
+          "titre": "Séminaire",
+          "duree": "2:33",
+          "duree_ms": 153000,
+          "deezer": 4347994572,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 12,
+          "titre": "Shoko",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "deezer": 4347994582,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 13,
+          "titre": "Messagerie",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "deezer": 4347994592,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 14,
+          "titre": "Outro",
+          "duree": "3:49",
+          "duree_ms": 229000,
+          "deezer": 4347994602,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 10,
+  "alternatives_homonymes": [],
+  "sources": [
+    "Deezer"
+  ],
+  "recupere_le": "2026-12-26T10:29:41.089Z"
+}

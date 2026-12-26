@@ -1,9 +1,9 @@
--- Verso : comptes, notes, favoris, explications, XP, punchlines, edits, amis, commentaires et fil (à coller dans l'éditeur SQL de Supabase, puis « Run »).
+-- Verso : comptes, notes, favoris, explications, XP, punchlines, edits, amis, commentaires, fil, listes et notifications (à coller dans l'éditeur SQL de Supabase, puis « Run »).
 -- Sûr à relancer : tout est créé avec « if not exists » / « create or replace » ou supprimé avant d'être recréé.
 --
 -- Principe de sécurité : la RLS est activée sur chaque table. Tout le monde peut LIRE les profils, notes,
 -- punchlines, explications et edits ; les favoris, listes, écoutes (saves), likes d'edits et le détail des XP (xp_events) ne
--- sont lisibles que par leur propriétaire ; le studio et l'activité ne le sont que par lui et ses amis. Seul le propriétaire peut créer, modifier ou supprimer ses lignes. Les droits sont aussi limités colonne par colonne :
+-- sont lisibles que par leur propriétaire ; le studio, l'activité et les listes ne le sont que par lui et ses amis ; les notifications, par leur seul destinataire. Seul le propriétaire peut créer, modifier ou supprimer ses lignes. Les droits sont aussi limités colonne par colonne :
 -- un utilisateur ne peut pas s'attribuer de l'XP ni des likes depuis le navigateur.
 
 -- ───────────────────────── profiles ─────────────────────────
@@ -1175,6 +1175,149 @@ insert into public.activities (user_id, kind, rating_id, created_at)
   where score is not null or review is not null
   on conflict (rating_id) where kind = 'note' do nothing;
 
+-- ───────────────────────── lists ─────────────────────────
+-- Les listes personnelles (« Top 10 rap FR ») : titre, description et jusqu'à 100 albums ('a:<album>') ou sons ('s:<son>')
+-- dans l'ordre choisi. Lues par leur auteur et ses amis, personne d'autre. À ne pas confondre avec « Ma liste » (saves).
+create table if not exists public.lists (
+  id           uuid primary key default gen_random_uuid(),
+  user_id      uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  title        text not null check (char_length(title) <= 60
+                 and regexp_replace(title, '[\s\u00AD\u200B-\u200F\u2060\uFEFF]', '', 'g') <> ''),
+  description  text not null default '' check (char_length(description) <= 280),
+  items        text[] not null default '{}' check (cardinality(items) = 0 or (
+                 array_ndims(items) = 1 and cardinality(items) <= 100
+                 and array_to_string(items, ',', '?') ~ '^[as]:[A-Za-z0-9-]{1,60}(,[as]:[A-Za-z0-9-]{1,60})*$'
+                 and cardinality(string_to_array(array_to_string(items, ',', '?'), ',')) = cardinality(items))),
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+create index if not exists lists_user_idx on public.lists (user_id, updated_at desc);
+
+create or replace function public.lists_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if tg_op = 'UPDATE' then
+    new.updated_at := now();
+    return new;
+  end if;
+  if new.user_id is distinct from auth.uid() then
+    raise exception 'Liste impossible' using errcode = '42501';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('liste:' || new.user_id::text, 0));
+  if (select count(*) from public.lists where user_id = new.user_id) >= 50 then
+    raise exception 'Limite de 50 listes atteinte';
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.lists_guard() from public, anon, authenticated;
+drop trigger if exists lists_guard on public.lists;
+create trigger lists_guard before insert or update on public.lists
+  for each row execute function public.lists_guard();
+
+-- ───────────────────────── notifications ─────────────────────────
+-- Demande d'ami, commentaire ou « feu » reçus. Personne n'écrit ici : des déclencheurs le font. Lues par leur seul
+-- destinataire, qui ne peut que les marquer comme lues. Une ligne disparaît avec ce qu'elle annonce ; 200 au plus.
+-- Le « feu » dit à l'auteur de la note qui l'a donné (le total seul reste public).
+create table if not exists public.notifications (
+  id             bigint generated always as identity primary key,
+  user_id        uuid not null references public.profiles (id) on delete cascade,  -- le destinataire
+  actor_id       uuid not null references public.profiles (id) on delete cascade,  -- celui qui a agi
+  kind           text not null check (kind in ('ami', 'com', 'feu')),
+  friendship_id  bigint references public.friendships (id) on delete cascade,
+  rating_id      uuid references public.ratings (id) on delete cascade,
+  comment_id     uuid references public.rating_comments (id) on delete cascade,
+  created_at     timestamptz not null default now(),
+  read_at        timestamptz,
+  constraint notifications_target check (
+    (kind = 'ami' and friendship_id is not null and rating_id is null and comment_id is null)
+    or (kind = 'com' and rating_id is not null and comment_id is not null and friendship_id is null)
+    or (kind = 'feu' and rating_id is not null and comment_id is null and friendship_id is null))
+);
+create unique index if not exists notifications_feu_once on public.notifications (user_id, actor_id, rating_id)
+  where kind = 'feu';
+create index if not exists notifications_user_idx on public.notifications (user_id, id desc);
+create index if not exists notifications_friendship_idx on public.notifications (friendship_id);
+create index if not exists notifications_rating_idx on public.notifications (rating_id);
+create index if not exists notifications_comment_idx on public.notifications (comment_id);
+
+create or replace function public.notify()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  dest uuid;
+begin
+  if tg_table_name = 'friendships' then
+    if tg_op = 'UPDATE' then -- demande acceptée : plus rien à faire
+      delete from public.notifications where friendship_id = new.id;
+      return null;
+    end if;
+    dest := new.target;
+    insert into public.notifications (user_id, actor_id, kind, friendship_id) values (dest, new.asker, 'ami', new.id);
+  elsif tg_table_name = 'rating_comments' then
+    select user_id into dest from public.ratings where id = new.rating_id;
+    if dest is null or dest = new.user_id then
+      return null;
+    end if;
+    insert into public.notifications (user_id, actor_id, kind, rating_id, comment_id)
+      values (dest, new.user_id, 'com', new.rating_id, new.id);
+  elsif tg_op = 'DELETE' then -- « feu » retiré avant d'être vu ; déjà lu, on le garde : le redonner ne sonne pas
+    delete from public.notifications
+    where kind = 'feu' and actor_id = old.user_id and rating_id = old.rating_id and read_at is null;
+    return null;
+  else
+    select user_id into dest from public.ratings where id = new.rating_id;
+    if dest is null or dest = new.user_id then
+      return null;
+    end if;
+    insert into public.notifications (user_id, actor_id, kind, rating_id)
+      values (dest, new.user_id, 'feu', new.rating_id)
+      on conflict (user_id, actor_id, rating_id) where kind = 'feu' do nothing;
+  end if;
+  delete from public.notifications where user_id = dest and id <=
+    (select id from public.notifications where user_id = dest order by id desc offset 200 limit 1);
+  return null;
+end;
+$$;
+revoke execute on function public.notify() from public, anon, authenticated;
+drop trigger if exists friendships_notify on public.friendships;
+create trigger friendships_notify after insert or update of status on public.friendships
+  for each row execute function public.notify();
+drop trigger if exists rating_comments_notify on public.rating_comments;
+create trigger rating_comments_notify after insert on public.rating_comments
+  for each row execute function public.notify();
+drop trigger if exists rating_likes_notify on public.rating_likes;
+create trigger rating_likes_notify after insert or delete on public.rating_likes
+  for each row execute function public.notify();
+
+-- la date de lecture est celle du serveur, et une notification lue le reste
+create or replace function public.notifications_read()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  new.read_at := coalesce(old.read_at, now());
+  return new;
+end;
+$$;
+drop trigger if exists notifications_read on public.notifications;
+create trigger notifications_read before update of read_at on public.notifications
+  for each row execute function public.notifications_read();
+
+-- les demandes d'ami déjà en attente entrent dans les notifications (sans effet aux relances suivantes)
+insert into public.notifications (user_id, actor_id, kind, friendship_id, created_at)
+  select f.target, f.asker, 'ami', f.id, f.created_at from public.friendships f
+  where f.status = 'pending' and not exists (select 1 from public.notifications n where n.friendship_id = f.id);
+
 -- ───────────────────────── RLS du volet social ─────────────────────────
 alter table public.friendships     enable row level security;
 alter table public.blocks          enable row level security;
@@ -1183,6 +1326,8 @@ alter table public.rating_likes    enable row level security;
 alter table public.social_reports  enable row level security;
 alter table public.studios         enable row level security;
 alter table public.activities      enable row level security;
+alter table public.lists           enable row level security;
+alter table public.notifications   enable row level security;
 alter table private.friend_asks    enable row level security;
 alter table private.comment_log    enable row level security;
 alter table private.reported_ratings enable row level security;
@@ -1258,9 +1403,32 @@ drop policy if exists "activities_read_friends" on public.activities;
 create policy "activities_read_friends" on public.activities for select to authenticated
   using ((select auth.uid()) = user_id or user_id in (select private.friend_ids()));
 
+-- listes : leur auteur et ses amis les lisent ; lui seul les écrit
+drop policy if exists "lists_read_friends" on public.lists;
+create policy "lists_read_friends" on public.lists for select to authenticated
+  using ((select auth.uid()) = user_id or user_id in (select private.friend_ids()));
+drop policy if exists "lists_insert_own" on public.lists;
+create policy "lists_insert_own" on public.lists for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+drop policy if exists "lists_update_own" on public.lists;
+create policy "lists_update_own" on public.lists for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+drop policy if exists "lists_delete_own" on public.lists;
+create policy "lists_delete_own" on public.lists for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- notifications : les miennes seulement, sans les membres bloqués ni un commentaire que je ne peux plus lire
+drop policy if exists "notifications_read_own" on public.notifications;
+create policy "notifications_read_own" on public.notifications for select to authenticated
+  using ((select auth.uid()) = user_id and actor_id not in (select private.blocked_ids())
+    and (comment_id is null or exists (select 1 from public.rating_comments c where c.id = comment_id)));
+drop policy if exists "notifications_mark_own" on public.notifications;
+create policy "notifications_mark_own" on public.notifications for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+
 -- droits par colonne : rien de plus que ce que l'app écrit
 revoke all on public.friendships, public.blocks, public.rating_comments, public.rating_likes, public.social_reports,
-  public.studios, public.activities from anon, authenticated;
+  public.studios, public.activities, public.lists, public.notifications from anon, authenticated;
 grant select, delete on public.friendships to authenticated;
 grant insert (asker, target) on public.friendships to authenticated;
 grant update (status) on public.friendships to authenticated;
@@ -1277,6 +1445,11 @@ grant select on public.studios to authenticated;
 grant insert (user_id, theme, slots) on public.studios to authenticated;
 grant update (theme, slots) on public.studios to authenticated;
 grant select on public.activities to authenticated;
+grant select, delete on public.lists to authenticated;
+grant insert (user_id, title, description, items) on public.lists to authenticated;
+grant update (title, description, items) on public.lists to authenticated;
+grant select on public.notifications to authenticated;
+grant update (read_at) on public.notifications to authenticated;
 
 -- l'API relit la liste des tables tout de suite
 notify pgrst, 'reload schema';

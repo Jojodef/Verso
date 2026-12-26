@@ -133,7 +133,8 @@ export const canValidate = (st, k) => {
   return !!x && !x.mine && (x.cat || !S[O[k]].a[k].e);
 };
 /** Une fenêtre est ouverte par-dessus la page. */
-export const modalOpen = st => !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc || st.vi);
+export const modalOpen = st =>
+  !!(st.sy || st.ed || st.nf || st.af || st.pf || st.au || st.rm || st.cc || st.vi || st.le);
 export const nm = k => (k[0] === 's' ? S[k.slice(2)].t : AL[k.slice(2)].t);
 /** note moyenne d'un album ou d'un son, avec la note de l'utilisateur */
 export const avg = (st, o, k) => {

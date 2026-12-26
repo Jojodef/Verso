@@ -1,0 +1,84 @@
+{
+  "id": "nayte",
+  "nom": "Nayte",
+  "mbid": "c3814031-fbea-4e71-9b8b-47392c8df52e",
+  "type": "Person",
+  "pays": null,
+  "zone": null,
+  "debut": null,
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "GALLERY",
+      "mbid": "8ccc10a9-f005-4429-a1e5-033c3d251dfa",
+      "type": "EP",
+      "date": "2026-07-26",
+      "annee": 2026,
+      "edition_utilisee": {
+        "mbid": "d3213b80-1f3f-40e3-8b57-0ce664845d8d",
+        "date": "2026-07-26",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2026-07-26",
+          "pays": "XW",
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/8ccc10a9-f005-4429-a1e5-033c3d251dfa/front-250",
+        "url_500": "https://coverartarchive.org/release-group/8ccc10a9-f005-4429-a1e5-033c3d251dfa/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "GIMME LOVE",
+          "duree": "3:13",
+          "duree_ms": 193320,
+          "mbid": "e62e1e9e-503e-46a4-872c-fd9de71d9923"
+        },
+        {
+          "n": 2,
+          "titre": "ONE BY ONE",
+          "duree": "3:05",
+          "duree_ms": 185208,
+          "mbid": "fd9a80cf-199c-4f98-9cd0-54f9f060bb07"
+        },
+        {
+          "n": 3,
+          "titre": "BADMAN",
+          "duree": "2:24",
+          "duree_ms": 144408,
+          "mbid": "6b07f3b6-bd72-419a-856e-88362be73106"
+        },
+        {
+          "n": 4,
+          "titre": "MONEY CASH",
+          "duree": "3:07",
+          "duree_ms": 186792,
+          "mbid": "cd9abcf7-e25b-46d4-acaf-2dadef33dad2"
+        },
+        {
+          "n": 5,
+          "titre": "DIAMOND",
+          "duree": "3:52",
+          "duree_ms": 231744,
+          "mbid": "1d3acff1-33ee-46d4-9238-9e7329f9d2d5"
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 1,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T10:23:10.408Z"
+}

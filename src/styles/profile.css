@@ -168,6 +168,7 @@
 /* les pages d'une rubrique : un sélecteur d'un seul tenant */
 .pf-sub {
   display: flex;
+  flex-wrap: wrap;
   width: fit-content;
   max-width: 100%;
   margin-bottom: 1.25rem;
@@ -188,6 +189,15 @@
 .pf-sub button[aria-pressed='true'] {
   background: color-mix(in srgb, var(--or) 18%, var(--pn));
   color: var(--ot);
+}
+/* cinq pages (Collections) ne tiennent pas sur une ligne d'un téléphone : deux rangées, sans la forme de pilule */
+@media (max-width: 460px) {
+  .pf-sub:has(> :nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    border-radius: var(--r-card);
+  }
 }
 /* Tout / Albums / Sons : un simple filtre, plus discret que le sélecteur */
 .pf-fs {

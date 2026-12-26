@@ -3,6 +3,7 @@
 import { useApp } from '../store/AppContext.jsx';
 import { SHELVES_OF } from '../store/studio.js';
 import ScrollTabs from '../components/ScrollTabs.jsx';
+import Icon from '../components/ui/Icon.jsx';
 import Studio from '../components/studio/Studio.jsx';
 
 export default function Disquaire() {
@@ -11,7 +12,13 @@ export default function Disquaire() {
     <Studio
       head={
         <>
-          <h1 className="dp text-3xl sm:text-5xl">Disquaire</h1>
+          <div className="flex flex-wrap items-center justify-between gap-x-3">
+            <h1 className="dp text-3xl sm:text-5xl">Disquaire</h1>
+            <button type="button" className="so-act" onClick={() => dispatch({ type: 'cco', carte: 'top9' })}>
+              <Icon n="sh" size={15} />
+              Partager mon Top 9
+            </button>
+          </div>
           <ScrollTabs
             tabs={SHELVES_OF}
             current={st.dq}

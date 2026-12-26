@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase.js';
 import { useApp } from '../store/AppContext.jsx';
 import { useNav } from '../store/useNav.js';
 import { receivedOf } from '../store/social.js';
+import { badge } from '../store/lists.js';
 import { Avatar } from './ui/Media.jsx';
 
 const LINKS = [
@@ -11,6 +12,8 @@ const LINKS = [
   ['Mes amis', { v: 'am' }],
   ['Mes favoris', { v: 'prof', tab: 'f' }],
   ['Ma liste', { v: 'prof', tab: 'q' }],
+  ['Mes listes', { v: 'prof', tab: 'm' }],
+  ['Notifications', { v: 'notif' }],
 ];
 
 export default function AccountMenu() {
@@ -96,6 +99,7 @@ export default function AccountMenu() {
             >
               {label}
               {asks && to.v === 'am' ? <span className="so-nb">{asks}</span> : null}
+              {st.so.nb && to.v === 'notif' ? <span className="so-nb">{badge(st.so.nb)}</span> : null}
             </button>
           ))}
           {/* pas encore de réglages : la place est prête */}

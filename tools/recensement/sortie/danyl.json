@@ -1,0 +1,516 @@
+{
+  "id": "danyl",
+  "nom": "Danyl",
+  "mbid": "f058880d-3d9e-48cd-9d62-ed09e0e6fb0b",
+  "type": "Person",
+  "pays": "FR",
+  "zone": "France",
+  "debut": "1998-10-25",
+  "fin": null,
+  "genres": [],
+  "bio": null,
+  "albums": [
+    {
+      "titre": "Partition",
+      "mbid": "ad84ea27-353d-441a-856c-641e37571eda",
+      "type": "EP",
+      "date": "2020-01-24",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "18edad81-a121-4e8a-b485-54f8a9df0bde",
+        "date": "2020-01-24",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-01-24",
+          "pays": "XW",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/ad84ea27-353d-441a-856c-641e37571eda/front-250",
+        "url_500": "https://coverartarchive.org/release-group/ad84ea27-353d-441a-856c-641e37571eda/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Barcelona",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "mbid": "eed943f0-f1ca-4842-8fc7-32e46c586bc5"
+        },
+        {
+          "n": 2,
+          "titre": "Adieu",
+          "duree": "3:07",
+          "duree_ms": 187000,
+          "mbid": "bcaf5526-e2cd-4692-9557-641a94071327"
+        },
+        {
+          "n": 3,
+          "titre": "Répondeur",
+          "duree": "3:06",
+          "duree_ms": 186000,
+          "mbid": "bc5d137f-66b2-4a4c-b945-f28817cf61a2",
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "mbid": "f058880d-3d9e-48cd-9d62-ed09e0e6fb0b"
+            },
+            {
+              "nom": "Isaac",
+              "mbid": "384a59b1-610d-4042-8877-5bd79a48a8a5"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "SOS",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "mbid": "9b42f434-0d9a-4aea-9b6b-eccc06d3343d"
+        },
+        {
+          "n": 5,
+          "titre": "Souvenirs",
+          "duree": "3:01",
+          "duree_ms": 181000,
+          "mbid": "d5fec72e-af48-4ea2-98ee-802dc2ed174f"
+        },
+        {
+          "n": 6,
+          "titre": "Hiver",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "6b2b1761-5e1f-497f-a498-6edad8b023cb"
+        },
+        {
+          "n": 7,
+          "titre": "Unité",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "d2873014-e194-4e8d-b752-826de49c6cf8"
+        }
+      ]
+    },
+    {
+      "titre": "Chulito",
+      "mbid": "56ce2988-d424-4005-bd45-536b5b1bc2cc",
+      "type": "EP",
+      "date": "2020-08-28",
+      "annee": 2020,
+      "edition_utilisee": {
+        "mbid": "36ad5fca-d928-47cc-9be1-d545af0890de",
+        "date": "2020-08-28",
+        "pays": "XW"
+      },
+      "editions": [
+        {
+          "date": "2020-08-28",
+          "pays": "XW",
+          "titres": 7
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/56ce2988-d424-4005-bd45-536b5b1bc2cc/front-250",
+        "url_500": "https://coverartarchive.org/release-group/56ce2988-d424-4005-bd45-536b5b1bc2cc/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "La journée pour le faire",
+          "duree": "1:48",
+          "duree_ms": 108000,
+          "mbid": "3d36b664-96f4-4958-b511-b946aa5c0ce2"
+        },
+        {
+          "n": 2,
+          "titre": "Pardon ma belle",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "13793668-34d5-4427-9e5c-b2797fbe95cc"
+        },
+        {
+          "n": 3,
+          "titre": "C’est pas ma faute",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "e88fa507-b6a6-4529-bc9c-9acdd4730f3e"
+        },
+        {
+          "n": 4,
+          "titre": "Fruit de la passion",
+          "duree": "2:14",
+          "duree_ms": 134000,
+          "mbid": "92413fa9-25e3-445f-96eb-f8804c41788f"
+        },
+        {
+          "n": 5,
+          "titre": "Camaïeu",
+          "duree": "3:12",
+          "duree_ms": 192000,
+          "mbid": "16648d21-4cd3-4bf4-89e6-7bc9ddde55cc"
+        },
+        {
+          "n": 6,
+          "titre": "Pili Pili",
+          "duree": "3:02",
+          "duree_ms": 182000,
+          "mbid": "c935dbad-f764-4cae-86d0-df57f1233c8a"
+        },
+        {
+          "n": 7,
+          "titre": "Toutoutou",
+          "duree": "2:53",
+          "duree_ms": 173000,
+          "mbid": "ec67718b-ed56-4184-a346-c62830323947"
+        }
+      ]
+    },
+    {
+      "titre": "KHEDMA 3",
+      "mbid": "31c36c26-d542-4755-94b6-a0b436f4fca4",
+      "type": "EP",
+      "date": "2024-03-08",
+      "annee": 2024,
+      "edition_utilisee": {
+        "mbid": "60943469-1ceb-48be-b68a-63f3412248f2",
+        "date": "2024-03-08",
+        "pays": null
+      },
+      "editions": [
+        {
+          "date": "2024-03-08",
+          "pays": null,
+          "titres": 5
+        }
+      ],
+      "pochette": {
+        "url_250": "https://coverartarchive.org/release-group/31c36c26-d542-4755-94b6-a0b436f4fca4/front-250",
+        "url_500": "https://coverartarchive.org/release-group/31c36c26-d542-4755-94b6-a0b436f4fca4/front-500",
+        "existe": true
+      },
+      "titres": [
+        {
+          "n": 1,
+          "titre": "Bledi mon amour",
+          "duree": "3:00",
+          "duree_ms": 180000,
+          "mbid": "7df81692-ab16-4800-a193-e66832c4c36c"
+        },
+        {
+          "n": 2,
+          "titre": "Tir en l’air",
+          "duree": "2:05",
+          "duree_ms": 125000,
+          "mbid": "7523f306-2290-48e3-a83c-444dcc3bab30"
+        },
+        {
+          "n": 3,
+          "titre": "L’amour c’est pour les autres",
+          "duree": "2:43",
+          "duree_ms": 163000,
+          "mbid": "dc1a135d-2c35-43d7-b623-421e0f204d29",
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "mbid": "f058880d-3d9e-48cd-9d62-ed09e0e6fb0b"
+            },
+            {
+              "nom": "RnBoi",
+              "mbid": "cbcf3a20-6178-4837-a37f-f4b6daaabd16"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "titre": "Tchitchi",
+          "duree": "2:21",
+          "duree_ms": 141000,
+          "mbid": "a5dbfe86-7999-4c15-ad3a-233cad9cc55b"
+        },
+        {
+          "n": 5,
+          "titre": "La rouma",
+          "duree": "2:54",
+          "duree_ms": 174000,
+          "mbid": "d1ea775c-9369-4bc4-9cd7-acf7ae8eec56"
+        }
+      ]
+    },
+    {
+      "titre": "ZMIG EXPANSION",
+      "deezer": 1123090612,
+      "type": "Album",
+      "date": "2026-10-16",
+      "annee": 2026,
+      "pochette": {
+        "url_500": "https://cdn-images.dzcdn.net/images/cover/1bc7bf461ad37d510bd08140424fea50/500x500-000000-80-0-0.jpg",
+        "existe": true
+      },
+      "titres": [
+        {
+          "disque": 1,
+          "n": 1,
+          "titre": "4K",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 4351903142,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "deezer": 75818912
+            },
+            {
+              "nom": "Leto",
+              "deezer": 455796
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 2,
+          "titre": "BROSKI",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "deezer": 4351903152,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "deezer": 75818912
+            },
+            {
+              "nom": "a6el",
+              "deezer": 247939962
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 3,
+          "titre": "ZWINA",
+          "duree": "2:26",
+          "duree_ms": 146000,
+          "deezer": 4351903162,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "deezer": 75818912
+            },
+            {
+              "nom": "Franglish",
+              "deezer": 10695573
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 4,
+          "titre": "NAVRÉ",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 4351903172,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "deezer": 75818912
+            },
+            {
+              "nom": "Aupinard",
+              "deezer": 420521032
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 5,
+          "titre": "ENCORE ET ENCORE",
+          "duree": "2:37",
+          "duree_ms": 157000,
+          "deezer": 4351903182,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "deezer": 75818912
+            },
+            {
+              "nom": "Bekar",
+              "deezer": 4626477
+            }
+          ]
+        },
+        {
+          "disque": 1,
+          "n": 6,
+          "titre": "SI TU M’ABANDONNES",
+          "duree": "2:46",
+          "duree_ms": 166000,
+          "deezer": 4351903192,
+          "extrait": true,
+          "artistes": [
+            {
+              "nom": "Danyl",
+              "deezer": 75818912
+            },
+            {
+              "nom": "Solann",
+              "deezer": 78965772
+            }
+          ]
+        },
+        {
+          "disque": 2,
+          "n": 1,
+          "titre": "BROUILLON",
+          "duree": "2:13",
+          "duree_ms": 133000,
+          "deezer": 4351903202,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 2,
+          "titre": "Y’A R",
+          "duree": "1:45",
+          "duree_ms": 105000,
+          "deezer": 4351903212,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 3,
+          "titre": "YA HABIBA",
+          "duree": "3:24",
+          "duree_ms": 204000,
+          "deezer": 4351903222,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 4,
+          "titre": "LA VOISINE",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "deezer": 4351903232,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 5,
+          "titre": "DÉSOLÉ",
+          "duree": "2:17",
+          "duree_ms": 137000,
+          "deezer": 4351903242,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 6,
+          "titre": "200K",
+          "duree": "2:42",
+          "duree_ms": 162000,
+          "deezer": 4351903252,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 7,
+          "titre": "BOOM BOOM",
+          "duree": "2:15",
+          "duree_ms": 135000,
+          "deezer": 4351903262,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 8,
+          "titre": "MARIANNE",
+          "duree": "2:11",
+          "duree_ms": 131000,
+          "deezer": 4351903272,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 9,
+          "titre": "MAZEL",
+          "duree": "2:28",
+          "duree_ms": 148000,
+          "deezer": 4351903282,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 10,
+          "titre": "AALACH",
+          "duree": "3:31",
+          "duree_ms": 211000,
+          "deezer": 4351903292,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 11,
+          "titre": "J’SUIS LÀ",
+          "duree": "2:49",
+          "duree_ms": 169000,
+          "deezer": 4351903302,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 12,
+          "titre": "SLATA",
+          "duree": "2:47",
+          "duree_ms": 167000,
+          "deezer": 4351903312,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 13,
+          "titre": "DOSE",
+          "duree": "2:03",
+          "duree_ms": 123000,
+          "deezer": 4351903322,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 14,
+          "titre": "5 SUR NOUS",
+          "duree": "2:23",
+          "duree_ms": 143000,
+          "deezer": 4351903332,
+          "extrait": true
+        },
+        {
+          "disque": 2,
+          "n": 15,
+          "titre": "ENTA OMRI",
+          "duree": "3:09",
+          "duree_ms": 189000,
+          "deezer": 4351903342,
+          "extrait": true
+        }
+      ]
+    }
+  ],
+  "albums_au_total": 4,
+  "alternatives_homonymes": [],
+  "sources": [
+    "MusicBrainz",
+    "Cover Art Archive",
+    "Wikidata",
+    "Wikipedia"
+  ],
+  "recupere_le": "2026-12-26T10:25:05.675Z"
+}

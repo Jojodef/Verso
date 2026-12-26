@@ -23,6 +23,7 @@ import { cleanEdit, loadLocalEdits } from './edits.js';
 import { cleanKey, cleanStudio, loadStudio } from './studio.js';
 import { NOFILTER } from './filters.js';
 import { NOTRI, dater } from './notes.js';
+import { draftOf, listChanged } from './lists.js';
 import { MAX_PROPOSALS, cleanAnn, cleanPl, isPropKey, loadLocal, oneLine, propKey, MAX } from './proposals.js';
 
 /** Profil vide : sans compte, ou compte tout neuf. */
@@ -54,7 +55,7 @@ const blank = () => ({
   // signalé, err = 'maj' si la
   // base n'a pas encore les tables, share = mes amis voient mon studio (null : pas
   // encore lu, alors on n'envoie rien ; jamais vrai sans que je l'aie coché)
-  so: { rel: null, bl: [], sig: [], err: null, share: null },
+  so: { rel: null, bl: [], sig: [], err: null, share: null, nb: 0 }, // nb : notifications pas encore lues
 });
 
 /** L'edit tel qu'il sera publié ou gardé sur l'appareil ; null si le lien ou le son ne passent pas. */
@@ -84,6 +85,9 @@ export const initialState = () => ({
   am: 'fil', // page Amis : 'fil', 'amis' ou 'demandes'
   mb: null, // page d'un membre : son pseudo
   mbv: false, // sa page s'ouvre sur son Disquaire
+  li: null, // page d'une liste : son identifiant
+  le: null, // fenêtre « Nouvelle liste » / « Modifier » : le brouillon (draftOf, lists.js)
+  ls: 0, // compteur : une liste vient d'être enregistrée, les pages la relisent
   tb: 't',
   ex: {}, // morceaux dépliés dans la tracklist
   nav: 0, // compteur : change à chaque navigation (scroll, fermeture de la recherche…)
@@ -111,7 +115,7 @@ export const initialState = () => ({
   user: null, // compte Supabase connecté : { id, email } (voir AppContext.jsx), null = sans compte
   cpt: null, // session ouverte mais compte en cours de lecture ('lecture') ou illisible ({ aide, brut }) ; sinon null
   au: false, // fenêtre de connexion / inscription ouverte
-  cc: false, // carte « Profil Collector » ouverte
+  cc: false, // carte à partager ouverte : 'profil' ou 'top9'
   rm: null, // fenêtre « Noter / Donner mon avis » d'un son : { s }
   // fenêtres ouvertes
   k: null, // tiroir d'annotation : clé de la punchline
@@ -219,6 +223,7 @@ function reduire(st, a) {
         pf: null,
         rm: null,
         cc: false,
+        le: null,
         ...leaveStudio(st),
         vi: null,
         nav: st.nav + 1,
@@ -231,6 +236,7 @@ function reduire(st, a) {
       if (tab) n.tab = tab;
       if (v === 'am') n.am = a.am || 'fil';
       if (v === 'mb') Object.assign(n, { mb: a.mb, mbv: !!a.visit });
+      if (v === 'li') n.li = a.li;
       if (v === 'tr') {
         n.tk = s;
         n.al = S[s].al;
@@ -254,6 +260,7 @@ function reduire(st, a) {
         pf: null,
         rm: null,
         cc: false,
+        le: null,
         ...leaveStudio(st),
         vi: null,
         au: false,
@@ -752,10 +759,20 @@ function reduire(st, a) {
       delete sr[key];
       return toast({ ...st, rm: null, r: bump(st.r, key, 0), sr }, 'Note et avis supprimés');
     }
-    case 'cco':
-      return { ...st, cc: true };
+    case 'cco': // carte à partager : 'profil' ou 'top9'
+      return { ...st, cc: a.carte === 'top9' ? 'top9' : 'profil' };
     case 'ccx':
       return { ...st, cc: false };
+    case 'leo': // « Nouvelle liste » ou, avec `list`, « Modifier la liste »
+      return { ...st, le: draftOf(a.list) };
+    case 'led':
+      return st.le ? { ...st, le: { ...st.le, ...a.patch } } : st;
+    case 'lex': // Échap ne jette pas une liste commencée
+      return a.esc && listChanged(st.le)
+        ? toast(st, 'Ta liste n’est pas enregistrée : « Enregistrer » ou « Annuler »')
+        : { ...st, le: null };
+    case 'lsaved':
+      return { ...st, le: null, ls: st.ls + 1 };
     case 'so': // mes relations relues ; ignorées si on a changé de compte entre-temps
       return st.user?.id === a.uid ? { ...st, so: { ...st.so, ...a.patch } } : st;
     case 'studioOnline': // le studio du compte passe devant celui de l'appareil ; sans disques : je ne le partage pas
@@ -778,6 +795,7 @@ function reduire(st, a) {
         return {
           ...st,
           ...blank(),
+          le: null,
           // le même compte relu garde ses amis et son studio ; un autre compte ne reprend rien du précédent
           ...(st.user?.id === a.user.id
             ? { so: st.so }
@@ -825,6 +843,7 @@ function reduire(st, a) {
         ann: {},
         user: null,
         cpt: null,
+        le: null,
         me: 'toi',
         studio: loadStudio(),
         studioEdit: null,
