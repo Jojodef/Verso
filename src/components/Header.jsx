@@ -11,7 +11,16 @@ import Icon from './ui/Icon.jsx';
 export default function Header() {
   const { st } = useApp();
   const nav = useNav();
-  const tabs = useRef(null);
+  const tabs = useRef(null),
+    hd = useRef(null);
+
+  // sa hauteur change avec la largeur : ce qui se colle dessous (rubriques du profil, artiste déplié) lit --hd
+  useEffect(() => {
+    const el = hd.current;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hd', el.offsetHeight + 'px'));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // sur petit écran, l'onglet actif est ramené au centre de la barre
   useEffect(() => {
@@ -29,7 +38,7 @@ export default function Header() {
   }, [st.v]);
 
   return (
-    <header className="hd">
+    <header ref={hd} className="hd">
       <div className="wrap flex flex-wrap items-center gap-x-2 gap-y-2 py-3 sm:gap-x-4">
         <button
           className="dp order-1 text-2xl sm:text-3xl"

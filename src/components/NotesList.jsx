@@ -2,7 +2,7 @@
    `NotesList`, sur cette page (views/Notes.jsx), les donne tous avec les filtres (Tout / Albums / Sons, note, artiste), le
    tri et trois vues : liste, grille et groupes par album ou par artiste. La logique est dans store/notes.js ; les réglages
    restent dans le reducer (st.nt), pour retrouver sa page en revenant d'une fiche. */
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { AL, S, artistLine, artistNamesOf, typeOf } from '../data/index.js';
 import { fmt } from '../lib/format.js';
 import {
@@ -90,15 +90,27 @@ function Groupe({ g, par, avis, ouvert, onPick }) {
   const { st } = useApp();
   const n = g.keys.length,
     m = moyenne(st, g.keys),
-    album = par === 'album';
+    album = par === 'album',
+    nom = album ? AL[g.cle].t : g.cle;
+  const li = useRef(null),
+    tete = useRef(null);
+  // replié de loin dans la section : la page remonte pour que son en-tête reste sous les yeux, au même endroit
+  const replier = () => {
+    onPick();
+    requestAnimationFrame(() => {
+      const bas = document.querySelector('.hd').getBoundingClientRect().bottom,
+        haut = li.current.getBoundingClientRect().top;
+      if (haut < bas) window.scrollBy({ top: haut - bas, behavior: 'instant' });
+    });
+  };
   return (
-    <li className="nt-g">
-      <button type="button" className="nt-gh" aria-expanded={ouvert} onClick={onPick}>
+    <li ref={li} className="nt-g">
+      <button ref={tete} type="button" className="nt-gh" aria-expanded={ouvert} onClick={ouvert ? replier : onPick}>
         <span className="nt-gc" aria-hidden="true">
           {g.al ? <Cover a={g.al} alt={false} /> : null}
         </span>
         <span className="min-w-0">
-          <span className="nt-gt">{(album ? AL[g.cle].t : g.cle).replaceAll('&', '&\u200B')}</span>
+          <span className="nt-gt">{nom.replaceAll('&', '&\u200B')}</span>
           {album ? <span className="nt-gs">{artistLine(g.cle)}</span> : null}
           <span className="nt-gs">
             <span className="meta">{n}</span> {avis ? 'avis' : 'notes'}
@@ -113,9 +125,22 @@ function Groupe({ g, par, avis, ouvert, onPick }) {
         <Icon n="d" size={16} />
       </button>
       {ouvert ? (
-        <ul className="nt-gl">
-          {g.keys.map(k => ligne(avis, k, album ? { dans: g.cle, de: artistLine(g.cle) } : { de: g.cle }))}
-        </ul>
+        <>
+          <ul className="nt-gl">
+            {g.keys.map(k => ligne(avis, k, album ? { dans: g.cle, de: artistLine(g.cle) } : { de: g.cle }))}
+          </ul>
+          <button
+            type="button"
+            className="nt-plier"
+            onClick={() => {
+              replier();
+              tete.current.focus({ preventScroll: true }); // ce bouton disparaît avec la liste
+            }}
+          >
+            <span className="min-w-0 truncate">Replier {nom}</span>
+            <Icon n="u" size={14} />
+          </button>
+        </>
       ) : null}
     </li>
   );
@@ -204,7 +229,8 @@ export default function NotesList({ vue }) {
   const cle = g => par + '|' + g.cle,
     pliables = groupes ? P.lignes.filter(g => g.keys.length > 1).map(cle) : [],
     ouverts = new Set(nt.ouverts),
-    tout = pliables.length > 0 && pliables.every(c => ouverts.has(c));
+    deplies = pliables.filter(c => ouverts.has(c)).length,
+    tout = pliables.length > 0 && deplies === pliables.length;
   const basculer = (cles, ouvrir) => {
     for (const c of cles) ouvrir ? ouverts.add(c) : ouverts.delete(c);
     poser({ ouverts: [...ouverts] });
@@ -294,9 +320,18 @@ export default function NotesList({ vue }) {
             ))}
           </div>
           {pliables.length ? (
-            <button type="button" className="so-act" onClick={() => basculer(pliables, !tout)}>
-              {tout ? 'Tout replier' : 'Tout déplier'}
-            </button>
+            <span className="flex flex-wrap gap-x-3">
+              {tout ? null : (
+                <button type="button" className="so-act" onClick={() => basculer(pliables, true)}>
+                  Tout déplier
+                </button>
+              )}
+              {tout || deplies > 1 ? (
+                <button type="button" className="so-act" onClick={() => basculer(pliables, false)}>
+                  Tout replier
+                </button>
+              ) : null}
+            </span>
           ) : null}
         </div>
       ) : null}
