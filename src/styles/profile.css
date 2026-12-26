@@ -232,6 +232,29 @@
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
+/* section ouverte : son en-tête reste sous celui du site, pour la replier à tout moment (fond plein : rien ne
+   transparaît) */
+.nt-gh[aria-expanded='true'] {
+  position: sticky;
+  top: calc(var(--hd, 4rem) + env(safe-area-inset-top, 0px) - 1px);
+  z-index: 5;
+  background: var(--paper);
+}
+.nt-plier {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: calc(100% - 1.3rem);
+  min-height: 2.5rem;
+  margin-left: 1.3rem; /* sous la liste, à gauche : « Retour en haut » flotte à droite */
+  padding-inline: 0.75rem 0.5rem;
+  color: var(--mut);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.nt-plier:hover {
+  color: var(--tx);
+}
 .nt-gt {
   display: block;
   overflow-wrap: break-word;

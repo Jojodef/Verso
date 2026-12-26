@@ -474,14 +474,6 @@ function Pseudo() {
 function Rubriques({ tab, current, onPick }) {
   const repere = useRef(null),
     remonter = useRef(false);
-  // hauteur de l'en-tête (elle change avec la largeur) : la barre se colle dessous
-  useEffect(() => {
-    const hd = document.querySelector('.hd');
-    if (!hd) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hd', hd.offsetHeight + 'px'));
-    ro.observe(hd);
-    return () => ro.disconnect();
-  }, []);
   useLayoutEffect(() => {
     if (!remonter.current) return;
     remonter.current = false;
