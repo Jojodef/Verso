@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AL, ARTISTES, S, P, XP, artistIdsOf, artistLine, artistNamesOf, isSolo, typeOf } from '../data/index.js';
 import { cap, cut, durT, fmt } from '../lib/format.js';
 import { ceDisque, leDisque, titres } from '../lib/kind.js';
+import GenreLink from '../components/GenreLink.jsx';
 import { ArtistLinks } from '../components/ArtistLink.jsx';
 import { MediaBadges } from '../components/Listen.jsx';
 import { mediaOf } from '../lib/media.js';
@@ -507,12 +508,17 @@ export default function Album() {
         }
       >
         <p className="mut meta text-sm">
-          {typeOf(id)} · {a.y} · {a.gn}
+          {typeOf(id)} · {a.y}
           <CertTag c={a.certification} />
         </p>
         <DetailTitle t={a.t} />
         <p className="text-lg">
           <ArtistLinks id={id} />
+        </p>
+        <p className="my-1 flex flex-wrap gap-1.5">
+          {a.gn.split(', ').map(g => (
+            <GenreLink key={g} nom={g} className="chip glk" />
+          ))}
         </p>
         <p className="mut meta text-sm">
           {titres(a.tr.length)} · {durT(id)} <FavTag on={!!st.f[k]} />
