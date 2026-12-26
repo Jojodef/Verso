@@ -7,12 +7,10 @@ import { receivedOf } from '../store/social.js';
 import { badge } from '../store/lists.js';
 import { Avatar } from './ui/Media.jsx';
 
+// les favoris, « Ma liste » et « Mes listes » ne sont pas repris ici : ils sont dans Profil → Collections
 const LINKS = [
   ['Mon profil', { v: 'prof', tab: 'a' }],
   ['Mes amis', { v: 'am' }],
-  ['Mes favoris', { v: 'prof', tab: 'f' }],
-  ['Ma liste', { v: 'prof', tab: 'q' }],
-  ['Mes listes', { v: 'prof', tab: 'm' }],
   ['Notifications', { v: 'notif' }],
 ];
 
