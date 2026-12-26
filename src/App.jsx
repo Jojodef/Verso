@@ -25,6 +25,7 @@ import Catalogue from './views/Catalogue.jsx';
 import Disquaire from './views/Disquaire.jsx';
 import Edits from './views/Edits.jsx';
 import Friends from './views/Friends.jsx';
+import Genre from './views/Genre.jsx';
 import Home from './views/Home.jsx';
 import ListPage from './views/ListPage.jsx';
 import Notifications from './views/Notifications.jsx';
@@ -43,6 +44,7 @@ const VIEWS = {
   al: Album,
   tr: Track,
   ar: Artist,
+  gn: Genre,
   cat: Catalogue,
   am: Friends,
   mb: Member,
@@ -112,7 +114,7 @@ function useHistorySync(st, dispatch) {
       else window.history.replaceState(null, '', path);
     }
     document.title = toTitle(st);
-  }, [st.v, st.al, st.tk, st.ar, st.mb, st.li, st.vn, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [st.v, st.al, st.tk, st.ar, st.gn, st.mb, st.li, st.vn, st.nav]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** Échap ferme la fenêtre du dessus ; ← → changent d'edit dans le lecteur. */
@@ -158,7 +160,11 @@ function Shell() {
       <Header />
       <main id="app" className="wrap py-6 sm:py-8">
         {/* d’un artiste à l’autre la page repart de zéro (frise et rangées au début, mode de la frise recalculé) */}
-        <View key={st.v === 'ar' ? st.ar : st.v === 'mb' ? st.mb : st.v === 'li' ? st.li : undefined} />
+        <View
+          key={
+            st.v === 'ar' ? st.ar : st.v === 'gn' ? st.gn : st.v === 'mb' ? st.mb : st.v === 'li' ? st.li : undefined
+          }
+        />
       </main>
       <footer className="wrap mut py-10 text-center text-xs">
         Discographies : MusicBrainz et Deezer. Pochettes : Cover Art Archive et Deezer. Présentations : Wikipedia (CC

@@ -501,3 +501,79 @@ body.mo .cdisc.c-triple-diamant {
 .vx-open {
   margin-top: 0.55rem;
 }
+
+/* ----- Puces de genre cliquables (GenreLink) ----- */
+.glk {
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.glk.chip:hover,
+.glk.chip:focus-visible,
+.glk.mk:hover,
+.glk.mk:focus-visible {
+  border-color: var(--accent-amber);
+  color: var(--amber-text);
+}
+.glk.mk:hover,
+.glk.mk:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ----- Page d'un genre ----- */
+.gn-t {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+.gn-ars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gn-ar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--pn);
+  text-align: left;
+  cursor: pointer;
+}
+.gn-ar:hover,
+.gn-ar:focus-visible {
+  border-color: var(--accent-amber);
+}
+.gn-ar b,
+.gn-ar .meta {
+  display: block;
+}
+.gn-ar b {
+  overflow-wrap: anywhere;
+}
+.gn-ar .meta {
+  font-size: 0.75rem;
+}
+.gn-cv {
+  flex: none;
+  width: 3.25rem;
+}
+
+/* fiche album : puces compactes, chacune d'un seul tenant */
+.dh-body .glk {
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .dh-body .glk {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+  }
+}

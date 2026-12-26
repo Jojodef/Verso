@@ -242,6 +242,7 @@ function reduire(st, a) {
       };
       if (al) n.al = al;
       if (v === 'ar') n.ar = a.ar; // page d'un artiste : identifiant (voir lib/slug.js)
+      if (v === 'gn') Object.assign(n, { gn: a.gn, gt: 'all' }); // page d'un genre, et son onglet
       if (v === 'cat') n.cat = a.cat; // « Voir tout » de l'accueil : 'albums' ou 'sons'
       if (tab) n.tab = tab;
       if (v === 'am') n.am = a.am || 'fil';

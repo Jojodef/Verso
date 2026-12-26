@@ -10,6 +10,7 @@ import { artistInfo } from '../store/artists.js';
 import { SOUS_GENRES } from '../store/filters.js';
 import { avg, plVotes, rankPl, songsWithPl } from '../store/selectors.js';
 import ArtistTimeline from '../components/ArtistTimeline.jsx';
+import GenreLink from '../components/GenreLink.jsx';
 import { PlCard } from '../components/Proposals.jsx';
 import { AlbumTile } from '../components/cards/Tiles.jsx';
 import SongRow from '../components/cards/SongRow.jsx';
@@ -119,9 +120,7 @@ function RealGenres({ info }) {
       {info.genres.length ? (
         <p className="flex flex-wrap gap-2">
           {info.genres.map((g, i) => (
-            <span key={g} className={'mk ar-g ' + FELT[i % 3]}>
-              {g}
-            </span>
+            <GenreLink key={g} nom={g} className={'mk ar-g glk ' + FELT[i % 3]} />
           ))}
         </p>
       ) : null}
@@ -218,9 +217,7 @@ export default function Artist() {
       </p>
       <p className="mt-2 flex flex-wrap items-center gap-2">
         {tagsDe(albums, genres).map(g => (
-          <span key={g} className="chip">
-            {g}
-          </span>
+          <GenreLink key={g} nom={g} />
         ))}
       </p>
     </>

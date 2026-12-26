@@ -16,60 +16,14 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { NOMS_SOUS_GENRES, classer, normaliser } from '../../src/lib/genre-names.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CACHE = join(HERE, '.cache');
 const DEST = join(HERE, '../../src/data/genres.js');
 const UA = `Verso-catalogue/0.1 ( ${process.env.MB_CONTACT || 'prototype local'} )`;
 
-/** Sous-genre de Verso → les noms que les sources lui donnent (après `normaliser`). L'ordre est celui des filtres. */
-export const SOUS_GENRES = {
-  trap: ['trap', 'trap rap'],
-  drill: ['drill', 'uk drill', 'french drill', 'brooklyn drill', 'chicago drill', 'jersey drill'],
-  boombap: ['boom bap', 'east coast hip hop', 'jazz rap', 'golden age hip hop', 'old school hip hop'],
-  cloud: ['cloud rap', 'plugg', 'pluggnb'],
-  hard: ['hardcore hip hop', 'hardcore rap', 'gangsta rap', 'gangsta', 'horrorcore', 'mafioso rap'],
-  conscient: ['conscious hip hop', 'conscious', 'conscious rap', 'political hip hop', 'rap engage'],
-  pop: [
-    'pop',
-    'pop rap',
-    'pop urbaine',
-    'r&b',
-    'contemporary r&b',
-    'alternative r&b',
-    'rhythm and blues',
-    'hip hop soul',
-    'trap soul',
-  ],
-  afro: ['afrobeats', 'afrobeat', 'afro trap', 'dancehall', 'reggae', 'ragga', 'ragga hip hop', 'zouk', 'reggaeton'],
-  alt: [
-    'alternative hip hop',
-    'alternative rap',
-    'experimental hip hop',
-    'electro hop',
-    'hip house',
-    'electronic',
-    'trip hop',
-    'phonk',
-    'rage',
-  ],
-};
-
-/** « Hip-Hop conscient » et « conscious hip-hop music » se comparent sans majuscule, accent, tiret ni « music ». */
-export const normaliser = nom =>
-  nom
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[-_]/g, ' ')
-    .replace(/ music$/, '')
-    .trim();
-
-/** Les sous-genres que désignent des noms de genres, dans l'ordre des filtres. */
-export function classer(noms) {
-  const vus = new Set(noms.map(normaliser));
-  return Object.keys(SOUS_GENRES).filter(k => SOUS_GENRES[k].some(n => vus.has(n)));
-}
+export { NOMS_SOUS_GENRES as SOUS_GENRES, normaliser, classer };
 
 /** Ceux du disque s'il en a, sinon ceux de ses artistes : `{ genres, herite }`. */
 export function choisir(duDisque, desArtistes) {
@@ -264,7 +218,7 @@ async function principal() {
   await writeFile(DEST, ecrire(genres));
   console.log(`genres.js : ${Object.keys(genres).length} disques sur ${Object.keys(AL).length} ont un sous-genre.`);
   console.log(`  cette fois : ${trouves - herites} d'après le disque, ${herites} hérités de l'artiste.`);
-  for (const k of Object.keys(SOUS_GENRES))
+  for (const k of Object.keys(NOMS_SOUS_GENRES))
     console.log(`  ${k} : ${Object.values(genres).filter(g => g.includes(k)).length}`);
   const sans = {};
   for (const id of Object.keys(AL)) if (!genres[id]) sans[AL[id].ar] = (sans[AL[id].ar] || 0) + 1;
